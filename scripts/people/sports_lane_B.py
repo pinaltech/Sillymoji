@@ -743,23 +743,19 @@ def build_person(stem, name, sub):
 
 
 def _bleed_clear(d):
-    import tempfile, subprocess
+    # measured with the pinned resvg-js (bun.lock) through bbox.ts, the same renderer lint-svg.ts uses, so CI
+    # needs no system rsvg-convert/ImageMagick and every machine picks the same margin
+    import sys, tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+    from refit import measure_bboxes
     with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False) as fh:
         fh.write(d.svg())
         p = fh.name
     try:
-        png = subprocess.run(["rsvg-convert", "-w", "128", "-h", "128", p], capture_output=True, check=True).stdout
-        raw = subprocess.run(["magick", "png:-", "-channel", "A", "-separate", "-depth", "8", "gray:-"], input=png, capture_output=True, check=True).stdout[-128 * 128:]
+        x0, y0, x1, y1 = next(iter(measure_bboxes([p]).values()))
     finally:
         os.unlink(p)
-    for y in range(128):
-        row = raw[y * 128:(y + 1) * 128]
-        if y < 4 or y >= 124:
-            if any(row):
-                return False
-        elif any(row[:4]) or any(row[124:]):
-            return False
-    return True
+    return x1 < 0 or (x0 >= 4 and y0 >= 4 and x1 <= 123 and y1 <= 123)
 
 
 class PWrap:
