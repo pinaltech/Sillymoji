@@ -42,7 +42,7 @@ function alphaMask(svg: string): { a: Uint8Array; w: number; h: number } {
   const img = new Resvg(svg, { fitTo: { mode: "width", value: R }, font: { loadSystemFonts: false } }).render();
   const px = img.pixels; // resvg-js copies the buffer on every .pixels access
   const a = new Uint8Array(img.width * img.height);
-  for (let i = 0; i < a.length; i++) a[i] = px[i * 4 + 3] >= INK_ALPHA ? 1 : 0;
+  for (let i = 0; i < a.length; i++) a[i] = px[i * 4 + 3]! >= INK_ALPHA ? 1 : 0;
   return { a, w: img.width, h: img.height };
 }
 
@@ -88,7 +88,7 @@ export function measureEyes(svg: string): EyeMetrics | null {
   const found = blobs(alphaMask(soloLayer(svg, "layer-eyes"))).slice(0, 2);
   if (found.length < 2) return null;
   const eyes = found.map((b) => ({ w: (b.x1 - b.x0 + 1) * k, h: (b.y1 - b.y0 + 1) * k, area: b.n * k * k }));
-  const small = eyes[1];
+  const small = eyes[1]!;
   return {
     faceD,
     eyes,
@@ -110,7 +110,7 @@ export const EYE_EXCEPTIONS: Record<string, string> = {
 export function eyeIssue(stem: string, svg: string): string | null {
   const m = measureEyes(svg);
   if (!m) return null;
-  const e = EYE_EXCEPTIONS[stem] ? m.eyes[0] : m.eyes[1];
+  const e = (EYE_EXCEPTIONS[stem] ? m.eyes[0] : m.eyes[1])!;
   const area = (e.area / (Math.PI * (m.faceD / 2) ** 2)) * 100;
   const fill = e.area / (e.w * e.h);
   // filled lenses cover most of their box; closed arcs, chevrons and line eyes don't
@@ -138,7 +138,7 @@ if (import.meta.main) {
   rows.sort((a, b) => a[1].areaPct - b[1].areaPct);
   console.log("stem\tfaceD\teyeW\teyeH\tmajor%\tarea%\tR1");
   for (const [s, m, issue] of rows) {
-    const e = m.eyes[1];
+    const e = m.eyes[1]!;
     console.log(`${s}\t${m.faceD.toFixed(0)}\t${e.w.toFixed(1)}\t${e.h.toFixed(1)}\t${(m.major * 100).toFixed(1)}\t${m.areaPct.toFixed(2)}\t${issue ? "SMALL" : "ok"}`);
   }
 }

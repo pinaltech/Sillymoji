@@ -7,7 +7,7 @@ for (const file of process.argv.slice(2)) {
   const { pixels, width, height } = new Resvg(svg, { fitTo: { mode: "width", value: 128 }, font: { loadSystemFonts: false } }).render();
   let x0 = width, y0 = height, x1 = -1, y1 = -1;
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (pixels[(y * width + x) * 4 + 3] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (pixels[(y * width + x) * 4 + 3]! > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   }
   out[basename(file, ".svg")] = [x0, y0, x1, y1];
 }

@@ -116,7 +116,9 @@ async function colr(tag: string, files: string[], outName: string, uvsDirs: stri
   let next = 0;
   await Promise.all(
     Array.from({ length: 8 }, async () => {
-      while (next < chunks.length) await run([join(VENV, "python"), "scripts/font/prep_colr.py", stage, ...chunks[next++]]);
+      for (let chunk = chunks[next++]; chunk; chunk = chunks[next++]) {
+        await run([join(VENV, "python"), "scripts/font/prep_colr.py", stage, ...chunk]);
+      }
     }),
   );
   await nanoemoji(stage, "glyf_colr_1", outName);

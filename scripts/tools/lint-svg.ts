@@ -62,7 +62,7 @@ function checkBleed(svg: string): string | null {
         y >= height - BLEED_PX;
       if (!inBleed) continue;
 
-      const alpha = pixels[(y * width + x) * 4 + 3];
+      const alpha = pixels[(y * width + x) * 4 + 3]!;
       if (alpha > 0) {
         return `non-transparent pixel at (${x}, ${y}) with alpha=${alpha}`;
       }
@@ -88,7 +88,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   const ids = new Set<string>();
   const refs = new Set<string>();
   for (const match of raw.matchAll(/\bid="([^"]+)"/g)) {
-    const id = match[1];
+    const id = match[1]!;
     ids.add(id);
     if (
       expectedPrefix &&
@@ -104,7 +104,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   }
 
   for (const match of raw.matchAll(/url\(#([^)]+)\)/g)) {
-    refs.add(match[1]);
+    refs.add(match[1]!);
   }
   for (const ref of refs) {
     if (!ids.has(ref)) {
@@ -117,7 +117,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   }
 
   for (const match of raw.matchAll(/<clipPath[^>]*>([\s\S]*?)<\/clipPath>/g)) {
-    if (match[1].includes("<use")) {
+    if (match[1]!.includes("<use")) {
       issues.push({
         file,
         rule: "clipPath-use",
@@ -127,7 +127,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   }
 
   for (const match of raw.matchAll(/<filter\b([^>]*)>/g)) {
-    const attrs = match[1];
+    const attrs = match[1]!;
     if (!attrs.includes('filterUnits="userSpaceOnUse"')) {
       issues.push({
         file,
@@ -139,7 +139,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
 
   // Spec 12.1: a <clipPath> holds exactly ONE drawable child (resvg XORs overlapping children)
   for (const match of raw.matchAll(/<clipPath[^>]*>([\s\S]*?)<\/clipPath>/g)) {
-    const kids = [...match[1].matchAll(/<(path|circle|ellipse|rect|polygon|polyline|line)\b/g)].length;
+    const kids = [...match[1]!.matchAll(/<(path|circle|ellipse|rect|polygon|polyline|line)\b/g)].length;
     if (kids > 1) {
       issues.push({ file, rule: "clipPath-xor", detail: `<clipPath> has ${kids} drawable children; use one compound <path> or a <mask>` });
     }
@@ -148,7 +148,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   // Spec 12.7: no opaque OUTER-contour strokes.  A grown silhouette (fill colour == stroke colour, stroke >= 2px)
   // that is neither blurred nor translucent is the old `hem=True` outer outline.
   for (const match of raw.matchAll(/<(path|circle|ellipse|rect)\b([^>]*)>/g)) {
-    const a = match[2];
+    const a = match[2]!;
     const fill = /\bfill="(#[0-9A-Fa-f]{6})"/.exec(a)?.[1];
     const stroke = /\bstroke="(#[0-9A-Fa-f]{6})"/.exec(a)?.[1];
     const sw = Number.parseFloat(/stroke-width="([\d.]+)"/.exec(a)?.[1] ?? "0");
@@ -167,7 +167,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   // Spec 5.3: eyebrows are always symmetric in count (a pair or none); a lone brow reads as a missing feature
   const browLayer = raw.match(/<g id="layer-eyebrows">([\s\S]*?)(?=\n\s*<g id="layer-|<\/svg>)/);
   if (browLayer) {
-    const capsules = (browLayer[1].match(/clip-path="url\(#[^)]*\)"/g) ?? []).length;
+    const capsules = (browLayer[1]!.match(/clip-path="url\(#[^)]*\)"/g) ?? []).length;
     if (capsules !== 2) {
       issues.push({ file, rule: "eyebrow-pair", detail: `layer-eyebrows has ${capsules} brow capsule(s); expected exactly 2 (spec 5.3)` });
     }
@@ -176,12 +176,13 @@ function lintSvg(file: string, raw: string): LintIssue[] {
   // duplicate ids in one file
   const seen = new Set<string>();
   for (const match of raw.matchAll(/\bid="([^"]+)"/g)) {
-    if (seen.has(match[1])) issues.push({ file, rule: "duplicate-id", detail: `id "${match[1]}" declared twice` });
-    seen.add(match[1]);
+    const id = match[1]!;
+    if (seen.has(id)) issues.push({ file, rule: "duplicate-id", detail: `id "${id}" declared twice` });
+    seen.add(id);
   }
 
   for (const match of raw.matchAll(/#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/g)) {
-    const hex = `#${match[1]}`;
+    const hex = `#${match[1]!}`;
     const hsl = hexToHsl(hex);
     if (!hsl) continue;
     const [, s, l] = hsl;

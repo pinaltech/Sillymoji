@@ -44,7 +44,7 @@ function analyzeSvg(svg: string): { png: Buffer; diag: Diagnostics } {
 
   const clipXorWarnings: string[] = [];
   for (const m of svg.matchAll(/<clipPath[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/clipPath>/g)) {
-    const drawables = m[2].match(/<(path|circle|ellipse|rect|polygon)\b/g) ?? [];
+    const drawables = m[2]!.match(/<(path|circle|ellipse|rect|polygon)\b/g) ?? [];
     if (drawables.length > 1) {
       clipXorWarnings.push(`${m[1]} has ${drawables.length} children (resvg XOR hazard)`);
     }
@@ -52,7 +52,7 @@ function analyzeSvg(svg: string): { png: Buffer; diag: Diagnostics } {
 
   const paths = [...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)];
   const primitives = svg.match(/<(circle|ellipse|rect|polygon)\b/g) ?? [];
-  const longestPathLen = paths.reduce((max, m) => Math.max(max, m[1].length), 0);
+  const longestPathLen = paths.reduce((max, m) => Math.max(max, m[1]!.length), 0);
 
   return {
     png,
@@ -266,7 +266,7 @@ async function main() {
   const args = process.argv.slice(2);
   const flag = (name: string): string | null => {
     const idx = args.indexOf(name);
-    return idx >= 0 && args[idx + 1] ? args[idx + 1] : null;
+    return (idx >= 0 && args[idx + 1]) || null;
   };
 
   const prompt = flag("--prompt");
