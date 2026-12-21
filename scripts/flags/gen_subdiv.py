@@ -833,27 +833,60 @@ def _tohex(r, g, b):
     return "#%02X%02X%02X" % tuple(max(0, min(255, round(v * 255))) for v in (r, g, b))
 
 
+# Commons colours are print-accurate and read dull next to the RGI cloth kit (§13.5), so traced fills snap to
+# the shared flag ramps when close in hue and lightness, and otherwise get a ramp lifted to the same vibrancy.
+SNAP = ("red", "green", "gold", "navy", "sky", "cobalt", "saffron", "wine", "amber")
+
+
+def _hls(hx):
+    return colorsys.rgb_to_hls(*[v / 255 for v in _hex(hx)])
+
+
+def _lift(l):
+    return l + (0.5 - l) * 0.3
+
+
+def _snap(h, l, s_):
+    best, bd, raw, l = None, 1.0, l, _lift(l)
+    for k in SNAP:
+        hk, lk, sk = _hls(flaglib.GRAD[k][1])
+        # the maroon and brown ramps are only for colours that really are that dark
+        if k in ("wine", "amber") and raw > 0.32:
+            continue
+        dh = min(abs(h - hk), 1 - abs(h - hk)) * 360
+        d = (dh / 18) ** 2 + ((l - lk) / 0.26) ** 2
+        if d < bd:
+            best, bd = k, d
+    return best
+
+
 def ckey(hx):
-    """Map an arbitrary flag colour to a ramp key (named neutrals, otherwise a generated hue-shifted ramp; colours within a small distance merge)."""
+    """Map an arbitrary flag colour to a ramp key; called per flag, `_CK` is reset in `build_one`."""
     if hx in _CK:
         return _CK[hx]
-    r, g, b = [v / 255 for v in _hex(hx)]
-    h, l, s_ = colorsys.rgb_to_hls(r, g, b)
+    h, l, s_ = _hls(hx)
+    chroma = (max(_hex(hx)) - min(_hex(hx))) / 255
     if l < 0.17:
         k = "ink"
-    elif l > 0.9 and s_ < 0.3:
+    elif l > 0.9 and (s_ < 0.3 or chroma < 0.08):
         k = "pearl"
     elif s_ < 0.1:
         k = "silver" if l > 0.45 else "ink"
     else:
-        for k2, base in _CK.items():
-            if k2.startswith("t") and sum((a - b_) ** 2 for a, b_ in zip(_hex(hx), _hex("#" + k2[1:]))) < 28 ** 2:
+        for src, k2 in _CK.items():
+            if k2 not in ("ink", "pearl", "silver") and sum((a - b_) ** 2 for a, b_ in zip(_hex(hx), _hex(src))) < 28 ** 2:
                 _CK[hx] = k2
                 return k2
-        k = "t" + hx[1:].upper()
-        hi = colorsys.hls_to_rgb(h, min(0.96, l + 0.14), s_ * 0.92)
-        lo = colorsys.hls_to_rgb((h - 0.015) % 1, max(0.08, l - 0.13), min(1, s_ * 1.05))
-        flaglib.GRAD[k] = [_tohex(*hi), hx.upper(), _tohex(*lo)]
+        k = _snap(h, l, s_) if s_ >= 0.35 and l <= 0.8 else None
+        # two distinct source colours must not collapse into one ramp inside a single flag
+        if k is None or k in _CK.values():
+            k = "t" + hx[1:].upper()
+            # pastels and tints are already light; lifting them would turn them into saturated mid-tones
+            s2, l2 = (s_, l) if l > 0.8 else (max(s_, min(0.88, s_ * 1.2 + 0.12)), min(0.68, max(0.32, _lift(l))))
+            core = colorsys.hls_to_rgb(h, l2, s2)
+            hi = colorsys.hls_to_rgb(h, min(0.94, l2 + 0.14), s2 * 0.92)
+            lo = colorsys.hls_to_rgb((h - 0.015) % 1, max(0.12, l2 - 0.13), min(1, s2 * 1.05))
+            flaglib.GRAD[k] = [_tohex(*hi), _tohex(*core), _tohex(*lo)]
     _CK[hx] = k
     return k
 
@@ -894,6 +927,7 @@ def stem_of(code):
 def build_one(code, name, base, ov):
     stem = stem_of(code)
     if code in TRACED:
+        _CK.clear()
         L, bk = traced_layers(code)
     else:
         L, bk = base_layers(base)
