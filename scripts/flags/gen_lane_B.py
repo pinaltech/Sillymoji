@@ -255,7 +255,7 @@ def _cloth_group(cp, idx, body, layers, base, extra_shadow_clip=None):
 
 
 def pole_svg(cp, poles):
-    """Satin wooden flagpoles with a gold ball finial, drawn behind the cloth (v1.3.7: 🚩 and 🎌 are flags on posts)."""
+    """Satin wooden flagpoles with a gold ball finial, drawn behind the cloth (unused since 🚩 and 🎌 dropped their posts for §13.4)."""
     if not poles:
         return "", ""
     defs = (f'    <linearGradient id="s{cp}-pole" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">\n'
@@ -1602,16 +1602,15 @@ def _():
 # ---- 119  crossed flags
 @flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V, each with satin wave overlay and periwinkle hem")
 def _():
-    # two poles crossing near the bottom, each flag flying outward from the top of its pole (v1.3.7: was two
-    # floating cloths with no poles)
-    def jp(top, bot, side):
-        ang = math.degrees(math.atan2(top[0] - bot[0], bot[1] - top[1]))   # pole lean from vertical
-        x0 = top[0] - 42 if side < 0 else top[0]
-        body = rot(F.rrect(x0, top[1] + 2, 42, 30, 5), ang, top)
-        c = rot([(x0 + 21, top[1] + 17)], ang, top)[0]
-        return (body, [disc(c[0], c[1], 9, "red", 56)], "pearl")
-    L_top, L_bot, R_top, R_bot = (48, 18), (74, 120), (80, 18), (54, 120)
-    return {"parts": [jp(L_top, L_bot, -1), jp(R_top, R_bot, 1)], "poles": [(L_bot, L_top, 4.6), (R_bot, R_top, 4.6)]}
+    # no poles (§13.4): the tilted hoist edges cross in an X at mid-height, so the cloths only overlap in a
+    # thin wedge and both discs stay clear
+    W, H, A = 48, 36, 24
+    def jp(pivot, side):
+        x0 = pivot[0] - W if side < 0 else pivot[0]
+        body = rot(F.rrect(x0, pivot[1] - H, W, H, 6), -side * A, pivot)
+        c = rot([(x0 + W / 2, pivot[1] - H / 2)], -side * A, pivot)[0]
+        return (body, [disc(c[0], c[1], 10, "red", 56)], "pearl")
+    return {"parts": [jp((60, 92), -1), jp((68, 92), 1)]}
 
 
 # ---- 120  pirate flag
@@ -1650,9 +1649,8 @@ def _():
 # ---- 123  triangular flag
 @flag("1f6a9", "a softly waving crimson-red triangular pennant cloth pointing to the fly", base="red")
 def _():
-    # a pennant on a post: the post runs from the ground up past the hoist, gold finial on top
-    shape = roundpoly([(24, 18), (24, 70), (114, 40)], 6.5, 6)
-    return {"body": shape, "layers": [], "poles": [((22, 121), (22, 12), 6)]}
+    shape = roundpoly([(16, 26), (16, 98), (116, 58)], 6.5, 6)
+    return {"body": shape, "layers": []}
 
 
 # ---- 124  white flag
