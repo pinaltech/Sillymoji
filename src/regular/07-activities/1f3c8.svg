@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3c8 desc-1f3c8">
+  <title id="title-1f3c8">American football (U+1F3C8)</title>
+  <desc id="desc-1f3c8">Sillymoji american football: american football: a brown pointed-oval ball tilted diagonally with two pearl bands near the ends and a row of pearl laces in the middle</desc>
+
+  <defs>
+    <clipPath id="s1f3c8-p0-mask"><path d="M 6 64 C 22 22 106 22 122 64 C 106 106 22 106 6 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
+    <radialGradient id="s1f3c8-p0-base" gradientUnits="userSpaceOnUse" cx="57.07" cy="43.39" r="102.57" fx="36.28" fy="15.06"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s1f3c8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="132.26" r="63.76"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f3c8-p0-crown" gradientUnits="userSpaceOnUse" cx="41.82" cy="21.5" r="44.36"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f3c8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s1f3c8-ic2"><path d="M 6 64 C 22 22 106 22 122 64 C 106 106 22 106 6 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
+    <clipPath id="s1f3c8-ic3"><path d="M 6 64 C 22 22 106 22 122 64 C 106 106 22 106 6 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f3c8-p0-mask)"><rect x="-12" y="-8" width="152" height="144" fill="url(#s1f3c8-p0-base)" /><rect x="-12" y="-8" width="152" height="144" fill="url(#s1f3c8-p0-bounce)" /><rect x="-12" y="-8" width="152" height="144" fill="url(#s1f3c8-p0-crown)" /><ellipse cx="36.28" cy="25.36" rx="23.56" ry="8.28" transform="rotate(-24 36.28 25.36)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f3c8-blur-11)" /></g>
+  </g>
+  <g id="layer-i2">
+    <g clip-path="url(#s1f3c8-ic2)"><path d="M 30 30 V 98" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.95" /></g>
+  </g>
+  <g id="layer-i3">
+    <g clip-path="url(#s1f3c8-ic3)"><path d="M 98 30 V 98" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.95" /></g>
+  </g>
+  <g id="layer-i4">
+    <path d="M 46 64 H 82" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+  <g id="layer-i5">
+    <path d="M 52 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+  <g id="layer-i6">
+    <path d="M 60 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+  <g id="layer-i7">
+    <path d="M 68 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+  <g id="layer-i8">
+    <path d="M 76 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+</svg>

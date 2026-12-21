@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bf9 desc-2bf9">
+  <title id="title-2bf9">Equals sign with infinity below (U+2BF9)</title>
+  <desc id="desc-2bf9">Sillymoji equals sign with infinity below: equals sign with infinity below: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bf9-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M58 -555V-627H711V-555ZM58 -405V-477H711V-405ZM193 -80Q131 -80 91 -114Q51 -148 51 -203Q51 -260 92 -297Q133 -334 196 -334Q253 -334 299.5 -305Q346 -276 383 -242Q425 -281 472 -307.5Q519 -334 573 -334Q635 -334 675 -297Q715 -260 715 -203Q715 -148 676 -114Q637 -80 574 -80Q521 -80 476 -104.5Q431 -129 382 -174Q337 -132 293 -106Q249 -80 193 -80ZM573 -277Q524 -277 485 -254Q446 -231 420 -208Q450 -181 488 -159.5Q526 -138 576 -138Q619 -138 646 -155Q673 -172 673 -203Q673 -236 644 -256.5Q615 -277 573 -277ZM94 -205Q94 -175 121.5 -156.5Q149 -138 192 -138Q242 -138 279.5 -159.5Q317 -181 346 -208Q321 -231 283 -254Q245 -277 195 -277Q152 -277 123 -257Q94 -237 94 -205Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.62" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 6.32 117.24)" /></mask>
+    <radialGradient id="s2bf9-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bf9-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bf9-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bf9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bf9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bf9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bf9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bf9-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bf9-blur-11)" /></g>
+  </g>
+</svg>

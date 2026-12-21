@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-272a desc-272a">
+  <title id="title-272a">Circled white star (U+272A)</title>
+  <desc id="desc-272a">Sillymoji circled white star: circled white star: a satin orange ornament glyph</desc>
+
+  <defs>
+    <mask id="s272a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M415 3Q340 3 274 -25.5Q208 -54 158 -104.5Q108 -155 79.5 -221Q51 -287 51 -363Q51 -440 79.5 -506.5Q108 -573 158 -622.5Q208 -672 274 -699.5Q340 -727 415 -727Q492 -727 558.5 -698.5Q625 -670 675 -619.5Q725 -569 753 -503.5Q781 -438 781 -363Q781 -287 752.5 -221Q724 -155 674 -104.5Q624 -54 557.5 -25.5Q491 3 415 3ZM217 -95 415 -239 615 -95 539 -321 723 -445H497L415 -689L335 -445H109L293 -321Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.3" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 7.01 113.59)" /></mask>
+    <radialGradient id="s272a-p0-base" gradientUnits="userSpaceOnUse" cx="58.95" cy="47.84" r="74.74" fx="43.8" fy="25.62"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s272a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.53" r="46.46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s272a-p0-crown" gradientUnits="userSpaceOnUse" cx="47.84" cy="30.67" r="32.32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s272a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s272a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s272a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s272a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s272a-p0-crown)" /><ellipse cx="43.8" cy="33.7" rx="17.17" ry="6.75" transform="rotate(-24 43.8 33.7)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s272a-blur-11)" /></g>
+  </g>
+</svg>

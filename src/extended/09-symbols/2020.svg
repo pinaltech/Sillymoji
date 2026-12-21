@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2020 desc-2020">
+  <title id="title-2020">Dagger (U+2020)</title>
+  <desc id="desc-2020">Sillymoji dagger: dagger: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s2020-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M459 -431 303 -446 332 0H171L200 -446L54 -431V-571L200 -556L171 -760H332L303 -556L459 -571Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.26" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 32.95 110)" /></mask>
+    <radialGradient id="s2020-p0-base" gradientUnits="userSpaceOnUse" cx="61.5" cy="49.12" r="68.82" fx="53.99" fy="28.66"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s2020-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.29" r="42.78"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2020-p0-crown" gradientUnits="userSpaceOnUse" cx="56" cy="33.31" r="29.76"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s2020-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2020-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2020-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2020-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2020-p0-crown)" /><ellipse cx="53.99" cy="36.1" rx="8.5" ry="6.32" transform="rotate(-24 53.99 36.1)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2020-blur-11)" /></g>
+  </g>
+</svg>

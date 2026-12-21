@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f772 desc-1f772">
+  <title id="title-1f772">Alchemical symbol for half dram (U+1F772)</title>
+  <desc id="desc-1f772">Sillymoji alchemical symbol for half dram: alchemical symbol for half dram: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f772-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M212 98 252 33Q245 34 239 34Q233 34 227 34Q102 34 25 -15V-157Q70 -123 118 -105.5Q166 -88 221 -88Q290 -88 322.5 -120.5Q355 -153 355 -222Q355 -343 220 -343H145V-441L286 -609H45V-738H477V-634L327 -458Q378 -445 416.5 -413.5Q455 -382 476 -333L669 -649Q708 -713 752.5 -742Q797 -771 853 -771Q910 -771 948.5 -736Q987 -701 987 -648Q987 -599 950.5 -547Q914 -495 858 -460Q892 -427 892 -369Q892 -316 864 -263.5Q836 -211 787 -167Q738 -123 676 -93Q614 -63 545 -54V-187Q578 -189 614 -205.5Q650 -222 681.5 -248.5Q713 -275 732.5 -305.5Q752 -336 752 -366Q752 -385 739.5 -397.5Q727 -410 707 -410Q691 -410 665 -395L364 98ZM746 -529Q770 -539 794 -556.5Q818 -574 837 -597Q862 -628 862 -643Q862 -650 857 -655Q852 -660 845 -660Q832 -660 822.5 -649Q813 -638 796 -611Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.47" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 11.4 98.98)" /></mask>
+    <radialGradient id="s1f772-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f772-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f772-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f772-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f772-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f772-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f772-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f772-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f772-blur-11)" /></g>
+  </g>
+</svg>

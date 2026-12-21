@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-337c desc-337c">
+  <title id="title-337c">Square era name syouwa (U+337C)</title>
+  <desc id="desc-337c">Sillymoji square era name syouwa: square era name syouwa: a satin brown glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s337c-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s337c-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s337c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s337c-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.55" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s337c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s337c-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M156 -363V-181H129V-363ZM156 -479H129V-666H156ZM672 -835C624 -808 553 -784 488 -769L489 -806H252V-705H288C285 -599 274 -506 237 -439V-792H49V18H129V-56H237V-393C253 -379 268 -360 276 -345C303 -376 323 -413 337 -454C347 -429 353 -396 355 -370C377 -370 399 -371 415 -375C435 -379 449 -387 463 -407C481 -433 485 -530 488 -765C502 -736 517 -694 522 -667L564 -674V-561H502V-430H551C532 -346 503 -250 472 -197C488 -167 510 -116 519 -83C535 -118 551 -165 564 -215V94H664V-290C678 -254 691 -217 699 -192L725 -238V71H817V-23H849V55H945V-768H725V-762ZM260 -342V94H344V15H381V89H468V-342ZM344 -80V-250H381V-80ZM399 -705C396 -547 394 -490 386 -476C380 -466 375 -463 366 -463L341 -465C362 -534 371 -615 375 -705ZM817 -155V-637H849V-155ZM725 -716V-328L672 -430H710V-561H664V-696C685 -702 705 -709 725 -716Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.96" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 22.27 95.11)" /></mask>
+    <linearGradient id="s337c-p1-base" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="114" y2="114"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s337c-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s337c-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s337c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s337c-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s337c-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337c-p1-crown)" /></g>
+  </g>
+</svg>

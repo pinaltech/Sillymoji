@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2483 desc-2483">
+  <title id="title-2483">Parenthesized number sixteen (U+2483)</title>
+  <desc id="desc-2483">Sillymoji parenthesized number sixteen: parenthesized number sixteen: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2483-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M698 51Q846 -155 846 -353Q846 -448 808.5 -553.5Q771 -659 698 -762H826Q964 -588 964 -352Q964 -117 826 51ZM174 51Q36 -117 36 -352Q36 -587 173 -762H302Q229 -659 191.5 -553.5Q154 -448 154 -353Q154 -155 302 51ZM628 -168Q570 -168 530 -207.5Q490 -247 490 -329Q490 -368 497.5 -406.5Q505 -445 525.5 -476.5Q546 -508 583.5 -527Q621 -546 682 -546Q693 -546 708.5 -544.5Q724 -543 735 -542V-464Q724 -466 711.5 -467.5Q699 -469 680 -469Q625 -469 603.5 -444Q582 -419 579 -375H583Q593 -394 609.5 -406Q626 -418 655 -418Q703 -418 730.5 -387Q758 -356 758 -300Q758 -238 723 -203Q688 -168 628 -168ZM340 -173V-355Q340 -362 340 -387Q340 -412 341 -432Q334 -425 328.5 -419Q323 -413 318 -408Q308 -399 298 -391Q288 -383 277 -374L225 -437L352 -540H440V-173ZM625 -247Q642 -247 652 -259.5Q662 -272 662 -297Q662 -342 627 -342Q608 -342 598.5 -329Q589 -316 589 -302Q589 -283 597.5 -265Q606 -247 625 -247Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.14" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 10.12 102.31)" /></mask>
+    <radialGradient id="s2483-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2483-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2483-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2483-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2483-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2483-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2483-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2483-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2483-blur-11)" /></g>
+  </g>
+</svg>

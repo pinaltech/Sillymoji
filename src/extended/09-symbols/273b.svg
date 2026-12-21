@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-273b desc-273b">
+  <title id="title-273b">Teardrop-spoked asterisk (U+273B)</title>
+  <desc id="desc-273b">Sillymoji teardrop-spoked asterisk: teardrop-spoked asterisk: a satin pink glyph</desc>
+
+  <defs>
+    <mask id="s273b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M376 -414 322 -560Q312 -586 312 -614Q312 -676 376 -676Q438 -676 438 -616Q438 -583 428 -560ZM290 -368 136 -396Q107 -401 79 -419Q51 -437 51 -463Q51 -478 59 -494.5Q67 -511 81 -522.5Q95 -534 111 -534Q149 -534 190 -486ZM462 -368 562 -486Q579 -506 600.5 -520Q622 -534 640 -534Q656 -534 669.5 -522.5Q683 -511 691 -494.5Q699 -478 699 -463Q699 -446 686 -431.5Q673 -417 653.5 -408Q634 -399 614 -396ZM376 -242Q345 -242 323.5 -263Q302 -284 302 -316Q302 -347 323.5 -368.5Q345 -390 376 -390Q407 -390 428.5 -368.5Q450 -347 450 -316Q450 -285 428.5 -263.5Q407 -242 376 -242ZM110 -98Q93 -98 79.5 -109.5Q66 -121 58.5 -138Q51 -155 51 -169Q51 -195 79 -213Q107 -231 136 -236L290 -264L190 -146Q150 -98 110 -98ZM639 -98Q621 -98 600 -112.5Q579 -127 562 -146L462 -264L614 -236Q643 -231 671 -213Q699 -195 699 -169Q699 -146 682.5 -122Q666 -98 639 -98ZM376 44Q312 44 312 -24Q312 -36 315 -48Q318 -60 322 -72L376 -218L428 -72Q433 -59 435.5 -45.5Q438 -32 438 -18Q438 44 376 44Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.64" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 11.92 107.89)" /></mask>
+    <radialGradient id="s273b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s273b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s273b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s273b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s273b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s273b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s273b-blur-11)" /></g>
+  </g>
+</svg>

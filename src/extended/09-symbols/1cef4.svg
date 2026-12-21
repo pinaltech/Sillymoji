@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1cef4 desc-1cef4">
+  <title id="title-1cef4">Leibnizian fraction reduction sign-1 (U+1CEF4)</title>
+  <desc id="desc-1cef4">Sillymoji leibnizian fraction reduction sign-1: leibnizian fraction reduction sign: a satin blue upright stroke with a small cup hooked to the right at its top</desc>
+
+  <defs>
+    <mask id="s1cef4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 50 114 L 50 34 C 50 42.84 57.16 50 66 50 C 74.84 50 82 42.84 82 34" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1cef4-p0-base" gradientUnits="userSpaceOnUse" cx="63.8" cy="48.04" r="78.44" fx="57.2" fy="24.72"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1cef4-p0-bounce" gradientUnits="userSpaceOnUse" cx="66" cy="121.18" r="48.76"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1cef4-p0-crown" gradientUnits="userSpaceOnUse" cx="58.96" cy="30.02" r="33.92"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1cef4-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1cef4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1cef4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef4-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef4-p0-crown)" /><ellipse cx="57.2" cy="33.2" rx="7.48" ry="7.03" transform="rotate(-24 57.2 33.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1cef4-blur-11)" /></g>
+  </g>
+</svg>

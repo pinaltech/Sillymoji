@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f629 desc-1f629">
+  <title id="title-1f629">Weary Face (U+1F629)</title>
+  <desc id="desc-1f629">Sillymoji weary face on a lineless circular sunset-shaded sphere with heavy, drooping half-lidded glossy eyes under slanted worried brows and a wide wailing open mouth with a rosy tongue.</desc>
+
+  <defs>
+    <clipPath id="s1f629-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
+    <radialGradient id="s1f629-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+      <stop offset="0%" stop-color="#FFF587" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="58%" stop-color="#FFB326" />
+      <stop offset="82%" stop-color="#FF832B" />
+      <stop offset="94%" stop-color="#F7645C" />
+      <stop offset="100%" stop-color="#F25782" />
+    </radialGradient>
+    <radialGradient id="s1f629-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
+      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f629-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="s1f629-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
+      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="s1f629-eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
+      <stop offset="42%" stop-color="#FFF2EE" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.76" />
+    </linearGradient>
+    <linearGradient id="s1f629-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
+      <stop offset="0%" stop-color="#26111F" />
+      <stop offset="52%" stop-color="#36182B" />
+      <stop offset="82%" stop-color="#582344" />
+      <stop offset="100%" stop-color="#873865" />
+    </linearGradient>
+    <radialGradient id="s1f629-eye-berry" cx="50%" cy="58%" r="50%">
+      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f629-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
+      <stop offset="0%" stop-color="#26111F" stop-opacity="0" />
+      <stop offset="76%" stop-color="#26111F" stop-opacity="0" />
+      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.36" />
+    </radialGradient>
+    <linearGradient id="s1f629-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
+    </linearGradient>
+    <filter id="s1f629-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f629-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f629-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f629-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <clipPath id="s1f629-clip-lid-l"><path d="M 30 53.46 L 58 47.04 L 58 77 L 30 77 Z" /></clipPath>
+    <clipPath id="s1f629-clip-eye-l"><ellipse cx="44" cy="57" rx="8.6" ry="11.6" /></clipPath>
+    <clipPath id="s1f629-clip-lid-r"><path d="M 70 47.04 L 98 53.46 L 98 77 L 70 77 Z" /></clipPath>
+    <clipPath id="s1f629-clip-eye-r"><ellipse cx="84" cy="57" rx="8.6" ry="11.6" /></clipPath>
+    <clipPath id="s1f629-clip-brow-l"><path d="M 28.2 47.29 Q 40 43 51.58 30.37 A 3.5 3.5 0 0 0 46.42 25.63 Q 36 37 25.8 40.71 A 3.5 3.5 0 0 0 28.2 47.29 Z" /></clipPath>
+    <clipPath id="s1f629-clip-brow-r"><path d="M 102.2 40.71 Q 92 37 81.58 25.63 A 3.5 3.5 0 0 0 76.42 30.37 Q 88 43 99.8 47.29 A 3.5 3.5 0 0 0 102.2 40.71 Z" /></clipPath>
+    <linearGradient id="s1f629-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#26101E" />
+      <stop offset="55%" stop-color="#451732" />
+      <stop offset="100%" stop-color="#6B2046" />
+    </linearGradient>
+    <linearGradient id="s1f629-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F6F7FC" />
+      <stop offset="100%" stop-color="#DDE3F3" />
+    </linearGradient>
+    <radialGradient id="s1f629-tongue" cx="42%" cy="18%" r="82%" fx="34%" fy="10%">
+      <stop offset="0%" stop-color="#FF8DA8" />
+      <stop offset="55%" stop-color="#FF5480" />
+      <stop offset="100%" stop-color="#D1285C" />
+    </radialGradient>
+    <clipPath id="s1f629-clip-mouth"><path d="M 40 103 C 40 86 50 77 64 77 C 78 77 88 86 88 103 C 78 97 50 97 40 103 Z" /></clipPath>
+  </defs>
+
+  <g id="layer-face-sphere">
+    <circle cx="64" cy="64" r="56" fill="url(#s1f629-face-base)" />
+    <g clip-path="url(#s1f629-clip-face)">
+      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f629-face-bounce)" />
+      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f629-face-crown)" />
+
+    </g>
+  </g>
+
+  <g id="layer-eyes">
+    <g id="eye-left">
+    <g clip-path="url(#s1f629-clip-lid-l)">
+        <ellipse cx="44" cy="57" rx="8.6" ry="11.6" fill="url(#s1f629-eye-base)" />
+        <g clip-path="url(#s1f629-clip-eye-l)"><ellipse cx="44" cy="64.2" rx="6.8" ry="5.5" fill="url(#s1f629-eye-berry)" /></g>
+        <ellipse cx="41.8" cy="55.8" rx="2.5" ry="3.1" transform="rotate(-20 41.8 55.8)" fill="url(#s1f629-catchlight)" />
+        <circle cx="47.6" cy="62.6" r="1.5" fill="#FFFDF8" fill-opacity="0.88" />
+      </g>
+  </g>
+    <g id="eye-right">
+    <g clip-path="url(#s1f629-clip-lid-r)">
+        <ellipse cx="84" cy="57" rx="8.6" ry="11.6" fill="url(#s1f629-eye-base)" />
+        <g clip-path="url(#s1f629-clip-eye-r)"><ellipse cx="84" cy="64.2" rx="6.8" ry="5.5" fill="url(#s1f629-eye-berry)" /></g>
+        <ellipse cx="81.8" cy="55.8" rx="2.5" ry="3.1" transform="rotate(-20 81.8 55.8)" fill="url(#s1f629-catchlight)" />
+        <circle cx="87.6" cy="62.6" r="1.5" fill="#FFFDF8" fill-opacity="0.88" />
+      </g>
+  </g>
+  </g>
+
+  <g id="layer-eyebrows">
+    <g id="brow-left">
+    <path d="M 27 45.7 Q 38 41.7 49 29.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f629-blur-shadow)" />
+    <g clip-path="url(#s1f629-clip-brow-l)">
+      <path d="M 28.2 47.29 Q 40 43 51.58 30.37 A 3.5 3.5 0 0 0 46.42 25.63 Q 36 37 25.8 40.71 A 3.5 3.5 0 0 0 28.2 47.29 Z" fill="#3B1A2E" />
+      <path d="M 25.89 42.47 Q 36.89 38.47 47.89 26.47" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f629-blur-ridge)" />
+    </g>
+  </g>
+    <g id="brow-right">
+    <path d="M 101 45.7 Q 90 41.7 79 29.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f629-blur-shadow)" />
+    <g clip-path="url(#s1f629-clip-brow-r)">
+      <path d="M 102.2 40.71 Q 92 37 81.58 25.63 A 3.5 3.5 0 0 0 76.42 30.37 Q 88 43 99.8 47.29 A 3.5 3.5 0 0 0 102.2 40.71 Z" fill="#3B1A2E" />
+      <path d="M 102.11 42.47 Q 91.11 38.47 80.11 26.47" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f629-blur-ridge)" />
+    </g>
+  </g>
+  </g>
+
+  <g id="layer-mouth">
+    <path d="M 40 103 C 40 86 50 77 64 77 C 78 77 88 86 88 103 C 78 97 50 97 40 103 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f629-blur-shadow)" />
+    <path d="M 40 103 C 40 86 50 77 64 77 C 78 77 88 86 88 103 C 78 97 50 97 40 103 Z" fill="url(#s1f629-mouth-cavity)" />
+    <g clip-path="url(#s1f629-clip-mouth)">
+      <path d="M 50 95.47 C 50 84.83 78 84.83 78 95.47 Q 64 93.13 50 95.47 Z" fill="url(#s1f629-tongue)" />
+      <path d="M 64 87.5 Q 64.4 90.3 64 93.1" fill="none" stroke="#D1285C" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+      <path d="M 40 103 C 40 86 50 77 64 77 C 78 77 88 86 88 103 C 78 97 50 97 40 103 Z" fill="none" stroke="#331528" stroke-width="2.6" />
+    </g>
+  </g>
+</svg>

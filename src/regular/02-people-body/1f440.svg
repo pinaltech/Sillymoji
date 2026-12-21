@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f440 desc-1f440">
+  <title id="title-1f440">Eyes (U+1F440) — Sillymoji v1.0</title>
+  <desc id="desc-1f440">Lineless Sillymoji eyes emoji: a pair of glossy eyes glancing to the left, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f440-sclera-l" gradientUnits="userSpaceOnUse" cx="40" cy="64" r="35.4" fx="29.6" fy="47">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FAF9FF" />
+      <stop offset="52%" stop-color="#E9EBF6" />
+      <stop offset="86%" stop-color="#C5CCE6" />
+      <stop offset="100%" stop-color="#A7B2DB" />
+    </radialGradient>
+    <clipPath id="s1f440-clip-sclera-l">
+      <ellipse cx="38" cy="62" rx="21" ry="30" />
+    </clipPath>
+    <linearGradient id="s1f440-lens" x1="46%" y1="0%" x2="54%" y2="100%">
+      <stop offset="0%" stop-color="#26111F" />
+      <stop offset="52%" stop-color="#36182B" />
+      <stop offset="82%" stop-color="#582344" />
+      <stop offset="100%" stop-color="#873865" />
+    </linearGradient>
+    <radialGradient id="s1f440-berry-l" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#8F3A68" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f440-clip-lens-l">
+      <circle cx="32" cy="66" r="13.02" />
+    </clipPath>
+    <linearGradient id="s1f440-catch" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
+    </linearGradient>
+    <radialGradient id="s1f440-sclera-r" gradientUnits="userSpaceOnUse" cx="92" cy="64" r="35.4" fx="81.6" fy="47">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FAF9FF" />
+      <stop offset="52%" stop-color="#E9EBF6" />
+      <stop offset="86%" stop-color="#C5CCE6" />
+      <stop offset="100%" stop-color="#A7B2DB" />
+    </radialGradient>
+    <clipPath id="s1f440-clip-sclera-r">
+      <ellipse cx="90" cy="62" rx="21" ry="30" />
+    </clipPath>
+    <radialGradient id="s1f440-berry-r" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#8F3A68" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f440-clip-lens-r">
+      <circle cx="84" cy="66" r="13.02" />
+    </clipPath>
+  </defs>
+
+  <g id="layer-body-part">
+    <ellipse cx="38" cy="62" rx="21" ry="30" fill="url(#s1f440-sclera-l)" />
+    <g clip-path="url(#s1f440-clip-sclera-l)"><ellipse cx="38" cy="62" rx="21" ry="30" fill="none" stroke="#A7B2DB" stroke-opacity="0.34" stroke-width="2.4" /></g>
+    <circle cx="32" cy="66" r="13.02" fill="url(#s1f440-lens)" />
+    <g clip-path="url(#s1f440-clip-lens-l)"><ellipse cx="32" cy="72.51" rx="10.42" ry="7.16" fill="url(#s1f440-berry-l)" /></g>
+    <ellipse cx="27.31" cy="60.79" rx="3.91" ry="4.95" transform="rotate(-22 27.31 60.79)" fill="url(#s1f440-catch)" />
+    <circle cx="37.21" cy="71.47" r="2.08" fill="#FFFDF8" fill-opacity="0.9" />
+    <ellipse cx="90" cy="62" rx="21" ry="30" fill="url(#s1f440-sclera-r)" />
+    <g clip-path="url(#s1f440-clip-sclera-r)"><ellipse cx="90" cy="62" rx="21" ry="30" fill="none" stroke="#A7B2DB" stroke-opacity="0.34" stroke-width="2.4" /></g>
+    <circle cx="84" cy="66" r="13.02" fill="url(#s1f440-lens)" />
+    <g clip-path="url(#s1f440-clip-lens-r)"><ellipse cx="84" cy="72.51" rx="10.42" ry="7.16" fill="url(#s1f440-berry-r)" /></g>
+    <ellipse cx="79.31" cy="60.79" rx="3.91" ry="4.95" transform="rotate(-22 79.31 60.79)" fill="url(#s1f440-catch)" />
+    <circle cx="89.21" cy="71.47" r="2.08" fill="#FFFDF8" fill-opacity="0.9" />
+  </g>
+</svg>

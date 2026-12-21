@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26fc desc-26fc">
+  <title id="title-26fc">Headstone graveyard (U+26FC)</title>
+  <desc id="desc-26fc">Sillymoji headstone graveyard: headstone: a grey-blue rounded gravestone with an engraved cross on a green mound</desc>
+
+  <defs>
+    <clipPath id="s26fc-p0-mask"><path d="M 30 112 V 46 C 30 20 98 20 98 46 V 112 Z" /></clipPath>
+    <radialGradient id="s26fc-p0-base" gradientUnits="userSpaceOnUse" cx="60.6" cy="49.96" r="69.56" fx="50.4" fy="29.28"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#DDE3F3" /><stop offset="58%" stop-color="#B9C3E3" /><stop offset="86%" stop-color="#9CA8D6" /><stop offset="100%" stop-color="#69749D" /></radialGradient>
+    <radialGradient id="s26fc-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.82" r="43.24"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26fc-p0-crown" gradientUnits="userSpaceOnUse" cx="53.12" cy="33.98" r="30.08"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s26fc-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s26fc-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 40 L 64 84" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 50 54 L 78 54" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26fc-p1-base" gradientUnits="userSpaceOnUse" cx="62.2" cy="53.68" r="38.48" fx="56.8" fy="42.24"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s26fc-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="89.56" r="23.92"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26fc-p1-crown" gradientUnits="userSpaceOnUse" cx="58.24" cy="44.84" r="16.64"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s26fc-p2-mask"><path d="M 6 116 C 20 100 44 100 64 104 C 84 100 108 100 122 116 Z" /></clipPath>
+    <radialGradient id="s26fc-p2-base" gradientUnits="userSpaceOnUse" cx="58.2" cy="105.44" r="85.84" fx="40.8" fy="101.92"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s26fc-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.48" r="53.36"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26fc-p2-crown" gradientUnits="userSpaceOnUse" cx="45.44" cy="102.72" r="37.12"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s26fc-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p0-crown)" /><ellipse cx="50.4" cy="36.8" rx="11.56" ry="6.37" transform="rotate(-24 50.4 36.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26fc-blur-11)" /><path d="M 30 112 V 46 C 30 20 98 20 98 46 V 112 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s26fc-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p1-crown)" /><ellipse cx="56.8" cy="46.4" rx="6.12" ry="4.06" transform="rotate(-24 56.8 46.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26fc-blur-11)" /></g>
+  </g>
+  <g id="layer-p2">
+    <g clip-path="url(#s26fc-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fc-p2-crown)" /><ellipse cx="40.8" cy="103.2" rx="19.72" ry="2.08" transform="rotate(-24 40.8 103.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26fc-blur-11)" /></g>
+  </g>
+</svg>

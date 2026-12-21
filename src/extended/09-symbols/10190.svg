@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-10190 desc-10190">
+  <title id="title-10190">Roman sextans sign (U+10190)</title>
+  <desc id="desc-10190">Sillymoji roman sextans sign: a satin brown glyph</desc>
+
+  <defs>
+    <mask id="s10190-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M57 -416V-487H515V-416ZM57 -217V-288H515V-217Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.47" stroke-linejoin="round" transform="matrix(0.2 0 0 0.2 6.55 134.71)" /></mask>
+    <radialGradient id="s10190-p0-base" gradientUnits="userSpaceOnUse" cx="59.33" cy="55.08" r="69.19" fx="45.3" fy="42.82"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s10190-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="93.54" r="43.01"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s10190-p0-crown" gradientUnits="userSpaceOnUse" cx="49.04" cy="45.61" r="29.92"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s10190-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s10190-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s10190-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10190-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10190-p0-crown)" /><ellipse cx="45.3" cy="47.28" rx="15.9" ry="4.27" transform="rotate(-24 45.3 47.28)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s10190-blur-11)" /></g>
+  </g>
+</svg>

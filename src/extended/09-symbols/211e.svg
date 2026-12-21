@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-211e desc-211e">
+  <title id="title-211e">Prescription take (U+211E)</title>
+  <desc id="desc-211e">Sillymoji prescription take: prescription: a bold green letter R with a slash across its leg</desc>
+
+  <defs>
+    <mask id="s211e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M243 -596V-404Q243 -395 251 -395H299Q369 -395 406 -424.5Q443 -454 443 -507Q443 -611 306 -611Q275 -611 252 -607Q243 -605 243 -596ZM133 0Q110 0 93 -17Q76 -34 76 -57V-668Q76 -693 92.5 -711Q109 -729 133 -731Q222 -740 316 -740Q466 -740 539.5 -683.5Q613 -627 613 -523Q613 -456 574 -402.5Q535 -349 472 -326Q471 -326 471 -325Q471 -323 473 -323Q522 -295 556 -205L613 -53Q620 -34 608 -17Q596 0 576 0H515Q489 0 468 -15Q447 -30 439 -54L389 -198Q375 -240 355 -255Q335 -270 293 -270H251Q243 -270 243 -261V-57Q243 -34 226 -17Q209 0 186 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20.84" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 21.92 104.61)" /><path d="M 66 86 L 104 116" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s211e-p0-base" gradientUnits="userSpaceOnUse" cx="59.9" cy="50.04" r="78.44" fx="44.6" fy="26.72"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s211e-p0-bounce" gradientUnits="userSpaceOnUse" cx="65" cy="123.18" r="48.76"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s211e-p0-crown" gradientUnits="userSpaceOnUse" cx="48.68" cy="32.02" r="33.92"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s211e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s211e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s211e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s211e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s211e-p0-crown)" /><ellipse cx="44.6" cy="35.2" rx="17.34" ry="7.03" transform="rotate(-24 44.6 35.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s211e-blur-11)" /></g>
+  </g>
+</svg>

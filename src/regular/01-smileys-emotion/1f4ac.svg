@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4ac desc-1f4ac">
+  <title id="title-1f4ac">Speech Balloon (U+1F4AC)</title>
+  <desc id="desc-1f4ac">Sillymoji speech balloon: a plump lineless sky-blue satin speech bubble with a rounded tail at the lower left and three glossy white dots.</desc>
+
+  <defs>
+    <filter id="s1f4ac-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f4ac-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f4ac-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f4ac-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s1f4ac-bub-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="48.57" r="69.21" fx="46.64" fy="29.71">
+      <stop offset="0%" stop-color="#8CE6FF" />
+      <stop offset="26%" stop-color="#2EA6FF" />
+      <stop offset="56%" stop-color="#2D85F8" />
+      <stop offset="84%" stop-color="#2B62F0" />
+      <stop offset="100%" stop-color="#2D32A6" />
+    </radialGradient>
+    <radialGradient id="s1f4ac-bub-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.71" r="40.07">
+      <stop offset="0%" stop-color="#858FFF" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#6797FF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#2B62F0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f4ac-bub-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="29.71" r="30.96">
+      <stop offset="0%" stop-color="#B4EFFF" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#5DC6FF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#2EA6FF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f4ac-clip-bub"><path d="M 10 42 Q 10 16 36 16 L 92 16 Q 118 16 118 42 L 118 62 Q 118 88 92 88 L 64 88 Q 60 88 57.06 90.71 L 36.2 109.97 Q 34 112 34.25 109.01 L 35.75 90.99 Q 36 88 33 88 L 23 88 Q 10 88 10 75 Z" /></clipPath>
+    <linearGradient id="s1f4ac-dot" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#D2E4FF" />
+    </linearGradient>
+  </defs>
+
+  <g id="layer-bubble">
+    <path d="M 10 42 Q 10 16 36 16 L 92 16 Q 118 16 118 42 L 118 62 Q 118 88 92 88 L 64 88 Q 60 88 57.06 90.71 L 36.2 109.97 Q 34 112 34.25 109.01 L 35.75 90.99 Q 36 88 33 88 L 23 88 Q 10 88 10 75 Z" transform="translate(1.2 2)" fill="#2D32A6" fill-opacity="0.28" filter="url(#s1f4ac-blur-shadow)" />
+    <g fill="url(#s1f4ac-bub-base)"><path d="M 10 42 Q 10 16 36 16 L 92 16 Q 118 16 118 42 L 118 62 Q 118 88 92 88 L 64 88 Q 60 88 57.06 90.71 L 36.2 109.97 Q 34 112 34.25 109.01 L 35.75 90.99 Q 36 88 33 88 L 23 88 Q 10 88 10 75 Z" /></g>
+    <g clip-path="url(#s1f4ac-clip-bub)">
+      <ellipse cx="64" cy="112.86" rx="48.21" ry="34.29" fill="url(#s1f4ac-bub-bounce)" />
+      <ellipse cx="56.29" cy="29.71" rx="32.79" ry="15.43" transform="rotate(-10 56.29 29.71)" fill="url(#s1f4ac-bub-crown)" />
+    </g>
+  </g>
+
+  <g id="layer-dots">
+    <circle cx="35" cy="52" r="7.6" fill="#1E4B9E" fill-opacity="0.26" transform="translate(0.8 1.6)" filter="url(#s1f4ac-blur-shadow)" /><circle cx="35" cy="52" r="7.6" fill="url(#s1f4ac-dot)" /><circle cx="64" cy="52" r="7.6" fill="#1E4B9E" fill-opacity="0.26" transform="translate(0.8 1.6)" filter="url(#s1f4ac-blur-shadow)" /><circle cx="64" cy="52" r="7.6" fill="url(#s1f4ac-dot)" /><circle cx="93" cy="52" r="7.6" fill="#1E4B9E" fill-opacity="0.26" transform="translate(0.8 1.6)" filter="url(#s1f4ac-blur-shadow)" /><circle cx="93" cy="52" r="7.6" fill="url(#s1f4ac-dot)" />
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f728 desc-1f728">
+  <title id="title-1f728">Alchemical symbol for verdigris (U+1F728)</title>
+  <desc id="desc-1f728">Sillymoji alchemical symbol for verdigris: alchemical symbol for verdigris: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f728-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M420 13Q344 13 277 -16Q210 -45 159.5 -96Q109 -147 80 -213.5Q51 -280 51 -356Q51 -433 79.5 -499.5Q108 -566 158.5 -617Q209 -668 276 -696.5Q343 -725 420 -725Q496 -725 563 -696Q630 -667 680.5 -616.5Q731 -566 760 -499Q789 -432 789 -356Q789 -281 760 -214.5Q731 -148 680 -96.5Q629 -45 562.5 -16Q496 13 420 13ZM199 -424H353V-577Q301 -559 258.5 -518Q216 -477 199 -424ZM488 -424H640Q624 -480 583.5 -520.5Q543 -561 488 -577ZM353 -136V-288H199Q216 -236 257 -194.5Q298 -153 353 -136ZM488 -135Q541 -152 582.5 -193Q624 -234 640 -288H488Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.33" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 7.09 112.24)" /></mask>
+    <radialGradient id="s1f728-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f728-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f728-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f728-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f728-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f728-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f728-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f728-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f728-blur-11)" /></g>
+  </g>
+</svg>

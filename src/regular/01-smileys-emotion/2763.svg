@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2763 desc-2763">
+  <title id="title-2763">Heart Exclamation (U+2763)</title>
+  <desc id="desc-2763">Sillymoji heart exclamation: a tall plump lineless red exclamation bar with a rounded tapering body whose dot is a small plump glossy red heart, shaded with the Red Ramp.</desc>
+
+  <defs>
+    <filter id="s2763-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2763-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s2763-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s2763-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s2763-bar-base" gradientUnits="userSpaceOnUse" cx="62.39" cy="30.39" r="32.57" fx="59.18" fy="17.43">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#E53650" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s2763-bar-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="75.18" r="18.86">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2763-bar-crown" gradientUnits="userSpaceOnUse" cx="61.86" cy="17.43" r="14.57">
+      <stop offset="0%" stop-color="#FFCFB3" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s2763-clip-bar"><path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" /></clipPath>
+    <radialGradient id="s2763-dot-base" gradientUnits="userSpaceOnUse" cx="60.64" cy="92.52" r="31.92" fx="54.76" fy="84.96">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#E53650" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s2763-dot-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.92" r="19.32">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2763-dot-glow-l" gradientUnits="userSpaceOnUse" cx="52.66" cy="88.32" r="10.08">
+      <stop offset="0%" stop-color="#FFCBAD" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2763-dot-glow-r" gradientUnits="userSpaceOnUse" cx="74.5" cy="88.74" r="8.4">
+      <stop offset="0%" stop-color="#FFBC96" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#FF7B6A" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="s2763-dot-spec" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#FFDAC4" stop-opacity="0.12" />
+    </linearGradient>
+    <clipPath id="s2763-clip-dot"><path d="M 64 120.87 C 62.66 120.87 61.31 120.16 59.88 119.02 C 51.15 112.09 41.53 104.45 41.53 93.15 C 41.53 85.38 47.45 80.13 54.42 80.13 C 58.79 80.13 62.11 82.36 64 85.55 C 65.89 82.36 69.21 80.13 73.58 80.13 C 80.55 80.13 86.47 85.38 86.47 93.15 C 86.47 104.45 76.85 112.09 68.12 119.02 C 66.69 120.16 65.34 120.87 64 120.87 Z" /></clipPath>
+  </defs>
+
+  <g id="layer-bar">
+    <path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" transform="translate(1.2 2)" fill="#9C1143" fill-opacity="0.22" filter="url(#s2763-blur-shadow)" />
+    <g fill="url(#s2763-bar-base)"><path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" /></g>
+    <g clip-path="url(#s2763-clip-bar)">
+      <ellipse cx="64" cy="74.59" rx="13.39" ry="23.57" fill="url(#s2763-bar-bounce)" />
+      <ellipse cx="61.86" cy="17.43" rx="9.11" ry="10.61" transform="rotate(-10 61.86 17.43)" fill="url(#s2763-bar-crown)" />
+    </g>
+    <ellipse cx="56.6" cy="22" rx="3.0" ry="9" transform="rotate(8 56.6 22)" fill="#FFFDF8" fill-opacity="0.45" filter="url(#s2763-blur-soft)" />
+  </g>
+
+  <g id="layer-dot">
+    <path d="M 64 120.87 C 62.66 120.87 61.31 120.16 59.88 119.02 C 51.15 112.09 41.53 104.45 41.53 93.15 C 41.53 85.38 47.45 80.13 54.42 80.13 C 58.79 80.13 62.11 82.36 64 85.55 C 65.89 82.36 69.21 80.13 73.58 80.13 C 80.55 80.13 86.47 85.38 86.47 93.15 C 86.47 104.45 76.85 112.09 68.12 119.02 C 66.69 120.16 65.34 120.87 64 120.87 Z" fill="url(#s2763-dot-base)" />
+    <g clip-path="url(#s2763-clip-dot)">
+      <ellipse cx="64" cy="120.24" rx="20.16" ry="10.92" fill="url(#s2763-dot-bounce)" />
+      <ellipse cx="52.66" cy="88.32" rx="9.24" ry="7.14" transform="rotate(-18 52.66 88.32)" fill="url(#s2763-dot-glow-l)" />
+      <ellipse cx="74.5" cy="88.74" rx="7.56" ry="5.88" transform="rotate(14 74.5 88.74)" fill="url(#s2763-dot-glow-r)" />
+      <ellipse cx="50.77" cy="87.69" rx="3.99" ry="2.1" transform="rotate(-34 50.77 87.69)" fill="url(#s2763-dot-spec)" />
+
+    </g>
+  </g>
+</svg>

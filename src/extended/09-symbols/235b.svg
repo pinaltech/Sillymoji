@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-235b desc-235b">
+  <title id="title-235b">Apl functional symbol jot underbar (U+235B)</title>
+  <desc id="desc-235b">Sillymoji apl functional symbol jot underbar: apl functional symbol jot underbar: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s235b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M220 -189Q174 -189 135.5 -212Q97 -235 74.5 -273Q52 -311 52 -357Q52 -403 74.5 -441Q97 -479 135.5 -502Q174 -525 220 -525Q266 -525 304 -502.5Q342 -480 365 -442Q388 -404 388 -357Q388 -311 365 -273Q342 -235 304 -212Q266 -189 220 -189ZM220 -252Q263 -252 294 -282.5Q325 -313 325 -357Q325 -401 294 -431.5Q263 -462 220 -462Q177 -462 146 -431.5Q115 -401 115 -357Q115 -314 146 -283Q177 -252 220 -252ZM51 149V78H389V149Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.83" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 32.66 90.78)" /></mask>
+    <radialGradient id="s235b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s235b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s235b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s235b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s235b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s235b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s235b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s235b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s235b-blur-11)" /></g>
+  </g>
+</svg>

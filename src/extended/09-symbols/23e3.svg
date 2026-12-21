@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23e3 desc-23e3">
+  <title id="title-23e3">Benzene ring with circle (U+23E3)</title>
+  <desc id="desc-23e3">Sillymoji benzene ring with circle: benzene ring with circle: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s23e3-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M378 11 48 -179V-564L378 -753L708 -564V-179ZM378 -136 582 -256V-487L378 -608L174 -487V-256ZM377 -194Q327 -194 286 -218.5Q245 -243 221 -284Q197 -325 197 -374Q197 -423 221 -464Q245 -505 286 -529.5Q327 -554 377 -554Q426 -554 467 -529.5Q508 -505 532.5 -464Q557 -423 557 -374Q557 -325 533 -284Q509 -243 468 -218.5Q427 -194 377 -194ZM377 -300Q407 -300 429 -322Q451 -344 451 -374Q451 -405 429 -426.5Q407 -448 377 -448Q347 -448 325 -426.5Q303 -405 303 -374Q303 -344 325 -322Q347 -300 377 -300Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.14" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 16.5 110.62)" /></mask>
+    <radialGradient id="s23e3-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s23e3-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23e3-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s23e3-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s23e3-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23e3-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23e3-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23e3-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23e3-blur-11)" /></g>
+  </g>
+</svg>

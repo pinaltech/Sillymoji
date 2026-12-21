@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f76f desc-1f76f">
+  <title id="title-1f76f">Alchemical symbol for night (U+1F76F)</title>
+  <desc id="desc-1f76f">Sillymoji alchemical symbol for night: alchemical symbol for night: a satin navy glyph</desc>
+
+  <defs>
+    <mask id="s1f76f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M148 21 43 -65 375 -471Q332 -526 332 -603Q332 -664 362 -714.5Q392 -765 442 -795Q492 -825 553 -825Q614 -825 664.5 -795Q715 -765 745 -714.5Q775 -664 775 -603Q775 -542 745 -491.5Q715 -441 664.5 -411Q614 -381 553 -381Q516 -381 486 -391ZM553 -517Q589 -517 614.5 -542.5Q640 -568 640 -603Q640 -639 614.5 -664Q589 -689 553 -689Q517 -689 492 -664Q467 -639 467 -603Q467 -568 492 -542.5Q517 -517 553 -517Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.15" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 15.65 111.52)" /></mask>
+    <radialGradient id="s1f76f-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s1f76f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f76f-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s1f76f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f76f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f76f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76f-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f76f-blur-11)" /></g>
+  </g>
+</svg>

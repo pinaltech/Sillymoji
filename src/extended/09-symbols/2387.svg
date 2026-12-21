@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2387 desc-2387">
+  <title id="title-2387">Alternative key symbol (U+2387)</title>
+  <desc id="desc-2387">Sillymoji alternative key symbol: alternative key: a blue key glyph with a line branching into two arrowed paths to the right</desc>
+
+  <defs>
+    <mask id="s2387-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 12 64 H 44 L 70 34 H 104" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M 44 64 L 70 94 H 104" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M 94 23 L 108 34 L 94 45" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 94 83 L 108 94 L 94 105" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2387-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="49.92" r="82.88" fx="41.6" fy="30.56"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2387-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.64" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2387-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="34.96" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2387-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2387-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2387-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2387-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2387-p0-crown)" /><ellipse cx="41.6" cy="37.6" rx="19.04" ry="6.04" transform="rotate(-24 41.6 37.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2387-blur-11)" /></g>
+  </g>
+</svg>

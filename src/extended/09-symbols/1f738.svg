@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f738 desc-1f738">
+  <title id="title-1f738">Alchemical symbol for marcasite (U+1F738)</title>
+  <desc id="desc-1f738">Sillymoji alchemical symbol for marcasite: alchemical symbol for marcasite: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f738-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M217 9Q162 9 116 -18.5Q70 -46 43 -92Q16 -138 16 -192Q16 -235 36 -275.5Q56 -316 94 -356L636 -917L536 -519L929 -627L368 -60Q334 -26 297 -8.5Q260 9 217 9ZM389 -461 303 -372Q364 -340 397 -282L491 -376L360 -340ZM217 -126Q243 -126 263 -145Q283 -164 283 -192Q283 -219 263.5 -238.5Q244 -258 217 -258Q190 -258 170.5 -239Q151 -220 151 -192Q151 -165 170.5 -145.5Q190 -126 217 -126Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.96" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 12.97 113.03)" /></mask>
+    <radialGradient id="s1f738-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f738-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f738-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f738-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f738-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f738-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f738-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f738-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f738-blur-11)" /></g>
+  </g>
+</svg>

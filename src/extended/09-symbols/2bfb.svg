@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bfb desc-2bfb">
+  <title id="title-2bfb">Separated symbol (U+2BFB)</title>
+  <desc id="desc-2bfb">Sillymoji separated symbol: separated symbol: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bfb-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M946 -131Q884 -131 832.5 -161.5Q781 -192 750.5 -243.5Q720 -295 720 -357Q720 -420 750.5 -471.5Q781 -523 832.5 -553.5Q884 -584 946 -584Q1009 -584 1060.5 -553.5Q1112 -523 1142.5 -471.5Q1173 -420 1173 -357Q1173 -295 1142.5 -243.5Q1112 -192 1060.5 -161.5Q1009 -131 946 -131ZM277 -131Q215 -131 163.5 -161.5Q112 -192 81.5 -243.5Q51 -295 51 -357Q51 -420 81.5 -471.5Q112 -523 163.5 -553.5Q215 -584 277 -584Q340 -584 391.5 -553.5Q443 -523 473.5 -471.5Q504 -420 504 -357Q504 -295 473.5 -243.5Q443 -192 391.5 -161.5Q340 -131 277 -131ZM277 -194Q323 -194 360 -216Q397 -238 419 -275Q441 -312 441 -357Q441 -403 419 -440Q397 -477 360 -499Q323 -521 277 -521Q232 -521 195 -499Q158 -477 136 -440Q114 -403 114 -357Q114 -312 136 -275Q158 -238 195 -216Q232 -194 277 -194ZM946 -194Q992 -194 1029 -216Q1066 -238 1088 -275Q1110 -312 1110 -357Q1110 -403 1088 -440Q1066 -477 1029 -499Q992 -521 946 -521Q901 -521 864 -499Q827 -477 805 -440Q783 -403 783 -357Q783 -312 805 -275Q827 -238 864 -216Q901 -194 946 -194ZM565 -321Q550 -321 539.5 -331.5Q529 -342 529 -357Q529 -373 539.5 -383.5Q550 -394 565 -394Q581 -394 591.5 -383.5Q602 -373 602 -357Q602 -342 591.5 -331.5Q581 -321 565 -321ZM658 -321Q643 -321 632.5 -331.5Q622 -342 622 -357Q622 -373 632.5 -383.5Q643 -394 658 -394Q674 -394 684.5 -383.5Q695 -373 695 -357Q695 -342 684.5 -331.5Q674 -321 658 -321Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="17.95" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 9.45 95.86)" /></mask>
+    <radialGradient id="s2bfb-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bfb-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bfb-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bfb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bfb-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bfb-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bfb-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bfb-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bfb-blur-11)" /></g>
+  </g>
+</svg>

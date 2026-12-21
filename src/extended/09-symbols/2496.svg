@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2496 desc-2496">
+  <title id="title-2496">Number fifteen full stop (U+2496)</title>
+  <desc id="desc-2496">Sillymoji number fifteen full stop: number fifteen full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2496-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M236 -135V-355Q236 -361 236 -377.5Q236 -394 236.5 -414Q237 -434 238 -450Q225 -433 202 -414L159 -379L96 -456L250 -581H358V-135ZM548 -125Q471 -125 420 -149V-249Q444 -238 477 -229Q510 -220 538 -220Q607 -220 607 -276Q607 -331 534 -331Q516 -331 500 -327.5Q484 -324 472 -320L428 -342L445 -578H699V-478H547L542 -418Q551 -420 565.5 -422Q580 -424 594 -424Q650 -424 689.5 -386.5Q729 -349 729 -280Q729 -205 684 -165Q639 -125 548 -125ZM839 -125Q812 -125 793 -139Q774 -153 774 -184Q774 -216 793 -229Q812 -242 839 -242Q865 -242 883.5 -229Q902 -216 902 -184Q902 -153 883.5 -139Q865 -125 839 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.67" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 2.09 107.8)" /></mask>
+    <radialGradient id="s2496-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2496-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2496-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2496-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2496-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2496-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2496-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2496-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2496-blur-11)" /></g>
+  </g>
+</svg>

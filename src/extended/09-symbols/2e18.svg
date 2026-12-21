@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2e18 desc-2e18">
+  <title id="title-2e18">Inverted interrobang (U+2E18)</title>
+  <desc id="desc-2e18">Sillymoji inverted interrobang: inverted interrobang: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s2e18-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M280 -723Q322 -723 352.5 -701.5Q383 -680 383 -630Q383 -578 352.5 -557Q322 -536 280 -536Q239 -536 209 -557Q179 -578 179 -630Q179 -680 209 -701.5Q239 -723 280 -723ZM407 -139Q415 -143 424.5 -148Q434 -153 443 -158L505 -56Q450 -25 387.5 -6Q325 13 251 13Q140 13 79 -36Q18 -85 18 -165Q18 -223 45 -266Q72 -309 134 -349Q178 -378 194.5 -394.5Q211 -411 211 -434V-459H363ZM249 -291Q245 -285 238.5 -278Q232 -271 223 -262Q196 -235 186 -217Q176 -199 176 -173Q176 -145 192.5 -126.5Q209 -108 237 -102Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 31.31 108.38)" /></mask>
+    <radialGradient id="s2e18-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s2e18-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2e18-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s2e18-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2e18-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2e18-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2e18-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2e18-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2e18-blur-11)" /></g>
+  </g>
+</svg>

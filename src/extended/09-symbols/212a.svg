@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-212a desc-212a">
+  <title id="title-212a">Kelvin sign (U+212A)</title>
+  <desc id="desc-212a">Sillymoji kelvin sign: kelvin sign: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s212a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M687 0H469L328 -273L271 -239V0H77V-714H271V-404Q283 -427 299 -450.5Q315 -474 330 -495L480 -714H691L466 -394Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.76" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 14.52 110)" /></mask>
+    <radialGradient id="s212a-p0-base" gradientUnits="userSpaceOnUse" cx="59.99" cy="49.12" r="68.82" fx="47.98" fy="28.66"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s212a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.29" r="42.78"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s212a-p0-crown" gradientUnits="userSpaceOnUse" cx="51.18" cy="33.31" r="29.76"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s212a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s212a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s212a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s212a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s212a-p0-crown)" /><ellipse cx="47.98" cy="36.1" rx="13.62" ry="6.31" transform="rotate(-24 47.98 36.1)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s212a-blur-11)" /></g>
+  </g>
+</svg>

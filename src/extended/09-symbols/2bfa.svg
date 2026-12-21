@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bfa desc-2bfa">
+  <title id="title-2bfa">United symbol (U+2BFA)</title>
+  <desc id="desc-2bfa">Sillymoji united symbol: united symbol: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bfa-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M777 -131Q715 -131 663.5 -161.5Q612 -192 581.5 -243.5Q551 -295 551 -357Q551 -420 581.5 -471.5Q612 -523 663.5 -553.5Q715 -584 777 -584Q840 -584 891.5 -553.5Q943 -523 973.5 -471.5Q1004 -420 1004 -357Q1004 -295 973.5 -243.5Q943 -192 891.5 -161.5Q840 -131 777 -131ZM277 -131Q215 -131 163.5 -161.5Q112 -192 81.5 -243.5Q51 -295 51 -357Q51 -420 81.5 -471.5Q112 -523 163.5 -553.5Q215 -584 277 -584Q340 -584 391.5 -553.5Q443 -523 473.5 -471.5Q504 -420 504 -357Q504 -295 473.5 -243.5Q443 -192 391.5 -161.5Q340 -131 277 -131ZM277 -194Q323 -194 360 -216Q397 -238 419 -275Q441 -312 441 -357Q441 -403 419 -440Q397 -477 360 -499Q323 -521 277 -521Q232 -521 195 -499Q158 -477 136 -440Q114 -403 114 -357Q114 -312 136 -275Q158 -238 195 -216Q232 -194 277 -194ZM777 -194Q823 -194 860 -216Q897 -238 919 -275Q941 -312 941 -357Q941 -403 919 -440Q897 -477 860 -499Q823 -521 777 -521Q732 -521 695 -499Q658 -477 636 -440Q614 -403 614 -357Q614 -312 636 -275Q658 -238 695 -216Q732 -194 777 -194Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.25" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 8.65 101.51)" /></mask>
+    <radialGradient id="s2bfa-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bfa-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bfa-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bfa-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bfa-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bfa-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bfa-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bfa-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bfa-blur-11)" /></g>
+  </g>
+</svg>

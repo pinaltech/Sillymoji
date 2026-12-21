@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-39-20e3 desc-39-20e3">
+  <title id="title-39-20e3">Keycap: 9 (U+0039 U+20E3)</title>
+  <desc id="desc-39-20e3">Sillymoji keycap: 9: blue keycap tile with a large bold white numeral 9</desc>
+
+  <defs>
+    <clipPath id="s39-20e3-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <radialGradient id="s39-20e3-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s39-20e3-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s39-20e3-tile-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="31.66" r="31.36"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s39-20e3-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s39-20e3-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s39-20e3-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s39-20e3-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <linearGradient id="s39-20e3-tile-bevel" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="68.9"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+    <linearGradient id="s39-20e3-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#2D32A6" stop-opacity="0" /><stop offset="100%" stop-color="#2D32A6" stop-opacity="0.42" /></linearGradient>
+    <mask id="s39-20e3-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M323 -617Q268 -617 236.5 -584Q205 -551 205 -493Q205 -424 236 -389Q267 -354 323 -354Q378 -354 409.5 -390Q441 -426 441 -493Q441 -549 408 -583Q375 -617 323 -617ZM288 -240Q169 -240 105.5 -304Q42 -368 42 -490Q42 -605 117.5 -672.5Q193 -740 323 -740Q458 -740 531.5 -659Q605 -578 605 -420Q605 10 278 10Q223 10 166 1Q142 -3 126.5 -22.5Q111 -42 111 -67V-85Q111 -106 128 -118.5Q145 -131 166 -126Q223 -113 272 -113Q348 -113 391.5 -156Q435 -199 439 -282Q439 -283 438 -283H437Q381 -240 288 -240Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="52.63" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 43.1 87.58)" /></mask>
+    <radialGradient id="s39-20e3-pict-base" gradientUnits="userSpaceOnUse" cx="62.01" cy="55.7" r="38.37" fx="56.05" fy="44.3"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s39-20e3-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="91.48" r="23.85"><stop offset="0%" stop-color="#B0B6FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#B0B6FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#B0B6FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s39-20e3-pict-crown" gradientUnits="userSpaceOnUse" cx="57.64" cy="46.89" r="16.59"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-tile">
+    <g clip-path="url(#s39-20e3-clip-guard)"><g transform="translate(1 2)" filter="url(#s39-20e3-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s39-20e3-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-tile-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-tile-crown)" /><ellipse cx="44.4" cy="34.6" rx="16.66" ry="6.59" transform="rotate(-24 44.4 34.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s39-20e3-blur-11)" /></g>
+  </g>
+  <g id="layer-tile-bevel">
+    <g clip-path="url(#s39-20e3-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 38 C 17 26.52 26.02 17.5 37.5 17.5 L 90.5 17.5 C 101.98 17.5 111 26.52 111 38 L 111 95 C 111 106.48 101.98 115.5 90.5 115.5 L 37.5 115.5 C 26.02 115.5 17 106.48 17 95 Z" fill-rule="evenodd" fill="url(#s39-20e3-tile-bevel)" /><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s39-20e3-tile-lip)" /></g>
+  </g>
+  <g id="layer-pict">
+    <g clip-path="url(#s39-20e3-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s39-20e3-blur-16)" opacity="0.4"><path d="M323 -617Q268 -617 236.5 -584Q205 -551 205 -493Q205 -424 236 -389Q267 -354 323 -354Q378 -354 409.5 -390Q441 -426 441 -493Q441 -549 408 -583Q375 -617 323 -617ZM288 -240Q169 -240 105.5 -304Q42 -368 42 -490Q42 -605 117.5 -672.5Q193 -740 323 -740Q458 -740 531.5 -659Q605 -578 605 -420Q605 10 278 10Q223 10 166 1Q142 -3 126.5 -22.5Q111 -42 111 -67V-85Q111 -106 128 -118.5Q145 -131 166 -126Q223 -113 272 -113Q348 -113 391.5 -156Q435 -199 439 -282Q439 -283 438 -283H437Q381 -240 288 -240Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="61.91" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 43.1 87.58)" /></g></g>
+    <g mask="url(#s39-20e3-pict-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-pict-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-pict-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-pict-crown)" /></g>
+  </g>
+</svg>

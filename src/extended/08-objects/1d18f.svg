@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d18f desc-1d18f">
+  <title id="title-1d18f">Musical symbol piano (U+1D18F)</title>
+  <desc id="desc-1d18f">Sillymoji musical symbol piano: musical symbol piano: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d18f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M-87 -225H-47Q-28 -225 -21 -232Q-14 -239 -7 -257L102 -559Q108 -576 108 -583Q108 -596 97 -596Q82 -596 60 -573Q38 -550 19 -513L3 -483H-25Q13 -565 48 -599.5Q83 -634 127 -634Q153 -634 165.5 -623.5Q178 -613 180 -597Q191 -608 212 -621Q233 -634 262 -634Q307 -634 327.5 -604.5Q348 -575 348 -530Q348 -486 326 -444.5Q304 -403 268.5 -376.5Q233 -350 192 -350Q172 -350 154.5 -358Q137 -366 126 -386L80 -255Q75 -242 75 -234Q75 -225 92 -225H135V-194H-87ZM171 -382Q187 -382 203 -403Q219 -424 233 -454.5Q247 -485 255.5 -516Q264 -547 264 -567Q264 -600 241 -600Q222 -600 204.5 -583Q187 -566 174.5 -538.5Q162 -511 154.5 -480Q147 -449 147 -421Q147 -382 171 -382Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.28" stroke-linejoin="round" transform="matrix(0.23 0 0 0.23 34.34 158.09)" /></mask>
+    <radialGradient id="s1d18f-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d18f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d18f-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d18f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d18f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d18f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18f-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d18f-blur-11)" /></g>
+  </g>
+</svg>

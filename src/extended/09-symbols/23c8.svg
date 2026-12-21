@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23c8 desc-23c8">
+  <title id="title-23c8">Dentistry symbol light up and horizontal with wave (U+23C8)</title>
+  <desc id="desc-23c8">Sillymoji dentistry symbol light up and horizontal with wave: dentistry symbol light up and horizontal with wave: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s23c8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M-10 0V-134H282V-308Q254 -314 233 -317.5Q212 -321 198 -321Q143 -321 20 -225V-382Q63 -419 107 -436.5Q151 -454 205 -454Q218 -454 239 -451.5Q260 -449 282 -444V-714H417V-410Q474 -395 502 -395Q557 -395 679 -493V-334Q634 -297 590.5 -279Q547 -261 496 -261Q469 -261 417 -272V-134H709V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.49" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 17.34 111.67)" /></mask>
+    <radialGradient id="s23c8-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s23c8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23c8-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s23c8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s23c8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23c8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c8-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23c8-blur-11)" /></g>
+  </g>
+</svg>

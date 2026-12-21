@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d184 desc-1d184">
+  <title id="title-1d184">Musical symbol arpeggiato down (U+1D184)</title>
+  <desc id="desc-1d184">Sillymoji musical symbol arpeggiato down: musical symbol arpeggiato down: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d184-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -37Q65 -30 80.5 -27Q96 -24 111 -23Q77 -49 63 -68Q50 -88 50 -104Q50 -125 70 -142Q83 -153 98.5 -165.5Q114 -178 125 -192Q136 -206 136 -219Q136 -237 115 -256Q93 -276 71.5 -296Q50 -316 50 -338Q50 -359 71 -377Q93 -396 114.5 -415Q136 -434 136 -454Q136 -471 113 -491Q90 -511 70 -530.5Q50 -550 50 -572Q50 -600 93 -631Q136 -662 136 -688Q136 -703 124 -715Q117 -721 110.5 -727.5Q104 -734 97 -741L66 -771Q50 -787 50 -806Q50 -827 71 -846Q84 -858 99 -870.5Q114 -883 125 -896Q136 -909 136 -921Q136 -932 134 -941Q132 -950 125 -957Q112 -972 109 -977L119 -987Q122 -987 134 -978.5Q146 -970 160 -956Q174 -942 184.5 -926.5Q195 -911 195 -896Q195 -866 151 -836Q107 -806 107 -790Q107 -771 126 -752Q139 -740 155 -725Q171 -710 183 -694Q195 -678 195 -662Q195 -640 175 -623Q163 -612 147 -600Q131 -588 119 -576.5Q107 -565 107 -555Q107 -537 129 -516Q152 -495 173.5 -473.5Q195 -452 195 -428Q195 -399 151 -369Q107 -339 107 -321Q107 -302 130 -282Q153 -261 174 -240.5Q195 -220 195 -194Q195 -162 152 -135Q109 -108 109 -87Q109 -69 119 -48.5Q129 -28 135 -23Q155 -24 169 -27.5Q183 -31 195 -37L126 146Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.6" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 53.19 101.11)" /></mask>
+    <radialGradient id="s1d184-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d184-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d184-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d184-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d184-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d184-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d184-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d184-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d184-blur-11)" /></g>
+  </g>
+</svg>

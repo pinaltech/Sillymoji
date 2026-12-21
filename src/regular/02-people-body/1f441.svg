@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f441 desc-1f441">
+  <title id="title-1f441">Eye (U+1F441) — Sillymoji v1.0</title>
+  <desc id="desc-1f441">Lineless Sillymoji eye emoji: a single glossy blue eye, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f441-sclera" gradientUnits="userSpaceOnUse" cx="66" cy="68" r="56" fx="40" fy="44">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FAF9FF" />
+      <stop offset="52%" stop-color="#E9EBF6" />
+      <stop offset="86%" stop-color="#C5CCE6" />
+      <stop offset="100%" stop-color="#A7B2DB" />
+    </radialGradient>
+    <clipPath id="s1f441-clip-almond">
+      <path d="M 10 64 C 28 30 100 30 118 64 C 100 98 28 98 10 64 Z" />
+    </clipPath>
+    <radialGradient id="s1f441-iris" gradientUnits="userSpaceOnUse" cx="64" cy="62" r="30" fx="54" fy="50">
+      <stop offset="0%" stop-color="#8CE6FF" />
+      <stop offset="45%" stop-color="#2EA6FF" />
+      <stop offset="80%" stop-color="#2B62F0" />
+      <stop offset="100%" stop-color="#2D32A6" />
+    </radialGradient>
+    <linearGradient id="s1f441-pupil" x1="46%" y1="0%" x2="54%" y2="100%">
+      <stop offset="0%" stop-color="#26111F" />
+      <stop offset="60%" stop-color="#36182B" />
+      <stop offset="100%" stop-color="#582344" />
+    </linearGradient>
+    <linearGradient id="s1f441-catch" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
+    </linearGradient>
+    <linearGradient id="s1f441-lid" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7A2E4E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#7A2E4E" stop-opacity="0" />
+    </linearGradient>
+    <filter id="s1f441-blur-1_6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 10 64 C 28 30 100 30 118 64 C 100 98 28 98 10 64 Z" fill="url(#s1f441-sclera)" />
+    <g clip-path="url(#s1f441-clip-almond)"><ellipse cx="64" cy="62" rx="60" ry="14" fill="url(#s1f441-lid)" /><circle cx="64" cy="64" r="28" fill="url(#s1f441-iris)" /><circle cx="64" cy="64" r="12.5" fill="url(#s1f441-pupil)" /><ellipse cx="53" cy="52" rx="6.4" ry="7.6" transform="rotate(-22 53 52)" fill="url(#s1f441-catch)" /><circle cx="73" cy="76" r="3.4" fill="#FFFDF8" fill-opacity="0.9" /><ellipse cx="20" cy="66" rx="9" ry="6" fill="#FF8DA8" fill-opacity="0.45" filter="url(#s1f441-blur-1_6)" /><path d="M 10 64 C 28 30 100 30 118 64 C 100 98 28 98 10 64 Z" fill="none" stroke="#A7B2DB" stroke-opacity="0.34" stroke-width="2.4" stroke-linejoin="round" /></g>
+  </g>
+</svg>

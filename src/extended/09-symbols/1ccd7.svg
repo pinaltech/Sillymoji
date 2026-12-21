@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccd7 desc-1ccd7">
+  <title id="title-1ccd7">Outlined latin capital letter b (U+1CCD7)</title>
+  <desc id="desc-1ccd7">Sillymoji outlined latin capital letter b: outlined latin capital letter b: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccd7-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M243 -310V-134Q243 -125 252 -123Q273 -119 303 -119Q374 -119 407 -145.5Q440 -172 440 -227Q440 -319 290 -319H251Q243 -319 243 -310ZM243 -596V-449Q243 -441 251 -441H276Q422 -441 422 -528Q422 -611 300 -611Q271 -611 251 -607Q243 -605 243 -596ZM132 2Q108 0 92 -19Q76 -38 76 -62V-668Q76 -693 92.5 -711.5Q109 -730 133 -732Q211 -740 286 -740Q576 -740 576 -553Q576 -490 535.5 -446Q495 -402 427 -390Q426 -390 426 -388Q426 -387 428 -387Q507 -376 553.5 -327Q600 -278 600 -210Q600 -99 526.5 -44.5Q453 10 296 10Q217 10 132 2Z" fill="none" stroke="#FFFFFF" stroke-width="65.62" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 27.95 102.93)" /></mask>
+    <radialGradient id="s1ccd7-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccd7-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccd7-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccd7-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccd7-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccd7-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccd7-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccd7-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccd7-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-210a desc-210a">
+  <title id="title-210a">Script small g (U+210A)</title>
+  <desc id="desc-210a">Sillymoji script small g: script small g: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s210a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M9 389Q-24 389 -45 372Q-66 355 -75.5 333Q-85 311 -85 295Q-85 262 -58.5 228Q-32 194 9.5 161.5Q51 129 98.5 100.5Q146 72 189.5 50.5Q233 29 261 16L295 -55Q287 -46 269 -30.5Q251 -15 225.5 -3Q200 9 170 9Q134 9 115.5 -11.5Q97 -32 90 -60Q83 -88 83 -110Q83 -137 93.5 -165Q104 -193 117 -209L52 -145L39 -158Q74 -196 103.5 -230Q133 -264 162 -298Q197 -339 244 -368Q291 -397 349 -397Q390 -397 409.5 -380.5Q429 -364 429 -324L475 -388H593L387 -28Q426 -51 459 -80Q492 -109 515 -135.5Q538 -162 548 -175H568Q563 -163 537.5 -131.5Q512 -100 470 -63.5Q428 -27 374 1L296 148Q278 187 248.5 229Q219 271 181.5 307.5Q144 344 100 366.5Q56 389 9 389ZM181 -11Q214 -11 247 -38.5Q280 -66 309.5 -108Q339 -150 360 -194Q377 -228 392.5 -265Q408 -302 408 -334Q408 -374 374 -374Q353 -374 329 -352.5Q305 -331 280.5 -296.5Q256 -262 233.5 -222Q211 -182 193.5 -143Q176 -104 165.5 -74.5Q155 -45 155 -32Q155 -19 164 -15Q173 -11 181 -11ZM8 371Q42 371 68.5 348.5Q95 326 119.5 286.5Q144 247 169 198L248 44Q241 47 217.5 60Q194 73 161 93Q128 113 93 138.5Q58 164 27.5 193.5Q-3 223 -22 255Q-41 287 -41 320Q-41 351 -25.5 361Q-10 371 8 371Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.67" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 34.27 64.47)" /></mask>
+    <radialGradient id="s210a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s210a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s210a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s210a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s210a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s210a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s210a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s210a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s210a-blur-11)" /></g>
+  </g>
+</svg>

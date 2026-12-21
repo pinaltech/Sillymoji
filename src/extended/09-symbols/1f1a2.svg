@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f1a2 desc-1f1a2">
+  <title id="title-1f1a2">Squared twenty-two point two (U+1F1A2)</title>
+  <desc id="desc-1f1a2">Sillymoji squared twenty-two point two: squared twenty-two point two: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f1a2-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M100 43V-757H900V43ZM210 -67H790V-647H210ZM614 -208V-250L663 -331Q686 -369 690.5 -388Q695 -407 695 -424Q695 -456 673 -456Q658 -456 642 -437L614 -475Q644 -516 680 -516Q712 -516 732 -493.5Q752 -471 752 -434Q752 -404 743 -378Q734 -352 714 -314L688 -264H751V-208ZM248 -208V-250L296 -331Q319 -369 324 -388Q329 -407 329 -424Q329 -439 322.5 -447.5Q316 -456 306 -456Q293 -456 275 -437L248 -475Q276 -516 314 -516Q346 -516 366 -493.5Q386 -471 386 -434Q386 -404 376.5 -378Q367 -352 347 -314L321 -264H385V-208ZM399 -208V-250L448 -331Q471 -369 475.5 -388Q480 -407 480 -424Q480 -456 458 -456Q443 -456 427 -437L399 -475Q429 -516 465 -516Q497 -516 517 -493.5Q537 -471 537 -434Q537 -404 528 -378Q519 -352 499 -314L473 -264H536V-208ZM576 -207Q549 -207 549 -242Q549 -277 576 -277Q603 -277 603 -242Q603 -207 576 -207Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.6" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 1.5 108.62)" /></mask>
+    <radialGradient id="s1f1a2-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f1a2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f1a2-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f1a2-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f1a2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f1a2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1a2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1a2-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f1a2-blur-11)" /></g>
+  </g>
+</svg>

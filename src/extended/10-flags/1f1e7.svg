@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f1e7 desc-1f1e7">
+  <title id="title-1f1e7">Regional indicator symbol letter b (U+1F1E7)</title>
+  <desc id="desc-1f1e7">Sillymoji regional indicator symbol letter b: regional indicator symbol letter b: a glossy blue rounded tile with a bold pearl capital B</desc>
+
+  <defs>
+    <clipPath id="s1f1e7-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1f1e7-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f1e7-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f1e7-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.55" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f1e7-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s1f1e7-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M243 -310V-134Q243 -125 252 -123Q273 -119 303 -119Q374 -119 407 -145.5Q440 -172 440 -227Q440 -319 290 -319H251Q243 -319 243 -310ZM243 -596V-449Q243 -441 251 -441H276Q422 -441 422 -528Q422 -611 300 -611Q271 -611 251 -607Q243 -605 243 -596ZM132 2Q108 0 92 -19Q76 -38 76 -62V-668Q76 -693 92.5 -711.5Q109 -730 133 -732Q211 -740 286 -740Q576 -740 576 -553Q576 -490 535.5 -446Q495 -402 427 -390Q426 -390 426 -388Q426 -387 428 -387Q507 -376 553.5 -327Q600 -278 600 -210Q600 -99 526.5 -44.5Q453 10 296 10Q217 10 132 2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="25.26" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 34.57 95.78)" /></mask>
+    <linearGradient id="s1f1e7-p1-base" gradientUnits="userSpaceOnUse" x1="30" y1="28" x2="98" y2="100"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s1f1e7-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="102.16" r="33.12"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f1e7-p1-crown" gradientUnits="userSpaceOnUse" cx="53.12" cy="40.24" r="23.04"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f1e7-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f1e7-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1f1e7-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1e7-p1-crown)" /></g>
+  </g>
+</svg>

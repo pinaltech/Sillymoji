@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f53a desc-1f53a">
+  <title id="title-1f53a">Red triangle pointed up (U+1F53A)</title>
+  <desc id="desc-1f53a">Sillymoji red triangle pointed up: glossy red upward triangle with rounded corners</desc>
+
+  <defs>
+    <clipPath id="s1f53a-tri-mask"><path d="M 53.58 30.23 C 59.42 20.02 68.58 20.02 74.42 30.23 L 109.74 92.05 C 115.49 102.1 110.9 110 99.32 110 L 28.68 110 C 17.1 110 12.51 102.1 18.26 92.05 Z" /></clipPath>
+    <radialGradient id="s1f53a-tri-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="45.32" r="82.88" fx="41.6" fy="23.76"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f53a-tri-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.94" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f53a-tri-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="28.66" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f53a-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s1f53a-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f53a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-tri">
+    <g clip-path="url(#s1f53a-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f53a-blur-16)" opacity="0.28"><path d="M 53.58 30.23 C 59.42 20.02 68.58 20.02 74.42 30.23 L 109.74 92.05 C 115.49 102.1 110.9 110 99.32 110 L 28.68 110 C 17.1 110 12.51 102.1 18.26 92.05 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s1f53a-tri-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f53a-tri-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f53a-tri-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f53a-tri-crown)" /><ellipse cx="41.6" cy="31.6" rx="19.04" ry="6.59" transform="rotate(-24 41.6 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f53a-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f672 desc-1f672">
+  <title id="title-1f672">Ligature open et ornament (U+1F672)</title>
+  <desc id="desc-1f672">Sillymoji ligature open et ornament: ligature open et ornament: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f672-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M268 10Q155 10 100 -45.5Q45 -101 45 -188Q45 -265 87.5 -312.5Q130 -360 215 -372V-376Q154 -389 118 -429.5Q82 -470 82 -537Q82 -618 140.5 -671Q199 -724 317 -724Q385 -724 437.5 -703.5Q490 -683 526 -655L482 -595Q445 -619 407 -634.5Q369 -650 316 -650Q250 -650 211 -618.5Q172 -587 172 -531Q172 -475 214 -440.5Q256 -406 336 -406H680V-331H558V0H474V-72Q430 -35 384.5 -12.5Q339 10 268 10ZM269 -64Q333 -64 381 -87.5Q429 -111 474 -153V-331H337Q243 -331 190 -298Q137 -265 137 -190Q137 -132 169.5 -98Q202 -64 269 -64Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.81" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 14.61 112.64)" /></mask>
+    <radialGradient id="s1f672-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f672-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f672-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f672-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f672-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f672-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f672-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f672-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f672-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f753 desc-1f753">
+  <title id="title-1f753">Alchemical symbol for lodestone (U+1F753)</title>
+  <desc id="desc-1f753">Sillymoji alchemical symbol for lodestone: alchemical symbol for lodestone: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f753-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M233 7Q184 7 143 -17Q102 -41 78 -81.5Q54 -122 54 -171Q54 -218 75.5 -256.5Q97 -295 133.5 -320Q170 -345 216 -349L387 -714H505L676 -349Q722 -345 758.5 -320.5Q795 -296 816.5 -257Q838 -218 838 -171Q838 -122 814 -81.5Q790 -41 750 -17Q710 7 660 7Q611 7 570.5 -17Q530 -41 505.5 -81.5Q481 -122 481 -171Q481 -211 496.5 -244.5Q512 -278 539 -302L446 -503L354 -302Q381 -278 396.5 -244.5Q412 -211 412 -171Q412 -122 388 -81.5Q364 -41 323.5 -17Q283 7 233 7ZM233 -125Q253 -125 266 -138.5Q279 -152 279 -171Q279 -191 266 -204.5Q253 -218 233 -218Q214 -218 200 -204.5Q186 -191 186 -171Q186 -152 200 -138.5Q214 -125 233 -125ZM660 -125Q680 -125 693.5 -138.5Q707 -152 707 -171Q707 -191 693.5 -204.5Q680 -218 660 -218Q641 -218 627 -204.5Q613 -191 613 -171Q613 -152 627 -138.5Q641 -125 660 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.98" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.11 109.09)" /></mask>
+    <radialGradient id="s1f753-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f753-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f753-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f753-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f753-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f753-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f753-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f753-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f753-blur-11)" /></g>
+  </g>
+</svg>

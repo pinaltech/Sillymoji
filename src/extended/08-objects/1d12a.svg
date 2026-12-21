@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d12a desc-1d12a">
+  <title id="title-1d12a">Musical symbol double sharp (U+1D12A)</title>
+  <desc id="desc-1d12a">Sillymoji musical symbol double sharp: musical symbol double sharp: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d12a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -86H105Q119 -86 127.5 -100Q136 -114 136 -131Q136 -147 126.5 -161.5Q117 -176 111 -176H50V-262H136V-209Q136 -195 149 -185.5Q162 -176 181 -176Q196 -176 210 -185Q224 -194 224 -207V-262H310V-176H259Q246 -176 235 -160.5Q224 -145 224 -131Q224 -114 233.5 -100Q243 -86 259 -86H310V0H224V-45Q224 -64 211.5 -75Q199 -86 181 -86Q162 -86 149 -75Q136 -64 136 -47V0H50Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.14" stroke-linejoin="round" transform="matrix(0.38 0 0 0.38 -4.7 114)" /></mask>
+    <radialGradient id="s1d12a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d12a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d12a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d12a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d12a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d12a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d12a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d12a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d12a-blur-11)" /></g>
+  </g>
+</svg>

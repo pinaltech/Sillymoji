@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f713 desc-1f713">
+  <title id="title-1f713">Alchemical symbol for cinnabar (U+1F713)</title>
+  <desc id="desc-1f713">Sillymoji alchemical symbol for cinnabar: alchemical symbol for cinnabar: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f713-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M259 10Q132 10 54 -39V-180Q146 -113 254 -113Q382 -113 394 -207H25V-317H338Q298 -334 233 -334H145V-441L188 -487H25V-597H291L326 -634H74V-763H516V-658L458 -597H788L823 -634H571V-763H1012V-658L955 -597H1117V-487H851L817 -452Q974 -431 1019 -317H1117V-207H1033Q1026 -105 952.5 -47.5Q879 10 756 10Q631 10 551 -39V-180Q643 -113 751 -113Q879 -113 891 -207H537Q530 -105 456 -47.5Q382 10 259 10ZM522 -317H835Q795 -334 730 -334H642V-441L685 -487H354L320 -452Q477 -431 522 -317Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.29" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 11.71 98.48)" /></mask>
+    <radialGradient id="s1f713-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f713-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f713-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f713-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f713-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f713-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f713-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f713-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f713-blur-11)" /></g>
+  </g>
+</svg>

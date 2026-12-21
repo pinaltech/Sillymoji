@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f548 desc-1f548">
+  <title id="title-1f548">Celtic cross (U+1F548)</title>
+  <desc id="desc-1f548">Sillymoji celtic cross: celtic cross: a gold cross with a ring around the crossing</desc>
+
+  <defs>
+    <mask id="s1f548-p0-mask" maskUnits="userSpaceOnUse" x="0" y="-3" width="128" height="134"><path d="M 64 8 L 64 120" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 22 44 L 106 44" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="44" r="26" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1f548-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="44.8" r="88.8" fx="44" fy="18.4"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f548-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="127.6" r="55.2"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f548-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="24.4" r="38.4"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f548-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="fit" transform="matrix(0.92 0 0 0.92 5.08 5.08)">
+  <g id="layer-p0">
+    <g mask="url(#s1f548-p0-mask)"><rect x="0" y="-3" width="128" height="134" fill="url(#s1f548-p0-base)" /><rect x="0" y="-3" width="128" height="134" fill="url(#s1f548-p0-bounce)" /><rect x="0" y="-3" width="128" height="134" fill="url(#s1f548-p0-crown)" /><ellipse cx="44" cy="28" rx="17" ry="7.8" transform="rotate(-24 44 28)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f548-blur-11)" /></g>
+  </g>
+  </g>
+</svg>

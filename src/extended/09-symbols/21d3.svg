@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-21d3 desc-21d3">
+  <title id="title-21d3">Downwards double arrow (U+21D3)</title>
+  <desc id="desc-21d3">Sillymoji downwards double arrow: downwards double arrow: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s21d3-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M694 -166V-108Q633 -55 558 15Q483 85 395 176H369Q281 85 206.5 15Q132 -55 70 -108V-166Q161 -119 253 -56V-734H324V-4Q355 20 382 43Q409 20 440 -4V-734H511V-56Q603 -119 694 -166Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14.56" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 22.02 94.66)" /></mask>
+    <radialGradient id="s21d3-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s21d3-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s21d3-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s21d3-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s21d3-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s21d3-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21d3-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21d3-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s21d3-blur-11)" /></g>
+  </g>
+</svg>

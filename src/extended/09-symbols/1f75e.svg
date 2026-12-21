@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f75e desc-1f75e">
+  <title id="title-1f75e">Alchemical symbol for sublimation (U+1F75E)</title>
+  <desc id="desc-1f75e">Sillymoji alchemical symbol for sublimation: alchemical symbol for sublimation: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f75e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M98 -415 143 -655H274L264 -600H359Q367 -662 413 -703.5Q459 -745 528 -745Q574 -745 610 -725.5Q646 -706 668.5 -673.5Q691 -641 696 -600H822L833 -655H964L918 -415H787L797 -470H600L553 -521Q558 -537 560.5 -548.5Q563 -560 563 -567Q563 -588 554 -601.5Q545 -615 528 -615Q512 -615 503.5 -601.5Q495 -588 495 -567Q495 -553 504 -521L457 -470H239L229 -415ZM48 -161 95 -400H225L215 -346H774L785 -400H915L869 -161H737L749 -215H190L180 -161Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.82" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 8.76 113.45)" /></mask>
+    <radialGradient id="s1f75e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f75e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f75e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f75e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f75e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f75e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f75e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f75e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f75e-blur-11)" /></g>
+  </g>
+</svg>

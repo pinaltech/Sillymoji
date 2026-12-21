@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-238b desc-238b">
+  <title id="title-238b">Broken circle with northwest arrow (U+238B)</title>
+  <desc id="desc-238b">Sillymoji broken circle with northwest arrow: broken circle with northwest arrow: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s238b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M439 -198 195 -447 112 -364 44 -699 371 -624 291 -542 535 -293ZM393 -5Q290 -5 214 -51.5Q138 -98 97 -179Q56 -260 56 -363H190Q190 -301 217 -250.5Q244 -200 290.5 -170Q337 -140 393 -140Q449 -140 495 -167Q541 -194 568 -240Q595 -286 595 -342Q595 -442 533 -493.5Q471 -545 372 -545V-680Q448 -680 513 -655.5Q578 -631 627 -586Q676 -541 703 -479Q730 -417 730 -342Q730 -272 703.5 -211Q677 -150 630 -103.5Q583 -57 522.5 -31Q462 -5 393 -5ZM159 -510 230 -581 139 -604Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.12" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 10.47 112.69)" /></mask>
+    <radialGradient id="s238b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s238b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s238b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s238b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s238b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s238b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s238b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s238b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s238b-blur-11)" /></g>
+  </g>
+</svg>

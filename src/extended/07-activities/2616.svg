@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2616 desc-2616">
+  <title id="title-2616">White shogi piece (U+2616)</title>
+  <desc id="desc-2616">Sillymoji white shogi piece: white shogi piece: a pale boxwood pentagonal shogi piece with a soft engraved inner outline</desc>
+
+  <defs>
+    <clipPath id="s2616-p0-mask"><path d="M 60.4 10.16 C 62.42 8.95 65.58 8.95 67.6 10.16 L 91.13 24.28 C 92.74 25.24 94.2 27.46 94.46 29.31 L 104.89 104.03 C 105.51 108.49 102.46 112 97.96 112 L 30.04 112 C 25.54 112 22.49 108.49 23.11 104.03 L 33.54 29.31 C 33.8 27.46 35.26 25.24 36.87 24.28 Z" /></clipPath>
+    <radialGradient id="s2616-p0-base" gradientUnits="userSpaceOnUse" cx="59.8" cy="43.36" r="76.96" fx="47.2" fy="20.48"><stop offset="0%" stop-color="#FFF3C9" /><stop offset="26%" stop-color="#F7DC96" /><stop offset="58%" stop-color="#EBC577" /><stop offset="86%" stop-color="#E2B25E" /><stop offset="100%" stop-color="#B47D38" /></radialGradient>
+    <radialGradient id="s2616-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.12" r="47.84"><stop offset="0%" stop-color="#FF9E7A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF9E7A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF9E7A" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2616-p0-crown" gradientUnits="userSpaceOnUse" cx="50.56" cy="25.68" r="33.28"><stop offset="0%" stop-color="#FFFAE7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF3C9" stop-opacity="0" /></radialGradient>
+    <filter id="s2616-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s2616-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2616-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2616-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2616-p0-crown)" /><ellipse cx="47.2" cy="28.8" rx="14.28" ry="6.92" transform="rotate(-24 47.2 28.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2616-blur-11)" /><path d="M 60.4 10.16 C 62.42 8.95 65.58 8.95 67.6 10.16 L 91.13 24.28 C 92.74 25.24 94.2 27.46 94.46 29.31 L 104.89 104.03 C 105.51 108.49 102.46 112 97.96 112 L 30.04 112 C 25.54 112 22.49 108.49 23.11 104.03 L 33.54 29.31 C 33.8 27.46 35.26 25.24 36.87 24.28 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-i2">
+    <path d="M 61.94 27.23 C 63.09 26.54 64.91 26.54 66.06 27.23 L 82.35 37.01 C 83.27 37.56 84.11 38.84 84.25 39.91 L 91.4 93.47 C 91.73 96.01 89.99 98 87.43 98 L 40.57 98 C 38.01 98 36.27 96.01 36.6 93.47 L 43.75 39.91 C 43.89 38.84 44.73 37.56 45.65 37.01 Z" fill="none" stroke="#A8702E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+  </g>
+</svg>

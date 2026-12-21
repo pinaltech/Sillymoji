@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-33f5 desc-33f5">
+  <title id="title-33f5">Ideographic telegraph symbol for day twenty-two (U+33F5)</title>
+  <desc id="desc-33f5">Sillymoji ideographic telegraph symbol for day twenty-two: ideographic telegraph symbol for day twenty-two: a satin orange glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s33f5-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s33f5-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s33f5-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s33f5-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.55" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s33f5-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s33f5-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M327 -122V-20H595V-169H542C525 -169 499 -165 479 -161C537 -278 597 -411 597 -530C597 -674 550 -764 462 -764C389 -764 354 -716 316 -645L380 -547C395 -580 415 -624 443 -624C473 -624 483 -589 483 -526C483 -411 420 -293 327 -122ZM26 -122V-20H303V-169H241C224 -169 198 -165 178 -161C236 -278 297 -411 297 -530C297 -674 249 -764 161 -764C88 -764 53 -716 15 -645L79 -547C94 -580 114 -624 142 -624C172 -624 183 -589 183 -526C183 -411 119 -293 26 -122ZM760 -194V-342H850V-194ZM968 -750H648V-9H760V-59H850V-9H968ZM760 -475V-616H850V-475Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.11" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 23.77 95.63)" /></mask>
+    <linearGradient id="s33f5-p1-base" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="114" y2="114"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s33f5-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s33f5-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s33f5-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s33f5-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s33f5-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s33f5-p1-crown)" /></g>
+  </g>
+</svg>

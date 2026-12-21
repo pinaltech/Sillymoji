@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f74b desc-1f74b">
+  <title id="title-1f74b">Alchemical symbol for powder (U+1F74B)</title>
+  <desc id="desc-1f74b">Sillymoji alchemical symbol for powder: alchemical symbol for powder: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f74b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M229 10Q173 10 126.5 -17.5Q80 -45 52.5 -91.5Q25 -138 25 -193Q25 -258 62 -310Q99 -362 160 -384V-414H53V-505H160V-530H53V-622H160V-646H53V-738H160V-812H298V-738H405V-646H298V-622H405V-530H298V-505H405V-414H298V-384Q359 -362 396 -310Q433 -258 433 -193Q433 -138 405.5 -91.5Q378 -45 331.5 -17.5Q285 10 229 10ZM229 -116Q261 -116 284 -139Q307 -162 307 -193Q307 -224 283.5 -247.5Q260 -271 229 -271Q198 -271 174.5 -248Q151 -225 151 -193Q151 -161 174 -138.5Q197 -116 229 -116Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.51" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 36.14 112.78)" /></mask>
+    <radialGradient id="s1f74b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f74b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f74b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f74b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f74b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f74b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f74b-blur-11)" /></g>
+  </g>
+</svg>

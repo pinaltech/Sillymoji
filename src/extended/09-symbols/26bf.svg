@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26bf desc-26bf">
+  <title id="title-26bf">Squared key (U+26BF)</title>
+  <desc id="desc-26bf">Sillymoji squared key: squared key: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s26bf-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 0V-719H770V0ZM91 -40H730V-679H91ZM376 -79V-392Q319 -401 283.5 -436.5Q248 -472 248 -516Q248 -551 270 -580Q292 -609 329 -626Q366 -643 411 -643Q457 -643 493.5 -625.5Q530 -608 552 -579.5Q574 -551 574 -516Q574 -471 538 -436Q502 -401 446 -392V-206H535V-131H446V-79ZM411 -448Q446 -448 471.5 -468Q497 -488 497 -516Q497 -545 471.5 -564.5Q446 -584 411 -584Q376 -584 350.5 -564.5Q325 -545 325 -516Q325 -488 350.5 -468Q376 -448 411 -448Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.63" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 6.91 114)" /></mask>
+    <radialGradient id="s26bf-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26bf-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26bf-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s26bf-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26bf-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26bf-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26bf-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26bf-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26bf-blur-11)" /></g>
+  </g>
+</svg>

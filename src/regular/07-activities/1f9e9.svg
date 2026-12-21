@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9e9 desc-1f9e9">
+  <title id="title-1f9e9">Puzzle piece (U+1F9E9)</title>
+  <desc id="desc-1f9e9">Sillymoji puzzle piece: puzzle piece: a teal jigsaw piece with round knobs sticking out of the top and right sides and matching round dents on the left and bottom</desc>
+
+  <defs>
+    <clipPath id="s1f9e9-p0-mask"><path d="M 34 36 L 50.52 36.01 L 48.93 33.02 L 48.11 29.74 L 48.1 26.36 L 48.9 23.07 L 50.46 20.07 L 52.7 17.54 L 55.48 15.61 L 58.64 14.41 L 62 14 L 65.36 14.41 L 68.52 15.61 L 71.3 17.54 L 73.54 20.07 L 75.1 23.07 L 75.9 26.36 L 75.89 29.74 L 75.07 33.02 L 73.48 36.01 L 90 36 L 90 36 L 92.59 36.34 L 95 37.34 L 97.07 38.93 L 98.66 41 L 99.66 43.41 L 100 46 L 99.99 61.35 L 102.95 60.34 L 106.06 60 L 109.17 60.36 L 112.11 61.41 L 114.76 63.08 L 116.96 65.29 L 118.62 67.94 L 119.65 70.89 L 120 74 L 119.65 77.11 L 118.62 80.06 L 116.96 82.71 L 114.76 84.92 L 112.11 86.59 L 109.17 87.64 L 106.06 88 L 102.95 87.66 L 99.99 86.65 L 100 102 L 99.66 104.59 L 98.66 107 L 97.07 109.07 L 95 110.66 L 92.59 111.66 L 90 112 L 75 112 L 74.8 109.74 L 74.22 107.55 L 73.26 105.5 L 71.96 103.64 L 70.36 102.04 L 68.5 100.74 L 66.45 99.78 L 64.26 99.2 L 62 99 L 59.74 99.2 L 57.55 99.78 L 55.5 100.74 L 53.64 102.04 L 52.04 103.64 L 50.74 105.5 L 49.78 107.55 L 49.2 109.74 L 49 112 L 34 112 L 31.41 111.66 L 29 110.66 L 26.93 109.07 L 25.34 107 L 24.34 104.59 L 24 102 L 24 87 L 26.26 86.8 L 28.45 86.22 L 30.5 85.26 L 32.36 83.96 L 33.96 82.36 L 35.26 80.5 L 36.22 78.45 L 36.8 76.26 L 37 74 L 36.8 71.74 L 36.22 69.55 L 35.26 67.5 L 33.96 65.64 L 32.36 64.04 L 30.5 62.74 L 28.45 61.78 L 26.26 61.2 L 24 61 L 24 46 L 24.34 43.41 L 25.34 41 L 26.93 38.93 L 29 37.34 L 31.41 36.34 L 34 36 Z" /></clipPath>
+    <radialGradient id="s1f9e9-p0-base" gradientUnits="userSpaceOnUse" cx="67.2" cy="47.32" r="72.52" fx="52.8" fy="25.76"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f9e9-p0-bounce" gradientUnits="userSpaceOnUse" cx="72" cy="114.94" r="45.08"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f9e9-p0-crown" gradientUnits="userSpaceOnUse" cx="56.64" cy="30.66" r="31.36"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.7" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f9e9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f9e9-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f9e9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-crown)" /><ellipse cx="52.8" cy="33.6" rx="16.32" ry="6.59" transform="rotate(-24 52.8 33.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f9e9-blur-11)" /></g>
+  </g>
+  <g id="layer-hl2">
+    <g filter="url(#s1f9e9-blur-09)" opacity="0.7"><path d="M 34 48 H 46" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </g>
+</svg>

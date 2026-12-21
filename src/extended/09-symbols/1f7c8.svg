@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f7c8 desc-1f7c8">
+  <title id="title-1f7c8">Reverse light four pointed pinwheel star (U+1F7C8)</title>
+  <desc id="desc-1f7c8">Sillymoji reverse light four pointed pinwheel star: reverse light four pointed pinwheel star: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f7c8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M423 33 372 -289 51 -340V-345L372 -395L423 -718H431L482 -395L802 -345V-340L482 -289L431 33ZM426 -30V-341L466 -305L742 -341H426L464 -387L426 -661V-341L386 -380L112 -341H426L389 -298Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.39" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 9.48 107.78)" /></mask>
+    <radialGradient id="s1f7c8-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f7c8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f7c8-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f7c8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f7c8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7c8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7c8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7c8-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f7c8-blur-11)" /></g>
+  </g>
+</svg>

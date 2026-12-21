@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-337b desc-337b">
+  <title id="title-337b">Square era name heisei (U+337B)</title>
+  <desc id="desc-337b">Sillymoji square era name heisei: square era name heisei: a satin brown glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s337b-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s337b-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s337b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s337b-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.55" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s337b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s337b-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M353 -625C344 -558 325 -464 307 -401V-666H455V-793H49V-666H194V-457C185 -509 171 -568 156 -617L65 -600C85 -524 102 -425 105 -366L194 -386V-342H27V-209H194V95H307V-209H460V-342H307V-390L393 -370C415 -429 439 -521 462 -603ZM858 -510C850 -466 839 -424 828 -383C825 -439 823 -499 822 -561H961V-676H889L959 -706C950 -738 925 -786 901 -822L822 -790C843 -755 864 -708 873 -676H820V-837H712L715 -676H484V-417C484 -283 478 -94 401 37C427 47 474 74 494 91C532 25 555 -59 569 -144C579 -115 585 -76 587 -45C608 -45 627 -47 641 -51C661 -56 672 -65 687 -85C705 -111 708 -212 712 -436C712 -449 713 -476 713 -476H588V-561H718C723 -413 731 -274 746 -163C710 -91 670 -30 627 15C653 29 688 57 706 74C730 48 754 18 776 -16C789 24 805 53 824 66C890 120 968 84 985 -102C961 -118 924 -149 904 -171C901 -82 892 -25 882 -31C868 -39 856 -80 847 -144C893 -240 932 -352 959 -470ZM587 -366H617C614 -227 612 -178 605 -165C600 -155 595 -152 587 -152L570 -153C582 -226 586 -300 587 -366Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.14" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 22.8 93.19)" /></mask>
+    <linearGradient id="s337b-p1-base" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="114" y2="114"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s337b-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s337b-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s337b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s337b-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s337b-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337b-p1-crown)" /></g>
+  </g>
+</svg>

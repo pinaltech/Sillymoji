@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26a0 desc-26a0">
+  <title id="title-26a0">Warning (U+26A0)</title>
+  <desc id="desc-26a0">Sillymoji warning: rounded yellow warning triangle with a bold plum exclamation mark</desc>
+
+  <defs>
+    <clipPath id="s26a0-sign-mask"><path d="M 53.6 30.06 C 59.42 19.95 68.58 19.95 74.4 30.06 L 110.64 93.01 C 116.44 103.09 111.87 111 100.24 111 L 27.76 111 C 16.13 111 11.56 103.09 17.36 93.01 Z" /></clipPath>
+    <radialGradient id="s26a0-sign-base" gradientUnits="userSpaceOnUse" cx="58.3" cy="45.66" r="84.36" fx="41.2" fy="23.88"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s26a0-sign-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.97" r="52.44"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26a0-sign-crown" gradientUnits="userSpaceOnUse" cx="45.76" cy="28.83" r="36.48"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <clipPath id="s26a0-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s26a0-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s26a0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s26a0-mark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 52 L 64 78" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 64 94 L 64.01 94" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <linearGradient id="s26a0-mark-base" gradientUnits="userSpaceOnUse" x1="58.5" y1="47" x2="69.51" y2="99.5"><stop offset="0%" stop-color="#6B5066" /><stop offset="45%" stop-color="#43283D" /><stop offset="100%" stop-color="#3B1A2E" /></linearGradient>
+    <radialGradient id="s26a0-mark-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="101.08" r="24.15"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26a0-mark-crown" gradientUnits="userSpaceOnUse" cx="62.24" cy="55.92" r="16.8"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.15" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-sign">
+    <g clip-path="url(#s26a0-clip-guard)"><g transform="translate(1 2)" filter="url(#s26a0-blur-16)" opacity="0.28"><path d="M 53.6 30.06 C 59.42 19.95 68.58 19.95 74.4 30.06 L 110.64 93.01 C 116.44 103.09 111.87 111 100.24 111 L 27.76 111 C 16.13 111 11.56 103.09 17.36 93.01 Z" fill="#E8782A" stroke="#E8782A" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s26a0-sign-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-sign-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-sign-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-sign-crown)" /><ellipse cx="41.2" cy="31.8" rx="19.38" ry="6.65" transform="rotate(-24 41.2 31.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26a0-blur-11)" /></g>
+  </g>
+  <g id="layer-mark">
+    <g mask="url(#s26a0-mark-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-mark-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-mark-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a0-mark-crown)" /></g>
+  </g>
+</svg>

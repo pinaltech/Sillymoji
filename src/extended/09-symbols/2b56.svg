@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2b56 desc-2b56">
+  <title id="title-2b56">Heavy oval with oval inside (U+2B56)</title>
+  <desc id="desc-2b56">Sillymoji heavy oval with oval inside: heavy oval with oval inside: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2b56-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M439 -129Q323 -129 235.5 -157.5Q148 -186 99.5 -238.5Q51 -291 51 -362Q51 -434 99 -486.5Q147 -539 234.5 -567.5Q322 -596 439 -596Q555 -596 642.5 -567.5Q730 -539 778.5 -487Q827 -435 827 -362Q827 -291 779 -238.5Q731 -186 643.5 -157.5Q556 -129 439 -129ZM439 -190Q529 -190 599.5 -210.5Q670 -231 710.5 -270Q751 -309 751 -362Q751 -417 712.5 -455.5Q674 -494 604 -514Q534 -534 439 -534Q295 -534 211 -488.5Q127 -443 127 -362Q127 -310 167.5 -271.5Q208 -233 278.5 -211.5Q349 -190 439 -190ZM439 -237Q321 -237 255 -271Q189 -305 189 -362Q189 -421 255 -454Q321 -487 439 -487Q559 -487 624 -454Q689 -421 689 -362Q689 -303 623 -270Q557 -237 439 -237ZM439 -281Q486 -281 533 -288Q580 -295 611 -313Q642 -331 642 -362Q642 -387 623 -402.5Q604 -418 573.5 -427Q543 -436 507.5 -439.5Q472 -443 439 -443Q389 -443 342.5 -436Q296 -429 266 -411.5Q236 -394 236 -362Q236 -338 254.5 -322.5Q273 -307 303 -298Q333 -289 369 -285Q405 -281 439 -281Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.42" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.43 110.71)" /></mask>
+    <radialGradient id="s2b56-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2b56-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2b56-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2b56-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2b56-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b56-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b56-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b56-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2b56-blur-11)" /></g>
+  </g>
+</svg>

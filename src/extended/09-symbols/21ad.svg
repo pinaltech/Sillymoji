@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-21ad desc-21ad">
+  <title id="title-21ad">Left right wave arrow (U+21AD)</title>
+  <desc id="desc-21ad">Sillymoji left right wave arrow: left right wave arrow: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s21ad-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M271 -83Q219 -145 163.5 -190Q108 -235 51 -264V-292Q108 -321 163.5 -366.5Q219 -412 271 -473H328Q280 -367 232 -314H348Q358 -263 374 -229.5Q390 -196 417 -196Q440 -196 454 -211.5Q468 -227 477.5 -251.5Q487 -276 497 -303.5Q507 -331 520.5 -355.5Q534 -380 555.5 -395.5Q577 -411 611 -411Q645 -411 666.5 -395.5Q688 -380 702 -355.5Q716 -331 725.5 -303.5Q735 -276 745 -251.5Q755 -227 769 -211.5Q783 -196 806 -196Q832 -196 848 -229.5Q864 -263 874 -314H989Q941 -367 893 -473H950Q1003 -412 1058 -366.5Q1113 -321 1170 -292V-264Q1113 -235 1058 -190Q1003 -145 950 -83H893Q941 -189 989 -242H919Q898 -182 871 -155Q844 -128 806 -128Q764 -128 738.5 -149.5Q713 -171 697.5 -203Q682 -235 670.5 -267Q659 -299 646 -320.5Q633 -342 611 -342Q589 -342 576 -320.5Q563 -299 551.5 -267Q540 -235 524.5 -203Q509 -171 484 -149.5Q459 -128 417 -128Q378 -128 351 -155Q324 -182 303 -242H232Q280 -189 328 -83Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="17.9" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 9.44 88.84)" /></mask>
+    <radialGradient id="s21ad-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s21ad-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s21ad-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s21ad-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s21ad-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s21ad-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21ad-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21ad-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s21ad-blur-11)" /></g>
+  </g>
+</svg>

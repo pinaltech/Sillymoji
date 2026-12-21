@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4ce desc-1f4ce">
+  <title id="title-1f4ce">Paperclip (U+1F4CE)</title>
+  <desc id="desc-1f4ce">Sillymoji paperclip: paperclip: a steel wire paperclip with three nested oblong loops, tilted diagonally</desc>
+
+  <defs>
+    <mask id="s1f4ce-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 44 84 V 30 Q 44 12 62 12 Q 80 12 80 30 V 94 Q 80 114 62 114 Q 44 114 44 94 V 44 Q 44 32 56 32 Q 68 32 68 44 V 86" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
+    <radialGradient id="s1f4ce-p0-base" gradientUnits="userSpaceOnUse" cx="57.98" cy="43.58" r="85.35" fx="43.11" fy="18.2"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f4ce-p0-bounce" gradientUnits="userSpaceOnUse" cx="62.94" cy="123.17" r="53.06"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4ce-p0-crown" gradientUnits="userSpaceOnUse" cx="47.07" cy="23.97" r="36.91"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f4ce-p0-hem0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect x="0" y="0" width="128" height="128" fill="#FFFFFF" /><path d="M 44 84 V 30 Q 44 12 62 12 Q 80 12 80 30 V 94 Q 80 114 62 114 Q 44 114 44 94 V 44 Q 44 32 56 32 Q 68 32 68 44 V 86" fill="none" stroke="#020005" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f4ce-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-crown)" /><g mask="url(#s1f4ce-p0-hem0)"><rect x="0" y="0" width="128" height="128" fill="#A7B2DB" fill-opacity="0.38" /></g></g>
+  </g>
+</svg>

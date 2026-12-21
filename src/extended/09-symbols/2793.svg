@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2793 desc-2793">
+  <title id="title-2793">Dingbat negative circled sans-serif number ten (U+2793)</title>
+  <desc id="desc-2793">Sillymoji dingbat negative circled sans-serif number ten: dingbat negative circled sans-serif number ten: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2793-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M500 55Q415 55 340 23Q265 -9 208.5 -65.5Q152 -122 120 -197Q88 -272 88 -357Q88 -442 120 -516.5Q152 -591 208.5 -648Q265 -705 340 -737Q415 -769 500 -769Q586 -769 660.5 -737Q735 -705 791.5 -648Q848 -591 880 -516.5Q912 -442 912 -357Q912 -272 880 -197Q848 -122 791.5 -65.5Q735 -9 660.5 23Q586 55 500 55ZM617 -113Q687 -113 722.5 -173.5Q758 -234 758 -350Q758 -466 722.5 -526.5Q687 -587 617 -587Q547 -587 511.5 -526.5Q476 -466 476 -350Q476 -234 511.5 -173.5Q547 -113 617 -113ZM340 -118H440V-577H345Q325 -558 302.5 -543.5Q280 -529 260 -522V-422Q282 -425 305.5 -438.5Q329 -452 340 -462ZM617 -207Q595 -207 585.5 -243.5Q576 -280 576 -350Q576 -421 585.5 -457Q595 -493 617 -493Q640 -493 649 -457Q658 -421 658 -350Q658 -280 649 -243.5Q640 -207 617 -207Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.89" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 3.32 107.33)" /></mask>
+    <radialGradient id="s2793-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2793-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2793-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2793-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2793-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2793-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2793-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2793-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2793-blur-11)" /></g>
+  </g>
+</svg>

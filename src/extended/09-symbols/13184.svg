@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-13184 desc-13184">
+  <title id="title-13184">Egyptian hieroglyph h006 (U+13184)</title>
+  <desc id="desc-13184">Sillymoji egyptian hieroglyph h006: egyptian hieroglyph h006: a satin gold glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s13184-p0-mask"><path d="M 12 38 C 12 23.44 23.44 12 38 12 L 90 12 C 104.56 12 116 23.44 116 38 L 116 90 C 116 104.56 104.56 116 90 116 L 38 116 C 23.44 116 12 104.56 12 90 Z" /></clipPath>
+    <radialGradient id="s13184-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s13184-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s13184-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s13184-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s13184-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M49 287V-794Q49 -834 54.5 -873Q60 -912 76.5 -943.5Q93 -975 125 -994Q157 -1013 209 -1013Q277 -1013 312 -980Q347 -947 347 -888Q347 -852 327.5 -828Q308 -804 284.5 -790.5Q261 -777 247 -771Q251 -754 262 -705.5Q273 -657 289 -587.5Q305 -518 323.5 -437.5Q342 -357 361 -275Q380 -193 397 -119Q306 -97 228.5 -51.5Q151 -6 107 53V287ZM68 267H88V46Q134 -17 209.5 -64.5Q285 -112 375 -134Q371 -152 359.5 -200.5Q348 -249 332 -318Q316 -387 297.5 -467Q279 -547 260.5 -629.5Q242 -712 225 -785Q228 -786 244 -792.5Q260 -799 279.5 -812Q299 -825 313 -844Q327 -863 327 -888Q327 -935 297.5 -964Q268 -993 209 -993Q163 -993 135 -976Q107 -959 92.5 -930.5Q78 -902 73 -866.5Q68 -831 68 -794Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20.53" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 50.96 85.22)" /></mask>
+    <radialGradient id="s13184-p1-base" gradientUnits="userSpaceOnUse" cx="62.92" cy="51.65" r="57.13" fx="59.69" fy="34.66"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s13184-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.92" r="35.51"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s13184-p1-crown" gradientUnits="userSpaceOnUse" cx="60.55" cy="38.52" r="24.7"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s13184-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s13184-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s13184-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13184-p1-crown)" /><ellipse cx="59.69" cy="40.84" rx="3.66" ry="5.45" transform="rotate(-24 59.69 40.84)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s13184-blur-11)" /></g>
+  </g>
+</svg>

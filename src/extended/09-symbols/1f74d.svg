@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f74d desc-1f74d">
+  <title id="title-1f74d">Alchemical symbol for tutty (U+1F74D)</title>
+  <desc id="desc-1f74d">Sillymoji alchemical symbol for tutty: alchemical symbol for tutty: a satin pink glyph</desc>
+
+  <defs>
+    <mask id="s1f74d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M13 0 107 -158Q68 -196 45 -247Q22 -298 22 -356Q22 -415 45 -466.5Q68 -518 107 -555L13 -714H153L211 -616Q250 -629 295 -629Q340 -629 378 -616L436 -714H576L482 -555Q522 -518 545 -466.5Q568 -415 568 -356Q568 -298 545 -247Q522 -196 482 -158L576 0H435L378 -96Q359 -90 338 -86.5Q317 -83 295 -83Q273 -83 252.5 -86.5Q232 -90 212 -96L155 0ZM295 -475 324 -523Q309 -526 295 -526Q280 -526 266 -523ZM162 -251 224 -356 162 -462Q145 -440 135 -413Q125 -386 125 -356Q125 -327 135 -300Q145 -273 162 -251ZM428 -251Q464 -296 464 -356Q464 -417 428 -462L365 -356ZM295 -187Q303 -187 309.5 -187.5Q316 -188 323 -189L295 -237L267 -189Q274 -188 281 -187.5Q288 -187 295 -187Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 22.75 114)" /></mask>
+    <radialGradient id="s1f74d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s1f74d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f74d-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s1f74d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f74d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f74d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74d-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f74d-blur-11)" /></g>
+  </g>
+</svg>

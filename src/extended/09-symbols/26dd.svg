@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26dd desc-26dd">
+  <title id="title-26dd">Squared saltire (U+26DD)</title>
+  <desc id="desc-26dd">Sillymoji squared saltire: squared saltire: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s26dd-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 0V-757H808V0ZM427 -433 715 -720H140ZM771 -90V-662L484 -376ZM88 -94 370 -376 88 -658ZM145 -37H710L427 -319Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.08" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.26 114)" /></mask>
+    <radialGradient id="s26dd-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26dd-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26dd-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s26dd-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26dd-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26dd-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26dd-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26dd-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26dd-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f727 desc-1f727">
+  <title id="title-1f727">Alchemical symbol for sublimate of salt of copper (U+1F727)</title>
+  <desc id="desc-1f727">Sillymoji alchemical symbol for sublimate of salt of copper: alchemical symbol for sublimate of salt of copper: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f727-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M176 0V-61H69V-177H176V-193Q137 -207 107 -235Q77 -263 59.5 -301.5Q42 -340 42 -382Q42 -428 61.5 -467.5Q81 -507 115 -535Q149 -563 193 -574V-604L90 -532L47 -595L119 -646H30V-723H119L47 -773L90 -837L193 -764V-849H289V-765L391 -836L434 -773L362 -723H451V-646H362L434 -595L391 -532L289 -604V-574Q333 -564 367 -536Q401 -508 420 -468Q439 -428 439 -382Q439 -318 402 -265.5Q365 -213 306 -193V-177H413V-61H306V0ZM159 -420H322Q310 -444 288.5 -458.5Q267 -473 241 -473Q214 -473 192 -458.5Q170 -444 159 -420ZM241 -292Q267 -292 289 -306Q311 -320 322 -343H159Q170 -320 192 -306Q214 -292 241 -292Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.89" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 35.67 114)" /></mask>
+    <radialGradient id="s1f727-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f727-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f727-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f727-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f727-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f727-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f727-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f727-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f727-blur-11)" /></g>
+  </g>
+</svg>

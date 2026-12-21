@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26ae desc-26ae">
+  <title id="title-26ae">Divorce symbol (U+26AE)</title>
+  <desc id="desc-26ae">Sillymoji divorce symbol: divorce: two separated gold rings with a red slash between them</desc>
+
+  <defs>
+    <mask id="s26ae-p0-mask" maskUnits="userSpaceOnUse" x="-2" y="0" width="132" height="128"><circle cx="34" cy="64" r="22" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><circle cx="94" cy="64" r="22" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26ae-p0-base" gradientUnits="userSpaceOnUse" cx="57.8" cy="53.76" r="91.76" fx="39.2" fy="39.68"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s26ae-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="97.92" r="57.04"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26ae-p0-crown" gradientUnits="userSpaceOnUse" cx="44.16" cy="42.88" r="39.68"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s26ae-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s26ae-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 52 96 L 76 32" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26ae-p1-base" gradientUnits="userSpaceOnUse" cx="62.4" cy="52.48" r="53.28" fx="57.6" fy="36.64"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26ae-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="102.16" r="33.12"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26ae-p1-crown" gradientUnits="userSpaceOnUse" cx="58.88" cy="40.24" r="23.04"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26ae-p0-mask)"><rect x="-2" y="0" width="132" height="128" fill="url(#s26ae-p0-base)" /><rect x="-2" y="0" width="132" height="128" fill="url(#s26ae-p0-bounce)" /><rect x="-2" y="0" width="132" height="128" fill="url(#s26ae-p0-crown)" /><ellipse cx="39.2" cy="44.8" rx="21.08" ry="4.72" transform="rotate(-24 39.2 44.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26ae-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s26ae-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26ae-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26ae-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26ae-p1-crown)" /><ellipse cx="57.6" cy="42.4" rx="5.44" ry="5.16" transform="rotate(-24 57.6 42.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26ae-blur-11)" /></g>
+  </g>
+</svg>

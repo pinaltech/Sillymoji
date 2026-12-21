@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-322c desc-322c">
+  <title id="title-322c">Parenthesized ideograph water (U+322C)</title>
+  <desc id="desc-322c">Sillymoji parenthesized ideograph water: parenthesized ideograph water: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s322c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99L223 81C141 -62 125 -203 123 -380C123 -557 141 -698 223 -841ZM777 -841C859 -698 877 -557 877 -380C875 -203 859 -62 777 81L853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859ZM192 -579V-453H310C285 -319 236 -212 165 -149C191 -130 235 -79 253 -50C354 -143 421 -322 447 -558L371 -582L349 -579ZM711 -644C683 -596 641 -540 601 -494C590 -527 580 -562 572 -598V-770H447V-131C447 -118 443 -114 429 -113C416 -113 376 -113 336 -115C354 -81 374 -25 379 10C443 11 491 6 526 -15C562 -36 572 -70 572 -130V-281C616 -183 674 -103 754 -48C774 -85 816 -137 844 -162C758 -209 694 -285 647 -379C698 -427 759 -496 812 -558Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.5" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 11.81 103.67)" /></mask>
+    <radialGradient id="s322c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s322c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s322c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s322c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s322c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s322c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s322c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s322c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s322c-blur-11)" /></g>
+  </g>
+</svg>

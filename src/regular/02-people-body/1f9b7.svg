@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9b7 desc-1f9b7">
+  <title id="title-1f9b7">Tooth (U+1F9B7) — Sillymoji v1.0</title>
+  <desc id="desc-1f9b7">Lineless Sillymoji tooth emoji: a white molar tooth with two roots, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f9b7-fill-tooth" gradientUnits="userSpaceOnUse" cx="67.8" cy="64" r="52.8" fx="47.28" fy="25.6">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FAF9FF" />
+      <stop offset="52%" stop-color="#E9EBF6" />
+      <stop offset="86%" stop-color="#C5CCE6" />
+      <stop offset="100%" stop-color="#A7B2DB" />
+    </radialGradient>
+    <clipPath id="s1f9b7-clip-tooth">
+      <path d="M 28 30 C 30.33 24 35.67 18 40 16 C 44.33 14 50 16.33 54 18 C 58 19.67 60.67 26 64 26 C 67.33 26 70 19.67 74 18 C 78 16.33 83.67 14 88 16 C 92.33 18 97.67 24 100 30 C 102.33 36 103 45.33 102 52 C 101 58.67 96 62.67 94 70 C 92 77.33 91.67 89 90 96 C 88.33 103 86.67 109.33 84 112 C 81.33 114.67 76.67 116 74 112 C 71.33 108 69.67 93.33 68 88 C 66.33 82.67 65.33 80 64 80 C 62.67 80 61.67 82.67 60 88 C 58.33 93.33 56.67 108 54 112 C 51.33 116 46.67 114.67 44 112 C 41.33 109.33 39.67 103 38 96 C 36.33 89 36 77.33 34 70 C 32 62.67 27 58.67 26 52 C 25 45.33 25.67 36 28 30 Z" />
+    </clipPath>
+    <radialGradient id="s1f9b7-bnc-tooth" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 113.92) scale(50.16 28.8)">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9b7-crn-tooth" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(51.84 33.28) scale(31.92 21.12)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f9b7-clip-tooth-fold">
+      <path d="M 28 30 C 30.33 24 35.67 18 40 16 C 44.33 14 50 16.33 54 18 C 58 19.67 60.67 26 64 26 C 67.33 26 70 19.67 74 18 C 78 16.33 83.67 14 88 16 C 92.33 18 97.67 24 100 30 C 102.33 36 103 45.33 102 52 C 101 58.67 96 62.67 94 70 C 92 77.33 91.67 89 90 96 C 88.33 103 86.67 109.33 84 112 C 81.33 114.67 76.67 116 74 112 C 71.33 108 69.67 93.33 68 88 C 66.33 82.67 65.33 80 64 80 C 62.67 80 61.67 82.67 60 88 C 58.33 93.33 56.67 108 54 112 C 51.33 116 46.67 114.67 44 112 C 41.33 109.33 39.67 103 38 96 C 36.33 89 36 77.33 34 70 C 32 62.67 27 58.67 26 52 C 25 45.33 25.67 36 28 30 Z" />
+    </clipPath>
+    <filter id="s1f9b7-blur-0_8" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.8" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 28 30 C 30.33 24 35.67 18 40 16 C 44.33 14 50 16.33 54 18 C 58 19.67 60.67 26 64 26 C 67.33 26 70 19.67 74 18 C 78 16.33 83.67 14 88 16 C 92.33 18 97.67 24 100 30 C 102.33 36 103 45.33 102 52 C 101 58.67 96 62.67 94 70 C 92 77.33 91.67 89 90 96 C 88.33 103 86.67 109.33 84 112 C 81.33 114.67 76.67 116 74 112 C 71.33 108 69.67 93.33 68 88 C 66.33 82.67 65.33 80 64 80 C 62.67 80 61.67 82.67 60 88 C 58.33 93.33 56.67 108 54 112 C 51.33 116 46.67 114.67 44 112 C 41.33 109.33 39.67 103 38 96 C 36.33 89 36 77.33 34 70 C 32 62.67 27 58.67 26 52 C 25 45.33 25.67 36 28 30 Z" fill="url(#s1f9b7-fill-tooth)" fill-opacity="1" />
+    <g clip-path="url(#s1f9b7-clip-tooth)"><rect x="24" y="83.2" width="80" height="34.64" fill="url(#s1f9b7-bnc-tooth)" /><rect x="26" y="16" width="76" height="57.6" fill="url(#s1f9b7-crn-tooth)" /></g>
+    <g clip-path="url(#s1f9b7-clip-tooth-fold)"><g fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f9b7-blur-0_8)"><path d="M 40 40 C 41 43.33 45 56.67 46 60" /></g></g>
+  </g>
+</svg>

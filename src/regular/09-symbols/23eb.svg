@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23eb desc-23eb">
+  <title id="title-23eb">Fast up button (U+23EB)</title>
+  <desc id="desc-23eb">Sillymoji fast up button: blue badge with two stacked white upward triangles for fast up</desc>
+
+  <defs>
+    <clipPath id="s23eb-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <radialGradient id="s23eb-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s23eb-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23eb-tile-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="31.66" r="31.36"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s23eb-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s23eb-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s23eb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s23eb-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <linearGradient id="s23eb-tile-bevel" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="68.9"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+    <linearGradient id="s23eb-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#2D32A6" stop-opacity="0" /><stop offset="100%" stop-color="#2D32A6" stop-opacity="0.42" /></linearGradient>
+    <mask id="s23eb-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 58.48 37.06 C 61.57 33.11 66.43 33.11 69.52 37.06 L 80.16 50.69 C 85.11 57.02 82.69 62 74.65 62 L 53.35 62 C 45.31 62 42.89 57.02 47.84 50.69 Z" fill="#FFFFFF" /><path d="M 58.48 71.06 C 61.57 67.11 66.43 67.11 69.52 71.06 L 80.16 84.69 C 85.11 91.02 82.69 96 74.65 96 L 53.35 96 C 45.31 96 42.89 91.02 47.84 84.69 Z" fill="#FFFFFF" /></mask>
+    <radialGradient id="s23eb-pict-base" gradientUnits="userSpaceOnUse" cx="61.89" cy="54.49" r="46.54" fx="55.56" fy="40.66"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s23eb-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="97.89" r="28.93"><stop offset="0%" stop-color="#B0B6FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#B0B6FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#B0B6FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23eb-pict-crown" gradientUnits="userSpaceOnUse" cx="57.24" cy="43.8" r="20.12"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-tile">
+    <g clip-path="url(#s23eb-clip-guard)"><g transform="translate(1 2)" filter="url(#s23eb-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s23eb-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-tile-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-tile-crown)" /><ellipse cx="44.4" cy="34.6" rx="16.66" ry="6.59" transform="rotate(-24 44.4 34.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23eb-blur-11)" /></g>
+  </g>
+  <g id="layer-tile-bevel">
+    <g clip-path="url(#s23eb-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 38 C 17 26.52 26.02 17.5 37.5 17.5 L 90.5 17.5 C 101.98 17.5 111 26.52 111 38 L 111 95 C 111 106.48 101.98 115.5 90.5 115.5 L 37.5 115.5 C 26.02 115.5 17 106.48 17 95 Z" fill-rule="evenodd" fill="url(#s23eb-tile-bevel)" /><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s23eb-tile-lip)" /></g>
+  </g>
+  <g id="layer-pict">
+    <g clip-path="url(#s23eb-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s23eb-blur-16)" opacity="0.4"><path d="M 58.48 37.06 C 61.57 33.11 66.43 33.11 69.52 37.06 L 80.16 50.69 C 85.11 57.02 82.69 62 74.65 62 L 53.35 62 C 45.31 62 42.89 57.02 47.84 50.69 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /><path d="M 58.48 71.06 C 61.57 67.11 66.43 67.11 69.52 71.06 L 80.16 84.69 C 85.11 91.02 82.69 96 74.65 96 L 53.35 96 C 45.31 96 42.89 91.02 47.84 84.69 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s23eb-pict-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-pict-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-pict-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23eb-pict-crown)" /></g>
+  </g>
+</svg>

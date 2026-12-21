@@ -1,0 +1,186 @@
+{
+  "_doc": "Locked Sillymoji swatches. Source: SILLYMOJI_DESIGN_SPEC_V1 sections 4.1-4.5. Skin ramps: highlight 0%, core 35%, falloff 80%, edge 100%, rimBounce.",
+  "skin": {
+    "yellow": {
+      "highlight": "#FFF587",
+      "core": "#FFE03D",
+      "falloff": "#FF832B",
+      "edge": "#F25782",
+      "rimBounce": "#FF6BA6"
+    },
+    "1f3fb": {
+      "highlight": "#FFF1E6",
+      "core": "#FFD6BA",
+      "falloff": "#F0A38B",
+      "edge": "#D97E7B",
+      "rimBounce": "#FFA3BA"
+    },
+    "1f3fc": {
+      "highlight": "#FFE3C7",
+      "core": "#EDB58E",
+      "falloff": "#CC8264",
+      "edge": "#B0615B",
+      "rimBounce": "#EB8F9B"
+    },
+    "1f3fd": {
+      "highlight": "#F2C499",
+      "core": "#CF8F60",
+      "falloff": "#A65E44",
+      "edge": "#874142",
+      "rimBounce": "#D67682"
+    },
+    "1f3fe": {
+      "highlight": "#CC8E66",
+      "core": "#A1623F",
+      "falloff": "#753B31",
+      "edge": "#592330",
+      "rimBounce": "#B3586E"
+    },
+    "1f3ff": {
+      "highlight": "#96624D",
+      "core": "#6B3E33",
+      "falloff": "#47212B",
+      "edge": "#301221",
+      "rimBounce": "#8A405C"
+    }
+  },
+  "hair": {
+    "dark": {
+      "highlight": "#80627C",
+      "mid": "#583754",
+      "shadow": "#3A2238",
+      "core": "#241225",
+      "sheen": "#A688A2",
+      "sheenOpacity": 0.44
+    },
+    "chestnut": {
+      "highlight": "#CF8E61",
+      "mid": "#94523A",
+      "shadow": "#612D2B",
+      "core": "#451C24",
+      "sheen": "#E8AA7C",
+      "sheenOpacity": 0.44
+    },
+    "blonde": {
+      "highlight": "#FFF5A3",
+      "mid": "#F5C445",
+      "shadow": "#CC812E",
+      "core": "#964E29",
+      "sheen": "#FFFCE0",
+      "sheenOpacity": 0.5
+    },
+    "red": {
+      "highlight": "#FFAF66",
+      "mid": "#E05A2B",
+      "shadow": "#B03235",
+      "core": "#7D1E2E",
+      "sheen": "#FFD4A3",
+      "sheenOpacity": 0.48
+    },
+    "silver": {
+      "highlight": "#FFFFFF",
+      "mid": "#E9EBF6",
+      "shadow": "#B8C2E0",
+      "core": "#8B96BD",
+      "sheen": "#FFFFFF",
+      "sheenOpacity": 0.6
+    }
+  },
+  "ink": {
+    "plumBase": "#3B1A2E",
+    "plumTop": "#26111F",
+    "plumCore": "#1D0B17",
+    "eyeSimpleTop": "#2D1324",
+    "eyeSimpleBottom": "#451F38",
+    "ridgeSheen": "#8C5978",
+    "contactShadowWarm": "#CC5229",
+    "contactShadowLower": "#C9483B",
+    "rowSeparation": "#2D1236"
+  },
+  "wardrobe": {
+    "red": {
+      "highlight": "#FFB58A",
+      "core": "#FF5454",
+      "falloff": "#C9164B",
+      "deep": "#9C1143",
+      "bounce": "#FF78A8"
+    },
+    "orange": {
+      "highlight": "#FFE082",
+      "core": "#FF8C24",
+      "falloff": "#E8502A",
+      "deep": "#B82E42",
+      "bounce": "#FF7388"
+    },
+    "green": {
+      "highlight": "#C8FA75",
+      "core": "#3BD466",
+      "falloff": "#12A67C",
+      "deep": "#0D696B",
+      "bounce": "#5CEAD4"
+    },
+    "teal": {
+      "highlight": "#C4FFFF",
+      "core": "#29D4E8",
+      "falloff": "#178CE0",
+      "deep": "#1D4BB8",
+      "bounce": "#70B8FF"
+    },
+    "blue": {
+      "highlight": "#8CE6FF",
+      "core": "#2EA6FF",
+      "falloff": "#2B62F0",
+      "deep": "#2D32A6",
+      "bounce": "#858FFF"
+    },
+    "purple": {
+      "highlight": "#E6BAFF",
+      "core": "#9E5CFF",
+      "falloff": "#6A32D9",
+      "deep": "#401C8C",
+      "bounce": "#DE6BFF"
+    },
+    "pink": {
+      "highlight": "#FFD4E6",
+      "core": "#FF6EA6",
+      "falloff": "#DE3885",
+      "deep": "#9C1E63",
+      "bounce": "#E87DFF"
+    },
+    "brown": {
+      "highlight": "#F2BE8A",
+      "core": "#BA7342",
+      "falloff": "#854434",
+      "deep": "#54222D",
+      "bounce": "#B85E6B"
+    },
+    "slate": {
+      "highlight": "#82759E",
+      "core": "#4A3B61",
+      "falloff": "#2E1E3D",
+      "deep": "#1E1129",
+      "bounce": "#7A4E94"
+    },
+    "gold": {
+      "highlight": "#FFFAD1",
+      "core": "#FFCF38",
+      "falloff": "#E38D1E",
+      "deep": "#A64E29",
+      "bounce": "#FF8C6B"
+    },
+    "silver": {
+      "highlight": "#FFFFFF",
+      "core": "#D4DDF2",
+      "falloff": "#92A0C4",
+      "deep": "#5C678F",
+      "bounce": "#B8C8F5"
+    },
+    "white": {
+      "highlight": "#FAF9FF",
+      "core": "#E9EBF6",
+      "falloff": "#C5CCE6",
+      "deep": "#A7B2DB",
+      "bounce": "#DDE3F3"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f7f8 desc-1f7f8">
+  <title id="title-1f7f8">Horizontal double white small square (U+1F7F8)</title>
+  <desc id="desc-1f7f8">Sillymoji horizontal double white small square: horizontal double white small square: two small satin teal square outlines side by side</desc>
+
+  <defs>
+    <mask id="s1f7f8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 20 48 C 20 45.76 21.76 44 24 44 L 56 44 C 58.24 44 60 45.76 60 48 L 60 80 C 60 82.24 58.24 84 56 84 L 24 84 C 21.76 84 20 82.24 20 80 Z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M 68 48 C 68 45.76 69.76 44 72 44 L 104 44 C 106.24 44 108 45.76 108 48 L 108 80 C 108 82.24 106.24 84 104 84 L 72 84 C 69.76 84 68 82.24 68 80 Z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1f7f8-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f7f8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f7f8-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f7f8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f7f8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7f8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7f8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7f8-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f7f8-blur-11)" /></g>
+  </g>
+</svg>

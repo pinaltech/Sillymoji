@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3bd desc-1f3bd">
+  <title id="title-1f3bd">Running shirt (U+1F3BD)</title>
+  <desc id="desc-1f3bd">Sillymoji running shirt: running shirt: a blue sleeveless athletic vest with wide armholes, a white edge trim and a bold white number on the chest</desc>
+
+  <defs>
+    <clipPath id="s1f3bd-p0-mask"><path d="M 34 8 H 50 C 54 28 74 28 78 8 H 94 C 90 30 98 46 100 64 L 96 116 H 32 L 28 64 C 30 46 38 30 34 8 Z" /></clipPath>
+    <radialGradient id="s1f3bd-p0-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="44.72" r="79.92" fx="49.6" fy="20.96"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f3bd-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.24" r="49.68"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f3bd-p0-crown" gradientUnits="userSpaceOnUse" cx="52.48" cy="26.36" r="34.56"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f3bd-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f3bd-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f3bd-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3bd-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3bd-p0-crown)" /><ellipse cx="49.6" cy="29.6" rx="12.24" ry="7.14" transform="rotate(-24 49.6 29.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f3bd-blur-11)" /></g>
+  </g>
+  <g id="layer-i2">
+    <path d="M 34 8 C 38 30 30 46 28 64 M 94 8 C 90 30 98 46 100 64" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  </g>
+  <g id="layer-i3">
+    <path d="M142 -437Q128 -426 112.5 -434Q97 -442 97 -460V-533Q97 -590 143 -623L244 -697Q289 -730 347 -730H410Q433 -730 450 -713Q467 -696 467 -673V-57Q467 -34 450 -17Q433 0 410 0H347Q324 0 307 -17Q290 -34 290 -57V-543H289H288Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="61.71" stroke-linejoin="round" transform="matrix(0.04 0 0 0.04 52.12 87.38)" />
+  </g>
+</svg>

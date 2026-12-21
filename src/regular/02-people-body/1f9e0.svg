@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9e0 desc-1f9e0">
+  <title id="title-1f9e0">Brain (U+1F9E0) — Sillymoji v1.0</title>
+  <desc id="desc-1f9e0">Lineless Sillymoji brain emoji: a pink brain with folded gyri, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f9e0-fill-brain" gradientUnits="userSpaceOnUse" cx="69" cy="53" r="85" fx="42" fy="18.6">
+      <stop offset="0%" stop-color="#FFD9E8" />
+      <stop offset="35%" stop-color="#FF8FB5" />
+      <stop offset="75%" stop-color="#E8527F" />
+      <stop offset="100%" stop-color="#A8325F" />
+    </radialGradient>
+    <clipPath id="s1f9e0-clip-brain">
+      <path d="M 22 66 C 20.67 62 14.67 56.67 14 52 C 13.33 47.33 15.33 41.67 18 38 C 20.67 34.33 27 33 30 30 C 33 27 32.67 22.67 36 20 C 39.33 17.33 45.67 14.67 50 14 C 54.33 13.33 58.33 16.67 62 16 C 65.67 15.33 67.67 10.33 72 10 C 76.33 9.67 83.33 11.67 88 14 C 92.67 16.33 96 20.67 100 24 C 104 27.33 109.67 29.67 112 34 C 114.33 38.33 114.67 45.33 114 50 C 113.33 54.67 108.67 58 108 62 C 107.33 66 111.33 70.67 110 74 C 108.67 77.33 104 80.33 100 82 C 96 83.67 89.67 82 86 84 C 82.33 86 81.67 92 78 94 C 74.33 96 68 97 64 96 C 60 95 57.67 89 54 88 C 50.33 87 46 90.33 42 90 C 38 89.67 33.33 88.33 30 86 C 26.67 83.67 23.33 79.33 22 76 C 20.67 72.67 23.33 70 22 66 Z" />
+    </clipPath>
+    <radialGradient id="s1f9e0-bnc-brain" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 97.72) scale(66 25.8)">
+      <stop offset="0%" stop-color="#FF6EA6" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF6EA6" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF6EA6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9e0-crn-brain" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(48 25.48) scale(42 18.92)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9e0-fill-stem" gradientUnits="userSpaceOnUse" cx="72.12" cy="96.2" r="30.94" fx="67.15" fy="81.64">
+      <stop offset="0%" stop-color="#FFD9E8" />
+      <stop offset="35%" stop-color="#FF8FB5" />
+      <stop offset="75%" stop-color="#E8527F" />
+      <stop offset="100%" stop-color="#A8325F" />
+    </radialGradient>
+    <clipPath id="s1f9e0-clip-stem">
+      <path d="M 62.25 87.99 L 67.8 109.59 A 6.4 6.4 0 0 0 80.36 107.31 L 77.95 85.14 A 8 8 0 1 0 62.25 87.99 Z" />
+    </clipPath>
+    <radialGradient id="s1f9e0-bnc-stem" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(71.2 115.13) scale(12.14 10.92)">
+      <stop offset="0%" stop-color="#FF6EA6" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF6EA6" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF6EA6" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f9e0-clip-brain-fold">
+      <path d="M 22 66 C 20.67 62 14.67 56.67 14 52 C 13.33 47.33 15.33 41.67 18 38 C 20.67 34.33 27 33 30 30 C 33 27 32.67 22.67 36 20 C 39.33 17.33 45.67 14.67 50 14 C 54.33 13.33 58.33 16.67 62 16 C 65.67 15.33 67.67 10.33 72 10 C 76.33 9.67 83.33 11.67 88 14 C 92.67 16.33 96 20.67 100 24 C 104 27.33 109.67 29.67 112 34 C 114.33 38.33 114.67 45.33 114 50 C 113.33 54.67 108.67 58 108 62 C 107.33 66 111.33 70.67 110 74 C 108.67 77.33 104 80.33 100 82 C 96 83.67 89.67 82 86 84 C 82.33 86 81.67 92 78 94 C 74.33 96 68 97 64 96 C 60 95 57.67 89 54 88 C 50.33 87 46 90.33 42 90 C 38 89.67 33.33 88.33 30 86 C 26.67 83.67 23.33 79.33 22 76 C 20.67 72.67 23.33 70 22 66 Z" />
+    </clipPath>
+    <filter id="s1f9e0-blur-0_5" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.5" />
+    </filter>
+    <clipPath id="s1f9e0-clip-brain-lip">
+      <path d="M 22 66 C 20.67 62 14.67 56.67 14 52 C 13.33 47.33 15.33 41.67 18 38 C 20.67 34.33 27 33 30 30 C 33 27 32.67 22.67 36 20 C 39.33 17.33 45.67 14.67 50 14 C 54.33 13.33 58.33 16.67 62 16 C 65.67 15.33 67.67 10.33 72 10 C 76.33 9.67 83.33 11.67 88 14 C 92.67 16.33 96 20.67 100 24 C 104 27.33 109.67 29.67 112 34 C 114.33 38.33 114.67 45.33 114 50 C 113.33 54.67 108.67 58 108 62 C 107.33 66 111.33 70.67 110 74 C 108.67 77.33 104 80.33 100 82 C 96 83.67 89.67 82 86 84 C 82.33 86 81.67 92 78 94 C 74.33 96 68 97 64 96 C 60 95 57.67 89 54 88 C 50.33 87 46 90.33 42 90 C 38 89.67 33.33 88.33 30 86 C 26.67 83.67 23.33 79.33 22 76 C 20.67 72.67 23.33 70 22 66 Z" />
+    </clipPath>
+    <filter id="s1f9e0-blur-0_3" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.3" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 62.25 87.99 L 67.8 109.59 A 6.4 6.4 0 0 0 80.36 107.31 L 77.95 85.14 A 8 8 0 1 0 62.25 87.99 Z" fill="url(#s1f9e0-fill-stem)" fill-opacity="1" />
+    <g clip-path="url(#s1f9e0-clip-stem)"><rect x="60" y="103.48" width="22.4" height="14.38" fill="url(#s1f9e0-bnc-stem)" /></g>
+    <path d="M 22 66 C 20.67 62 14.67 56.67 14 52 C 13.33 47.33 15.33 41.67 18 38 C 20.67 34.33 27 33 30 30 C 33 27 32.67 22.67 36 20 C 39.33 17.33 45.67 14.67 50 14 C 54.33 13.33 58.33 16.67 62 16 C 65.67 15.33 67.67 10.33 72 10 C 76.33 9.67 83.33 11.67 88 14 C 92.67 16.33 96 20.67 100 24 C 104 27.33 109.67 29.67 112 34 C 114.33 38.33 114.67 45.33 114 50 C 113.33 54.67 108.67 58 108 62 C 107.33 66 111.33 70.67 110 74 C 108.67 77.33 104 80.33 100 82 C 96 83.67 89.67 82 86 84 C 82.33 86 81.67 92 78 94 C 74.33 96 68 97 64 96 C 60 95 57.67 89 54 88 C 50.33 87 46 90.33 42 90 C 38 89.67 33.33 88.33 30 86 C 26.67 83.67 23.33 79.33 22 76 C 20.67 72.67 23.33 70 22 66 Z" fill="url(#s1f9e0-fill-brain)" fill-opacity="1" />
+    <g clip-path="url(#s1f9e0-clip-brain)"><rect x="12" y="70.2" width="104" height="31.24" fill="url(#s1f9e0-bnc-brain)" /><rect x="14" y="10" width="100" height="51.6" fill="url(#s1f9e0-crn-brain)" /></g>
+    <g clip-path="url(#s1f9e0-clip-brain-fold)"><g fill="none" stroke="#A8325F" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f9e0-blur-0_5)"><path d="M 30 52 C 31.33 50.33 34.33 43.33 38 42 C 41.67 40.67 48.33 45 52 44 C 55.67 43 58.67 37.33 60 36" /><path d="M 24 66 C 26.67 65.33 35 64 40 62 C 45 60 49 55 54 54 C 59 53 67.33 55.67 70 56" /><path d="M 52 24 C 53.33 25.33 56.33 31.33 60 32 C 63.67 32.67 69.67 27.33 74 28 C 78.33 28.67 84 34.67 86 36" /><path d="M 66 18 C 66.33 22 68.33 34.67 68 42 C 67.67 49.33 63.33 56.67 64 62 C 64.67 67.33 70.67 72 72 74" /><path d="M 88 46 C 89.67 45 94.67 40 98 40 C 101.33 40 106.33 45 108 46" /><path d="M 80 62 C 82 61.33 88 57.67 92 58 C 96 58.33 102 63 104 64" /><path d="M 36 76 C 38.33 75.33 46 71.67 50 72 C 54 72.33 58.33 77 60 78" /><path d="M 88 24 C 89.33 25.33 94.67 30.67 96 32" /></g></g>
+    <g clip-path="url(#s1f9e0-clip-brain-lip)"><g fill="none" stroke="#FFE0EC" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f9e0-blur-0_3)"><path d="M 31.2 53.2 C 32.53 51.53 35.53 44.53 39.2 43.2 C 42.87 41.87 49.53 46.2 53.2 45.2 C 56.87 44.2 59.87 38.53 61.2 37.2" /><path d="M 25.2 67.2 C 27.87 66.53 36.2 65.2 41.2 63.2 C 46.2 61.2 50.2 56.2 55.2 55.2 C 60.2 54.2 68.53 56.87 71.2 57.2" /><path d="M 53.2 25.2 C 54.53 26.53 57.53 32.53 61.2 33.2 C 64.87 33.87 70.87 28.53 75.2 29.2 C 79.53 29.87 85.2 35.87 87.2 37.2" /><path d="M 67.2 19.2 C 67.53 23.2 69.53 35.87 69.2 43.2 C 68.87 50.53 64.53 57.87 65.2 63.2 C 65.87 68.53 71.87 73.2 73.2 75.2" /><path d="M 89.2 47.2 C 90.87 46.2 95.87 41.2 99.2 41.2 C 102.53 41.2 107.53 46.2 109.2 47.2" /><path d="M 81.2 63.2 C 83.2 62.53 89.2 58.87 93.2 59.2 C 97.2 59.53 103.2 64.2 105.2 65.2" /><path d="M 37.2 77.2 C 39.53 76.53 47.2 72.87 51.2 73.2 C 55.2 73.53 59.53 78.2 61.2 79.2" /><path d="M 89.2 25.2 C 90.53 26.53 95.87 31.87 97.2 33.2" /></g></g>
+  </g>
+</svg>

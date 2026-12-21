@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1019b desc-1019b">
+  <title id="title-1019b">Roman centurial sign (U+1019B)</title>
+  <desc id="desc-1019b">Sillymoji roman centurial sign: a satin brown glyph</desc>
+
+  <defs>
+    <mask id="s1019b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M112 11 54 -39 452 -496 25 -639 49 -711 519 -554 538 -480Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.77" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 28.13 108.6)" /></mask>
+    <radialGradient id="s1019b-p0-base" gradientUnits="userSpaceOnUse" cx="60.66" cy="49.04" r="69.19" fx="50.63" fy="28.47"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s1019b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.56" r="43.01"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1019b-p0-crown" gradientUnits="userSpaceOnUse" cx="53.3" cy="33.14" r="29.92"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s1019b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1019b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1019b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1019b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1019b-p0-crown)" /><ellipse cx="50.63" cy="35.95" rx="11.37" ry="6.34" transform="rotate(-24 50.63 35.95)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1019b-blur-11)" /></g>
+  </g>
+</svg>

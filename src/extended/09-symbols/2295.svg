@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2295 desc-2295">
+  <title id="title-2295">Circled plus (U+2295)</title>
+  <desc id="desc-2295">Sillymoji circled plus: circled plus: a satin green glyph</desc>
+
+  <defs>
+    <mask id="s2295-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M418 89Q342 89 275.5 60.5Q209 32 158.5 -18.5Q108 -69 79.5 -135.5Q51 -202 51 -278Q51 -354 79.5 -420.5Q108 -487 158.5 -537.5Q209 -588 275.5 -616.5Q342 -645 418 -645Q494 -645 560.5 -616.5Q627 -588 677.5 -537.5Q728 -487 756.5 -420.5Q785 -354 785 -278Q785 -202 756.5 -135.5Q728 -69 677 -18.5Q626 32 559.5 60.5Q493 89 418 89ZM387 -571Q318 -564 261.5 -528Q205 -492 168.5 -435.5Q132 -379 125 -310H387ZM451 -571V-311H711Q704 -379 668 -435.5Q632 -492 575.5 -528Q519 -564 451 -571ZM450 -247V15Q519 8 575.5 -28.5Q632 -65 668 -121.5Q704 -178 711 -247ZM125 -246Q132 -177 168 -120.5Q204 -64 260.5 -28Q317 8 386 15V-246Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="23.93" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 11.61 98.84)" /></mask>
+    <radialGradient id="s2295-p0-base" gradientUnits="userSpaceOnUse" cx="59.25" cy="48.8" r="70.3" fx="45" fy="27.9"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s2295-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.35" r="43.7"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2295-p0-crown" gradientUnits="userSpaceOnUse" cx="48.8" cy="32.65" r="30.4"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s2295-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2295-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2295-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2295-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2295-p0-crown)" /><ellipse cx="45" cy="35.5" rx="16.15" ry="6.42" transform="rotate(-24 45 35.5)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2295-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2b6e desc-2b6e">
+  <title id="title-2b6e">Clockwise triangle-headed open circle arrow (U+2B6E)</title>
+  <desc id="desc-2b6e">Sillymoji clockwise triangle-headed open circle arrow: clockwise triangle-headed open circle arrow: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2b6e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M420 71Q342 71 275 42.5Q208 14 157.5 -36.5Q107 -87 79 -154Q51 -221 51 -299Q51 -379 80.5 -448Q110 -517 162 -566L88 -640L326 -683L284 -444L213 -515Q171 -474 146 -418Q121 -362 121 -299Q121 -236 143.5 -181.5Q166 -127 207 -86Q248 -45 302.5 -22Q357 1 420 1Q482 1 536.5 -22Q591 -45 632.5 -86Q674 -127 697.5 -181.5Q721 -236 721 -299Q721 -358 698 -411Q675 -464 636 -504L688 -557Q736 -508 763.5 -441.5Q791 -375 791 -299Q791 -222 762.5 -155Q734 -88 683.5 -37Q633 14 565.5 42.5Q498 71 420 71Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.06" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 8.16 104.58)" /></mask>
+    <radialGradient id="s2b6e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2b6e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2b6e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2b6e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2b6e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b6e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b6e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b6e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2b6e-blur-11)" /></g>
+  </g>
+</svg>

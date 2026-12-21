@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f746 desc-1f746">
+  <title id="title-1f746">Alchemical symbol for oil (U+1F746)</title>
+  <desc id="desc-1f746">Sillymoji alchemical symbol for oil: alchemical symbol for oil: a satin yellow glyph</desc>
+
+  <defs>
+    <mask id="s1f746-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M421 -324Q372 -324 332.5 -347Q293 -370 270 -410Q247 -450 247 -499Q247 -549 270 -588Q293 -627 332.5 -650Q372 -673 421 -673Q471 -673 510.5 -650Q550 -627 573 -588Q596 -549 596 -499Q596 -450 573 -410Q550 -370 510.5 -347Q471 -324 421 -324ZM421 -453Q440 -453 453 -466.5Q466 -480 466 -499Q466 -518 453 -531Q440 -544 421 -544Q402 -544 388.5 -531Q375 -518 375 -499Q375 -480 388.5 -466.5Q402 -453 421 -453ZM641 9Q592 9 552 -14Q512 -37 488.5 -77Q465 -117 465 -166Q465 -216 488.5 -255.5Q512 -295 552 -318Q592 -341 641 -341Q690 -341 729.5 -318Q769 -295 792 -255.5Q815 -216 815 -166Q815 -117 792 -77Q769 -37 729.5 -14Q690 9 641 9ZM202 9Q153 9 113.5 -14Q74 -37 50.5 -77Q27 -117 27 -166Q27 -216 50.5 -255.5Q74 -295 113.5 -318Q153 -341 202 -341Q252 -341 291.5 -318Q331 -295 354 -255.5Q377 -216 377 -166Q377 -117 354 -77Q331 -37 291.5 -14Q252 9 202 9ZM202 -120Q221 -120 234 -133.5Q247 -147 247 -166Q247 -185 234 -198Q221 -211 202 -211Q183 -211 169.5 -198Q156 -185 156 -166Q156 -147 169.5 -133.5Q183 -120 202 -120ZM641 -120Q659 -120 672.5 -133.5Q686 -147 686 -166Q686 -185 672.5 -198Q659 -211 641 -211Q622 -211 608 -198Q594 -185 594 -166Q594 -147 608 -133.5Q622 -120 641 -120Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.46" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 10.57 106.13)" /></mask>
+    <radialGradient id="s1f746-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f746-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f746-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s1f746-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f746-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f746-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f746-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f746-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f746-blur-11)" /></g>
+  </g>
+</svg>

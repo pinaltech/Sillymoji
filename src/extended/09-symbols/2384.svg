@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2384 desc-2384">
+  <title id="title-2384">Composition symbol (U+2384)</title>
+  <desc id="desc-2384">Sillymoji composition symbol: composition symbol: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2384-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M68 0V-714H748Q822 -714 886.5 -686.5Q951 -659 1000 -610Q1049 -561 1076.5 -496Q1104 -431 1104 -357Q1104 -284 1076.5 -219Q1049 -154 999.5 -105Q950 -56 886 -28Q822 0 748 0ZM203 -134H467Q431 -181 411 -238.5Q391 -296 391 -357Q391 -485 468 -580H203ZM680 -145V-569Q636 -555 601 -523.5Q566 -492 545.5 -449Q525 -406 525 -357Q525 -282 567.5 -223.5Q610 -165 680 -145ZM814 -145Q860 -159 895 -190.5Q930 -222 950 -265Q970 -308 970 -357Q970 -432 927 -490Q884 -548 814 -569Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.11" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 9.7 97.08)" /></mask>
+    <radialGradient id="s2384-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2384-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2384-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2384-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2384-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2384-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2384-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2384-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2384-blur-11)" /></g>
+  </g>
+</svg>

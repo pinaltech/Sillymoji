@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5cf desc-1f5cf">
+  <title id="title-1f5cf">Page (U+1F5CF)</title>
+  <desc id="desc-1f5cf">Sillymoji page: a pearl portrait page ruled with lines</desc>
+
+  <defs>
+    <clipPath id="s1f5cf-p0-mask"><path d="M 31 23 C 31 20.76 32.76 19 35 19 L 93 19 C 95.24 19 97 20.76 97 23 L 97 105 C 97 107.24 95.24 109 93 109 L 35 109 C 32.76 109 31 107.24 31 105 Z" /></clipPath>
+    <radialGradient id="s1f5cf-p0-base" gradientUnits="userSpaceOnUse" cx="60.7" cy="49.6" r="66.6" fx="50.8" fy="29.8"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f5cf-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="111.7" r="41.4"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5cf-p0-crown" gradientUnits="userSpaceOnUse" cx="53.44" cy="34.3" r="28.8"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f5cf-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5cf-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5cf-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5cf-p0-crown)" /><path d="M 31 23 C 31 20.76 32.76 19 35 19 L 93 19 C 95.24 19 97 20.76 97 23 L 97 105 C 97 107.24 95.24 109 93 109 L 35 109 C 32.76 109 31 107.24 31 105 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-i2">
+    <path d="M 41 35 L 87 35" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" /><path d="M 41 46 L 87 46" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" /><path d="M 41 57 L 87 57" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" /><path d="M 41 68 L 87 68" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" /><path d="M 41 79 L 87 79" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" /><path d="M 41 90 L 75 90" fill="none" stroke="#9CA8D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  </g>
+</svg>

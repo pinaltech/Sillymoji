@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26a2 desc-26a2">
+  <title id="title-26a2">Doubled female sign (U+26A2)</title>
+  <desc id="desc-26a2">Sillymoji doubled female sign: doubled female sign: two pink venus rings overlapping, each with its own stem and crossbar</desc>
+
+  <defs>
+    <mask id="s26a2-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="46" cy="38" r="20" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 46 58 L 46 112" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 32 87.7 L 60 87.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><circle cx="82" cy="38" r="20" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 82 58 L 82 112" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 68 87.7 L 96 87.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26a2-p0-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="49.68" r="75.48" fx="44.4" fy="27.24"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s26a2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="120.06" r="46.92"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26a2-p0-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="32.34" r="32.64"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s26a2-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26a2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a2-p0-crown)" /><ellipse cx="44.4" cy="35.4" rx="16.66" ry="6.81" transform="rotate(-24 44.4 35.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26a2-blur-11)" /></g>
+  </g>
+</svg>

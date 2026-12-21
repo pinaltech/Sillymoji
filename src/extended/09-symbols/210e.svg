@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-210e desc-210e">
+  <title id="title-210e">Planck constant (U+210E)</title>
+  <desc id="desc-210e">Sillymoji planck constant: planck constant: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s210e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M30 0 150 -760H341L324 -652Q314 -586 305 -546Q296 -506 291 -491H300Q326 -522 366 -542.5Q406 -563 464 -563Q510 -563 547.5 -546.5Q585 -530 608 -495.5Q631 -461 631 -406Q631 -396 630 -384.5Q629 -373 627 -360L570 0H378L426 -302Q428 -313 429.5 -328Q431 -343 431 -356Q431 -383 416.5 -398Q402 -413 377 -413Q325 -413 299 -369Q273 -325 259 -243L221 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.22" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 23.99 110)" /></mask>
+    <radialGradient id="s210e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s210e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s210e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s210e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s210e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s210e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s210e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s210e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s210e-blur-11)" /></g>
+  </g>
+</svg>

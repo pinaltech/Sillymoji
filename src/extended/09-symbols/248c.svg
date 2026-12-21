@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-248c desc-248c">
+  <title id="title-248c">Digit five full stop (U+248C)</title>
+  <desc id="desc-248c">Sillymoji digit five full stop: digit five full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s248c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M428 -126Q351 -126 301 -150V-249Q324 -238 357 -229.5Q390 -221 418 -221Q488 -221 488 -277Q488 -303 469.5 -317.5Q451 -332 414 -332Q397 -332 381 -328.5Q365 -325 353 -321L308 -343L325 -578H580V-478H428L422 -419Q432 -421 442.5 -422.5Q453 -424 475 -424Q531 -424 570 -387Q609 -350 609 -281Q609 -206 564.5 -166Q520 -126 428 -126ZM717 -125Q690 -125 670.5 -139Q651 -153 651 -184Q651 -216 670.5 -229Q690 -242 717 -242Q742 -242 760.5 -229Q779 -216 779 -184Q779 -153 760.5 -139Q742 -125 717 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.74" stroke-linejoin="round" transform="matrix(0.21 0 0 0.21 -48.97 137.54)" /></mask>
+    <radialGradient id="s248c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s248c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s248c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s248c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s248c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s248c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s248c-blur-11)" /></g>
+  </g>
+</svg>

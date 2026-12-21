@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f48c desc-1f48c">
+  <title id="title-1f48c">Love Letter (U+1F48C)</title>
+  <desc id="desc-1f48c">Sillymoji love letter: a wide lineless blush-pink envelope with a lighter folded flap, soft lavender-rose fold shading, and a plump glossy red heart seal at the flap tip.</desc>
+
+  <defs>
+    <filter id="s1f48c-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f48c-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f48c-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f48c-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <linearGradient id="s1f48c-flap" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FFF4F8" />
+      <stop offset="100%" stop-color="#FFD9E8" />
+    </linearGradient>
+    <radialGradient id="s1f48c-env-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="54.46" r="63.11" fx="46.64" fy="39.14">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#FFF1F6" />
+      <stop offset="62%" stop-color="#FFD4E6" />
+      <stop offset="88%" stop-color="#F2A6C6" />
+      <stop offset="100%" stop-color="#DE86B2" />
+    </radialGradient>
+    <radialGradient id="s1f48c-env-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="107.39" r="36.54">
+      <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.5" />
+      <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f48c-env-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="39.14" r="28.23">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f48c-clip-env"><path d="M 10 41 Q 10 28 23 28 L 105 28 Q 118 28 118 41 L 118 93 Q 118 106 105 106 L 23 106 Q 10 106 10 93 Z" /></clipPath>
+    <radialGradient id="s1f48c-seal-base" gradientUnits="userSpaceOnUse" cx="61.28" cy="85.54" r="25.84" fx="56.52" fy="79.42">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#E53650" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s1f48c-seal-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="109.34" r="15.64">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f48c-seal-glow-l" gradientUnits="userSpaceOnUse" cx="54.82" cy="82.14" r="8.16">
+      <stop offset="0%" stop-color="#FFCBAD" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f48c-seal-glow-r" gradientUnits="userSpaceOnUse" cx="72.5" cy="82.48" r="6.8">
+      <stop offset="0%" stop-color="#FFBC96" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#FF7B6A" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="s1f48c-seal-spec" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#FFDAC4" stop-opacity="0.12" />
+    </linearGradient>
+    <clipPath id="s1f48c-clip-seal"><path d="M 64 108.49 C 62.91 108.49 61.82 107.91 60.67 106.99 C 53.6 101.38 45.81 95.2 45.81 86.05 C 45.81 79.76 50.6 75.51 56.25 75.51 C 59.78 75.51 62.47 77.31 64 79.9 C 65.53 77.31 68.22 75.51 71.75 75.51 C 77.4 75.51 82.19 79.76 82.19 86.05 C 82.19 95.2 74.4 101.38 67.33 106.99 C 66.18 107.91 65.09 108.49 64 108.49 Z" /></clipPath>
+  </defs>
+
+  <g id="layer-envelope">
+    <path d="M 10 41 Q 10 28 23 28 L 105 28 Q 118 28 118 41 L 118 93 Q 118 106 105 106 L 23 106 Q 10 106 10 93 Z" transform="translate(1.2 2)" fill="#9C1E63" fill-opacity="0.22" filter="url(#s1f48c-blur-shadow)" />
+    <g fill="url(#s1f48c-env-base)"><path d="M 10 41 Q 10 28 23 28 L 105 28 Q 118 28 118 41 L 118 93 Q 118 106 105 106 L 23 106 Q 10 106 10 93 Z" /></g>
+    <g clip-path="url(#s1f48c-clip-env)">
+      <ellipse cx="64" cy="106.7" rx="48.21" ry="27.86" fill="url(#s1f48c-env-bounce)" />
+      <ellipse cx="56.29" cy="39.14" rx="32.79" ry="12.54" transform="rotate(-10 56.29 39.14)" fill="url(#s1f48c-env-crown)" />
+    </g>
+    <path d="M 12 104 L 52 68 M 116 104 L 76 68" fill="none" stroke="#DE86B2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  <g id="layer-flap">
+    <path d="M 19.9 36.43 Q 10 28 23 28 L 105 28 Q 118 28 108.1 36.43 L 67.81 70.76 Q 64 74 60.19 70.76 Z" transform="translate(0.6 2.4)" fill="#9C1E63" fill-opacity="0.3" filter="url(#s1f48c-blur-shadow)" />
+    <path d="M 19.9 36.43 Q 10 28 23 28 L 105 28 Q 118 28 108.1 36.43 L 67.81 70.76 Q 64 74 60.19 70.76 Z" fill="url(#s1f48c-flap)" />
+  </g>
+
+  <g id="layer-seal">
+    <path d="M 64 108.49 C 62.91 108.49 61.82 107.91 60.67 106.99 C 53.6 101.38 45.81 95.2 45.81 86.05 C 45.81 79.76 50.6 75.51 56.25 75.51 C 59.78 75.51 62.47 77.31 64 79.9 C 65.53 77.31 68.22 75.51 71.75 75.51 C 77.4 75.51 82.19 79.76 82.19 86.05 C 82.19 95.2 74.4 101.38 67.33 106.99 C 66.18 107.91 65.09 108.49 64 108.49 Z" fill="url(#s1f48c-seal-base)" />
+    <g clip-path="url(#s1f48c-clip-seal)">
+      <ellipse cx="64" cy="107.98" rx="16.32" ry="8.84" fill="url(#s1f48c-seal-bounce)" />
+      <ellipse cx="54.82" cy="82.14" rx="7.48" ry="5.78" transform="rotate(-18 54.82 82.14)" fill="url(#s1f48c-seal-glow-l)" />
+      <ellipse cx="72.5" cy="82.48" rx="6.12" ry="4.76" transform="rotate(14 72.5 82.48)" fill="url(#s1f48c-seal-glow-r)" />
+      <ellipse cx="53.29" cy="81.63" rx="3.23" ry="1.7" transform="rotate(-34 53.29 81.63)" fill="url(#s1f48c-seal-spec)" />
+
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9cc desc-1f9cc">
+  <title id="title-1f9cc">Troll (U+1F9CC)</title>
+  <desc id="desc-1f9cc">Sillymoji troll emoji on a 128x128 master grid featuring a plump lineless green fantasy troll with wild scalloped dark-plum hair, pointed ears, a round nose, minimal warm-plum eyes, cute ivory underbite tusks, a tattered caramel-brown tunic, and a chunky wooden club.</desc>
+
+  <defs>
+    
+    <clipPath id="s1f9cc-clip-head">
+      <ellipse cx="64" cy="45" rx="22" ry="20.5" />
+    </clipPath>
+    <clipPath id="s1f9cc-clip-torso">
+      <path d="M 36.0 78.0 C 36.0 62.0 47.0 56.0 64.0 56.0 C 81.0 56.0 92.0 62.0 92.0 78.0 C 92.0 96.0 84.0 105.0 64.0 105.0 C 44.0 105.0 36.0 96.0 36.0 78.0 Z" />
+    </clipPath>
+    <clipPath id="s1f9cc-clip-club">
+      <path d="M 96.5 84.5 L 105.2 44.0 C 106.8 36.5 113.5 34.5 117.5 37.8 C 121.2 40.8 120.8 47.8 117.2 54.5 L 102.8 86.2 C 101.6 88.6 98.8 89.2 97.2 87.8 C 96.2 87.0 96.0 85.8 96.5 84.5 Z" />
+    </clipPath>
+
+    
+    <filter id="s1f9cc-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+    <filter id="s1f9cc-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.0" />
+    </filter>
+
+    
+    <radialGradient id="s1f9cc-skin-head" gradientUnits="userSpaceOnUse" cx="60" cy="39" r="30" fx="53" fy="30">
+      <stop offset="0%" stop-color="#C8FA75" />
+      <stop offset="30%" stop-color="#58D668" />
+      <stop offset="68%" stop-color="#1E9E6E" />
+      <stop offset="100%" stop-color="#0D696B" />
+    </radialGradient>
+
+    <radialGradient id="s1f9cc-skin-body" gradientUnits="userSpaceOnUse" cx="56" cy="70" r="44" fx="46" fy="62">
+      <stop offset="0%" stop-color="#B8F268" />
+      <stop offset="34%" stop-color="#48C962" />
+      <stop offset="74%" stop-color="#18916C" />
+      <stop offset="100%" stop-color="#0D6166" />
+    </radialGradient>
+
+    <radialGradient id="s1f9cc-skin-limb" cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#8AE66C" />
+      <stop offset="48%" stop-color="#2EB56B" />
+      <stop offset="100%" stop-color="#0E6B6B" />
+    </radialGradient>
+
+    <radialGradient id="s1f9cc-skin-bounce" cx="50%" cy="100%" r="60%">
+      <stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#3BD4A6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#12A67C" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="s1f9cc-nose" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#D6FF8A" />
+      <stop offset="48%" stop-color="#58D668" />
+      <stop offset="100%" stop-color="#188C68" />
+    </radialGradient>
+
+    
+    <radialGradient id="s1f9cc-hair" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34" fx="48" fy="18">
+      <stop offset="0%" stop-color="#70546B" />
+      <stop offset="38%" stop-color="#43283D" />
+      <stop offset="78%" stop-color="#2B1627" />
+      <stop offset="100%" stop-color="#1E0E1C" />
+    </radialGradient>
+
+    
+    <radialGradient id="s1f9cc-tunic" gradientUnits="userSpaceOnUse" cx="56" cy="78" r="36" fx="46" fy="70">
+      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="34%" stop-color="#BA7342" />
+      <stop offset="74%" stop-color="#854434" />
+      <stop offset="100%" stop-color="#54222D" />
+    </radialGradient>
+
+    <linearGradient id="s1f9cc-club" gradientUnits="userSpaceOnUse" x1="100" y1="38" x2="118" y2="86">
+      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="36%" stop-color="#BA7342" />
+      <stop offset="76%" stop-color="#854434" />
+      <stop offset="100%" stop-color="#54222D" />
+    </linearGradient>
+
+    
+    <linearGradient id="s1f9cc-eye-simple" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2D1324" />
+      <stop offset="100%" stop-color="#451F38" />
+    </linearGradient>
+
+    <linearGradient id="s1f9cc-tusk" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="68%" stop-color="#F2F3FA" />
+      <stop offset="100%" stop-color="#C5CCE6" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="layer-legs">
+    <path d="M 42.0 94.0 L 58.0 94.0 L 57.5 113.5 C 57.5 117.5 54.0 119.5 49.0 119.5 L 43.0 119.5 C 38.5 119.5 36.5 117.2 37.5 113.8 Z" fill="url(#s1f9cc-skin-limb)" />
+    <path d="M 70.0 94.0 L 86.0 94.0 L 90.5 113.8 C 91.5 117.2 89.5 119.5 85.0 119.5 L 79.0 119.5 C 74.0 119.5 70.5 117.5 70.5 113.5 Z" fill="url(#s1f9cc-skin-limb)" />
+  </g>
+
+  
+  <g id="layer-club">
+    <path d="M 96.5 84.5 L 105.2 44.0 C 106.8 36.5 113.5 34.5 117.5 37.8 C 121.2 40.8 120.8 47.8 117.2 54.5 L 102.8 86.2 C 101.6 88.6 98.8 89.2 97.2 87.8 C 96.2 87.0 96.0 85.8 96.5 84.5 Z" fill="url(#s1f9cc-club)" />
+    <g clip-path="url(#s1f9cc-clip-club)">
+      <path d="M 107.8 42.5 L 100.2 78.0" fill="none" stroke="#FFE0B5" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round" filter="url(#s1f9cc-blur-soft)" />
+      <circle cx="114.2" cy="46.5" r="2.2" fill="#54222D" fill-opacity="0.42" />
+    </g>
+  </g>
+
+  
+  <g id="layer-body">
+    <path d="M 41.0 66.0 C 29.5 68.5 22.5 78.5 22.5 90.5 C 22.5 96.0 26.8 99.5 31.8 98.5 C 36.2 97.6 38.5 93.2 39.2 86.5 Z" fill="url(#s1f9cc-skin-limb)" />
+    <path d="M 86.0 66.0 C 96.5 68.0 103.5 75.5 103.5 83.5 C 103.5 88.5 99.5 91.8 94.5 90.8 C 90.0 90.0 86.5 85.8 85.5 80.5 Z" fill="url(#s1f9cc-skin-limb)" />
+
+    <path d="M 36.0 78.0 C 36.0 62.0 47.0 56.0 64.0 56.0 C 81.0 56.0 92.0 62.0 92.0 78.0 C 92.0 96.0 84.0 105.0 64.0 105.0 C 44.0 105.0 36.0 96.0 36.0 78.0 Z" fill="url(#s1f9cc-skin-body)" />
+
+    <g clip-path="url(#s1f9cc-clip-torso)">
+      <path d="M 35.0 79.0 L 93.0 79.0 L 93.0 106.0 L 82.0 101.5 L 72.0 105.5 L 62.0 101.0 L 51.0 105.5 L 35.0 103.0 Z" fill="url(#s1f9cc-tunic)" />
+      <path d="M 42.0 55.0 L 55.5 55.0 L 82.0 83.0 L 68.5 85.0 Z" fill="url(#s1f9cc-tunic)" />
+      <rect x="35" y="78.5" width="58" height="5.5" rx="2.5" fill="#54222D" fill-opacity="0.48" />
+      <ellipse cx="64" cy="62" rx="20" ry="8" fill="#0B4F54" fill-opacity="0.32" filter="url(#s1f9cc-blur-shadow)" />
+    </g>
+
+    <circle cx="99.5" cy="83.5" r="7.2" fill="url(#s1f9cc-skin-limb)" />
+  </g>
+
+  
+  <g id="layer-head-back">
+    <path d="M 43.0 42.0 C 33.5 39.5 27.5 41.5 26.5 45.5 C 25.8 48.5 32.5 52.5 43.5 51.5 Z" fill="url(#s1f9cc-skin-limb)" />
+    <path d="M 85.0 42.0 C 94.5 39.5 100.5 41.5 101.5 45.5 C 102.2 48.5 95.5 52.5 84.5 51.5 Z" fill="url(#s1f9cc-skin-limb)" />
+
+    <path d="M 38.0 42.0 C 34.0 33.5 37.5 23.0 45.5 20.0 C 48.5 13.0 57.5 10.0 64.5 12.8 C 71.5 9.5 81.5 13.2 83.5 20.5 C 91.5 23.5 94.5 33.5 90.0 42.0 C 86.5 48.0 41.5 48.0 38.0 42.0 Z" fill="url(#s1f9cc-hair)" />
+  </g>
+
+  
+  <g id="layer-head">
+    <ellipse cx="64" cy="45" rx="22" ry="20.5" fill="url(#s1f9cc-skin-head)" />
+    <g clip-path="url(#s1f9cc-clip-head)">
+      <ellipse cx="64" cy="64.5" rx="20" ry="7.5" fill="url(#s1f9cc-skin-bounce)" />
+      <path d="M 40 31 C 48 27 56 26 64 28 C 72 26 80 27 88 31 L 88 18 L 40 18 Z" fill="#0B5952" fill-opacity="0.22" filter="url(#s1f9cc-blur-soft)" />
+    </g>
+
+    <path d="M 43.0 36.5 C 44.5 24.5 53.0 18.5 64.0 18.5 C 75.0 18.5 83.5 24.5 85.0 36.5 C 80.5 31.0 74.5 28.5 68.5 29.8 C 66.0 27.5 61.5 27.2 58.5 29.8 C 52.5 28.5 47.0 31.2 43.0 36.5 Z" fill="url(#s1f9cc-hair)" />
+    <path d="M 50.5 24.2 C 55.5 20.2 63.0 19.2 70.5 21.0" fill="none" stroke="#8F738A" stroke-opacity="0.44" stroke-width="2.3" stroke-linecap="round" filter="url(#s1f9cc-blur-soft)" />
+
+    <g id="troll-eyes" fill="url(#s1f9cc-eye-simple)">
+      <ellipse cx="54.2" cy="42.2" rx="2.7" ry="3.3" />
+      <ellipse cx="73.8" cy="42.2" rx="2.7" ry="3.3" />
+    </g>
+
+    <ellipse cx="64" cy="48.8" rx="6.2" ry="4.4" fill="#0D696B" fill-opacity="0.22" filter="url(#s1f9cc-blur-soft)" />
+    <ellipse cx="64" cy="47.4" rx="6.2" ry="4.3" fill="url(#s1f9cc-nose)" />
+
+    <path d="M 52.5 55.8 Q 64.0 59.8 75.5 55.8" fill="none" stroke="#3B1A2E" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 53.8 56.6 C 53.6 52.8 55.2 50.6 56.8 51.0 C 58.2 51.4 58.6 54.0 58.2 57.2 Z" fill="url(#s1f9cc-tusk)" />
+    <path d="M 74.2 56.6 C 74.4 52.8 72.8 50.6 71.2 51.0 C 69.8 51.4 69.4 54.0 69.8 57.2 Z" fill="url(#s1f9cc-tusk)" />
+  </g>
+</svg>

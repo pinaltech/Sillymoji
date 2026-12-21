@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f731 desc-1f731">
+  <title id="title-1f731">Alchemical symbol for regulus of antimony-2 (U+1F731)</title>
+  <desc id="desc-1f731">Sillymoji alchemical symbol for regulus of antimony-2: alchemical symbol for regulus of antimony-2: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f731-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M263 9Q200 9 148.5 -21.5Q97 -52 66.5 -103.5Q36 -155 36 -218Q36 -291 77.5 -349.5Q119 -408 187 -432V-480H91V-599H187V-714H339V-599H436V-480H339V-432Q407 -409 448.5 -351.5Q490 -294 490 -218Q490 -155 459.5 -103.5Q429 -52 378 -21.5Q327 9 263 9ZM263 -126Q301 -126 328 -153Q355 -180 355 -218Q355 -257 328 -283.5Q301 -310 263 -310Q225 -310 198 -283.5Q171 -257 171 -218Q171 -180 198 -153Q225 -126 263 -126ZM263 -167Q243 -167 228 -182.5Q213 -198 213 -218Q213 -239 228 -254Q243 -269 263 -269Q284 -269 298.5 -254Q313 -239 313 -218Q313 -198 298.5 -182.5Q284 -167 263 -167Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.12" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 27.62 112.76)" /></mask>
+    <radialGradient id="s1f731-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f731-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f731-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f731-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f731-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f731-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f731-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f731-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f731-blur-11)" /></g>
+  </g>
+</svg>

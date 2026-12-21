@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f76d desc-1f76d">
+  <title id="title-1f76d">Alchemical symbol for retort (U+1F76D)</title>
+  <desc id="desc-1f76d">Sillymoji alchemical symbol for retort: alchemical symbol for retort: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f76d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M293 19Q215 19 157.5 -21Q100 -61 68.5 -134.5Q37 -208 37 -307Q37 -373 62 -440.5Q87 -508 131 -566.5Q175 -625 232 -664Q321 -724 417 -724Q467 -724 501.5 -691.5Q536 -659 536 -612Q536 -569 505 -536.5Q474 -504 430 -500Q383 -495 383 -456Q383 -426 429 -371Q509 -274 509 -193Q509 -134 480 -85.5Q451 -37 402.5 -9Q354 19 293 19ZM419 -588Q431 -588 438.5 -595.5Q446 -603 446 -614Q446 -625 438 -633Q430 -641 419 -641Q409 -641 401.5 -633.5Q394 -626 394 -614Q394 -588 419 -588ZM293 -92Q335 -92 362.5 -121Q390 -150 390 -193Q390 -223 371.5 -251Q353 -279 325 -313Q263 -387 263 -456Q263 -486 276.5 -514.5Q290 -543 313 -564Q313 -565 312 -567.5Q311 -570 310 -571Q308 -577 308 -579Q266 -553 231.5 -508.5Q197 -464 177 -411.5Q157 -359 157 -307Q157 -207 194 -149.5Q231 -92 293 -92Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.92" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 25.44 111.44)" /></mask>
+    <radialGradient id="s1f76d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f76d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f76d-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f76d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f76d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f76d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76d-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f76d-blur-11)" /></g>
+  </g>
+</svg>

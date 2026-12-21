@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2307 desc-2307">
+  <title id="title-2307">Wavy line (U+2307)</title>
+  <desc id="desc-2307">Sillymoji wavy line: wavy line: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2307-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M234 100Q203 82 171.5 62.5Q140 43 115 23Q74 -11 57.5 -45Q41 -79 41 -109Q41 -138 54 -164Q67 -190 90 -211L119 -238Q143 -259 143 -270Q143 -281 119 -302L90 -329Q41 -373 41 -428Q41 -483 90 -527L119 -554Q143 -575 143 -586Q143 -597 121 -616Q99 -636 71.5 -653.5Q44 -671 18 -684L104 -804Q135 -786 163 -767Q191 -748 211 -732Q258 -695 275 -658.5Q292 -622 292 -591Q292 -561 279 -535Q266 -509 243 -487L214 -460Q190 -439 190 -428Q190 -417 214 -396L243 -369Q292 -325 292 -270Q292 -215 243 -171L214 -144Q190 -123 190 -112Q190 -105 197 -98Q204 -91 220 -77Q239 -61 264.5 -43.5Q290 -26 315 -10Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.18" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 46.32 101.38)" /></mask>
+    <radialGradient id="s2307-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2307-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2307-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2307-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2307-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2307-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2307-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2307-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2307-blur-11)" /></g>
+  </g>
+</svg>

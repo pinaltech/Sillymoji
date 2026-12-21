@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccf9 desc-1ccf9">
+  <title id="title-1ccf9">Outlined digit nine (U+1CCF9)</title>
+  <desc id="desc-1ccf9">Sillymoji outlined digit nine: outlined digit nine: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccf9-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M323 -617Q268 -617 236.5 -584Q205 -551 205 -493Q205 -424 236 -389Q267 -354 323 -354Q378 -354 409.5 -390Q441 -426 441 -493Q441 -549 408 -583Q375 -617 323 -617ZM288 -240Q169 -240 105.5 -304Q42 -368 42 -490Q42 -605 117.5 -672.5Q193 -740 323 -740Q458 -740 531.5 -659Q605 -578 605 -420Q605 10 278 10Q223 10 166 1Q142 -3 126.5 -22.5Q111 -42 111 -67V-85Q111 -106 128 -118.5Q145 -131 166 -126Q223 -113 272 -113Q348 -113 391.5 -156Q435 -199 439 -282Q439 -283 438 -283H437Q381 -240 288 -240Z" fill="none" stroke="#FFFFFF" stroke-width="65.62" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 29.49 102.93)" /></mask>
+    <radialGradient id="s1ccf9-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccf9-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccf9-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccf9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccf9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf9-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccf9-blur-11)" /></g>
+  </g>
+</svg>

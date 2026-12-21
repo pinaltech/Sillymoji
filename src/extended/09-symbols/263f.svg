@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263f desc-263f">
+  <title id="title-263f">Mercury (U+263F)</title>
+  <desc id="desc-263f">Sillymoji mercury: mercury: a slate-teal mercury sign with a ring, a crescent of horns above and a cross below</desc>
+
+  <defs>
+    <mask id="s263f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="52" r="20" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 42 14 C 46 34 82 34 86 14" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 64 72 L 64 116" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 48 96 L 80 96" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s263f-p0-base" gradientUnits="userSpaceOnUse" cx="60.8" cy="44.76" r="84.36" fx="51.2" fy="19.68"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s263f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.42" r="52.44"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s263f-p0-crown" gradientUnits="userSpaceOnUse" cx="53.76" cy="25.38" r="36.48"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s263f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s263f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263f-p0-crown)" /><ellipse cx="51.2" cy="28.8" rx="10.88" ry="7.47" transform="rotate(-24 51.2 28.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s263f-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f725 desc-1f725">
+  <title id="title-1f725">Alchemical symbol for copper antimoniate (U+1F725)</title>
+  <desc id="desc-1f725">Sillymoji alchemical symbol for copper antimoniate: alchemical symbol for copper antimoniate: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f725-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M187 0V-68H91V-186H187V-194Q145 -210 110.5 -241.5Q76 -273 56 -316Q36 -359 36 -408Q36 -482 78 -540Q120 -598 187 -622V-631H91V-749H187V-817H339V-749H436V-631H339V-622Q382 -607 416 -576Q450 -545 470 -502Q490 -459 490 -408Q490 -361 471 -318Q452 -275 418 -242.5Q384 -210 339 -194V-186H436V-68H339V0ZM263 -316Q301 -316 328 -343Q355 -370 355 -408Q355 -446 328 -473Q301 -500 263 -500Q225 -500 198 -473Q171 -446 171 -408Q171 -370 198 -343Q225 -316 263 -316Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.44" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 31.81 114)" /></mask>
+    <radialGradient id="s1f725-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f725-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f725-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f725-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f725-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f725-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f725-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f725-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f725-blur-11)" /></g>
+  </g>
+</svg>

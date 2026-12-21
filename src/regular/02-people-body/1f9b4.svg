@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9b4 desc-1f9b4">
+  <title id="title-1f9b4">Bone (U+1F9B4) — Sillymoji v1.0</title>
+  <desc id="desc-1f9b4">Lineless Sillymoji bone emoji: an ivory bone, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f9b4-fill-bone" gradientUnits="userSpaceOnUse" cx="69.14" cy="64" r="51.45" fx="41.36" fy="22.84">
+      <stop offset="0%" stop-color="#FFFEF5" />
+      <stop offset="30%" stop-color="#FFF3D6" />
+      <stop offset="62%" stop-color="#F3DDB8" />
+      <stop offset="88%" stop-color="#D9B98F" />
+      <stop offset="100%" stop-color="#B98F70" />
+    </radialGradient>
+    <clipPath id="s1f9b4-clip-bone">
+      <path d="M 44.36 96.36 L 96.36 44.36 A 9 9 0 0 0 83.64 31.64 L 31.64 83.64 A 9 9 0 1 0 44.36 96.36 Z M 12.55 90.22 A 12.5 12.5 0 1 0 37.55 90.22 A 12.5 12.5 0 1 0 12.55 90.22 Z M 25.28 102.95 A 12.5 12.5 0 1 0 50.28 102.95 A 12.5 12.5 0 1 0 25.28 102.95 Z M 77.72 25.05 A 12.5 12.5 0 1 0 102.72 25.05 A 12.5 12.5 0 1 0 77.72 25.05 Z M 90.45 37.78 A 12.5 12.5 0 1 0 115.45 37.78 A 12.5 12.5 0 1 0 90.45 37.78 Z" />
+    </clipPath>
+    <radialGradient id="s1f9b4-bnc-bone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 117.51) scale(67.91 30.87)">
+      <stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9b4-crn-bone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(47.54 31.07) scale(43.22 22.64)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 44.36 96.36 L 96.36 44.36 A 9 9 0 0 0 83.64 31.64 L 31.64 83.64 A 9 9 0 1 0 44.36 96.36 Z M 12.55 90.22 A 12.5 12.5 0 1 0 37.55 90.22 A 12.5 12.5 0 1 0 12.55 90.22 Z M 25.28 102.95 A 12.5 12.5 0 1 0 50.28 102.95 A 12.5 12.5 0 1 0 25.28 102.95 Z M 77.72 25.05 A 12.5 12.5 0 1 0 102.72 25.05 A 12.5 12.5 0 1 0 77.72 25.05 Z M 90.45 37.78 A 12.5 12.5 0 1 0 115.45 37.78 A 12.5 12.5 0 1 0 90.45 37.78 Z" fill="url(#s1f9b4-fill-bone)" fill-opacity="1" />
+    <g clip-path="url(#s1f9b4-clip-bone)"><rect x="10.55" y="84.58" width="106.9" height="36.99" fill="url(#s1f9b4-bnc-bone)" /><rect x="12.55" y="12.55" width="102.9" height="61.74" fill="url(#s1f9b4-crn-bone)" /></g>
+  </g>
+</svg>

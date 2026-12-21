@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d109 desc-1d109">
+  <title id="title-1d109">Musical symbol dal segno (U+1D109)</title>
+  <desc id="desc-1d109">Sillymoji musical symbol dal segno: musical symbol dal segno: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d109-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M536 -336Q529 -339 522 -339Q511 -339 507 -321H482L502 -448H528Q527 -438 526.5 -432.5Q526 -427 526 -426Q526 -395 546 -373.5Q566 -352 594 -352Q619 -352 635.5 -370Q652 -388 652 -412Q652 -435 636 -455Q620 -475 603 -488Q593 -496 578.5 -511Q564 -526 553 -545.5Q542 -565 542 -588Q542 -632 571 -658.5Q600 -685 640 -685Q672 -685 688 -679Q696 -676 701.5 -674Q707 -672 711 -672Q716 -672 719 -676L727 -685H753L729 -569H705Q705 -653 650 -653Q630 -653 616.5 -640.5Q603 -628 603 -609Q603 -595 617 -575Q631 -555 657 -529Q711 -477 711 -426Q711 -397 695.5 -372.5Q680 -348 654.5 -333.5Q629 -319 599 -319Q583 -319 570.5 -322.5Q558 -326 536 -336ZM754 -392Q768 -392 778 -382.5Q788 -373 788 -357Q788 -343 778 -333Q768 -323 754 -323Q741 -323 729.5 -332.5Q718 -342 718 -357Q718 -372 728 -382Q738 -392 754 -392ZM50 -348Q70 -348 79.5 -358Q89 -368 94 -388L157 -615Q161 -628 161 -640Q161 -647 155 -650Q151 -652 143.5 -654Q136 -656 122 -657V-680H256Q433 -680 433 -533Q433 -473 401 -426Q369 -379 314 -352Q259 -325 189 -325H50ZM389 -361Q389 -376 400.5 -386Q412 -396 425 -396Q437 -396 448 -386Q459 -376 459 -361Q459 -345 449 -335Q439 -325 425 -325Q409 -325 399 -335Q389 -345 389 -361ZM185 -356Q272 -356 315 -407.5Q358 -459 358 -541Q358 -649 265 -649Q255 -649 245.5 -646.5Q236 -644 231 -642L162 -383Q159 -371 159 -367Q159 -356 185 -356Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.86" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 7.22 132.02)" /></mask>
+    <radialGradient id="s1d109-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d109-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d109-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d109-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d109-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d109-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d109-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d109-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d109-blur-11)" /></g>
+  </g>
+</svg>

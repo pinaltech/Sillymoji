@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f764 desc-1f764">
+  <title id="title-1f764">Alchemical symbol for putrefaction (U+1F764)</title>
+  <desc id="desc-1f764">Sillymoji alchemical symbol for putrefaction: alchemical symbol for putrefaction: a satin green glyph</desc>
+
+  <defs>
+    <mask id="s1f764-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M393 0 396 -171 401 -273Q297 -286 219 -350.5Q141 -415 104 -518L51 -503L20 -612L248 -678L279 -569L222 -553Q247 -489 294.5 -448.5Q342 -408 406 -397L415 -676H516L523 -400Q616 -426 678 -525Q666 -518 652.5 -511.5Q639 -505 625 -500L581 -613Q703 -653 784 -750H853Q893 -645 893 -522Q893 -485 890 -449H785Q789 -473 791.5 -491Q794 -509 794 -528Q714 -316 527 -275L533 -171L537 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.22" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 11.71 106.96)" /></mask>
+    <radialGradient id="s1f764-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1f764-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f764-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s1f764-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f764-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f764-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f764-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f764-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f764-blur-11)" /></g>
+  </g>
+</svg>

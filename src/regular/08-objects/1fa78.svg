@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fa78 desc-1fa78">
+  <title id="title-1fa78">Drop of blood (U+1FA78)</title>
+  <desc id="desc-1fa78">Sillymoji drop of blood: drop of blood: a glossy deep-red teardrop with a bright highlight at the upper left</desc>
+
+  <defs>
+    <clipPath id="s1fa78-p0-mask"><path d="M 64 0.4 C 76.6 27.4 100 52.6 100 76 C 100 95.8 83.8 112 64 112 C 44.2 112 28 95.8 28 76 C 28 52.6 51.4 27.4 64 0.4 Z" /></clipPath>
+    <radialGradient id="s1fa78-p0-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="38.08" r="82.88" fx="49.6" fy="13.44"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1fa78-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1fa78-p0-crown" gradientUnits="userSpaceOnUse" cx="52.48" cy="19.04" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.7" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1fa78-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1fa78-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+  </defs>
+
+  <g id="fit" transform="matrix(1 0 0 1 0 6)">
+  <g id="layer-p0">
+    <g clip-path="url(#s1fa78-p0-mask)"><rect x="0" y="-4" width="128" height="132" fill="url(#s1fa78-p0-base)" /><rect x="0" y="-4" width="128" height="132" fill="url(#s1fa78-p0-bounce)" /><rect x="0" y="-4" width="128" height="132" fill="url(#s1fa78-p0-crown)" /><ellipse cx="49.6" cy="22.4" rx="12.24" ry="7.36" transform="rotate(-24 49.6 22.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1fa78-blur-11)" /></g>
+  </g>
+  <g id="layer-hl2">
+    <g filter="url(#s1fa78-blur-09)" opacity="0.75"><path d="M 44 84 Q 46 98 58 104" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </g>
+  </g>
+</svg>

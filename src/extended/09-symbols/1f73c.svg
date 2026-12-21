@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f73c desc-1f73c">
+  <title id="title-1f73c">Alchemical symbol for realgar-2 (U+1F73C)</title>
+  <desc id="desc-1f73c">Sillymoji alchemical symbol for realgar-2: alchemical symbol for realgar-2: a satin green glyph</desc>
+
+  <defs>
+    <mask id="s1f73c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M229 9Q182 9 142.5 -14.5Q103 -38 80 -77Q57 -116 57 -163Q57 -210 80.5 -249Q104 -288 143.5 -311Q183 -334 230 -334H240Q268 -390 303.5 -442Q339 -494 384 -543Q251 -630 60 -630V-746Q127 -760 156 -760Q321 -760 478 -633Q635 -760 802 -760Q831 -760 896 -746V-630Q799 -630 719 -609.5Q639 -589 573 -543Q660 -447 715 -334H727Q775 -334 814 -311Q853 -288 876 -249Q899 -210 899 -163Q899 -116 876 -77Q853 -38 814 -14.5Q775 9 727 9Q680 9 641 -14.5Q602 -38 579 -77Q556 -116 556 -163Q556 -200 570.5 -232Q585 -264 609 -288Q550 -392 478 -465Q441 -428 408.5 -383.5Q376 -339 347 -288Q372 -264 386.5 -232Q401 -200 401 -163Q401 -116 378 -77Q355 -38 316 -14.5Q277 9 229 9ZM229 -118Q247 -118 260.5 -131Q274 -144 274 -163Q274 -182 260.5 -195Q247 -208 229 -208Q210 -208 197.5 -195Q185 -182 185 -163Q185 -144 197.5 -131Q210 -118 229 -118ZM727 -118Q746 -118 759 -131Q772 -144 772 -163Q772 -182 759 -195Q746 -208 727 -208Q708 -208 696 -195Q684 -182 684 -163Q684 -144 696 -131Q708 -118 727 -118Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.79" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 7.23 108.6)" /></mask>
+    <radialGradient id="s1f73c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1f73c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f73c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s1f73c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f73c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f73c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f73c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f73c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f73c-blur-11)" /></g>
+  </g>
+</svg>

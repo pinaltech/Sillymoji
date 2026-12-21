@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f718 desc-1f718">
+  <title id="title-1f718">Alchemical symbol for rock salt (U+1F718)</title>
+  <desc id="desc-1f718">Sillymoji alchemical symbol for rock salt: alchemical symbol for rock salt: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f718-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M296 9Q225 9 166.5 -25.5Q108 -60 73.5 -118.5Q39 -177 39 -248Q39 -305 62 -355Q85 -405 125 -439Q72 -500 72 -584Q72 -671 158 -763L257 -661Q217 -611 217 -584Q217 -552 238 -528.5Q259 -505 296 -505Q333 -505 354 -529Q375 -553 375 -584Q375 -612 335 -661L435 -763Q520 -672 520 -584Q520 -542 506.5 -505.5Q493 -469 467 -439Q508 -405 530.5 -356Q553 -307 553 -248Q553 -177 518.5 -118.5Q484 -60 425.5 -25.5Q367 9 296 9ZM296 -135Q327 -135 352.5 -150.5Q378 -166 393.5 -191.5Q409 -217 409 -248Q409 -279 393.5 -304.5Q378 -330 352.5 -345Q327 -360 296 -360Q265 -360 239.5 -345Q214 -330 198.5 -304.5Q183 -279 183 -248Q183 -217 198.5 -191.5Q214 -166 239.5 -150.5Q265 -135 296 -135Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.81" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 25.66 112.83)" /></mask>
+    <radialGradient id="s1f718-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f718-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f718-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f718-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f718-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f718-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f718-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f718-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f718-blur-11)" /></g>
+  </g>
+</svg>

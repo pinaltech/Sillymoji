@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-262b desc-262b">
+  <title id="title-262b">Farsi symbol (U+262B)</title>
+  <desc id="desc-262b">Sillymoji farsi symbol: farsi symbol: a satin green glyph</desc>
+
+  <defs>
+    <mask id="s262b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M386 -648Q364 -648 351 -660Q338 -672 336 -718Q341 -705 358 -693.5Q375 -682 386 -682Q413 -682 425 -697L430 -703L435 -697Q440 -691 450 -686.5Q460 -682 474 -682Q486 -682 503 -693.5Q520 -705 524 -718Q523 -674 510 -661Q497 -648 474 -648Q447 -648 430 -668Q412 -648 386 -648ZM432 41 412 -14Q389 -9 367 -6Q345 -3 322 -3Q257 -3 201 -24L215 -23H228Q300 -23 367 -49Q283 -96 235 -178.5Q187 -261 187 -358Q187 -440 223 -513.5Q259 -587 324 -638Q249 -536 249 -410Q249 -321 288.5 -240.5Q328 -160 397 -106L385 -610L432 -644L479 -610L467 -106Q538 -161 576.5 -241Q615 -321 615 -410Q615 -535 540 -638Q605 -588 641 -514Q677 -440 677 -358Q677 -261 628.5 -179Q580 -97 497 -49Q564 -23 636 -23H650L663 -24Q606 -3 542 -3Q518 -3 495.5 -6Q473 -9 452 -14ZM250 -59Q190 -81 145 -123.5Q100 -166 75.5 -223Q51 -280 51 -343Q51 -419 85 -483Q119 -547 177.5 -589.5Q236 -632 310 -642Q253 -612 211.5 -563.5Q170 -515 147 -455.5Q124 -396 124 -330Q124 -251 156.5 -181Q189 -111 250 -59ZM617 -59Q676 -109 709.5 -179.5Q743 -250 743 -330Q743 -396 720 -456Q697 -516 655 -564Q613 -612 557 -642Q631 -632 689.5 -589.5Q748 -547 782 -483Q816 -419 816 -343Q816 -280 791 -223Q766 -166 721.5 -123.5Q677 -81 617 -59Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.65" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.33 108.25)" /></mask>
+    <radialGradient id="s262b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s262b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s262b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s262b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s262b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s262b-blur-11)" /></g>
+  </g>
+</svg>

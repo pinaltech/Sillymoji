@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1cef9 desc-1cef9">
+  <title id="title-1cef9">Measured angle with double arc (U+1CEF9)</title>
+  <desc id="desc-1cef9">Sillymoji measured angle with double arc: measured angle with double arc: a satin teal angle opening right with two arcs between its arms</desc>
+
+  <defs>
+    <mask id="s1cef9-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 103.11 33.51 L 18 100 L 112 100" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 54.25 71.68 C 60.57 79.77 64 89.74 64 100" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 65.28 63.06 C 73.52 73.61 78 86.61 78 100" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1cef9-p0-base" gradientUnits="userSpaceOnUse" cx="59.7" cy="53.2" r="78.44" fx="43.8" fy="35.6"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1cef9-p0-bounce" gradientUnits="userSpaceOnUse" cx="65" cy="108.4" r="48.76"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1cef9-p0-crown" gradientUnits="userSpaceOnUse" cx="48.04" cy="39.6" r="33.92"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1cef9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1cef9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1cef9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef9-p0-crown)" /><ellipse cx="43.8" cy="42" rx="18.02" ry="5.6" transform="rotate(-24 43.8 42)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1cef9-blur-11)" /></g>
+  </g>
+</svg>

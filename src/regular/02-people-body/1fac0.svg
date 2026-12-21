@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fac0 desc-1fac0">
+  <title id="title-1fac0">Anatomical Heart (U+1FAC0) — Sillymoji v1.0</title>
+  <desc id="desc-1fac0">Lineless Sillymoji anatomical heart emoji: an anatomical heart with red, blue and pink vessels, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1fac0-fill-ao" gradientUnits="userSpaceOnUse" cx="70.34" cy="29.65" r="37.15" fx="62.02" fy="12.17">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="35%" stop-color="#FF5454" />
+      <stop offset="75%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <clipPath id="s1fac0-clip-ao">
+      <path d="M 73.35 40.3 L 70.46 24.46 A 8.6 8.6 0 0 0 53.42 26.59 L 54.52 42.65 A 9.5 9.5 0 1 0 73.35 40.3 Z M 67.16 32.88 L 80.92 22.56 A 8.2 8.2 0 0 0 71.39 9.22 L 57.17 18.89 A 8.6 8.6 0 1 0 67.16 32.88 Z" />
+    </clipPath>
+    <radialGradient id="s1fac0-bnc-ao" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(68.8 52.37) scale(20.33 13.11)">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF78A8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF78A8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1fac0-fill-ve" gradientUnits="userSpaceOnUse" cx="37.85" cy="32.5" r="36.55" fx="30.56" fy="15.3">
+      <stop offset="0%" stop-color="#8CE6FF" />
+      <stop offset="35%" stop-color="#2EA6FF" />
+      <stop offset="75%" stop-color="#2B62F0" />
+      <stop offset="100%" stop-color="#2D32A6" />
+    </radialGradient>
+    <clipPath id="s1fac0-clip-ve">
+      <path d="M 49.39 42.93 L 42.83 27.16 A 7.4 7.4 0 0 0 28.98 32.35 L 34.42 48.54 A 8 8 0 1 0 49.39 42.93 Z M 42.52 26.49 L 36.16 14.68 A 7 7 0 0 0 23.65 20.94 L 29.29 33.11 A 7.4 7.4 0 1 0 42.52 26.49 Z" />
+    </clipPath>
+    <radialGradient id="s1fac0-bnc-ve" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(36.5 54.86) scale(17.82 12.9)">
+      <stop offset="0%" stop-color="#858FFF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#858FFF" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#858FFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1fac0-fill-pu" gradientUnits="userSpaceOnUse" cx="94.16" cy="35.4" r="26.52" fx="85.74" fy="22.92">
+      <stop offset="0%" stop-color="#FFD4E6" />
+      <stop offset="35%" stop-color="#FF6EA6" />
+      <stop offset="75%" stop-color="#DE3885" />
+      <stop offset="100%" stop-color="#9C1E63" />
+    </radialGradient>
+    <clipPath id="s1fac0-clip-pu">
+      <path d="M 89.93 47.72 L 97.59 35.51 A 6.6 6.6 0 0 0 86.61 28.19 L 78.29 39.96 A 7 7 0 1 0 89.93 47.72 Z M 95.59 37.54 L 105.37 31.2 A 6.2 6.2 0 0 0 98.99 20.58 L 88.8 26.23 A 6.6 6.6 0 1 0 95.59 37.54 Z" />
+    </clipPath>
+    <radialGradient id="s1fac0-bnc-pu" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(92.6 51.62) scale(20.59 9.36)">
+      <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#E87DFF" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1fac0-fill-body" gradientUnits="userSpaceOnUse" cx="65.6" cy="74" r="68" fx="46.16" fy="42">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="35%" stop-color="#FF5454" />
+      <stop offset="75%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <clipPath id="s1fac0-clip-body">
+      <path d="M 64 114 C 57 114 50 104.67 44 98 C 38 91.33 31 82 28 74 C 25 66 24.33 56 26 50 C 27.67 44 33 39.67 38 38 C 43 36.33 51.33 40.67 56 40 C 60.67 39.33 61.33 34.67 66 34 C 70.67 33.33 78.67 33 84 36 C 89.33 39 95.67 45.33 98 52 C 100.33 58.67 100 68.33 98 76 C 96 83.67 91.67 91.67 86 98 C 80.33 104.33 71 114 64 114 Z" />
+    </clipPath>
+    <radialGradient id="s1fac0-bnc-body" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(62 115.6) scale(47.52 24)">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF78A8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF78A8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1fac0-crn-body" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(50.48 48.4) scale(30.24 17.6)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1fac0-clip-heart-art">
+      <path d="M 64 114 C 57 114 50 104.67 44 98 C 38 91.33 31 82 28 74 C 25 66 24.33 56 26 50 C 27.67 44 33 39.67 38 38 C 43 36.33 51.33 40.67 56 40 C 60.67 39.33 61.33 34.67 66 34 C 70.67 33.33 78.67 33 84 36 C 89.33 39 95.67 45.33 98 52 C 100.33 58.67 100 68.33 98 76 C 96 83.67 91.67 91.67 86 98 C 80.33 104.33 71 114 64 114 Z" />
+    </clipPath>
+    <filter id="s1fac0-blur-0_7" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.7" />
+    </filter>
+    <clipPath id="s1fac0-clip-heart-art2">
+      <path d="M 64 114 C 57 114 50 104.67 44 98 C 38 91.33 31 82 28 74 C 25 66 24.33 56 26 50 C 27.67 44 33 39.67 38 38 C 43 36.33 51.33 40.67 56 40 C 60.67 39.33 61.33 34.67 66 34 C 70.67 33.33 78.67 33 84 36 C 89.33 39 95.67 45.33 98 52 C 100.33 58.67 100 68.33 98 76 C 96 83.67 91.67 91.67 86 98 C 80.33 104.33 71 114 64 114 Z" />
+    </clipPath>
+    <filter id="s1fac0-blur-0_4" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.4" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 73.35 40.3 L 70.46 24.46 A 8.6 8.6 0 0 0 53.42 26.59 L 54.52 42.65 A 9.5 9.5 0 1 0 73.35 40.3 Z M 67.16 32.88 L 80.92 22.56 A 8.2 8.2 0 0 0 71.39 9.22 L 57.17 18.89 A 8.6 8.6 0 1 0 67.16 32.88 Z" fill="url(#s1fac0-fill-ao)" fill-opacity="1" />
+    <g clip-path="url(#s1fac0-clip-ao)"><rect x="51.4" y="38.39" width="34.8" height="16.86" fill="url(#s1fac0-bnc-ao)" /></g>
+    <path d="M 49.39 42.93 L 42.83 27.16 A 7.4 7.4 0 0 0 28.98 32.35 L 34.42 48.54 A 8 8 0 1 0 49.39 42.93 Z M 42.52 26.49 L 36.16 14.68 A 7 7 0 0 0 23.65 20.94 L 29.29 33.11 A 7.4 7.4 0 1 0 42.52 26.49 Z" fill="url(#s1fac0-fill-ve)" fill-opacity="1" />
+    <g clip-path="url(#s1fac0-clip-ve)"><rect x="21" y="41.1" width="31" height="16.62" fill="url(#s1fac0-bnc-ve)" /></g>
+    <path d="M 89.93 47.72 L 97.59 35.51 A 6.6 6.6 0 0 0 86.61 28.19 L 78.29 39.96 A 7 7 0 1 0 89.93 47.72 Z M 95.59 37.54 L 105.37 31.2 A 6.2 6.2 0 0 0 98.99 20.58 L 88.8 26.23 A 6.6 6.6 0 1 0 95.59 37.54 Z" fill="url(#s1fac0-fill-pu)" fill-opacity="1" />
+    <g clip-path="url(#s1fac0-clip-pu)"><rect x="75" y="41.64" width="35.2" height="12.61" fill="url(#s1fac0-bnc-pu)" /></g>
+    <path d="M 64 114 C 57 114 50 104.67 44 98 C 38 91.33 31 82 28 74 C 25 66 24.33 56 26 50 C 27.67 44 33 39.67 38 38 C 43 36.33 51.33 40.67 56 40 C 60.67 39.33 61.33 34.67 66 34 C 70.67 33.33 78.67 33 84 36 C 89.33 39 95.67 45.33 98 52 C 100.33 58.67 100 68.33 98 76 C 96 83.67 91.67 91.67 86 98 C 80.33 104.33 71 114 64 114 Z" fill="url(#s1fac0-fill-body)" fill-opacity="1" />
+    <g clip-path="url(#s1fac0-clip-body)"><rect x="24" y="90" width="76" height="29.2" fill="url(#s1fac0-bnc-body)" /><rect x="26" y="34" width="72" height="48" fill="url(#s1fac0-crn-body)" /></g>
+    <g clip-path="url(#s1fac0-clip-heart-art)"><g fill="none" stroke="#FF78A8" stroke-opacity="0.55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_7)"><path d="M 54 46 C 55 50 57 61.67 60 70 C 63 78.33 70 91.67 72 96" /><path d="M 78 44 C 79.33 47.33 85.33 57 86 64 C 86.67 71 82.67 82.33 82 86" /><path d="M 40 58 C 41 61 43 69.67 46 76 C 49 82.33 56 92.67 58 96" /></g></g>
+    <g clip-path="url(#s1fac0-clip-heart-art2)"><g fill="none" stroke="#9C1143" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_4)"><path d="M 52.8 44.8 C 53.8 48.8 55.8 60.47 58.8 68.8 C 61.8 77.13 68.8 90.47 70.8 94.8" /></g></g>
+  </g>
+</svg>

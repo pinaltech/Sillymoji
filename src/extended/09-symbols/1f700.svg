@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f700 desc-1f700">
+  <title id="title-1f700">Alchemical symbol for quintessence (U+1F700)</title>
+  <desc id="desc-1f700">Sillymoji alchemical symbol for quintessence: alchemical symbol for quintessence: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f700-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M692 141Q621 134 567.5 118.5Q514 103 473.5 74.5Q433 46 398 2Q379 5 360 7Q341 9 323 9Q179 9 103.5 -70Q28 -149 28 -299Q28 -420 71 -509.5Q114 -599 192 -648Q270 -697 376 -697Q468 -697 534 -662.5Q600 -628 635.5 -563.5Q671 -499 671 -409Q671 -287 630 -192.5Q589 -98 514 -45Q550 -12 597 4Q644 20 716 25ZM723 0V-687H1126V-572H848V-415H1110V-301H848V-116H1126V0ZM278 -251Q329 -235 366.5 -208.5Q404 -182 440 -138Q541 -207 541 -399Q541 -493 501 -537.5Q461 -582 378 -582Q275 -582 216.5 -505.5Q158 -429 158 -292Q158 -203 193.5 -157.5Q229 -112 302 -107Q285 -120 266 -128.5Q247 -137 227 -144Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.37" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 11.45 89.32)" /></mask>
+    <radialGradient id="s1f700-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f700-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f700-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f700-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f700-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f700-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f700-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f700-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f700-blur-11)" /></g>
+  </g>
+</svg>

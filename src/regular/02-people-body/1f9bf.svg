@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9bf desc-1f9bf">
+  <title id="title-1f9bf">Mechanical Leg (U+1F9BF) — Sillymoji v1.0</title>
+  <desc id="desc-1f9bf">Lineless Sillymoji mechanical leg emoji: a silver mechanical leg with segment rings, brushed silver metal (Shader 8) lit from the upper left with a periwinkle bounce.</desc>
+
+  <defs>
+    <radialGradient id="s1f9bf-skin-m0" gradientUnits="userSpaceOnUse" cx="65.03" cy="59.22" r="98.44" fx="40.67" fy="18.56">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#D4DDF2" />
+      <stop offset="62%" stop-color="#AEBBDD" />
+      <stop offset="86%" stop-color="#92A0C4" />
+      <stop offset="100%" stop-color="#5C678F" />
+    </radialGradient>
+    <radialGradient id="s1f9bf-bounce-m0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(63 119.14) scale(66.98 32.1)">
+      <stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.72" />
+      <stop offset="46%" stop-color="#93A1CC" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#92A0C4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9bf-crown-m0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(48.79 27.12) rotate(-10) scale(42.62 23.54)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D4DDF2" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1f9bf-blur-1_6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+    <filter id="s1f9bf-blur-0_9" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.9" />
+    </filter>
+    <filter id="s1f9bf-blur-0_5" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.5" />
+    </filter>
+    <filter id="s1f9bf-blur-1_3" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.3" />
+    </filter>
+    <mask id="s1f9bf-union-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 81.63 15.86 L 53.5 45.82 A 15.86 15.86 0 0 0 75.09 68.96 L 106.92 42.95 A 18.57 18.57 0 1 0 81.63 15.86 Z" fill="#FFFFFF" /><path d="M 49.3 54.86 L 44.86 93.53 A 11.24 11.24 0 0 0 66.58 98.68 L 79.95 62.12 A 15.86 15.86 0 1 0 49.3 54.86 Z" fill="#FFFFFF" /><path d="M 48.31 86.64 L 35.36 98.85 A 9.64 9.64 0 0 0 47.22 113.94 L 62.15 104.25 A 11.24 11.24 0 1 0 48.31 86.64 Z" fill="#FFFFFF" /><path d="M 40.38 96.35 L 19.47 99.85 A 8.63 8.63 0 0 0 21.51 116.98 L 42.66 115.47 A 9.64 9.64 0 1 0 40.38 96.35 Z" fill="#FFFFFF" />
+    </mask>
+    <radialGradient id="s1f9bf-knee-ring" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#82759E" />
+      <stop offset="35%" stop-color="#4A3B61" />
+      <stop offset="75%" stop-color="#2E1E3D" />
+      <stop offset="100%" stop-color="#1E1129" />
+    </radialGradient>
+    <radialGradient id="s1f9bf-knee-led" cx="40%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="35%" stop-color="#C4FFFF" stop-opacity="1" />
+      <stop offset="70%" stop-color="#29D4E8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#178CE0" stop-opacity="0.85" />
+    </radialGradient>
+  </defs>
+
+  <g id="layer-m-0">
+    <path d="M 81.63 15.86 L 53.5 45.82 A 15.86 15.86 0 0 0 75.09 68.96 L 106.92 42.95 A 18.57 18.57 0 1 0 81.63 15.86 Z" fill="url(#s1f9bf-skin-m0)" /><path d="M 49.3 54.86 L 44.86 93.53 A 11.24 11.24 0 0 0 66.58 98.68 L 79.95 62.12 A 15.86 15.86 0 1 0 49.3 54.86 Z" fill="url(#s1f9bf-skin-m0)" /><path d="M 48.31 86.64 L 35.36 98.85 A 9.64 9.64 0 0 0 47.22 113.94 L 62.15 104.25 A 11.24 11.24 0 1 0 48.31 86.64 Z" fill="url(#s1f9bf-skin-m0)" /><path d="M 40.38 96.35 L 19.47 99.85 A 8.63 8.63 0 0 0 21.51 116.98 L 42.66 115.47 A 9.64 9.64 0 1 0 40.38 96.35 Z" fill="url(#s1f9bf-skin-m0)" />
+    <g mask="url(#s1f9bf-union-m0)"><rect x="-3.98" y="87.04" width="133.95" height="64.2" fill="url(#s1f9bf-bounce-m0)" /><rect x="-6.61" y="-28.29" width="110.82" height="110.82" fill="url(#s1f9bf-crown-m0)" /><g filter="url(#s1f9bf-blur-1_3)" fill="none" stroke="#92A0C4" opacity="0.3" stroke-linecap="round"><path d="M 90.98 48.23 C 88.07 50.47 78.3 53.42 73.52 61.68 C 68.75 69.94 67.23 89.49 62.33 97.78 C 57.43 106.07 50.22 108.87 44.12 111.43 C 38.02 114 28.8 112.89 25.74 113.18" stroke-width="8.95" stroke-linejoin="round" /></g><g filter="url(#s1f9bf-blur-0_9)" fill="none" stroke="#FFFFFF" opacity="0.34" stroke-linecap="round"><path d="M 78.06 34.38 C 74.98 37.56 63.95 43.69 59.6 53.45 C 55.25 63.2 55.12 84.77 51.95 92.91 C 48.78 101.04 45.13 100.34 40.58 102.26 C 36.04 104.18 27.35 104.07 24.7 104.44" stroke-width="5.37" stroke-linejoin="round" /></g></g>
+  </g>
+  <g id="layer-over">
+    <path d="M 51.01 72.73 L 70.08 74.74" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="2.01" stroke-linecap="round" />
+    <path d="M 52.01 73.73 L 71.08 75.74" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 46.99 88.79 L 65.06 92.81" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="2.01" stroke-linecap="round" />
+    <path d="M 47.99 89.79 L 66.06 93.81" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 73.09 38.61 L 91.16 48.64" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="2.01" stroke-linecap="round" />
+    <path d="M 74.09 39.61 L 92.16 49.64" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round" />
+    <circle cx="65.06" cy="56.67" r="8.53" fill="url(#s1f9bf-knee-ring)" />
+    <circle cx="65.06" cy="56.67" r="5.22" fill="url(#s1f9bf-knee-led)" />
+  </g>
+</svg>

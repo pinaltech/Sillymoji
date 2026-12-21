@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d1b4 desc-1d1b4">
+  <title id="title-1d1b4">Musical symbol damp (U+1D1B4)</title>
+  <desc id="desc-1d1b4">Sillymoji musical symbol damp: musical symbol damp: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d1b4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M172 -397Q137 -402 110.5 -427.5Q84 -453 79 -489H50V-515H79Q83 -552 109 -578.5Q135 -605 172 -609V-637H198V-609Q235 -605 261 -578.5Q287 -552 291 -515H319V-489H291Q287 -453 260.5 -427.5Q234 -402 198 -397V-368H172ZM172 -420V-489H102Q107 -463 126.5 -444Q146 -425 172 -420ZM198 -420Q224 -424 243.5 -443.5Q263 -463 267 -489H198ZM102 -515H172V-586Q145 -582 125.5 -561.5Q106 -541 102 -515ZM198 -515H268Q264 -542 244.5 -562Q225 -582 198 -586Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.23" stroke-linejoin="round" transform="matrix(0.37 0 0 0.37 -4.59 250.8)" /></mask>
+    <radialGradient id="s1d1b4-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d1b4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d1b4-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d1b4-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d1b4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1b4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1b4-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1b4-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1b4-blur-11)" /></g>
+  </g>
+</svg>

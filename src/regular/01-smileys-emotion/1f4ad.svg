@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4ad desc-1f4ad">
+  <title id="title-1f4ad">Thought Balloon (U+1F4AD)</title>
+  <desc id="desc-1f4ad">Sillymoji thought balloon: a plump lineless pearl-white scalloped cloud bubble with periwinkle-lavender hems and two small trailing thought bubbles at the lower left.</desc>
+
+  <defs>
+    <filter id="s1f4ad-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f4ad-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f4ad-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f4ad-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s1f4ad-cloud-base" gradientUnits="userSpaceOnUse" cx="59.98" cy="35.8" r="61.75" fx="48.95" fy="20.29">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#F4F5FD" />
+      <stop offset="60%" stop-color="#D8DDF1" />
+      <stop offset="86%" stop-color="#B3BDE0" />
+      <stop offset="100%" stop-color="#98A4D2" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-cloud-bounce" gradientUnits="userSpaceOnUse" cx="65.5" cy="89.41" r="35.75">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-cloud-crown" gradientUnits="userSpaceOnUse" cx="58.14" cy="20.29" r="27.62">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <mask id="s1f4ad-clip-cloud" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><circle cx="34" cy="50" r="20" /><circle cx="56" cy="32" r="23" /><circle cx="82" cy="32" r="22" /><circle cx="98" cy="50" r="19" /><circle cx="84" cy="65" r="21" /><circle cx="60" cy="67" r="21" /><circle cx="36" cy="65" r="17" /></g></mask>
+    <radialGradient id="s1f4ad-t1-base" gradientUnits="userSpaceOnUse" cx="27.04" cy="94.11" r="12.21" fx="25.11" fy="90.57">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#F4F5FD" />
+      <stop offset="60%" stop-color="#D8DDF1" />
+      <stop offset="86%" stop-color="#B3BDE0" />
+      <stop offset="100%" stop-color="#98A4D2" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-t1-bounce" gradientUnits="userSpaceOnUse" cx="28" cy="106.32" r="7.07">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-t1-crown" gradientUnits="userSpaceOnUse" cx="26.71" cy="90.57" r="5.46">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f4ad-clip-t1"><circle cx="28" cy="97" r="9" /></clipPath>
+    <radialGradient id="s1f4ad-t2-base" gradientUnits="userSpaceOnUse" cx="14.46" cy="109.39" r="6.79" fx="13.39" fy="107.43">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#F4F5FD" />
+      <stop offset="60%" stop-color="#D8DDF1" />
+      <stop offset="86%" stop-color="#B3BDE0" />
+      <stop offset="100%" stop-color="#98A4D2" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-t2-bounce" gradientUnits="userSpaceOnUse" cx="15" cy="116.18" r="3.93">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f4ad-t2-crown" gradientUnits="userSpaceOnUse" cx="14.29" cy="107.43" r="3.04">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f4ad-clip-t2"><circle cx="15" cy="111" r="5" /></clipPath>
+  </defs>
+
+  <g id="layer-cloud">
+    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="34" cy="50" r="20" /><circle cx="56" cy="32" r="23" /><circle cx="82" cy="32" r="22" /><circle cx="98" cy="50" r="19" /><circle cx="84" cy="65" r="21" /><circle cx="60" cy="67" r="21" /><circle cx="36" cy="65" r="17" /></g>
+    <g fill="url(#s1f4ad-cloud-base)"><circle cx="34" cy="50" r="20" /><circle cx="56" cy="32" r="23" /><circle cx="82" cy="32" r="22" /><circle cx="98" cy="50" r="19" /><circle cx="84" cy="65" r="21" /><circle cx="60" cy="67" r="21" /><circle cx="36" cy="65" r="17" /></g>
+    <g mask="url(#s1f4ad-clip-cloud)">
+      <ellipse cx="65.5" cy="88.71" rx="45.98" ry="28.21" fill="url(#s1f4ad-cloud-bounce)" />
+      <ellipse cx="58.14" cy="20.29" rx="31.27" ry="12.7" transform="rotate(-10 58.14 20.29)" fill="url(#s1f4ad-cloud-crown)" />
+    </g>
+  </g>
+
+  <g id="layer-trail">
+    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="28" cy="97" r="9" /></g>
+    <g fill="url(#s1f4ad-t1-base)"><circle cx="28" cy="97" r="9" /></g>
+    <g clip-path="url(#s1f4ad-clip-t1)">
+      <ellipse cx="28" cy="106.16" rx="8.04" ry="6.43" fill="url(#s1f4ad-t1-bounce)" />
+      <ellipse cx="26.71" cy="90.57" rx="5.46" ry="2.89" transform="rotate(-10 26.71 90.57)" fill="url(#s1f4ad-t1-crown)" />
+    </g>
+    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="15" cy="111" r="5" /></g>
+    <g fill="url(#s1f4ad-t2-base)"><circle cx="15" cy="111" r="5" /></g>
+    <g clip-path="url(#s1f4ad-clip-t2)">
+      <ellipse cx="15" cy="116.09" rx="4.46" ry="3.57" fill="url(#s1f4ad-t2-bounce)" />
+      <ellipse cx="14.29" cy="107.43" rx="3.04" ry="1.61" transform="rotate(-10 14.29 107.43)" fill="url(#s1f4ad-t2-crown)" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2621 desc-2621">
+  <title id="title-2621">Caution sign (U+2621)</title>
+  <desc id="desc-2621">Sillymoji caution sign: caution sign: a yellow dangerous-bend symbol</desc>
+
+  <defs>
+    <mask id="s2621-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M225 0Q164 0 135.5 -24.5Q107 -49 107 -89Q107 -117 124 -146Q141 -175 173 -211L460 -535Q483 -561 499 -585Q515 -609 515 -621Q515 -641 498 -648Q481 -655 448 -655H51V-715H463Q523 -715 552 -691Q581 -667 581 -629Q581 -600 564 -570.5Q547 -541 515 -504L209 -158Q190 -136 181.5 -120Q173 -104 173 -94Q173 -74 190 -67Q207 -60 240 -60H619V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14.3" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 17.15 114)" /></mask>
+    <radialGradient id="s2621-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s2621-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2621-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s2621-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2621-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2621-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2621-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2621-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2621-blur-11)" /></g>
+  </g>
+</svg>

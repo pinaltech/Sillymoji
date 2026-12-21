@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d94c desc-1d94c">
+  <title id="title-1d94c">Signwriting travel-wallplane rotation-wallplane double (U+1D94C)</title>
+  <desc id="desc-1d94c">Sillymoji signwriting travel-wallplane rotation-wallplane double: signwriting travel-wallplane rotation-wallplane double: a satin plum glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s1d94c-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1d94c-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1d94c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d94c-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1d94c-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M554 -342V-227Q600 -217 643 -192.5Q686 -168 723 -129L709 -114Q666 -160 613.5 -186Q561 -212 502 -212Q452 -212 407 -193.5Q362 -175 321 -141L350 -112Q384 -140 422 -155Q460 -170 501 -170Q551 -170 597 -148Q643 -126 680 -86L665 -71Q613 -126 554 -142V82H533V-146Q517 -149 501 -149Q484 -149 469 -146V82H448V-142Q406 -129 365 -97L421 -41H247V-215L306 -156Q372 -212 448 -227V-342Q406 -329 365 -297L421 -241H247V-415L306 -356Q372 -412 448 -427V-516H335L500 -681L665 -516H554V-427Q600 -417 643 -392.5Q686 -368 723 -329L709 -314Q666 -360 613.5 -386Q561 -412 502 -412Q452 -412 407 -393.5Q362 -375 321 -341L350 -312Q384 -340 422 -355Q460 -370 501 -370Q551 -370 597 -348Q643 -326 680 -286L665 -271Q613 -326 554 -342ZM533 -516H469V-430Q477 -431 485 -431.5Q493 -432 501 -432Q509 -432 517 -431.5Q525 -431 533 -430ZM501 -232Q509 -232 517 -231.5Q525 -231 533 -230V-346Q517 -349 501 -349Q484 -349 469 -346V-230Q477 -231 485 -231.5Q493 -232 501 -232Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.58" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 11.88 96.19)" /></mask>
+    <radialGradient id="s1d94c-p1-base" gradientUnits="userSpaceOnUse" cx="61.41" cy="50.78" r="61.12" fx="53.65" fy="32.61"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
+    <radialGradient id="s1d94c-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="107.78" r="38"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d94c-p1-crown" gradientUnits="userSpaceOnUse" cx="55.72" cy="36.74" r="26.43"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
+    <filter id="s1d94c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1d94c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1d94c-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d94c-p1-crown)" /><ellipse cx="53.65" cy="39.22" rx="8.8" ry="5.74" transform="rotate(-24 53.65 39.22)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d94c-blur-11)" /></g>
+  </g>
+</svg>

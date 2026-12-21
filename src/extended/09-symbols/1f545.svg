@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f545 desc-1f545">
+  <title id="title-1f545">Symbol for marks chapter (U+1F545)</title>
+  <desc id="desc-1f545">Sillymoji symbol for marks chapter: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f545-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M677 -769Q615 -769 553.5 -783Q492 -797 436.5 -815Q381 -833 336 -847Q291 -861 263 -861Q228 -861 208.5 -837Q189 -813 188 -772H139Q139 -805 152 -836.5Q165 -868 192.5 -889Q220 -910 263 -910Q297 -910 343.5 -896Q390 -882 445 -864Q500 -846 559 -832Q618 -818 677 -818ZM329 -405V-729H365L370 -697H372Q383 -712 400 -722.5Q417 -733 445 -733Q490 -733 518 -703Q546 -673 546 -612Q546 -552 518 -521.5Q490 -491 444 -491Q417 -491 400 -501Q383 -511 372 -524H370Q370 -517 371 -505.5Q372 -494 372 -486V-405ZM51 0V-714H184L404 -129H408L632 -714H764V0H675V-439Q675 -491 677.5 -542Q680 -593 682 -625H678L440 0H366L131 -626H127Q130 -595 132 -542.5Q134 -490 134 -433V0ZM439 -527Q471 -527 486.5 -551.5Q502 -576 502 -613Q502 -651 486 -673.5Q470 -696 438 -696Q402 -696 387 -677Q372 -658 372 -620V-612Q372 -572 386.5 -549.5Q401 -527 439 -527Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.27" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 21.01 112)" /></mask>
+    <radialGradient id="s1f545-p0-base" gradientUnits="userSpaceOnUse" cx="60.17" cy="48.42" r="72.08" fx="48.68" fy="26.99"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f545-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.62" r="44.8"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f545-p0-crown" gradientUnits="userSpaceOnUse" cx="51.74" cy="31.86" r="31.17"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f545-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f545-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f545-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f545-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f545-p0-crown)" /><ellipse cx="48.68" cy="34.78" rx="13.02" ry="6.56" transform="rotate(-24 48.68 34.78)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f545-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5e0 desc-1f5e0">
+  <title id="title-1f5e0">Stock chart (U+1F5E0)</title>
+  <desc id="desc-1f5e0">Sillymoji stock chart: stock chart: a satin green pictograph on a pearl rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s1f5e0-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1f5e0-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f5e0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5e0-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f5e0-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M95 15V-715H125V-346L208 -411Q226 -425 239 -424Q252 -423 266 -406L341 -317Q349 -307 353.5 -307Q358 -307 366 -317L547 -536Q564 -557 577.5 -556.5Q591 -556 610 -535L774 -349Q782 -340 787.5 -340.5Q793 -341 802 -349L862 -404Q883 -423 899 -406Q915 -388 894 -369L818 -300Q796 -281 783 -281.5Q770 -282 753 -301L590 -485Q583 -493 578.5 -494Q574 -495 566 -485L383 -263Q367 -244 353.5 -243.5Q340 -243 325 -261L244 -358Q237 -366 232 -366Q227 -366 218 -359L125 -286V-15H909V15Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.86" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 18.43 95.59)" /></mask>
+    <radialGradient id="s1f5e0-p1-base" gradientUnits="userSpaceOnUse" cx="60.26" cy="53.33" r="55.35" fx="49.04" fy="38.66"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1f5e0-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="99.34" r="34.41"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5e0-p1-crown" gradientUnits="userSpaceOnUse" cx="52.03" cy="42" r="23.94"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s1f5e0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f5e0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1f5e0-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5e0-p1-crown)" /><ellipse cx="49.04" cy="44" rx="12.72" ry="4.87" transform="rotate(-24 49.04 44)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f5e0-blur-11)" /></g>
+  </g>
+</svg>

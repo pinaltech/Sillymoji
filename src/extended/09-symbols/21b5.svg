@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-21b5 desc-21b5">
+  <title id="title-21b5">Downwards arrow with corner leftwards (U+21B5)</title>
+  <desc id="desc-21b5">Sillymoji downwards arrow with corner leftwards: downwards arrow with corner leftwards: a satin navy glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s21b5-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s21b5-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s21b5-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s21b5-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s21b5-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M335 25Q231 -97 115 -155V-184Q228 -241 335 -364H393Q368 -312 344 -271.5Q320 -231 296 -205H536V-582H607V-134H296Q320 -108 344 -67.5Q368 -27 393 25Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="23.96" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 18.8 98.87)" /></mask>
+    <radialGradient id="s21b5-p1-base" gradientUnits="userSpaceOnUse" cx="60.77" cy="51.36" r="58.46" fx="51.08" fy="33.98"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s21b5-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="105.87" r="36.34"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s21b5-p1-crown" gradientUnits="userSpaceOnUse" cx="53.66" cy="37.93" r="25.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s21b5-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s21b5-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s21b5-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s21b5-p1-crown)" /><ellipse cx="51.08" cy="40.3" rx="10.98" ry="5.54" transform="rotate(-24 51.08 40.3)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s21b5-blur-11)" /></g>
+  </g>
+</svg>

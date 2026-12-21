@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2764-200d-1f525 desc-2764-200d-1f525">
+  <title id="title-2764-200d-1f525">Heart on Fire (U+2764 U+200D U+1F525)</title>
+  <desc id="desc-2764-200d-1f525">Sillymoji heart on fire: a plump lineless red heart crowned by three self-lit flame tongues rising behind its lobes and a glowing yellow-orange flame burning across its face.</desc>
+
+  <defs>
+    <filter id="s2764-200d-1f525-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2764-200d-1f525-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s2764-200d-1f525-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s2764-200d-1f525-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s2764-200d-1f525-fire-back" gradientUnits="userSpaceOnUse" cx="64" cy="54" r="56" fx="64" fy="68">
+      <stop offset="0%" stop-color="#FFFCE0" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="62%" stop-color="#FF832B" />
+      <stop offset="100%" stop-color="#FF4545" />
+    </radialGradient>
+    <radialGradient id="s2764-200d-1f525-heart-base" gradientUnits="userSpaceOnUse" cx="57.12" cy="57.66" r="65.36" fx="45.08" fy="42.18">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#E53650" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s2764-200d-1f525-heart-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.86" r="39.56">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2764-200d-1f525-heart-glow-l" gradientUnits="userSpaceOnUse" cx="40.78" cy="49.06" r="20.64">
+      <stop offset="0%" stop-color="#FFCBAD" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2764-200d-1f525-heart-glow-r" gradientUnits="userSpaceOnUse" cx="85.5" cy="49.92" r="17.2">
+      <stop offset="0%" stop-color="#FFBC96" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#FF7B6A" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="s2764-200d-1f525-heart-spec" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#FFDAC4" stop-opacity="0.12" />
+    </linearGradient>
+    <clipPath id="s2764-200d-1f525-clip-heart"><path d="M 64 115.71 C 61.25 115.71 58.5 114.25 55.57 111.93 C 37.68 97.74 17.99 82.08 17.99 58.95 C 17.99 43.04 30.12 32.29 44.39 32.29 C 53.34 32.29 60.13 36.85 64 43.38 C 67.87 36.85 74.66 32.29 83.61 32.29 C 97.88 32.29 110.01 43.04 110.01 58.95 C 110.01 82.08 90.32 97.74 72.43 111.93 C 69.5 114.25 66.75 115.71 64 115.71 Z" /></clipPath>
+    <radialGradient id="s2764-200d-1f525-fire-front" gradientUnits="userSpaceOnUse" cx="64" cy="98" r="44" fx="64" fy="109">
+      <stop offset="0%" stop-color="#FFFCE0" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="62%" stop-color="#FF832B" />
+      <stop offset="100%" stop-color="#FF4545" />
+    </radialGradient>
+  </defs>
+
+  <g id="layer-flames-back">
+    <path d="M 30 12 C 33 20 50.5 24 49 36.8 C 48.4 48 40 52 34 52 C 28 52 19.6 48 19 36.8 C 18.4 28 25 25.6 27.4 20 C 31 24 32.2 24 33.4 20 C 32 16 30 14 30 12 Z" fill="url(#s2764-200d-1f525-fire-back)" />
+    <path d="M 64 8 C 67.2 16.4 81.6 20.6 80 34.04 C 79.36 45.8 70.4 50 64 50 C 57.6 50 48.64 45.8 48 34.04 C 47.36 24.8 54.4 22.28 56.96 16.4 C 60.8 20.6 62.08 20.6 63.36 16.4 C 64 12.2 64 10.1 64 8 Z" fill="url(#s2764-200d-1f525-fire-back)" />
+    <path d="M 100 14 C 102.8 22 110.4 26 109 38.8 C 108.44 50 100.6 54 95 54 C 89.4 54 81.56 50 81 38.8 C 80.44 30 86.6 27.6 88.84 22 C 92.2 26 93.32 26 94.44 22 C 97.5 18 100 16 100 14 Z" fill="url(#s2764-200d-1f525-fire-back)" />
+  </g>
+
+  <g id="layer-heart">
+    <path d="M 64 115.71 C 61.25 115.71 58.5 114.25 55.57 111.93 C 37.68 97.74 17.99 82.08 17.99 58.95 C 17.99 43.04 30.12 32.29 44.39 32.29 C 53.34 32.29 60.13 36.85 64 43.38 C 67.87 36.85 74.66 32.29 83.61 32.29 C 97.88 32.29 110.01 43.04 110.01 58.95 C 110.01 82.08 90.32 97.74 72.43 111.93 C 69.5 114.25 66.75 115.71 64 115.71 Z" fill="url(#s2764-200d-1f525-heart-base)" />
+    <g clip-path="url(#s2764-200d-1f525-clip-heart)">
+      <ellipse cx="64" cy="114.42" rx="41.28" ry="22.36" fill="url(#s2764-200d-1f525-heart-bounce)" />
+      <ellipse cx="40.78" cy="49.06" rx="18.92" ry="14.62" transform="rotate(-18 40.78 49.06)" fill="url(#s2764-200d-1f525-heart-glow-l)" />
+      <ellipse cx="85.5" cy="49.92" rx="15.48" ry="12.04" transform="rotate(14 85.5 49.92)" fill="url(#s2764-200d-1f525-heart-glow-r)" />
+      <ellipse cx="36.91" cy="47.77" rx="8.17" ry="4.3" transform="rotate(-34 36.91 47.77)" fill="url(#s2764-200d-1f525-heart-spec)" />
+
+    </g>
+  </g>
+
+  <g id="layer-flame-front">
+    <path d="M 66 54 C 70.6 64.8 89.3 70.2 87 87.48 C 86.08 102.6 73.2 108 64 108 C 54.8 108 41.92 102.6 41 87.48 C 40.08 75.6 50.2 72.36 53.88 64.8 C 59.4 70.2 61.24 70.2 63.08 64.8 C 65 59.4 66 56.7 66 54 Z" fill="url(#s2764-200d-1f525-fire-front)" />
+    <path d="M 65 72 C 67.4 78.8 77.2 82.2 76 93.08 C 75.52 102.6 68.8 106 64 106 C 59.2 106 52.48 102.6 52 93.08 C 51.52 85.6 56.8 83.56 58.72 78.8 C 61.6 82.2 62.56 82.2 63.52 78.8 C 64.5 75.4 65 73.7 65 72 Z" fill="#FFFCE0" fill-opacity="0.85" />
+  </g>
+</svg>

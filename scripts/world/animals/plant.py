@@ -1,0 +1,760 @@
+"""Flowers (12) and other plants (17)."""
+from animals.kit import *
+from reg import sym
+
+# Custom ramps for plants needing crisp light-mode or moody wilted shading
+RAMP_LOTUS_BLUSH = dict(highlight="#FFE6F2", core="#FFADCE", falloff="#F068A0", deep="#B82C6C", bounce="#FFC4DE")
+RAMP_TULIP_CENTER = dict(highlight="#FFA8C8", core="#FF5488", falloff="#E0245E", deep="#94123D", bounce="#FF85B0")
+RAMP_WILTED_RED = dict(highlight="#E87A8E", core="#B83254", falloff="#7D1D3B", deep="#4A1124", bounce="#C95978")
+RAMP_WILTED_STEM = dict(highlight="#B0C47C", core="#6D8C4A", falloff="#496634", deep="#2B4223", bounce="#8DA662")
+RAMP_WIND = dict(highlight="#96BDFF", core="#6B98F5", falloff="#4B76D9", deep="#3456B0", bounce="#A8C8FF")
+RAMP_EGG_BLUE = dict(highlight="#BDEEFF", core="#74CEFF", falloff="#3FA0EA", deep="#226CB8", bounce="#9AE2FF")
+RAMP_KRAFT = dict(highlight="#FFF0D6", core="#EAC596", falloff="#C99660", deep="#8C5932", bounce="#F5D6AC")
+RAMP_SOIL = dict(highlight="#B87E56", core="#8C5436", falloff="#633522", deep="#3D1F14", bounce="#9E6542")
+RAMP_NEST_HOLLOW = dict(highlight="#78422B", core="#542A1A", falloff="#3A1B10", deep="#241009", bounce="#6E3B26")
+RAMP_HYACINTH_LILAC = dict(highlight="#EED6FF", core="#B875FF", falloff="#8240DE", deep="#4C1E99", bounce="#D2A3FF")
+
+
+def petals(cx, cy, n, dist, rx, ry, rot=0):
+    sh = Shape()
+    for i in range(n):
+        a = rot + i * 360 / n
+        sh = sh + Shape().fill(ell(cx, cy - dist, rx, ry)).tf(R(a, cx, cy))
+    return sh
+
+
+def notched_petal_d(cx, cy, dist, rx, ry, notch=6.5):
+    """Single petal centered at (cx, cy - dist) with a soft sakura V-notch at its outer tip."""
+    ty = cy - dist - ry
+    by = cy - dist + ry * 0.92
+    my = cy - dist
+    return (
+        f"M {f(cx)} {f(by)} "
+        f"C {f(cx - rx * 1.05)} {f(my + ry * 0.45)} {f(cx - rx * 1.12)} {f(ty + ry * 0.35)} {f(cx - rx * 0.36)} {f(ty + 1.5)} "
+        f"Q {f(cx - rx * 0.14)} {f(ty + 0.5)} {f(cx)} {f(ty + notch)} "
+        f"Q {f(cx + rx * 0.14)} {f(ty + 0.5)} {f(cx + rx * 0.36)} {f(ty + 1.5)} "
+        f"C {f(cx + rx * 1.12)} {f(ty + ry * 0.35)} {f(cx + rx * 1.05)} {f(my + ry * 0.45)} {f(cx)} {f(by)} Z"
+    )
+
+
+def leaf_d(x0, y0, x1, y1, w):
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = x1 - x0, y1 - y0
+    L_ = math.hypot(dx, dy)
+    nx, ny = -dy / L_ * w, dx / L_ * w
+    return f"M {f(x0)} {f(y0)} Q {f(mx + nx)} {f(my + ny)} {f(x1)} {f(y1)} Q {f(mx - nx)} {f(my - ny)} {f(x0)} {f(y0)} Z"
+
+
+def stem(g, d, w=6):
+    L(g, d, w, "green", sh=True, flat=False)
+
+
+def leaf(g, x0, y0, x1, y1, w=10, ramp="leaf"):
+    d = leaf_d(x0, y0, x1, y1, w)
+    P(g, d, ramp, sh=True, bbox=(min(x0, x1) - w, min(y0, y1) - w, max(x0, x1) + w, max(y0, y1) + w), gloss=False)
+    I(g, f"M {f(x0)} {f(y0)} L {f(x0 + (x1 - x0) * 0.84)} {f(y0 + (y1 - y0) * 0.84)}", "#0D696B", w=1.6, op=0.45, clip=d)
+
+
+def bloom(g, cx, cy, n, dist, rx, ry, ramp, center, cr, rot=0, cramp=None, gloss=True, hem=False):
+    bb = (cx - dist - ry, cy - dist - ry, cx + dist + ry, cy + dist + ry)
+    P(g, petals(cx, cy, n, dist, rx, ry, rot), ramp, sh=True, hem=hem, bbox=bb, gloss=gloss, crown=0.65)
+    P(g, circ(cx, cy, cr), cramp or center, sh=False, bbox=(cx - cr, cy - cr, cx + cr, cy + cr), gloss=True)
+
+
+def _taper_branch(pts, w0, w1):
+    """Build a closed smoothly tapering branch polygon along a polyline of points."""
+    n = len(pts)
+    left, right = [], []
+    for i, (x, y) in enumerate(pts):
+        t = i / max(1, n - 1)
+        w = w0 * (1 - t) + w1 * t
+        if i == 0:
+            dx, dy = pts[1][0] - x, pts[1][1] - y
+        elif i == n - 1:
+            dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
+        else:
+            dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+        L_ = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L_ * (w / 2), dx / L_ * (w / 2)
+        left.append((x + nx, y + ny))
+        right.append((x - nx, y - ny))
+    poly = left + list(reversed(right))
+    return rpoly(poly, max(1.2, w1 * 0.45))
+
+
+@sym("1f490", "bouquet: a warm kraft paper cone wrapping a bunch of pink, orange and white flowers with lush green leaves, tied with a red bow")
+def _(g):
+    # Lush fanning green foliage framing behind the blooms
+    for x1, y1, w, rmp in (
+        (20, 44, 12, "green"), (108, 44, 12, "green"),
+        (36, 18, 12, "leaf"), (92, 18, 12, "leaf"),
+        (64, 10, 13, "green"),
+    ):
+        leaf(g, 64, 66, x1, y1, w, rmp)
+    # Center white flower backed by green leaves, using light-mode-safe white_petal + hem
+    bloom(g, 64, 29, 6, 11.5, 7.5, 10.5, "white_petal", "yellow", 5.5, gloss=False, hem=True)
+    # Side blooms + filler buds
+    bloom(g, 37, 45, 5, 11, 7.5, 10, "pink", "yellow", 5.2, rot=12)
+    bloom(g, 91, 45, 5, 11, 7.5, 10, "orange", "yellow", 5.2, rot=-12)
+    bloom(g, 52, 54, 5, 7, 5, 6.5, "purple", "yellow", 3.6, rot=24, gloss=False)
+    bloom(g, 76, 54, 5, 7, 5, 6.5, "rose", "yellow", 3.6, rot=-24, gloss=False)
+    # Warm readable kraft paper cone wrapper with cinched waist at y=74
+    cone_d = (
+        "M 24 58 Q 64 66 104 58 L 80 78 Q 76 82 78 86 L 68 118 Q 64 122 60 118 "
+        "L 50 86 Q 52 82 48 78 Z"
+    )
+    P(g, cone_d, RAMP_KRAFT, sh=True, bbox=(24, 56, 104, 122), gloss=False, crown=0.55)
+    # Subtle inner fold creases
+    I(g, "M 42 64 L 62 114 M 86 64 L 66 114", "#A87042", w=2.0, op=0.55, clip=cone_d)
+    I(g, "M 28 60 Q 64 68 100 60", "#FFF6E6", w=2.0, op=0.65, clip=cone_d)
+    # Red bow cinching the cone waist with ribbon tails
+    L(g, "M 61 78 Q 52 90 48 100", 5.2, "red", sh=True, flat=False)
+    L(g, "M 67 78 Q 76 90 80 100", 5.2, "red", sh=True, flat=False)
+    bow = (
+        Shape()
+        .fill(rpoly([(64, 76), (44, 67), (44, 85)], 5))
+        .fill(rpoly([(64, 76), (84, 67), (84, 85)], 5))
+    )
+    P(g, bow, "red", sh=True, bbox=(44, 66, 84, 86), gloss=True, crown=0.6)
+    P(g, circ(64, 76, 6), "red", sh=True, bbox=(58, 70, 70, 82), gloss=True)
+
+
+@sym("1f338", "cherry blossom: a pink five-petal blossom with notched petal tips and a deeper pink centre with fine stamens, with two small falling petals")
+def _(g):
+    # Two delicate notched falling sakura petals
+    for x, y, rot in ((104, 22, 36), (22, 104, -44)):
+        pd = notched_petal_d(x, y, 0, 6.2, 8.5, notch=2.6)
+        P(g, Shape().fill(pd).tf(R(rot, x, y)), "pink", sh=True, bbox=(x - 10, y - 10, x + 10, y + 10), gloss=False)
+    # Five notched sakura petals unified cleanly
+    sh = Shape()
+    for i in range(5):
+        a = i * 72
+        sh = sh + Shape().fill(notched_petal_d(64, 64, 25, 19, 24.5, notch=7.2)).tf(R(a, 64, 64))
+    P(g, sh, "pink", sh=True, bbox=(12, 12, 116, 116), gloss=True, crown=0.65)
+    # Inner deeper rose blush & radial creases
+    P(g, circ(64, 64, 10.5), "rose", sh=False, bbox=(53, 53, 75, 75), gloss=True)
+    for i in range(5):
+        a = math.radians(i * 72 - 90)
+        I(g, f"M {f(64 + 12 * math.cos(a))} {f(64 + 12 * math.sin(a))} L {f(64 + 34 * math.cos(a))} {f(64 + 34 * math.sin(a))}", "#DE3885", w=1.8, op=0.48)
+        a2 = a + 0.36
+        I(g, f"M {f(64 + 7 * math.cos(a2))} {f(64 + 7 * math.sin(a2))} L {f(64 + 16 * math.cos(a2))} {f(64 + 16 * math.sin(a2))}", "#9C1E63", w=1.6, op=0.8)
+        I(g, Shape().disc(64 + 17 * math.cos(a2), 64 + 17 * math.sin(a2), 2.4), "#FFE03D")
+    I(g, Shape().disc(64, 64, 4.2), "#FF94C8", op=0.7)
+
+
+@sym("1f4ae", "white flower: a flat pearl-white five-petal flower with a periwinkle hem, faint petal creases and a yellow centre")
+def _(g):
+    sh = petals(64, 64, 5, 28, 21.5, 28)
+    P(g, sh, "white_petal", hem=True, bbox=(8, 8, 120, 120), gloss=False, crown=0.55)
+    # Soft tapered inner petal folds + gentle shadow clefts between petals
+    for i in range(5):
+        a = math.radians(i * 72 - 90)
+        I(g, f"M {f(64 + 13 * math.cos(a))} {f(64 + 13 * math.sin(a))} L {f(64 + 27 * math.cos(a))} {f(64 + 27 * math.sin(a))}", "#B89AC4", w=1.8, op=0.45)
+        ac = math.radians(i * 72 - 54)
+        I(g, f"M {f(64 + 14 * math.cos(ac))} {f(64 + 14 * math.sin(ac))} L {f(64 + 24 * math.cos(ac))} {f(64 + 24 * math.sin(ac))}", "#AD84BC", w=2.0, op=0.35)
+    soft(g, circ(64, 65.5, 13.5), "#AD6FA3", 0.32, 2.0)
+    P(g, circ(64, 64, 11.5), "yellow", sh=True, bbox=(52, 52, 76, 76), gloss=True, crown=0.7)
+
+
+@sym("1fab7", "lotus: a pink lotus with layered pointed petals in light and deep pink fanning up from a green round lily pad on blue water")
+def _(g):
+    # Clean, tight water ripple well inside safe zone
+    P(g, ell(64, 109, 51, 8.5), "blue", sh=False, bbox=(13, 100, 115, 118), gloss=False, crown=0.35)
+    I(g, "M 24 111 Q 64 116 104 111", "#BDEEFF", w=1.8, op=0.55)
+    # Crisp green lily pad with classic side V-notch
+    pad_d = (
+        "M 64 90 C 86 90 104 94 108 100 L 92 102 L 106 106 "
+        "C 98 111 82 114 64 114 C 38 114 20 109 20 102 C 20 95 38 90 64 90 Z"
+    )
+    P(g, pad_d, "green", sh=True, bbox=(20, 90, 108, 114), gloss=False, crown=0.5)
+    # Outer low flanking lotus petals (deep pink)
+    for a, ln, w in ((-64, 52, 16), (64, 52, 16)):
+        g.xf = R(a, 64, 96)
+        P(g, leaf_d(64, 98, 64, 98 - ln, w), "rose", sh=True, bbox=(44, 98 - ln, 84, 98), gloss=False, crown=0.55)
+        g.xf = None
+    # Mid-layer blush-pink petals (saturated enough to read crisply on #FFFFFF!)
+    for a, ln, w in ((-38, 66, 18.5), (38, 66, 18.5)):
+        g.xf = R(a, 64, 96)
+        P(g, leaf_d(64, 98, 64, 98 - ln, w), RAMP_LOTUS_BLUSH, sh=True, bbox=(42, 98 - ln, 86, 98), gloss=False, crown=0.6)
+        g.xf = None
+    # Inner front flanking petals (rich pink, taller & smoothly cupped)
+    for a, ln, w in ((-18, 70, 16), (18, 70, 16)):
+        g.xf = R(a, 64, 96)
+        P(g, leaf_d(64, 98, 64, 98 - ln, w), "pink", sh=True, bbox=(46, 98 - ln, 82, 98), gloss=True, crown=0.65)
+        g.xf = None
+    # Tall plump central lotus petal reaching y=20
+    P(g, leaf_d(64, 98, 64, 20, 18), "pink", sh=True, bbox=(46, 20, 82, 98), gloss=True, crown=0.65)
+    # Front base cup petal tying the lotus onto the pad
+    P(g, "M 42 92 Q 64 106 86 92 Q 64 82 42 92 Z", "rose", sh=False, bbox=(42, 82, 86, 104), gloss=False)
+
+
+@sym("1f3f5", "rosette: an orange-yellow ruffled rosette of two rings of rounded petals around a yellow spiral centre, on a ring of green sepals")
+def _(g):
+    P(g, petals(64, 64, 12, 44, 8, 16, 15), "green", sh=True, bbox=(8, 8, 120, 120), gloss=False)
+    P(g, petals(64, 64, 10, 30, 14, 22), "orange", sh=True, bbox=(14, 14, 114, 114), gloss=False, crown=0.6)
+    P(g, petals(64, 64, 10, 18, 9, 14, 18), "gold", sh=True, bbox=(30, 30, 98, 98), gloss=False, crown=0.55)
+    P(g, circ(64, 64, 12.5), "yellow", sh=True, bbox=(51, 51, 77, 77), gloss=False, crown=0.6)
+    # Smooth continuous Archimedean spiral (28 finely sampled points, zero straight segments)
+    pts = []
+    for k in range(28):
+        t = k * 0.34
+        r_ = 0.75 + t * 1.08
+        pts.append((64 + r_ * math.cos(t), 64 + r_ * math.sin(t)))
+    I(g, catmull(pts), "#D97B18", w=2.0, op=0.82)
+
+
+@sym("1f339", "rose: a red rose bloom with layered rolled inner petals and overlapping outer petals, on a green stem with thorns and two leaves")
+def _(g):
+    stem(g, "M 64 72 C 66 90 62 106 64 120", 6)
+    for x, y in ((66, 94), (62, 83)):
+        P(g, rpoly([(x, y), (x + 8, y + 3), (x + 1, y + 8)], 1.5), "green", sh=False, flat=True)
+    leaf(g, 64, 98, 94, 84, 9.5)
+    leaf(g, 64, 106, 34, 93, 8.5)
+    # Green calyx sepals cradling the bloom
+    P(g, "M 64 78 C 50 78 36 82 28 73 C 38 72 48 67 64 68 C 80 67 90 72 100 73 C 92 82 78 78 64 78 Z", "green", sh=True, bbox=(28, 66, 100, 82), gloss=False)
+    P(g, "M 56 72 C 58 84 62 88 64 88 C 66 88 70 84 72 72 Z", "leaf", sh=False, flat=True)
+    # Outer cupped petals
+    P(g, "M 32 34 C 30 14 52 8 64 14 C 76 8 98 14 96 34 C 94 56 78 68 64 68 C 50 68 34 56 32 34 Z", "red", sh=True, bbox=(30, 8, 98, 68), gloss=False, crown=0.6)
+    P(g, "M 20 46 C 18 26 36 18 52 28 C 62 36 62 66 50 74 C 34 76 22 64 20 46 Z", "red", sh=True, bbox=(18, 18, 62, 76), gloss=True, crown=0.65)
+    P(g, "M 108 46 C 110 26 92 18 76 28 C 66 36 66 66 78 74 C 94 76 106 64 108 46 Z", "red", sh=True, bbox=(66, 18, 110, 76), gloss=False, crown=0.55)
+    P(g, "M 28 46 C 32 72 48 80 64 80 C 80 80 96 72 100 46 C 88 57 76 61 64 61 C 52 61 40 57 28 46 Z", "red", sh=True, bbox=(28, 46, 100, 80), gloss=True, crown=0.65)
+    # Sculpted rolled inner rosebud petals in rich cohesive crimson-red (no bubblegum pink core)
+    bud_d = ell(64, 38, 24, 21)
+    P(g, bud_d, "red", sh=True, bbox=(40, 17, 88, 59), gloss=False, crown=0.58)
+    # Soft deep-crimson spiral crevices and overlapping rolled red petal lips
+    I(g, "M 45 37 C 46 21 82 21 83 37 C 83 51 60 56 49 47", "#7A0D38", w=3.2, op=0.62, clip=bud_d)
+    P(g, "M 47 36 C 48 23 70 21 79 30 C 73 35 61 35 53 43 C 49 41 47 39 47 36 Z", "red", sh=False, bbox=(46, 21, 80, 44), gloss=False, crown=0.65)
+    I(g, "M 49 32 C 54 24 69 23 77 29", "#FF85AD", w=1.6, op=0.48, clip=bud_d)
+    I(g, "M 53 38 C 56 29 73 29 74 39 C 74 47 61 49 56 44", "#7A0D38", w=2.8, op=0.65, clip=bud_d)
+    P(g, ell(63.5, 37.5, 8.5, 7.2), "red", sh=False, bbox=(55, 30, 72, 45), gloss=False, crown=0.55)
+    I(g, "M 59 37 C 61 33 68 34 68 38 C 67 41 62 42 60 39", "#7A0D38", w=2.2, op=0.7, clip=bud_d)
+    I(g, "M 32 51 C 42 59 54 62 64 62", "#FF85B0", w=2.0, op=0.52)
+
+
+@sym("1f940", "wilted flower: a drooping dark-red rose bowing downward on a bent swan-neck stem with drooping leaves and falling petals")
+def _(g):
+    # Bent swan-neck stem rising from right-bottom, arching over at top (68, 22), drooping down-left to (40, 48)
+    L(g, "M 78 118 C 82 80 86 24 62 20 C 46 18 40 34 40 48", 6.2, RAMP_WILTED_STEM, sh=True, flat=False)
+    # Two limp drooping leaves hanging downward along the stem
+    P(g, "M 80 76 Q 106 78 108 104 Q 90 98 80 76 Z", RAMP_WILTED_STEM, sh=True, bbox=(80, 74, 108, 106), gloss=False)
+    I(g, "M 82 78 Q 96 86 104 99", "#2B4223", w=1.6, op=0.45)
+    P(g, "M 78 52 Q 100 50 104 72 Q 88 68 78 52 Z", RAMP_WILTED_STEM, sh=True, bbox=(78, 48, 104, 74), gloss=False)
+    I(g, "M 80 54 Q 92 58 100 68", "#2B4223", w=1.5, op=0.45)
+    # Two delicate curved teardrop falling petals fluttering below the drooping head
+    for x, y, rot in ((36, 96, -24), (54, 112, 18)):
+        pd = f"M {f(x)} {f(y - 7)} C {f(x + 7)} {f(y - 2)} {f(x + 6)} {f(y + 7)} {f(x)} {f(y + 7)} C {f(x - 6)} {f(y + 7)} {f(x - 7)} {f(y - 2)} {f(x)} {f(y - 7)} Z"
+        P(g, Shape().fill(pd).tf(R(rot, x, y)), RAMP_WILTED_RED, sh=True, bbox=(x - 9, y - 9, x + 9, y + 9), gloss=False)
+    # Drooping rose head hanging face-down-left from the swan neck (40, 48)
+    g.xf = R(156, 40, 50)
+    # Wilted calyx sepals hugging the inverted base
+    P(g, "M 40 54 C 30 54 22 57 18 50 C 26 49 32 45 40 46 C 48 45 54 49 62 50 C 58 57 50 54 40 54 Z", RAMP_WILTED_STEM, sh=True, bbox=(18, 45, 62, 57), gloss=False)
+    # Sculpted drooping dusky-crimson rose petals
+    P(g, "M 18 32 C 16 14 30 8 40 12 C 50 8 64 14 62 32 C 60 48 50 54 40 54 C 30 54 20 48 18 32 Z", RAMP_WILTED_RED, sh=True, bbox=(16, 8, 64, 54), gloss=False, crown=0.55)
+    P(g, "M 14 38 C 14 22 24 16 34 24 C 40 30 40 50 32 54 C 22 55 15 47 14 38 Z", RAMP_WILTED_RED, sh=True, bbox=(14, 16, 40, 55), gloss=False, crown=0.6)
+    P(g, "M 66 38 C 66 22 56 16 46 24 C 40 30 40 50 48 54 C 58 55 65 47 66 38 Z", RAMP_WILTED_RED, sh=True, bbox=(40, 16, 66, 55), gloss=False, crown=0.5)
+    P(g, "M 20 34 C 24 50 32 54 40 54 C 48 54 56 50 60 34 C 52 42 46 44 40 44 C 34 44 28 42 20 34 Z", RAMP_WILTED_RED, sh=True, bbox=(20, 34, 60, 54), gloss=False, crown=0.55)
+    # Soft inner folded bud petals (no crude C-arcs)
+    P(g, ell(40, 27, 14, 12), RAMP_WILTED_RED, sh=True, bbox=(26, 15, 54, 39), gloss=False, crown=0.5)
+    P(g, "M 29 26 C 31 18 46 17 50 24 C 46 29 36 30 31 32 C 29 30 28 28 29 26 Z", RAMP_WILTED_RED, sh=True, bbox=(28, 17, 50, 33), gloss=False)
+    I(g, "M 32 23 C 36 19 45 19 49 23", "#E87A8E", w=1.5, op=0.5)
+    g.xf = None
+
+
+@sym("1f33a", "hibiscus: a red five-petal hibiscus with a darker throat, a long yellow-tipped stamen column and a ring of orange pollen dots, with two green leaves")
+def _(g):
+    leaf(g, 64, 110, 22, 100, 9)
+    leaf(g, 64, 110, 106, 100, 9)
+    P(g, petals(64, 62, 5, 28, 22, 30, -18), "red", sh=True, bbox=(8, 6, 120, 118), gloss=True, crown=0.7)
+    P(g, petals(64, 62, 5, 12, 10, 16, -18), "rose", sh=False, bbox=(40, 30, 88, 80), flat=True)
+    L(g, "M 64 62 C 78 54 88 40 92 26", 5.4, "yellow", sh=True, flat=False)
+    for x, y in ((92, 24), (86, 24), (98, 28), (90, 31)):
+        P(g, circ(x, y, 3.6), "orange", sh=False, flat=True)
+
+
+@sym("1f33b", "sunflower: a big yellow sunflower with a ring of long pointed petals and a brown seed-patterned centre, on a green stem with two large leaves")
+def _(g):
+    stem(g, "M 64 84 C 66 100 62 112 64 124", 7)
+    leaf(g, 64, 112, 100, 96, 11)
+    leaf(g, 64, 106, 28, 92, 10)
+    P(g, petals(64, 52, 18, 34, 7, 14), "yellow", sh=True, bbox=(8, -4, 120, 108), gloss=True, crown=0.7)
+    P(g, petals(64, 52, 18, 30, 6.4, 12, 10), "gold", sh=False, bbox=(10, 0, 118, 104), flat=True)
+    P(g, circ(64, 52, 22), "brown", sh=True, bbox=(42, 30, 86, 74), gloss=True, crown=0.6)
+    for k in range(40):
+        t = k * 2.4
+        r_ = 2.4 * math.sqrt(k + 1) * 1.45
+        I(g, Shape().disc(64 + r_ * math.cos(t), 52 + r_ * math.sin(t), 1.5), "#F2BE8A", op=0.7, clip=circle_d(64, 52, 21))
+
+
+@sym("1f33c", "blossom: a yellow daisy-like blossom of eight rounded petals around an orange centre, on a short green stem")
+def _(g):
+    stem(g, "M 64 74 C 66 94 62 108 64 120", 6)
+    leaf(g, 64, 105, 92, 95, 8.5)
+    # Warm gold-yellow petals without harsh edge-bleaching white glare
+    P(g, petals(64, 50, 8, 28, 12.5, 20), "yellow", sh=True, bbox=(16, 2, 112, 98), gloss=False, crown=0.58)
+    # Soft directional sheen pulled inward from the petal perimeter
+    HL(g, arc(64, 50, 31, 208, 250), 3.4, 0.28)
+    # Soft warm-orange center with subtle textured pollen dots (no stark bullseye ring)
+    P(g, circ(64, 50, 15.5), "orange", sh=True, bbox=(48, 34, 80, 66), gloss=True, crown=0.65)
+    for k in range(8):
+        a = math.radians(k * 45 + 15)
+        I(g, Shape().disc(64 + 7.5 * math.cos(a), 50 + 7.5 * math.sin(a), 1.6), "#FFD56B", op=0.65)
+
+
+@sym("1f337", "tulip: a red tulip with a cup of three overlapping petals on a green stem with two long arching green leaves")
+def _(g):
+    L(g, "M 64 64 V 120", 6, "green", sh=True, flat=False)
+    P(g, leaf_d(64, 118, 15, 56, 14), "leaf", sh=True, bbox=(10, 54, 70, 120), gloss=False)
+    P(g, leaf_d(64, 118, 113, 62, 14), "leaf", sh=True, bbox=(60, 60, 118, 120), gloss=False)
+    cup = "M 30 28 C 30 62 46 74 64 74 C 82 74 98 62 98 28 L 82 40 L 64 14 L 46 40 Z"
+    P(g, cup, "red", bbox=(30, 14, 98, 74), gloss=False, crown=0.62)
+    # Center petal with saturated rose-pink highlight so pointed apex reads crisply on #FFFFFF
+    P(g, "M 64 14 C 50 34 48 58 64 74 C 80 58 78 34 64 14 Z", RAMP_TULIP_CENTER, sh=False, flat=False, bbox=(48, 14, 80, 74), gloss=False, crown=0.55)
+    HL(g, "M 39 38 C 39 51 45 60 52 65", 3.4, 0.36)
+
+
+@sym("1fabb", "hyacinth: a purple hyacinth spike packed with tapered tiers of bell-shaped florets in violet and lilac, rising on a green stem with two cupped strap leaves")
+def _(g):
+    # Tapered organic green stem integrated cleanly inside leaf base (no protruding stub below leaves)
+    P(g, _taper_branch([(64, 115), (64, 90), (64, 62)], 7.5, 5.2), "green", sh=True, bbox=(58, 60, 70, 116), gloss=False)
+    # Two curved cupped strap leaves wrapping cleanly around the base of the stem
+    left_leaf = "M 64 118 C 48 112 30 92 22 54 C 34 74 52 94 64 108 Z"
+    right_leaf = "M 64 118 C 80 112 98 94 106 58 C 94 76 76 96 64 108 Z"
+    P(g, left_leaf, "green", sh=True, bbox=(22, 54, 66, 118), gloss=False, crown=0.55)
+    P(g, right_leaf, "leaf", sh=True, bbox=(62, 58, 106, 118), gloss=False, crown=0.55)
+    I(g, "M 62 114 C 46 102 33 84 25 60", "#0D696B", w=1.5, op=0.4, clip=left_leaf)
+    I(g, "M 66 114 C 82 102 95 86 103 64", "#0D696B", w=1.5, op=0.4, clip=right_leaf)
+
+    # Tapered conical/ovate hyacinth spike built from unified scalloped star-bell floret clusters (zero marble glare!)
+    # Back silhouette spike union for cohesive 315-degree lighting
+    tiers = [
+        (16, 0, 7.5),
+        (23, 8, 8.0),
+        (31, 12.5, 8.8),
+        (40, 15.5, 9.5),
+        (50, 16.5, 9.8),
+        (60, 14.5, 9.2),
+        (69, 9.5, 8.2),
+    ]
+    spike_back = Shape()
+    for y, dx, r_ in tiers:
+        if dx == 0:
+            spike_back = spike_back + petals(64, y, 5, r_ * 0.45, r_ * 0.55, r_ * 0.72)
+        else:
+            spike_back = spike_back + petals(64 - dx, y, 5, r_ * 0.48, r_ * 0.54, r_ * 0.72, -18)
+            spike_back = spike_back + petals(64 + dx, y, 5, r_ * 0.48, r_ * 0.54, r_ * 0.72, 18)
+            spike_back = spike_back + petals(64, y + 2, 5, r_ * 0.46, r_ * 0.55, r_ * 0.72, 36)
+    P(g, spike_back, "purple", sh=True, bbox=(38, 8, 90, 80), gloss=False, crown=0.6)
+
+    # Layered front lilac star-bell florets with soft subtle depth (no per-sphere white specular dots)
+    for idx, (y, dx, r_) in enumerate(tiers[:-1]):
+        if idx % 2 == 0:
+            P(g, petals(64, y + 3, 5, r_ * 0.42, r_ * 0.44, r_ * 0.62, idx * 20), RAMP_HYACINTH_LILAC, sh=False, bbox=(38, 8, 90, 80), gloss=False, crown=0.65)
+        else:
+            for s_ in (-1, 1):
+                cx_ = 64 + s_ * (dx * 0.68)
+                P(g, petals(cx_, y + 2, 5, r_ * 0.38, r_ * 0.4, r_ * 0.56, s_ * 22), RAMP_HYACINTH_LILAC, sh=False, bbox=(38, 8, 90, 80), gloss=False, crown=0.65)
+    # Soft small star centers for crisp botanical texture
+    for cx_, cy_ in ((64, 18), (55, 31), (73, 31), (64, 42), (51, 51), (77, 51), (64, 62)):
+        I(g, Shape().disc(cx_, cy_, 2.0), "#F6E8FF", op=0.65)
+
+
+@sym("1f331", "seedling: two bright green leaves unfurling from a short stem sprouting out of a small brown soil mound")
+def _(g):
+    # Back matte earthy soil mound (gloss=False!)
+    P(g, ell(64, 108, 40, 11), RAMP_SOIL, sh=True, bbox=(24, 97, 104, 119), gloss=False, crown=0.45)
+    # Organic gently curved stem rising cleanly into the V-fork (stops at y=63, never poking above leaves)
+    L(g, "M 64 109 Q 63 86 64 63", 6.2, "green", sh=True, flat=False)
+    # Front soil collar lip overlapping the bottom of the stem so it emerges OUT of the dirt
+    collar = "M 32 108 Q 64 101 96 108 Q 92 118 64 119 Q 36 118 32 108 Z"
+    P(g, collar, RAMP_SOIL, sh=False, bbox=(32, 101, 96, 119), gloss=False, crown=0.4)
+    # Subtle earthy soil crumbs
+    for cx_, cy_, r_ in ((44, 111, 2.2), (76, 112, 2.5), (56, 107, 1.8), (85, 109, 1.7)):
+        I(g, Shape().disc(cx_, cy_, r_), "#4A2618", op=0.38)
+    # Left leaf and right leaf both rooted cleanly at the V-fork (64, 64) without stabbing across the stem
+    ld1 = "M 64 65 C 48 68 28 58 18 38 C 38 32 56 44 64 65 Z"
+    ld2 = "M 64 63 C 70 40 90 22 112 22 C 106 46 86 62 64 63 Z"
+    P(g, ld1, "leaf", sh=True, bbox=(18, 32, 66, 70), gloss=True, crown=0.65)
+    P(g, ld2, "lime", sh=True, bbox=(62, 22, 112, 65), gloss=True, crown=0.65)
+    I(g, "M 62 63 Q 42 52 24 41", "#0D696B", w=1.8, op=0.42, clip=ld1)
+    I(g, "M 66 61 Q 86 43 105 27", "#0D696B", w=1.8, op=0.42, clip=ld2)
+
+
+@sym("1fab4", "potted plant: a terracotta pot with a darker rim holding a bushy green plant with clearly spaced rounded leaves of two greens")
+def _(g):
+    # Cleanly spaced fan of distinct leaf blades (no tight double-notched outer pairs)
+    for rot, ln, w, rmp in (
+        (-54, 46, 12, "green"),
+        (54, 46, 12, "green"),
+        (-28, 52, 13, "leaf"),
+        (28, 52, 13, "leaf"),
+        (0, 56, 13.5, "lime"),
+        (-40, 36, 11, "lime"),
+        (40, 36, 11, "lime"),
+    ):
+        g.xf = R(rot, 64, 74)
+        P(g, leaf_d(64, 74, 64, 74 - ln, w), rmp, sh=True, bbox=(46, 16, 82, 74), gloss=True, crown=0.65)
+        g.xf = None
+    # Subtle dark soil crescent tucked behind the pot rim
+    P(g, ell(64, 73, 33, 5.5), RAMP_SOIL, sh=False, bbox=(31, 67, 97, 79), gloss=False)
+    # Terracotta pot body
+    pot_d = "M 32 82 H 96 L 89 116 Q 87 120 82 120 H 46 Q 41 120 39 116 Z"
+    P(g, pot_d, "orange", bbox=(32, 82, 96, 120), gloss=True, crown=0.6)
+    # Soft cast shadow directly beneath the rim overhang onto upper pot body
+    soft(g, rr(30, 84, 68, 6, 3), "#8A1D32", 0.34, 1.8, clip=pot_d)
+    # Pot rim
+    P(g, rr(26, 72, 76, 14, 6), "orange", sh=True, bbox=(26, 72, 102, 86), gloss=True, crown=0.65)
+
+
+@sym("1f332", "evergreen tree: a tall dark-green conifer made of four stacked tiers of drooping triangular boughs with lighter highlights on a short brown trunk")
+def _(g):
+    # Extend trunk solidly behind the bottom foliage tier (y=88..120) so ZERO gap appears
+    trunk_d = rr(55, 88, 18, 32, 3.5)
+    P(g, trunk_d, "wood", sh=True, bbox=(55, 88, 73, 120), gloss=False)
+    soft(g, rr(52, 94, 24, 10, 3), "#3D1F14", 0.42, 2.2, clip=trunk_d)
+    for y, w in ((98, 86), (76, 70), (54, 54), (32, 38)):
+        P(g, rpoly([(64, y - 34), (64 + w / 2, y), (64 - w / 2, y)], 6), "green", sh=True, gloss=True, bbox=(64 - w / 2, y - 34, 64 + w / 2, y))
+
+
+@sym("1f333", "deciduous tree: a round bushy green canopy of overlapping puffs with highlights and a thick brown trunk with a small branch")
+def _(g):
+    # Rounded bottom trunk corners for Sillymoji softness
+    P(g, rpoly([(55, 120), (58, 78), (70, 78), (73, 120)], 3.2), "wood", sh=True, bbox=(55, 78, 73, 120), gloss=False)
+    L(g, "M 64 96 L 82 82", 5, "wood", sh=False)
+    sh_ = Shape().disc(40, 62, 24).disc(64, 40, 28).disc(90, 62, 24).disc(64, 70, 28).disc(48, 44, 20).disc(82, 42, 20)
+    P(g, sh_, "green", sh=True, bbox=(14, 8, 116, 98), gloss=True, crown=0.68)
+    # Soft upper-left lobe crescent highlights aligned with the 315-degree key light (no pasted polka dots)
+    soft(g, "M 42 26 C 48 16 64 14 74 20 C 62 20 50 24 42 26 Z", "#D4FF85", 0.42, 2.0)
+    soft(g, "M 24 54 C 24 44 34 36 44 36 C 36 41 30 47 24 54 Z", "#D4FF85", 0.36, 2.0)
+
+
+@sym("1f334", "palm tree: a curved brown palm trunk with clipped ring marks topped by a crown of long green arching fronds and two brown coconuts")
+def _(g):
+    # Closed tapered curved palm trunk so bark rings can be cleanly clipped inside it
+    trunk_d = (
+        "M 49 120 Q 54 88 62 60 Q 65 46 65 34 "
+        "L 75 34 Q 76 48 73 64 Q 67 90 63 120 Z"
+    )
+    P(g, trunk_d, "wood", sh=True, bbox=(49, 34, 76, 120), gloss=False, crown=0.55)
+    # Curved bark rings strictly clipped inside trunk_d (zero protruding spikes!)
+    for y in range(44, 116, 10):
+        I(g, f"M 44 {y + 2} Q 64 {y - 2} 82 {y + 2}", "#6E3A26", w=2.0, op=0.55, clip=trunk_d)
+    # Tucked coconuts nestled tight under the crown with soft shadow
+    P(g, circ(63, 41, 6.2), "brown", sh=True, bbox=(56, 34, 70, 48), gloss=True, crown=0.65)
+    P(g, circ(74, 43, 6.2), "brown", sh=True, bbox=(67, 36, 81, 50), gloss=True, crown=0.65)
+    # Smooth arching palm fronds radiating cleanly from crown (70, 34) with zero overlap notches
+    fronds = [
+        # (tip_x, tip_y, upper_ctrl_x, upper_ctrl_y, lower_ctrl_x, lower_ctrl_y, ramp)
+        (16, 56, 36, 24, 44, 42, "green"),
+        (20, 26, 42, 12, 46, 28, "leaf"),
+        (46, 10, 56, 14, 62, 24, "green"),
+        (94, 10, 82, 14, 78, 24, "leaf"),
+        (118, 28, 96, 12, 92, 28, "green"),
+        (118, 58, 98, 26, 92, 44, "leaf"),
+        (36, 62, 50, 38, 56, 50, "green"),
+        (102, 62, 88, 38, 84, 50, "green"),
+    ]
+    for ex, ey, ux, uy, lx, ly, rmp in fronds:
+        fd = f"M 70 34 Q {f(ux)} {f(uy)} {f(ex)} {f(ey)} Q {f(lx)} {f(ly)} 70 34 Z"
+        P(g, fd, rmp, sh=True, bbox=(14, 8, 120, 64), gloss=False, crown=0.6)
+
+
+@sym("1f335", "cactus: a green saguaro cactus with two upturned arms, vertical ribs, small spines, a pink flower on top and a small sandy mound at its base")
+def _(g):
+    P(g, ell(64, 116, 40, 8), "sand", sh=True)
+    sh_ = Shape().fill(rr(50, 14, 28, 104, 14)).fill(rr(18, 54, 14, 34, 7)).fill(rr(18, 78, 40, 14, 7)).fill(rr(96, 40, 14, 36, 7)).fill(rr(70, 64, 40, 14, 7))
+    P(g, sh_, "green", sh=True, bbox=(18, 14, 110, 118), gloss=True, crown=0.7)
+    for x in (58, 64, 70):
+        I(g, f"M {x} 20 V 112", "#0D696B", w=1.6, op=0.4)
+    for x, y in ((56, 40), (72, 56), (56, 76), (72, 94), (24, 66), (102, 52)):
+        I(g, f"M {x - 2} {y} l 4 0 M {x} {y - 2} l 0 4", "#FFFFFF", w=1.4, op=0.8)
+    P(g, petals(64, 14, 6, 6, 4, 7), "pink", sh=False, bbox=(54, 2, 74, 24), flat=True)
+    P(g, circ(64, 14, 3), "yellow", sh=False, flat=True)
+
+
+@sym("1f33e", "sheaf of rice: a bundle of golden rice stalks with drooping grain-heavy tops cinched tightly by a red ribbon and flaring below")
+def _(g):
+    # 5 golden stalks: flared at bottom (x=46..82, y=116), pinched narrow at red ribbon (x=56..72, y=86), fanning & drooping above
+    stalks = [
+        # (bot_x, waist_x, ctrl_x, ctrl_y, tip_x, tip_y)
+        (48, 57, 44, 58, 24, 38),
+        (56, 60, 52, 54, 42, 26),
+        (64, 64, 64, 52, 64, 20),
+        (72, 68, 76, 54, 86, 26),
+        (80, 71, 84, 58, 104, 38),
+    ]
+    for bx, wx, cx, cy, tx, ty in stalks:
+        L(g, f"M {f(bx)} 116 Q {f(wx)} 86 {f(cx)} {f(cy)} Q {f((cx + tx) / 2)} {f(min(cy, ty) - 6)} {f(tx)} {f(ty)}", 3.8, "sand", sh=True, flat=False)
+
+    # Neat herringbone pairs of teardrop golden rice grains hugging each curved upper panicle
+    grains = Shape()
+    for bx, wx, cx, cy, tx, ty in stalks:
+        # Sample 5 points along upper panicle from (cx, cy) to (tx, ty)
+        mx_, my_ = (cx + tx) / 2, min(cy, ty) - 6
+        for k in range(5):
+            t = 0.14 + k * 0.19
+            # Quadratic bezier point & tangent
+            px = (1 - t) ** 2 * cx + 2 * (1 - t) * t * mx_ + t ** 2 * tx
+            py = (1 - t) ** 2 * cy + 2 * (1 - t) * t * my_ + t ** 2 * ty
+            dx = 2 * (1 - t) * (mx_ - cx) + 2 * t * (tx - mx_)
+            dy = 2 * (1 - t) * (my_ - cy) + 2 * t * (ty - my_)
+            ang = math.degrees(math.atan2(dy, dx))
+            for side in (-1, 1):
+                a_rad = math.radians(ang + side * 42)
+                gx = px + 4.8 * math.cos(a_rad)
+                gy = py + 4.8 * math.sin(a_rad)
+                grains = grains + Shape().fill(ell(gx, gy, 5.2, 3.0)).tf(R(ang + side * 34, gx, gy))
+        # Terminal tip grain
+        dx, dy = tx - mx_, ty - my_
+        ang = math.degrees(math.atan2(dy, dx))
+        grains = grains + Shape().fill(ell(tx, ty, 5.2, 3.0)).tf(R(ang, tx, ty))
+    P(g, grains, "gold", sh=True, bbox=(14, 10, 114, 78), gloss=False, crown=0.42)
+
+    # Red cord wrapped snugly around the narrow waist (y=86) with small ribbon tails
+    L(g, "M 60 88 Q 52 96 46 102", 4.0, "red", sh=True, flat=False)
+    L(g, "M 68 88 Q 76 96 82 102", 4.0, "red", sh=True, flat=False)
+    P(g, "M 51 82 Q 64 86 77 82 Q 79 86 77 90 Q 64 94 51 90 Q 49 86 51 82 Z", "red", sh=True, bbox=(49, 82, 79, 94), gloss=True, crown=0.65)
+    P(g, circ(64, 88, 4.6), "red", sh=False, bbox=(59, 83, 69, 93), gloss=True)
+
+
+@sym("1f33f", "herb: a fresh green herb sprig with a gently curved stem and broad ovate leaves arranged in balanced pairs")
+def _(g):
+    # Graceful tapered diagonal S-curve stem from bottom-left (30, 114) to upper-right (96, 22)
+    stem_pts = [(30, 114), (44, 96), (56, 78), (68, 58), (82, 38), (94, 22)]
+    P(g, _taper_branch(stem_pts, 6.2, 2.8), "green", sh=True, bbox=(26, 18, 98, 118), gloss=False)
+    # Broad lush cupped ovate herb leaves (basil/mint feel) reading boldly even at 16px
+    leaves = [
+        # (x0, y0, x1, y1, w, ramp)
+        (46, 94, 20, 74, 15, "green"),
+        (48, 92, 82, 98, 15.5, "leaf"),
+        (60, 72, 26, 46, 16, "leaf"),
+        (62, 70, 102, 74, 16, "lime"),
+        (76, 48, 46, 22, 14.5, "lime"),
+        (78, 46, 110, 44, 14.5, "leaf"),
+        (90, 28, 106, 12, 12.5, "lime"),
+    ]
+    for x0, y0, x1, y1, w, rmp in leaves:
+        leaf(g, x0, y0, x1, y1, w, rmp)
+
+
+@sym("2618", "shamrock: a green three-leaf clover with three heart-shaped leaves meeting seamlessly at the centre and a curved stem")
+def _(g):
+    # Stem tucked firmly behind the center leaflet junction (y=58..118, zero floating gap!)
+    stem_d = "M 64 58 C 64 88 73 106 84 118"
+    L(g, stem_d, 7.2, "green", sh=True, flat=False)
+    soft(g, ell(65, 72, 7, 7), "#0A4A4D", 0.38, 2.0)
+    # Three heart-shaped leaflets pulled inward (cy=40 around hub 64,62) so pointed bases overlap cleanly at hub
+    for a in (-90, 30, 150):
+        g.xf = R(a + 90, 64, 62)
+        hd = heart_d(64, 41, 22.5)
+        P(g, hd, "leaf", sh=True, bbox=(38, 16, 90, 66), gloss=True, crown=0.68)
+        I(g, "M 64 60 L 64 38", "#0D696B", w=1.8, op=0.4, clip=hd)
+        g.xf = None
+    # Subtle center hub bridge ensuring zero hairline gap
+    P(g, circ(64, 62, 5.2), "leaf", sh=False, bbox=(58, 56, 70, 68), gloss=False)
+
+
+@sym("1f340", "four-leaf clover: a bright green four-leaf clover with four heart-shaped leaves meeting seamlessly at the centre and a curved stem behind")
+def _(g):
+    # Stem drawn FIRST strictly behind all four leaflets (zero overlap in front of bottom-right leaf!)
+    L(g, "M 64 60 C 64 88 73 106 84 118", 7.2, "green", sh=True, flat=False)
+    soft(g, ell(66, 74, 7, 7), "#0A4A4D", 0.38, 2.0)
+    # Four heart-shaped leaflets pulled inward so bases overlap seamlessly at (64,62); veins clipped inside each leaf
+    for a in (0, 90, 180, 270):
+        g.xf = R(a + 45, 64, 62)
+        hd = heart_d(64, 41, 21.5)
+        P(g, hd, "leaf", sh=True, bbox=(38, 16, 90, 66), gloss=True, crown=0.68)
+        I(g, "M 64 59 L 64 38", "#0D696B", w=1.8, op=0.4, clip=hd)
+        g.xf = None
+    P(g, circ(64, 62, 5.2), "leaf", sh=False, bbox=(58, 56, 70, 68), gloss=False)
+
+
+@sym("1f341", "maple leaf: a red-orange maple leaf with five pointed lobes and serrated edges, tapered veins and a clean woody stem")
+def _(g):
+    # Slightly tapering brown woody stem starting cleanly behind leaf base notch (y=90..120)
+    P(g, _taper_branch([(64, 120), (64, 106), (64, 90)], 5.6, 3.8), "brown", sh=True, bbox=(60, 88, 68, 120), gloss=False)
+    # Leaf blade ending cleanly at base notch (64, 92) — zero awkward pink neck tube!
+    pts = [
+        (64, 8), (74, 30), (92, 22), (88, 46), (116, 44), (100, 66),
+        (112, 78), (84, 80), (86, 96), (64, 91),
+        (42, 96), (44, 80), (16, 78), (28, 66), (12, 44),
+        (40, 46), (36, 22), (54, 30),
+    ]
+    leaf_p = rpoly(pts, 2.4)
+    P(g, leaf_p, "flame", bbox=(12, 8, 116, 98), gloss=False, crown=0.62)
+    # Soft clipped upper-left sheen pulled inward from the sub-lobe edge
+    I(g, "M 48 38 Q 54 28 62 24", "#FFFFFF", w=3.4, op=0.32, clip=leaf_p)
+    # Tapered central & lateral veins connecting cleanly into base notch
+    I(g, "M 64 92 L 64 24", "#8C113B", w=2.4, op=0.58, clip=leaf_p)
+    for d in ("M 64 76 Q 48 64 34 54", "M 64 76 Q 80 64 94 54", "M 64 60 Q 52 46 44 36", "M 64 60 Q 76 46 84 36"):
+        I(g, d, "#8C113B", w=1.8, op=0.5, clip=leaf_p)
+
+
+@sym("1f342", "fallen leaf: a golden-brown oak leaf with rounded wavy lobes lying tilted with a smaller orange autumn leaf tucked behind")
+def _(g):
+    # Smaller orange leaf tucked cleanly behind right side (no sharp stray triangle poking beneath stem)
+    P(g, Shape().fill(leaf_d(78, 86, 114, 42, 18)), "orange", sh=True, bbox=(72, 36, 118, 92), gloss=False, crown=0.6)
+    g.xf = R(-28, 60, 66)
+    # Woody stem emerging seamlessly from behind leaf base
+    P(g, _taper_branch([(62, 120), (62, 108), (62, 96)], 5.2, 3.6), "brown", sh=True, bbox=(58, 94, 66, 120), gloss=False)
+    # Rounded top oak lobes inside safe zone without flat horizontal chop or harsh white glare
+    pts = [
+        (60, 12), (71, 18), (68, 28), (82, 30), (80, 42), (94, 48), (86, 60),
+        (96, 70), (84, 78), (86, 92), (72, 91), (62, 102), (52, 91), (38, 92),
+        (40, 78), (28, 70), (38, 60), (30, 48), (44, 42), (42, 30), (54, 28), (50, 18),
+    ]
+    oak = rpoly(pts, 4.0)
+    P(g, oak, "wood", sh=True, bbox=(28, 12, 96, 102), gloss=False, crown=0.58)
+    I(g, "M 46 38 Q 52 26 60 22", "#FFFFFF", w=3.2, op=0.28, clip=oak)
+    I(g, "M 62 102 V 22 M 62 80 L 78 66 M 62 80 L 46 66 M 62 58 L 80 44 M 62 58 L 44 44", "#6E3A26", w=2.1, op=0.6, clip=oak)
+    g.xf = None
+
+
+@sym("1f343", "fluttering leaf: two green leaves blown sideways with continuous sky-periwinkle wind swirls streaming behind them")
+def _(g):
+    # Continuous saturated sky-periwinkle wind swirls (all endcaps >= x=10, zero white gap on #FFFFFF)
+    for d, w in (
+        ("M 12 44 H 48 C 60 44 60 30 49 30 C 42 30 41 36 45 38", 4.8),
+        ("M 10 66 H 70 C 84 66 84 82 72 82 C 65 82 64 76 68 74", 5.0),
+        ("M 16 90 H 46 C 56 90 56 102 47 102", 4.6),
+    ):
+        L(g, d, w, RAMP_WIND, sh=False, flat=True)
+    # Upper green leaf & lower yellow-green leaf shifted slightly down-right for breathing room below middle curl
+    g.xf = R(-22, 86, 40)
+    leaf(g, 54, 40, 118, 40, 16)
+    g.xf = None
+    g.xf = R(18, 90, 98)
+    leaf(g, 62, 98, 116, 98, 13, "lime")
+    g.xf = None
+
+
+def _woven_nest(g, with_eggs=False):
+    """Organic woven twig nest centered around y=34..112 with optional robin-blue speckled eggs."""
+    # Back rim built from layered organic twig puffs (no rigid smooth bowl)
+    back_rim = (
+        Shape()
+        .fill(ell(64, 62, 52, 16))
+        .fill(ell(24, 64, 14, 9))
+        .fill(ell(104, 64, 14, 9))
+        .fill(ell(42, 56, 18, 9))
+        .fill(ell(86, 56, 18, 9))
+    )
+    P(g, back_rim, "brown", sh=True, bbox=(10, 46, 118, 82), gloss=False, crown=0.5)
+    # Deep warm umber interior hollow extending cleanly behind front rim (zero gap!)
+    hollow = ell(64, 66, 43, 16.5)
+    P(g, hollow, RAMP_NEST_HOLLOW, sh=False, bbox=(21, 49, 107, 83), gloss=False)
+    # Natural curved straw/twig lining wrapped smoothly inside hollow
+    for dy, col in ((-5, "#9A5B36"), (0, "#B87A4E"), (5, "#6E3A26")):
+        I(g, f"M 24 {65 + dy} Q 64 {76 + dy} 104 {65 + dy}", col, w=2.0, op=0.65, clip=hollow)
+
+    if with_eggs:
+        # Three charmingly tilted robin-blue eggs nestled inside the hollow
+        eggs = [
+            (45, 58, -13, 14.5, 18.5),
+            (83, 58, 13, 14.5, 18.5),
+            (64, 51, 0, 15.5, 20.0),
+        ]
+        for ex, ey, rot, rx, ry in eggs:
+            g.xf = R(rot, ex, ey)
+            ed = ell(ex, ey, rx, ry)
+            P(g, ed, RAMP_EGG_BLUE, sh=True, bbox=(ex - rx, ey - ry, ex + rx, ey + ry), gloss=False, crown=0.65)
+            I(g, f"M {f(ex - rx * 0.45)} {f(ey - ry * 0.25)} Q {f(ex - rx * 0.25)} {f(ey - ry * 0.55)} {f(ex + rx * 0.05)} {f(ey - ry * 0.58)}", "#FFFFFF", w=2.6, op=0.42, clip=ed)
+            # Crisp varied organic speckles
+            for sx, sy, sr in ((-5, -3, 1.5), (3, -6, 1.2), (-2, 4, 1.8), (6, 2, 1.4), (-7, 6, 1.1), (1, -1, 1.0)):
+                I(g, Shape().disc(ex + sx, ey + sy, sr), "#1D527A", op=0.58, clip=ed)
+            g.xf = None
+
+    # Front organic woven twig cradle overlapping egg bases & hollow cleanly (zero transparent sliver!)
+    front_body = (
+        Shape()
+        .fill("M 10 64 C 14 74 36 77 64 77 C 92 77 114 74 118 64 C 118 98 92 112 64 112 C 36 112 10 98 10 64 Z")
+        .fill(ell(20, 74, 11, 8))
+        .fill(ell(108, 74, 11, 8))
+        .fill(ell(34, 96, 16, 9))
+        .fill(ell(94, 96, 16, 9))
+        .fill(ell(64, 106, 24, 8))
+    )
+    P(g, front_body, "wood", sh=True, bbox=(10, 62, 118, 114), gloss=False, crown=0.55)
+    # Interwoven curved twigs forming rich organic texture across the front & rim lip
+    twig_arcs = [
+        ("M 12 67 Q 42 82 78 76", "#E6AC74", 3.2),
+        ("M 116 67 Q 86 82 50 76", "#784128", 3.2),
+        ("M 14 75 Q 58 94 106 76", "#C8834B", 3.0),
+        ("M 18 83 Q 64 103 112 81", "#6E3A26", 3.0),
+        ("M 24 92 Q 64 112 104 92", "#E6AC74", 2.8),
+        ("M 30 98 Q 68 110 98 96", "#5E2E1D", 2.6),
+        ("M 18 71 Q 36 79 56 80", "#F2BE8A", 2.4),
+        ("M 110 71 Q 92 79 72 80", "#8C4E2E", 2.4),
+        ("M 34 85 Q 64 93 94 85", "#F2BE8A", 2.4),
+        ("M 40 104 Q 64 112 88 104", "#784128", 2.4),
+    ]
+    for td, col, tw in twig_arcs:
+        I(g, td, col, w=tw, op=0.82)
+    # Four subtle natural twig ends tucking softly out around the sides (no bottom vertical peg!)
+    for d in ("M 16 66 L 8 60", "M 112 66 L 120 60", "M 22 92 L 14 96", "M 106 92 L 114 96"):
+        L(g, d, 3.2, "wood", sh=False, flat=True)
+
+
+@sym("1fab9", "empty nest: a round woven nest of crossing brown and tan twigs forming an organic shallow bowl with a warm empty hollow")
+def _(g):
+    _woven_nest(g, with_eggs=False)
+
+
+@sym("1faba", "nest with eggs: a woven nest of twigs holding three tilted speckled robin-blue eggs nestled behind the front twig rim")
+def _(g):
+    _woven_nest(g, with_eggs=True)
+
+
+@sym("1f344", "mushroom: a red dome-capped mushroom with warm cream spots, a gilled underside rim and a thick pale stalk, on a patch of grass")
+def _(g):
+    P(g, ell(64, 112, 44, 8), "green", sh=True, bbox=(20, 104, 108, 120), gloss=False)
+    stalk = "M 45 72 C 41 96 45 109 53 111 H 75 C 83 109 87 96 83 72 Z"
+    P(g, stalk, "cream", sh=True, bbox=(41, 72, 87, 111), gloss=True, crown=0.6)
+    # Soft cast contact shadow from cap underside onto upper stalk
+    soft(g, ell(64, 82, 26, 7), "#8A5638", 0.36, 2.2, clip=stalk)
+    # Curved cream-sand underside gill rim
+    P(g, ell(64, 78, 48, 8), "sand", sh=False, bbox=(16, 70, 112, 86), gloss=False)
+    # Red dome cap
+    cl = "M 10 72 C 10 18 118 18 118 72 C 118 79 106 81 64 81 C 22 81 10 79 10 72 Z"
+    P(g, cl, "red", sh=True, bbox=(10, 18, 118, 81), gloss=False, crown=0.68)
+    # Warm off-white/cream spots pulled away from top silhouette outline so ZERO light-mode notch!
+    spots_list = ((36, 54, 8.8), (66, 40, 9.6), (92, 56, 8.6), (62, 65, 6.8), (26, 69, 4.8), (102, 70, 4.8))
+    for x, y, r_ in spots_list:
+        I(g, ell(x, y + 1.0, r_, r_ * 0.85), "#D96682", op=0.35, clip=cl)
+        I(g, ell(x, y, r_, r_ * 0.84), "#FFF4E8", op=0.96, clip=cl)
+    # Specular highlight strictly clipped inside cl and kept safely inside cap edge (y>=34)
+    soft(g, Shape().stroke("M 26 58 C 30 46 40 37 52 33", 4.0), "#FFFFFF", 0.42, 0.9, clip=cl)
+
+
+@sym("1fabe", "leafless tree: a unified organically tapering bare brown tree with flared roots and graceful branching boughs and twigs")
+def _(g):
+    # Single unified organic silhouette built from smoothly tapering trunk, flared roots, and branching boughs (ZERO cylinder end-caps or seams!)
+    tree = Shape()
+    # Main tapering trunk from flared base (y=114) up to main fork (y=64)
+    tree = tree + Shape().fill(_taper_branch([(64, 114), (63, 94), (64, 76), (64, 64)], 18, 11.5))
+    # Flared sweeping roots flowing organically out of the trunk base
+    tree = tree + Shape().fill(_taper_branch([(64, 108), (52, 114), (36, 118)], 11, 3.2))
+    tree = tree + Shape().fill(_taper_branch([(64, 108), (76, 114), (92, 118)], 11, 3.2))
+    tree = tree + Shape().fill(_taper_branch([(64, 110), (62, 116), (56, 120)], 8, 2.8))
+    # Left primary bough + graceful secondary branches & twigs
+    tree = tree + Shape().fill(_taper_branch([(63, 68), (48, 58), (34, 46), (20, 34)], 9.5, 2.6))
+    tree = tree + Shape().fill(_taper_branch([(44, 55), (34, 54), (22, 58)], 5.2, 2.0))
+    tree = tree + Shape().fill(_taper_branch([(36, 48), (32, 34), (28, 22)], 4.8, 2.0))
+    tree = tree + Shape().fill(_taper_branch([(26, 39), (16, 40)], 3.4, 1.8))
+    # Upper-left central bough + twigs
+    tree = tree + Shape().fill(_taper_branch([(63, 66), (58, 48), (52, 30), (44, 14)], 8.5, 2.4))
+    tree = tree + Shape().fill(_taper_branch([(56, 44), (44, 34), (38, 24)], 4.6, 1.8))
+    tree = tree + Shape().fill(_taper_branch([(52, 30), (60, 20), (64, 10)], 4.4, 1.8))
+    # Upper-right central bough + twigs
+    tree = tree + Shape().fill(_taper_branch([(65, 66), (72, 48), (80, 30), (88, 14)], 8.2, 2.4))
+    tree = tree + Shape().fill(_taper_branch([(74, 44), (82, 38), (94, 30)], 4.6, 1.8))
+    tree = tree + Shape().fill(_taper_branch([(80, 30), (76, 18), (74, 10)], 4.2, 1.8))
+    # Right primary bough + twigs
+    tree = tree + Shape().fill(_taper_branch([(65, 68), (80, 60), (96, 50), (110, 38)], 9.2, 2.6))
+    tree = tree + Shape().fill(_taper_branch([(86, 56), (98, 58), (110, 56)], 4.8, 2.0))
+    tree = tree + Shape().fill(_taper_branch([(96, 50), (102, 36), (106, 24)], 4.4, 2.0))
+    P(g, tree, "brown", sh=True, bbox=(14, 10, 114, 120), gloss=False, crown=0.58)
+    # Subtle warm bark grain lines on the trunk
+    I(g, "M 61 106 Q 60 88 62 72", "#542A1A", w=1.6, op=0.45)
+    I(g, "M 67 104 Q 68 88 66 74", "#E6AC74", w=1.4, op=0.32)
+    # Soft rim light so fine dark bark branches separate cleanly on #1E1F22
+    rim_all(g, op=0.48, k=(2.4, 2.8), color="#D6C4E8")

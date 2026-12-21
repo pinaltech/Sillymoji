@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d188 desc-1d188">
+  <title id="title-1d188">Musical symbol combining smear (U+1D188)</title>
+  <desc id="desc-1d188">Sillymoji musical symbol combining smear: musical symbol combining smear: a satin purple music mark</desc>
+
+  <defs>
+    <mask id="s1d188-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M189 -838 173 -861Q164 -875 156 -883.5Q148 -892 143 -896Q132 -904 120 -904Q106 -904 90.5 -894Q75 -884 63.5 -873Q52 -862 50 -859V-893Q73 -936 94.5 -950Q116 -964 138 -964Q165 -964 183 -946Q194 -936 205.5 -920.5Q217 -905 227 -890Q238 -873 251 -861Q264 -849 277 -849Q294 -849 311 -860.5Q328 -872 340 -885L347 -893V-860Q325 -820 303 -804.5Q281 -789 259 -789Q236 -789 219 -804Q202 -819 189 -838Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.07" stroke-linejoin="round" transform="matrix(0.28 0 0 0.28 7.86 311.9)" /></mask>
+    <radialGradient id="s1d188-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d188-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d188-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d188-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d188-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d188-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d188-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d188-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d188-blur-11)" /></g>
+  </g>
+</svg>

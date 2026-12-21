@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2644 desc-2644">
+  <title id="title-2644">Saturn (U+2644)</title>
+  <desc id="desc-2644">Sillymoji saturn: saturn: a brown saturn sign with a crossed stem and a looping bowl ending in a hook</desc>
+
+  <defs>
+    <mask id="s2644-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 48 12 L 48 64" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 32 28 L 64 28" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 48 56 C 72 40 100 54 90 78 C 86 90 76 100 84 114" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2644-p0-base" gradientUnits="userSpaceOnUse" cx="63.3" cy="45.44" r="85.84" fx="52.2" fy="19.92"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s2644-p0-bounce" gradientUnits="userSpaceOnUse" cx="67" cy="125.48" r="53.36"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2644-p0-crown" gradientUnits="userSpaceOnUse" cx="55.16" cy="25.72" r="37.12"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s2644-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2644-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2644-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2644-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2644-p0-crown)" /><ellipse cx="52.2" cy="29.2" rx="12.58" ry="7.58" transform="rotate(-24 52.2 29.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2644-blur-11)" /></g>
+  </g>
+</svg>

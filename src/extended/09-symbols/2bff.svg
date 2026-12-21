@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bff desc-2bff">
+  <title id="title-2bff">Hellschreiber pause symbol (U+2BFF)</title>
+  <desc id="desc-2bff">Sillymoji hellschreiber pause symbol: hellschreiber pause symbol: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bff-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 -29V-181H251V-639H51V-791H541V-639H341V-486H541V-334H341V-181H541V-29Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.19" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 25.15 117.81)" /></mask>
+    <radialGradient id="s2bff-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bff-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bff-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bff-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bff-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bff-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bff-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bff-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bff-blur-11)" /></g>
+  </g>
+</svg>

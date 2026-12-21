@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26a9 desc-26a9">
+  <title id="title-26a9">Horizontal male with stroke sign (U+26A9)</title>
+  <desc id="desc-26a9">Sillymoji horizontal male with stroke sign: horizontal male with stroke sign: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s26a9-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M223 0Q162 0 111.5 -30.5Q61 -61 30.5 -111.5Q0 -162 0 -223Q0 -284 30 -334.5Q60 -385 111 -415.5Q162 -446 223 -446Q263 -446 305 -429Q347 -412 382.5 -376.5Q418 -341 436 -283H452V-363H541V-283H569L545 -411L759 -221L547 -34L569 -164H541V-83H452V-164H436Q416 -104 381 -68Q346 -32 304.5 -16Q263 0 223 0ZM223 -116Q268 -116 299.5 -148Q331 -180 331 -223Q331 -252 316 -276.5Q301 -301 276.5 -315.5Q252 -330 223 -330Q194 -330 169.5 -315.5Q145 -301 130.5 -276.5Q116 -252 116 -223Q116 -194 130.5 -169.5Q145 -145 169.5 -130.5Q194 -116 223 -116Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.11" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 14 93.38)" /></mask>
+    <radialGradient id="s26a9-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s26a9-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26a9-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s26a9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26a9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a9-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26a9-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2753 desc-2753">
+  <title id="title-2753">Red question mark (U+2753)</title>
+  <desc id="desc-2753">Sillymoji red question mark: free-standing glossy red question mark with a round hook and dot</desc>
+
+  <defs>
+    <mask id="s2753-mark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 40.52 46.99 C 38.41 37.05 42.79 26.85 51.46 21.54 C 60.13 16.22 71.2 16.95 79.1 23.35 C 87 29.75 90.02 40.43 86.62 50.01 C 83.23 59.59 74.17 66 64 66 V 80" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="104" r="10.5" fill="#FFFFFF" /></mask>
+    <radialGradient id="s2753-mark-base" gradientUnits="userSpaceOnUse" cx="60.83" cy="44.36" r="78.65" fx="50.69" fy="20.97"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s2753-mark-bounce" gradientUnits="userSpaceOnUse" cx="64.22" cy="117.69" r="48.89"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2753-mark-crown" gradientUnits="userSpaceOnUse" cx="53.4" cy="26.29" r="34.01"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s2753-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s2753-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2753-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-mark">
+    <g clip-path="url(#s2753-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2753-blur-16)" opacity="0.28"><path d="M 40.52 46.99 C 38.41 37.05 42.79 26.85 51.46 21.54 C 60.13 16.22 71.2 16.95 79.1 23.35 C 87 29.75 90.02 40.43 86.62 50.01 C 83.23 59.59 74.17 66 64 66 V 80" fill="none" stroke="#9C1143" stroke-width="16.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="104" r="10.5" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s2753-mark-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2753-mark-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2753-mark-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2753-mark-crown)" /><ellipse cx="50.69" cy="29.48" rx="11.49" ry="7.05" transform="rotate(-24 50.69 29.48)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2753-blur-11)" /></g>
+  </g>
+</svg>

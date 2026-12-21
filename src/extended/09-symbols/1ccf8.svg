@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccf8 desc-1ccf8">
+  <title id="title-1ccf8">Outlined digit eight (U+1CCF8)</title>
+  <desc id="desc-1ccf8">Sillymoji outlined digit eight: outlined digit eight: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccf8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M300 -319Q245 -296 222.5 -269.5Q200 -243 200 -208Q200 -165 235 -137Q270 -109 325 -109Q380 -109 414.5 -137Q449 -165 449 -208Q449 -246 422.5 -270.5Q396 -295 316 -320Q309 -323 300 -319ZM325 -621Q276 -621 247.5 -597.5Q219 -574 219 -537Q219 -506 242.5 -483Q266 -460 324 -441Q332 -438 340 -441Q433 -477 433 -537Q433 -574 404 -597.5Q375 -621 325 -621ZM35 -200Q35 -309 173 -373Q174 -373 174 -375Q174 -376 173 -376Q57 -442 57 -553Q57 -635 128 -687.5Q199 -740 325 -740Q451 -740 522 -687.5Q593 -635 593 -553Q593 -458 470 -395Q469 -395 469 -394Q469 -392 470 -392Q615 -332 615 -200Q615 -104 538.5 -47Q462 10 325 10Q188 10 111.5 -47Q35 -104 35 -200Z" fill="none" stroke="#FFFFFF" stroke-width="65.62" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 29.33 102.93)" /></mask>
+    <radialGradient id="s1ccf8-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccf8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccf8-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccf8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccf8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf8-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccf8-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-3037 desc-3037">
+  <title id="title-3037">Ideographic telegraph line feed separator symbol (U+3037)</title>
+  <desc id="desc-3037">Sillymoji ideographic telegraph line feed separator symbol: ideographic telegraph line feed separator symbol: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s3037-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M143 -834 26 -752C83 -658 154 -509 206 -378C147 -217 79 -87 21 8L135 99C182 19 228 -82 272 -193L372 90L488 -5C444 -108 387 -258 341 -378C395 -531 435 -666 487 -797L345 -846C319 -751 294 -658 266 -566C228 -656 180 -763 143 -834ZM624 -834 507 -752C563 -658 634 -511 686 -380C624 -219 559 -83 501 12L616 99C663 19 710 -83 754 -195C791 -97 835 17 861 94L980 7C936 -96 871 -255 823 -379C874 -523 921 -661 975 -797L833 -846C802 -726 783 -659 750 -560C711 -652 662 -762 624 -834Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.99" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 13.9 101.39)" /></mask>
+    <radialGradient id="s3037-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s3037-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3037-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s3037-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s3037-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3037-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3037-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3037-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s3037-blur-11)" /></g>
+  </g>
+</svg>

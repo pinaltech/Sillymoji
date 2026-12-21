@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f516 desc-1f516">
+  <title id="title-1f516">Bookmark (U+1F516)</title>
+  <desc id="desc-1f516">Sillymoji bookmark: bookmark: a red ribbon bookmark with a V-shaped notch at the bottom and a soft highlight on its left</desc>
+
+  <defs>
+    <clipPath id="s1f516-p0-mask"><path d="M 32 8 H 96 V 118 L 64 94 L 32 118 Z" /></clipPath>
+    <radialGradient id="s1f516-p0-base" gradientUnits="userSpaceOnUse" cx="60.8" cy="45.4" r="81.4" fx="51.2" fy="21.2"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f516-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.3" r="50.6"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f516-p0-crown" gradientUnits="userSpaceOnUse" cx="53.76" cy="26.7" r="35.2"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.7" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f516-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f516-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f516-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f516-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f516-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f516-p0-crown)" /><ellipse cx="51.2" cy="30" rx="10.88" ry="7.25" transform="rotate(-24 51.2 30)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f516-blur-11)" /></g>
+  </g>
+  <g id="layer-hl2">
+    <g filter="url(#s1f516-blur-09)" opacity="0.5"><path d="M 42 18 V 90" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </g>
+</svg>

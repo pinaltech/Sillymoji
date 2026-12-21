@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d111 desc-1d111">
+  <title id="title-1d111">Musical symbol fermata below (U+1D111)</title>
+  <desc id="desc-1d111">Sillymoji musical symbol fermata below: musical symbol fermata below: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d111-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 0H83Q86 54 112 99.5Q138 145 180 179.5Q222 214 274 233Q326 252 380 252Q433 252 484 232.5Q535 213 577 178.5Q619 144 644.5 98.5Q670 53 673 0H708Q702 72 675.5 136Q649 200 606 249Q563 298 506 326Q449 354 380 354Q293 354 221.5 308Q150 262 104.5 182Q59 102 50 0ZM325 51Q325 30 340 15Q355 0 378 0Q405 0 420 15Q435 30 435 51Q435 71 419 85.5Q403 100 378 100Q357 100 341 85.5Q325 71 325 51Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.9" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 6.4 37.1)" /></mask>
+    <radialGradient id="s1d111-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d111-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d111-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d111-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d111-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d111-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d111-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d111-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d111-blur-11)" /></g>
+  </g>
+</svg>

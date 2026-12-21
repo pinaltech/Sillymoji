@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-248e desc-248e">
+  <title id="title-248e">Digit seven full stop (U+248E)</title>
+  <desc id="desc-248e">Sillymoji digit seven full stop: digit seven full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s248e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M339 -134 492 -480H299V-580H621V-509L463 -134ZM644 -125Q616 -125 597 -139Q578 -153 578 -184Q578 -216 597 -229Q616 -242 644 -242Q669 -242 687.5 -229Q706 -216 706 -184Q706 -153 687.5 -139Q669 -125 644 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.46" stroke-linejoin="round" transform="matrix(0.22 0 0 0.22 -46.44 141.47)" /></mask>
+    <radialGradient id="s248e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s248e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s248e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s248e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s248e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s248e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s248e-blur-11)" /></g>
+  </g>
+</svg>

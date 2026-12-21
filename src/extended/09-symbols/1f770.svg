@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f770 desc-1f770">
+  <title id="title-1f770">Alchemical symbol for day-night (U+1F770)</title>
+  <desc id="desc-1f770">Sillymoji alchemical symbol for day-night: alchemical symbol for day-night: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f770-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M254 -249Q192 -249 142 -279.5Q92 -310 62.5 -360.5Q33 -411 33 -471Q33 -534 63.5 -584Q94 -634 144.5 -663Q195 -692 255 -692Q278 -692 300 -688Q322 -684 342 -675L563 -895L658 -799L445 -585Q477 -533 477 -469Q477 -410 446.5 -360Q416 -310 365.5 -279.5Q315 -249 254 -249ZM402 81 306 -15 519 -229Q488 -281 488 -344Q488 -404 518.5 -454Q549 -504 599.5 -534.5Q650 -565 710 -565Q771 -565 821 -535Q871 -505 901 -455Q931 -405 931 -344Q931 -283 901.5 -232.5Q872 -182 821.5 -152Q771 -122 709 -122Q687 -122 664.5 -126Q642 -130 622 -139ZM255 -384Q290 -384 315.5 -410Q341 -436 341 -471Q341 -506 315 -531.5Q289 -557 254 -557Q219 -557 193 -531.5Q167 -506 167 -471Q167 -434 193.5 -409Q220 -384 255 -384ZM710 -257Q744 -257 770 -282Q796 -307 796 -342Q796 -379 770 -404.5Q744 -430 709 -430Q675 -430 649 -405Q623 -380 623 -343Q623 -309 648.5 -283Q674 -257 710 -257Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.71" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 14.61 105.7)" /></mask>
+    <radialGradient id="s1f770-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f770-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f770-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f770-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f770-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f770-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f770-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f770-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f770-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26b3 desc-26b3">
+  <title id="title-26b3">Ceres (U+26B3)</title>
+  <desc id="desc-26b3">Sillymoji ceres: ceres: a green open arc like a sickle above a stem with a crossbar</desc>
+
+  <defs>
+    <mask id="s26b3-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 82.98 69.28 C 74.87 78.94 61.59 82.5 49.74 78.19 C 37.89 73.88 30 62.61 30 50 C 30 37.39 37.89 26.12 49.74 21.81 C 61.59 17.5 74.87 21.06 82.98 30.72" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 60 80 L 60 116" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 42 100 L 78 100" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26b3-p0-base" gradientUnits="userSpaceOnUse" cx="58.2" cy="50.72" r="79.92" fx="46.8" fy="26.96"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s26b3-p0-bounce" gradientUnits="userSpaceOnUse" cx="62" cy="125.24" r="49.68"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26b3-p0-crown" gradientUnits="userSpaceOnUse" cx="49.84" cy="32.36" r="34.56"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s26b3-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26b3-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26b3-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26b3-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26b3-p0-crown)" /><ellipse cx="46.8" cy="35.6" rx="12.92" ry="7.14" transform="rotate(-24 46.8 35.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26b3-blur-11)" /></g>
+  </g>
+</svg>

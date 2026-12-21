@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-25f4 desc-25f4">
+  <title id="title-25f4">White circle with upper left quadrant (U+25F4)</title>
+  <desc id="desc-25f4">Sillymoji white circle with upper left quadrant: white circle with upper left quadrant: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s25f4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M360 -15Q296 -15 239.5 -39Q183 -63 141 -105.5Q99 -148 75 -204Q51 -260 51 -324Q51 -388 75 -444Q99 -500 141 -542.5Q183 -585 239.5 -609Q296 -633 360 -633Q424 -633 480 -609Q536 -585 578.5 -542.5Q621 -500 645 -444Q669 -388 669 -324Q669 -260 645 -204Q621 -148 578.5 -105.5Q536 -63 480 -39Q424 -15 360 -15ZM88 -342H342V-596Q274 -592 217.5 -557.5Q161 -523 126.5 -467Q92 -411 88 -342ZM360 -51Q417 -51 466.5 -72Q516 -93 553.5 -130.5Q591 -168 612 -217.5Q633 -267 633 -324Q633 -397 599 -457Q565 -517 507.5 -554.5Q450 -592 378 -596V-306H88Q93 -234 130 -176.5Q167 -119 227.5 -85Q288 -51 360 -51Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.73" stroke-linejoin="round" transform="matrix(0.16 0 0 0.16 8.08 114.33)" /></mask>
+    <radialGradient id="s25f4-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s25f4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s25f4-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s25f4-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s25f4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s25f4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25f4-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25f4-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s25f4-blur-11)" /></g>
+  </g>
+</svg>

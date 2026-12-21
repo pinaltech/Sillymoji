@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26c2 desc-26c2">
+  <title id="title-26c2">Black draughts man (U+26C2)</title>
+  <desc id="desc-26c2">Sillymoji black draughts man: black draughts man: a plump plum-black checker disc with a grooved ring</desc>
+
+  <defs>
+    <clipPath id="s26c2-p0-mask"><path d="M 64 18 C 91.61 18 114 40.39 114 68 C 114 95.61 91.61 118 64 118 C 36.39 118 14 95.61 14 68 C 14 40.39 36.39 18 64 18 Z" /></clipPath>
+    <radialGradient id="s26c2-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="52" r="74" fx="44" fy="30"><stop offset="0%" stop-color="#8C7AA8" /><stop offset="26%" stop-color="#4A3B61" /><stop offset="58%" stop-color="#3B2B4D" /><stop offset="86%" stop-color="#2E1E3D" /><stop offset="100%" stop-color="#21142D" /></radialGradient>
+    <radialGradient id="s26c2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121" r="46"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26c2-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="35" r="32"><stop offset="0%" stop-color="#CBC3D8" stop-opacity="0.4" /><stop offset="100%" stop-color="#8C7AA8" stop-opacity="0" /></radialGradient>
+    <clipPath id="s26c2-p1-mask"><path d="M 64 10 C 91.61 10 114 32.39 114 60 C 114 87.61 91.61 110 64 110 C 36.39 110 14 87.61 14 60 C 14 32.39 36.39 10 64 10 Z" /></clipPath>
+    <radialGradient id="s26c2-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="44" r="74" fx="44" fy="22"><stop offset="0%" stop-color="#8C7AA8" /><stop offset="26%" stop-color="#4A3B61" /><stop offset="58%" stop-color="#3B2B4D" /><stop offset="86%" stop-color="#2E1E3D" /><stop offset="100%" stop-color="#21142D" /></radialGradient>
+    <radialGradient id="s26c2-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113" r="46"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26c2-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="27" r="32"><stop offset="0%" stop-color="#CBC3D8" stop-opacity="0.5" /><stop offset="100%" stop-color="#8C7AA8" stop-opacity="0" /></radialGradient>
+    <filter id="s26c2-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s26c2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p0-crown)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s26c2-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26c2-p1-crown)" /><ellipse cx="44" cy="30" rx="17" ry="6.7" transform="rotate(-24 44 30)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26c2-blur-11)" /></g>
+  </g>
+  <g id="layer-i3">
+    <circle cx="64" cy="60" r="37" fill="none" stroke="#B9A5DA" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+  </g>
+  <g id="layer-i4">
+    <circle cx="64" cy="60" r="24" fill="none" stroke="#B9A5DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+  </g>
+</svg>

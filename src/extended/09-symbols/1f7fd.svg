@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f7fd desc-1f7fd">
+  <title id="title-1f7fd">Lower left flattened right triangle (U+1F7FD)</title>
+  <desc id="desc-1f7fd">Sillymoji lower left flattened right triangle: lower left flattened right triangle: a low satin green right triangle with its right angle at the lower left</desc>
+
+  <defs>
+    <clipPath id="s1f7fd-p0-mask"><path d="M 23.66 60.58 C 20.49 59.14 18 60.74 18 64.22 L 18 96 C 18 98.24 19.76 100 22 100 L 91.61 100 C 101.91 100 102.64 96.64 93.27 92.36 Z" /></clipPath>
+    <radialGradient id="s1f7fd-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1f7fd-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f7fd-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s1f7fd-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f7fd-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fd-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fd-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fd-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f7fd-blur-11)" /></g>
+  </g>
+</svg>

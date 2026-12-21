@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f74a desc-1f74a">
+  <title id="title-1f74a">Alchemical symbol for wax (U+1F74A)</title>
+  <desc id="desc-1f74a">Sillymoji alchemical symbol for wax: alchemical symbol for wax: a satin honey glyph</desc>
+
+  <defs>
+    <mask id="s1f74a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M417 8Q377 8 359 -21Q341 -50 341 -85Q341 -114 346 -140Q351 -166 355 -194Q320 -207 293.5 -234Q267 -261 253 -296Q229 -293 200 -287.5Q171 -282 144 -282Q109 -282 80 -300Q51 -318 51 -358Q51 -399 80 -416.5Q109 -434 144 -434Q157 -434 169 -433Q181 -432 200.5 -429Q220 -426 253 -420Q267 -455 293.5 -482Q320 -509 355 -522Q351 -551 346 -577Q341 -603 341 -631Q341 -666 359 -695Q377 -724 417 -724Q458 -724 475.5 -695Q493 -666 493 -631Q493 -619 492 -607Q491 -595 488 -576Q485 -557 479 -521Q552 -493 581 -420Q625 -427 646 -430.5Q667 -434 690 -434Q725 -434 754 -416.5Q783 -399 783 -358Q783 -318 754 -300Q725 -282 690 -282Q666 -282 635.5 -287.5Q605 -293 581 -296Q568 -262 541 -235Q514 -208 479 -194Q486 -151 489.5 -130.5Q493 -110 493 -85Q493 -50 475.5 -21Q458 8 417 8ZM417 -312Q436 -312 449 -325.5Q462 -339 462 -358Q462 -377 449 -390Q436 -403 417 -403Q398 -403 384.5 -390Q371 -377 371 -358Q371 -339 384.5 -325.5Q398 -312 417 -312Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.78" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 7.03 112.91)" /></mask>
+    <radialGradient id="s1f74a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF0A0" /><stop offset="26%" stop-color="#FFB82E" /><stop offset="58%" stop-color="#F29925" /><stop offset="86%" stop-color="#E8801E" /><stop offset="100%" stop-color="#AD551E" /></radialGradient>
+    <radialGradient id="s1f74a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF9E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF9E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF9E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f74a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF8D4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF0A0" stop-opacity="0" /></radialGradient>
+    <filter id="s1f74a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f74a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f74a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f74a-blur-11)" /></g>
+  </g>
+</svg>

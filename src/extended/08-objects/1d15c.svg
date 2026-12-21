@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d15c desc-1d15c">
+  <title id="title-1d15c">Musical symbol breve (U+1D15C)</title>
+  <desc id="desc-1d15c">Sillymoji musical symbol breve: musical symbol breve: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d15c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -301H85V31H50ZM114 -301H150V-141Q152 -178 180.5 -204.5Q209 -231 254.5 -245.5Q300 -260 353 -260Q410 -260 457.5 -245Q505 -230 534 -202Q563 -174 564 -135V-301H597V31H564V-128Q562 -90 532.5 -63Q503 -36 457 -22Q411 -8 359 -8Q304 -8 256.5 -23Q209 -38 180 -66.5Q151 -95 150 -135V31H114ZM628 -301H663V31H628ZM380 -28Q414 -28 426.5 -53Q439 -78 439 -112Q439 -146 424.5 -175Q410 -204 386 -222Q362 -240 332 -240Q298 -240 286.5 -215Q275 -190 275 -156Q275 -122 289 -93Q303 -64 327 -46Q351 -28 380 -28Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.36" stroke-linejoin="round" transform="matrix(0.16 0 0 0.16 5.84 86.02)" /></mask>
+    <radialGradient id="s1d15c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d15c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d15c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d15c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d15c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d15c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d15c-blur-11)" /></g>
+  </g>
+</svg>

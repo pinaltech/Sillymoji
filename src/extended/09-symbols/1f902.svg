@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f902 desc-1f902">
+  <title id="title-1f902">Circled cross formee (U+1F902)</title>
+  <desc id="desc-1f902">Sillymoji circled cross formee: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f902-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M512 42Q411 42 326.5 8Q242 -26 180 -88Q118 -150 84 -234.5Q50 -319 50 -419Q50 -520 84 -604Q118 -688 180 -750Q242 -812 326.5 -846Q411 -880 512 -880Q607 -880 690.5 -846Q774 -812 837.5 -750Q901 -688 936.5 -604Q972 -520 972 -419Q972 -319 938 -234.5Q904 -150 842 -88Q780 -26 696 8Q612 42 512 42ZM476 -455Q480 -513 469 -571Q458 -629 421.5 -677.5Q385 -726 311 -753Q262 -729 229 -696Q196 -663 173 -607Q207 -543 250.5 -509Q294 -475 350 -463.5Q406 -452 476 -455ZM548 -455Q618 -452 674 -463.5Q730 -475 774 -509Q818 -543 851 -607Q828 -663 795.5 -696Q763 -729 713 -753Q640 -726 603 -677.5Q566 -629 555 -571Q544 -513 548 -455ZM713 -86Q763 -110 795.5 -143.5Q828 -177 851 -232Q818 -296 774 -330Q730 -364 674 -376Q618 -388 548 -384Q544 -327 555 -268.5Q566 -210 603 -162Q640 -114 713 -86ZM311 -86Q385 -114 421.5 -162Q458 -210 469 -268.5Q480 -327 476 -384Q406 -388 350 -376Q294 -364 250.5 -330Q207 -296 173 -232Q196 -177 229 -143.5Q262 -110 311 -86Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.41" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 6.36 111.26)" /></mask>
+    <radialGradient id="s1f902-p0-base" gradientUnits="userSpaceOnUse" cx="58.73" cy="47.14" r="78" fx="42.92" fy="23.95"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f902-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.86" r="48.48"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f902-p0-crown" gradientUnits="userSpaceOnUse" cx="47.14" cy="29.22" r="33.73"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f902-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f902-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f902-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f902-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f902-p0-crown)" /><ellipse cx="42.92" cy="32.38" rx="17.92" ry="7" transform="rotate(-24 42.92 32.38)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f902-blur-11)" /></g>
+  </g>
+</svg>

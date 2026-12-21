@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f72d desc-1f72d">
+  <title id="title-1f72d">Alchemical symbol for salt of antimony (U+1F72D)</title>
+  <desc id="desc-1f72d">Sillymoji alchemical symbol for salt of antimony: alchemical symbol for salt of antimony: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f72d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M263 9Q200 9 148.5 -21.5Q97 -52 66.5 -103.5Q36 -155 36 -218Q36 -292 78 -350Q120 -408 187 -431V-480H91V-599H187V-714H339V-598H436V-480H339V-432Q407 -408 448.5 -349.5Q490 -291 490 -218Q490 -155 459.5 -103.5Q429 -52 378 -21.5Q327 9 263 9ZM191 -277H333Q320 -292 301.5 -301Q283 -310 263 -310Q242 -310 223.5 -301Q205 -292 191 -277ZM263 -126Q306 -126 333 -158H192Q205 -145 224.5 -135.5Q244 -126 263 -126Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.12" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 27.62 112.76)" /></mask>
+    <radialGradient id="s1f72d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f72d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f72d-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f72d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f72d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f72d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72d-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f72d-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26d4 desc-26d4">
+  <title id="title-26d4">No entry (U+26D4)</title>
+  <desc id="desc-26d4">Sillymoji no entry: red sphere with a bold white horizontal no-entry bar</desc>
+
+  <defs>
+    <clipPath id="s26d4-orb-mask"><circle cx="64" cy="64" r="56" /></clipPath>
+    <radialGradient id="s26d4-orb-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26d4-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26d4-orb-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s26d4-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s26d4-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s26d4-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s26d4-bar-mask"><path d="M 28 63 C 28 57.96 31.96 54 37 54 L 91 54 C 96.04 54 100 57.96 100 63 L 100 65 C 100 70.04 96.04 74 91 74 L 37 74 C 31.96 74 28 70.04 28 65 Z" /></clipPath>
+    <radialGradient id="s26d4-bar-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="60.8" r="53.28" fx="49.6" fy="56.4"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s26d4-bar-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="74.6" r="33.12"><stop offset="0%" stop-color="#FFA7C6" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFA7C6" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFA7C6" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26d4-bar-crown" gradientUnits="userSpaceOnUse" cx="52.48" cy="57.4" r="23.04"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-orb">
+    <g clip-path="url(#s26d4-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s26d4-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="56" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s26d4-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-orb-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-orb-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26d4-blur-11)" /></g>
+  </g>
+  <g id="layer-bar">
+    <g clip-path="url(#s26d4-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s26d4-blur-16)" opacity="0.4"><path d="M 28 63 C 28 57.96 31.96 54 37 54 L 91 54 C 96.04 54 100 57.96 100 63 L 100 65 C 100 70.04 96.04 74 91 74 L 37 74 C 31.96 74 28 70.04 28 65 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s26d4-bar-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-bar-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-bar-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-bar-crown)" /></g>
+  </g>
+</svg>

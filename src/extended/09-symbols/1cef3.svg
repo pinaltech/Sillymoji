@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1cef3 desc-1cef3">
+  <title id="title-1cef3">Leibnizian multiplication-division sign (U+1CEF3)</title>
+  <desc id="desc-1cef3">Sillymoji leibnizian multiplication-division sign: leibnizian multiplication-division sign: a satin blue upper half circle above a lower half circle</desc>
+
+  <defs>
+    <mask id="s1cef3-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 36 50 C 36 34.54 48.54 22 64 22 C 79.46 22 92 34.54 92 50" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 92 78 C 92 93.46 79.46 106 64 106 C 48.54 106 36 93.46 36 78" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1cef3-p0-base" gradientUnits="userSpaceOnUse" cx="60.6" cy="48.64" r="71.04" fx="50.4" fy="27.52"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1cef3-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.88" r="44.16"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1cef3-p0-crown" gradientUnits="userSpaceOnUse" cx="53.12" cy="32.32" r="30.72"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1cef3-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1cef3-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1cef3-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef3-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1cef3-p0-crown)" /><ellipse cx="50.4" cy="35.2" rx="11.56" ry="6.48" transform="rotate(-24 50.4 35.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1cef3-blur-11)" /></g>
+  </g>
+</svg>

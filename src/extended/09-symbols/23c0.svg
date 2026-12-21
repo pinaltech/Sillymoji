@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23c0 desc-23c0">
+  <title id="title-23c0">Dentistry symbol light vertical with circle (U+23C0)</title>
+  <desc id="desc-23c0">Sillymoji dentistry symbol light vertical with circle: dentistry symbol light vertical with circle: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s23c0-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M282 0V-98Q226 -113 181.5 -149.5Q137 -186 111.5 -238.5Q86 -291 86 -352Q86 -413 111.5 -465Q137 -517 181.5 -554Q226 -591 282 -606V-714H417V-606Q473 -591 517 -554Q561 -517 586.5 -465Q612 -413 612 -352Q612 -291 586.5 -238.5Q561 -186 517 -149.5Q473 -113 417 -98V0ZM282 -245V-459Q255 -443 238.5 -414.5Q222 -386 222 -352Q222 -318 238.5 -290Q255 -262 282 -245ZM417 -245Q443 -262 459.5 -290Q476 -318 476 -352Q476 -385 459.5 -414Q443 -443 417 -459Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.41" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 17.08 112)" /></mask>
+    <radialGradient id="s23c0-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s23c0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23c0-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s23c0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s23c0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23c0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c0-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c0-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23c0-blur-11)" /></g>
+  </g>
+</svg>

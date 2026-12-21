@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f67b desc-1f67b">
+  <title id="title-1f67b">Heavy sans-serif interrobang ornament (U+1F67B)</title>
+  <desc id="desc-1f67b">Sillymoji heavy sans-serif interrobang ornament: heavy sans-serif interrobang ornament: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f67b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M193 -252 160 -558H320L308 -423Q321 -437 333 -449Q360 -476 370 -497Q380 -518 380 -538Q380 -571 357 -589.5Q334 -608 279 -608Q190 -608 112 -555L51 -655Q162 -724 298 -724Q414 -724 476 -677Q538 -630 538 -542Q538 -490 512.5 -446.5Q487 -403 422 -362Q377 -334 361 -317Q345 -300 345 -277V-252ZM276 12Q234 12 203.5 -10Q173 -32 173 -81Q173 -133 203.5 -154Q234 -175 276 -175Q317 -175 347 -154Q377 -133 377 -81Q377 -32 347 -10Q317 12 276 12Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.83" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 23.99 112.37)" /></mask>
+    <radialGradient id="s1f67b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f67b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f67b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f67b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f67b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f67b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f67b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f67b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f67b-blur-11)" /></g>
+  </g>
+</svg>

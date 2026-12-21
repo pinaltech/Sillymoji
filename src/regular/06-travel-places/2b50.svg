@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2b50 desc-2b50">
+  <title id="title-2b50">Star (U+2B50)</title>
+  <desc id="desc-2b50">Sillymoji star: glowing yellow five-pointed star with softly rounded tips</desc>
+
+  <defs>
+    <radialGradient id="s2b50-glow1" gradientUnits="userSpaceOnUse" cx="64" cy="68" r="54"><stop offset="0%" stop-color="#FFE03D" stop-opacity="0.3" /><stop offset="100%" stop-color="#FFE03D" stop-opacity="0" /></radialGradient>
+    <clipPath id="s2b50-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <clipPath id="s2b50-p1-mask"><path d="M 55.93 26.35 C 60.45 17.2 67.55 17.2 72.07 26.35 L 78.95 40.3 C 80.12 42.67 83.11 44.84 85.73 45.22 L 101.11 47.45 C 111.22 48.92 113.42 55.68 106.1 62.81 L 94.97 73.66 C 93.07 75.51 91.93 79.01 92.38 81.62 L 95.01 96.95 C 96.74 107.01 90.99 111.19 81.95 106.44 L 68.19 99.2 C 65.84 97.97 62.16 97.97 59.81 99.2 L 46.05 106.44 C 37.01 111.19 31.26 107.01 32.99 96.95 L 35.62 81.62 C 36.07 79.01 34.93 75.51 33.03 73.66 L 21.9 62.81 C 14.58 55.68 16.78 48.92 26.89 47.45 L 42.27 45.22 C 44.89 44.84 47.88 42.67 49.05 40.3 Z" /></clipPath>
+    <radialGradient id="s2b50-p1-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.38" r="81.4" fx="42" fy="22.84"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s2b50-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="120.21" r="50.6"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2b50-p1-crown" gradientUnits="userSpaceOnUse" cx="46.4" cy="28.19" r="35.2"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.7" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s2b50-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-glow1">
+    <g clip-path="url(#s2b50-clip-guard)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b50-glow1)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s2b50-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b50-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b50-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b50-p1-crown)" /><ellipse cx="42" cy="31.4" rx="18.7" ry="7.08" transform="rotate(-24 42 31.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2b50-blur-11)" /></g>
+  </g>
+</svg>

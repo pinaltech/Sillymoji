@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d145 desc-1d145">
+  <title id="title-1d145">Musical symbol circle x notehead (U+1D145)</title>
+  <desc id="desc-1d145">Sillymoji musical symbol circle x notehead: musical symbol circle x notehead: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d145-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M207 -291Q249 -291 285 -269.5Q321 -248 343 -212.5Q365 -177 365 -134Q365 -93 343 -57Q321 -21 285.5 1Q250 23 207 23Q165 23 129.5 1Q94 -21 72 -56.5Q50 -92 50 -134Q50 -176 72 -212Q94 -248 130 -269.5Q166 -291 207 -291ZM207 -9Q249 -9 281 -34L206 -110L132 -35Q167 -9 207 -9ZM306 -58Q332 -93 332 -134Q332 -174 306 -209L231 -134ZM106 -61 181 -135 107 -208Q82 -174 82 -134Q82 -94 106 -61ZM205 -160 280 -235Q247 -259 208 -259Q167 -259 132 -233Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.78" stroke-linejoin="round" transform="matrix(0.32 0 0 0.32 -1.87 106.54)" /></mask>
+    <radialGradient id="s1d145-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d145-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d145-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d145-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d145-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d145-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d145-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d145-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d145-blur-11)" /></g>
+  </g>
+</svg>

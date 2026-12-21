@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f48b desc-1f48b">
+  <title id="title-1f48b">Kiss Mark (U+1F48B)</title>
+  <desc id="desc-1f48b">Sillymoji kiss mark: plump lineless glossy red lips with a double cupid's-bow upper lip, a deep wine centre seam, a soft specular sheen on the lower lip, and a gentle tilt, shaded with the Red Ramp.</desc>
+
+  <defs>
+    <filter id="s1f48b-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f48b-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f48b-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f48b-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s1f48b-lower-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="84.25" r="50.89" fx="46.64" fy="76">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#EE2B47" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s1f48b-lower-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.75" r="29.46">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f48b-lower-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="76" r="22.77">
+      <stop offset="0%" stop-color="#FFD4B8" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FF8C7A" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f48b-clip-lower"><path d="M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></clipPath>
+    <radialGradient id="s1f48b-upper-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="56.89" r="49.54" fx="46.64" fy="49.43">
+      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="26%" stop-color="#FF5454" />
+      <stop offset="56%" stop-color="#EE2B47" />
+      <stop offset="84%" stop-color="#C9164B" />
+      <stop offset="100%" stop-color="#9C1143" />
+    </radialGradient>
+    <radialGradient id="s1f48b-upper-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="82.68" r="28.68">
+      <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f48b-upper-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="49.43" r="22.16">
+      <stop offset="0%" stop-color="#FFD4B8" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FF8C7A" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f48b-clip-upper"><path d="M 10 70 C 22 54 40 44 54 50 C 59 52 61 56 64 56 C 67 56 69 52 74 50 C 88 44 106 54 118 70 C 100 80 82 82 64 82 C 46 82 28 80 10 70 Z" /></clipPath>
+  </defs>
+
+  <g id="layer-lips">
+    <path d="M 10 70 C 22 54 40 44 54 50 C 59 52 61 56 64 56 C 67 56 69 52 74 50 C 88 44 106 54 118 70 C 100 80 82 82 64 82 C 46 82 28 80 10 70 Z M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" transform="translate(1 2.2)" fill="#7A1038" fill-opacity="0.28" filter="url(#s1f48b-blur-shadow)" />
+    <g fill="url(#s1f48b-lower-base)"><path d="M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></g>
+    <g clip-path="url(#s1f48b-clip-lower)">
+      <ellipse cx="64" cy="112.38" rx="48.21" ry="12.75" fill="url(#s1f48b-lower-bounce)" />
+      <ellipse cx="56.29" cy="76" rx="32.79" ry="6.75" transform="rotate(-10 56.29 76)" fill="url(#s1f48b-lower-crown)" />
+    </g>
+    <g fill="url(#s1f48b-upper-base)"><path d="M 10 70 C 22 54 40 44 54 50 C 59 52 61 56 64 56 C 67 56 69 52 74 50 C 88 44 106 54 118 70 C 100 80 82 82 64 82 C 46 82 28 80 10 70 Z" /></g>
+    <g clip-path="url(#s1f48b-clip-upper)">
+      <ellipse cx="64" cy="82.34" rx="48.21" ry="11.54" fill="url(#s1f48b-upper-bounce)" />
+      <ellipse cx="56.29" cy="49.43" rx="32.79" ry="6.11" transform="rotate(-10 56.29 49.43)" fill="url(#s1f48b-upper-crown)" />
+    </g>
+    <path d="M 17 71 C 32 81 48 83 64 83 C 80 83 96 81 111 71" fill="none" stroke="#6E1038" stroke-width="4.6" stroke-linecap="round" />
+    <path d="M 17 71 C 32 81 48 83 64 83 C 80 83 96 81 111 71" fill="none" stroke="#8C5978" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1.6)" filter="url(#s1f48b-blur-ridge)" />
+    <ellipse cx="46" cy="92" rx="11" ry="3.4" transform="rotate(-10 46 92)" fill="#FFFDF8" fill-opacity="0.55" />
+    <ellipse cx="44" cy="58" rx="8" ry="2.6" transform="rotate(-24 44 58)" fill="#FFFDF8" fill-opacity="0.4" />
+  </g>
+</svg>

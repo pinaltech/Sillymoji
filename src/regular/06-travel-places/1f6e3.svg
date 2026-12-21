@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f6e3 desc-1f6e3">
+  <title id="title-1f6e3">Motorway (U+1F6E3)</title>
+  <desc id="desc-1f6e3">Sillymoji motorway: motorway: a slate road in perspective rising to the horizon between green verges, with yellow edge lines and white dashed centre markings</desc>
+
+  <defs>
+    <clipPath id="s1f6e3-p0-mask"><path d="M 0 118 L 56 10 L 72 10 L 128 118 Z" /></clipPath>
+    <radialGradient id="s1f6e3-p0-base" gradientUnits="userSpaceOnUse" cx="57.6" cy="46.72" r="94.72" fx="38.4" fy="22.96"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1f6e3-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="58.88"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f6e3-p0-crown" gradientUnits="userSpaceOnUse" cx="43.52" cy="28.36" r="40.96"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f6e3-p1-mask"><path d="M 10 118 L 56 10 L 72 10 L 118 118 Z" /></clipPath>
+    <radialGradient id="s1f6e3-p1-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="46.72" r="79.92" fx="42.4" fy="22.96"><stop offset="0%" stop-color="#82759E" /><stop offset="26%" stop-color="#4A3B61" /><stop offset="58%" stop-color="#3B2B4D" /><stop offset="86%" stop-color="#2E1E3D" /><stop offset="100%" stop-color="#21142D" /></radialGradient>
+    <radialGradient id="s1f6e3-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f6e3-p1-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="28.36" r="34.56"><stop offset="0%" stop-color="#C7C1D3" stop-opacity="0.2" /><stop offset="100%" stop-color="#82759E" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="fit" transform="matrix(0.91 0 0 0.91 6 6)">
+  <g id="layer-p0">
+    <g clip-path="url(#s1f6e3-p0-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f6e3-p0-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f6e3-p0-bounce)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f6e3-p0-crown)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s1f6e3-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e3-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e3-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e3-p1-crown)" /></g>
+  </g>
+  <g id="layer-i3">
+    <path d="M 16 116 L 57 14 M 112 116 L 71 14" fill="none" stroke="#FFE03D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i4">
+    <path d="M 61 118 L 67 118 L 66.45 100 L 61.55 100 Z" fill="#E6EAF8" />
+  </g>
+  <g id="layer-i5">
+    <path d="M 61.8 90 L 66.2 90 L 65.89 74 L 62.11 74 Z" fill="#E6EAF8" />
+  </g>
+  <g id="layer-i6">
+    <path d="M 62.5 62 L 65.5 62 L 65.33 50 L 62.67 50 Z" fill="#E6EAF8" />
+  </g>
+  <g id="layer-i7">
+    <path d="M 63 38 L 65 38 L 64.84 30 L 63.16 30 Z" fill="#E6EAF8" />
+  </g>
+  </g>
+</svg>

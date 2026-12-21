@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2699 desc-2699">
+  <title id="title-2699">Gear (U+2699)</title>
+  <desc id="desc-2699">Sillymoji gear: gear: a steel cog with eight chunky teeth, a round hub hole and an inner ring, with a bright sheen at the upper left</desc>
+
+  <defs>
+    <mask id="s2699-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 50.68 26.42 C 51.59 26.04 52.39 24.98 52.51 24 L 53.97 11.5 C 54.14 10.02 55.45 8.85 56.95 8.85 L 71.05 8.85 C 72.55 8.85 73.86 10.02 74.03 11.5 L 75.49 24 C 75.61 24.98 76.41 26.04 77.32 26.42 L 81.15 28.01 C 82.06 28.39 83.39 28.2 84.16 27.59 L 94.03 19.78 C 95.2 18.86 96.95 18.96 98.01 20.02 L 107.98 29.99 C 109.04 31.05 109.14 32.8 108.22 33.97 L 100.41 43.84 C 99.8 44.61 99.61 45.94 99.99 46.85 L 101.58 50.68 C 101.96 51.59 103.02 52.39 104 52.51 L 116.5 53.97 C 117.98 54.14 119.15 55.45 119.15 56.95 L 119.15 71.05 C 119.15 72.55 117.98 73.86 116.5 74.03 L 104 75.49 C 103.02 75.61 101.96 76.41 101.58 77.32 L 99.99 81.15 C 99.61 82.06 99.8 83.39 100.41 84.16 L 108.22 94.03 C 109.14 95.2 109.04 96.95 107.98 98.01 L 98.01 107.98 C 96.95 109.04 95.2 109.14 94.03 108.22 L 84.16 100.41 C 83.39 99.8 82.06 99.61 81.15 99.99 L 77.32 101.58 C 76.41 101.96 75.61 103.02 75.49 104 L 74.03 116.5 C 73.86 117.98 72.55 119.15 71.05 119.15 L 56.95 119.15 C 55.45 119.15 54.14 117.98 53.97 116.5 L 52.51 104 C 52.39 103.02 51.59 101.96 50.68 101.58 L 46.85 99.99 C 45.94 99.61 44.61 99.8 43.84 100.41 L 33.97 108.22 C 32.8 109.14 31.05 109.04 29.99 107.98 L 20.02 98.01 C 18.96 96.95 18.86 95.2 19.78 94.03 L 27.59 84.16 C 28.2 83.39 28.39 82.06 28.01 81.15 L 26.42 77.32 C 26.04 76.41 24.98 75.61 24 75.49 L 11.5 74.03 C 10.02 73.86 8.85 72.55 8.85 71.05 L 8.85 56.95 C 8.85 55.45 10.02 54.14 11.5 53.97 L 24 52.51 C 24.98 52.39 26.04 51.59 26.42 50.68 L 28.01 46.85 C 28.39 45.94 28.2 44.61 27.59 43.84 L 19.78 33.97 C 18.86 32.8 18.96 31.05 20.02 29.99 L 29.99 20.02 C 31.05 18.96 32.8 18.86 33.97 19.78 L 43.84 27.59 C 44.61 28.2 45.94 28.39 46.85 28.01 Z M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill-rule="evenodd" fill="#FFFFFF" /></mask>
+    <radialGradient id="s2699-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s2699-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2699-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2699-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2699-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2699-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2699-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2699-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2699-blur-11)" /></g>
+  </g>
+  <g id="layer-i2">
+    <circle cx="64" cy="64" r="30" fill="none" stroke="#5C678F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+  </g>
+  <g id="layer-i3">
+    <circle cx="64" cy="64" r="17.5" fill="none" stroke="#5C678F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+  </g>
+</svg>

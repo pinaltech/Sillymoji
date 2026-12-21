@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d1fc desc-1d1fc">
+  <title id="title-1d1fc">Musical symbol digit nine with stroke (U+1D1FC)</title>
+  <desc id="desc-1d1fc">Sillymoji musical symbol digit nine with stroke: musical symbol digit nine with stroke: a satin purple figured-bass digit 9 crossed by a blue stroke</desc>
+
+  <defs>
+    <mask id="s1d1fc-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M323 -617Q268 -617 236.5 -584Q205 -551 205 -493Q205 -424 236 -389Q267 -354 323 -354Q378 -354 409.5 -390Q441 -426 441 -493Q441 -549 408 -583Q375 -617 323 -617ZM288 -240Q169 -240 105.5 -304Q42 -368 42 -490Q42 -605 117.5 -672.5Q193 -740 323 -740Q458 -740 531.5 -659Q605 -578 605 -420Q605 10 278 10Q223 10 166 1Q142 -3 126.5 -22.5Q111 -42 111 -67V-85Q111 -106 128 -118.5Q145 -131 166 -126Q223 -113 272 -113Q348 -113 391.5 -156Q435 -199 439 -282Q439 -283 438 -283H437Q381 -240 288 -240Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26.7" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 34.92 96.81)" /></mask>
+    <radialGradient id="s1d1fc-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="46.72" r="79.92" fx="44" fy="22.96"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d1fc-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d1fc-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="28.36" r="34.56"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d1fc-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s1d1fc-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 36 76 L 92 52" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1d1fc-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="46.72" r="79.92" fx="44" fy="22.96"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1d1fc-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d1fc-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="28.36" r="34.56"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d1fc-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p0-crown)" /><ellipse cx="44" cy="31.6" rx="17" ry="7.14" transform="rotate(-24 44 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1fc-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1d1fc-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1fc-p1-crown)" /><ellipse cx="44" cy="31.6" rx="17" ry="7.14" transform="rotate(-24 44 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1fc-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,443 @@
+"""Drinks (20)."""
+from food.kit import *
+from reg import sym
+
+RAMPS["icecube"] = dict(highlight="#FFFFFF", core="#CDEBFF", falloff="#8EC4F4", deep="#4A7EDA", bounce="#A8C0F8")
+RAMPS["orangeside"] = dict(highlight="#F0904A", core="#D8602E", falloff="#B0402E", deep="#7A2230", bounce="#E8706E")
+RAMPS["orangetop"] = dict(highlight="#FFE8B0", core="#FFC870", falloff="#FFA848", deep="#E07A2E", bounce="#FFC890")
+RAMPS["boba2"] = dict(highlight="#8A6A70", core="#4A2A30", falloff="#2E161E", deep="#180A10", bounce="#7A4A50")
+RAMPS["lidplastic"] = dict(highlight="#FFFFFF", core="#E2E8FA", falloff="#B8C4EC", deep="#7A88C0", bounce="#C8D0F8")
+RAMPS["lager"] = dict(highlight="#FFF6B0", core="#FFCE3A", falloff="#F2A024", deep="#C06A1A", bounce="#FFD060")
+RAMPS["redwine"] = dict(highlight="#E85068", core="#A8103A", falloff="#7A0A30", deep="#46061E", bounce="#D0405E")
+RAMPS["indigo"] = dict(highlight="#8FA6F0", core="#3A4EB8", falloff="#262F88", deep="#141A50", bounce="#6A6AD8")
+RAMPS["celadon"] = dict(highlight="#E8FFF4", core="#9CD4BE", falloff="#6AAE98", deep="#2E6A5E", bounce="#9CE8D0")
+RAMPS["cupglaze"] = dict(highlight="#FFD0C0", core="#F08A6A", falloff="#D0584A", deep="#8A2A3A", bounce="#FF8FA0")
+RAMPS["foam"] = dict(highlight="#FFFFFF", core="#FFFDF4", falloff="#FFF0CC", deep="#E8C890", bounce="#FFD8A8")
+RAMPS["bottleg"] = dict(highlight="#7FD89A", core="#1F9A5A", falloff="#0F6A50", deep="#073A40", bounce="#2FB8A0")
+RAMPS["foil"] = dict(highlight="#FFFAD1", core="#FFCF38", falloff="#E38D1E", deep="#A64E29", bounce="#FF8C6B")
+RAMPS["greentea"] = dict(highlight="#E4FF9A", core="#A8DC3C", falloff="#6AB83E", deep="#2F7A4A", bounce="#7CE0A8")
+RAMPS["pinkdrink"] = dict(highlight="#FFD4E6", core="#FF6EA6", falloff="#DE3885", deep="#9C1E63", bounce="#E87DFF")
+RAMPS["whisky"] = dict(highlight="#FFE29A", core="#E8943A", falloff="#B8561E", deep="#6E2E26", bounce="#E8785E")
+RAMPS["champ"] = dict(highlight="#FFFBD0", core="#FFE98A", falloff="#F5C85A", deep="#C88A2E", bounce="#FFB07A")
+RAMPS["orangej"] = dict(highlight="#FFE082", core="#FF9A2A", falloff="#F0602A", deep="#B82E42", bounce="#FF7388")
+RAMPS["water"] = dict(highlight="#B0F3FF", core="#3DBBFF", falloff="#2B6AF0", deep="#3C46C9", bounce="#9CA8FF")
+RAMPS["boba"] = dict(highlight="#8A6A8A", core="#4A2A44", falloff="#2E1630", deep="#1D0B17", bounce="#7A4E94")
+RAMPS["milktea"] = dict(highlight="#FFF0DC", core="#F0CCA0", falloff="#D9A06A", deep="#9A5E3A", bounce="#F0A080")
+RAMPS["yerba"] = dict(highlight="#D8F27A", core="#7CB83E", falloff="#4A8A3A", deep="#2A5A3A", bounce="#5CD0A0")
+
+GL = "#8FA6E8"
+
+
+def glass(g, d, op=0.4, bbox=None, sh=True):
+    P(g, d, "glassw", op=op, hem=GL, sh=sh, bbox=bbox, crown=0.4, gloss=False)
+
+
+def bubbles(g, pts, r=1.8, op=0.8):
+    for x, y in pts:
+        I(g, Shape().ring(x, y, r, 0.9), "#FFFFFF", op=op)
+
+
+def mug(g, x0=22, y0=26, w=70, h=92):
+    """Beer mug body + handle + beer + foam; returns nothing (drawn in place)."""
+    cx = x0 + w / 2
+    hd = f"M {x0 + w - 4} {y0 + 22} C {x0 + w + 32} {y0 + 18} {x0 + w + 32} {y0 + 66} {x0 + w - 6} {y0 + 66}"
+    P(g, Shape().stroke(hd, 11), "glassw", op=0.68, hem="#7E96E0", sh=True, bbox=(x0 + w - 6, y0 + 16, x0 + w + 24, y0 + 72), crown=0.4, gloss=False)
+    I(g, hd, "#8FA6E8", w=12.2, op=0.32)
+    I(g, hd, "#E9F8FF", w=7.2, op=0.65)
+    P(g, rr(x0 + 4, y0 + 16, w - 8, h - 20, 8), "lager", sh=False, bbox=(x0 + 4, y0 + 16, x0 + w - 4, y0 + h - 4), gloss=False, crown=0.8)
+    for bx, by in ((cx - 14, y0 + 66), (cx + 6, y0 + 52), (cx - 4, y0 + 78), (cx + 16, y0 + 70), (cx - 16, y0 + 40)):
+        I(g, Shape().ring(bx, by, 1.8, 0.9), "#FFF4C8", op=0.85)
+    body = rr(x0, y0 + 6, w, h, 12)
+    # dimpled-mug facets (subtle vertical flutes) + thinner glass so the beer stays golden
+    fl = Shape()
+    for k in range(1, 5):
+        fl = fl + Shape().stroke(f"M {f(x0 + k * w / 5)} {f(y0 + 24)} L {f(x0 + k * w / 5)} {f(y0 + h - 6)}", 1.4)
+    I(g, fl, "#FFF4C8", op=0.35)
+    glass(g, body, 0.1, bbox=(x0, y0 + 6, x0 + w, y0 + h + 6))
+    P(g, rr(x0 + 2, y0 + h - 8, w - 4, 14, 7), "glassw", op=0.38, hem=False, sh=False, bbox=(x0, y0 + h - 8, x0 + w, y0 + h + 6), crown=0.2, gloss=False)
+    I(g, body, "#8FA6E8", w=2.0, op=0.58)
+    s = Shape()
+    for dx, dy, r in ((-24, 6, 11), (-8, 0, 13), (10, 2, 13), (26, 8, 10), (-16, 12, 9), (4, 12, 9), (18, 14, 8)):
+        s.disc(cx + dx, y0 + 8 + dy, r)
+    P(g, s, "foam", hem=True, sh=True, bbox=(x0 - 4, y0 - 8, x0 + w + 4, y0 + 30), gloss=False, crown=0.9)
+    I(g, f"M {x0 + 10} {y0 + 34} L {x0 + 10} {y0 + h - 8}", "#FFFFFF", w=3.2, op=0.85)
+
+
+def flute(g, cx, top, bot, w_top, w_bot, fill=0.78):
+    wt, wb = w_top / 2, w_bot / 2
+    body = f"M {cx - wt} {top} L {cx + wt} {top} L {cx + wb} {bot} C {cx + wb} {bot + 4} {cx - wb} {bot + 4} {cx - wb} {bot} Z"
+    ft = top + (bot - top) * (1 - fill)
+    ww = lambda y: wt + (wb - wt) * ((y - top) / (bot - top))
+    liq = f"M {cx - ww(ft)} {ft} L {cx + ww(ft)} {ft} L {cx + wb - 1} {bot} C {cx + wb - 1} {bot + 3} {cx - wb + 1} {bot + 3} {cx - wb + 1} {bot} Z"
+    P(g, liq, "champ", sh=False, bbox=(cx - wt, ft, cx + wt, bot + 3), gloss=False, crown=0.8)
+    P(g, ell(cx, ft, ww(ft), 2.8), "foam", hem=True, sh=False, bbox=(cx - ww(ft), ft - 3, cx + ww(ft), ft + 3), crown=0.6)
+    glass(g, body, 0.22, bbox=(cx - wt, top, cx + wt, bot + 4))
+    I(g, body, "#8FA6E8", w=1.9, op=0.55)
+    I(g, ell(cx, top, wt, 3.2), "#8FA6E8", w=1.6, op=0.55)
+    return ww
+
+
+@sym("1f37c", "baby bottle: a clear glass baby bottle filled with white milk and measurement tick marks, a pink screw collar and a soft amber silicone nipple on top")
+def _(g):
+    P(g, "M 64 4 C 54 4 52 14 52 22 L 52 38 L 76 38 L 76 22 C 76 14 74 4 64 4 Z", "honey", sh=True, bbox=(52, 4, 76, 38), gloss=True, crown=0.8)
+    P(g, rr(36, 66, 56, 48, 8), "milk", hem=False, sh=False, bbox=(36, 52, 92, 114), gloss=False, crown=0.6)
+    glass(g, rr(34, 46, 60, 72, 18), 0.4, bbox=(34, 46, 94, 118))
+    P(g, rr(30, 34, 68, 18, 8), "pinkdrink", sh=True, bbox=(30, 34, 98, 52), gloss=True, crown=0.8)
+    for y in (66, 78, 90, 102):
+        I(g, f"M 78 {y} L 86 {y}", "#5C678F", w=2.2, op=0.8)
+    I(g, "M 42 62 L 42 106", "#FFFFFF", w=3.4, op=0.85)
+
+
+@sym("1f95b", "glass of milk: a tall tapered drinking glass filled with creamy white milk with a soft lavender hem, an elliptical milk surface and a bright vertical highlight")
+def _(g):
+    body = "M 28 20 L 100 20 L 90 112 C 89 118 85 122 80 122 L 48 122 C 43 122 39 118 38 112 Z"
+    P(g, "M 31 40 L 97 40 L 90 112 C 89 118 85 120 80 120 L 48 120 C 43 120 39 118 38 112 Z", "milk", hem=True, sh=False, bbox=(28, 28, 100, 122), gloss=False, crown=0.7)
+    P(g, ell(64, 40, 33, 7), "milk", hem=True, sh=False, bbox=(31, 33, 97, 47), flat=True)
+    glass(g, body, 0.25, bbox=(28, 20, 100, 122))
+    P(g, ell(64, 20, 36, 8), "glassw", op=0.35, hem=False, sh=False, bbox=(28, 12, 100, 28), crown=0.3, gloss=False)
+    I(g, body, "#7A90D8", w=2.4, op=0.75)
+    I(g, ell(64, 20, 36, 8), "#7A90D8", w=2.2, op=0.75)
+    # thick glass base
+    P(g, "M 39 112 L 89 112 C 89 118 85 122 80 122 L 48 122 C 43 122 39 118 39 112 Z", "glassw", op=0.55, sh=False, bbox=(39, 112, 89, 122), gloss=False, crown=0.3)
+    I(g, Shape().stroke(ell(64, 40, 32, 6.5), 1.6), "#C8C0E8", op=0.8)
+    I(g, "M 40 46 L 46 108", "#FFFFFF", w=4, op=0.85)
+
+
+@sym("1f375", "teacup without handle: a handleless ceramic tea bowl with a blue pattern band holding green tea, a pale leaf floating on the surface, steam rising and a small saucer plate")
+def _(g):
+    steam(g, 58.5, 26, 18, 2, 0)
+    # tall yunomi: slightly tapered straight walls, foot ring, celadon glaze, rim showing pale clay
+    cup = "M 26 40 L 102 40 L 96 104 C 95 112 88 116 80 116 L 48 116 C 40 116 33 112 32 104 Z"
+    P(g, cup, "celadon", sh=True, bbox=(26, 40, 102, 116), gloss=True, crown=0.8)
+    I(g, "M 32 108 C 44 114 84 114 96 108", "#4E7A6A", w=2, op=0.5)
+    P(g, ell(64, 40, 38, 9), "ceramic", sh=False, bbox=(26, 31, 102, 49), gloss=False, crown=0.9)
+    P(g, ell(64, 41, 33, 6.8), "greentea", sh=False, bbox=(31, 34, 97, 48), gloss=False)
+    # brushed glaze drips near the rim
+    I(g, "M 40 46 C 40 54 42 58 44 60 M 70 47 C 70 56 72 60 74 62 M 88 46 C 88 52 90 56 92 58", "#A8D8C8", w=3, op=0.55, clip=cup)
+    I(g, "M 34 52 L 38 102", "#FFFFFF", w=3, op=0.6)
+
+
+@sym("2615", "hot beverage: a white ceramic coffee cup with a curved handle on a saucer, filled with dark brown coffee with a lighter crema ring, and three curls of steam rising")
+def _(g):
+    steam(g, 50, 34, 24, 3, 0)
+    P(g, ell(64, 104, 58, 12), "ceramic", hem=True, sh=True, bbox=(6, 92, 122, 116), gloss=False, crown=0.8)
+    P(g, Shape().stroke("M 98 60 C 124 54 124 90 96 88", 9), "cupglaze", sh=True, bbox=(96, 54, 122, 92), gloss=False, crown=0.6)
+    P(g, "M 16 50 L 106 50 C 106 88 92 108 62 108 C 32 108 16 88 16 50 Z", "cupglaze", sh=True, bbox=(16, 50, 106, 108), gloss=True, crown=0.8)
+    P(g, ell(61, 50, 45, 12), "ceramic", sh=False, bbox=(16, 38, 106, 62), gloss=False, crown=0.9)
+    P(g, ell(61, 51, 39, 9), "coffee", sh=False, bbox=(22, 42, 100, 60), gloss=False, crown=0.5)
+    I(g, Shape().stroke(arc(61, 51, 24, 200, 340, ry=5), 2.4), "#E0A890", op=0.8)
+    I(g, "M 24 62 C 26 80 34 96 46 102", "#FFFFFF", w=3.2, op=0.6)
+
+
+@sym("1fad6", "teapot: a round teal ceramic teapot with a domed lid and ball knob, a curved spout on the left, a looped handle on the right, a cream band of dots and a soft glossy highlight")
+def _(g):
+    P(g, Shape().stroke("M 100 62 C 128 56 128 100 98 98", 9), "teal", sh=True, bbox=(96, 56, 124, 102), gloss=False, crown=0.5)
+    # tapered S-spout rising from the lower left of the body
+    P(g, "M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z", "teal", sh=True, bbox=(8, 46, 40, 92), gloss=False, crown=0.5)
+    body = ell(64, 86, 42, 30)
+    P(g, body, "teal", sh=True, bbox=(22, 56, 106, 116), gloss=True, crown=0.8)
+    # cream band with small four-dot flowers (evenly spaced along the band, never a face)
+    band = "M 22 84 C 40 92 88 92 106 84 L 105 94 C 88 102 40 102 23 94 Z"
+    I(g, band, "#FFF3C9", op=0.95, clip=body)
+    for k in range(6):
+        x = 30 + k * 13.6
+        y = 89 + 3.6 * math.sin(math.pi * (x - 22) / 84)
+        fl = Shape()
+        for j in range(4):
+            fl.disc(x + 2.2 * math.cos(math.radians(j * 90 + 45)), y + 2.2 * math.sin(math.radians(j * 90 + 45)), 1.4)
+        I(g, fl, "#1FB2A6", op=0.9, clip=body)
+    # small lid + knob
+    P(g, ell(64, 58, 20, 6), "teal", sh=True, bbox=(44, 52, 84, 64), gloss=False)
+    P(g, "M 46 58 C 46 46 54 42 64 42 C 74 42 82 46 82 58 Z", "teal", sh=True, bbox=(46, 42, 82, 58), gloss=True, crown=0.8)
+    ball(g, 64, 39, 5.5, "cream2", crown=0.6)
+    I(g, "M 32 76 C 34 68 40 62 48 60", "#FFFFFF", w=3.4, op=0.8)
+
+
+@sym("1f376", "sake: a white ceramic tokkuri sake flask with a narrow neck and a blue band standing behind a small white sake cup brimming with clear sake")
+def _(g):
+    # indigo-glazed tokkuri with a pale rim and a white wave band
+    flask = "M 36 6 L 62 6 L 62 28 C 62 40 78 48 78 74 C 78 100 74 118 48 118 C 22 118 18 100 18 74 C 18 48 36 40 36 28 Z"
+    P(g, flask, "indigo", sh=True, bbox=(18, 6, 78, 118), gloss=True, crown=0.8)
+    P(g, rr(34, 4, 30, 8, 4), "ceramic", sh=False, bbox=(34, 4, 64, 12), gloss=False)
+    I(g, "M 20 72 Q 34 64 48 72 Q 62 80 76 72", "#E6F0FF", w=3, op=0.85, clip=flask)
+    I(g, "M 20 80 Q 34 72 48 80 Q 62 88 76 80", "#E6F0FF", w=2, op=0.6, clip=flask)
+    I(g, "M 28 56 C 30 46 36 40 42 36", "#FFFFFF", w=3, op=0.7)
+    # white ochoko cup with a cobalt janome (bullseye) visible through the clear sake
+    P(g, "M 66 78 L 118 78 C 118 102 108 116 92 116 C 76 116 66 102 66 78 Z", "ceramic", hem=True, sh=True, bbox=(66, 78, 118, 116), gloss=False, crown=0.8)
+    P(g, ell(92, 78, 26, 7), "ceramic", sh=False, bbox=(66, 71, 118, 85), gloss=False, crown=0.9)
+    I(g, Shape().stroke(ell(92, 79, 14, 3.6), 2.2), "#3A62C8", op=0.85)
+    I(g, Shape().fill(ell(92, 79, 5, 1.4)), "#3A62C8", op=0.85)
+    P(g, ell(92, 79, 22, 5), "glassw", sh=False, bbox=(70, 74, 114, 84), gloss=False, crown=0.4, op=0.45)
+    I(g, "M 72 96 C 76 108 84 112 90 113", "#FFFFFF", w=2, op=0.6)
+
+
+@sym("1f37e", "bottle with popping cork: a tilted dark green champagne bottle with a gold foil neck and a cream label, a cork flying off the top right with a burst of foamy spray and little sparkles")
+def _(g):
+    rot = R(30, 52, 76)
+    g.xf = rot
+    P(g, "M 38 56 C 38 42 44 36 44 24 L 44 18 L 60 18 L 60 24 C 60 36 66 42 66 56 L 66 116 C 66 122 62 124 58 124 L 46 124 C 42 124 38 122 38 116 Z", "bottleg", sh=True, bbox=(38, 18, 66, 124), gloss=True, crown=0.7)
+    P(g, rr(42, 14, 20, 32, 4), "foil", sh=False, bbox=(42, 14, 62, 46), gloss=True, crown=0.7)
+    P(g, rr(40, 74, 28, 30, 3), "cream2", sh=False, bbox=(40, 74, 68, 104), gloss=False)
+    I(g, Shape().disc(54, 88, 5), "#E38D1E", op=0.9)
+    I(g, "M 43 60 L 43 116", "#FFFFFF", w=2.6, op=0.45)
+    g.xf = None
+    mx, my = apply(rot, 52, 14)                         # bottle mouth
+    cx, cy = mx + 34, my - 6                           # cork, flying along the bottle axis
+    # foam spray fanning from the mouth toward the cork
+    foam = Shape()
+    for k, (t, r) in enumerate(((0.1, 5), (0.3, 7), (0.5, 8), (0.7, 6.5), (0.25, 5), (0.55, 5.5))):
+        off = (-1) ** k * 4
+        foam.disc(mx + (cx - mx) * t + off * 0.4, my + (cy - my) * t + off, r)
+    P(g, foam, "white", hem="#8FA6E8", sh=False, bbox=(mx - 6, cy - 12, cx + 6, my + 10), gloss=False, crown=0.8)
+    for x, y in ((mx + 10, my - 14), (mx + 22, my + 12), (mx + 4, my + 10)):
+        I(g, Shape().ring(x, y, 3, 1.2), "#8FA6E8", op=0.9)
+    g.xf = R(30, cx, cy)
+    P(g, rr(cx - 6, cy - 9, 12, 18, 4), "wood", sh=True, bbox=(cx - 6, cy - 9, cx + 6, cy + 9), gloss=True)
+    g.xf = None
+    for x, y in ((cx + 10, cy + 18), (cx - 4, cy - 16), (24, 24)):
+        P(g, spark_d(x, y, 7, 1.4), "gold", sh=False, flat=True)
+
+
+@sym("1f377", "wine glass: a stemmed wine glass with a rounded bowl holding deep red wine with a crimson surface ellipse, a slim stem, a round foot and white highlights")
+def _(g):
+    # tulip bowl: widest at the middle, narrowing toward the rim
+    body = "M 40 10 L 88 10 C 98 30 100 56 86 70 C 78 78 50 78 42 70 C 28 56 30 30 40 10 Z"
+    wine = "M 31 40 L 97 40 C 98 54 94 64 86 70 C 78 78 50 78 42 70 C 34 64 30 54 31 40 Z"
+    P(g, wine, "redwine", sh=False, bbox=(30, 34, 98, 78), gloss=False, crown=0.9, clip=body)
+    P(g, ell(64, 40, 33, 5), "redwine", sh=False, bbox=(31, 35, 97, 45), gloss=False, crown=0.0, flat=True, clip=body)
+    I(g, Shape().stroke(ell(64, 40, 32, 4.4), 1.4), "#FF8DA0", op=0.7, clip=body)
+    glass(g, body, 0.18, bbox=(30, 10, 100, 78))
+    I(g, body, "#7A90D8", w=2.0, op=0.7)
+    P(g, ell(64, 10, 24, 4), "glassw", op=0.4, hem=GL, sh=False, bbox=(40, 6, 88, 14), gloss=False, crown=0.2)
+    P(g, rr(61, 76, 6, 34, 3), "glassw", op=0.6, hem=GL, sh=True, bbox=(61, 76, 67, 110), gloss=False)
+    P(g, ell(64, 114, 30, 7), "glassw", op=0.6, hem=GL, sh=True, bbox=(34, 107, 94, 121), gloss=False)
+    I(g, "M 44 18 C 38 36 40 54 50 66", "#FFFFFF", w=3.2, op=0.85)
+
+
+@sym("1f378", "cocktail glass: a martini glass with a wide triangular bowl filled with a pink cocktail with a lit surface, a green olive on a wooden pick, a slim stem and a round foot")
+def _(g):
+    P(g, "M 22 24 L 106 24 L 64 74 Z", "pinkdrink", sh=False, bbox=(22, 24, 106, 74), gloss=False, crown=0.9)
+    glass(g, "M 14 14 L 114 14 L 68 72 L 68 108 L 64 108 L 60 108 L 60 72 Z", 0.3, bbox=(14, 14, 114, 108))
+    P(g, ell(64, 24, 41, 5), "pinkdrink", sh=False, bbox=(23, 19, 105, 29), gloss=False, crown=0.0, flat=True, op=0.85)
+    P(g, ell(64, 14, 50, 5), "glassw", op=0.4, hem=GL, sh=False, bbox=(14, 9, 114, 19), gloss=False)
+    P(g, rr(60, 70, 8, 40, 3), "glassw", op=0.6, hem=GL, sh=True, bbox=(60, 70, 68, 110), gloss=False)
+    P(g, ell(64, 114, 30, 7), "glassw", op=0.6, hem=GL, sh=True, bbox=(34, 107, 94, 121), gloss=False)
+    L(g, "M 84 4 L 56 44", 3.2, "wood", sh=True, flat=True)
+    ball(g, 62, 40, 7, "olive", crown=0.6)
+    I(g, Shape().disc(62, 40, 2.4), "#E8402E")
+    I(g, "M 30 20 L 56 52", "#FFFFFF", w=3, op=0.8)
+
+
+@sym("1f379", "tropical drink: a curvy hurricane glass filled with a layered orange-to-pink sunset drink, a segmented orange citrus slice on the left rim, a red cherry, a pink paper cocktail umbrella anchored inside the glass and a striped straw")
+def _(g):
+    L(g, "M 97 16 L 75 56", 2.8, "wood", sh=False, flat=True)
+    body = "M 30 32 C 30 58 44 64 44 82 C 44 94 36 100 36 108 C 36 116 44 118 64 118 C 84 118 92 116 92 108 C 92 100 84 94 84 82 C 84 64 98 58 98 32 Z"
+    P(g, "M 32 46 C 34 60 46 68 46 82 C 46 94 38 100 38 108 C 38 114 46 116 64 116 C 82 116 90 114 90 108 C 90 100 82 94 82 82 C 82 68 94 60 96 46 Z", "orangej", sh=False, bbox=(30, 46, 98, 116), gloss=False, crown=0.8)
+    P(g, "M 38 88 C 40 96 38 104 38 108 C 38 114 46 116 64 116 C 82 116 90 114 90 108 C 90 102 88 96 86 88 C 70 97 54 97 38 88 Z", "pinkdrink", sh=False, bbox=(36, 86, 92, 118), gloss=False, crown=0.6)
+    P(g, ell(64, 46, 32, 5.5), "orangej", sh=False, bbox=(32, 40, 96, 52), flat=True, op=0.9)
+    glass(g, body, 0.14, bbox=(28, 32, 100, 118))
+    P(g, ell(64, 32, 34, 6), "glassw", op=0.25, hem=False, sh=False, bbox=(30, 26, 98, 38), gloss=False)
+    I(g, body, "#8FA6E8", w=1.9, op=0.55)
+    I(g, ell(64, 32, 34, 6), "#8FA6E8", w=1.7, op=0.55)
+    L(g, "M 55 48 L 65 8", 5.2, "tomato", sh=True, flat=False)
+    I(g, "M 58.6 33.5 L 60.6 25.5", "#FFFFFF", w=4.8, op=0.95)
+    I(g, "M 62.2 19 L 63.8 12.8", "#FFFFFF", w=4.8, op=0.95)
+    I(g, "M 75 26 C 77 19 81 16 86 17", "#2F7A55", w=2.2)
+    ball(g, 74, 30, 6.2, "tomato", crown=0.6)
+    spec(g, 72, 27.5, 2.0, 1.1, -30, 0.9)
+    P(g, "M 78 14 C 90 4 110 10 116 28 Q 104 20 96 22 Q 86 16 78 14 Z", "pink", sh=True, bbox=(78, 6, 116, 28), gloss=True)
+    I(g, "M 101 11 L 96 22 M 101 11 L 87 17 M 101 11 L 108 23", "#B02E6E", w=1.4, op=0.55)
+    g.xf = R(-28, 30, 32)
+    P(g, circ(30, 32, 15.5), "orange", sh=True, bbox=(14, 16, 46, 48), gloss=True)
+    P(g, circ(30, 32, 12.2), "white", sh=False, bbox=(18, 20, 42, 44), flat=True)
+    P(g, circ(30, 32, 10.2), "orangej", sh=False, bbox=(20, 22, 40, 42), gloss=False, crown=0.6)
+    for i in range(6):
+        a = math.radians(i * 60)
+        I(g, f"M 30 32 L {f(30 + 10.5 * math.cos(a))} {f(32 + 10.5 * math.sin(a))}", "#FFFDF0", w=1.6, op=0.9)
+    I(g, Shape().disc(30, 32, 2.0), "#FFFDF0")
+    g.xf = None
+    I(g, "M 38 46 C 39 58 48 64 50 74", "#FFFFFF", w=3.2, op=0.8)
+
+
+@sym("1f37a", "beer mug: a glass beer stein with a thick base and a loop handle, filled with golden amber beer with rising bubbles and a fluffy white foam head spilling over the rim")
+def _(g):
+    mug(g, 14, 22, 72, 96)
+
+
+@sym("1f37b", "clinking beer mugs: two glass beer mugs tilted toward each other and clinking, golden beer and foamy heads with a splash of foam and droplets between them")
+def _(g):
+    g.xf = mm(R(14, 50, 80), S(-0.74, 0.74, 50, 80))
+    mug(g, 17, 24, 66, 90)
+    g.xf = mm(R(-14, 80, 80), S(0.74, 0.74, 80, 80))
+    mug(g, 47, 24, 66, 90)
+    g.xf = None
+    for x, y, r in ((64, 24, 4), (56, 14, 3), (74, 16, 3), (64, 8, 2.4)):
+        I(g, Shape().disc(x, y, r), "#FFFFFF")
+        I(g, Shape().ring(x, y, r + 0.6, 1), "#E8C890", op=0.8)
+    for x, y in ((50, 34), (80, 32)):
+        P(g, spark_d(x, y, 5, 1.2), "gold", sh=False, flat=True)
+
+
+@sym("1f942", "clinking glasses: two tilted champagne flutes meeting at the top, pale golden sparkling wine with rising bubbles and a spray of gold sparkles above where the glasses touch")
+def _(g):
+    for s in (-1, 1):
+        cx = 64 + s * 30
+        g.xf = R(-s * 12, cx, 112)
+        flute(g, cx, 28, 80, 30, 22, 0.75)
+        stem = rr(cx - 2.5, 80, 5, 26, 2)
+        foot = ell(cx, 110, 15, 4)
+        P(g, stem, "glassw", op=0.6, hem=False, sh=True, bbox=(cx - 2.5, 80, cx + 2.5, 106), gloss=False)
+        I(g, stem, "#8FA6E8", w=1.5, op=0.55)
+        P(g, foot, "glassw", op=0.6, hem=False, sh=True, bbox=(cx - 15, 106, cx + 15, 114), gloss=False)
+        I(g, foot, "#8FA6E8", w=1.6, op=0.55)
+        bubbles(g, [(cx - 3, 70), (cx + 4, 58), (cx - 2, 46), (cx + 3, 40)], 1.6)
+        I(g, f"M {cx - 8} 34 L {cx - 5} 62", "#FFFFFF", w=2.8, op=0.85)
+        g.xf = None
+    for x, y, r in ((64, 16, 8), (50, 8, 4.5), (80, 8, 4.5)):
+        P(g, spark_d(x, y, r, 1.5), "gold", sh=False, flat=True)
+
+
+@sym("1f943", "tumbler glass: a short heavy-bottomed whisky tumbler filled with amber liquor and two clear ice cubes, with a thick glass base, a bright rim ellipse and a vertical highlight")
+def _(g):
+    body = "M 22 30 L 106 30 L 98 112 C 97 118 93 120 88 120 L 40 120 C 35 120 31 118 30 112 Z"
+    P(g, "M 25 50 L 103 50 L 98 108 C 97 114 93 116 88 116 L 40 116 C 35 116 31 114 30 108 Z", "whisky", sh=False, bbox=(22, 40, 106, 120), gloss=False, crown=0.8)
+    P(g, ell(64, 50, 38, 6), "champ", sh=False, bbox=(25, 44, 103, 56), flat=True, op=0.9)
+    for x, y, a in ((48, 64, -10), (78, 72, 14)):
+        g.xf = R(a, x, y)
+        P(g, rr(x - 14, y - 12, 28, 26, 5), "ice", sh=False, hem=GL, bbox=(x - 14, y - 12, x + 14, y + 14), gloss=True, crown=0.9, op=0.75)
+        g.xf = None
+    glass(g, body, 0.3, bbox=(22, 30, 106, 120))
+    P(g, "M 32 100 L 96 100 L 94 112 C 93 116 90 117 88 117 L 40 117 C 38 117 35 116 34 112 Z", "glassw", op=0.5, hem=False, sh=False, bbox=(32, 100, 96, 117), gloss=False)
+    P(g, ell(64, 30, 42, 7), "glassw", op=0.4, hem=GL, sh=False, bbox=(22, 23, 106, 37), gloss=False)
+    I(g, body, "#7A90D8", w=2.2, op=0.7)
+    I(g, ell(64, 30, 42, 7), "#7A90D8", w=2, op=0.7)
+    I(g, "M 34 40 L 38 96", "#FFFFFF", w=4, op=0.85)
+
+
+@sym("1fad7", "pouring liquid: a tilted blue-glass pitcher at the upper left pouring a long glossy blue ribbon of liquid in a smooth arc into a clear tumbler at the lower right, which is part full with a rippling surface, a splash crown and droplets")
+def _(g):
+    g.xf = mm(T(8, 12), mm(S(.86, .86, 30, 34), R(58, 30, 34)))
+    pbody = "M 4 4 L 58 4 L 54 54 C 53 61 48 64 42 64 L 20 64 C 14 64 9 61 8 54 Z"
+    P(g, "M 8 6 L 54 6 L 50 52 C 49 58 45 60 40 60 L 22 60 C 17 60 13 58 12 52 Z", "water", sh=False, bbox=(8, 6, 54, 60), gloss=False, crown=0.8, op=0.92)
+    glass(g, pbody, 0.25, bbox=(4, 4, 58, 64))
+    I(g, pbody, "#8FA6E8", w=1.9, op=0.55)
+    P(g, Shape().stroke("M 56 12 C 72 8 74 34 56 38", 6), "glassw", op=0.62, hem=GL, sh=False, bbox=(54, 6, 72, 40), crown=0.2, gloss=False)
+    g.xf = None
+    tbody = "M 58 72 L 120 72 L 111 113 C 110 118 106 121 101 121 L 77 121 C 72 121 68 118 67 113 Z"
+    P(g, "M 65 96 L 113 96 L 109 113 C 108 118 104 120 99 120 L 79 120 C 74 120 70 118 69 113 Z", "water", sh=False, bbox=(64, 92, 114, 121), gloss=False, crown=0.8)
+    P(g, ell(89, 96, 24, 4.5), "water", sh=False, bbox=(65, 91, 113, 101), crown=0.95)
+    ribbon = "M 69 50 C 81 51 91 64 93 97 L 84 97 C 83 70 77 58 67 55 Z"
+    P(g, ribbon, "water", sh=True, bbox=(67, 50, 93, 97), gloss=False, crown=0.75)
+    I(g, "M 71 53 C 81 56 87 68 88 94", "#E6FCFF", w=2.2, op=0.85)
+    I(g, Shape().stroke(arc(89, 96, 21, 0, 360, ry=4), 1.8), "#E0FBFF", op=0.9)
+    P(g, "M 83 96 Q 77 86 73 88 Q 79 93 83 96 Z", "water", sh=False, flat=True)
+    P(g, "M 94 96 Q 100 86 104 88 Q 98 93 94 96 Z", "water", sh=False, flat=True)
+    for x, y, r in ((74, 86, 2.3), (103, 86, 2.3), (96, 82, 1.9)):
+        P(g, drop_d(x, y, r), "water", sh=False, flat=True)
+    glass(g, tbody, 0.22, bbox=(58, 72, 120, 121))
+    P(g, ell(89, 72, 31, 5), "glassw", op=0.35, hem=False, sh=False, bbox=(58, 67, 120, 77), gloss=False)
+    I(g, tbody, "#8FA6E8", w=1.9, op=0.55)
+    I(g, ell(89, 72, 31, 5), "#8FA6E8", w=1.6, op=0.55)
+    I(g, "M 66 80 L 72 111", "#FFFFFF", w=2.8, op=0.82)
+
+
+@sym("1f964", "cup with straw: a takeaway soda cup with a domed lid, a red and yellow striped bent straw and a tapered white body with a red wave band, with condensation droplets")
+def _(g):
+    P(g, "M 22 44 L 106 44 L 96 113 C 95 118 91 120 86 120 L 42 120 C 37 120 33 118 32 113 Z", "white", hem=True, sh=True, bbox=(22, 44, 106, 120), gloss=False, crown=0.8)
+    P(g, "M 26 70 Q 44 60 64 70 Q 84 80 102 70 L 98 100 Q 82 110 64 100 Q 46 90 30 100 Z", "redware", sh=False, bbox=(26, 60, 102, 110), gloss=True, crown=0.8)
+    P(g, ell(64, 83, 11, 10.5), "cream2", sh=False, bbox=(53, 72, 75, 94), gloss=False, flat=True, op=0.92)
+    P(g, rr(16, 34, 96, 12, 6), "lidplastic", hem=True, sh=True, bbox=(16, 34, 112, 46), gloss=True)
+    P(g, "M 30 34 C 30 18 46 16 64 16 C 82 16 98 18 98 34 Z", "lidplastic", hem=True, sh=True, bbox=(30, 16, 98, 34), gloss=True, crown=0.9)
+    I(g, ell(66, 22, 6.2, 2.2), "#5C678F", op=0.6)
+    L(g, "M 66 22 L 77 7 L 106 7", 6.2, "yellow", sh=True, flat=False)
+    I(g, "M 68.5 18.6 L 71.5 14.5", "#E8402E", w=5.8, op=0.95)
+    I(g, "M 74 11.1 L 76.4 7.8", "#E8402E", w=5.8, op=0.95)
+    I(g, "M 86 7 L 93 7", "#E8402E", w=5.8, op=0.95)
+    I(g, "M 28 52 L 34 100", "#FFFFFF", w=3.4, op=0.9)
+    # condensation: tiny teardrops with a highlight, not flat dots
+    for x, y in ((40, 54), (88, 56), (92, 104), (38, 106)):
+        I(g, Shape().fill(ell(x, y, 1.8, 2.6)), "#C8D4F8", op=0.9)
+        I(g, Shape().disc(x - 0.6, y - 0.8, 0.7), "#FFFFFF", op=0.9)
+
+
+@sym("1f9cb", "bubble tea: a clear plastic cup of creamy brown milk tea with a layer of glossy black tapioca pearls at the bottom, a sealed dome lid and a wide pink straw poking out")
+def _(g):
+    P(g, "M 26 42 L 102 42 L 94 112 C 93 118 89 120 84 120 L 44 120 C 39 120 35 118 34 112 Z", "milktea", sh=False, bbox=(26, 42, 102, 120), gloss=False, crown=0.8)
+    L(g, "M 72 42 L 64 102", 9.0, "pinkdrink", sh=False, flat=True, op=0.58)
+    import random
+    rnd = random.Random(9)
+    pearls = [(42, 110), (55, 112), (68, 111), (82, 110), (48, 101), (61, 102), (75, 101), (88, 101), (54, 92), (70, 93), (83, 91), (44, 93), (63, 84)]
+    for x, y in pearls:
+        x, y = x + rnd.uniform(-1.5, 1.5), y + rnd.uniform(-1.5, 1.5)
+        ball(g, x, y, 6.2, "boba2", crown=0.6, sh=False)
+        dot_spec(g, x - 2, y - 2.2, 1.2, 0.85)
+    P(g, "M 26 42 L 102 42 L 100 56 L 28 56 Z", "foam", sh=False, bbox=(26, 42, 102, 56), gloss=False, op=0.62)
+    cbody = "M 22 38 L 106 38 L 96 112 C 95 118 91 122 86 122 L 42 122 C 37 122 33 118 32 112 Z"
+    glass(g, cbody, 0.22, bbox=(22, 38, 106, 122))
+    I(g, cbody, "#8FA6E8", w=1.9, op=0.55)
+    L(g, "M 72 42 L 75 23", 9.0, "pinkdrink", sh=False, flat=True, op=0.72)
+    dome = "M 22 40 C 22 22 40 18 64 18 C 88 18 106 22 106 40 Z"
+    P(g, dome, "glassw", op=0.45, hem=False, sh=True, bbox=(22, 18, 106, 40), gloss=False, crown=0.8)
+    I(g, dome, "#8FA6E8", w=1.8, op=0.55)
+    I(g, ell(75, 22, 6.2, 2.2), "#5C678F", op=0.55)
+    L(g, "M 75 22 L 79 7", 9.2, "pinkdrink", sh=True, flat=False)
+    I(g, "M 73.5 21 L 77 9", "#FFD4E6", w=2.2, op=0.85)
+    I(g, "M 34 28 C 40 24 50 22 60 22", "#FFFFFF", w=3, op=0.9)
+    I(g, "M 32 52 L 38 100", "#FFFFFF", w=3.6, op=0.8)
+
+
+@sym("1f9c3", "beverage box: an orange juice carton at a tilt with a lit front face showing an orange fruit with a leaf, a deeper right side face, a slanted top plane and a bent pink straw")
+def _(g):
+    # box in 3/4: front (lit), side (shade), top (brightest, flat parallelogram)
+    top = [(22, 40), (72, 24), (110, 36), (60, 52)]
+    front = [(22, 40), (60, 52), (60, 120), (22, 108)]
+    side = [(60, 52), (110, 36), (110, 102), (60, 120)]
+    P(g, rpoly(side, 4), "orangeside", sh=True, bbox=(60, 36, 110, 120), gloss=False, crown=0.4)
+    P(g, rpoly(front, 4), "orangej", sh=True, bbox=(22, 40, 60, 120), gloss=False, crown=0.7)
+    P(g, rpoly(top, 3), "orangetop", sh=False, bbox=(22, 24, 110, 52), gloss=False, flat=True)
+    # white label band wrapping front + side
+    I(g, rpoly([(22, 62), (60, 74), (60, 102), (22, 90)], 2), "#FFF6E8", op=0.95)
+    I(g, rpoly([(60, 74), (110, 58), (110, 86), (60, 102)], 2), "#F2DCC8", op=0.95)
+    ball(g, 41, 82, 9.5, "orange", crown=0.6, sh=False)
+    leaf2(g, 41, 72, 51, 67, 3.6, "leaf", sh=False, vein=False)
+    I(g, "M 28 48 L 28 100", "#FFFFFF", w=2.4, op=0.45)
+    I(g, ell(70, 36, 4.6, 2), "#8F1245", op=0.75)
+    L(g, "M 70 36 L 77 12 L 104 10", 5.4, "pinkdrink", sh=True, flat=False)
+
+
+@sym("1f9c9", "mate: a round brown calabash gourd with a silver rim band, filled with green yerba mate leaves, with a silver bombilla straw angled out of the top and a small leaf-pattern band on the gourd")
+def _(g):
+    # round gourd body, narrowing to a neck at the mouth
+    gourd = "M 40 44 C 22 52 16 74 20 92 C 26 112 44 120 64 120 C 84 120 102 112 108 92 C 112 74 106 52 88 44 Z"
+    P(g, gourd, "wood", sh=True, bbox=(16, 44, 112, 120), gloss=True, crown=0.8)
+    I(g, "M 22 82 Q 64 96 106 82", "#E8B878", w=3, op=0.7)
+    for x in (40, 58, 76, 94):
+        I(g, f"M {x} 88 q 4 -6 8 0", "#E8B878", w=1.8, op=0.65)
+    I(g, "M 28 70 C 26 84 32 100 42 110", "#FFFFFF", w=3.2, op=0.55)
+    # metal rim band around the mouth, yerba heaped above it
+    P(g, ell(64, 44, 26, 7), "tin", sh=False, bbox=(38, 37, 90, 51), gloss=True, crown=0.9)
+    P(g, "M 40 44 C 42 30 54 24 64 24 C 76 24 86 32 88 44 C 76 48 52 48 40 44 Z", "yerba", sh=True, bbox=(40, 24, 88, 48), gloss=False, crown=0.6)
+    dots(g, [(50, 38), (60, 32), (72, 34), (80, 40), (56, 42), (68, 40)], 1.8, "#C8FA75", 0.9)
+    # bombilla: metal straw with a flattened mouthpiece, darker metal so it holds on white
+    L(g, "M 62 40 L 98 8", 4.6, "cutlery", sh=True, flat=False)
+    P(g, Shape().fill(ell(99, 7, 5.4, 2.6)).tf(R(-42, 99, 7)), "cutlery", sh=False, bbox=(93, 2, 105, 12), gloss=True)
+    I(g, "M 66 34 L 95 9", "#FFFFFF", w=1.4, op=0.7)
+
+
+def cube(g, x, y, s, ramp="ice"):
+    dx, dy = s * 0.36, s * 0.3
+    hm = "#6A84D8" if ramp != "ice" else GL
+    P(g, rpoly([(x, y), (x + dx, y - dy), (x + s + dx, y - dy), (x + s, y)], 3), ramp, sh=False, hem=hm, bbox=(x, y - dy, x + s + dx, y), gloss=False, crown=0.9, op=0.8)
+    P(g, rpoly([(x + s, y), (x + s + dx, y - dy), (x + s + dx, y + s - dy), (x + s, y + s)], 3), ramp, sh=False, hem=hm, bbox=(x + s, y - dy, x + s + dx, y + s), gloss=False, crown=0.0, flat=True, op=0.9)
+    P(g, rr(x, y, s, s, 6), ramp, sh=True, hem=hm, bbox=(x, y, x + s, y + s), gloss=True, crown=0.9, op=0.88)
+    I(g, f"M {x + 5} {y + 6} L {x + 5} {y + s * 0.5}", "#FFFFFF", w=3, op=0.95)
+    I(g, Shape().ring(x + s * 0.65, y + s * 0.7, 2.2, 1), "#FFFFFF", op=0.9)
+
+
+@sym("1f9ca", "ice: two glassy pale-blue ice cubes at a tilt, the larger one in front with a lit top face, a deeper side face, a soft periwinkle hem and bright white highlights and small trapped bubbles")
+def _(g):
+    cube(g, 62, 34, 38, "icecube")
+    cube(g, 18, 58, 54, "icecube")
+    # frosted inner cracks in the front cube
+    I(g, "M 40 74 L 50 86 L 46 98 M 50 86 L 62 92", "#FFFFFF", w=1.4, op=0.7)
+    I(g, Shape().stroke("M 26 66 L 26 90", 4), "#FFFFFF", op=0.9)

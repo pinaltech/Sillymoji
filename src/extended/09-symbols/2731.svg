@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2731 desc-2731">
+  <title id="title-2731">Heavy asterisk (U+2731)</title>
+  <desc id="desc-2731">Sillymoji heavy asterisk: heavy asterisk: a satin pink glyph</desc>
+
+  <defs>
+    <mask id="s2731-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M315 4V-216L123 -106L51 -232L241 -342L51 -452L123 -578L315 -468V-688H461V-468L651 -578L723 -452L533 -342L723 -232L651 -106L461 -216V4Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.3" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 8.08 113.42)" /></mask>
+    <radialGradient id="s2731-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s2731-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2731-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s2731-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2731-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2731-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2731-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2731-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2731-blur-11)" /></g>
+  </g>
+</svg>

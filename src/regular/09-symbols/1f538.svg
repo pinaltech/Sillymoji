@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f538 desc-1f538">
+  <title id="title-1f538">Small orange diamond (U+1F538)</title>
+  <desc id="desc-1f538">Sillymoji small orange diamond: small satin orange diamond with rounded corners</desc>
+
+  <defs>
+    <clipPath id="s1f538-gem-mask"><path d="M 58.34 36.66 C 61.51 33.49 66.49 33.49 69.66 36.66 L 91.34 58.34 C 94.51 61.51 94.51 66.49 91.34 69.66 L 69.66 91.34 C 66.49 94.51 61.51 94.51 58.34 91.34 L 36.66 69.66 C 33.49 66.49 33.49 61.51 36.66 58.34 Z" /></clipPath>
+    <radialGradient id="s1f538-gem-base" gradientUnits="userSpaceOnUse" cx="60.7" cy="53.44" r="48.84" fx="50.8" fy="38.92"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f538-gem-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="98.98" r="30.36"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f538-gem-crown" gradientUnits="userSpaceOnUse" cx="53.44" cy="42.22" r="21.12"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f538-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s1f538-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f538-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-gem">
+    <g clip-path="url(#s1f538-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f538-blur-16)" opacity="0.26"><path d="M 58.34 36.66 C 61.51 33.49 66.49 33.49 69.66 36.66 L 91.34 58.34 C 94.51 61.51 94.51 66.49 91.34 69.66 L 69.66 91.34 C 66.49 94.51 61.51 94.51 58.34 91.34 L 36.66 69.66 C 33.49 66.49 33.49 61.51 36.66 58.34 Z" fill="#B82E42" stroke="#B82E42" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s1f538-gem-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f538-gem-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f538-gem-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f538-gem-crown)" /><ellipse cx="50.8" cy="44.2" rx="11.22" ry="4.83" transform="rotate(-24 50.8 44.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f538-blur-11)" /></g>
+  </g>
+</svg>

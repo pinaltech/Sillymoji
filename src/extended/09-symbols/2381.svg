@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2381 desc-2381">
+  <title id="title-2381">Continuous underline symbol (U+2381)</title>
+  <desc id="desc-2381">Sillymoji continuous underline symbol: continuous underline symbol: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2381-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M137 -316Q92 -316 61.5 -344Q31 -372 31 -428Q31 -484 70 -512Q109 -540 182 -542L241 -544V-549Q241 -572 229.5 -581.5Q218 -591 198 -591Q177 -591 152 -584Q127 -577 102 -566L66 -645Q127 -677 220 -677Q286 -677 323.5 -644Q361 -611 361 -551V-322H278L254 -369H251Q229 -341 205 -328.5Q181 -316 137 -316ZM188 -401Q210 -401 225.5 -415Q241 -429 241 -451V-478L213 -477Q180 -476 166.5 -465.5Q153 -455 153 -436Q153 -418 162.5 -409.5Q172 -401 188 -401ZM450 -315Q426 -315 409.5 -332Q393 -349 393 -373Q393 -398 409.5 -414.5Q426 -431 450 -431Q475 -431 492 -414.5Q509 -398 509 -373Q509 -349 492 -332Q475 -315 450 -315ZM587 -315Q563 -315 546 -332Q529 -349 529 -373Q529 -398 546 -414.5Q563 -431 587 -431Q612 -431 628.5 -414.5Q645 -398 645 -373Q645 -349 628.5 -332Q612 -315 587 -315ZM723 -315Q698 -315 682 -332Q666 -349 666 -373Q666 -398 682 -414.5Q698 -431 723 -431Q748 -431 764.5 -414.5Q781 -398 781 -373Q781 -349 764.5 -332Q748 -315 723 -315ZM34 -149V-283H775V-149Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.94" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 12.03 116.86)" /></mask>
+    <radialGradient id="s2381-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2381-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2381-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2381-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2381-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2381-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2381-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2381-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2381-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26a1 desc-26a1">
+  <title id="title-26a1">High voltage (U+26A1)</title>
+  <desc id="desc-26a1">Sillymoji high voltage: high voltage: a bold glowing yellow lightning bolt with a warm halo</desc>
+
+  <defs>
+    <radialGradient id="s26a1-glow1" gradientUnits="userSpaceOnUse" cx="64" cy="64" r="58"><stop offset="0%" stop-color="#FFE03D" stop-opacity="0.4" /><stop offset="100%" stop-color="#FFE03D" stop-opacity="0" /></radialGradient>
+    <clipPath id="s26a1-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <clipPath id="s26a1-p1-mask"><path d="M 77 26 C 80.92 13.68 78.48 12.53 71.46 23.38 L 44.79 64.59 C 42.11 68.74 43.88 72 48.82 72 L 57.5 72 C 61.14 72 63.16 74.73 62.09 78.21 L 56 98 C 51.52 112.56 54.39 113.88 62.53 101 L 91.35 55.36 C 93.95 51.24 92.17 48 87.29 48 L 76.56 48 C 72.89 48 70.88 45.25 71.99 41.74 Z" /></clipPath>
+    <radialGradient id="s26a1-p1-base" gradientUnits="userSpaceOnUse" cx="53.6" cy="44.8" r="88.8" fx="46.4" fy="18.4"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s26a1-p1-bounce" gradientUnits="userSpaceOnUse" cx="56" cy="127.6" r="55.2"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26a1-p1-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="24.4" r="38.4"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.7" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s26a1-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-glow1">
+    <g clip-path="url(#s26a1-clip-guard)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a1-glow1)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s26a1-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26a1-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a1-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26a1-p1-crown)" /><ellipse cx="46.4" cy="28" rx="8.16" ry="7.8" transform="rotate(-24 46.4 28)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26a1-blur-11)" /></g>
+  </g>
+</svg>

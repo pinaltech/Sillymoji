@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f7be desc-1f7be">
+  <title id="title-1f7be">Heavy eight spoked asterisk (U+1F7BE)</title>
+  <desc id="desc-1f7be">Sillymoji heavy eight spoked asterisk: heavy eight spoked asterisk: a satin pink glyph</desc>
+
+  <defs>
+    <mask id="s1f7be-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M359 26V-186L210 -36L113 -133L262 -282H51V-419H263L113 -569L209 -666L359 -516V-728H496V-516L646 -666L743 -569L593 -419H805V-283H593L743 -133L646 -36L496 -186V26Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.42" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 9.51 108.69)" /></mask>
+    <radialGradient id="s1f7be-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s1f7be-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f7be-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s1f7be-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f7be-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7be-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7be-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7be-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f7be-blur-11)" /></g>
+  </g>
+</svg>

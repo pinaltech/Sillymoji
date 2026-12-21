@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f70f desc-1f70f">
+  <title id="title-1f70f">Alchemical symbol for black sulfur (U+1F70F)</title>
+  <desc id="desc-1f70f">Sillymoji alchemical symbol for black sulfur: alchemical symbol for black sulfur: a satin yellow glyph</desc>
+
+  <defs>
+    <mask id="s1f70f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M242 8Q177 8 128 -16Q79 -40 52 -82.5Q25 -125 25 -183Q25 -237 52 -279Q79 -321 124.5 -345Q170 -369 224 -369Q272 -369 307.5 -355.5Q343 -342 374 -319V-393H187V-503H374V-548H187V-658H374V-729H499V-658H686V-548H499V-503H686V-393H499V-320Q528 -342 563.5 -355.5Q599 -369 647 -369Q703 -369 748 -345Q793 -321 819.5 -279.5Q846 -238 846 -183Q846 -126 819 -83Q792 -40 743.5 -16Q695 8 630 8Q575 8 524 -15.5Q473 -39 436 -81Q399 -39 348 -15.5Q297 8 242 8ZM241 -110Q308 -110 363 -183Q314 -252 241 -252Q200 -252 176.5 -233Q153 -214 153 -182Q153 -110 241 -110ZM631 -110Q719 -110 719 -182Q719 -214 695.5 -233Q672 -252 631 -252Q559 -252 509 -183Q564 -110 631 -110Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.49" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 10.95 107.91)" /></mask>
+    <radialGradient id="s1f70f-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f70f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f70f-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s1f70f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f70f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f70f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f70f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f70f-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f70f-blur-11)" /></g>
+  </g>
+</svg>

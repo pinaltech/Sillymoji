@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2325 desc-2325">
+  <title id="title-2325">Option key (U+2325)</title>
+  <desc id="desc-2325">Sillymoji option key: option key: a blue option-key glyph made of a bent line with a short bar at the top right</desc>
+
+  <defs>
+    <mask id="s2325-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 14 30 H 44 L 80 98 H 114" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M 70 30 L 114 30" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2325-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="51.2" r="82.88" fx="41.6" fy="33.6"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2325-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="106.4" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2325-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="37.6" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2325-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2325-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2325-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2325-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2325-p0-crown)" /><ellipse cx="41.6" cy="40" rx="19.04" ry="5.6" transform="rotate(-24 41.6 40)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2325-blur-11)" /></g>
+  </g>
+</svg>

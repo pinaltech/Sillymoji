@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2756 desc-2756">
+  <title id="title-2756">Black diamond minus white x (U+2756)</title>
+  <desc id="desc-2756">Sillymoji black diamond minus white x: black diamond minus white x: a satin teal ornament glyph</desc>
+
+  <defs>
+    <mask id="s2756-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M554 -423 333 -644 554 -865 775 -644ZM836 -141 615 -362 836 -583 1057 -362ZM272 -141 51 -362 272 -583 493 -362ZM554 141 333 -80 554 -301 775 -80Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.09" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 8.93 99.98)" /></mask>
+    <radialGradient id="s2756-p0-base" gradientUnits="userSpaceOnUse" cx="58.92" cy="47.76" r="75.11" fx="43.7" fy="25.43"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2756-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.8" r="46.69"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2756-p0-crown" gradientUnits="userSpaceOnUse" cx="47.76" cy="30.51" r="32.48"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2756-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2756-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2756-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2756-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2756-p0-crown)" /><ellipse cx="43.7" cy="33.55" rx="17.26" ry="6.78" transform="rotate(-24 43.7 33.55)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2756-blur-11)" /></g>
+  </g>
+</svg>

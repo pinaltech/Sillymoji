@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f929 desc-1f929">
+  <title id="title-1f929">Star-Struck (U+1F929)</title>
+  <desc id="desc-1f929">Sillymoji star-struck face on a lineless circular sunset-shaded sphere with two glossy golden stars for eyes and a wide open amazed grin with tucked teeth and a rosy tongue.</desc>
+
+  <defs>
+    <radialGradient id="s1f929-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+      <stop offset="0%" stop-color="#FFF587" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="58%" stop-color="#FFB326" />
+      <stop offset="82%" stop-color="#FF832B" />
+      <stop offset="94%" stop-color="#F7645C" />
+      <stop offset="100%" stop-color="#F25782" />
+    </radialGradient>
+
+    <radialGradient id="s1f929-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
+      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="s1f929-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="s1f929-clip-face">
+      <circle cx="64" cy="64" r="56" />
+    </clipPath>
+
+    <filter id="s1f929-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+
+    <radialGradient id="s1f929-star-1" gradientUnits="userSpaceOnUse" cx="39" cy="47" r="19.95" fx="36" fy="43">
+      <stop offset="0%" stop-color="#FFFCE0" />
+      <stop offset="34%" stop-color="#FFD23A" />
+      <stop offset="72%" stop-color="#FF9A1F" />
+      <stop offset="100%" stop-color="#E8502A" />
+    </radialGradient>
+
+    <radialGradient id="s1f929-star-2" gradientUnits="userSpaceOnUse" cx="85" cy="47" r="19.95" fx="82" fy="43">
+      <stop offset="0%" stop-color="#FFFCE0" />
+      <stop offset="34%" stop-color="#FFD23A" />
+      <stop offset="72%" stop-color="#FF9A1F" />
+      <stop offset="100%" stop-color="#E8502A" />
+    </radialGradient>
+
+    <linearGradient id="s1f929-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#26101E" />
+      <stop offset="55%" stop-color="#451732" />
+      <stop offset="100%" stop-color="#6B2046" />
+    </linearGradient>
+
+    <clipPath id="s1f929-clip-mouth-3">
+      <path d="M 37.21 81.14 C 37.02 78.98 38.81 77.54 41.25 77.9 Q 64 80.87 86.75 77.9 C 89.19 77.54 90.98 78.98 90.79 81.14 C 89.57 96.71 78.85 106.61 64 106.61 C 49.15 106.61 38.43 96.71 37.21 81.14 Z" />
+    </clipPath>
+
+    <filter id="s1f929-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
+    </filter>
+
+    <linearGradient id="s1f929-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F6F7FC" />
+      <stop offset="100%" stop-color="#DDE3F3" />
+    </linearGradient>
+
+    <radialGradient id="s1f929-tongue-64-105_71-18_33-9_36" gradientUnits="userSpaceOnUse" cx="64" cy="100.04" r="18.88" fx="60" fy="96.89">
+      <stop offset="0%" stop-color="#FF8DA8" />
+      <stop offset="55%" stop-color="#FF5480" />
+      <stop offset="100%" stop-color="#D1285C" />
+    </radialGradient>
+  </defs>
+
+  <g id="layer-face-sphere">
+    <circle cx="64" cy="64" r="56" fill="url(#s1f929-face-base)" />
+    <g clip-path="url(#s1f929-clip-face)">
+      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f929-face-bounce)" />
+      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f929-face-crown)" />
+    </g>
+  </g>
+
+  <g id="layer-eyes">
+    <g id="eye-left"><g transform="rotate(-8 41 49)"><path d="M 41 32 L 46.17 41.88 L 57.17 43.75 L 49.37 51.72 L 50.99 62.75 L 41 57.8 L 31.01 62.75 L 32.63 51.72 L 24.83 43.75 L 35.83 41.88 Z" transform="translate(0.8 1.8)" fill="#B84434" fill-opacity="0.3" stroke="#B84434" stroke-opacity="0.3" stroke-width="4" stroke-linejoin="round" filter="url(#s1f929-blur-shadow)" /><path d="M 41 32 L 46.17 41.88 L 57.17 43.75 L 49.37 51.72 L 50.99 62.75 L 41 57.8 L 31.01 62.75 L 32.63 51.72 L 24.83 43.75 L 35.83 41.88 Z" fill="url(#s1f929-star-1)" stroke="url(#s1f929-star-1)" stroke-width="4" stroke-linejoin="round" /><ellipse cx="36.8" cy="44.4" rx="3" ry="1.5" transform="rotate(-38 36.8 44.4)" fill="#FFFFFF" fill-opacity="0.8" /></g></g>
+    <g id="eye-right"><g transform="rotate(8 87 49)"><path d="M 87 32 L 92.17 41.88 L 103.17 43.75 L 95.37 51.72 L 96.99 62.75 L 87 57.8 L 77.01 62.75 L 78.63 51.72 L 70.83 43.75 L 81.83 41.88 Z" transform="translate(0.8 1.8)" fill="#B84434" fill-opacity="0.3" stroke="#B84434" stroke-opacity="0.3" stroke-width="4" stroke-linejoin="round" filter="url(#s1f929-blur-shadow)" /><path d="M 87 32 L 92.17 41.88 L 103.17 43.75 L 95.37 51.72 L 96.99 62.75 L 87 57.8 L 77.01 62.75 L 78.63 51.72 L 70.83 43.75 L 81.83 41.88 Z" fill="url(#s1f929-star-2)" stroke="url(#s1f929-star-2)" stroke-width="4" stroke-linejoin="round" /><ellipse cx="82.8" cy="44.4" rx="3" ry="1.5" transform="rotate(-38 82.8 44.4)" fill="#FFFFFF" fill-opacity="0.8" /></g></g>
+  </g>
+
+  <g id="layer-mouth">
+    <path d="M 37.21 81.14 C 37.02 78.98 38.81 77.54 41.25 77.9 Q 64 80.87 86.75 77.9 C 89.19 77.54 90.98 78.98 90.79 81.14 C 89.57 96.71 78.85 106.61 64 106.61 C 49.15 106.61 38.43 96.71 37.21 81.14 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f929-blur-shadow)" />
+      <path d="M 37.21 81.14 C 37.02 78.98 38.81 77.54 41.25 77.9 Q 64 80.87 86.75 77.9 C 89.19 77.54 90.98 78.98 90.79 81.14 C 89.57 96.71 78.85 106.61 64 106.61 C 49.15 106.61 38.43 96.71 37.21 81.14 Z" fill="url(#s1f929-mouth-cavity)" />
+      <g clip-path="url(#s1f929-clip-mouth-3)">
+        <path d="M 36.74 84.11 Q 64 86.99 91.26 84.11 L 91.26 86.81 Q 64 89.69 36.74 86.81 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#s1f929-blur-soft)" />
+        <path d="M 38.43 78.17 Q 64 81.14 89.57 78.17 L 89.38 82.49 C 89.19 83.93 87.88 84.83 86 85.1 Q 64 87.53 42 85.1 C 40.12 84.83 38.81 83.93 38.62 82.49 Z" fill="url(#s1f929-teeth)" />
+        <path d="M 37.21 81.14 C 37.02 78.98 38.81 77.54 41.25 77.9 Q 64 80.87 86.75 77.9 C 89.19 77.54 90.98 78.98 90.79 81.14 C 89.57 96.71 78.85 106.61 64 106.61 C 49.15 106.61 38.43 96.71 37.21 81.14 Z" fill="none" stroke="#331528" stroke-width="2.6" />
+        <ellipse cx="64" cy="105.71" rx="18.33" ry="9.36" fill="url(#s1f929-tongue-64-105_71-18_33-9_36)" />
+      </g>
+  </g>
+</svg>

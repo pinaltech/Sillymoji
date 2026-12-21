@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f70c desc-1f70c">
+  <title id="title-1f70c">Alchemical symbol for vinegar-3 (U+1F70C)</title>
+  <desc id="desc-1f70c">Sillymoji alchemical symbol for vinegar-3: alchemical symbol for vinegar-3: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f70c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M169 0Q143 0 121.5 -22Q100 -44 88 -78.5Q76 -113 76 -152H146Q148 -142 154 -128.5Q160 -115 165 -115Q172 -115 172 -132V-582Q172 -599 165 -599Q160 -599 154 -585.5Q148 -572 146 -562H76Q76 -603 88 -637.5Q100 -672 121.5 -693Q143 -714 169 -714H326Q351 -714 372 -692.5Q393 -671 406 -636.5Q419 -602 419 -562H349Q347 -572 341 -585.5Q335 -599 330 -599Q323 -599 323 -582V-132Q323 -115 330 -115Q335 -115 341 -128.5Q347 -142 349 -152H419Q419 -112 406.5 -77Q394 -42 373 -21Q352 0 326 0ZM96 -446Q76 -446 62.5 -459.5Q49 -473 49 -493Q49 -513 62.5 -526.5Q76 -540 96 -540Q116 -540 129.5 -526.5Q143 -513 143 -493Q143 -473 129.5 -459.5Q116 -446 96 -446ZM399 -446Q380 -446 366.5 -459.5Q353 -473 353 -493Q353 -513 366.5 -526.5Q380 -540 399 -540Q419 -540 432.5 -526.5Q446 -513 446 -493Q446 -473 432.5 -459.5Q419 -446 399 -446ZM96 -174Q76 -174 62.5 -187.5Q49 -201 49 -221Q49 -241 62.5 -254.5Q76 -268 96 -268Q116 -268 129.5 -254.5Q143 -241 143 -221Q143 -201 129.5 -187.5Q116 -174 96 -174ZM399 -174Q380 -174 366.5 -187.5Q353 -201 353 -221Q353 -241 366.5 -254.5Q380 -268 399 -268Q419 -268 432.5 -254.5Q446 -241 446 -221Q446 -201 432.5 -187.5Q419 -174 399 -174Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 29.34 114)" /></mask>
+    <radialGradient id="s1f70c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f70c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f70c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f70c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f70c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f70c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f70c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f70c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f70c-blur-11)" /></g>
+  </g>
+</svg>

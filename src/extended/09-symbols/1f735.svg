@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f735 desc-1f735">
+  <title id="title-1f735">Alchemical symbol for regulus-4 (U+1F735)</title>
+  <desc id="desc-1f735">Sillymoji alchemical symbol for regulus-4: alchemical symbol for regulus-4: a satin brick glyph</desc>
+
+  <defs>
+    <mask id="s1f735-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M251 0V-76H155V-185H251V-227Q152 -255 97 -331Q42 -407 42 -514Q42 -611 79 -667Q116 -723 187 -723Q230 -723 259 -700Q284 -724 327 -724Q347 -724 364.5 -717.5Q382 -711 395 -700Q422 -723 467 -723Q538 -723 575 -667Q612 -611 612 -514Q612 -408 556.5 -332Q501 -256 403 -228V-185H499V-76H403V0ZM309 -568H345Q341 -588 339 -598Q337 -608 327 -608Q318 -608 315 -597Q312 -586 309 -568ZM170 -568H205Q202 -588 200 -597.5Q198 -607 188 -607Q179 -607 176 -597Q173 -587 170 -568ZM448 -568H483Q480 -587 477.5 -597Q475 -607 466 -607Q456 -607 453 -595.5Q450 -584 448 -568ZM327 -344Q383 -344 424.5 -377Q466 -410 480 -464H174Q188 -410 229.5 -377Q271 -344 327 -344Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.14" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 18.83 114)" /></mask>
+    <radialGradient id="s1f735-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#E8693F" /><stop offset="58%" stop-color="#D35036" /><stop offset="86%" stop-color="#C13B2E" /><stop offset="100%" stop-color="#88242E" /></radialGradient>
+    <radialGradient id="s1f735-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f735-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f735-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f735-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f735-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f735-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f735-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f735-blur-11)" /></g>
+  </g>
+</svg>

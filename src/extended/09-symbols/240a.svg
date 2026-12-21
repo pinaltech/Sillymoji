@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-240a desc-240a">
+  <title id="title-240a">Symbol for line feed (U+240A)</title>
+  <desc id="desc-240a">Sillymoji symbol for line feed: symbol for line feed: a satin lime control picture on a plum terminal tablet</desc>
+
+  <defs>
+    <clipPath id="s240a-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s240a-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
+    <radialGradient id="s240a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s240a-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.45" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
+    <filter id="s240a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s240a-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M143 -351V-578H180V-381H277V-351ZM359 -124V-351H499V-321H396V-247H493V-217H396V-124Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.19" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 14.51 118.12)" /></mask>
+    <radialGradient id="s240a-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#F0FF9C" /><stop offset="26%" stop-color="#B6EB3F" /><stop offset="58%" stop-color="#84D445" /><stop offset="86%" stop-color="#5CC24A" /><stop offset="100%" stop-color="#2B9557" /></radialGradient>
+    <radialGradient id="s240a-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s240a-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F8FFD2" stop-opacity="0.5" /><stop offset="100%" stop-color="#F0FF9C" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s240a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s240a-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s240a-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s240a-p1-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s240a-blur-11)" /></g>
+  </g>
+</svg>

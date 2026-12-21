@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bcf desc-2bcf">
+  <title id="title-2bcf">Rotated white four pointed cusp (U+2BCF)</title>
+  <desc id="desc-2bcf">Sillymoji rotated white four pointed cusp: rotated white four pointed cusp: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bcf-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M177 -16 164 -29Q249 -165 249 -299Q249 -435 164 -569L177 -583Q311 -498 447 -498Q583 -498 717 -583L730 -569Q646 -434 646 -299Q646 -163 731 -29L718 -16Q582 -102 447 -102Q313 -102 177 -16ZM278 -130Q364 -160 447 -160Q532 -160 616 -130Q587 -215 587 -298Q587 -384 617 -468Q532 -439 448 -439Q405 -439 363 -446.5Q321 -454 278 -468Q293 -426 300 -384Q307 -342 307 -299Q307 -257 300 -215Q293 -173 278 -130Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.07" stroke-linejoin="round" transform="matrix(0.18 0 0 0.18 -14.92 116.82)" /></mask>
+    <radialGradient id="s2bcf-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bcf-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bcf-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bcf-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bcf-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bcf-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bcf-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bcf-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bcf-blur-11)" /></g>
+  </g>
+</svg>

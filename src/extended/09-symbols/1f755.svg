@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f755 desc-1f755">
+  <title id="title-1f755">Alchemical symbol for urine (U+1F755)</title>
+  <desc id="desc-1f755">Sillymoji alchemical symbol for urine: alchemical symbol for urine: a satin yellow glyph</desc>
+
+  <defs>
+    <mask id="s1f755-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 0V-713H763V0ZM185 -135H627V-578H185ZM407 -257Q365 -257 336 -286.5Q307 -316 307 -357Q307 -399 336 -428.5Q365 -458 407 -458Q448 -458 477.5 -428.5Q507 -399 507 -357Q507 -316 477.5 -286.5Q448 -257 407 -257Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.56" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 6.99 114)" /></mask>
+    <radialGradient id="s1f755-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f755-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f755-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s1f755-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f755-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f755-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f755-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f755-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f755-blur-11)" /></g>
+  </g>
+</svg>

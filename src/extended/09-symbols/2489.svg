@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2489 desc-2489">
+  <title id="title-2489">Digit two full stop (U+2489)</title>
+  <desc id="desc-2489">Sillymoji digit two full stop: digit two full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2489-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M286 -136V-215L395 -325Q430 -360 448.5 -381.5Q467 -403 474.5 -418.5Q482 -434 482 -450Q482 -470 469 -478.5Q456 -487 438 -487Q418 -487 396.5 -475Q375 -463 348 -439L281 -517Q301 -535 324 -551.5Q347 -568 378 -578Q409 -588 453 -588Q521 -588 561.5 -553.5Q602 -519 602 -466Q602 -428 587.5 -397.5Q573 -367 545 -336.5Q517 -306 474 -268L441 -238V-235H610V-136ZM727 -125Q699 -125 680 -139Q661 -153 661 -184Q661 -216 680 -229Q699 -242 727 -242Q752 -242 770.5 -229Q789 -216 789 -184Q789 -153 770.5 -139Q752 -125 727 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.1" stroke-linejoin="round" transform="matrix(0.2 0 0 0.2 -41.31 134.18)" /></mask>
+    <radialGradient id="s2489-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2489-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2489-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2489-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2489-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2489-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2489-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2489-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2489-blur-11)" /></g>
+  </g>
+</svg>

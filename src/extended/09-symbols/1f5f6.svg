@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5f6 desc-1f5f6">
+  <title id="title-1f5f6">Ballot bold script x (U+1F5F6)</title>
+  <desc id="desc-1f5f6">Sillymoji ballot bold script x: a bold satin red script X</desc>
+
+  <defs>
+    <mask id="s1f5f6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M208 128Q181 128 155 111Q129 94 107 67.5Q85 41 70.5 12Q56 -17 51 -42Q61 -41 68 -41Q75 -41 82 -41Q139 -41 210 -95Q281 -149 361 -249Q304 -338 273.5 -406Q243 -474 243 -506Q243 -529 257 -552Q271 -575 293.5 -595Q316 -615 343 -627Q370 -639 396 -639Q396 -592 415.5 -533Q435 -474 477 -401Q515 -448 560.5 -493.5Q606 -539 652.5 -569Q699 -599 740 -599Q774 -599 801.5 -579.5Q829 -560 849.5 -532.5Q870 -505 882 -481Q802 -446 726.5 -383Q651 -320 584 -239Q644 -156 688 -111Q732 -66 768.5 -48Q805 -30 843 -30Q836 4 813.5 33Q791 62 761.5 79.5Q732 97 702 97Q651 97 594 45Q537 -7 471 -92Q423 -30 376 20Q329 70 286 99Q243 128 208 128Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.12" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 10.11 93.52)" /></mask>
+    <radialGradient id="s1f5f6-p0-base" gradientUnits="userSpaceOnUse" cx="59.13" cy="49.6" r="72.08" fx="44.52" fy="29.8"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f5f6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="111.7" r="44.8"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5f6-p0-crown" gradientUnits="userSpaceOnUse" cx="48.42" cy="34.3" r="31.17"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f5f6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f5f6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f6-p0-crown)" /><ellipse cx="44.52" cy="37" rx="16.56" ry="6.15" transform="rotate(-24 44.52 37)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f5f6-blur-11)" /></g>
+  </g>
+</svg>

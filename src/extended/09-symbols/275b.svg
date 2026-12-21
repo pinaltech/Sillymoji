@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-275b desc-275b">
+  <title id="title-275b">Heavy single turned comma quotation mark ornament (U+275B)</title>
+  <desc id="desc-275b">Sillymoji heavy single turned comma quotation mark ornament: heavy single turned comma quotation mark ornament: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s275b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M227 -280Q152 -280 101.5 -331.5Q51 -383 51 -480Q51 -537 70.5 -586.5Q90 -636 124 -673.5Q158 -711 201 -730Q267 -760 395 -760V-734Q266 -734 208.5 -692Q151 -650 151 -574Q159 -585 187.5 -593.5Q216 -602 247 -602Q291 -602 324 -581Q357 -560 376 -524.5Q395 -489 395 -446Q395 -374 349.5 -327Q304 -280 227 -280Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.76" stroke-linejoin="round" transform="matrix(0.21 0 0 0.21 17.54 172.33)" /></mask>
+    <radialGradient id="s275b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s275b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s275b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s275b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s275b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s275b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s275b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s275b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s275b-blur-11)" /></g>
+  </g>
+</svg>

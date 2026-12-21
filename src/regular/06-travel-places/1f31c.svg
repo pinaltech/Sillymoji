@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f31c desc-1f31c">
+  <title id="title-1f31c">Last quarter moon face (U+1F31C)</title>
+  <desc id="desc-1f31c">Sillymoji last quarter moon face: last quarter moon face: the left half cream-lit with a friendly side-profile nose, closed smiling eye and curved smile, right half in violet shadow</desc>
+
+  <defs>
+    <clipPath id="s1f31c-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s1f31c-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#C4BDE0" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
+    <radialGradient id="s1f31c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f31c-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#E4E1F1" stop-opacity="0.2" /><stop offset="100%" stop-color="#C4BDE0" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f31c-p1-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 66 108 66 96 67 88 C 62 85 61 81 64 77 C 60 73 58 70 53 66 C 50 63 52 58 59 54 C 62 47 61 36 62 24 C 63 16 64 11 64 8 Z" transform="matrix(-1 0 0 1 128 0)" /></clipPath>
+    <radialGradient id="s1f31c-p1-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FFF3C9" /><stop offset="58%" stop-color="#FADFA7" /><stop offset="86%" stop-color="#F5CE8C" /><stop offset="100%" stop-color="#D29860" /></radialGradient>
+    <radialGradient id="s1f31c-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f31c-p1-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f31c-blur-18" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.8" /></filter>
+    <clipPath id="s1f31c-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f31c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p0-crown)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s1f31c-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f31c-p1-crown)" /></g>
+  </g>
+  <g id="layer-i3">
+    <path d="M 92 38.15 C 95.59 38.15 98.5 40.77 98.5 44 C 98.5 47.23 95.59 49.85 92 49.85 C 88.41 49.85 85.5 47.23 85.5 44 C 85.5 40.77 88.41 38.15 92 38.15 Z" fill="#3C3258" opacity="0.25" />
+  </g>
+  <g id="layer-i4">
+    <path d="M 98 69.5 C 100.76 69.5 103 71.51 103 74 C 103 76.49 100.76 78.5 98 78.5 C 95.24 78.5 93 76.49 93 74 C 93 71.51 95.24 69.5 98 69.5 Z" fill="#3C3258" opacity="0.25" />
+  </g>
+  <g id="layer-i5">
+    <path d="M 82 90.22 C 84.32 90.22 86.2 91.91 86.2 94 C 86.2 96.09 84.32 97.78 82 97.78 C 79.68 97.78 77.8 96.09 77.8 94 C 77.8 91.91 79.68 90.22 82 90.22 Z" fill="#3C3258" opacity="0.25" />
+  </g>
+  <g id="layer-i6">
+    <path d="M 38.95 49.43 C 40.03 46.47 42.85 44.5 46 44.5 C 49.15 44.5 51.97 46.47 53.05 49.43" fill="none" stroke="#3B1A2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i7">
+    <path d="M 64 79 Q 54 83 46 74" fill="none" stroke="#3B1A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-soft8">
+    <g clip-path="url(#s1f31c-clip-guard)"><g filter="url(#s1f31c-blur-18)" opacity="0.48"><path d="M 40 62.5 C 43.87 62.5 47 64.51 47 67 C 47 69.49 43.87 71.5 40 71.5 C 36.13 71.5 33 69.49 33 67 C 33 64.51 36.13 62.5 40 62.5 Z" fill="#FF6BA6" /></g></g>
+  </g>
+</svg>

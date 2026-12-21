@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f76a desc-1f76a">
+  <title id="title-1f76a">Alchemical symbol for alembic (U+1F76A)</title>
+  <desc id="desc-1f76a">Sillymoji alchemical symbol for alembic: alchemical symbol for alembic: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f76a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M64 0V-118H199L333 -356L132 -713H291L413 -499L498 -651H608L694 -499L815 -713H974L773 -355L907 -118H1042V0H733V-118H748L694 -214L608 -62H498L413 -214L357 -118H373V0ZM553 -250 614 -356 553 -462 493 -356Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.74" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 7.46 100.45)" /></mask>
+    <radialGradient id="s1f76a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f76a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f76a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f76a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f76a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f76a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f76a-blur-11)" /></g>
+  </g>
+</svg>

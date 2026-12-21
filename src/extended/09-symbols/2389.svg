@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2389 desc-2389">
+  <title id="title-2389">Circled horizontal bar with notch (U+2389)</title>
+  <desc id="desc-2389">Sillymoji circled horizontal bar with notch: circled horizontal bar with notch: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2389-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M386 -5Q316 -5 255 -31Q194 -57 147.5 -103.5Q101 -150 75 -211Q49 -272 49 -342Q49 -413 75.5 -474Q102 -535 148.5 -581.5Q195 -628 256 -654Q317 -680 386 -680Q456 -680 517 -654Q578 -628 624.5 -581.5Q671 -535 697 -474Q723 -413 723 -342Q723 -272 696.5 -210.5Q670 -149 623.5 -103Q577 -57 516 -31Q455 -5 386 -5ZM386 -301 435 -407H579Q559 -468 506.5 -506.5Q454 -545 386 -545Q319 -545 266 -506.5Q213 -468 193 -407H337ZM321 -150 259 -279H194Q208 -232 241.5 -199.5Q275 -167 321 -150ZM451 -150Q496 -166 529.5 -199.5Q563 -233 579 -279H513Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.84" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 9.1 112.71)" /></mask>
+    <radialGradient id="s2389-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2389-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2389-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2389-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2389-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2389-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2389-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2389-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2389-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26e5 desc-26e5">
+  <title id="title-26e5">Right-handed interlaced pentagram (U+26E5)</title>
+  <desc id="desc-26e5">Sillymoji right-handed interlaced pentagram: right-handed interlaced pentagram: a satin pink glyph</desc>
+
+  <defs>
+    <mask id="s26e5-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M580 -331 500 -591 476 -512H391L500 -854L650 -383ZM301 -289 23 -495H510L535 -413H279L329 -376ZM588 -206 516 -260 721 -413H659L634 -495H977ZM204 79 354 -394H440L364 -148L410 -182L483 -128ZM796 79 404 -213 431 -300 636 -147 619 -203 690 -256Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.45" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 11.59 104.62)" /></mask>
+    <radialGradient id="s26e5-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
+    <radialGradient id="s26e5-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26e5-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
+    <filter id="s26e5-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26e5-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26e5-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e5-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e5-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26e5-blur-11)" /></g>
+  </g>
+</svg>

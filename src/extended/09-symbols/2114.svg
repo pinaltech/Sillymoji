@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2114 desc-2114">
+  <title id="title-2114">L b bar symbol (U+2114)</title>
+  <desc id="desc-2114">Sillymoji l b bar symbol: l b bar symbol: a satin brick glyph</desc>
+
+  <defs>
+    <mask id="s2114-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M719 10Q667 10 633.5 -9Q600 -28 577 -54H564L534 0H388V-570H257V0H66V-570H-11V-688H66V-760H257V-688H388V-760H580V-688H693V-570H580V-565Q580 -519 577 -482Q574 -445 572 -432L579 -433Q600 -468 634 -491Q668 -514 717 -514Q807 -514 865 -450Q923 -386 923 -251Q923 -166 894.5 -108Q866 -50 820 -20Q774 10 719 10ZM657 -140Q686 -140 708 -165.5Q730 -191 730 -249Q730 -311 710 -335.5Q690 -360 660 -360Q625 -360 603.5 -331.5Q582 -303 582 -250V-238Q585 -140 657 -140Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16.24" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 19.08 100.94)" /></mask>
+    <radialGradient id="s2114-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#E8693F" /><stop offset="58%" stop-color="#D35036" /><stop offset="86%" stop-color="#C13B2E" /><stop offset="100%" stop-color="#88242E" /></radialGradient>
+    <radialGradient id="s2114-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2114-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s2114-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2114-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2114-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2114-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2114-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2114-blur-11)" /></g>
+  </g>
+</svg>

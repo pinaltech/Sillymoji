@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bda desc-2bda">
+  <title id="title-2bda">Hygiea (U+2BDA)</title>
+  <desc id="desc-2bda">Sillymoji hygiea: hygiea: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s2bda-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M440 159Q358 159 291 136Q224 113 185 72.5Q146 32 146 -18Q146 -64 178 -100Q210 -136 264 -158Q196 -183 155.5 -225Q115 -267 115 -321Q115 -372 152 -412.5Q189 -453 252 -477Q161 -505 106 -557.5Q51 -610 51 -677Q51 -731 80.5 -772Q110 -813 159.5 -842Q209 -871 270 -888L313 -827Q262 -816 218.5 -795.5Q175 -775 149 -745.5Q123 -716 123 -677Q123 -636 160 -601Q197 -566 260.5 -543.5Q324 -521 403 -516V-880H475V-516Q555 -521 618.5 -543.5Q682 -566 719.5 -601Q757 -636 757 -677Q757 -716 731 -745Q705 -774 661.5 -794.5Q618 -815 565 -827L608 -888Q670 -871 720 -842Q770 -813 799.5 -772Q829 -731 829 -677Q829 -610 774 -557.5Q719 -505 629 -478Q691 -453 728.5 -412.5Q766 -372 766 -321Q766 -267 725 -225Q684 -183 616 -158Q670 -136 702 -100Q734 -64 734 -18Q734 32 695 72.5Q656 113 589.5 136Q523 159 440 159ZM694 -321Q694 -352 665 -378.5Q636 -405 586.5 -422.5Q537 -440 475 -445V-196Q537 -201 586.5 -218.5Q636 -236 665 -263Q694 -290 694 -321ZM187 -321Q187 -290 215.5 -263.5Q244 -237 293 -219Q342 -201 403 -196V-445Q342 -440 293 -422Q244 -404 215.5 -377.5Q187 -351 187 -321ZM662 -18Q662 -44 637.5 -67Q613 -90 570.5 -105Q528 -120 475 -125V89Q528 84 570.5 68.5Q613 53 637.5 30.5Q662 8 662 -18ZM218 -18Q218 8 242.5 30.5Q267 53 308.5 68.5Q350 84 403 88V-124Q350 -120 308.5 -104.5Q267 -89 242.5 -66.5Q218 -44 218 -18Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16.75" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 21.98 98.81)" /></mask>
+    <radialGradient id="s2bda-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2bda-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bda-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s2bda-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bda-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bda-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bda-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bda-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bda-blur-11)" /></g>
+  </g>
+</svg>

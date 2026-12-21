@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fae6 desc-1fae6">
+  <title id="title-1fae6">Biting Lip (U+1FAE6) — Sillymoji v1.0</title>
+  <desc id="desc-1fae6">Lineless Sillymoji biting lip emoji: lips with a front tooth biting the lower lip, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <linearGradient id="s1fae6-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F2F4FB" />
+      <stop offset="100%" stop-color="#CED6EE" />
+    </linearGradient>
+    <clipPath id="s1fae6-clip-bitelip-lo">
+      <path d="M 13 62 C 32 65 48 67 60 69 C 72 73 85 73 96 67 C 104 65 110 63 115 62 C 104 92 86 102 64 102 C 41 102 23 92 13 62 Z" />
+    </clipPath>
+    <radialGradient id="s1fae6-fill-lower" gradientUnits="userSpaceOnUse" cx="69.2" cy="68" r="88.4" fx="41.12" fy="40.8">
+      <stop offset="0%" stop-color="#FF9AA8" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1fae6-clip-lower">
+      <path d="M 13 62 C 32 65 48 67 60 69 C 72 73 85 73 96 67 C 104 65 110 63 115 62 C 104 92 86 102 64 102 C 41 102 23 92 13 62 Z" />
+    </clipPath>
+    <radialGradient id="s1fae6-bnc-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 103.36) scale(68.64 20.4)">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8DA8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8DA8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1fae6-crn-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(47.36 46.24) scale(43.68 14.96)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1fae6-blur-1_2" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.2" />
+    </filter>
+    <radialGradient id="s1fae6-fill-upper" gradientUnits="userSpaceOnUse" cx="69.2" cy="68" r="88.4" fx="41.12" fy="40.8">
+      <stop offset="0%" stop-color="#FF9AA8" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1fae6-clip-upper">
+      <path d="M 13 62 C 29 37 49 33 64 44 C 79 33 99 37 115 62 C 98 63 82 58.5 68 58.5 C 52 58.5 32 64 13 62 Z" />
+    </clipPath>
+    <radialGradient id="s1fae6-crn-upper" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(47.36 46.24) scale(43.68 14.96)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1fae6-blur-1_1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 13 62 C 32 65 48 67 60 69 C 72 73 85 73 96 67 C 104 65 110 63 115 62 C 104 92 86 102 64 102 C 41 102 23 92 13 62 Z" fill="url(#s1fae6-fill-lower)" fill-opacity="1" />
+    <g clip-path="url(#s1fae6-clip-lower)"><rect x="10" y="81.6" width="108" height="25.12" fill="url(#s1fae6-bnc-lower)" /><rect x="12" y="34" width="104" height="40.8" fill="url(#s1fae6-crn-lower)" /></g>
+    <path d="M 22 61 C 42 63 58 60 72 60 C 86 60 98 62 108 61 C 101 74 86 77 67 76 C 46 75 30 72 22 61 Z" fill="#451732" />
+    <g clip-path="url(#s1fae6-clip-bitelip-lo)"><path d="M 51 58 Q 71 56 91 60 L 89 68.5 Q 71 73 53 68.5 Z" transform="translate(0 2.2)" fill="#5C0E34" fill-opacity="0.34" filter="url(#s1fae6-blur-1_2)" /></g>
+    <path d="M 51 58 Q 71 56 91 60 L 89 68.5 Q 71 73 53 68.5 Z" fill="url(#s1fae6-teeth)" />
+    <path d="M 13 62 C 29 37 49 33 64 44 C 79 33 99 37 115 62 C 98 63 82 58.5 68 58.5 C 52 58.5 32 64 13 62 Z" fill="url(#s1fae6-fill-upper)" fill-opacity="1" />
+    <g clip-path="url(#s1fae6-clip-upper)"><rect x="12" y="34" width="104" height="40.8" fill="url(#s1fae6-crn-upper)" /></g>
+    <ellipse cx="44" cy="83" rx="11" ry="4.0" transform="rotate(8 44 83)" fill="#FFE0EC" fill-opacity="0.42" filter="url(#s1fae6-blur-1_1)" />
+    <ellipse cx="86" cy="83" rx="8.5" ry="3.2" transform="rotate(-12 86 83)" fill="#FFE0EC" fill-opacity="0.32" filter="url(#s1fae6-blur-1_1)" />
+  </g>
+</svg>

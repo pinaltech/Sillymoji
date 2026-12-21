@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f756 desc-1f756">
+  <title id="title-1f756">Alchemical symbol for horse dung (U+1F756)</title>
+  <desc id="desc-1f756">Sillymoji alchemical symbol for horse dung: alchemical symbol for horse dung: a satin brown glyph</desc>
+
+  <defs>
+    <mask id="s1f756-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M335 0V-130H401V-273L248 -423Q238 -420 229.5 -419Q221 -418 210 -418Q168 -418 133 -439Q98 -460 77 -495Q56 -530 56 -572Q56 -613 77 -648Q98 -683 133 -704Q168 -725 210 -725Q255 -725 292 -700.5Q329 -676 348 -637H588Q606 -676 643.5 -700.5Q681 -725 727 -725Q769 -725 804 -704Q839 -683 859.5 -648Q880 -613 880 -572Q880 -530 859.5 -495Q839 -460 804 -439Q769 -418 727 -418Q717 -418 707.5 -419Q698 -420 688 -423L536 -273V-130H602V0ZM210 -542Q222 -542 230.5 -550.5Q239 -559 239 -572Q239 -584 230.5 -592.5Q222 -601 210 -601Q197 -601 188.5 -592.5Q180 -584 180 -572Q180 -559 188.5 -550.5Q197 -542 210 -542ZM727 -542Q740 -542 748.5 -550.5Q757 -559 757 -572Q757 -584 748.5 -592.5Q740 -601 727 -601Q714 -601 705.5 -592.5Q697 -584 697 -572Q697 -559 705.5 -550.5Q714 -542 727 -542ZM468 -396 574 -502H363Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.89" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 7.2 107.99)" /></mask>
+    <radialGradient id="s1f756-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s1f756-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f756-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f756-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f756-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f756-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f756-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f756-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f756-blur-11)" /></g>
+  </g>
+</svg>

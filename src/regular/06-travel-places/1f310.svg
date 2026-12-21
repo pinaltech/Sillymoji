@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f310 desc-1f310">
+  <title id="title-1f310">Globe with meridians (U+1F310)</title>
+  <desc id="desc-1f310">Sillymoji globe with meridians: globe with meridians: a glossy blue sphere crossed by white latitude and longitude lines</desc>
+
+  <defs>
+    <clipPath id="s1f310-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s1f310-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f310-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f310-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f310-ic2"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f310-ic3"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f310-ic4"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f310-ic5"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f310-ic6"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <filter id="s1f310-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f310-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f310-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f310-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f310-p0-crown)" /></g>
+  </g>
+  <g id="layer-i2">
+    <g clip-path="url(#s1f310-ic2)"><path d="M 64 10 C 76.15 10 86 34.18 86 64 C 86 93.82 76.15 118 64 118 C 51.85 118 42 93.82 42 64 C 42 34.18 51.85 10 64 10 Z" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
+  </g>
+  <g id="layer-i3">
+    <g clip-path="url(#s1f310-ic3)"><path d="M 64 10 C 88.3 10 108 34.18 108 64 C 108 93.82 88.3 118 64 118 C 39.7 118 20 93.82 20 64 C 20 34.18 39.7 10 64 10 Z" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
+  </g>
+  <g id="layer-i4">
+    <g clip-path="url(#s1f310-ic4)"><path d="M 64 10 V 118 M 10 64 H 118" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
+  </g>
+  <g id="layer-i5">
+    <g clip-path="url(#s1f310-ic5)"><path d="M 14 36 Q 64 42 114 36" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
+  </g>
+  <g id="layer-i6">
+    <g clip-path="url(#s1f310-ic6)"><path d="M 14 92 Q 64 86 114 92" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
+  </g>
+  <g id="layer-hl7">
+    <g filter="url(#s1f310-blur-09)" opacity="0.5"><path d="M 20.77 48.27 C 25.42 35.49 35.49 25.42 48.27 20.77" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </g>
+</svg>

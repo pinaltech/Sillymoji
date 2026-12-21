@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-246e desc-246e">
+  <title id="title-246e">Circled number fifteen (U+246E)</title>
+  <desc id="desc-246e">Sillymoji circled number fifteen: circled number fifteen: a glossy blue disc with bold pearl text</desc>
+
+  <defs>
+    <clipPath id="s246e-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s246e-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s246e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s246e-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.6" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s246e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s246e-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M142 -437Q128 -426 112.5 -434Q97 -442 97 -460V-533Q97 -590 143 -623L244 -697Q289 -730 347 -730H410Q433 -730 450 -713Q467 -696 467 -673V-57Q467 -34 450 -17Q433 0 410 0H347Q324 0 307 -17Q290 -34 290 -57V-543H289H288Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31.01" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 25.37 84.9)" /><path d="M143 -4Q119 -9 103.5 -29Q88 -49 88 -75V-106Q88 -127 105 -139Q122 -151 142 -146Q223 -125 271 -125Q418 -125 418 -248Q418 -348 318 -348Q295 -348 278 -341Q272 -339 253.5 -331.5Q235 -324 225.5 -320.5Q216 -317 201.5 -313.5Q187 -310 174 -310H143Q120 -310 104 -327Q88 -344 89 -367L103 -673Q105 -697 122 -713.5Q139 -730 163 -730H494Q517 -730 534 -713Q551 -696 551 -673V-650Q551 -627 534 -610Q517 -593 494 -593H268Q259 -593 259 -585L253 -458Q253 -457 254 -457H256Q304 -477 351 -477Q463 -477 523.5 -417.5Q584 -358 584 -248Q584 10 278 10Q211 10 143 -4Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31.01" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 63.1 84.9)" /></mask>
+    <linearGradient id="s246e-p1-base" gradientUnits="userSpaceOnUse" x1="31" y1="31" x2="97" y2="97"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s246e-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="98.98" r="30.36"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s246e-p1-crown" gradientUnits="userSpaceOnUse" cx="53.44" cy="42.22" r="21.12"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s246e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s246e-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s246e-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s246e-p1-crown)" /></g>
+  </g>
+</svg>

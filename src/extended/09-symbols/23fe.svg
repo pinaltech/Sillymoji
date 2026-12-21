@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23fe desc-23fe">
+  <title id="title-23fe">Power sleep symbol (U+23FE)</title>
+  <desc id="desc-23fe">Sillymoji power sleep symbol: power sleep symbol: a plump blue crescent moon with a small gold star</desc>
+
+  <defs>
+    <clipPath id="s23fe-p0-mask"><path d="M 91.14 24.01 A 50 50 0 1 0 91.14 107.99 A 42 42 0 0 1 91.14 24.01 Z" /></clipPath>
+    <radialGradient id="s23fe-p0-base" gradientUnits="userSpaceOnUse" cx="46.4" cy="50" r="74" fx="35.6" fy="28"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s23fe-p0-bounce" gradientUnits="userSpaceOnUse" cx="50" cy="119" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23fe-p0-crown" gradientUnits="userSpaceOnUse" cx="38.48" cy="33" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.6" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s23fe-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s23fe-p1-mask"><path d="M 96.25 25.21 C 97.23 23.41 98.77 23.41 99.75 25.21 L 102.67 30.54 C 102.83 30.82 103.18 31.17 103.46 31.33 L 108.79 34.25 C 110.59 35.23 110.59 36.77 108.79 37.75 L 103.46 40.67 C 103.18 40.83 102.83 41.18 102.67 41.46 L 99.75 46.79 C 98.77 48.59 97.23 48.59 96.25 46.79 L 93.33 41.46 C 93.17 41.18 92.82 40.83 92.54 40.67 L 87.21 37.75 C 85.41 36.77 85.41 35.23 87.21 34.25 L 92.54 31.33 C 92.82 31.17 93.17 30.82 93.33 30.54 Z" /></clipPath>
+    <radialGradient id="s23fe-p1-base" gradientUnits="userSpaceOnUse" cx="96.6" cy="31.52" r="20.72" fx="92.4" fy="25.36"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s23fe-p1-bounce" gradientUnits="userSpaceOnUse" cx="98" cy="50.84" r="12.88"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23fe-p1-crown" gradientUnits="userSpaceOnUse" cx="93.52" cy="26.76" r="8.96"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s23fe-p0-mask)"><rect x="-4" y="-4" width="132" height="132" fill="url(#s23fe-p0-base)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s23fe-p0-bounce)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s23fe-p0-crown)" /><ellipse cx="35.6" cy="36" rx="12.24" ry="6.7" transform="rotate(-24 35.6 36)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23fe-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s23fe-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23fe-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23fe-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23fe-p1-crown)" /><ellipse cx="92.4" cy="27.6" rx="4.76" ry="2.74" transform="rotate(-24 92.4 27.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23fe-blur-11)" /></g>
+  </g>
+</svg>

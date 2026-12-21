@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f77d desc-1f77d">
+  <title id="title-1f77d">Gonggong (U+1F77D)</title>
+  <desc id="desc-1f77d">Sillymoji gonggong: gonggong: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f77d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M225 84Q170 84 131.5 62Q93 40 72.5 3.5Q52 -33 52 -78Q52 -131 70.5 -164Q89 -197 118 -214.5Q147 -232 179 -238Q211 -244 237 -244V-174Q189 -174 157.5 -152Q126 -130 126 -79Q126 -45 141 -24.5Q156 -4 179.5 5Q203 14 228 14Q272 14 305 0Q338 -14 370 -36Q402 -58 442 -82Q456 -90 480.5 -106Q505 -122 534.5 -141Q564 -160 592 -178V-322H50V-393H300V-548H50V-619H300V-792H371V-619H592V-792H663V-619H913V-548H663V-393H913V-322H663V-219Q684 -230 706 -237Q728 -244 754 -244Q805 -244 842 -222.5Q879 -201 899 -165Q919 -129 919 -83Q919 -45 902 -6Q885 33 849 58.5Q813 84 756 84Q697 84 660.5 57.5Q624 31 608 -8Q592 -47 592 -84V-97Q557 -74 519.5 -47.5Q482 -21 456 -6Q425 12 391.5 33Q358 54 318 69Q278 84 225 84ZM371 -393H592V-548H371ZM663 -88Q663 -41 687.5 -13.5Q712 14 756 14Q799 14 823 -12Q847 -38 847 -83Q847 -127 819 -150.5Q791 -174 750 -174Q724 -174 702.5 -165Q681 -156 663 -145Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.26" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 8.69 104.41)" /></mask>
+    <radialGradient id="s1f77d-p0-base" gradientUnits="userSpaceOnUse" cx="58.97" cy="47.78" r="75.04" fx="43.88" fy="25.47"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f77d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.74" r="46.64"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f77d-p0-crown" gradientUnits="userSpaceOnUse" cx="47.9" cy="30.54" r="32.45"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f77d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f77d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f77d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f77d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f77d-p0-crown)" /><ellipse cx="43.88" cy="33.58" rx="17.1" ry="6.78" transform="rotate(-24 43.88 33.58)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f77d-blur-11)" /></g>
+  </g>
+</svg>

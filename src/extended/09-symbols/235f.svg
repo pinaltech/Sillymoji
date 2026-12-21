@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-235f desc-235f">
+  <title id="title-235f">Apl functional symbol circle star (U+235F)</title>
+  <desc id="desc-235f">Sillymoji apl functional symbol circle star: apl functional symbol circle star: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s235f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M386 -6Q317 -6 256.5 -32Q196 -58 149.5 -104Q103 -150 77 -211Q51 -272 51 -341Q51 -410 77 -470.5Q103 -531 149.5 -577.5Q196 -624 256.5 -650Q317 -676 386 -676Q455 -676 516 -650Q577 -624 623 -578Q669 -532 695 -471Q721 -410 721 -341Q721 -272 695 -211Q669 -150 623 -104Q577 -58 516.5 -32Q456 -6 386 -6ZM386 -77Q460 -77 519.5 -112.5Q579 -148 614.5 -208Q650 -268 650 -341Q650 -415 615 -474.5Q580 -534 520 -569.5Q460 -605 386 -605Q313 -605 253 -569Q193 -533 157.5 -473.5Q122 -414 122 -341Q122 -268 157.5 -208Q193 -148 253 -112.5Q313 -77 386 -77ZM296 -146 231 -193 326 -319 175 -366 200 -442 349 -390 346 -548H426L423 -390L572 -442L597 -366L446 -319L541 -193L476 -146L386 -276Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.77" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 8.69 112.86)" /></mask>
+    <radialGradient id="s235f-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s235f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s235f-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s235f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s235f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s235f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s235f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s235f-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s235f-blur-11)" /></g>
+  </g>
+</svg>

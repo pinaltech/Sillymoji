@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263d desc-263d">
+  <title id="title-263d">First quarter moon (U+263D)</title>
+  <desc id="desc-263d">Sillymoji first quarter moon: first quarter moon: a plump golden crescent bulging to the left with soft satin shading</desc>
+
+  <defs>
+    <clipPath id="s263d-p0-mask"><path d="M 87.80 20.06 A 52 52 0 1 0 87.80 107.94 A 44 44 0 0 1 87.80 20.06 Z" /></clipPath>
+    <radialGradient id="s263d-p0-base" gradientUnits="userSpaceOnUse" cx="40.4" cy="47.36" r="76.96" fx="29.6" fy="24.48"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s263d-p0-bounce" gradientUnits="userSpaceOnUse" cx="44" cy="119.12" r="47.84"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s263d-p0-crown" gradientUnits="userSpaceOnUse" cx="32.48" cy="29.68" r="33.28"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s263d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s263d-p0-mask)"><rect x="-4" y="-4" width="132" height="132" fill="url(#s263d-p0-base)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s263d-p0-bounce)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s263d-p0-crown)" /><ellipse cx="29.6" cy="32.8" rx="12.24" ry="6.92" transform="rotate(-24 29.6 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s263d-blur-11)" /></g>
+  </g>
+</svg>

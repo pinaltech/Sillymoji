@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4c2 desc-1f4c2">
+  <title id="title-1f4c2">Open file folder (U+1F4C2)</title>
+  <desc id="desc-1f4c2">Sillymoji open file folder: open file folder: a golden-yellow manila folder with its front panel swung open and slanted</desc>
+
+  <defs>
+    <clipPath id="s1f4c2-p0-mask"><path d="M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 V 100 Q 118 108 110 108 H 18 Q 10 108 10 100 Z" /></clipPath>
+    <radialGradient id="s1f4c2-p0-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="49.92" r="79.92" fx="42.4" fy="30.56"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f4c2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.64" r="49.68"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4c2-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="34.96" r="34.56"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f4c2-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s1f4c2-p1-mask"><path d="M 22 54 H 126 L 112 108 H 8 Z" /></clipPath>
+    <radialGradient id="s1f4c2-p1-base" gradientUnits="userSpaceOnUse" cx="61.1" cy="72.36" r="87.32" fx="43.4" fy="60.48"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f4c2-p1-bounce" gradientUnits="userSpaceOnUse" cx="67" cy="109.62" r="54.28"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4c2-p1-crown" gradientUnits="userSpaceOnUse" cx="48.12" cy="63.18" r="37.76"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s1f4c2-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s1f4c2-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="128"><path d="M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 V 100 Q 118 108 110 108 H 18 Q 10 108 10 100 Z" fill="#FFFFFF" /><path d="M 22 54 H 126 L 112 108 H 8 Z" fill="#FFFFFF" /></mask>
+  </defs>
+
+  <g id="fit" transform="matrix(0.98 0 0 0.98 -1.86 1.08)">
+  <g id="layer-p0">
+    <g clip-path="url(#s1f4c2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c2-p0-crown)" /></g>
+  </g>
+  <g id="layer-cs3">
+    <g mask="url(#s1f4c2-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f4c2-blur-16)" opacity="0.22"><path d="M 22 54 H 126 L 112 108 H 8 Z" fill="#E8782A" stroke="#E8782A" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s1f4c2-p1-mask)"><rect x="0" y="0" width="130" height="128" fill="url(#s1f4c2-p1-base)" /><rect x="0" y="0" width="130" height="128" fill="url(#s1f4c2-p1-bounce)" /><rect x="0" y="0" width="130" height="128" fill="url(#s1f4c2-p1-crown)" /><ellipse cx="43.4" cy="64.8" rx="20.06" ry="4.17" transform="rotate(-24 43.4 64.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4c2-blur-11)" /></g>
+  </g>
+  </g>
+</svg>

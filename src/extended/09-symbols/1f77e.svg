@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f77e desc-1f77e">
+  <title id="title-1f77e">Quaoar (U+1F77E)</title>
+  <desc id="desc-1f77e">Sillymoji quaoar: quaoar: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f77e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M978 -374 824 -220 977 98 666 -62 514 90 50 -374 514 -838ZM153 -372 512 -13 618 -119 466 -413 764 -265 875 -376 516 -735ZM690 -130 846 -38 761 -196 606 -274Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.1" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 9.09 103.53)" /></mask>
+    <radialGradient id="s1f77e-p0-base" gradientUnits="userSpaceOnUse" cx="58.97" cy="47.78" r="75.04" fx="43.89" fy="25.47"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f77e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.74" r="46.64"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f77e-p0-crown" gradientUnits="userSpaceOnUse" cx="47.91" cy="30.54" r="32.45"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f77e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f77e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f77e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f77e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f77e-p0-crown)" /><ellipse cx="43.89" cy="33.58" rx="17.09" ry="6.78" transform="rotate(-24 43.89 33.58)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f77e-blur-11)" /></g>
+  </g>
+</svg>

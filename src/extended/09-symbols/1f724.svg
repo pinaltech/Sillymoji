@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f724 desc-1f724">
+  <title id="title-1f724">Alchemical symbol for crocus of copper-2 (U+1F724)</title>
+  <desc id="desc-1f724">Sillymoji alchemical symbol for crocus of copper-2: alchemical symbol for crocus of copper-2: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f724-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M1241 46Q1166 46 1098 21.5Q1030 -3 975.5 -47.5Q921 -92 884.5 -153.5Q848 -215 835 -288H804Q788 -201 735.5 -133Q683 -65 607 -26Q531 13 442 13Q366 13 299 -16Q232 -45 181.5 -96Q131 -147 102 -213.5Q73 -280 73 -356Q73 -433 101.5 -499.5Q130 -566 180.5 -617Q231 -668 298 -696.5Q365 -725 442 -725Q531 -725 607 -686Q683 -647 735.5 -579Q788 -511 804 -424H831Q841 -493 875 -554Q909 -615 962.5 -663.5Q1016 -712 1084 -743Q1152 -774 1230 -782L1257 -644Q1184 -637 1124 -606.5Q1064 -576 1024.5 -529Q985 -482 972 -424H1268L1250 -288H978Q995 -232 1033.5 -188Q1072 -144 1125 -119Q1178 -94 1240 -94H1303L1271 46ZM374 -136V-577Q327 -562 290 -529Q253 -496 232 -451.5Q211 -407 211 -356Q211 -305 232 -260Q253 -215 289.5 -183Q326 -151 374 -136ZM510 -424H662Q646 -480 605.5 -520.5Q565 -561 510 -577ZM510 -135Q563 -152 604.5 -193Q646 -234 662 -288H510Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="17.22" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 8.07 93.92)" /></mask>
+    <radialGradient id="s1f724-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f724-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f724-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f724-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f724-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f724-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f724-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f724-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f724-blur-11)" /></g>
+  </g>
+</svg>

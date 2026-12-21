@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f739 desc-1f739">
+  <title id="title-1f739">Alchemical symbol for sal-ammoniac (U+1F739)</title>
+  <desc id="desc-1f739">Sillymoji alchemical symbol for sal-ammoniac: alchemical symbol for sal-ammoniac: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f739-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M9 0 241 -292H47V-426H237L9 -714H184L308 -557V-714H449V-555L574 -714H748L520 -426H710V-292H517L748 0H574L449 -158V0H308V-157L184 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.35" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 12.78 112.31)" /></mask>
+    <radialGradient id="s1f739-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f739-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f739-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f739-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f739-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f739-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f739-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f739-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f739-blur-11)" /></g>
+  </g>
+</svg>

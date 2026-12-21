@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f765 desc-1f765">
+  <title id="title-1f765">Alchemical symbol for crucible (U+1F765)</title>
+  <desc id="desc-1f765">Sillymoji alchemical symbol for crucible: alchemical symbol for crucible: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f765-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M344 0Q183 -138 97 -322.5Q11 -507 11 -714H533V-637L285 -271Q330 -209 406 -141.5Q482 -74 590 0ZM210 -400 333 -582H160Q172 -488 210 -400Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.57" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 21.91 114)" /></mask>
+    <radialGradient id="s1f765-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f765-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f765-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f765-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f765-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f765-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f765-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f765-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f765-blur-11)" /></g>
+  </g>
+</svg>

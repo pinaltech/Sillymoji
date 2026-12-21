@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f729 desc-1f729">
+  <title id="title-1f729">Alchemical symbol for tin ore (U+1F729)</title>
+  <desc id="desc-1f729">Sillymoji alchemical symbol for tin ore: alchemical symbol for tin ore: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f729-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M362 0V-114H35V-216Q88 -267 124 -303Q160 -339 184.5 -366.5Q209 -394 225.5 -417.5Q242 -441 256 -465Q281 -509 281 -536Q281 -558 268.5 -570Q256 -582 236 -582Q211 -582 193.5 -557.5Q176 -533 173 -491H21Q33 -596 91 -660Q149 -724 246 -724Q330 -724 381.5 -677Q433 -630 433 -543Q433 -497 409 -442Q385 -387 336 -331Q314 -306 292.5 -281.5Q271 -257 250 -232H362V-339H489V-232H517Q533 -261 562 -279.5Q591 -298 628 -298Q663 -298 691.5 -281.5Q720 -265 736.5 -236.5Q753 -208 753 -173Q753 -138 736.5 -109.5Q720 -81 691.5 -64.5Q663 -48 628 -48Q591 -48 562 -66Q533 -84 517 -114H489V0ZM628 -149Q639 -149 645.5 -155.5Q652 -162 652 -172Q652 -183 645.5 -190.5Q639 -198 628 -198Q618 -198 610.5 -190.5Q603 -183 603 -172Q603 -162 610.5 -155.5Q618 -149 628 -149Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.25" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 11.13 113.45)" /></mask>
+    <radialGradient id="s1f729-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f729-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f729-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f729-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f729-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f729-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f729-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f729-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f729-blur-11)" /></g>
+  </g>
+</svg>

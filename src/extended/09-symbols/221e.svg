@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-221e desc-221e">
+  <title id="title-221e">Infinity (U+221E)</title>
+  <desc id="desc-221e">Sillymoji infinity: infinity: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s221e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M879 -241Q879 -172 855 -117Q831 -62 785.5 -29.5Q740 3 676 3Q609 3 558.5 -30.5Q508 -64 464 -154Q427 -79 375 -40.5Q323 -2 251 -1Q193 -1 147.5 -29.5Q102 -58 76.5 -111.5Q51 -165 51 -237Q51 -306 76.5 -360.5Q102 -415 148 -446.5Q194 -478 255 -478Q292 -478 329 -464Q366 -450 401.5 -415Q437 -380 468 -317Q498 -378 529 -412Q560 -446 596 -460.5Q632 -475 678 -475Q738 -475 783 -445.5Q828 -416 853.5 -363.5Q879 -311 879 -241ZM119 -237Q119 -193 134 -154Q149 -115 179.5 -91.5Q210 -68 254 -68Q309 -68 351 -110Q393 -152 431 -233Q395 -319 354.5 -365.5Q314 -412 256 -412Q213 -412 182 -387.5Q151 -363 135 -323.5Q119 -284 119 -237ZM674 -408Q614 -408 577.5 -363Q541 -318 502 -237Q536 -154 575.5 -109Q615 -64 672 -64Q716 -64 747.5 -88Q779 -112 796 -151Q813 -190 813 -236Q813 -284 796 -323Q779 -362 747.5 -385Q716 -408 674 -408Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="27" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 12.33 90.39)" /></mask>
+    <radialGradient id="s221e-p0-base" gradientUnits="userSpaceOnUse" cx="59.25" cy="54.97" r="70.3" fx="45" fy="42.55"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s221e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="93.92" r="43.7"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s221e-p0-crown" gradientUnits="userSpaceOnUse" cx="48.8" cy="45.37" r="30.4"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s221e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s221e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s221e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s221e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s221e-p0-crown)" /><ellipse cx="45" cy="47.07" rx="16.15" ry="4.3" transform="rotate(-24 45 47.07)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s221e-blur-11)" /></g>
+  </g>
+</svg>

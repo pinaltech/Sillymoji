@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-333d desc-333d">
+  <title id="title-333d">Square pointo (U+333D)</title>
+  <desc id="desc-333d">Sillymoji square pointo: square pointo: a pearl character group on a glossy navy rounded square</desc>
+
+  <defs>
+    <clipPath id="s333d-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s333d-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s333d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s333d-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.55" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s333d-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s333d-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M356 -822C356 -783 387 -752 426 -752C465 -752 496 -783 496 -822C496 -861 465 -892 426 -892C387 -892 356 -861 356 -822ZM426 -783C405 -783 388 -800 388 -822C388 -843 405 -860 426 -860C448 -860 465 -843 465 -822C465 -800 448 -783 426 -783ZM105 -629C83 -585 47 -536 11 -502L84 -451C112 -481 156 -545 182 -591ZM331 -588C353 -556 388 -499 412 -451L493 -497C468 -537 427 -598 405 -630ZM128 -313 66 -233C103 -212 163 -168 192 -141L257 -223C226 -250 163 -292 128 -313ZM65 6 119 100C171 88 239 66 288 34C377 -21 435 -78 478 -149L406 -227C377 -167 312 -95 236 -51C189 -24 127 -6 65 6ZM568 -539C615 -551 671 -575 721 -602V-467C721 -441 719 -405 717 -390H829C825 -406 823 -441 823 -467V-670C867 -707 909 -747 935 -777L854 -842C827 -803 780 -754 722 -715C671 -682 600 -646 518 -627ZM646 22C646 44 643 80 640 103H751C748 79 746 37 746 22V-99C796 -82 846 -60 897 -33L941 -132C898 -153 812 -185 746 -206V-274C746 -299 748 -323 751 -343H640C644 -322 646 -295 646 -274C646 -229 646 -24 646 22ZM47 -744V-654C62 -656 86 -656 102 -656H213L212 -489C212 -475 206 -471 193 -471C180 -471 167 -473 144 -478L149 -390C178 -387 207 -385 239 -385C280 -385 303 -407 303 -439V-656H405C421 -656 444 -656 462 -654V-744C448 -742 422 -740 405 -740H303V-786C303 -800 307 -824 309 -831H207C210 -821 213 -801 213 -786V-740H102C85 -740 63 -742 47 -744Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14.21" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 23.82 97.3)" /></mask>
+    <linearGradient id="s333d-p1-base" gradientUnits="userSpaceOnUse" x1="22" y1="22" x2="106" y2="106"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s333d-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s333d-p1-crown" gradientUnits="userSpaceOnUse" cx="50.56" cy="36.28" r="26.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s333d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s333d-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s333d-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s333d-p1-crown)" /></g>
+  </g>
+</svg>

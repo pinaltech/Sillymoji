@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5bb desc-1f5bb">
+  <title id="title-1f5bb">Document with picture (U+1F5BB)</title>
+  <desc id="desc-1f5bb">Sillymoji document with picture: document with picture: a satin orange pictograph on a pearl rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s1f5bb-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1f5bb-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f5bb-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5bb-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f5bb-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 50V-833H519Q560 -819 595.5 -798Q631 -777 656 -752Q683 -727 704 -696Q725 -665 753 -606V50ZM76 24H727V-607Q709 -623 692.5 -634.5Q676 -646 645 -656Q620 -663 589.5 -666Q559 -669 538 -670L517 -671L519 -692Q523 -727 522.5 -755.5Q522 -784 518 -808H76ZM152 -186V-540H656V-186ZM477 -412Q492 -412 501.5 -422Q511 -432 511 -445Q511 -460 501.5 -469.5Q492 -479 477 -479Q464 -479 454.5 -469.5Q445 -460 445 -445Q445 -432 454.5 -422Q464 -412 477 -412ZM310 -214H629V-412Q562 -409 504.5 -390.5Q447 -372 403 -342Q375 -389 342 -417Q309 -445 283 -445Q260 -445 232.5 -424Q205 -403 178 -367V-346Q229 -346 275 -334Q321 -322 358 -302Q321 -262 310 -214Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.55" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 30.31 96.81)" /></mask>
+    <radialGradient id="s1f5bb-p1-base" gradientUnits="userSpaceOnUse" cx="61.02" cy="52.03" r="55.35" fx="52.07" fy="35.58"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f5bb-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="103.64" r="34.41"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5bb-p1-crown" gradientUnits="userSpaceOnUse" cx="54.46" cy="39.32" r="23.94"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f5bb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f5bb-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1f5bb-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5bb-p1-crown)" /><ellipse cx="52.07" cy="41.56" rx="10.14" ry="5.31" transform="rotate(-24 52.07 41.56)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f5bb-blur-11)" /></g>
+  </g>
+</svg>

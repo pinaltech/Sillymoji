@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-3036 desc-3036">
+  <title id="title-3036">Circled postal mark (U+3036)</title>
+  <desc id="desc-3036">Sillymoji circled postal mark: circled postal mark: a satin red glyph</desc>
+
+  <defs>
+    <mask id="s3036-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M500 80C754 80 960 -126 960 -380C960 -634 754 -840 500 -840C246 -840 40 -634 40 -380C40 -126 246 80 500 80ZM500 50C263 50 70 -143 70 -380C70 -617 263 -810 500 -810C737 -810 930 -617 930 -380C930 -143 737 50 500 50ZM218 -527H790V-592H218ZM218 -375H456V-53H538V-375H790V-440H218Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.42" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 11.83 103.65)" /></mask>
+    <radialGradient id="s3036-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s3036-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3036-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s3036-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s3036-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3036-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3036-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3036-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s3036-blur-11)" /></g>
+  </g>
+</svg>

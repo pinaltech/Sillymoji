@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-274c desc-274c">
+  <title id="title-274c">Cross mark (U+274C)</title>
+  <desc id="desc-274c">Sillymoji cross mark: free-standing glossy red cross mark</desc>
+
+  <defs>
+    <mask id="s274c-cross-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 30 30 L 98 98" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" /><path d="M 98 30 L 30 98" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s274c-cross-base" gradientUnits="userSpaceOnUse" cx="59.65" cy="50.08" r="64.38" fx="46.6" fy="30.94"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s274c-cross-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.11" r="40.02"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s274c-cross-crown" gradientUnits="userSpaceOnUse" cx="50.08" cy="35.29" r="27.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s274c-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s274c-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s274c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-cross">
+    <g clip-path="url(#s274c-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s274c-blur-16)" opacity="0.28"><path d="M 30 30 L 98 98" fill="none" stroke="#9C1143" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 98 30 L 30 98" fill="none" stroke="#9C1143" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s274c-cross-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s274c-cross-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s274c-cross-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s274c-cross-crown)" /><ellipse cx="46.6" cy="37.9" rx="14.79" ry="5.99" transform="rotate(-24 46.6 37.9)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s274c-blur-11)" /></g>
+  </g>
+</svg>

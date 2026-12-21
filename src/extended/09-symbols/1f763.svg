@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f763 desc-1f763">
+  <title id="title-1f763">Alchemical symbol for purify (U+1F763)</title>
+  <desc id="desc-1f763">Sillymoji alchemical symbol for purify: alchemical symbol for purify: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f763-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M362 16Q191 16 191 -175Q191 -209 196 -237.5Q201 -266 212.5 -303.5Q224 -341 243 -400Q269 -483 269 -508Q269 -537 258.5 -555.5Q248 -574 226 -574Q210 -574 199 -564.5Q188 -555 188 -541Q188 -511 222 -454L104 -390Q50 -474 50 -544Q50 -588 72.5 -624.5Q95 -661 135.5 -683.5Q176 -706 230 -706Q321 -706 366 -653.5Q411 -601 411 -508Q411 -477 400.5 -437.5Q390 -398 376 -355Q357 -294 345 -249.5Q333 -205 333 -176Q333 -145 345.5 -130Q358 -115 376 -115Q407 -115 441 -144.5Q475 -174 507 -221.5Q539 -269 564.5 -324Q590 -379 605 -431Q620 -483 620 -520Q620 -595 583 -595Q573 -595 565.5 -586Q558 -577 558 -562Q558 -549 572.5 -526.5Q587 -504 609 -484L516 -398Q476 -429 448 -476.5Q420 -524 420 -579Q420 -619 440 -652.5Q460 -686 497 -706.5Q534 -727 584 -727Q636 -727 676 -700.5Q716 -674 739.5 -628.5Q763 -583 763 -524Q763 -474 745 -412Q727 -350 696 -286Q665 -222 625.5 -165Q586 -108 543 -68Q452 16 362 16Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.4" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 9.29 111.85)" /></mask>
+    <radialGradient id="s1f763-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f763-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f763-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f763-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f763-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f763-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f763-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f763-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f763-blur-11)" /></g>
+  </g>
+</svg>

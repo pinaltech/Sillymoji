@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f76e desc-1f76e">
+  <title id="title-1f76e">Alchemical symbol for hour (U+1F76E)</title>
+  <desc id="desc-1f76e">Sillymoji alchemical symbol for hour: alchemical symbol for hour: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f76e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M380 149Q329 149 288.5 124.5Q248 100 224.5 57Q201 14 201 -40Q201 -90 228 -132Q255 -174 315 -215H148L136 -154H20L67 -391H181L170 -330H320Q256 -374 228.5 -416Q201 -458 201 -508Q201 -563 224 -605.5Q247 -648 287.5 -672.5Q328 -697 380 -697Q445 -697 494 -652Q541 -697 608 -697Q660 -697 700.5 -672.5Q741 -648 764.5 -605Q788 -562 788 -508Q788 -446 756 -407Q724 -368 668 -330H820L832 -391H947L901 -154H785L797 -215H670Q732 -172 760 -130.5Q788 -89 788 -40Q788 14 764.5 57Q741 100 700.5 124.5Q660 149 608 149Q544 149 494 104Q445 149 380 149ZM495 -333Q512 -343 541 -361.5Q570 -380 599.5 -403.5Q629 -427 649.5 -453.5Q670 -480 670 -506Q670 -541 651.5 -562Q633 -583 603 -583Q552 -583 533 -539H456Q434 -583 385 -583Q355 -583 336 -562Q317 -541 317 -506Q317 -479 332.5 -457Q348 -435 387 -407Q426 -379 495 -333ZM385 35Q416 35 434 20Q417 -36 422 -96H539Q536 -27 551.5 4Q567 35 603 35Q633 35 651.5 13.5Q670 -8 670 -42Q670 -70 647 -96.5Q624 -123 584 -151.5Q544 -180 494 -212Q429 -172 390 -143Q351 -114 334 -90.5Q317 -67 317 -42Q317 -8 336 13.5Q355 35 385 35Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.12" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 11.84 93.56)" /></mask>
+    <radialGradient id="s1f76e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f76e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f76e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f76e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f76e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f76e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f76e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f76e-blur-11)" /></g>
+  </g>
+</svg>

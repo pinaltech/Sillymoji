@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-3257 desc-3257">
+  <title id="title-3257">Circled number twenty seven (U+3257)</title>
+  <desc id="desc-3257">Sillymoji circled number twenty seven: circled number twenty seven: a glossy blue disc with bold pearl text</desc>
+
+  <defs>
+    <clipPath id="s3257-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s3257-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s3257-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3257-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.6" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s3257-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s3257-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M135 0Q112 0 95 -17Q78 -34 78 -57V-80Q78 -136 123 -171Q291 -303 345.5 -372Q400 -441 400 -507Q400 -599 298 -599Q236 -599 146 -565Q127 -558 110 -569Q93 -580 93 -600V-642Q93 -668 108 -688.5Q123 -709 148 -716Q239 -740 323 -740Q444 -740 509.5 -682.5Q575 -625 575 -523Q575 -435 519.5 -355.5Q464 -276 303 -140Q302 -139 302 -138Q302 -137 303 -137H522Q545 -137 561.5 -120Q578 -103 578 -80V-57Q578 -34 561.5 -17Q545 0 522 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31.5" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 26.54 85.14)" /><path d="M127 -593Q104 -593 87 -610Q70 -627 70 -650V-673Q70 -696 87 -713Q104 -730 127 -730H527Q550 -730 566.5 -713Q583 -696 583 -673V-650Q583 -595 555 -545Q427 -324 335 -54Q327 -30 306 -15Q285 0 260 0H192Q171 0 159 -17Q147 -34 155 -54Q266 -343 420 -587Q422 -589 422 -591Q422 -593 420 -593Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31.5" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 63.69 85.14)" /></mask>
+    <linearGradient id="s3257-p1-base" gradientUnits="userSpaceOnUse" x1="31" y1="31" x2="97" y2="97"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s3257-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="98.98" r="30.36"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3257-p1-crown" gradientUnits="userSpaceOnUse" cx="53.44" cy="42.22" r="21.12"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s3257-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s3257-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s3257-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3257-p1-crown)" /></g>
+  </g>
+</svg>

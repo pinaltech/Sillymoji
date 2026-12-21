@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f90b desc-1f90b">
+  <title id="title-1f90b">Downward facing notched hook with dot (U+1F90B)</title>
+  <desc id="desc-1f90b">Sillymoji downward facing notched hook with dot: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f90b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M382 48 287 -61Q194 2 75 58L49 -4Q100 -29 148.5 -56Q197 -83 241 -114L152 -216L200 -259L293 -152Q399 -235 464.5 -339.5Q530 -444 530 -576Q530 -605 523.5 -640Q517 -675 498 -707Q479 -739 443.5 -759.5Q408 -780 349 -780Q284 -780 241.5 -747Q199 -714 178.5 -662Q158 -610 158 -551Q158 -504 165 -475.5Q172 -447 180 -415H108Q98 -450 92 -479.5Q86 -509 86 -555Q86 -589 93.5 -628.5Q101 -668 119 -707Q137 -746 167.5 -778.5Q198 -811 244 -830.5Q290 -850 354 -850Q390 -850 433 -838Q476 -826 515 -796Q554 -766 579 -712.5Q604 -659 604 -577Q604 -446 540 -325.5Q476 -205 339 -99L430 5ZM342 -484Q305 -484 279 -511.5Q253 -539 253 -576Q253 -613 279 -639Q305 -665 342 -665Q380 -665 407 -639Q434 -613 434 -576Q434 -539 407 -511.5Q380 -484 342 -484Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.24" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 29.48 105.87)" /></mask>
+    <radialGradient id="s1f90b-p0-base" gradientUnits="userSpaceOnUse" cx="61" cy="48.42" r="72.08" fx="51.98" fy="26.99"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f90b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.62" r="44.8"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f90b-p0-crown" gradientUnits="userSpaceOnUse" cx="54.39" cy="31.86" r="31.17"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f90b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f90b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f90b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f90b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f90b-p0-crown)" /><ellipse cx="51.98" cy="34.78" rx="10.21" ry="6.56" transform="rotate(-24 51.98 34.78)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f90b-blur-11)" /></g>
+  </g>
+</svg>

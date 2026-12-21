@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d133 desc-1d133">
+  <title id="title-1d133">Musical symbol quarter tone flat (U+1D133)</title>
+  <desc id="desc-1d133">Sillymoji musical symbol quarter tone flat: musical symbol quarter tone flat: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d133-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M86 -617H50L91 -698L108 -688L82 -637H122V-617H106V-480Q127 -502 153 -502Q171 -502 185.5 -489.5Q200 -477 200 -454Q200 -436 190 -421Q180 -406 161 -390L125 -360Q114 -350 103.5 -340.5Q93 -331 86 -322ZM106 -361Q109 -364 134 -395Q159 -424 159 -449Q159 -465 151.5 -472.5Q144 -480 136 -480Q125 -480 117 -473Q109 -466 106 -455Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.51" stroke-linejoin="round" transform="matrix(0.27 0 0 0.27 30.76 199.64)" /></mask>
+    <radialGradient id="s1d133-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d133-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d133-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d133-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d133-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d133-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d133-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d133-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d133-blur-11)" /></g>
+  </g>
+</svg>

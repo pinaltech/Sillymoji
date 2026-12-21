@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f71c desc-1f71c">
+  <title id="title-1f71c">Alchemical symbol for iron ore (U+1F71C)</title>
+  <desc id="desc-1f71c">Sillymoji alchemical symbol for iron ore: alchemical symbol for iron ore: a satin brick glyph</desc>
+
+  <defs>
+    <mask id="s1f71c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M965 -556Q932 -556 904.5 -572.5Q877 -589 860.5 -616.5Q844 -644 844 -677Q844 -711 860.5 -738.5Q877 -766 904.5 -782.5Q932 -799 965 -799Q999 -799 1026.5 -782.5Q1054 -766 1070.5 -738.5Q1087 -711 1087 -677Q1087 -644 1070.5 -616.5Q1054 -589 1026.5 -572.5Q999 -556 965 -556ZM965 -646Q978 -646 987 -655.5Q996 -665 996 -677Q996 -689 987 -698.5Q978 -708 965 -708Q953 -708 944.5 -698.5Q936 -689 936 -677Q936 -665 944.5 -655.5Q953 -646 965 -646ZM305 9Q245 9 193 -14Q141 -37 101 -76.5Q61 -116 38.5 -168.5Q16 -221 16 -279Q16 -338 38.5 -390.5Q61 -443 101 -483Q141 -523 193 -545.5Q245 -568 305 -568Q358 -568 406 -549.5Q454 -531 492 -499L584 -575L465 -617L815 -701L673 -370L652 -495L558 -417Q575 -386 584 -351.5Q593 -317 593 -279Q593 -220 570.5 -168Q548 -116 508 -76Q468 -36 416 -13.5Q364 9 305 9ZM305 -127Q346 -127 380.5 -148Q415 -169 436 -203.5Q457 -238 457 -279Q457 -321 436 -355.5Q415 -390 380.5 -411Q346 -432 305 -432Q264 -432 229 -411.5Q194 -391 173 -356Q152 -321 152 -279Q152 -238 173 -203Q194 -168 229 -147.5Q264 -127 305 -127Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14.99" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 12.51 100.88)" /></mask>
+    <radialGradient id="s1f71c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#E8693F" /><stop offset="58%" stop-color="#D35036" /><stop offset="86%" stop-color="#C13B2E" /><stop offset="100%" stop-color="#88242E" /></radialGradient>
+    <radialGradient id="s1f71c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f71c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f71c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f71c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f71c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f71c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f71c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f71c-blur-11)" /></g>
+  </g>
+</svg>

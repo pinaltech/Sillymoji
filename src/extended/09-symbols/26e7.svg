@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26e7 desc-26e7">
+  <title id="title-26e7">Inverted pentagram (U+26E7)</title>
+  <desc id="desc-26e7">Sillymoji inverted pentagram: inverted pentagram: a red five-pointed pentagram pointing down drawn in thick satin lines inside a ring</desc>
+
+  <defs>
+    <mask id="s26e7-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="50" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26e7-p0-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="46.72" r="79.92" fx="42.4" fy="22.96"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26e7-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26e7-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s26e7-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s26e7-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 104 L 41.66 35.26 L 100.14 77.74 L 27.86 77.74 L 86.34 35.26 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26e7-p1-base" gradientUnits="userSpaceOnUse" cx="59.6" cy="51.28" r="68.08" fx="46.4" fy="31.04"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s26e7-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.76" r="42.32"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26e7-p1-crown" gradientUnits="userSpaceOnUse" cx="49.92" cy="35.64" r="29.44"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26e7-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p0-crown)" /><ellipse cx="42.4" cy="31.6" rx="18.36" ry="7.14" transform="rotate(-24 42.4 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26e7-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s26e7-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e7-p1-crown)" /><ellipse cx="46.4" cy="38.4" rx="14.96" ry="6.26" transform="rotate(-24 46.4 38.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26e7-blur-11)" /></g>
+  </g>
+</svg>

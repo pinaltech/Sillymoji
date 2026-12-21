@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-32a8 desc-32a8">
+  <title id="title-32a8">Circled ideograph right (U+32A8)</title>
+  <desc id="desc-32a8">Sillymoji circled ideograph right: circled ideograph right: a glossy red disc with bold pearl text</desc>
+
+  <defs>
+    <clipPath id="s32a8-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s32a8-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s32a8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s32a8-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s32a8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s32a8-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M367 -855C357 -802 345 -747 329 -693H52V-551H278C220 -414 136 -289 16 -209C46 -180 91 -126 112 -92C164 -129 209 -173 250 -221V96H396V41H728V91H882V-408H374C397 -454 419 -502 437 -551H948V-693H485C498 -738 510 -782 520 -827ZM396 -99V-268H728V-99Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22.96" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 34.6 87.15)" /></mask>
+    <linearGradient id="s32a8-p1-base" gradientUnits="userSpaceOnUse" x1="35" y1="35" x2="93" y2="93"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s32a8-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="94.74" r="26.68"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s32a8-p1-crown" gradientUnits="userSpaceOnUse" cx="54.72" cy="44.86" r="18.56"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s32a8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s32a8-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s32a8-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s32a8-p1-crown)" /></g>
+  </g>
+</svg>

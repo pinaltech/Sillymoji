@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-238c desc-238c">
+  <title id="title-238c">Undo symbol (U+238C)</title>
+  <desc id="desc-238c">Sillymoji undo symbol: undo symbol: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s238c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M189 -49Q147 -49 113 -69Q79 -89 58.5 -123Q38 -157 38 -199Q38 -242 58.5 -276Q79 -310 113 -330Q147 -350 189 -350Q193 -350 196 -350L212 -616L301 -560Q337 -588 382.5 -604Q428 -620 477 -620Q536 -620 587.5 -597.5Q639 -575 678.5 -536Q718 -497 740 -446Q762 -395 762 -338V-336Q802 -318 826.5 -281Q851 -244 851 -199Q851 -158 830.5 -123.5Q810 -89 776 -69Q742 -49 700 -49Q659 -49 624.5 -69Q590 -89 569.5 -123.5Q549 -158 549 -199Q549 -245 574 -282.5Q599 -320 639 -337V-339Q639 -383 616.5 -419Q594 -455 557.5 -476Q521 -497 477 -497Q463 -497 448.5 -494.5Q434 -492 422 -488L484 -450L273 -324Q303 -304 321 -271Q339 -238 339 -199Q339 -158 319 -123.5Q299 -89 265 -69Q231 -49 189 -49ZM269 -403 357 -454 276 -502ZM189 -169Q201 -169 209.5 -178Q218 -187 218 -199Q218 -212 209.5 -220.5Q201 -229 189 -229Q176 -229 167.5 -220.5Q159 -212 159 -199Q159 -187 167.5 -178Q176 -169 189 -169ZM700 -169Q712 -169 720.5 -178Q729 -187 729 -199Q729 -212 720.5 -220.5Q712 -229 700 -229Q688 -229 679 -220.5Q670 -212 670 -199Q670 -187 679 -178Q688 -169 700 -169Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.86" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 11.51 103.5)" /></mask>
+    <radialGradient id="s238c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s238c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s238c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s238c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s238c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s238c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s238c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s238c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s238c-blur-11)" /></g>
+  </g>
+</svg>

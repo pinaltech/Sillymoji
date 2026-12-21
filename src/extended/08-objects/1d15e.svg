@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d15e desc-1d15e">
+  <title id="title-1d15e">Musical symbol half note (U+1D15E)</title>
+  <desc id="desc-1d15e">Sillymoji musical symbol half note: musical symbol half note: a satin purple music notation glyph</desc>
+
+  <defs>
+    <mask id="s1d15e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -90Q50 -141 78.5 -181.5Q107 -222 153 -245.5Q199 -269 251 -269Q295 -269 323 -247V-1009H347V-169Q347 -137 330.5 -106.5Q314 -76 286 -52Q258 -28 225 -13.5Q192 1 159 1Q111 1 80.5 -21.5Q50 -44 50 -90ZM105 -40Q140 -40 192 -69Q227 -89 255.5 -113.5Q284 -138 301 -162.5Q318 -187 318 -204Q318 -215 312.5 -222.5Q307 -230 293 -230Q274 -230 247 -218Q220 -206 190.5 -187Q161 -168 135 -145.5Q109 -123 93 -102Q77 -81 77 -66Q77 -56 84.5 -48Q92 -40 105 -40Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.52" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 45.13 111.9)" /></mask>
+    <radialGradient id="s1d15e-p0-base" gradientUnits="userSpaceOnUse" cx="62.54" cy="48.48" r="71.78" fx="58.15" fy="27.14"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d15e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.41" r="44.62"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d15e-p0-crown" gradientUnits="userSpaceOnUse" cx="59.32" cy="31.99" r="31.04"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d15e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d15e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d15e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15e-p0-crown)" /><ellipse cx="58.15" cy="34.9" rx="4.97" ry="6.54" transform="rotate(-24 58.15 34.9)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d15e-blur-11)" /></g>
+  </g>
+</svg>

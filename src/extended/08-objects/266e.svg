@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-266e desc-266e">
+  <title id="title-266e">Music natural sign (U+266E)</title>
+  <desc id="desc-266e">Sillymoji music natural sign: music natural sign: a purple natural accidental with two offset stems and two sloping bars</desc>
+
+  <defs>
+    <mask id="s266e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 36 15 C 36 13.32 37.32 12 39 12 L 44 12 C 45.68 12 47 13.32 47 15 L 47 91 C 47 92.68 45.68 94 44 94 L 39 94 C 37.32 94 36 92.68 36 91 Z" fill="#FFFFFF" /><path d="M 36 52.34 C 36 51.03 37 49.75 38.27 49.43 L 88.27 36.93 C 90.36 36.41 92 37.69 92 39.84 L 92 53.66 C 92 54.97 91 56.25 89.73 56.57 L 39.73 69.07 C 37.64 69.59 36 68.31 36 66.16 Z" fill="#FFFFFF" /><path d="M 36 84.34 C 36 83.03 37 81.75 38.27 81.43 L 88.27 68.93 C 90.36 68.41 92 69.69 92 71.84 L 92 85.66 C 92 86.97 91 88.25 89.73 88.57 L 39.73 101.07 C 37.64 101.59 36 100.31 36 98.16 Z" fill="#FFFFFF" /><path d="M 81 31 C 81 29.32 82.32 28 84 28 L 89 28 C 90.68 28 92 29.32 92 31 L 92 113 C 92 114.68 90.68 116 89 116 L 84 116 C 82.32 116 81 114.68 81 113 Z" fill="#FFFFFF" /></mask>
+    <radialGradient id="s266e-p0-base" gradientUnits="userSpaceOnUse" cx="61.2" cy="47.36" r="76.96" fx="52.8" fy="24.48"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s266e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s266e-p0-crown" gradientUnits="userSpaceOnUse" cx="55.04" cy="29.68" r="33.28"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s266e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s266e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s266e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s266e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s266e-p0-crown)" /><ellipse cx="52.8" cy="32.8" rx="9.52" ry="6.92" transform="rotate(-24 52.8 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s266e-blur-11)" /></g>
+  </g>
+</svg>

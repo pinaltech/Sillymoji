@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f107 desc-1f107">
+  <title id="title-1f107">Digit six comma (U+1F107)</title>
+  <desc id="desc-1f107">Sillymoji digit six comma: digit six comma: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f107-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M436 -128Q364 -128 316 -175.5Q268 -223 268 -323Q268 -371 277 -417.5Q286 -464 310.5 -502.5Q335 -541 381.5 -563.5Q428 -586 502 -586Q515 -586 533.5 -585Q552 -584 565 -582V-487Q552 -489 537 -491Q522 -493 499 -493Q432 -493 405.5 -462.5Q379 -432 377 -379H380Q392 -402 412.5 -417Q433 -432 469 -432Q528 -432 561 -394Q594 -356 594 -287Q594 -212 552 -170Q510 -128 436 -128ZM434 -223Q453 -223 465 -238Q477 -253 477 -284Q477 -338 435 -338Q413 -338 400.5 -323Q388 -308 388 -290Q388 -266 399 -244.5Q410 -223 434 -223ZM619 -57Q630 -104 638 -147.5Q646 -191 650 -232H732L744 -203Q737 -172 725.5 -135.5Q714 -99 697 -57Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.35" stroke-linejoin="round" transform="matrix(0.19 0 0 0.19 -31.65 124.78)" /></mask>
+    <radialGradient id="s1f107-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f107-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f107-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f107-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f107-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f107-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f107-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f107-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f107-blur-11)" /></g>
+  </g>
+</svg>

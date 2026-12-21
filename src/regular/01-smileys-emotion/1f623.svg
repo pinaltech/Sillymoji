@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f623 desc-1f623">
+  <title id="title-1f623">Persevering Face (U+1F623)</title>
+  <desc id="desc-1f623">Sillymoji persevering face on a lineless circular sunset-shaded sphere with squeezed chevron eyes and a wide strained frown.</desc>
+
+  <defs>
+    <clipPath id="s1f623-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
+    <radialGradient id="s1f623-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+      <stop offset="0%" stop-color="#FFF587" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="58%" stop-color="#FFB326" />
+      <stop offset="82%" stop-color="#FF832B" />
+      <stop offset="94%" stop-color="#F7645C" />
+      <stop offset="100%" stop-color="#F25782" />
+    </radialGradient>
+    <radialGradient id="s1f623-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
+      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f623-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1f623-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f623-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f623-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f623-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <mask id="s1f623-clip-eye-l" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 32 44 L 50 55 L 32 66" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1f623-clip-eye-r" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 96 44 L 78 55 L 96 66" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <clipPath id="s1f623-clip-mouth"><path d="M 46.62 102.62 Q 64 85.23 81.38 102.62 A 3.7 3.7 0 0 0 86.62 97.38 Q 64 74.77 41.38 97.38 A 3.7 3.7 0 0 0 46.62 102.62 Z" /></clipPath>
+  </defs>
+
+  <g id="layer-face-sphere">
+    <circle cx="64" cy="64" r="56" fill="url(#s1f623-face-base)" />
+    <g clip-path="url(#s1f623-clip-face)">
+      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f623-face-bounce)" />
+      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f623-face-crown)" />
+
+    </g>
+  </g>
+
+  <g id="layer-eyes">
+    <g id="eye-left">
+    <path d="M 32 44 L 50 55 L 32 66" transform="translate(0 1.7)" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f623-blur-shadow)" />
+    <g mask="url(#s1f623-clip-eye-l)">
+      <path d="M 32 44 L 50 55 L 32 66" fill="none" stroke="#3B1A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 32 44 L 50 55 L 32 66" transform="translate(-1.5 -0.6)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.66" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f623-blur-ridge)" />
+    </g>
+  </g>
+    <g id="eye-right">
+    <path d="M 96 44 L 78 55 L 96 66" transform="translate(0 1.7)" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f623-blur-shadow)" />
+    <g mask="url(#s1f623-clip-eye-r)">
+      <path d="M 96 44 L 78 55 L 96 66" fill="none" stroke="#3B1A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 96 44 L 78 55 L 96 66" transform="translate(1.5 -0.6)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.66" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f623-blur-ridge)" />
+    </g>
+  </g>
+  </g>
+
+  <g id="layer-mouth">
+    <path d="M 44 101.7 Q 64 81.7 84 101.7" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.8" stroke-linecap="round" filter="url(#s1f623-blur-shadow)" />
+    <g clip-path="url(#s1f623-clip-mouth)">
+      <path d="M 46.62 102.62 Q 64 85.23 81.38 102.62 A 3.7 3.7 0 0 0 86.62 97.38 Q 64 74.77 41.38 97.38 A 3.7 3.7 0 0 0 46.62 102.62 Z" fill="#3B1A2E" />
+      <path d="M 44 98 Q 64 78 84 98" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.96" stroke-linecap="round" filter="url(#s1f623-blur-ridge)" />
+    </g>
+  </g>
+</svg>

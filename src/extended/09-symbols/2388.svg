@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2388 desc-2388">
+  <title id="title-2388">Helm symbol (U+2388)</title>
+  <desc id="desc-2388">Sillymoji helm symbol: helm symbol: a satin navy pictograph on a pearl rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s2388-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s2388-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s2388-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2388-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s2388-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M104 -46 37 -163 161 -235Q144 -286 144 -341Q144 -396 161 -447L37 -519L104 -636L229 -564Q264 -604 311.5 -631.5Q359 -659 413 -669V-814H547V-669Q601 -658 647.5 -630.5Q694 -603 730 -563L856 -636L923 -519L797 -446Q814 -395 814 -341Q814 -287 797 -236L923 -163L856 -46L730 -119Q694 -79 647.5 -51.5Q601 -24 547 -13V132H413V-12Q358 -23 311 -50.5Q264 -78 228 -118ZM341 -499 413 -458V-540Q373 -527 341 -499ZM547 -540V-458L618 -498Q586 -526 547 -540ZM269 -341Q269 -320 273 -299L345 -341L273 -383Q269 -362 269 -341ZM689 -341Q689 -362 685 -382L615 -341L685 -300Q689 -320 689 -341ZM341 -183Q373 -155 413 -141V-224ZM547 -224V-142Q586 -156 618 -184Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.23" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 26.45 90.67)" /></mask>
+    <radialGradient id="s2388-p1-base" gradientUnits="userSpaceOnUse" cx="60.49" cy="52.03" r="55.35" fx="49.98" fy="35.58"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s2388-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="103.64" r="34.41"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2388-p1-crown" gradientUnits="userSpaceOnUse" cx="52.78" cy="39.32" r="23.94"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s2388-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s2388-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s2388-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2388-p1-crown)" /><ellipse cx="49.98" cy="41.56" rx="11.92" ry="5.31" transform="rotate(-24 49.98 41.56)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2388-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2791 desc-2791">
+  <title id="title-2791">Dingbat negative circled sans-serif digit eight (U+2791)</title>
+  <desc id="desc-2791">Sillymoji dingbat negative circled sans-serif digit eight: dingbat negative circled sans-serif digit eight: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s2791-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M500 55Q415 55 340 23Q265 -9 208.5 -65.5Q152 -122 120 -197Q88 -272 88 -357Q88 -442 120 -516.5Q152 -591 208.5 -648Q265 -705 340 -737Q415 -769 500 -769Q586 -769 660.5 -737Q735 -705 791.5 -648Q848 -591 880 -516.5Q912 -442 912 -357Q912 -272 880 -197Q848 -122 791.5 -65.5Q735 -9 660.5 23Q586 55 500 55ZM500 -95Q578 -95 626 -136.5Q674 -178 674 -247Q674 -293 651.5 -325.5Q629 -358 589 -369Q627 -378 646.5 -409.5Q666 -441 666 -483Q666 -546 620 -582.5Q574 -619 500 -619Q426 -619 380 -582.5Q334 -546 334 -483Q334 -441 354 -409.5Q374 -378 411 -369Q371 -358 348.5 -325.5Q326 -293 326 -247Q326 -178 374 -136.5Q422 -95 500 -95ZM500 -409Q440 -409 440 -465Q440 -520 500 -520Q560 -520 560 -465Q560 -409 500 -409ZM500 -196Q474 -196 456 -210.5Q438 -225 438 -256Q438 -288 455.5 -302Q473 -316 500 -316Q527 -316 544.5 -301.5Q562 -287 562 -256Q562 -225 544 -210.5Q526 -196 500 -196Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.89" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 3.32 107.33)" /></mask>
+    <radialGradient id="s2791-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s2791-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2791-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2791-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2791-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2791-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2791-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2791-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2791-blur-11)" /></g>
+  </g>
+</svg>

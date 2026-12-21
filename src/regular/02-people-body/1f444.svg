@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f444 desc-1f444">
+  <title id="title-1f444">Mouth (U+1F444) — Sillymoji v1.0</title>
+  <desc id="desc-1f444">Lineless Sillymoji mouth emoji: closed rosy lips, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <clipPath id="s1f444-clip-mouth-lo">
+      <path d="M 12 64 C 36 66 50 68 64 68 C 78 68 92 66 116 64 C 104 96 84 106 64 106 C 44 106 24 96 12 64 Z" />
+    </clipPath>
+    <radialGradient id="s1f444-fill-lower" gradientUnits="userSpaceOnUse" cx="69.2" cy="71" r="88.4" fx="41.12" fy="43">
+      <stop offset="0%" stop-color="#FF9AA8" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1f444-clip-lower">
+      <path d="M 12 64 C 36 66 50 68 64 68 C 78 68 92 66 116 64 C 104 96 84 106 64 106 C 44 106 24 96 12 64 Z" />
+    </clipPath>
+    <radialGradient id="s1f444-bnc-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 107.4) scale(68.64 21)">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8DA8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8DA8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f444-crn-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(47.36 48.6) scale(43.68 15.4)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1f444-blur-1_4" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.4" />
+    </filter>
+    <radialGradient id="s1f444-fill-upper" gradientUnits="userSpaceOnUse" cx="69.2" cy="71" r="88.4" fx="41.12" fy="43">
+      <stop offset="0%" stop-color="#FF9AA8" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1f444-clip-upper">
+      <path d="M 12 64 C 28 38 48 34 64 46 C 80 34 100 38 116 64 C 96 67 78 67 64 67 C 50 67 32 67 12 64 Z" />
+    </clipPath>
+    <radialGradient id="s1f444-crn-upper" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(47.36 48.6) scale(43.68 15.4)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <filter id="s1f444-blur-1_1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 12 64 C 36 66 50 68 64 68 C 78 68 92 66 116 64 C 104 96 84 106 64 106 C 44 106 24 96 12 64 Z" fill="url(#s1f444-fill-lower)" fill-opacity="1" />
+    <g clip-path="url(#s1f444-clip-lower)"><rect x="10" y="85" width="108" height="25.8" fill="url(#s1f444-bnc-lower)" /><rect x="12" y="36" width="104" height="42" fill="url(#s1f444-crn-lower)" /></g>
+    <g clip-path="url(#s1f444-clip-mouth-lo)"><path d="M 12 64 C 28 38 48 34 64 46 C 80 34 100 38 116 64 C 96 67 78 67 64 67 C 50 67 32 67 12 64 Z" transform="translate(0 2.0)" fill="#8E1048" fill-opacity="0.28" filter="url(#s1f444-blur-1_4)" /></g>
+    <path d="M 12 64 C 28 38 48 34 64 46 C 80 34 100 38 116 64 C 96 67 78 67 64 67 C 50 67 32 67 12 64 Z" fill="url(#s1f444-fill-upper)" fill-opacity="1" />
+    <g clip-path="url(#s1f444-clip-upper)"><rect x="12" y="36" width="104" height="42" fill="url(#s1f444-crn-upper)" /></g>
+    <path d="M 14 64.4 C 34 67 50 68 64 68 C 78 68 94 67 114 64.4" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />
+    <ellipse cx="50" cy="86" rx="12" ry="4.2" transform="rotate(-6 50 86)" fill="#FFE0EC" fill-opacity="0.36" filter="url(#s1f444-blur-1_1)" />
+  </g>
+</svg>

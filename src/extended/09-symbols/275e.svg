@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-275e desc-275e">
+  <title id="title-275e">Heavy double comma quotation mark ornament (U+275E)</title>
+  <desc id="desc-275e">Sillymoji heavy double comma quotation mark ornament: heavy double comma quotation mark ornament: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s275e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M73 -280 53 -308Q79 -308 117 -317.5Q155 -327 193.5 -346.5Q232 -366 257 -394Q295 -435 295 -466Q285 -455 257.5 -446.5Q230 -438 199 -438Q156 -438 122.5 -459Q89 -480 70 -515.5Q51 -551 51 -594Q51 -667 97 -713.5Q143 -760 219 -760Q272 -760 313.5 -734Q355 -708 375 -662Q394 -708 434 -734Q474 -760 531 -760Q581 -760 621 -736.5Q661 -713 684 -668.5Q707 -624 707 -560Q707 -509 685 -460.5Q663 -412 624.5 -373.5Q586 -335 535 -313Q459 -280 385 -280L365 -308Q391 -308 429 -317.5Q467 -327 505.5 -346.5Q544 -366 569 -394Q607 -435 607 -466Q597 -455 569.5 -446.5Q542 -438 511 -438Q431 -438 389 -504Q373 -438 324 -385Q275 -332 206 -306Q136 -280 73 -280Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.87" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 6.23 143.27)" /></mask>
+    <radialGradient id="s275e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s275e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s275e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s275e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s275e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s275e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s275e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s275e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s275e-blur-11)" /></g>
+  </g>
+</svg>

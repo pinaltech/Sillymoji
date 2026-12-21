@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-248f desc-248f">
+  <title id="title-248f">Digit eight full stop (U+248F)</title>
+  <desc id="desc-248f">Sillymoji digit eight full stop: digit eight full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s248f-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M446 -128Q361 -128 322.5 -162Q284 -196 284 -251Q284 -298 307 -323.5Q330 -349 365 -367Q337 -386 317 -412.5Q297 -439 297 -478Q297 -532 339 -559Q381 -586 447 -586Q514 -586 555 -559.5Q596 -533 596 -478Q596 -438 574.5 -412Q553 -386 520 -369Q541 -357 561.5 -341Q582 -325 595.5 -303.5Q609 -282 609 -252Q609 -199 570 -163.5Q531 -128 446 -128ZM445 -421Q459 -429 471 -439Q483 -449 483 -467Q483 -482 472 -491Q461 -500 447 -500Q432 -500 421 -491Q410 -482 410 -467Q410 -453 420 -441Q430 -429 445 -421ZM445 -214Q499 -214 499 -254Q499 -274 482 -289Q465 -304 453 -311L445 -316Q424 -305 409 -290.5Q394 -276 394 -256Q394 -237 407.5 -225.5Q421 -214 445 -214ZM727 -125Q699 -125 680 -139Q661 -153 661 -184Q661 -216 680 -229Q699 -242 727 -242Q752 -242 770.5 -229Q789 -216 789 -184Q789 -153 770.5 -139Q752 -125 727 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.06" stroke-linejoin="round" transform="matrix(0.2 0 0 0.2 -42.24 134.4)" /></mask>
+    <radialGradient id="s248f-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s248f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s248f-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s248f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s248f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s248f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s248f-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s248f-blur-11)" /></g>
+  </g>
+</svg>

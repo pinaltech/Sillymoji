@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f74e desc-1f74e">
+  <title id="title-1f74e">Alchemical symbol for caput mortuum (U+1F74E)</title>
+  <desc id="desc-1f74e">Sillymoji alchemical symbol for caput mortuum: alchemical symbol for caput mortuum: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f74e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M373 9Q305 9 246 -16.5Q187 -42 142 -87.5Q97 -133 72 -191.5Q47 -250 47 -316Q47 -384 72.5 -443Q98 -502 142.5 -546.5Q187 -591 246.5 -616.5Q306 -642 373 -642Q441 -642 499.5 -617Q558 -592 603 -547.5Q648 -503 673 -443.5Q698 -384 698 -316Q698 -248 672.5 -189Q647 -130 602 -85.5Q557 -41 498 -16Q439 9 373 9ZM373 -125Q426 -125 469 -151Q512 -177 538 -220.5Q564 -264 564 -316Q564 -369 538 -412.5Q512 -456 469 -482Q426 -508 373 -508Q321 -508 277 -482Q233 -456 207 -412.5Q181 -369 181 -316Q181 -264 207 -220.5Q233 -177 277 -151Q321 -125 373 -125ZM286 -296Q260 -296 241.5 -315.5Q223 -335 223 -360Q223 -386 241.5 -404.5Q260 -423 286 -423Q312 -423 330.5 -404.5Q349 -386 349 -360Q349 -334 330.5 -315Q312 -296 286 -296ZM458 -296Q433 -296 414.5 -315.5Q396 -335 396 -360Q396 -386 414.5 -404.5Q433 -423 458 -423Q484 -423 503 -404.5Q522 -386 522 -360Q522 -334 503 -315Q484 -296 458 -296ZM373 -162Q347 -162 328 -181Q309 -200 309 -226Q309 -252 328 -270.5Q347 -289 373 -289Q399 -289 417.5 -270.5Q436 -252 436 -226Q436 -200 417.5 -181Q399 -162 373 -162Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.11" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 6.78 112.62)" /></mask>
+    <radialGradient id="s1f74e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f74e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f74e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f74e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f74e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f74e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f74e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f74e-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f911 desc-1f911">
+  <title id="title-1f911">Money-Mouth Face (U+1F911)</title>
+  <desc id="desc-1f911">Sillymoji money-mouth face on a lineless circular sunset-shaded sphere with glossy green dollar signs for eyes and a wide open grin with a green banknote sticking out of the mouth.</desc>
+
+  <defs>
+    <radialGradient id="s1f911-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+      <stop offset="0%" stop-color="#FFF587" />
+      <stop offset="28%" stop-color="#FFE03D" />
+      <stop offset="58%" stop-color="#FFB326" />
+      <stop offset="82%" stop-color="#FF832B" />
+      <stop offset="94%" stop-color="#F7645C" />
+      <stop offset="100%" stop-color="#F25782" />
+    </radialGradient>
+
+    <radialGradient id="s1f911-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
+      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="s1f911-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="s1f911-clip-face">
+      <circle cx="64" cy="64" r="56" />
+    </clipPath>
+
+    <linearGradient id="s1f911-dollar-1" gradientUnits="userSpaceOnUse" x1="33.45" y1="34.8" x2="50.55" y2="65.2">
+      <stop offset="0%" stop-color="#C8FA75" />
+      <stop offset="38%" stop-color="#3BD466" />
+      <stop offset="100%" stop-color="#0D696B" />
+    </linearGradient>
+
+    <filter id="s1f911-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+
+    <linearGradient id="s1f911-dollar-2" gradientUnits="userSpaceOnUse" x1="77.45" y1="34.8" x2="94.55" y2="65.2">
+      <stop offset="0%" stop-color="#C8FA75" />
+      <stop offset="38%" stop-color="#3BD466" />
+      <stop offset="100%" stop-color="#0D696B" />
+    </linearGradient>
+
+    <linearGradient id="s1f911-bill-body" x1="10%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#C8FA75" />
+      <stop offset="36%" stop-color="#3BD466" />
+      <stop offset="78%" stop-color="#12A67C" />
+      <stop offset="100%" stop-color="#0D696B" />
+    </linearGradient>
+
+    <linearGradient id="s1f911-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#26101E" />
+      <stop offset="55%" stop-color="#451732" />
+      <stop offset="100%" stop-color="#6B2046" />
+    </linearGradient>
+
+    <clipPath id="s1f911-clip-mouth-3">
+      <path d="M 36.64 78 C 36.45 75.93 38.27 74.56 40.77 74.9 Q 64 77.74 87.23 74.9 C 89.73 74.56 91.55 75.93 91.36 78 C 90.11 92.87 79.17 102.33 64 102.33 C 48.83 102.33 37.89 92.87 36.64 78 Z" />
+    </clipPath>
+
+    <filter id="s1f911-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
+    </filter>
+
+    <linearGradient id="s1f911-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F6F7FC" />
+      <stop offset="100%" stop-color="#DDE3F3" />
+    </linearGradient>
+  </defs>
+
+  <g id="layer-face-sphere">
+    <circle cx="64" cy="64" r="56" fill="url(#s1f911-face-base)" />
+    <g clip-path="url(#s1f911-clip-face)">
+      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f911-face-bounce)" />
+      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f911-face-crown)" />
+    </g>
+  </g>
+
+  <g id="layer-eyes">
+    <g id="eye-left"><g><g transform="translate(0.8 1.8)" filter="url(#s1f911-blur-shadow)" fill="none" stroke="#0D696B" stroke-opacity="0.3" stroke-linecap="round" stroke-width="5.13"><path d="M 49.12 43.16 C 48.08 36.7 34.21 37.27 34.4 44.3 C 34.59 50.48 49.79 49.52 49.6 56.27 C 49.41 63.3 36.11 63.49 34.78 57.22" /><path d="M 42 33.85 L 42 66.15" /></g><g fill="none" stroke="url(#s1f911-dollar-1)" stroke-linecap="round" stroke-width="5.13"><path d="M 49.12 43.16 C 48.08 36.7 34.21 37.27 34.4 44.3 C 34.59 50.48 49.79 49.52 49.6 56.27 C 49.41 63.3 36.11 63.49 34.78 57.22" /><path d="M 42 33.85 L 42 66.15" stroke-width="3.8" /></g><path d="M 37.06 41.83 Q 38.77 39.55 42.95 39.55" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" /></g></g>
+    <g id="eye-right"><g><g transform="translate(0.8 1.8)" filter="url(#s1f911-blur-shadow)" fill="none" stroke="#0D696B" stroke-opacity="0.3" stroke-linecap="round" stroke-width="5.13"><path d="M 93.12 43.16 C 92.08 36.7 78.21 37.27 78.4 44.3 C 78.59 50.48 93.79 49.52 93.6 56.27 C 93.41 63.3 80.11 63.49 78.78 57.22" /><path d="M 86 33.85 L 86 66.15" /></g><g fill="none" stroke="url(#s1f911-dollar-2)" stroke-linecap="round" stroke-width="5.13"><path d="M 93.12 43.16 C 92.08 36.7 78.21 37.27 78.4 44.3 C 78.59 50.48 93.79 49.52 93.6 56.27 C 93.41 63.3 80.11 63.49 78.78 57.22" /><path d="M 86 33.85 L 86 66.15" stroke-width="3.8" /></g><path d="M 81.06 41.83 Q 82.77 39.55 86.95 39.55" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" /></g></g>
+  </g>
+
+  <g id="layer-mouth">
+    <path d="M 36.64 78 C 36.45 75.93 38.27 74.56 40.77 74.9 Q 64 77.74 87.23 74.9 C 89.73 74.56 91.55 75.93 91.36 78 C 90.11 92.87 79.17 102.33 64 102.33 C 48.83 102.33 37.89 92.87 36.64 78 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f911-blur-shadow)" />
+      <path d="M 36.64 78 C 36.45 75.93 38.27 74.56 40.77 74.9 Q 64 77.74 87.23 74.9 C 89.73 74.56 91.55 75.93 91.36 78 C 90.11 92.87 79.17 102.33 64 102.33 C 48.83 102.33 37.89 92.87 36.64 78 Z" fill="url(#s1f911-mouth-cavity)" />
+      <g clip-path="url(#s1f911-clip-mouth-3)">
+        <path d="M 36.16 80.83 Q 64 83.59 91.84 80.83 L 91.84 83.41 Q 64 86.17 36.16 83.41 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#s1f911-blur-soft)" />
+        <path d="M 37.89 75.16 Q 64 78 90.11 75.16 L 89.92 79.29 C 89.73 80.66 88.38 81.52 86.46 81.78 Q 64 84.1 41.54 81.78 C 39.62 81.52 38.27 80.66 38.08 79.29 Z" fill="url(#s1f911-teeth)" />
+        <path d="M 36.64 78 C 36.45 75.93 38.27 74.56 40.77 74.9 Q 64 77.74 87.23 74.9 C 89.73 74.56 91.55 75.93 91.36 78 C 90.11 92.87 79.17 102.33 64 102.33 C 48.83 102.33 37.89 92.87 36.64 78 Z" fill="none" stroke="#331528" stroke-width="2.6" />
+      </g>
+  </g>
+
+  <g id="layer-banknote">
+    <path d="M 58 94.5 L 100 91 Q 104 90.8 104.5 94.6 L 105.5 108.4 Q 105.7 112 102 112.3 L 60 115.6 Q 56.3 115.8 56 112.2 L 55.2 97.6 Q 55 94.7 58 94.5 Z" transform="translate(1 2.2) rotate(9 80 104)" fill="#0D696B" fill-opacity="0.26" filter="url(#s1f911-blur-shadow)" />
+    <g transform="rotate(9 80 104)"><path d="M 58 94.5 L 100 91 Q 104 90.8 104.5 94.6 L 105.5 108.4 Q 105.7 112 102 112.3 L 60 115.6 Q 56.3 115.8 56 112.2 L 55.2 97.6 Q 55 94.7 58 94.5 Z" fill="url(#s1f911-bill-body)" /><path d="M 60.5 98.5 L 98.5 95.6 Q 100.4 95.5 100.6 97.4 L 101.4 108.4 Q 101.5 110.2 99.7 110.3 L 61.8 113 Q 60 113.1 59.9 111.3 L 59.2 100.2 Q 59.1 98.6 60.5 98.5 Z" fill="none" stroke="#E4FFC8" stroke-opacity="0.62" stroke-width="1.5" /><ellipse cx="80" cy="104.6" rx="7.4" ry="6.8" fill="#E4FFC8" fill-opacity="0.78" /><ellipse cx="80" cy="104.6" rx="4" ry="3.7" fill="#12A67C" fill-opacity="0.7" /></g>
+  </g>
+</svg>

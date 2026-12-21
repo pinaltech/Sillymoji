@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f752 desc-1f752">
+  <title id="title-1f752">Alchemical symbol for starred trident (U+1F752)</title>
+  <desc id="desc-1f752">Sillymoji alchemical symbol for starred trident: alchemical symbol for starred trident: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f752-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M875 13Q801 13 734.5 -9.5Q668 -32 614.5 -72.5Q561 -113 525.5 -168Q490 -223 478 -288H398L451 -236L370 -159L307 -222V-132H196V-222L132 -158L53 -236L105 -288H59V-424H105L53 -476L132 -554L196 -490V-581H307V-490L370 -553L451 -476L398 -424H478Q491 -489 526.5 -543.5Q562 -598 615.5 -639Q669 -680 735.5 -702.5Q802 -725 875 -725V-587Q813 -587 760.5 -566Q708 -545 671.5 -508.5Q635 -472 620 -424H745V-288H621Q638 -241 675 -204Q712 -167 763.5 -146Q815 -125 875 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.51" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 7.55 107.31)" /></mask>
+    <radialGradient id="s1f752-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f752-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f752-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f752-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f752-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f752-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f752-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f752-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f752-blur-11)" /></g>
+  </g>
+</svg>

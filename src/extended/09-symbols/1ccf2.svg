@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccf2 desc-1ccf2">
+  <title id="title-1ccf2">Outlined digit two (U+1CCF2)</title>
+  <desc id="desc-1ccf2">Sillymoji outlined digit two: outlined digit two: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccf2-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M135 0Q112 0 95 -17Q78 -34 78 -57V-80Q78 -136 123 -171Q291 -303 345.5 -372Q400 -441 400 -507Q400 -599 298 -599Q236 -599 146 -565Q127 -558 110 -569Q93 -580 93 -600V-642Q93 -668 108 -688.5Q123 -709 148 -716Q239 -740 323 -740Q444 -740 509.5 -682.5Q575 -625 575 -523Q575 -435 519.5 -355.5Q464 -276 303 -140Q302 -139 302 -138Q302 -137 303 -137H522Q545 -137 561.5 -120Q578 -103 578 -80V-57Q578 -34 561.5 -17Q545 0 522 0Z" fill="none" stroke="#FFFFFF" stroke-width="64.75" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 28.54 104)" /></mask>
+    <radialGradient id="s1ccf2-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccf2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccf2-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccf2-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccf2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf2-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccf2-blur-11)" /></g>
+  </g>
+</svg>

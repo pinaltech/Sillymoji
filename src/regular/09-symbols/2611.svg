@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2611 desc-2611">
+  <title id="title-2611">Check box with check (U+2611)</title>
+  <desc id="desc-2611">Sillymoji check box with check: pearl-white badge with a periwinkle hem and a bold blue check mark</desc>
+
+  <defs>
+    <clipPath id="s2611-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <radialGradient id="s2611-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s2611-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2611-tile-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="31.66" r="31.36"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s2611-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s2611-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2611-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s2611-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <linearGradient id="s2611-tile-bevel" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="68.9"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+    <linearGradient id="s2611-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#CDD4EE" stop-opacity="0" /><stop offset="100%" stop-color="#CDD4EE" stop-opacity="0.42" /></linearGradient>
+    <mask id="s2611-check-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 40.75 63.55 L 56.25 80.6 L 88.8 41.85" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2611-check-base" gradientUnits="userSpaceOnUse" cx="61.67" cy="52.78" r="45.92" fx="52.36" fy="41.18"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2611-check-bounce" gradientUnits="userSpaceOnUse" cx="64.78" cy="89.18" r="28.54"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2611-check-crown" gradientUnits="userSpaceOnUse" cx="54.85" cy="43.82" r="19.86"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-tile">
+    <g clip-path="url(#s2611-clip-guard)"><g transform="translate(1 2)" filter="url(#s2611-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#CDD4EE" stroke="#CDD4EE" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s2611-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2611-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2611-tile-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2611-tile-crown)" /><ellipse cx="44.4" cy="34.6" rx="16.66" ry="6.59" transform="rotate(-24 44.4 34.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2611-blur-11)" /><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-tile-bevel">
+    <g clip-path="url(#s2611-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 38 C 17 26.52 26.02 17.5 37.5 17.5 L 90.5 17.5 C 101.98 17.5 111 26.52 111 38 L 111 95 C 111 106.48 101.98 115.5 90.5 115.5 L 37.5 115.5 C 26.02 115.5 17 106.48 17 95 Z" fill-rule="evenodd" fill="url(#s2611-tile-bevel)" /><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s2611-tile-lip)" /></g>
+  </g>
+  <g id="layer-check">
+    <g clip-path="url(#s2611-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2611-blur-16)" opacity="0.3"><path d="M 40.75 63.55 L 56.25 80.6 L 88.8 41.85" fill="none" stroke="#2D32A6" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s2611-check-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2611-check-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2611-check-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2611-check-crown)" /><ellipse cx="52.36" cy="45.4" rx="10.55" ry="4.1" transform="rotate(-24 52.36 45.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2611-blur-11)" /></g>
+  </g>
+</svg>

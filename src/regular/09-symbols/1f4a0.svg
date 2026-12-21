@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4a0 desc-1f4a0">
+  <title id="title-1f4a0">Diamond with a dot (U+1F4A0)</title>
+  <desc id="desc-1f4a0">Sillymoji diamond with a dot: blue diamond gem with a lighter inner facet and a white dot in the centre</desc>
+
+  <defs>
+    <clipPath id="s1f4a0-gem-mask"><path d="M 56.22 16.78 C 60.58 12.42 67.42 12.42 71.78 16.78 L 111.22 56.22 C 115.58 60.58 115.58 67.42 111.22 71.78 L 71.78 111.22 C 67.42 115.58 60.58 115.58 56.22 111.22 L 16.78 71.78 C 12.42 67.42 12.42 60.58 16.78 56.22 Z" /></clipPath>
+    <radialGradient id="s1f4a0-gem-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f4a0-gem-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4a0-gem-crown" gradientUnits="userSpaceOnUse" cx="46.4" cy="27.7" r="35.2"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f4a0-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s1f4a0-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f4a0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s1f4a0-facet-mask"><path d="M 59.76 38.24 C 62.13 35.87 65.87 35.87 68.24 38.24 L 89.76 59.76 C 92.13 62.13 92.13 65.87 89.76 68.24 L 68.24 89.76 C 65.87 92.13 62.13 92.13 59.76 89.76 L 38.24 68.24 C 35.87 65.87 35.87 62.13 38.24 59.76 Z" /></clipPath>
+    <radialGradient id="s1f4a0-facet-base" gradientUnits="userSpaceOnUse" cx="61" cy="54.4" r="44.4" fx="52" fy="41.2"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f4a0-facet-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="95.8" r="27.6"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4a0-facet-crown" gradientUnits="userSpaceOnUse" cx="54.4" cy="44.2" r="19.2"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f4a0-dot-mask"><circle cx="64" cy="64" r="12" /></clipPath>
+    <radialGradient id="s1f4a0-dot-base" gradientUnits="userSpaceOnUse" cx="62.8" cy="60.16" r="17.76" fx="59.2" fy="54.88"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f4a0-dot-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="76.72" r="11.04"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4a0-dot-crown" gradientUnits="userSpaceOnUse" cx="60.16" cy="56.08" r="7.68"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-gem">
+    <g clip-path="url(#s1f4a0-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f4a0-blur-16)" opacity="0.26"><path d="M 56.22 16.78 C 60.58 12.42 67.42 12.42 71.78 16.78 L 111.22 56.22 C 115.58 60.58 115.58 67.42 111.22 71.78 L 71.78 111.22 C 67.42 115.58 60.58 115.58 56.22 111.22 L 16.78 71.78 C 12.42 67.42 12.42 60.58 16.78 56.22 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s1f4a0-gem-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-gem-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-gem-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-gem-crown)" /><ellipse cx="42" cy="31" rx="18.7" ry="7.25" transform="rotate(-24 42 31)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4a0-blur-11)" /></g>
+  </g>
+  <g id="layer-facet">
+    <g clip-path="url(#s1f4a0-facet-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-facet-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-facet-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-facet-crown)" /></g>
+  </g>
+  <g id="layer-dot">
+    <g clip-path="url(#s1f4a0-dot-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-dot-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-dot-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4a0-dot-crown)" /></g>
+  </g>
+</svg>

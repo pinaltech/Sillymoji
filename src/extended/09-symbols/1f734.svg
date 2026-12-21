@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f734 desc-1f734">
+  <title id="title-1f734">Alchemical symbol for regulus-3 (U+1F734)</title>
+  <desc id="desc-1f734">Sillymoji alchemical symbol for regulus-3: alchemical symbol for regulus-3: a satin brick glyph</desc>
+
+  <defs>
+    <mask id="s1f734-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M40 0Q40 -48 56.5 -94Q73 -140 103.5 -170.5Q134 -201 176 -201Q202 -201 225 -191V-377H92V-496H509V-377H376V-191Q397 -201 425 -201Q467 -201 497.5 -171Q528 -141 544.5 -94.5Q561 -48 561 0H444Q444 -33 438.5 -58Q433 -83 423 -83Q410 -83 401 -58Q392 -33 389 0H211Q209 -35 199.5 -59Q190 -83 178 -83Q168 -83 162.5 -58Q157 -33 157 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.29" stroke-linejoin="round" transform="matrix(0.19 0 0 0.19 6.32 111.6)" /></mask>
+    <radialGradient id="s1f734-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#E8693F" /><stop offset="58%" stop-color="#D35036" /><stop offset="86%" stop-color="#C13B2E" /><stop offset="100%" stop-color="#88242E" /></radialGradient>
+    <radialGradient id="s1f734-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f734-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f734-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f734-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f734-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f734-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f734-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f734-blur-11)" /></g>
+  </g>
+</svg>

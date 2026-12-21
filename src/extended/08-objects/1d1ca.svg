@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d1ca desc-1d1ca">
+  <title id="title-1d1ca">Musical symbol tempus imperfectum cum prolatione perfecta (U+1D1CA)</title>
+  <desc id="desc-1d1ca">Sillymoji musical symbol tempus imperfectum cum prolatione perfecta: musical symbol tempus imperfectum cum prolatione perfecta: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1d1ca-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M239 -687Q279 -687 315 -670.5Q351 -654 377 -625L349 -599Q329 -622 300 -635.5Q271 -649 239 -649Q199 -649 165 -628Q131 -607 110 -573Q89 -539 89 -499Q89 -459 110 -425Q131 -391 165 -370Q199 -349 239 -349Q271 -349 299 -362.5Q327 -376 349 -400L378 -374Q351 -345 315 -327.5Q279 -310 239 -310Q189 -310 146 -337Q103 -364 76.5 -407Q50 -450 50 -499Q50 -548 76 -591Q102 -634 145 -660.5Q188 -687 239 -687ZM239 -535Q253 -535 263.5 -524.5Q274 -514 274 -500Q274 -486 263.5 -475.5Q253 -465 239 -465Q226 -465 215 -475.5Q204 -486 204 -500Q204 -514 215 -524.5Q226 -535 239 -535Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.52" stroke-linejoin="round" transform="matrix(0.27 0 0 0.27 7.24 196.23)" /></mask>
+    <radialGradient id="s1d1ca-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d1ca-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d1ca-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1d1ca-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1d1ca-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ca-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ca-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ca-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1ca-blur-11)" /></g>
+  </g>
+</svg>

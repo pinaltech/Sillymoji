@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263e desc-263e">
+  <title id="title-263e">Last quarter moon (U+263E)</title>
+  <desc id="desc-263e">Sillymoji last quarter moon: last quarter moon: a plump golden crescent bulging to the right with soft satin shading</desc>
+
+  <defs>
+    <clipPath id="s263e-p0-mask"><path d="M 40.20 20.06 A 52 52 0 1 1 40.20 107.94 A 44 44 0 0 0 40.20 20.06 Z" /></clipPath>
+    <radialGradient id="s263e-p0-base" gradientUnits="userSpaceOnUse" cx="80.4" cy="47.36" r="76.96" fx="69.6" fy="24.48"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s263e-p0-bounce" gradientUnits="userSpaceOnUse" cx="84" cy="119.12" r="47.84"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s263e-p0-crown" gradientUnits="userSpaceOnUse" cx="72.48" cy="29.68" r="33.28"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
+    <filter id="s263e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s263e-p0-mask)"><rect x="-4" y="-4" width="132" height="132" fill="url(#s263e-p0-base)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s263e-p0-bounce)" /><rect x="-4" y="-4" width="132" height="132" fill="url(#s263e-p0-crown)" /><ellipse cx="69.6" cy="32.8" rx="12.24" ry="6.92" transform="rotate(-24 69.6 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s263e-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "name": "sillymoji",
+  "version": "0.1.0",
+  "description": "Cross-platform geometric vector emoji set for Unicode 18.0 (SVG, COLRv1, sbix, CBDT) by Pinal Technologies.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "bun run scripts/tools/lint-svg.ts",
+    "check:generated": "bash scripts/tools/check-generated.sh",
+    "inspect": "bun run scripts/tools/svg-loop.ts",
+    "audit:eyes": "bun run scripts/tools/face-metrics.ts",
+    "build:smileys": "python3 scripts/smileys/gen.py",
+    "build:people": "python3 scripts/people/gen.py",
+    "build:flags": "python3 scripts/flags/gen.py",
+    "build:symbols": "python3 scripts/symbols/gen.py",
+    "build:world": "python3 scripts/world/gen.py",
+    "refit:world": "python3 scripts/world/gen.py --refit",
+    "build:subdivisions": "python3 scripts/flags/gen.py --lane subdiv",
+    "fetch:subdivisions": ".venv/bin/python scripts/flags/fetch_commons.py --trace",
+    "build:extended": "python3 scripts/extended/gen.py",
+    "refit:extended": "python3 scripts/extended/gen.py --refit",
+    "build:preview": "python3 scripts/preview/gen.py",
+    "refit:preview": "python3 scripts/preview/gen.py --refit",
+    "build:showcase": "bun run scripts/tools/build-showcase.ts",
+    "setup:fonts": "bash scripts/font/setup.sh",
+    "build:fonts": "bun run scripts/tools/build-fonts.ts",
+    "qa:parity": ".venv/bin/python scripts/font/parity.py dist/fonts/Sillymoji-COLRv1.ttf --out dist/qa/colrv1-parity.json",
+    "build": "bun run lint && bun run build:fonts"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "fast-xml-parser": "^4.5.0"
+  }
+}

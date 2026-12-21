@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-25c9 desc-25c9">
+  <title id="title-25c9">Fisheye (U+25C9)</title>
+  <desc id="desc-25c9">Sillymoji fisheye: fisheye: a blue ring around a large solid blue disc</desc>
+
+  <defs>
+    <mask id="s25c9-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="48" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s25c9-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s25c9-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s25c9-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s25c9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s25c9-p1-mask"><path d="M 64 34 C 80.57 34 94 47.43 94 64 C 94 80.57 80.57 94 64 94 C 47.43 94 34 80.57 34 64 C 34 47.43 47.43 34 64 34 Z" /></clipPath>
+    <radialGradient id="s25c9-p1-base" gradientUnits="userSpaceOnUse" cx="61" cy="54.4" r="44.4" fx="52" fy="41.2"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s25c9-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="95.8" r="27.6"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s25c9-p1-crown" gradientUnits="userSpaceOnUse" cx="54.4" cy="44.2" r="19.2"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s25c9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s25c9-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s25c9-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25c9-p1-crown)" /><ellipse cx="52" cy="46" rx="10.2" ry="4.5" transform="rotate(-24 52 46)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s25c9-blur-11)" /></g>
+  </g>
+</svg>

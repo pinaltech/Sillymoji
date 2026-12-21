@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccf4 desc-1ccf4">
+  <title id="title-1ccf4">Outlined digit four (U+1CCF4)</title>
+  <desc id="desc-1ccf4">Sillymoji outlined digit four: outlined digit four: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccf4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M162 -275V-274Q162 -273 163 -273H328Q337 -273 337 -281V-523Q337 -524 336 -524Q334 -524 334 -523ZM68 -140Q45 -140 28.5 -157Q12 -174 12 -197V-216Q12 -272 45 -319L304 -684Q337 -730 393 -730H443Q466 -730 482.5 -713Q499 -696 499 -673V-281Q499 -273 508 -273H548Q571 -273 588 -256Q605 -239 605 -216V-197Q605 -174 588 -157Q571 -140 548 -140H508Q499 -140 499 -131V-57Q499 -34 482.5 -17Q466 0 443 0H393Q370 0 353.5 -17Q337 -34 337 -57V-131Q337 -140 328 -140Z" fill="none" stroke="#FFFFFF" stroke-width="63.88" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 30.19 104)" /></mask>
+    <radialGradient id="s1ccf4-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccf4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccf4-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccf4-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccf4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf4-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccf4-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccf4-blur-11)" /></g>
+  </g>
+</svg>

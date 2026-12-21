@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f709 desc-1f709">
+  <title id="title-1f709">Alchemical symbol for aqua vitae-2 (U+1F709)</title>
+  <desc id="desc-1f709">Sillymoji alchemical symbol for aqua vitae-2: alchemical symbol for aqua vitae-2: a satin blue glyph</desc>
+
+  <defs>
+    <mask id="s1f709-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M416 9Q374 9 339.5 -11.5Q305 -32 285 -66.5Q265 -101 265 -143Q265 -181 282 -213L180 -422Q125 -430 88 -472.5Q51 -515 51 -573Q51 -616 71.5 -650Q92 -684 126.5 -704Q161 -724 203 -724Q245 -724 279.5 -703.5Q314 -683 334 -649Q354 -615 354 -573Q354 -511 317 -473L402 -293Q406 -294 409 -294Q412 -294 416 -294Q420 -294 423.5 -294Q427 -294 431 -293L515 -472Q478 -512 478 -573Q478 -615 498.5 -649Q519 -683 553 -703.5Q587 -724 629 -724Q671 -724 705.5 -704Q740 -684 760.5 -650Q781 -616 781 -573Q781 -515 744.5 -472.5Q708 -430 652 -422L549 -212Q559 -194 563 -177Q567 -160 567 -143Q567 -101 547 -66.5Q527 -32 493 -11.5Q459 9 416 9ZM203 -554Q221 -554 221 -573Q221 -581 216 -586Q211 -591 203 -591Q184 -591 184 -573Q184 -554 203 -554ZM629 -554Q648 -554 648 -573Q648 -591 629 -591Q622 -591 616 -586Q610 -581 610 -573Q610 -565 616 -559.5Q622 -554 629 -554ZM416 -124Q435 -124 435 -143Q435 -151 429.5 -156.5Q424 -162 416 -162Q408 -162 402.5 -156.5Q397 -151 397 -143Q397 -124 416 -124Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.26" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 7.25 112.77)" /></mask>
+    <radialGradient id="s1f709-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f709-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f709-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f709-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f709-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f709-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f709-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f709-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f709-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2643 desc-2643">
+  <title id="title-2643">Jupiter (U+2643)</title>
+  <desc id="desc-2643">Sillymoji jupiter: jupiter: an orange jupiter sign with a curled arc sweeping into a long bar crossed by a stem</desc>
+
+  <defs>
+    <mask id="s2643-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 28 36 C 28 10 68 10 68 42 C 68 58 46 70 24 80 L 100 80" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 82 46 L 82 116" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2643-p0-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="45.44" r="85.84" fx="45" fy="19.92"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s2643-p0-bounce" gradientUnits="userSpaceOnUse" cx="63" cy="125.48" r="53.36"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2643-p0-crown" gradientUnits="userSpaceOnUse" cx="48.6" cy="25.72" r="37.12"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s2643-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2643-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2643-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2643-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2643-p0-crown)" /><ellipse cx="45" cy="29.2" rx="15.3" ry="7.58" transform="rotate(-24 45 29.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2643-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2b2b desc-2b2b">
+  <title id="title-2b2b">White small lozenge (U+2B2B)</title>
+  <desc id="desc-2b2b">Sillymoji white small lozenge: white small lozenge: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s2b2b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M158 -182 51 -363 158 -542 265 -363ZM158 -256 221 -363 158 -469 95 -363Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.76" stroke-linejoin="round" transform="matrix(0.28 0 0 0.28 20.11 164.56)" /></mask>
+    <radialGradient id="s2b2b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s2b2b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2b2b-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2b2b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2b2b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b2b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b2b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b2b-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2b2b-blur-11)" /></g>
+  </g>
+</svg>

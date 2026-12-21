@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2bd1 desc-2bd1">
+  <title id="title-2bd1">Uncertainty sign (U+2BD1)</title>
+  <desc id="desc-2bd1">Sillymoji uncertainty sign: uncertainty sign: an orange symbol of doubt</desc>
+
+  <defs>
+    <mask id="s2bd1-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M458 81 35 -342 458 -765 881 -342ZM458 29 829 -342 458 -713 88 -342ZM431 -229V-246Q431 -284 443 -305.5Q455 -327 488 -355Q521 -384 532 -401Q543 -418 543 -441Q543 -503 469 -503Q425 -503 371 -477L352 -520Q409 -550 473 -550Q532 -550 563.5 -521Q595 -492 595 -442Q595 -411 581 -387Q567 -363 533 -335Q499 -307 486 -289Q473 -271 473 -239V-229ZM454 -97Q416 -97 416 -139Q416 -180 454 -180Q492 -180 492 -139Q492 -117 481 -107Q470 -97 454 -97Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16.92" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 9.86 104.43)" /></mask>
+    <radialGradient id="s2bd1-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s2bd1-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2bd1-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s2bd1-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2bd1-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2bd1-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bd1-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2bd1-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2bd1-blur-11)" /></g>
+  </g>
+</svg>

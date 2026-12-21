@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f799 desc-1f799">
+  <title id="title-1f799">Black medium small diamond (U+1F799)</title>
+  <desc id="desc-1f799">Sillymoji black medium small diamond: black medium small diamond: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s1f799-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M314 -100 51 -362 314 -625 576 -362Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.56" stroke-linejoin="round" transform="matrix(0.18 0 0 0.18 6.67 130.29)" /></mask>
+    <radialGradient id="s1f799-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f799-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f799-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f799-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f799-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f799-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f799-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f799-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f799-blur-11)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-10195 desc-10195">
+  <title id="title-10195">Roman siliqua sign (U+10195)</title>
+  <desc id="desc-10195">Sillymoji roman siliqua sign: a satin brown glyph</desc>
+
+  <defs>
+    <mask id="s10195-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M364 -37 298 -90Q339 -136 364.5 -176.5Q390 -217 402 -261Q414 -305 414 -358Q414 -437 386.5 -498Q359 -559 298 -626L364 -679Q505 -528 505 -358Q505 -189 364 -37ZM104 -37 38 -90Q80 -136 105.5 -176.5Q131 -217 142.5 -261Q154 -305 154 -358Q154 -437 127 -498Q100 -559 38 -626L104 -679Q245 -528 245 -358Q245 -189 104 -37Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.47" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 25.09 115.3)" /></mask>
+    <radialGradient id="s10195-p0-base" gradientUnits="userSpaceOnUse" cx="60.58" cy="49.04" r="69.19" fx="50.32" fy="28.47"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s10195-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="113.56" r="43.01"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s10195-p0-crown" gradientUnits="userSpaceOnUse" cx="53.05" cy="33.15" r="29.92"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
+    <filter id="s10195-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s10195-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s10195-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10195-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10195-p0-crown)" /><ellipse cx="50.32" cy="35.95" rx="11.63" ry="6.34" transform="rotate(-24 50.32 35.95)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s10195-blur-11)" /></g>
+  </g>
+</svg>

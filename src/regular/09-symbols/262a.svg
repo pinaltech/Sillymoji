@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-262a desc-262a">
+  <title id="title-262a">Star and crescent (U+262A)</title>
+  <desc id="desc-262a">Sillymoji star and crescent: green badge with a white crescent moon and star</desc>
+
+  <defs>
+    <clipPath id="s262a-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <radialGradient id="s262a-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s262a-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s262a-tile-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="31.66" r="31.36"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <clipPath id="s262a-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s262a-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s262a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s262a-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
+    <linearGradient id="s262a-tile-bevel" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="68.9"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+    <linearGradient id="s262a-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#0D696B" stop-opacity="0" /><stop offset="100%" stop-color="#0D696B" stop-opacity="0.42" /></linearGradient>
+    <mask id="s262a-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 74.71 36.82 C 60.97 27.36 42.34 29.64 31.29 42.13 C 20.24 54.62 20.24 73.38 31.29 85.87 C 42.34 98.36 60.97 100.64 74.71 91.18 C 63.41 93.97 51.57 89.48 44.96 79.91 C 38.35 70.33 38.35 57.67 44.96 48.09 C 51.57 38.52 63.41 34.03 74.71 36.82 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" /><path d="M 90 51 L 93.51 59.16 L 102.36 59.98 L 95.69 65.85 L 97.64 74.52 L 90 69.98 L 82.36 74.52 L 84.31 65.85 L 77.64 59.98 L 86.49 59.16 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" /></mask>
+    <radialGradient id="s262a-pict-base" gradientUnits="userSpaceOnUse" cx="57.32" cy="51.96" r="62.62" fx="44.63" fy="35.39"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s262a-pict-bounce" gradientUnits="userSpaceOnUse" cx="61.55" cy="103.9" r="38.93"><stop offset="0%" stop-color="#95F1E3" stop-opacity="0.70" /><stop offset="50%" stop-color="#95F1E3" stop-opacity="0.30" /><stop offset="100%" stop-color="#95F1E3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s262a-pict-crown" gradientUnits="userSpaceOnUse" cx="48.01" cy="39.16" r="27.08"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-tile">
+    <g clip-path="url(#s262a-clip-guard)"><g transform="translate(1 2)" filter="url(#s262a-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#0D696B" stroke="#0D696B" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s262a-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262a-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262a-tile-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262a-tile-crown)" /><ellipse cx="44.4" cy="34.6" rx="16.66" ry="6.59" transform="rotate(-24 44.4 34.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s262a-blur-11)" /></g>
+  </g>
+  <g id="layer-tile-bevel">
+    <g clip-path="url(#s262a-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 38 C 17 26.52 26.02 17.5 37.5 17.5 L 90.5 17.5 C 101.98 17.5 111 26.52 111 38 L 111 95 C 111 106.48 101.98 115.5 90.5 115.5 L 37.5 115.5 C 26.02 115.5 17 106.48 17 95 Z" fill-rule="evenodd" fill="url(#s262a-tile-bevel)" /><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s262a-tile-lip)" /></g>
+  </g>
+  <g id="layer-pict">
+    <g clip-path="url(#s262a-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s262a-blur-16)" opacity="0.4"><path d="M 74.71 36.82 C 60.97 27.36 42.34 29.64 31.29 42.13 C 20.24 54.62 20.24 73.38 31.29 85.87 C 42.34 98.36 60.97 100.64 74.71 91.18 C 63.41 93.97 51.57 89.48 44.96 79.91 C 38.35 70.33 38.35 57.67 44.96 48.09 C 51.57 38.52 63.41 34.03 74.71 36.82 Z" fill="#0D696B" stroke="#0D696B" stroke-width="2.6" stroke-linejoin="round" /><path d="M 90 51 L 93.51 59.16 L 102.36 59.98 L 95.69 65.85 L 97.64 74.52 L 90 69.98 L 82.36 74.52 L 84.31 65.85 L 77.64 59.98 L 86.49 59.16 Z" fill="#0D696B" stroke="#0D696B" stroke-width="3.6" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s262a-pict-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262a-pict-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262a-pict-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262a-pict-crown)" /></g>
+  </g>
+</svg>

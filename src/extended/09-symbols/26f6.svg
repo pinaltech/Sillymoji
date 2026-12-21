@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26f6 desc-26f6">
+  <title id="title-26f6">Square four corners (U+26F6)</title>
+  <desc id="desc-26f6">Sillymoji square four corners: square four corners: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s26f6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M675 -444V-611Q675 -621 673 -624Q671 -627 664 -627H495V-755H663Q717 -755 747.5 -744.5Q778 -734 790.5 -704.5Q803 -675 803 -618V-444ZM53 -444V-618Q53 -675 65.5 -704.5Q78 -734 108.5 -744.5Q139 -755 192 -755H361V-627H192Q185 -627 183 -624Q181 -621 181 -611V-444ZM192 0Q139 0 108.5 -10.5Q78 -21 65.5 -51Q53 -81 53 -138V-312H181V-145Q181 -128 192 -128H361V0ZM495 0V-128H664Q675 -128 675 -145V-312H803V-138Q803 -81 790.5 -51Q778 -21 747.5 -10.5Q717 0 663 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.06" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.31 114)" /></mask>
+    <radialGradient id="s26f6-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s26f6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s26f6-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s26f6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s26f6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26f6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26f6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26f6-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26f6-blur-11)" /></g>
+  </g>
+</svg>

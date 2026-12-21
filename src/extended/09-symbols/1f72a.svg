@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f72a desc-1f72a">
+  <title id="title-1f72a">Alchemical symbol for lead ore (U+1F72A)</title>
+  <desc id="desc-1f72a">Sillymoji alchemical symbol for lead ore: alchemical symbol for lead ore: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f72a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M35 0Q141 -53 224 -101Q307 -149 355 -200.5Q403 -252 403 -313Q403 -337 391 -349.5Q379 -362 359 -362Q314 -362 285 -269H142V-546H45V-664H142V-713H294V-664H438Q454 -695 483 -712.5Q512 -730 549 -730Q585 -730 613.5 -713.5Q642 -697 658.5 -668.5Q675 -640 675 -604Q675 -569 658.5 -540.5Q642 -512 613.5 -495.5Q585 -479 549 -479Q514 -479 484.5 -497.5Q455 -516 439 -546H294V-441Q332 -501 406 -501Q472 -501 510.5 -450.5Q549 -400 549 -313Q549 -228 487 -148Q425 -68 294 0ZM549 -583Q558 -583 565 -589Q572 -595 572 -604Q572 -614 565 -620Q558 -626 549 -626Q528 -626 528 -604Q528 -595 534 -589Q540 -583 549 -583Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.22" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 15.37 114)" /></mask>
+    <radialGradient id="s1f72a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f72a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f72a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f72a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f72a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f72a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f72a-blur-11)" /></g>
+  </g>
+</svg>

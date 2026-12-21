@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f759 desc-1f759">
+  <title id="title-1f759">Alchemical symbol for brick (U+1F759)</title>
+  <desc id="desc-1f759">Sillymoji alchemical symbol for brick: alchemical symbol for brick: a satin brick glyph</desc>
+
+  <defs>
+    <mask id="s1f759-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -67V-595H984V-67ZM158 -175H181L332 -487H240L158 -318ZM158 -436 182 -487H158ZM238 -175H331L482 -487H390ZM388 -175H481L632 -487H540ZM538 -175H631L782 -487H690ZM688 -175H781L876 -371V-487H840ZM838 -175H876V-254Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.21" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 8.65 99.44)" /></mask>
+    <radialGradient id="s1f759-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#E8693F" /><stop offset="58%" stop-color="#D35036" /><stop offset="86%" stop-color="#C13B2E" /><stop offset="100%" stop-color="#88242E" /></radialGradient>
+    <radialGradient id="s1f759-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f759-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <filter id="s1f759-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f759-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f759-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f759-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f759-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f759-blur-11)" /></g>
+  </g>
+</svg>

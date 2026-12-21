@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23e6 desc-23e6">
+  <title id="title-23e6">Ac current (U+23E6)</title>
+  <desc id="desc-23e6">Sillymoji ac current: ac current: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s23e6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M674 18Q604 18 555 -21.5Q506 -61 465 -151H51V-272H123L98 -291Q144 -351 182 -384Q220 -417 255 -429.5Q290 -442 324 -442Q399 -442 450.5 -401.5Q502 -361 545 -272H974V-151H906L930 -130Q854 -51 794 -16.5Q734 18 674 18ZM212 -272H416Q376 -344 319 -344Q297 -344 275.5 -331.5Q254 -319 236 -299ZM674 -81Q706 -81 738.5 -99Q771 -117 811 -151H594Q614 -114 632.5 -97.5Q651 -81 674 -81Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.46" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 10.7 86.05)" /></mask>
+    <radialGradient id="s23e6-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s23e6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23e6-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s23e6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s23e6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23e6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23e6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23e6-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23e6-blur-11)" /></g>
+  </g>
+</svg>

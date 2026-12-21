@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2669 desc-2669">
+  <title id="title-2669">Quarter note (U+2669)</title>
+  <desc id="desc-2669">Sillymoji quarter note: quarter note: a satin purple glyph</desc>
+
+  <defs>
+    <mask id="s2669-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M118 0Q69 0 43.5 -24.5Q18 -49 18 -87Q18 -121 36 -148Q54 -175 83 -191Q112 -207 143 -207Q155 -207 167 -204.5Q179 -202 188 -196V-649H292V-190Q292 -128 266.5 -85.5Q241 -43 201 -21.5Q161 0 118 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.79" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 40.12 114)" /></mask>
+    <radialGradient id="s2669-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s2669-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2669-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2669-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2669-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2669-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2669-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2669-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2669-blur-11)" /></g>
+  </g>
+</svg>

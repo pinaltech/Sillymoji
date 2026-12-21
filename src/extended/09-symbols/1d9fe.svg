@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d9fe desc-1d9fe">
+  <title id="title-1d9fe">Signwriting dynamic gradual (U+1D9FE)</title>
+  <desc id="desc-1d9fe">Sillymoji signwriting dynamic gradual: signwriting dynamic gradual: a satin plum glyph on a tablet</desc>
+
+  <defs>
+    <clipPath id="s1d9fe-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1d9fe-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1d9fe-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d9fe-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1d9fe-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M372 -320H329Q338 -360 362.5 -391Q387 -422 422.5 -440Q458 -458 500 -458Q542 -458 577.5 -440Q613 -422 638 -391Q663 -360 671 -320H628Q616 -362 581 -389Q546 -416 500 -416Q454 -416 419 -389Q384 -362 372 -320ZM329 -280H372Q384 -238 419 -211Q454 -184 500 -184Q546 -184 581 -211Q616 -238 628 -280H671Q663 -241 638 -209.5Q613 -178 577.5 -160Q542 -142 500 -142Q458 -142 422.5 -160Q387 -178 362.5 -209.5Q338 -241 329 -280Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" transform="matrix(0.24 0 0 0.24 -55.88 135.93)" /></mask>
+    <radialGradient id="s1d9fe-p1-base" gradientUnits="userSpaceOnUse" cx="59.87" cy="51.78" r="61.12" fx="47.48" fy="34.98"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
+    <radialGradient id="s1d9fe-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.47" r="38"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1d9fe-p1-crown" gradientUnits="userSpaceOnUse" cx="50.78" cy="38.8" r="26.43"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
+    <filter id="s1d9fe-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1d9fe-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1d9fe-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d9fe-p1-crown)" /><ellipse cx="47.48" cy="41.09" rx="14.04" ry="5.4" transform="rotate(-24 47.48 41.09)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d9fe-blur-11)" /></g>
+  </g>
+</svg>

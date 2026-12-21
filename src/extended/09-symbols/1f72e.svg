@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f72e desc-1f72e">
+  <title id="title-1f72e">Alchemical symbol for sublimate of salt of antimony (U+1F72E)</title>
+  <desc id="desc-1f72e">Sillymoji alchemical symbol for sublimate of salt of antimony: alchemical symbol for sublimate of salt of antimony: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f72e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M230 9Q176 9 131 -18Q86 -45 59.5 -89.5Q33 -134 33 -188Q33 -250 67.5 -299.5Q102 -349 159 -371V-379H58V-483H154V-535L89 -489L31 -576L139 -652L31 -728L89 -814L169 -758V-818H290V-758L370 -814L428 -728L320 -652L428 -576L370 -489L306 -534V-483H402V-379H301V-371Q357 -349 392 -298Q427 -247 427 -188Q427 -134 400.5 -89.5Q374 -45 329 -18Q284 9 230 9ZM193 -240H266Q251 -251 230 -251Q210 -251 193 -240ZM230 -124Q251 -124 266 -135H193Q208 -124 230 -124Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.58" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 36.25 112.91)" /></mask>
+    <radialGradient id="s1f72e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f72e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f72e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f72e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f72e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f72e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f72e-blur-11)" /></g>
+  </g>
+</svg>

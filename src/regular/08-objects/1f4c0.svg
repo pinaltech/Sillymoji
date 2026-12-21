@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4c0 desc-1f4c0">
+  <title id="title-1f4c0">Dvd (U+1F4C0)</title>
+  <desc id="desc-1f4c0">Sillymoji dvd: DVD: a gold-tinted disc with a clear centre hole, a hub ring and a shimmering rainbow band</desc>
+
+  <defs>
+    <mask id="s1f4c0-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 10 C 93.82 10 118 34.18 118 64 C 118 93.82 93.82 118 64 118 C 34.18 118 10 93.82 10 64 C 10 34.18 34.18 10 64 10 Z M 64 54 C 69.52 54 74 58.48 74 64 C 74 69.52 69.52 74 64 74 C 58.48 74 54 69.52 54 64 C 54 58.48 58.48 54 64 54 Z" fill-rule="evenodd" fill="#FFFFFF" /></mask>
+    <radialGradient id="s1f4c0-p0-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="46.72" r="79.92" fx="42.4" fy="22.96"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f4c0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4c0-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f4c0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s1f4c0-ic2"><path d="M 64 11 C 93.27 11 117 34.73 117 64 C 117 93.27 93.27 117 64 117 C 34.73 117 11 93.27 11 64 C 11 34.73 34.73 11 64 11 Z" /></clipPath>
+    <clipPath id="s1f4c0-ic3"><path d="M 64 11 C 93.27 11 117 34.73 117 64 C 117 93.27 93.27 117 64 117 C 34.73 117 11 93.27 11 64 C 11 34.73 34.73 11 64 11 Z" /></clipPath>
+    <filter id="s1f4c0-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f4c0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-crown)" /><ellipse cx="42.4" cy="31.6" rx="18.36" ry="7.14" transform="rotate(-24 42.4 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4c0-blur-11)" /></g>
+  </g>
+  <g id="layer-i2">
+    <g clip-path="url(#s1f4c0-ic2)"><path d="M 64 64 L 81.79 15.14 C 96.23 20.39 107.61 31.77 112.86 46.21 Z" fill="#DE6BFF" opacity="0.4" /></g>
+  </g>
+  <g id="layer-i3">
+    <g clip-path="url(#s1f4c0-ic3)"><path d="M 64 64 L 46.21 112.86 C 31.77 107.61 20.39 96.23 15.14 81.79 Z" fill="#5CEAD4" opacity="0.4" /></g>
+  </g>
+  <g id="layer-i4">
+    <circle cx="64" cy="64" r="20" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+  </g>
+  <g id="layer-hl5">
+    <g filter="url(#s1f4c0-blur-09)" opacity="0.7"><path d="M 20.77 48.27 C 25.42 35.49 35.49 25.42 48.27 20.77" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-23c1 desc-23c1">
+  <title id="title-23c1">Dentistry symbol light down and horizontal with circle (U+23C1)</title>
+  <desc id="desc-23c1">Sillymoji dentistry symbol light down and horizontal with circle: dentistry symbol light down and horizontal with circle: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s23c1-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M282 0V-63Q226 -78 181.5 -115Q137 -152 111.5 -204.5Q86 -257 86 -318Q86 -379 111.5 -431Q137 -483 181.5 -520Q226 -557 282 -572V-580H-10V-714H709V-580H417V-572Q473 -557 517 -520Q561 -483 586.5 -431Q612 -379 612 -318Q612 -257 586.5 -204.5Q561 -152 517 -115Q473 -78 417 -63V0ZM282 -210V-425Q255 -408 238.5 -380Q222 -352 222 -318Q222 -284 238.5 -255.5Q255 -227 282 -210ZM417 -210Q443 -227 459.5 -255.5Q476 -284 476 -318Q476 -351 459.5 -379.5Q443 -408 417 -425Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.49" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 17.34 111.67)" /></mask>
+    <radialGradient id="s23c1-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s23c1-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s23c1-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s23c1-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s23c1-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23c1-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c1-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23c1-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s23c1-blur-11)" /></g>
+  </g>
+</svg>

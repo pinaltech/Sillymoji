@@ -1,0 +1,23 @@
+# Dependencies & environments
+node_modules/
+.venv/
+
+# Build & QA outputs
+dist/
+.build/
+.svg-loop/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Transient flag tracing downloads (re-fetch with `bun run fetch:subdivisions`)
+scripts/flags/commons_src/
+
+# Local non-Unicode fun experiments
+fun/
+
+# OS & misc
+.DS_Store
+*.log
+.env

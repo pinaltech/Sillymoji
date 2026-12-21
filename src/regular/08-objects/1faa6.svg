@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1faa6 desc-1faa6">
+  <title id="title-1faa6">Headstone (U+1FAA6)</title>
+  <desc id="desc-1faa6">Sillymoji headstone: headstone: a grey-violet rounded gravestone with a carved cross, a few cracks and tufts of green grass at its base</desc>
+
+  <defs>
+    <clipPath id="s1faa6-p0-mask"><path d="M 64 109 C 93.82 109 118 112.13 118 116 C 118 119.87 93.82 123 64 123 C 34.18 123 10 119.87 10 116 C 10 112.13 34.18 109 64 109 Z" /></clipPath>
+    <radialGradient id="s1faa6-p0-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="113.76" r="79.92" fx="42.4" fy="110.68"><stop offset="0%" stop-color="#C8FA75" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
+    <radialGradient id="s1faa6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.42" r="49.68"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1faa6-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="111.38" r="34.56"><stop offset="0%" stop-color="#E6FDC1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C8FA75" stop-opacity="0" /></radialGradient>
+    <filter id="s1faa6-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s1faa6-p1-mask"><path d="M 28 116 V 44 C 28 10 100 10 100 44 V 116 Z" /></clipPath>
+    <radialGradient id="s1faa6-p1-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="47.36" r="76.96" fx="49.6" fy="24.48"><stop offset="0%" stop-color="#C4BDE0" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
+    <radialGradient id="s1faa6-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1faa6-p1-crown" gradientUnits="userSpaceOnUse" cx="52.48" cy="29.68" r="33.28"><stop offset="0%" stop-color="#E4E1F1" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4BDE0" stop-opacity="0" /></radialGradient>
+    <filter id="s1faa6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s1faa6-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 109 C 93.82 109 118 112.13 118 116 C 118 119.87 93.82 123 64 123 C 34.18 123 10 119.87 10 116 C 10 112.13 34.18 109 64 109 Z" fill="#FFFFFF" /><path d="M 28 116 V 44 C 28 10 100 10 100 44 V 116 Z" fill="#FFFFFF" /></mask>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1faa6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p0-crown)" /></g>
+  </g>
+  <g id="layer-cs3">
+    <g mask="url(#s1faa6-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1faa6-blur-16)" opacity="0.22"><path d="M 28 116 V 44 C 28 10 100 10 100 44 V 116 Z" fill="#3C3258" stroke="#3C3258" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s1faa6-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faa6-p1-crown)" /><ellipse cx="49.6" cy="32.8" rx="12.24" ry="6.92" transform="rotate(-24 49.6 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1faa6-blur-11)" /></g>
+  </g>
+  <g id="layer-i4">
+    <path d="M 61 30 C 61 28.88 61.88 28 63 28 L 65 28 C 66.12 28 67 28.88 67 30 L 67 62 C 67 63.12 66.12 64 65 64 L 63 64 C 61.88 64 61 63.12 61 62 Z" fill="#3C3258" opacity="0.55" /><path d="M 50 40 C 50 38.88 50.88 38 52 38 L 76 38 C 77.12 38 78 38.88 78 40 L 78 42 C 78 43.12 77.12 44 76 44 L 52 44 C 50.88 44 50 43.12 50 42 Z" fill="#3C3258" opacity="0.55" />
+  </g>
+  <g id="layer-i5">
+    <path d="M 28 74 L 40 80 L 35 88 L 43 94 M 100 56 L 88 64 L 92 72" fill="none" stroke="#3C3258" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+  </g>
+  <g id="layer-i6">
+    <path d="M 18 118 Q 15.2 109.6 11 104" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i7">
+    <path d="M 25 118 Q 23.4 108.4 21 102" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i8">
+    <path d="M 33 118 Q 32.6 110.8 32 106" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i9">
+    <path d="M 95 118 Q 95.4 110.8 96 106" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i10">
+    <path d="M 103 118 Q 104.6 108.4 107 102" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i11">
+    <path d="M 110 118 Q 112.8 109.6 117 104" fill="none" stroke="#3BD466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

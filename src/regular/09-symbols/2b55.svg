@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2b55 desc-2b55">
+  <title id="title-2b55">Hollow red circle (U+2B55)</title>
+  <desc id="desc-2b55">Sillymoji hollow red circle: glossy hollow red ring</desc>
+
+  <defs>
+    <mask id="s2b55-ring-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="47" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2b55-ring-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s2b55-ring-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2b55-ring-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s2b55-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <filter id="s2b55-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2b55-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-ring">
+    <g clip-path="url(#s2b55-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2b55-blur-16)" opacity="0.28"><circle cx="64" cy="64" r="47" fill="none" stroke="#9C1143" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s2b55-ring-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2b55-ring-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b55-ring-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2b55-ring-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2b55-blur-11)" /></g>
+  </g>
+</svg>

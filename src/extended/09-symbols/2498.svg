@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2498 desc-2498">
+  <title id="title-2498">Number seventeen full stop (U+2498)</title>
+  <desc id="desc-2498">Sillymoji number seventeen full stop: number seventeen full stop: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s2498-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M472 -134 625 -481H432V-580H754V-509L597 -134ZM255 -133V-354Q255 -360 255 -376.5Q255 -393 255.5 -413Q256 -433 256 -449Q248 -440 241.5 -432.5Q235 -425 228 -419Q216 -409 203.5 -399Q191 -389 178 -378L115 -455L269 -580H376V-133ZM791 -125Q763 -125 744 -139Q725 -153 725 -184Q725 -216 744 -229Q763 -242 791 -242Q816 -242 834.5 -229Q853 -216 853 -184Q853 -153 834.5 -139Q816 -125 791 -125Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.86" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 -1.58 111.76)" /></mask>
+    <radialGradient id="s2498-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s2498-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2498-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2498-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2498-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2498-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2498-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2498-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2498-blur-11)" /></g>
+  </g>
+</svg>

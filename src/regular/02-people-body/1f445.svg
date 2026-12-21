@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f445 desc-1f445">
+  <title id="title-1f445">Tongue (U+1F445) — Sillymoji v1.0</title>
+  <desc id="desc-1f445">Lineless Sillymoji tongue emoji: a rosy tongue with a centre groove, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+
+  <defs>
+    <radialGradient id="s1f445-fill-tongue" gradientUnits="userSpaceOnUse" cx="67.4" cy="60" r="88.4" fx="49.04" fy="18.4">
+      <stop offset="0%" stop-color="#FF8DA8" />
+      <stop offset="50%" stop-color="#FF5480" />
+      <stop offset="100%" stop-color="#D1285C" />
+    </radialGradient>
+    <clipPath id="s1f445-clip-tongue">
+      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+    </clipPath>
+    <radialGradient id="s1f445-bnc-tongue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 114.08) scale(44.88 31.2)">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8DA8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8DA8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f445-crn-tongue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(53.12 26.72) scale(28.56 22.88)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="s1f445-clip-tongue-groove">
+      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+    </clipPath>
+    <filter id="s1f445-blur-0_7" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.7" />
+    </filter>
+    <clipPath id="s1f445-clip-tongue-lip">
+      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+    </clipPath>
+    <filter id="s1f445-blur-0_5" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.5" />
+    </filter>
+  </defs>
+
+  <g id="layer-body-part">
+    <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" fill="url(#s1f445-fill-tongue)" fill-opacity="1" />
+    <g clip-path="url(#s1f445-clip-tongue)"><rect x="28" y="80.8" width="72" height="37.36" fill="url(#s1f445-bnc-tongue)" /><rect x="30" y="8" width="68" height="62.4" fill="url(#s1f445-crn-tongue)" /></g>
+    <g clip-path="url(#s1f445-clip-tongue-groove)"><g fill="none" stroke="#D1285C" stroke-opacity="0.62" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f445-blur-0_7)"><path d="M 64 22 C 64 28.33 64.17 49.33 64 60 C 63.83 70.67 63.17 81.67 63 86" /></g></g>
+    <g clip-path="url(#s1f445-clip-tongue-lip)"><g fill="none" stroke="#FFD0DC" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f445-blur-0_5)"><path d="M 66 24 C 66 30 66.17 50 66 60 C 65.83 70 65.17 80 65 84" /></g></g>
+  </g>
+</svg>

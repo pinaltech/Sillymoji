@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f720 desc-1f720">
+  <title id="title-1f720">Alchemical symbol for copper ore (U+1F720)</title>
+  <desc id="desc-1f720">Sillymoji alchemical symbol for copper ore: alchemical symbol for copper ore: a satin orange glyph</desc>
+
+  <defs>
+    <mask id="s1f720-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M186 0V-114H89V-232H186V-271Q142 -286 107.5 -318Q73 -350 54 -393Q35 -436 35 -485Q35 -549 65.5 -600Q96 -651 147.5 -681.5Q199 -712 262 -712Q326 -712 377 -681.5Q428 -651 458.5 -600Q489 -549 489 -485Q489 -409 447 -351.5Q405 -294 338 -271V-232H377Q393 -261 422 -279.5Q451 -298 488 -298Q524 -298 552.5 -281.5Q581 -265 597.5 -236.5Q614 -208 614 -173Q614 -138 597.5 -109.5Q581 -81 552.5 -64.5Q524 -48 488 -48Q451 -48 422 -66Q393 -84 377 -114H338V0ZM262 -393Q300 -393 327 -420Q354 -447 354 -485Q354 -523 327 -550Q300 -577 262 -577Q224 -577 197 -550Q170 -523 170 -485Q170 -447 197 -420Q224 -393 262 -393ZM488 -158Q504 -158 504 -173Q504 -188 488 -188Q482 -188 477.5 -183.5Q473 -179 473 -173Q473 -167 477.5 -162.5Q482 -158 488 -158Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.97" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 18.42 114)" /></mask>
+    <radialGradient id="s1f720-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f720-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f720-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s1f720-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f720-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f720-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f720-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f720-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f720-blur-11)" /></g>
+  </g>
+</svg>

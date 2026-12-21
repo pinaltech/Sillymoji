@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f1aa desc-1f1aa">
+  <title id="title-1f1aa">Squared shv (U+1F1AA)</title>
+  <desc id="desc-1f1aa">Sillymoji squared shv: squared shv: a satin teal glyph</desc>
+
+  <defs>
+    <mask id="s1f1aa-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M100 43V-757H900V43ZM210 -67H790V-647H210ZM318 -171Q287 -171 255 -192V-247Q274 -235 288 -227Q302 -219 318 -219Q335 -219 342 -231.5Q349 -244 349 -273Q349 -315 317 -336Q283 -359 270 -384Q257 -409 257 -452Q257 -497 278 -522.5Q299 -548 336 -548Q369 -548 396 -526L383 -480Q366 -494 357 -498Q348 -502 336 -502Q309 -502 309 -452Q309 -421 317 -408.5Q325 -396 350 -378Q377 -359 388 -335.5Q399 -312 399 -276Q399 -226 378.5 -198.5Q358 -171 318 -171ZM635 -178 584 -542H640L663 -313Q664 -306 664 -298Q665 -307 666 -313L699 -542H755L689 -178ZM421 -178V-542H474V-394H510V-542H563V-178H510V-346H474V-178Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.6" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 1.5 108.62)" /></mask>
+    <radialGradient id="s1f1aa-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f1aa-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f1aa-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f1aa-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f1aa-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f1aa-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1aa-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f1aa-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f1aa-blur-11)" /></g>
+  </g>
+</svg>

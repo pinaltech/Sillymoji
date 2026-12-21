@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-335a desc-335a">
+  <title id="title-335a">Ideographic telegraph symbol for hour two (U+335A)</title>
+  <desc id="desc-335a">Sillymoji ideographic telegraph symbol for hour two: ideographic telegraph symbol for hour two: a pearl character group on a glossy orange rounded square</desc>
+
+  <defs>
+    <clipPath id="s335a-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s335a-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s335a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s335a-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.55" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
+    <filter id="s335a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s335a-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M40 -121V-20H458V-156H332C298 -156 272 -152 234 -148C332 -269 443 -406 443 -538C443 -677 375 -764 234 -764C149 -764 83 -712 23 -635L112 -550C137 -588 178 -630 221 -630C280 -630 304 -597 304 -528C304 -404 146 -232 40 -121ZM629 -186 535 -201C525 -142 504 -70 477 -28L565 29C596 -26 619 -116 629 -186ZM910 -209 823 -168C849 -107 877 -25 887 25L979 -23C968 -71 938 -149 910 -209ZM804 -195 724 -169C742 -110 758 -34 762 13L847 -19C842 -64 823 -138 804 -195ZM714 -187 631 -175C639 -114 643 -34 641 14L730 -3C731 -48 724 -126 714 -187ZM646 -348V-424H797V-348ZM781 -782H660V-544H532V-227H918V-544H781V-594H944V-714H781Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.66" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 19.98 97.08)" /></mask>
+    <linearGradient id="s335a-p1-base" gradientUnits="userSpaceOnUse" x1="22" y1="22" x2="106" y2="106"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s335a-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s335a-p1-crown" gradientUnits="userSpaceOnUse" cx="50.56" cy="36.28" r="26.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s335a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s335a-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s335a-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s335a-p1-crown)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2620 desc-2620">
+  <title id="title-2620">Skull and Crossbones (U+2620)</title>
+  <desc id="desc-2620">Sillymoji skull and crossbones: a plump pearl-white skull with deep plum eye sockets and jaw seams resting over two crossed lineless pearl-white bones, all separated by cool periwinkle-lavender hems.</desc>
+
+  <defs>
+    <filter id="s2620-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2620-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s2620-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s2620-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
+    <radialGradient id="s2620-bone-a-base" gradientUnits="userSpaceOnUse" cx="58.82" cy="58.11" r="62.14" fx="48.45" fy="41.14">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="26%" stop-color="#F6F4FF" />
+      <stop offset="56%" stop-color="#DDE0F2" />
+      <stop offset="86%" stop-color="#B5BFE0" />
+      <stop offset="100%" stop-color="#98A4D2" />
+    </radialGradient>
+    <radialGradient id="s2620-bone-a-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.74" r="35.98">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-bone-a-crown" gradientUnits="userSpaceOnUse" cx="57.09" cy="41.14" r="27.8">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <mask id="s2620-clip-bone-a" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(40.1 64 72)" /><circle cx="30.38" cy="34.8" r="6.4" /><circle cx="21.62" cy="45.2" r="6.4" /><circle cx="106.38" cy="98.8" r="6.4" /><circle cx="97.62" cy="109.2" r="6.4" /></g></mask>
+    <radialGradient id="s2620-bone-b-base" gradientUnits="userSpaceOnUse" cx="58.82" cy="58.11" r="62.14" fx="48.45" fy="41.14">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="26%" stop-color="#F6F4FF" />
+      <stop offset="56%" stop-color="#DDE0F2" />
+      <stop offset="86%" stop-color="#B5BFE0" />
+      <stop offset="100%" stop-color="#98A4D2" />
+    </radialGradient>
+    <radialGradient id="s2620-bone-b-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.74" r="35.98">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-bone-b-crown" gradientUnits="userSpaceOnUse" cx="57.09" cy="41.14" r="27.8">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <mask id="s2620-clip-bone-b" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(139.9 64 72)" /><circle cx="106.38" cy="45.2" r="6.4" /><circle cx="97.62" cy="34.8" r="6.4" /><circle cx="30.38" cy="109.2" r="6.4" /><circle cx="21.62" cy="98.8" r="6.4" /></g></mask>
+    <clipPath id="s2620-sk-clip-skull">
+      <path d="M 64 9 C 92 9 113 27 113 54 C 113 70 105 80 94 85 L 94 100 C 94 110 88 117 78 117 L 50 117 C 40 117 34 110 34 100 L 34 85 C 23 80 15 70 15 54 C 15 27 36 9 64 9 Z" />
+    </clipPath>
+    <clipPath id="s2620-sk-clip-eye-l">
+      <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" />
+    </clipPath>
+    <clipPath id="s2620-sk-clip-eye-r">
+      <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" />
+    </clipPath>
+    <clipPath id="s2620-sk-clip-jaw">
+      <path d="M 34 96 L 94 96 L 94 100 C 94 110 88 117 78 117 L 50 117 C 40 117 34 110 34 100 Z" />
+    </clipPath>
+    <filter id="s2620-sk-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+    <filter id="s2620-sk-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="3.2" />
+    </filter>
+    <radialGradient id="s2620-sk-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="24%" stop-color="#FAF9FF" />
+      <stop offset="52%" stop-color="#E9EBF6" />
+      <stop offset="86%" stop-color="#C5CCE6" />
+      <stop offset="100%" stop-color="#A7B2DB" />
+    </radialGradient>
+    <radialGradient id="s2620-sk-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+      <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
+      <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-sk-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-sk-cheek" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(26 84) scale(14 10)">
+      <stop offset="0%" stop-color="#FFC9DA" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFC9DA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="s2620-sk-socket" x1="46%" y1="0%" x2="54%" y2="100%">
+      <stop offset="0%" stop-color="#26111F" />
+      <stop offset="46%" stop-color="#36182B" />
+      <stop offset="82%" stop-color="#582344" />
+      <stop offset="100%" stop-color="#873865" />
+    </linearGradient>
+    <radialGradient id="s2620-sk-caustic-l" gradientUnits="userSpaceOnUse" cx="44" cy="70" r="10">
+      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-sk-caustic-r" gradientUnits="userSpaceOnUse" cx="84" cy="70" r="10">
+      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s2620-sk-vignette" gradientUnits="userSpaceOnUse" cx="64" cy="60" r="46">
+      <stop offset="0%" stop-color="#1D0B17" stop-opacity="0" />
+      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.3" />
+    </radialGradient>
+  </defs>
+
+  <g id="layer-bones">
+    <g transform="translate(1.2 1.8)" fill="#7E88B5" fill-opacity="0.28" filter="url(#s2620-blur-shadow)"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(40.1 64 72)" /><circle cx="30.38" cy="34.8" r="6.4" /><circle cx="21.62" cy="45.2" r="6.4" /><circle cx="106.38" cy="98.8" r="6.4" /><circle cx="97.62" cy="109.2" r="6.4" /></g>
+    <g fill="url(#s2620-bone-a-base)"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(40.1 64 72)" /><circle cx="30.38" cy="34.8" r="6.4" /><circle cx="21.62" cy="45.2" r="6.4" /><circle cx="106.38" cy="98.8" r="6.4" /><circle cx="97.62" cy="109.2" r="6.4" /></g>
+    <g mask="url(#s2620-clip-bone-a)">
+      <ellipse cx="64" cy="115.97" rx="43.2" ry="30.86" fill="url(#s2620-bone-a-bounce)" />
+      <ellipse cx="57.09" cy="41.14" rx="29.37" ry="13.89" transform="rotate(-10 57.09 41.14)" fill="url(#s2620-bone-a-crown)" />
+    </g>
+    <g transform="translate(1.2 1.8)" fill="#7E88B5" fill-opacity="0.28" filter="url(#s2620-blur-shadow)"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(139.9 64 72)" /><circle cx="106.38" cy="45.2" r="6.4" /><circle cx="97.62" cy="34.8" r="6.4" /><circle cx="30.38" cy="109.2" r="6.4" /><circle cx="21.62" cy="98.8" r="6.4" /></g>
+    <g fill="url(#s2620-bone-b-base)"><rect x="14.32" y="64.4" width="99.36" height="15.2" rx="7.6" transform="rotate(139.9 64 72)" /><circle cx="106.38" cy="45.2" r="6.4" /><circle cx="97.62" cy="34.8" r="6.4" /><circle cx="30.38" cy="109.2" r="6.4" /><circle cx="21.62" cy="98.8" r="6.4" /></g>
+    <g mask="url(#s2620-clip-bone-b)">
+      <ellipse cx="64" cy="115.97" rx="43.2" ry="30.86" fill="url(#s2620-bone-b-bounce)" />
+      <ellipse cx="57.09" cy="41.14" rx="29.37" ry="13.89" transform="rotate(-10 57.09 41.14)" fill="url(#s2620-bone-b-crown)" />
+    </g>
+  </g>
+
+  <g id="layer-skull-wrap" transform="translate(19 4) scale(0.70)">
+<g id="layer-skull">
+    <path d="M 64 9 C 92 9 113 27 113 54 C 113 70 105 80 94 85 L 94 100 C 94 110 88 117 78 117 L 50 117 C 40 117 34 110 34 100 L 34 85 C 23 80 15 70 15 54 C 15 27 36 9 64 9 Z" fill="url(#s2620-sk-base)" />
+    <g clip-path="url(#s2620-sk-clip-skull)">
+      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s2620-sk-bounce)" />
+      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s2620-sk-crown)" />
+      <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#s2620-sk-cheek)" />
+      <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#s2620-sk-cheek)" />
+
+      <!-- cool contact shadow cushioning the sockets and nose -->
+      <g fill="#7E88B5" fill-opacity="0.26" filter="url(#s2620-sk-blur-shadow)">
+        <ellipse cx="45.2" cy="62" rx="14" ry="15.5" transform="rotate(8 45.2 62)" />
+        <ellipse cx="82.8" cy="62" rx="14" ry="15.5" transform="rotate(-8 82.8 62)" />
+        <path d="M 65 78 C 62 78 57 88 59 92 C 60 94 63 93 65 91 C 67 93 70 94 71 92 C 73 88 68 78 65 78 Z" />
+      </g>
+
+      <!-- eye sockets: deep plum lens with berry caustic -->
+      <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" fill="url(#s2620-sk-socket)" />
+      <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" fill="url(#s2620-sk-socket)" />
+      <g clip-path="url(#s2620-sk-clip-eye-l)">
+        <ellipse cx="44" cy="70" rx="11" ry="7" fill="url(#s2620-sk-caustic-l)" />
+        <rect x="28" y="44" width="34" height="34" fill="url(#s2620-sk-vignette)" />
+      </g>
+      <g clip-path="url(#s2620-sk-clip-eye-r)">
+        <ellipse cx="84" cy="70" rx="11" ry="7" fill="url(#s2620-sk-caustic-r)" />
+        <rect x="66" y="44" width="34" height="34" fill="url(#s2620-sk-vignette)" />
+      </g>
+
+      <!-- nose cavity -->
+      <path d="M 64 77 C 61 77 56 87 58 91 C 59 93 62 92 64 90 C 66 92 69 93 70 91 C 72 87 67 77 64 77 Z" fill="#3B1A2E" />
+      <path d="M 64 78.5 C 62.5 80 61 82.5 60.6 85" fill="none" stroke="#8C5978" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
+
+      <!-- jaw: soft under-lip shade and tooth seams -->
+      <g clip-path="url(#s2620-sk-clip-jaw)">
+        <rect x="34" y="97" width="60" height="3" fill="#7E88B5" fill-opacity="0.22" filter="url(#s2620-sk-blur-shadow)" />
+      </g>
+      <g stroke="#3B1A2E" stroke-opacity="0.88" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M 44 103 L 84 103" />
+        <path d="M 54 103 L 54 112" />
+        <path d="M 64 103 L 64 112" />
+        <path d="M 74 103 L 74 112" />
+      </g>
+    </g>
+  </g>
+  </g>
+</svg>

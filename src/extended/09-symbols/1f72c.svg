@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f72c desc-1f72c">
+  <title id="title-1f72c">Alchemical symbol for sublimate of antimony (U+1F72C)</title>
+  <desc id="desc-1f72c">Sillymoji alchemical symbol for sublimate of antimony: alchemical symbol for sublimate of antimony: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f72c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M300 9Q237 9 185.5 -21.5Q134 -52 103.5 -103.5Q73 -155 73 -218Q73 -266 92.5 -309Q112 -352 146 -384.5Q180 -417 225 -432V-479L156 -412L76 -489L166 -579H40V-689H168L80 -778L155 -858L244 -769V-878H356V-769L444 -857L525 -779L435 -689H561V-579H435L525 -489L444 -412L376 -480V-433Q445 -408 486.5 -350Q528 -292 528 -218Q528 -155 497.5 -103.5Q467 -52 415.5 -21.5Q364 9 300 9ZM300 -126Q338 -126 365 -153Q392 -180 392 -218Q392 -257 365 -283.5Q338 -310 300 -310Q262 -310 235 -283.5Q208 -257 208 -218Q208 -180 235 -153Q262 -126 300 -126Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.42" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 30.12 112.99)" /></mask>
+    <radialGradient id="s1f72c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f72c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f72c-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f72c-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f72c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f72c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f72c-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f72c-blur-11)" /></g>
+  </g>
+</svg>

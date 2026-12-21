@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2602 desc-2602">
+  <title id="title-2602">Umbrella (U+2602)</title>
+  <desc id="desc-2602">Sillymoji umbrella: open umbrella: a rose-pink scalloped canopy with ribs, a steel shaft and a curved handle</desc>
+
+  <defs>
+    <mask id="s2602-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 62 V 102 C 64 114 46 114 46 104" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2602-p0-base" gradientUnits="userSpaceOnUse" cx="53.75" cy="78.56" r="43.66" fx="50" fy="65.58"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s2602-p0-bounce" gradientUnits="userSpaceOnUse" cx="55" cy="119.27" r="27.14"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2602-p0-crown" gradientUnits="userSpaceOnUse" cx="51" cy="68.53" r="18.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s2602-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s2602-p1-mask"><path d="M 10 66 C 10 32 37.0 14 64 14 C 91.0 14 118 32 118 66 Q 91.0 56 64 66 Q 37.0 56 10 66 Z" /></clipPath>
+    <radialGradient id="s2602-p1-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="31.68" r="79.92" fx="42.4" fy="20.24"><stop offset="0%" stop-color="#FFE3EE" /><stop offset="26%" stop-color="#FFA3C4" /><stop offset="58%" stop-color="#F880AE" /><stop offset="86%" stop-color="#F2639C" /><stop offset="100%" stop-color="#BD3977" /></radialGradient>
+    <radialGradient id="s2602-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="67.56" r="49.68"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2602-p1-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="22.84" r="34.56"><stop offset="0%" stop-color="#FFF2F7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE3EE" stop-opacity="0" /></radialGradient>
+    <filter id="s2602-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <clipPath id="s2602-p6-mask"><path d="M 64 8.5 C 65.93 8.5 67.5 10.07 67.5 12 C 67.5 13.93 65.93 15.5 64 15.5 C 62.07 15.5 60.5 13.93 60.5 12 C 60.5 10.07 62.07 8.5 64 8.5 Z" /></clipPath>
+    <radialGradient id="s2602-p6-base" gradientUnits="userSpaceOnUse" cx="63.65" cy="10.88" r="5.18" fx="62.6" fy="9.34"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s2602-p6-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="15.71" r="3.22"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2602-p6-crown" gradientUnits="userSpaceOnUse" cx="62.88" cy="9.69" r="2.24"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s2602-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 62 V 102 C 64 114 46 114 46 104" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 66 C 10 32 37.0 14 64 14 C 91.0 14 118 32 118 66 Q 91.0 56 64 66 Q 37.0 56 10 66 Z" fill="#FFFFFF" /></mask>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2602-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p0-crown)" /></g>
+  </g>
+  <g id="layer-cs3">
+    <g mask="url(#s2602-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s2602-blur-16)" opacity="0.22"><path d="M 10 66 C 10 32 37.0 14 64 14 C 91.0 14 118 32 118 66 Q 91.0 56 64 66 Q 37.0 56 10 66 Z" fill="#B02E6E" stroke="#B02E6E" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+  </g>
+  <g id="layer-p1">
+    <g clip-path="url(#s2602-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p1-crown)" /><ellipse cx="42.4" cy="24.4" rx="18.36" ry="4.06" transform="rotate(-24 42.4 24.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2602-blur-11)" /></g>
+  </g>
+  <g id="layer-i4">
+    <path d="M 64 15 Q 40.56400000000001 34 32.194 60" fill="none" stroke="#9C1E63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+  </g>
+  <g id="layer-i5">
+    <path d="M 64 15 Q 64.0 34 64.0 60" fill="none" stroke="#9C1E63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+  </g>
+  <g id="layer-i6">
+    <path d="M 64 15 Q 87.43599999999999 34 95.806 60" fill="none" stroke="#9C1E63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+  </g>
+  <g id="layer-p6">
+    <g clip-path="url(#s2602-p6-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p6-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p6-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2602-p6-crown)" /></g>
+  </g>
+</svg>

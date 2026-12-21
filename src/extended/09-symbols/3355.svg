@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-3355 desc-3355">
+  <title id="title-3355">Square remu (U+3355)</title>
+  <desc id="desc-3355">Sillymoji square remu: square remu: a pearl character group on a glossy navy rounded square</desc>
+
+  <defs>
+    <clipPath id="s3355-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s3355-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s3355-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3355-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.55" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s3355-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s3355-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M86 -465 157 -417C171 -427 186 -434 193 -437C313 -484 402 -546 463 -607L407 -701C346 -624 256 -567 191 -547C191 -592 191 -704 191 -763C191 -786 193 -803 197 -826L86 -824C90 -807 92 -784 92 -761C92 -701 92 -544 92 -503C92 -491 91 -477 86 -465ZM555 -42C538 -42 517 -42 498 -42L510 63C527 61 549 58 562 56C625 50 767 37 852 28L872 80L967 35C943 -25 891 -126 854 -181L767 -143C782 -123 797 -94 812 -63C771 -58 720 -53 673 -49C696 -115 728 -212 744 -260C752 -284 760 -306 768 -323L657 -347C655 -328 652 -310 644 -282C628 -227 593 -118 565 -42Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12.94" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 15.19 98.58)" /></mask>
+    <linearGradient id="s3355-p1-base" gradientUnits="userSpaceOnUse" x1="22" y1="22" x2="106" y2="106"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s3355-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s3355-p1-crown" gradientUnits="userSpaceOnUse" cx="50.56" cy="36.28" r="26.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s3355-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s3355-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s3355-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3355-p1-crown)" /></g>
+  </g>
+</svg>

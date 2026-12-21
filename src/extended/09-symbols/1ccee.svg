@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1ccee desc-1ccee">
+  <title id="title-1ccee">Outlined latin capital letter y (U+1CCEE)</title>
+  <desc id="desc-1ccee">Sillymoji outlined latin capital letter y: outlined latin capital letter y: a thick satin teal outline of the character</desc>
+
+  <defs>
+    <mask id="s1ccee-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M241 -288 33 -680Q24 -697 34 -713.5Q44 -730 64 -730H145Q171 -730 192 -716Q213 -702 223 -678L333 -418Q333 -417 334 -417Q335 -417 335 -418L445 -678Q455 -702 476 -716Q497 -730 523 -730H600Q619 -730 629.5 -713.5Q640 -697 631 -680L423 -288Q419 -281 419 -271V-57Q419 -34 402.5 -17Q386 0 363 0H301Q278 0 261 -17Q244 -34 244 -57V-271Q244 -283 241 -288Z" fill="none" stroke="#FFFFFF" stroke-width="63.88" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 27.62 104)" /></mask>
+    <radialGradient id="s1ccee-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1ccee-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1ccee-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1ccee-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1ccee-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ccee-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccee-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ccee-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ccee-blur-11)" /></g>
+  </g>
+</svg>

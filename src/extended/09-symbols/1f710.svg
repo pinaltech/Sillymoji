@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f710 desc-1f710">
+  <title id="title-1f710">Alchemical symbol for mercury sublimate (U+1F710)</title>
+  <desc id="desc-1f710">Sillymoji alchemical symbol for mercury sublimate: alchemical symbol for mercury sublimate: a satin silver glyph</desc>
+
+  <defs>
+    <mask id="s1f710-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M176 0V-163H80V-281H176V-293Q121 -313 87.5 -360.5Q54 -408 54 -473Q54 -550 101 -600Q54 -658 54 -763H190Q190 -722 208 -693.5Q226 -665 254 -665Q280 -665 297 -693Q314 -721 314 -763H450Q450 -652 403 -600Q450 -547 450 -473Q450 -408 416.5 -360.5Q383 -313 328 -293V-281H402Q446 -345 571 -345Q695 -345 739 -281H845V-163H659Q652 -195 633 -210.5Q614 -226 571 -226Q528 -226 509 -210.5Q490 -195 483 -163H328V0ZM252 -411Q280 -411 297 -429.5Q314 -448 314 -473Q314 -499 296.5 -517Q279 -535 254 -535Q226 -535 208 -517Q190 -499 190 -473Q190 -448 207 -429.5Q224 -411 252 -411ZM371 0V-118H845V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.07" stroke-linejoin="round" transform="matrix(0.13 0 0 0.13 7.17 112.23)" /></mask>
+    <radialGradient id="s1f710-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f710-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f710-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f710-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f710-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f710-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f710-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f710-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f710-blur-11)" /></g>
+  </g>
+</svg>

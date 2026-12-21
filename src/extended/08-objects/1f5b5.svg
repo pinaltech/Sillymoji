@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5b5 desc-1f5b5">
+  <title id="title-1f5b5">Screen (U+1F5B5)</title>
+  <desc id="desc-1f5b5">Sillymoji screen: screen: a satin blue pictograph on a pearl rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s1f5b5-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s1f5b5-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f5b5-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5b5-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f5b5-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M322 32V0Q322 -14 332.5 -23.5Q343 -33 358 -33H484V-89H99Q79 -89 65 -103.5Q51 -118 51 -138V-750Q51 -770 65 -784Q79 -798 99 -798H971Q991 -798 1005 -784Q1019 -770 1019 -750V-138Q1019 -118 1005 -103.5Q991 -89 971 -89H585V-33H711Q726 -33 736.5 -23.5Q747 -14 747 0V32ZM150 -214H919Q934 -214 944.5 -225Q955 -236 955 -251V-691Q955 -707 944.5 -718Q934 -729 919 -729H150Q135 -729 124.5 -718Q114 -707 114 -691V-251Q114 -236 124.5 -225Q135 -214 150 -214ZM943 -139Q956 -139 956 -153Q956 -166 943 -166Q929 -166 929 -153Q929 -139 943 -139Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.46" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 23.1 93.28)" /></mask>
+    <radialGradient id="s1f5b5-p1-base" gradientUnits="userSpaceOnUse" cx="60.26" cy="53.72" r="55.35" fx="49.04" fy="39.58"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f5b5-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="98.05" r="34.41"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5b5-p1-crown" gradientUnits="userSpaceOnUse" cx="52.03" cy="42.8" r="23.94"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f5b5-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s1f5b5-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p0-crown)" /><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s1f5b5-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p1-crown)" /><ellipse cx="49.04" cy="44.72" rx="12.72" ry="4.73" transform="rotate(-24 49.04 44.72)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f5b5-blur-11)" /></g>
+  </g>
+</svg>

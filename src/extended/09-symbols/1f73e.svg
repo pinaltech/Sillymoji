@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f73e desc-1f73e">
+  <title id="title-1f73e">Alchemical symbol for bismuth ore (U+1F73E)</title>
+  <desc id="desc-1f73e">Sillymoji alchemical symbol for bismuth ore: alchemical symbol for bismuth ore: a satin gold glyph</desc>
+
+  <defs>
+    <mask id="s1f73e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M397 104V-104H39V-191Q110 -258 156.5 -309Q203 -360 226 -394Q270 -461 270 -504Q270 -526 255 -540Q240 -554 215 -554Q179 -554 162 -531.5Q145 -509 145 -468H29Q30 -524 54 -567Q78 -610 120 -635Q162 -660 214 -660Q294 -660 339.5 -619Q385 -578 386 -504Q386 -439 337 -362Q317 -330 281 -289.5Q245 -249 194 -199H397V-602Q364 -616 343.5 -646Q323 -676 323 -713Q323 -747 339 -774Q355 -801 382.5 -817Q410 -833 443 -833Q477 -833 504 -817Q531 -801 547 -774Q563 -747 563 -713Q563 -676 543 -646Q523 -616 490 -602V-199H694Q643 -249 607.5 -290Q572 -331 551 -363Q502 -440 502 -504Q502 -578 547.5 -619Q593 -660 674 -660Q727 -660 768.5 -635Q810 -610 834 -567Q858 -524 858 -468H744Q744 -509 726 -531.5Q708 -554 673 -554Q648 -554 633.5 -540.5Q619 -527 619 -504Q619 -482 629 -454.5Q639 -427 661 -395Q708 -325 850 -191V-104H490V104ZM443 -676Q458 -676 468.5 -687Q479 -698 479 -713Q479 -728 468.5 -739Q458 -750 443 -750Q428 -750 417.5 -739Q407 -728 407 -713Q407 -698 417.5 -687Q428 -676 443 -676Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.12" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 16.67 102.9)" /></mask>
+    <radialGradient id="s1f73e-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1f73e-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f73e-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f73e-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s1f73e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f73e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f73e-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f73e-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f73e-blur-11)" /></g>
+  </g>
+</svg>
