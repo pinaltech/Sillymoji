@@ -4,3 +4,9 @@ skia-pathops==0.9.2
 fonttools==4.69.1
 resvg-cli==0.44.0
 ninja
+# qa:parity (parity.py renders the COLRv1 font through blackrenderer's skia backend)
+blackrenderer==0.8.2
+uharfbuzz==0.57.0
+skia-python==144.1
+numpy==2.5.5
+pillow==13.0.0

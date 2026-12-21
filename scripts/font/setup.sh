@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates .venv with the font toolchain (nanoemoji, picosvg, skia-pathops, resvg, ninja).
+# Creates .venv with the font toolchain (nanoemoji, picosvg, skia-pathops, resvg, ninja) and the parity renderer.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 python3 -m venv .venv
