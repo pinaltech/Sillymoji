@@ -309,21 +309,16 @@ def _():
 
 @flag("1f1e6-1f1f6")  # Antarctica
 def _():
-    cx, cy = P(0.52, 0.55)
-    k = 0.92
-    body = [(-22, -2), (-20, -12), (-12, -17), (-4, -15), (2, -19), (12, -17), (20, -12), (23, -4), (19, 3), (22, 9), (14, 15), (6, 12), (2, 18), (-6, 17), (-10, 12), (-18, 14), (-22, 8), (-24, 3)]
-    pts = sm([(cx + x * k, cy + y * k * 0.95) for x, y in body], 6)
-    pen = [(-20, -12), (-26, -18), (-31, -26), (-34, -33), (-31, -32), (-27, -24), (-23, -17), (-17, -10)]
+    cx, cy = P(0.55, 0.53)
+    k = 1.15
+    # one closed outline: short peninsula up-left, Weddell bay above West Antarctica, Ross bay below, Amery notch on the right
+    body = [(-31, -19), (-27, -15), (-22, -11), (-16, -8), (-11, -8), (-7, -12), (-2, -17), (6, -21), (16, -21),
+            (25, -16), (30, -9), (31, -1), (28, 3), (30, 7), (27, 12), (22, 16), (12, 20), (3, 19), (-1, 14),
+            (-4, 6), (-10, 7), (-15, 11), (-20, 11), (-25, 6), (-27, 0), (-26, -5), (-28, -10), (-31, -15),
+            (-34, -20), (-33, -22)]
+    pts = sm([(cx + x * k, cy + y * k) for x, y in body], 6)
     L = [poly(pts, "pearl", ("pearl", 1.2), 1.5)]
-    L.append(poly(sm([(cx + x * k, cy + y * k) for x, y in pen], 4), "pearl", ("pearl", 1.0), 1.4))
-    for x, y, r in ((-33, -22, 1.6), (-28, -30, 1.3), (-36, -28, 1.0)):
-        L.append((circ(cx + x * k, cy + y * k, r, 14), "pearl", ("pearl", 0.4)))
-    # shaded ice shelves and sea inlets
-    L.append(poly(sm([(cx + x * k, cy + y * k) for x, y in ((2, 14), (6, 12), (14, 15), (12, 18), (6, 19))], 3), "cobalt", None, 1.4))
-    L.append(poly(sm([(cx + x * k, cy + y * k) for x, y in ((-10, -14), (-4, -15), (-2, -9), (-8, -8))], 3), "cobalt", None, 1.4))
-    for dx, dy, ex, ey in ((-14, -4, -4, 2), (2, -8, 12, -2), (8, 2, 16, 6), (-10, 6, -2, 10)):
-        L.append(line([(cx + dx * k, cy + dy * k), (cx + ex * k, cy + ey * k)], "silver", 0.9, True))
-    return ("a sky-cobalt field with a pearl-white silhouette of the Antarctic continent at the centre: a rounded mass with the long Antarctic Peninsula reaching up-left, two dark-blue ice-shelf inlets and fine ice-sheet ridge lines", L, "sky")
+    return ("a sky-cobalt field with a pearl-white silhouette of the Antarctic continent at the centre: a rounded mass with the Antarctic Peninsula reaching up-left", L, "sky")
 
 @flag("1f1e6-1f1ec")  # Antigua & Barbuda
 def _():
