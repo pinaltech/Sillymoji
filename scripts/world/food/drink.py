@@ -28,8 +28,10 @@ RAMPS["yerba"] = dict(highlight="#D8F27A", core="#7CB83E", falloff="#4A8A3A", de
 GL = "#8FA6E8"
 
 
-def glass(g, d, op=0.4, bbox=None, sh=True):
-    P(g, d, "glassw", op=op, hem=GL, sh=sh, bbox=bbox, crown=0.4, gloss=False)
+def glass(g, d, op=0.4, bbox=None, sh=True, hem=GL):
+    P(g, d, "glassw", op=op, hem=hem, sh=False, bbox=bbox, crown=0.4, gloss=False)
+    if sh:
+        receive(g, d)
 
 
 def bubbles(g, pts, r=1.8, op=0.8):
@@ -71,8 +73,8 @@ def flute(g, cx, top, bot, w_top, w_bot, fill=0.78):
     liq = f"M {cx - ww(ft)} {ft} L {cx + ww(ft)} {ft} L {cx + wb - 1} {bot} C {cx + wb - 1} {bot + 3} {cx - wb + 1} {bot + 3} {cx - wb + 1} {bot} Z"
     P(g, liq, "champ", sh=False, bbox=(cx - wt, ft, cx + wt, bot + 3), gloss=False, crown=0.8)
     P(g, ell(cx, ft, ww(ft), 2.8), "foam", hem=True, sh=False, bbox=(cx - ww(ft), ft - 3, cx + ww(ft), ft + 3), crown=0.6)
-    glass(g, body, 0.22, bbox=(cx - wt, top, cx + wt, bot + 4))
-    I(g, body, "#8FA6E8", w=1.9, op=0.55)
+    glass(g, body, 0.22, bbox=(cx - wt, top, cx + wt, bot + 4), hem=False)
+    I(g, open_rim(body), "#8FA6E8", w=2.2, op=0.65)
     I(g, ell(cx, top, wt, 3.2), "#8FA6E8", w=1.6, op=0.55)
     return ww
 
@@ -93,9 +95,9 @@ def _(g):
     body = "M 28 20 L 100 20 L 90 112 C 89 118 85 122 80 122 L 48 122 C 43 122 39 118 38 112 Z"
     P(g, "M 31 40 L 97 40 L 90 112 C 89 118 85 120 80 120 L 48 120 C 43 120 39 118 38 112 Z", "milk", hem=True, sh=False, bbox=(28, 28, 100, 122), gloss=False, crown=0.7)
     P(g, ell(64, 40, 33, 7), "milk", hem=True, sh=False, bbox=(31, 33, 97, 47), flat=True)
-    glass(g, body, 0.25, bbox=(28, 20, 100, 122))
+    glass(g, body, 0.25, bbox=(28, 20, 100, 122), hem=False)
     P(g, ell(64, 20, 36, 8), "glassw", op=0.35, hem=False, sh=False, bbox=(28, 12, 100, 28), crown=0.3, gloss=False)
-    I(g, body, "#7A90D8", w=2.4, op=0.75)
+    I(g, open_rim(body), "#7A90D8", w=2.4, op=0.75)
     I(g, ell(64, 20, 36, 8), "#7A90D8", w=2.2, op=0.75)
     # thick glass base
     P(g, "M 39 112 L 89 112 C 89 118 85 122 80 122 L 48 122 C 43 122 39 118 39 112 Z", "glassw", op=0.55, sh=False, bbox=(39, 112, 89, 122), gloss=False, crown=0.3)
@@ -109,11 +111,9 @@ def _(g):
     # tall yunomi: slightly tapered straight walls, foot ring, celadon glaze, rim showing pale clay
     cup = "M 26 40 L 102 40 L 96 104 C 95 112 88 116 80 116 L 48 116 C 40 116 33 112 32 104 Z"
     P(g, cup, "celadon", sh=True, bbox=(26, 40, 102, 116), gloss=True, crown=0.8)
-    I(g, "M 32 108 C 44 114 84 114 96 108", "#4E7A6A", w=2, op=0.5)
+    I(g, "M 28 106 C 44 112 84 112 100 106", "#4E7A6A", w=2, op=0.4, clip=cup)
     P(g, ell(64, 40, 38, 9), "ceramic", sh=False, bbox=(26, 31, 102, 49), gloss=False, crown=0.9)
     P(g, ell(64, 41, 33, 6.8), "greentea", sh=False, bbox=(31, 34, 97, 48), gloss=False)
-    # brushed glaze drips near the rim
-    I(g, "M 40 46 C 40 54 42 58 44 60 M 70 47 C 70 56 72 60 74 62 M 88 46 C 88 52 90 56 92 58", "#A8D8C8", w=3, op=0.55, clip=cup)
     I(g, "M 34 52 L 38 102", "#FFFFFF", w=3, op=0.6)
 
 
@@ -149,7 +149,7 @@ def _(g):
     # small lid + knob
     P(g, ell(64, 58, 20, 6), "teal", sh=True, bbox=(44, 52, 84, 64), gloss=False)
     P(g, "M 46 58 C 46 46 54 42 64 42 C 74 42 82 46 82 58 Z", "teal", sh=True, bbox=(46, 42, 82, 58), gloss=True, crown=0.8)
-    ball(g, 64, 39, 5.5, "cream2", crown=0.6)
+    ball(g, 64, 39, 5.5, "gold", crown=0.6)
     I(g, "M 32 76 C 34 68 40 62 48 60", "#FFFFFF", w=3.4, op=0.8)
 
 
@@ -206,8 +206,8 @@ def _(g):
     P(g, wine, "redwine", sh=False, bbox=(30, 34, 98, 78), gloss=False, crown=0.9, clip=body)
     P(g, ell(64, 40, 33, 5), "redwine", sh=False, bbox=(31, 35, 97, 45), gloss=False, crown=0.0, flat=True, clip=body)
     I(g, Shape().stroke(ell(64, 40, 32, 4.4), 1.4), "#FF8DA0", op=0.7, clip=body)
-    glass(g, body, 0.18, bbox=(30, 10, 100, 78))
-    I(g, body, "#7A90D8", w=2.0, op=0.7)
+    glass(g, body, 0.18, bbox=(30, 10, 100, 78), hem=False)
+    I(g, open_rim(body), "#7A90D8", w=2.0, op=0.7)
     P(g, ell(64, 10, 24, 4), "glassw", op=0.4, hem=GL, sh=False, bbox=(40, 6, 88, 14), gloss=False, crown=0.2)
     P(g, rr(61, 76, 6, 34, 3), "glassw", op=0.6, hem=GL, sh=True, bbox=(61, 76, 67, 110), gloss=False)
     P(g, ell(64, 114, 30, 7), "glassw", op=0.6, hem=GL, sh=True, bbox=(34, 107, 94, 121), gloss=False)
@@ -235,9 +235,9 @@ def _(g):
     P(g, "M 32 46 C 34 60 46 68 46 82 C 46 94 38 100 38 108 C 38 114 46 116 64 116 C 82 116 90 114 90 108 C 90 100 82 94 82 82 C 82 68 94 60 96 46 Z", "orangej", sh=False, bbox=(30, 46, 98, 116), gloss=False, crown=0.8)
     P(g, "M 38 88 C 40 96 38 104 38 108 C 38 114 46 116 64 116 C 82 116 90 114 90 108 C 90 102 88 96 86 88 C 70 97 54 97 38 88 Z", "pinkdrink", sh=False, bbox=(36, 86, 92, 118), gloss=False, crown=0.6)
     P(g, ell(64, 46, 32, 5.5), "orangej", sh=False, bbox=(32, 40, 96, 52), flat=True, op=0.9)
-    glass(g, body, 0.14, bbox=(28, 32, 100, 118))
+    glass(g, body, 0.14, bbox=(28, 32, 100, 118), hem=False)
     P(g, ell(64, 32, 34, 6), "glassw", op=0.25, hem=False, sh=False, bbox=(30, 26, 98, 38), gloss=False)
-    I(g, body, "#8FA6E8", w=1.9, op=0.55)
+    I(g, open_rim(body), "#8FA6E8", w=1.9, op=0.55)
     I(g, ell(64, 32, 34, 6), "#8FA6E8", w=1.7, op=0.55)
     L(g, "M 55 48 L 65 8", 5.2, "tomato", sh=True, flat=False)
     I(g, "M 58.6 33.5 L 60.6 25.5", "#FFFFFF", w=4.8, op=0.95)
@@ -300,16 +300,15 @@ def _(g):
 @sym("1f943", "tumbler glass: a short heavy-bottomed whisky tumbler filled with amber liquor and two clear ice cubes, with a thick glass base, a bright rim ellipse and a vertical highlight")
 def _(g):
     body = "M 22 30 L 106 30 L 98 112 C 97 118 93 120 88 120 L 40 120 C 35 120 31 118 30 112 Z"
-    P(g, "M 25 50 L 103 50 L 98 108 C 97 114 93 116 88 116 L 40 116 C 35 116 31 114 30 108 Z", "whisky", sh=False, bbox=(22, 40, 106, 120), gloss=False, crown=0.8)
+    P(g, "M 25 50 L 103 50 L 98.8 95 C 98 101 95 104 89 104 L 39 104 C 33 104 30 101 29.2 95 Z", "whisky", sh=False, bbox=(22, 40, 106, 108), gloss=False, crown=0.8)
     P(g, ell(64, 50, 38, 6), "champ", sh=False, bbox=(25, 44, 103, 56), flat=True, op=0.9)
     for x, y, a in ((48, 64, -10), (78, 72, 14)):
         g.xf = R(a, x, y)
-        P(g, rr(x - 14, y - 12, 28, 26, 5), "ice", sh=False, hem=GL, bbox=(x - 14, y - 12, x + 14, y + 14), gloss=True, crown=0.9, op=0.75)
+        P(g, rr(x - 14, y - 12, 28, 26, 5), "ice", sh=False, hem=GL, bbox=(x - 14, y - 12, x + 14, y + 14), gloss=True, crown=0.9, op=0.88)
         g.xf = None
-    glass(g, body, 0.3, bbox=(22, 30, 106, 120))
-    P(g, "M 32 100 L 96 100 L 94 112 C 93 116 90 117 88 117 L 40 117 C 38 117 35 116 34 112 Z", "glassw", op=0.5, hem=False, sh=False, bbox=(32, 100, 96, 117), gloss=False)
+    glass(g, body, 0.12, bbox=(22, 30, 106, 120), hem=False)
     P(g, ell(64, 30, 42, 7), "glassw", op=0.4, hem=GL, sh=False, bbox=(22, 23, 106, 37), gloss=False)
-    I(g, body, "#7A90D8", w=2.2, op=0.7)
+    I(g, open_rim(body), "#7A90D8", w=2.2, op=0.7)
     I(g, ell(64, 30, 42, 7), "#7A90D8", w=2, op=0.7)
     I(g, "M 34 40 L 38 96", "#FFFFFF", w=4, op=0.85)
 
@@ -334,9 +333,9 @@ def _(g):
     P(g, "M 94 96 Q 100 86 104 88 Q 98 93 94 96 Z", "water", sh=False, flat=True)
     for x, y, r in ((74, 86, 2.3), (103, 86, 2.3), (96, 82, 1.9)):
         P(g, drop_d(x, y, r), "water", sh=False, flat=True)
-    glass(g, tbody, 0.22, bbox=(58, 72, 120, 121))
+    glass(g, tbody, 0.22, bbox=(58, 72, 120, 121), hem=False)
     P(g, ell(89, 72, 31, 5), "glassw", op=0.35, hem=False, sh=False, bbox=(58, 67, 120, 77), gloss=False)
-    I(g, tbody, "#8FA6E8", w=1.9, op=0.55)
+    I(g, open_rim(tbody), "#8FA6E8", w=1.9, op=0.55)
     I(g, ell(89, 72, 31, 5), "#8FA6E8", w=1.6, op=0.55)
     I(g, "M 66 80 L 72 111", "#FFFFFF", w=2.8, op=0.82)
 
@@ -350,9 +349,11 @@ def _(g):
     P(g, "M 30 34 C 30 18 46 16 64 16 C 82 16 98 18 98 34 Z", "lidplastic", hem=True, sh=True, bbox=(30, 16, 98, 34), gloss=True, crown=0.9)
     I(g, ell(66, 22, 6.2, 2.2), "#5C678F", op=0.6)
     L(g, "M 66 22 L 77 7 L 106 7", 6.2, "yellow", sh=True, flat=False)
-    I(g, "M 68.5 18.6 L 71.5 14.5", "#E8402E", w=5.8, op=0.95)
-    I(g, "M 74 11.1 L 76.4 7.8", "#E8402E", w=5.8, op=0.95)
-    I(g, "M 86 7 L 93 7", "#E8402E", w=5.8, op=0.95)
+    # square-cut bands at an even pitch on both legs of the straw (round caps read as pills)
+    bands = Shape()
+    for x, y, a in ((69.2, 17.6, -53.7), (74, 11.1, -53.7), (84, 7, 0), (92, 7, 0), (100, 7, 0)):
+        bands = bands + Shape().fill(rr(x - 2, y - 3.1, 4, 6.2, 0.2)).tf(R(a, x, y))
+    I(g, bands, "#E8402E", op=0.95)
     I(g, "M 28 52 L 34 100", "#FFFFFF", w=3.4, op=0.9)
     # condensation: tiny teardrops with a highlight, not flat dots
     for x, y in ((40, 54), (88, 56), (92, 104), (38, 106)):
@@ -427,17 +428,17 @@ def _(g):
 def cube(g, x, y, s, ramp="ice"):
     dx, dy = s * 0.36, s * 0.3
     hm = "#6A84D8" if ramp != "ice" else GL
+    # whole-cube silhouette first, so no white gap opens where the three rounded faces meet
+    P(g, rpoly([(x, y), (x + dx, y - dy), (x + s + dx, y - dy), (x + s + dx, y + s - dy), (x + s, y + s), (x, y + s)], 5), ramp, sh=False,
+      bbox=(x, y - dy, x + s + dx, y + s), gloss=False, crown=0.0)
     P(g, rpoly([(x, y), (x + dx, y - dy), (x + s + dx, y - dy), (x + s, y)], 3), ramp, sh=False, hem=hm, bbox=(x, y - dy, x + s + dx, y), gloss=False, crown=0.9, op=0.8)
     P(g, rpoly([(x + s, y), (x + s + dx, y - dy), (x + s + dx, y + s - dy), (x + s, y + s)], 3), ramp, sh=False, hem=hm, bbox=(x + s, y - dy, x + s + dx, y + s), gloss=False, crown=0.0, flat=True, op=0.9)
     P(g, rr(x, y, s, s, 6), ramp, sh=True, hem=hm, bbox=(x, y, x + s, y + s), gloss=True, crown=0.9, op=0.88)
     I(g, f"M {x + 5} {y + 6} L {x + 5} {y + s * 0.5}", "#FFFFFF", w=3, op=0.95)
-    I(g, Shape().ring(x + s * 0.65, y + s * 0.7, 2.2, 1), "#FFFFFF", op=0.9)
+    dots(g, [(x + s * 0.66, y + s * 0.72), (x + s * 0.76, y + s * 0.58)], s * 0.035, "#FFFFFF", 0.8)
 
 
 @sym("1f9ca", "ice: two glassy pale-blue ice cubes at a tilt, the larger one in front with a lit top face, a deeper side face, a soft periwinkle hem and bright white highlights and small trapped bubbles")
 def _(g):
     cube(g, 62, 34, 38, "icecube")
     cube(g, 18, 58, 54, "icecube")
-    # frosted inner cracks in the front cube
-    I(g, "M 40 74 L 50 86 L 46 98 M 50 86 L 62 92", "#FFFFFF", w=1.4, op=0.7)
-    I(g, Shape().stroke("M 26 66 L 26 90", 4), "#FFFFFF", op=0.9)

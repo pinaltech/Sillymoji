@@ -368,6 +368,8 @@ class Actor:
         self.u = uid or doc.uid("a")
         self.parts = {k: [] for k in ("back", "torso", "neck", "outfit", "ears", "head", "face", "hair", "hat", "front")}
         self.hide_hair = False          # outfits/hats set True to drop the front hair cap
+        self.hide_ears = False
+        self.hair_top = None            # unit-head y: hair above it is hidden (inside a hat narrower than the hair)
         self.smile_dy = 1.5 if beard else 0.0
         self._built = False
 
@@ -436,7 +438,7 @@ class Actor:
         return self
 
     def top_extent(self):
-        return {"bun": 34.0, "pigtails": 28.0, "tuft": 27.0, "curly": 44.0}.get(self.style, 27.5)
+        return {"bun": 36.5, "pigtails": 28.0, "tuft": 32.0, "curly": 44.0}.get(self.style, 27.5)
 
     # ---- skin / hair gradient defs
     def skin_fill(self):
@@ -511,6 +513,12 @@ class Actor:
             self.parts[k] += v
         if self._rim_on():
             self.parts["back"].insert(0, self._rim_glow())
+        if self.hair_top is not None:
+            x, y = self.hp(0, self.hair_top)
+            cl = self.doc.clip(f"clip-underhat-{self.u}", f'<rect x="0" y="{f(y)}" width="128" height="{f(128 - y)}" />')
+            for k in ("back", "hair"):
+                if self.parts[k]:
+                    self.parts[k] = [f'<g clip-path="{cl}">' + "".join(self.parts[k]) + "</g>"]
 
     # class switch (default off, so lane B output is unchanged): soft periwinkle/warm rim light that lifts dark
     # skin + dark hair silhouettes off dark backgrounds.  Lane A turns it on in gen_lane_A.py.
@@ -563,7 +571,9 @@ class Actor:
         # torso + neck/collar
         self.parts["torso"].append(f'<path d="{self.p(tor)}" fill="{sh}" />')
         if self.collar == "crew":
-            self.parts["neck"] += [self.ell(0, y0 + 1.7, 8.8, 5.2, shirt_deep, ' fill-opacity="0.34"'),
+            collar = self.ell(0, y0 + 1.7, 8.8, 5.2, shirt_deep, ' fill-opacity="0.34"')
+            # clipped to the shirt: the ring is taller than the shoulder line and would show as a grey arc above it
+            self.parts["neck"] += [f'<g clip-path="{self.torso_clip()}">{collar}</g>',
                                    self.ell(0, y0 - 0.1, 6.6, 4.4, self._neck_fill())]
         elif self.collar == "vneck":
             self.parts["neck"] += [
@@ -572,7 +582,8 @@ class Actor:
         # ears + head + face
         hs = self._ear_fill()
         ex, ey, erx, ery = g["ear"]
-        self.parts["ears"] += [self.ell(-ex, ey, erx, ery, hs, head=True), self.ell(ex, ey, erx, ery, hs, head=True)]
+        if not self.hide_ears:
+            self.parts["ears"] += [self.ell(-ex, ey, erx, ery, hs, head=True), self.ell(ex, ey, erx, ery, hs, head=True)]
         sk = self.skin_fill()
         self.parts["head"].append(self.ell(0, 0, 17, 21, sk, head=True))
         clip = d.clip(f"clip-head-{self.u}", self.ell(0, 0, 17, 21, None, head=True))
@@ -704,6 +715,13 @@ class Actor:
                  "C 6.4 6.2 3 7 0 8.2 C -3 7 -6.4 6.2 -10.5 7.2 C -13.2 6.4 -15.6 4.6 -17.3 0 Z")
         hole = ("M -9.2 11.4 C -8.4 17.2 -4.2 19.4 0 19.4 C 4.2 19.4 8.4 17.2 9.2 11.4 C 6 9.8 3 10.2 0 10.8 "
                 "C -3 10.2 -6 9.8 -9.2 11.4 Z")
+        if self.skin in ("1f3fe", "1f3ff"):
+            # hair-coloured beards sink into dark skin: start from the ramp's highlight at the moustache instead
+            k = HAIR[self.hair]
+            (x0, y0), (x1, y1) = self.hp(-12, 4), self.hp(8, 24)
+            lift = 0.6 if self.hair == "dark" else 0.0   # the dark ramp's highlight alone reads as a grey beard
+            hf = self.doc.linear(f"beard-{self.u}", x0, y0, x1, y1,
+                                 [(0, mix(k["highlight"], k["mid"], lift)), (60, mix(k["highlight"], k["mid"], (1 + lift) / 2)), (100, k["mid"])])
         self.parts["hair"].append(f'<path d="{self.h(outer + " " + hole)}" fill="{hf}" fill-rule="evenodd" />')
 
     # ---- output

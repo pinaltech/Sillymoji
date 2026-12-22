@@ -47,7 +47,7 @@ def one(task):
     if len(infos) != 1 or infos[0].codepoint == 0:
         return stem, None, "unshaped(%d glyphs)" % len(infos)
     name = font.glyphNames[infos[0].codepoint]
-    adv = pos[0].x_advance
+    adv = pos[0].x_advance or font.hbFont.get_glyph_h_advance(infos[0].codepoint)  # HarfBuzz zeroes combining marks
     upem = font.unitsPerEm
     ttf = font.ttFont
     asc, desc = ttf["hhea"].ascent, ttf["hhea"].descent

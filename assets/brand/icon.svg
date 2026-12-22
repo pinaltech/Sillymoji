@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-sillymoji-icon desc-sillymoji-icon">
   <title id="title-sillymoji-icon">Sillymoji Icon</title>
-  <desc id="desc-sillymoji-icon">Sillymoji set icon: a sunset-yellow face in a teal and violet striped propeller beanie, winking with one glossy plum eye and sticking out a rosy tongue from a big grin.</desc>
+  <desc id="desc-sillymoji-icon">Sillymoji set icon: a sunset-yellow face in a turquoise and violet beanie with a pink band and pink propeller, winking and sticking a rosy tongue out of a big grin.</desc>
 
   <defs>
-    <!-- face: Shader 1 sunset sphere, focal shifted with the r=50 face -->
-    <radialGradient id="sicon-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="52" r="70" fx="46" fy="32">
+    <radialGradient id="sicon-face" gradientUnits="userSpaceOnUse" cx="58" cy="57" r="70" fx="47" fy="45">
       <stop offset="0%" stop-color="#FFF587" />
       <stop offset="28%" stop-color="#FFE03D" />
       <stop offset="58%" stop-color="#FFB326" />
@@ -12,221 +11,193 @@
       <stop offset="94%" stop-color="#F7645C" />
       <stop offset="100%" stop-color="#F25782" />
     </radialGradient>
-    <radialGradient id="sicon-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="124" r="40">
+    <radialGradient id="sicon-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="124" r="40">
       <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
       <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="sicon-blush" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.44" />
+      <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.42" />
       <stop offset="100%" stop-color="#FF5E8A" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="sicon-clip-face">
-      <circle cx="64" cy="70" r="50" />
-    </clipPath>
-    <filter id="sicon-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1.6" />
-    </filter>
-    <filter id="sicon-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1.15" />
-    </filter>
-
-    <!-- beanie (hat-local coords; hat group is translated -2 Y) -->
-    <clipPath id="sicon-clip-cap">
-      <rect x="10" y="10" width="108" height="36" />
-    </clipPath>
-    <mask id="sicon-mask-dome" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <circle cx="64" cy="70" r="52" fill="#FFFFFF" />
-    </mask>
-    <linearGradient id="sicon-cap-teal" gradientUnits="userSpaceOnUse" x1="30" y1="18" x2="90" y2="48">
-      <stop offset="0%" stop-color="#7FF2E0" />
-      <stop offset="50%" stop-color="#22C7B8" />
-      <stop offset="100%" stop-color="#168F9E" />
+    <linearGradient id="sicon-teal" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="96" y2="50">
+      <stop offset="0%" stop-color="#C4FFFF" />
+      <stop offset="35%" stop-color="#29D4E8" />
+      <stop offset="100%" stop-color="#178CE0" />
     </linearGradient>
-    <linearGradient id="sicon-cap-violet" gradientUnits="userSpaceOnUse" x1="30" y1="18" x2="90" y2="48">
-      <stop offset="0%" stop-color="#C9A2FF" />
-      <stop offset="50%" stop-color="#9B5CF6" />
-      <stop offset="100%" stop-color="#6B3BCB" />
+    <linearGradient id="sicon-violet" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="96" y2="50">
+      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="35%" stop-color="#9E5CFF" />
+      <stop offset="100%" stop-color="#6A32D9" />
     </linearGradient>
-    <radialGradient id="sicon-cap-shine" gradientUnits="userSpaceOnUse" cx="46" cy="26" r="22">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" />
+    <radialGradient id="sicon-volume" gradientUnits="userSpaceOnUse" cx="50" cy="26" r="60">
+      <stop offset="0%" stop-color="#401C8C" stop-opacity="0" />
+      <stop offset="58%" stop-color="#401C8C" stop-opacity="0" />
+      <stop offset="100%" stop-color="#401C8C" stop-opacity="0.34" />
+    </radialGradient>
+    <radialGradient id="sicon-shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="sicon-cap-volume" gradientUnits="userSpaceOnUse" cx="50" cy="22" r="58">
-      <stop offset="0%" stop-color="#3A1C6B" stop-opacity="0" />
-      <stop offset="55%" stop-color="#3A1C6B" stop-opacity="0" />
-      <stop offset="100%" stop-color="#3A1C6B" stop-opacity="0.32" />
-    </radialGradient>
-    <linearGradient id="sicon-brim" gradientUnits="userSpaceOnUse" x1="17" y1="40" x2="111" y2="52">
-      <stop offset="0%" stop-color="#FFA3C8" />
-      <stop offset="45%" stop-color="#FF5E99" />
-      <stop offset="100%" stop-color="#D1306E" />
+    <linearGradient id="sicon-band" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="92" y2="58">
+      <stop offset="0%" stop-color="#FFD4E6" />
+      <stop offset="35%" stop-color="#FF6EA6" />
+      <stop offset="100%" stop-color="#DE3885" />
     </linearGradient>
-    <linearGradient id="sicon-brim-lip" gradientUnits="userSpaceOnUse" x1="17" y1="44" x2="111" y2="52">
-      <stop offset="0%" stop-color="#E0437F" />
-      <stop offset="100%" stop-color="#A81F5A" />
-    </linearGradient>
-    <clipPath id="sicon-clip-brim">
-      <ellipse cx="64" cy="45.4" rx="47" ry="5.6" />
-    </clipPath>
-
-    <!-- propeller -->
     <linearGradient id="sicon-blade-l" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFA08A" />
-      <stop offset="100%" stop-color="#F0434F" />
+      <stop offset="0%" stop-color="#FFD4E6" />
+      <stop offset="35%" stop-color="#FF6EA6" />
+      <stop offset="100%" stop-color="#DE3885" />
     </linearGradient>
     <linearGradient id="sicon-blade-r" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#9FDCFF" />
-      <stop offset="100%" stop-color="#2B6AF0" />
+      <stop offset="0%" stop-color="#FF6EA6" />
+      <stop offset="100%" stop-color="#DE3885" />
     </linearGradient>
-    <radialGradient id="sicon-hub" cx="38%" cy="34%" r="70%">
-      <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="50%" stop-color="#FFCF38" />
-      <stop offset="100%" stop-color="#E0862A" />
+    <radialGradient id="sicon-gold" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="45%" stop-color="#FFCF38" />
+      <stop offset="100%" stop-color="#E38D1E" />
     </radialGradient>
-
-    <!-- eyes (canonical 1f61c construction, 1f61c-local coords) -->
-    <clipPath id="sicon-clip-halo">
-      <rect x="34.4" y="51" width="17.2" height="17.6" />
-    </clipPath>
-    <linearGradient id="sicon-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
+    <linearGradient id="sicon-halo" x1="50%" y1="45%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
       <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
     </linearGradient>
-    <linearGradient id="sicon-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
+    <linearGradient id="sicon-eye" x1="46%" y1="0%" x2="54%" y2="100%">
       <stop offset="0%" stop-color="#26111F" />
       <stop offset="52%" stop-color="#36182B" />
       <stop offset="82%" stop-color="#582344" />
       <stop offset="100%" stop-color="#873865" />
     </linearGradient>
-    <clipPath id="sicon-clip-eye">
-      <ellipse cx="43" cy="51" rx="8.6" ry="11.6" />
-    </clipPath>
-    <radialGradient id="sicon-eye-berry" cx="50%" cy="58%" r="50%">
+    <radialGradient id="sicon-berry" cx="50%" cy="58%" r="50%">
       <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.46" />
       <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="sicon-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
-      <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
-    </linearGradient>
-    <clipPath id="sicon-clip-wink">
-      <path d="M 71.29 60.2 Q 85 42.12 98.71 60.2 A 3.4 3.4 0 0 1 93.29 64.3 Q 85 53.38 76.71 64.3 A 3.4 3.4 0 0 1 71.29 60.2 Z" />
-    </clipPath>
-
-    <!-- mouth + tongue: Sillymoji tongue_out() construction (matches 1f61c) -->
-    <linearGradient id="sicon-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#26101E" />
+    <linearGradient id="sicon-cavity" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26111F" />
       <stop offset="55%" stop-color="#451732" />
       <stop offset="100%" stop-color="#6B2046" />
     </linearGradient>
-    <linearGradient id="sicon-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+    <linearGradient id="sicon-teeth" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="70%" stop-color="#F6F7FC" />
+      <stop offset="70%" stop-color="#FAF9FF" />
       <stop offset="100%" stop-color="#DDE3F3" />
     </linearGradient>
-    <clipPath id="sicon-clip-mouth">
-      <path d="M 43.48 77.92 C 43.34 76.57 44.7 75.68 46.58 75.9 Q 64 77.75 81.42 75.9 C 83.3 75.68 84.66 76.57 84.52 77.92 C 83.58 87.6 75.38 93.76 64 93.76 C 52.62 93.76 44.42 87.6 43.48 77.92 Z" />
-    </clipPath>
-    <filter id="sicon-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1.1" />
-    </filter>
-    <filter id="sicon-blur-fine" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="0.9" />
-    </filter>
-    <radialGradient id="sicon-tongue" gradientUnits="userSpaceOnUse" cx="69" cy="96.54" r="25.2" fx="66" fy="92.34">
+    <radialGradient id="sicon-tongue" gradientUnits="userSpaceOnUse" cx="68" cy="102" r="24" fx="65" fy="99">
       <stop offset="0%" stop-color="#FF8DA8" />
       <stop offset="50%" stop-color="#FF5480" />
       <stop offset="100%" stop-color="#D1285C" />
     </radialGradient>
-    <linearGradient id="sicon-tongue-throat" gradientUnits="userSpaceOnUse" x1="0" y1="83.94" x2="0" y2="97.94">
-      <stop offset="0%" stop-color="#5A1233" stop-opacity="0.78" />
-      <stop offset="100%" stop-color="#5A1233" stop-opacity="0" />
+    <linearGradient id="sicon-throat" gradientUnits="userSpaceOnUse" x1="0" y1="91" x2="0" y2="100">
+      <stop offset="0%" stop-color="#451732" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#451732" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#451732" stop-opacity="0" />
     </linearGradient>
+    <clipPath id="sicon-clip-face">
+      <circle cx="64" cy="70" r="50" />
+    </clipPath>
+    <clipPath id="sicon-clip-dome">
+      <path d="M 21 43 V 42 A 43 23 0 0 1 107 42 V 43 Z" />
+    </clipPath>
+    <clipPath id="sicon-clip-band">
+      <path d="M 22.6 36.4 Q 64 46 105.4 36.4 A 4.6 4.6 0 0 1 107.6 45.3 Q 64 55 20.4 45.3 A 4.6 4.6 0 0 1 22.6 36.4 Z" />
+    </clipPath>
+    <clipPath id="sicon-clip-halo">
+      <rect x="34.4" y="51" width="17.2" height="17.6" />
+    </clipPath>
+    <clipPath id="sicon-clip-eye">
+      <ellipse cx="43" cy="51" rx="8.6" ry="11.6" />
+    </clipPath>
+    <clipPath id="sicon-clip-wink">
+      <path d="M 73.7 51.01 Q 85 36.6 96.3 51.01 A 2.8 2.8 0 0 1 91.9 54.47 Q 85 45.68 78.1 54.47 A 2.8 2.8 0 0 1 73.7 51.01 Z" />
+    </clipPath>
+    <clipPath id="sicon-clip-mouth">
+      <path d="M 41.5 84.2 C 41.2 82.4 42.6 81.2 44.6 81.5 Q 64 84.6 83.4 81.5 C 85.4 81.2 86.8 82.4 86.5 84.2 C 84.8 95.4 75.8 102.5 64 102.5 C 52.2 102.5 43.2 95.4 41.5 84.2 Z" />
+    </clipPath>
+    <filter id="sicon-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+    <filter id="sicon-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
+    </filter>
   </defs>
 
-  <!-- FACE -->
-  <circle cx="64" cy="70" r="50" fill="url(#sicon-face-base)" />
-  <g clip-path="url(#sicon-clip-face)">
-    <ellipse cx="64" cy="121" rx="46" ry="20" fill="url(#sicon-face-bounce)" />
-    <!-- brim contact shadow on forehead -->
-    <ellipse cx="65" cy="47" rx="46" ry="6.4" fill="#CC5229" opacity="0.3" filter="url(#sicon-blur)" />
+  <g id="layer-face">
+    <circle cx="64" cy="70" r="50" fill="url(#sicon-face)" />
+    <g clip-path="url(#sicon-clip-face)">
+      <circle cx="64" cy="124" r="40" fill="url(#sicon-bounce)" />
+      <path d="M 22.6 36.4 Q 64 46 105.4 36.4 A 4.6 4.6 0 0 1 107.6 45.3 Q 64 55 20.4 45.3 A 4.6 4.6 0 0 1 22.6 36.4 Z" transform="translate(1 3)" fill="#CC5229" fill-opacity="0.38" filter="url(#sicon-blur-shadow)" />
+    </g>
+    <ellipse cx="29" cy="84" rx="10" ry="6.5" fill="url(#sicon-blush)" />
+    <ellipse cx="99" cy="84" rx="10" ry="6.5" fill="url(#sicon-blush)" />
   </g>
 
-  <!-- BLUSH -->
-  <ellipse cx="31" cy="85" rx="10" ry="6.5" fill="url(#sicon-blush)" />
-  <ellipse cx="97" cy="85" rx="10" ry="6.5" fill="url(#sicon-blush)" />
-
-  <!-- HAT -->
-  <g transform="translate(0 -2)">
-    <!-- dome: r=52 circle above brim, teal base with violet wedge stripes -->
-    <g clip-path="url(#sicon-clip-cap)">
-      <g mask="url(#sicon-mask-dome)">
-        <rect x="8" y="10" width="112" height="36" fill="url(#sicon-cap-teal)" />
-        <polygon points="64,20 30,48 46,48" fill="url(#sicon-cap-violet)" />
-        <polygon points="64,20 64,48 80,48" fill="url(#sicon-cap-violet)" />
-        <polygon points="64,20 98,48 120,48 120,30" fill="url(#sicon-cap-violet)" />
-        <polygon points="64,20 8,30 8,48 12,48" fill="url(#sicon-cap-violet)" />
-        <rect x="8" y="10" width="112" height="36" fill="url(#sicon-cap-volume)" />
-        <ellipse cx="46" cy="28" rx="20" ry="9" transform="rotate(-18 46 28)" fill="url(#sicon-cap-shine)" />
-      </g>
+  <g id="layer-beanie">
+    <!-- Panels are nested half-ellipses sharing one apex: meridians of the dome at 18 and 54 degrees. -->
+    <path d="M 21 43 V 42 A 43 23 0 0 1 107 42 V 43 Z" fill="url(#sicon-teal)" />
+    <path d="M 29.2 45 V 42 A 34.8 23 0 0 1 98.8 42 V 45 Z" fill="url(#sicon-violet)" />
+    <path d="M 50.7 48 V 42 A 13.3 23 0 0 1 77.3 42 V 48 Z" fill="url(#sicon-teal)" />
+    <g clip-path="url(#sicon-clip-dome)">
+      <path d="M 21 43 V 42 A 43 23 0 0 1 107 42 V 43 Z" fill="url(#sicon-volume)" />
+      <ellipse cx="44" cy="28" rx="17" ry="6.5" transform="rotate(-24 44 28)" fill="url(#sicon-shine)" />
+      <path d="M 22.6 36.4 Q 64 46 105.4 36.4 A 4.6 4.6 0 0 1 107.6 45.3 Q 64 55 20.4 45.3 A 4.6 4.6 0 0 1 22.6 36.4 Z" transform="translate(0 -1.6)" fill="#401C8C" fill-opacity="0.34" filter="url(#sicon-blur-ridge)" />
     </g>
-    <!-- brim: darker under-lip for thickness, lit top band, feathered clipped sheen -->
-    <ellipse cx="64" cy="47" rx="47" ry="6" fill="url(#sicon-brim-lip)" />
-    <ellipse cx="64" cy="45.4" rx="47" ry="5.6" fill="url(#sicon-brim)" />
-    <g clip-path="url(#sicon-clip-brim)">
-      <path d="M 24 43.6 Q 56 39.4 92 42.4" fill="none" stroke="#FFE1EE" stroke-width="2.4" stroke-linecap="round" opacity="0.6" filter="url(#sicon-blur-ridge)" />
-    </g>
-
-    <!-- propeller (blades/hub +2 Y so the top clears the 4px guard) -->
-    <rect x="62" y="14" width="4" height="8" rx="2" fill="#A64E29" />
-    <circle cx="64" cy="21" r="4.5" fill="url(#sicon-hub)" />
-    <ellipse cx="51" cy="13" rx="12" ry="3.6" transform="rotate(-6 51 13)" fill="url(#sicon-blade-l)" />
-    <ellipse cx="77" cy="13" rx="12" ry="3.6" transform="rotate(6 77 13)" fill="url(#sicon-blade-r)" />
-    <ellipse cx="48" cy="11.6" rx="6" ry="1.1" transform="rotate(-6 48 11.6)" fill="#FFFFFF" opacity="0.6" />
-    <ellipse cx="74" cy="11.6" rx="6" ry="1.1" transform="rotate(6 74 11.6)" fill="#FFFFFF" opacity="0.6" />
-    <circle cx="64" cy="13" r="3.2" fill="url(#sicon-hub)" />
-    <path d="M 36 9.4 Q 32.4 12.4 35 16" fill="none" stroke="#FF6BA6" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-    <path d="M 92 9.4 Q 95.6 12.4 93 16" fill="none" stroke="#3DBBFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-  </g>
-
-  <!-- EYES (canonical 1f61c, scaled to the r=50 face, 6px lower to clear the brim) -->
-  <g transform="translate(64 76) scale(0.893) translate(-64 -64)">
-    <g id="eye-left">
-      <g clip-path="url(#sicon-clip-halo)"><ellipse cx="43" cy="53.8" rx="8.6" ry="11.6" fill="#D95E32" fill-opacity="0.14" filter="url(#sicon-blur)" /><ellipse cx="43" cy="52.6" rx="8.6" ry="11.6" fill="url(#sicon-eye-halo)" /></g>
-      <ellipse cx="43" cy="51" rx="8.6" ry="11.6" fill="url(#sicon-eye-base)" />
-      <g clip-path="url(#sicon-clip-eye)"><ellipse cx="43" cy="57.96" rx="6.79" ry="5.5" fill="url(#sicon-eye-berry)" /></g>
-      <ellipse cx="40.1" cy="45.9" rx="2.9" ry="3.7" transform="rotate(-20 40.1 45.9)" fill="url(#sicon-catchlight)" />
-      <circle cx="46.5" cy="56.2" r="1.6" fill="#FFFDF8" fill-opacity="0.88" />
-    </g>
-    <g id="eye-right" transform="translate(85 49) scale(0.8) translate(-85 -57.6)">
-      <path d="M 74 63.95 Q 85 49.45 96 63.95" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#sicon-blur)" />
-      <g clip-path="url(#sicon-clip-wink)"><path d="M 71.29 60.2 Q 85 42.12 98.71 60.2 A 3.4 3.4 0 0 1 93.29 64.3 Q 85 53.38 76.71 64.3 A 3.4 3.4 0 0 1 71.29 60.2 Z" fill="#3B1A2E" /><path d="M 72.65 61.22 Q 85 44.94 97.35 61.22" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.86" stroke-linecap="round" filter="url(#sicon-blur-ridge)" /></g>
+    <path d="M 22.6 36.4 Q 64 46 105.4 36.4 A 4.6 4.6 0 0 1 107.6 45.3 Q 64 55 20.4 45.3 A 4.6 4.6 0 0 1 22.6 36.4 Z" fill="url(#sicon-band)" />
+    <g clip-path="url(#sicon-clip-band)">
+      <ellipse cx="46" cy="42.2" rx="28" ry="3" transform="rotate(7 46 42.2)" fill="url(#sicon-shine)" />
+      <path d="M 20 46.2 Q 64 56 108 46.2" fill="none" stroke="#9C1E63" stroke-width="2.6" stroke-opacity="0.5" filter="url(#sicon-blur-ridge)" />
     </g>
   </g>
 
-  <!-- MOUTH + TONGUE (canonical 1f61c geometry, scaled to the r=50 face at cy=70) -->
-  <g transform="translate(64 70) scale(0.893) translate(-64 -64)">
-    <g id="layer-mouth">
-      <path d="M 43.48 77.92 C 43.34 76.57 44.7 75.68 46.58 75.9 Q 64 77.75 81.42 75.9 C 83.3 75.68 84.66 76.57 84.52 77.92 C 83.58 87.6 75.38 93.76 64 93.76 C 52.62 93.76 44.42 87.6 43.48 77.92 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#sicon-blur)" />
-      <path d="M 43.48 77.92 C 43.34 76.57 44.7 75.68 46.58 75.9 Q 64 77.75 81.42 75.9 C 83.3 75.68 84.66 76.57 84.52 77.92 C 83.58 87.6 75.38 93.76 64 93.76 C 52.62 93.76 44.42 87.6 43.48 77.92 Z" fill="url(#sicon-mouth-cavity)" />
-      <g clip-path="url(#sicon-clip-mouth)">
-        <path d="M 43.12 79.76 Q 64 81.56 84.88 79.76 L 84.88 81.44 Q 64 83.24 43.12 81.44 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#sicon-blur-soft)" />
-        <path d="M 44.42 76.07 Q 64 77.92 83.58 76.07 L 83.44 78.76 C 83.3 79.65 82.29 80.21 80.85 80.38 Q 64 81.89 47.15 80.38 C 45.71 80.21 44.7 79.65 44.56 78.76 Z" fill="url(#sicon-teeth)" />
-        <path d="M 43.48 77.92 C 43.34 76.57 44.7 75.68 46.58 75.9 Q 64 77.75 81.42 75.9 C 83.3 75.68 84.66 76.57 84.52 77.92 C 83.58 87.6 75.38 93.76 64 93.76 C 52.62 93.76 44.42 87.6 43.48 77.92 Z" fill="none" stroke="#331528" stroke-width="2.6" />
-      </g>
+  <g id="layer-propeller">
+    <ellipse cx="64" cy="20.4" rx="6.6" ry="3.4" fill="url(#sicon-gold)" />
+    <rect x="62.2" y="12" width="3.6" height="8.4" rx="1.8" fill="#A64E29" />
+    <g transform="rotate(-6 64 12.4)">
+      <path d="M 64 12.4 C 56 8.6 45 7.6 36.6 8.8 C 32 9.6 32 15 36.6 15.6 C 46 16.4 56 15 64 12.4 Z" fill="url(#sicon-blade-l)" />
+      <path d="M 64 12.4 C 72 8.6 83 7.6 91.4 8.8 C 96 9.6 96 15 91.4 15.6 C 82 16.4 72 15 64 12.4 Z" fill="url(#sicon-blade-r)" />
+      <ellipse cx="43.5" cy="10.1" rx="7" ry="0.9" fill="#FFFFFF" fill-opacity="0.6" />
+      <ellipse cx="83" cy="10.1" rx="6" ry="0.8" fill="#FFFFFF" fill-opacity="0.45" />
     </g>
-    <g id="layer-tongue">
-      <path d="M 58.5 94.44 A 10.5 10.5 0 0 1 79.5 94.44 L 79.5 101.44 A 10.5 10.5 0 0 1 58.5 101.44 Z" transform="rotate(10 69 83.94) translate(0.6 1.8)" fill="#C9483B" fill-opacity="0.22" filter="url(#sicon-blur)" />
-      <g transform="rotate(10 69 83.94)">
-        <path d="M 58.5 94.44 A 10.5 10.5 0 0 1 79.5 94.44 L 79.5 101.44 A 10.5 10.5 0 0 1 58.5 101.44 Z" fill="url(#sicon-tongue)" />
-        <path d="M 69 93.94 L 69 103.54" stroke="#D1285C" stroke-opacity="0.5" stroke-width="1.7" stroke-linecap="round" filter="url(#sicon-blur-fine)" />
-        <g clip-path="url(#sicon-clip-mouth)" transform="rotate(-10 69 83.94)">
-          <g transform="rotate(10 69 83.94)"><path d="M 58.5 94.44 A 10.5 10.5 0 0 1 79.5 94.44 L 79.5 101.44 A 10.5 10.5 0 0 1 58.5 101.44 Z" fill="url(#sicon-tongue-throat)" /></g>
-        </g>
-      </g>
+    <circle cx="64" cy="12.2" r="4" fill="url(#sicon-gold)" />
+  </g>
+
+  <!-- 1f61c eye pair, scaled to this face -->
+  <g id="layer-eyes" transform="translate(64 66) scale(0.95) translate(-64 -51)">
+    <g clip-path="url(#sicon-clip-halo)">
+      <ellipse cx="43" cy="53.8" rx="8.6" ry="11.6" fill="#D95E32" fill-opacity="0.14" filter="url(#sicon-blur-shadow)" />
+      <ellipse cx="43" cy="52.6" rx="8.6" ry="11.6" fill="url(#sicon-halo)" />
+    </g>
+    <ellipse cx="43" cy="51" rx="8.6" ry="11.6" fill="url(#sicon-eye)" />
+    <g clip-path="url(#sicon-clip-eye)">
+      <ellipse cx="43" cy="57.96" rx="6.79" ry="5.5" fill="url(#sicon-berry)" />
+    </g>
+    <ellipse cx="40.1" cy="45.9" rx="2.9" ry="3.7" transform="rotate(-20 40.1 45.9)" fill="#FFFFFF" fill-opacity="0.95" />
+    <circle cx="46.5" cy="56.2" r="1.6" fill="#FFFDF8" fill-opacity="0.88" />
+    <path d="M 75.9 54.44 Q 85 42.84 94.1 54.44" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#sicon-blur-shadow)" />
+    <g clip-path="url(#sicon-clip-wink)">
+      <path d="M 73.7 51.01 Q 85 36.6 96.3 51.01 A 2.8 2.8 0 0 1 91.9 54.47 Q 85 45.68 78.1 54.47 A 2.8 2.8 0 0 1 73.7 51.01 Z" fill="#3B1A2E" />
+      <path d="M 74.8 51.88 Q 85 38.87 95.2 51.88" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#sicon-blur-ridge)" />
+    </g>
+  </g>
+
+  <g id="layer-mouth">
+    <path d="M 41.5 84.2 C 41.2 82.4 42.6 81.2 44.6 81.5 Q 64 84.6 83.4 81.5 C 85.4 81.2 86.8 82.4 86.5 84.2 C 84.8 95.4 75.8 102.5 64 102.5 C 52.2 102.5 43.2 95.4 41.5 84.2 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.18" filter="url(#sicon-blur-shadow)" />
+    <path d="M 41.5 84.2 C 41.2 82.4 42.6 81.2 44.6 81.5 Q 64 84.6 83.4 81.5 C 85.4 81.2 86.8 82.4 86.5 84.2 C 84.8 95.4 75.8 102.5 64 102.5 C 52.2 102.5 43.2 95.4 41.5 84.2 Z" fill="url(#sicon-cavity)" />
+    <g clip-path="url(#sicon-clip-mouth)">
+      <path d="M 40 79 H 88 V 85.6 Q 64 90.2 40 85.6 Z" fill="url(#sicon-teeth)" />
+      <path d="M 41.5 84.2 C 41.2 82.4 42.6 81.2 44.6 81.5 Q 64 84.6 83.4 81.5 C 85.4 81.2 86.8 82.4 86.5 84.2 C 84.8 95.4 75.8 102.5 64 102.5 C 52.2 102.5 43.2 95.4 41.5 84.2 Z" fill="none" stroke="#331528" stroke-width="2.4" />
+    </g>
+  </g>
+
+  <g id="layer-tongue">
+    <g transform="rotate(-8 68 92)">
+      <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" transform="translate(0.6 1.8)" fill="#C9483B" fill-opacity="0.24" filter="url(#sicon-blur-shadow)" />
+      <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" fill="url(#sicon-tongue)" />
+      <path d="M 68 97 V 106" fill="none" stroke="#D1285C" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round" filter="url(#sicon-blur-ridge)" />
+    </g>
+    <g clip-path="url(#sicon-clip-mouth)">
+      <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" transform="rotate(-8 68 92)" fill="url(#sicon-throat)" />
     </g>
   </g>
 </svg>

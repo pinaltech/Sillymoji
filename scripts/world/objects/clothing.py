@@ -27,10 +27,11 @@ sym("1f453", "round glasses: two sky-glass lenses in dark plum round frames join
 
 @sym("1f576", "sunglasses: two glossy dark indigo lenses with soft highlights in a plum frame joined by a bridge, with temple arms")
 def _(g):
-    lens = "M 10 52 H 56 V 70 Q 56 92 33 92 Q 10 92 10 70 Z"
-    P(g, pair(lens, 5), "navy", bbox=(8, 50, 120, 94), crown=0.8, gloss=True)
+    lens = pair("M 10 52 H 56 V 70 Q 56 92 33 92 Q 10 92 10 70 Z", 5)
+    P(g, lens, "navy", bbox=(8, 50, 120, 94), crown=0.8, gloss=True)
+    dark_rim(g, lens, op=0.5)
     L(g, "M 56 60 Q 64 52 72 60", 6, "plum", sh=False, flat=True)
-    P(g, rr(8, 46, 112, 10, 5), "plum", sh=True, flat=True)
+    P(g, rr(7, 46, 114, 10, 5), "plum", sh=True, flat=True)
     for x in (22, 86):
         HL(g, f"M {x} 66 Q {x + 2} 60 {x + 10} 58", 3.4, 0.7)
 
@@ -114,17 +115,21 @@ def _(g):
 
 @sym("1f9e4", "gloves: a pair of blue knitted gloves with rounded fingers, thumbs and pearl ribbed cuffs, tilted toward each other")
 def _(g):
-    def glove(ramp):
-        P(g, rr(36, 44, 54, 48, 14), ramp, gloss=True, bbox=(22, 16, 92, 112))
-        for x, y, h in ((36, 20, 36), (51, 12, 44), (66, 14, 42), (80, 24, 32)):
-            P(g, rr(x, y, 12, h + 10, 6), ramp, sh=False, bbox=(22, 16, 92, 112))
-        P(g, rr(22, 54, 26, 13, 6.5), ramp, sh=False, bbox=(22, 16, 92, 112))
+    def glove(ramp, rim=False):
+        bb = (18, 12, 92, 104)
+        hand = Shape().fill(rr(36, 44, 54, 54, 14))
+        for x, y in ((36, 21), (50, 13), (64, 14), (78, 24)):
+            hand.fill(rr(x, y, 12, 40, 6))
+        hand.stroke("M 47 82 C 38 78 32 68 26 56", 14)
+        P(g, hand, ramp, gloss=True, bbox=bb)
+        if rim:
+            dark_rim(g, hand, op=0.5)
         P(g, rr(36, 90, 54, 22, 5), "pearl", hem=True, sh=True)
         for x in range(44, 90, 8):
             I(g, f"M {x} 93 V 109", "#A7B2DB", w=1.8)
-    g.xf = mm(R(14, 64, 64), mm(T(14, -4), S(0.84, 0.84, 64, 64)))
-    glove("navy")
-    g.xf = mm(R(-12, 64, 64), mm(T(-12, 6), S(0.86, 0.86, 64, 64)))
+    g.xf = mm(R(14, 64, 64), mm(T(17, -5), mm(S(0.84, 0.84, 64, 64), S(-1, 1, 64, 64))))
+    glove("navy", rim=True)
+    g.xf = mm(R(-12, 64, 64), mm(T(-14, 6), S(0.86, 0.86, 64, 64)))
     glove("blue")
     g.xf = None
 
@@ -155,15 +160,19 @@ def _(g):
 
 @sym("1f458", "kimono: a red robe with wide long sleeves, a white crossed collar, a golden obi belt tied in a bow and a flowing hem")
 def _(g):
-    P(g, rr(34, 14, 60, 104, 6), "red", bbox=(6, 14, 122, 118), gloss=True)
-    for x in (6, 88):
-        P(g, rr(x, 30, 34, 56, 10), "red", sh=True)
-        P(g, rr(x, 74, 34, 12, 6), "pearl", sh=False, clip=rr(x, 30, 34, 56, 10), flat=True)
-    P(g, poly_d([(48, 14), (80, 14), (64, 58)]), "pearl", hem=True, sh=False)
-    I(g, "M 76 14 L 54 58", "#C9164B", w=3.2)
-    I(g, "M 50 14 L 76 66", "#C9164B", w=3.4)
-    P(g, rr(34, 66, 60, 16, 3), "gold", sh=True)
-    P(g, Shape().fill(rpoly([(64, 70), (82, 62), (82, 90), (64, 80)], 3)).fill(rpoly([(64, 70), (46, 62), (46, 90), (64, 80)], 3)), "gold", sh=False)
+    robe = rpoly([(50, 12), (78, 12), (116, 26), (121, 78), (94, 82), (89, 56), (95, 118), (33, 118), (39, 56), (34, 82), (7, 78), (12, 26)],
+                 [2, 2, 9, 5, 5, 3, 4, 4, 3, 5, 5, 9])
+    P(g, robe, "red", bbox=(7, 12, 121, 118), gloss=True)
+    for a, b in (((4, 71), (35.5, 75)), ((124, 71), (92.5, 75))):
+        P(g, poly_d([a, b, (b[0], b[1] + 14), (a[0], a[1] + 14)]), "pearl", sh=False, clip=robe, flat=True)
+    I(g, "M 39 56 L 41 40 M 89 56 L 87 40", "#9A1240", w=2.2, op=0.45)
+    P(g, poly_d([(50, 11), (78, 11), (64, 38)]), "brick", sh=False, clip=robe, flat=True)
+    L(g, "M 49 11 L 64 37", 7, "pearl", hem=True, sh=False, clip=robe)
+    L(g, "M 79 11 L 47 68", 7, "pearl", hem=True, sh=False, clip=robe)
+    I(g, "M 54 84 L 50 117", "#9A1240", w=2.4, op=0.45)
+    P(g, rr(36, 64, 56, 18, 4), "gold", sh=True)
+    P(g, Shape().fill(rpoly([(64, 70), (80, 62), (80, 84), (64, 76)], 3)).fill(rpoly([(64, 70), (48, 62), (48, 84), (64, 76)], 3)), "yellow", sh=True)
+    P(g, rr(59, 67, 10, 12, 4), "gold", sh=False)
 
 
 @sym("1fa73", "shorts: teal shorts with a pearl waistband, a drawstring bow and two short legs")
@@ -216,9 +225,10 @@ def _(g):
 
 @sym("1f45c", "handbag: a red trapezoid handbag with a rounded carry handle, a gold clasp and soft top highlights")
 def _(g):
-    L(g, "M 38 44 C 36 8 92 8 90 44", 7, "wood", sh=True)
-    P(g, "M 18 50 H 110 L 118 106 Q 118 114 108 114 H 20 Q 10 114 10 106 Z", "red", bbox=(10, 50, 118, 114), gloss=True)
-    P(g, "M 18 50 H 110 L 112 66 H 16 Z", "red", sh=False)
+    bag = rpoly([(18, 50), (110, 50), (118, 114), (10, 114)], [5, 5, 10, 10])
+    L(g, "M 38 58 V 40 C 38 6 90 6 90 40 V 58", 7, "wood", sh=True)
+    P(g, bag, "red", bbox=(10, 50, 118, 114), gloss=True)
+    P(g, "M 14 50 H 114 V 66 H 14 Z", "red", sh=False, clip=bag)
     P(g, rr(54, 58, 20, 14, 4), "gold", sh=True)
     I(g, Shape().disc(64, 66, 2.2), "#A64E29")
 
@@ -268,35 +278,46 @@ def shoe_sole(g, d, ramp="plum"):
 
 @sym("1f45f", "running shoe: a blue athletic shoe in left-facing side view with a thick pearl sole, a white swoosh stripe, laces and a pull tab")
 def _(g):
-    P(g, "M 10 86 C 10 74 26 70 38 66 L 64 54 C 66 40 72 32 86 32 H 108 V 88 Z", "blue", bbox=(8, 32, 110, 90), gloss=True, crown=0.7)
+    P(g, rr(97, 25, 10, 18, 4), "red", sh=True, flat=True)
+    P(g, "M 10 88 C 10 74 26 70 38 66 L 58 57 Q 64 54 66 47 C 69 37 76 32 86 32 H 98 C 104 32 106 36 106 42 C 105 56 111 64 110 78 V 88 Z", "blue", bbox=(8, 32, 110, 90), gloss=True, crown=0.7)
     P(g, rr(6, 82, 108, 18, 8), "pearl", hem=True, sh=True)
-    I(g, "M 30 78 Q 64 76 92 52", "#FFFFFF", w=5, op=0.95)
-    for x in (60, 70, 80):
-        I(g, f"M {x} 46 L {x + 6} 54", "#E6FCFF", w=3)
-    P(g, rr(100, 28, 12, 10, 4), "red", sh=False, flat=True)
+    I(g, "M 30 78 Q 66 77 94 54", "#FFFFFF", w=5, op=0.95)
+    for x, y in ((62, 59), (68.5, 51), (73, 42.5)):
+        I(g, f"M {x} {y} L {x + 8} {y + 5}", "#E6FCFF", w=3)
 
 
 @sym("1f97e", "hiking boot: a tall tan-brown leather boot in left-facing side view with a chunky dark lugged sole, red laces and a padded ankle collar")
 def _(g):
-    P(g, "M 8 92 C 8 78 24 74 38 70 L 54 58 V 16 H 108 V 94 Z", "wood", bbox=(8, 16, 110, 94), gloss=True)
-    P(g, rr(52, 12, 58, 14, 6), "brown", sh=False)
-    P(g, rr(4, 92, 108, 16, 6), "plum", sh=True, flat=True)
-    for x in range(10, 108, 10):
-        I(g, f"M {x} 100 v 8", "#6E3A26", w=3.6)
-    for y in (30, 44, 58):
-        I(g, f"M 54 {y} H 88", "#FF4545", w=3.2)
-    for y in (30, 44, 58):
-        I(g, Shape().disc(54, y, 2.4) + Shape().disc(88, y, 2.4), "#FFE3C7")
+    lugs = Shape()
+    for x in range(10, 104, 16):
+        lugs.fill(rr(x, 96, 11, 14, 2.5))
+    sole = rr(4, 90, 109, 14, 6)
+    P(g, lugs, "slate", sh=True, flat=True)
+    P(g, "M 8 94 C 8 78 24 74 38 70 L 46 65 Q 54 60 54 50 V 16 H 104 C 102 36 103 52 107 64 C 110 73 110 84 109 94 Z", "wood", bbox=(8, 16, 110, 94), gloss=True)
+    P(g, rr(50, 12, 58, 14, 6), "brown", sh=False)
+    P(g, sole, "plum", sh=True, flat=True)
+    dark_rim(g, sole, op=0.5, k=(2, 2.4))
+    for y in (34, 46, 58):
+        I(g, f"M 62 {y} H 88", "#FF4545", w=3.2)
+        I(g, Shape().disc(62, y, 2.4) + Shape().disc(88, y, 2.4), "#FFE3C7")
 
 
-@sym("1f462", "woman's boot: a tall brown leather boot in left-facing side view with a pointed toe, a tall shaft, a stacked heel and a buckle strap")
+@sym("1f462", "woman's boot: a tall brown leather boot in left-facing side view with a shaft that narrows to the ankle, a curved instep, an almond toe, a raised arch on a slim dark sole, a tall tapered heel and a buckled ankle strap")
 def _(g):
-    P(g, "M 10 94 C 10 82 30 80 46 76 L 56 68 V 12 H 100 V 94 Z", "brown", bbox=(10, 12, 100, 94), gloss=True)
-    P(g, rr(50, 8, 54, 12, 5), "wood", sh=False)
-    P(g, "M 70 90 H 104 L 98 116 H 72 Z", "brown", sh=True)
-    P(g, rr(6, 92, 98, 9, 4), "plum", sh=True, flat=True)
-    P(g, rr(52, 48, 44, 8, 3), "wood", sh=False)
-    P(g, rr(70, 45, 8, 14, 2), "gold", sh=True)
+    boot = ("M 54 12 C 56 34 62 48 61 62 C 60 78 46 86 30 92 C 17 97 9 102 9 109 C 9 113 12 114 17 114 H 40 "
+            "C 56 114 62 101 78 97 C 87 95 95 97 101 99 C 106 88 97 78 97 64 C 97 46 105 32 106 12 Z")
+    P(g, "M 77 92 L 103 94 C 102 104 99 111 99 116 Q 99 118 97 118 H 89 Q 87 118 87 116 C 87 107 83 101 77 98 Z", "plum", sh=True, flat=True)
+    P(g, boot, "brown", bbox=(9, 12, 106, 114), gloss=True)
+    sole = Shape().stroke("M 13 114 H 40 C 57 114 63 101 78 97.5 C 87 95.5 94 97 98.5 98.8", 5)
+    P(g, sole, "plum", sh=True, flat=True)
+    dark_rim(g, sole, op=0.5, k=(1.2, 1.8))
+    I(g, "M 92 24 C 90 40 85 50 85 62", "#54222D", w=2.2, op=0.45)
+    P(g, "M 58 60 C 72 68 86 68 100 62 V 71 C 86 77 72 77 58 70 Z", "wood", sh=False, clip=boot)
+    P(g, rr(69, 61, 13, 15, 3), "gold", sh=True)
+    P(g, rr(73, 65, 5, 7, 1.5), "brown", sh=False, flat=True)
+    P(g, rr(50, 7, 60, 12, 5), "wood", sh=True)
+    HL(g, "M 20 101 Q 28 96 38 93", 3, 0.6)
+    HL(g, "M 63 28 Q 67 40 67.5 52", 3, 0.4)
 
 
 @sym("1faae", "hair pick: a red-orange afro comb with a sculpted curved handle above the teeth bar and five long parallel teeth")
@@ -439,11 +460,12 @@ def _(g):
 
 @sym("1f9e5", "coat: a brown long winter coat with wide lapels, two rows of gold buttons, a belt and deep pockets")
 def _(g):
-    body = "M 40 12 L 64 34 L 88 12 L 112 30 L 120 106 H 98 L 94 54 V 118 H 34 V 54 L 30 106 H 8 L 16 30 Z"
+    body = rpoly([(40, 12), (64, 34), (88, 12), (112, 30), (120, 106), (98, 106), (94, 54), (94, 118), (34, 118), (34, 54), (30, 106), (8, 106), (16, 30)],
+                 [2, 2, 2, 8, 4, 4, 2, 4, 4, 2, 4, 4, 8])
     P(g, body, "brown", bbox=(8, 12, 120, 118), gloss=True)
-    P(g, poly_d([(40, 12), (64, 34), (50, 64), (38, 40)]), "wood", sh=False)
-    P(g, poly_d([(88, 12), (64, 34), (78, 64), (90, 40)]), "wood", sh=False)
+    P(g, poly_d([(40, 12), (64, 34), (50, 64), (38, 40)]), "wood", sh=False, clip=body)
+    P(g, poly_d([(88, 12), (64, 34), (78, 64), (90, 40)]), "wood", sh=False, clip=body)
     P(g, rr(34, 76, 60, 9, 2), "wood", sh=False)
     for y in (46, 62, 96):
         I(g, Shape().disc(58, y, 2.6) + Shape().disc(70, y, 2.6), "#FFCF38")
-    I(g, "M 40 98 H 56 M 72 98 H 88", "#54222D", w=2, op=0.6)
+    I(g, "M 38 100 L 50 97 M 78 97 L 90 100", "#54222D", w=2.4, op=0.7)

@@ -80,7 +80,7 @@ def _(g):
     I(g, "M 22 66 L 106 66", "#FFFFFF", w=3, op=0.4)
 
 
-@sym("1f355", "pizza: a triangular pizza slice with a thick golden crust on top, melted yellow cheese, three red pepperoni discs, green pepper bits and a basil leaf, with a drip of cheese at the tip")
+@sym("1f355", "pizza: a triangular pizza slice with a thick golden crust on top, melted yellow cheese, three red pepperoni discs, green pepper bits and a basil leaf")
 def _(g):
     # slice: wedge with a slightly arched back edge
     slice_ = "M 12 40 Q 64 30 116 40 L 70 116 C 67 121 61 121 58 116 Z"
@@ -90,40 +90,41 @@ def _(g):
     crust = "M 8 38 C 6 28 26 20 64 20 C 102 20 122 28 120 38 C 120 46 110 44 64 40 C 18 44 8 46 8 38 Z"
     P(g, crust, "crust", bbox=(6, 20, 122, 46), gloss=False, crown=0.7)
     I(g, "M 18 30 C 40 25 88 25 110 30", "#FFF4CC", w=2.6, op=0.6)
-    # cheese drip at the tip
-    P(g, "M 60 112 C 61 118 61 122 63 124 C 66 125 68 122 67 117 C 67 114 66 112 64 110 Z", "cheese", sh=False, bbox=(60, 110, 68, 125), gloss=False, flat=True)
     # flat pepperoni discs (slight tilt) with a darker cupped rim
     for x, y, r in ((42, 54, 10), (78, 54, 10), (60, 80, 9)):
         P(g, ell(x, y, r, r * 0.86), "pepperoni", sh=True, bbox=(x - r, y - r, x + r, y + r), gloss=False, crown=0.5)
         I(g, Shape().stroke(ell(x, y, r * 0.8, r * 0.68), 1.4), "#8F1245", op=0.45)
         dots(g, [(x - 3, y - 1), (x + 3, y + 2), (x + 1, y - 4)], 1.2, "#8F1245", 0.5)
         spec(g, x - 4, y - 4, 2.6, 1.1, -20, 0.6)
-    for x, y in ((58, 50), (92, 46), (76, 72), (48, 70), (66, 96)):
+    for x, y in ((58, 50), (92, 46), (48, 70), (66, 96)):
         I(g, Shape().fill(rr(x - 3.4, y - 2.0, 6.8, 4.0, 2)).tf(R(x * 3, x, y)), "#2EB85A")
-    P(g, leaf_d(36, 50, 50, 40, 4.5), "leaf", sh=False, flat=True)
+    P(g, leaf_d(75, 82, 91, 69, 6), "leaf", sh=False, flat=True)
     I(g, "M 26 48 C 34 62 44 80 54 98", "#FFF6A8", w=2.6, op=0.5, clip=slice_)
 
 
-@sym("1f32d", "hot dog: a glossy brown sausage sticking out of both ends of a golden soft bun, topped with a zigzag of yellow mustard and red ketchup, tilted diagonally")
+@sym("1f32d", "hot dog: a glossy brown sausage sticking out of both ends of a golden soft bun, topped with a wavy line of yellow mustard, tilted diagonally")
 def _(g):
     g.xf = R(-26, 64, 64)
-    # back half of the bun
-    P(g, rr(16, 48, 96, 26, 13), "crust", bbox=(16, 48, 112, 74), gloss=False, crown=0.4)
+    # split bun: one long rounded roll, the back half rising behind the sausage and the front half cradling it
+    P(g, rr(12, 38, 104, 44, 22), "crust", bbox=(12, 38, 116, 82), gloss=False, crown=0.6)
+    I(g, "M 28 43 C 48 40.5 72 40.5 92 42", "#FFF4CC", w=2.4, op=0.6)
     # sausage: longer than the bun, reddish, rounded ends
-    P(g, rr(2, 50, 124, 22, 11), "frank", bbox=(2, 50, 126, 72), gloss=True, crown=0.8)
-    I(g, "M 10 55 C 40 52 90 52 118 55", "#FFFFFF", w=2.6, op=0.5)
+    P(g, rr(3, 50, 122, 24, 12), "frank", bbox=(3, 50, 125, 74), gloss=False, crown=0.8)
+    I(g, "M 14 55 C 40 53 88 53 112 55", "#FFFFFF", w=2.4, op=0.4)
     # smooth wavy mustard line (no zigzag), sitting on the sausage
-    wv = "M 18 60 " + " ".join(f"Q {f(24 + i * 12)} {54 if i % 2 == 0 else 66} {f(30 + i * 12)} 60" for i in range(8))
-    I(g, wv, "#B88A00", w=5.2, op=0.35)
-    I(g, wv, "#FFD21F", w=4.2)
-    # front half of the bun, lip covering the bottom of the sausage
-    P(g, "M 12 66 C 12 90 22 100 36 100 L 92 100 C 106 100 116 90 116 66 C 100 74 28 74 12 66 Z", "crust", bbox=(12, 62, 116, 100), gloss=False, crown=0.6)
-    I(g, "M 20 72 C 40 78 88 78 108 72", "#FFF4CC", w=2.4, op=0.6)
+    wv = "M 18 62 " + " ".join(f"Q {f(24 + i * 12)} {56 if i % 2 == 0 else 68} {f(30 + i * 12)} 62" for i in range(8))
+    I(g, wv, "#8A3A00", w=5.6, op=0.35)
+    I(g, wv, "#FFD21F", w=4.4)
+    P(g, "M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z", "crust", bbox=(9, 66, 119, 100), gloss=False, crown=0.6)
+    I(g, "M 20 77.5 C 44 82 84 82 108 77.5", "#FFF4CC", w=2.4, op=0.6)
     g.xf = None
 
 
 @sym("1f96a", "sandwich: a layered sandwich seen from the side with two toasted bread slices, a ruffled lettuce leaf, a red tomato slice, pink ham and yellow cheese, held by a toothpick with a red flag")
 def _(g):
+    # toothpick first: the back slice covers its lower end, so it is stuck INTO the bread
+    L(g, "M 66 4 L 66 60", 3.0, "wood", sh=False, flat=True)
+    P(g, rpoly([(66, 4), (88, 10), (66, 17)], 2), "tomato", sh=True, flat=True)
     # back half (triangle, offset up-right), mostly hidden: just crust + bread face
     back = rpoly([(40, 18), (120, 98), (40, 98)], 7)
     P(g, back, "crust", bbox=(40, 18, 120, 98), gloss=False, crown=0.5)
@@ -140,10 +141,7 @@ def _(g):
     lett = "M 0 68 " + " ".join(f"Q {4 + i * 8} {64 if i % 2 else 71} {8 + i * 8} 68" for i in range(16)) + " L 128 75 L 0 75 Z"
     I(g, lett, "#2EB85A", clip=inner)
     I(g, "M 0 82.5 L 128 82.5", "#FFFFFF", w=1.2, op=0.45, clip=inner)
-    I(g, "M 14 40 L 14 104", "#FFF4CC", w=2.4, op=0.55, clip=tri)
-    # toothpick with a flag through the back half
-    L(g, "M 66 4 L 66 40", 3.0, "wood", sh=False, flat=True)
-    P(g, rpoly([(66, 4), (88, 10), (66, 17)], 2), "tomato", sh=True, flat=True)
+    I(g, "M 11.4 44 L 11.4 106", "#FFF4CC", w=2.4, op=0.55, clip=tri)
 
 
 @sym("1f32e", "taco: a golden folded corn taco shell with a curved crescent opening wrapping ruffled green lettuce, seasoned brown meat, diced red tomato and shredded yellow cheese inside the shell")
@@ -301,24 +299,25 @@ def _(g):
     I(g, "M 28 70 C 34 56 46 48 58 46", "#FFFFFF", w=3, op=0.5)
 
 
-@sym("1fad4", "tamale: a plump cream-yellow masa tamale log lying diagonally on a bed of three fanned fresh green corn-husk leaves with lengthwise ribs, striped with red sauce and tied in the middle with a thin string")
+@sym("1fad4", "tamale: a plump cream-yellow masa tamale log lying diagonally on an opened straw-coloured corn husk with lengthwise ribs, striped with red sauce, the husk tied with string at one end and fanning out beyond it")
 def _(g):
     g.xf = R(-28, 64, 66)
-    # straw corn husk boat: blunt folded end at the left, gathered + tied point at the right
-    husk = "M 10 50 C 10 44 16 40 24 40 L 84 40 C 102 42 114 56 126 66 C 114 76 102 90 84 92 L 24 92 C 16 92 10 88 10 82 Z"
+    # straw corn husk boat: blunt folded end at the left, pinched by the string and fanned out again at the right
+    husk = ("M 10 50 C 10 44 16 40 24 40 L 76 40 C 90 42 97 54 103 59 C 109 54 115 49 122 48 C 126 48 125 52 123 56 C 120 63 120 69 123 76 "
+            "C 125 80 126 84 122 84 C 115 83 109 78 103 73 C 97 78 90 90 76 92 L 24 92 C 16 92 10 88 10 82 Z")
     P(g, husk, "husk", bbox=(10, 40, 126, 92), gloss=False, crown=0.6)
     rib = Shape()
     for dy in (-20, -12, -4, 4, 12, 20):
-        rib = rib + Shape().stroke(f"M 12 {66 + dy} C 50 {66 + dy * 1.05} 96 {66 + dy * 0.8} 124 66", 1.4)
+        rib = rib + Shape().stroke(f"M 12 {66 + dy} C 50 {66 + dy * 1.05} 88 {66 + dy * 0.9} 103 {f(66 + dy * 0.2)} L 124 {f(66 + dy * 0.7)}", 1.4)
     I(g, rib, "#A8803E", op=0.55, clip=husk)
     # matte masa log nestled in the opened husk
-    masa = rr(24, 50, 70, 32, 14)
-    P(g, masa, "masa", sh=True, bbox=(24, 50, 94, 82), gloss=False, crown=0.6)
-    I(g, "M 28 72 Q 40 66 52 72 Q 64 78 76 72 Q 86 67 94 70", "#D8402E", w=3.6, op=0.85, clip=masa)
+    masa = rr(22, 50, 64, 32, 14)
+    P(g, masa, "masa", sh=True, bbox=(22, 50, 86, 82), gloss=False, crown=0.6)
+    I(g, "M 29 69 Q 38 62 48 67 Q 58 72 67 66 Q 73 62 79 64", "#D8402E", w=3.6, op=0.85, clip=masa)
     # husk edge folding over the masa's near side
-    P(g, "M 10 84 C 30 80 70 80 96 84 C 100 88 92 92 84 92 L 24 92 C 16 92 10 88 10 84 Z", "husk", sh=True, bbox=(10, 80, 100, 92), gloss=False, crown=0.4)
+    P(g, "M 10 82 C 30 78 66 78 91 81 C 87 88 82 91 76 92 L 24 92 C 16 92 10 88 10 82 Z", "husk", sh=True, bbox=(10, 80, 100, 92), gloss=False, crown=0.4)
     # tie at the gathered end
-    L(g, "M 104 56 C 107 62 107 70 104 76", 2.8, "wood", sh=False, flat=True)
+    L(g, "M 103 58 C 105 63 105 69 103 74", 4.2, "roast", sh=False, flat=True)
     g.xf = None
 
 
@@ -409,9 +408,9 @@ def _(g):
     P(g, ell(50, 65, 43, 36), "pan", sh=False, bbox=(7, 29, 93, 101), gloss=False, crown=0.7)
     P(g, ell(50, 66, 35, 29), "slate", sh=False, bbox=(15, 37, 85, 95), gloss=False, crown=0.2, flat=True)
     g.xf = None
-    pts = [(28, 64), (33, 50), (50, 46), (66, 50), (76, 60), (73, 76), (58, 82), (40, 81), (29, 75)]
+    pts = [(25, 62), (33, 49), (47, 49), (60, 43), (75, 52), (76, 66), (79, 78), (64, 83), (50, 87), (37, 81), (27, 75)]
     wh = catmull(pts, closed=True)
-    soft(g, Shape().stroke(wh, 4.5), "#E8B048", 0.7, 1.6)
+    I(g, Shape().stroke(wh, 3), "#D9964A")  # crisp fried edge; a blurred one glowed against the pan
     P(g, wh, "white", sh=False, bbox=(26, 44, 78, 84), gloss=False, crown=0.8)
     ball(g, 52, 64, 13.5, "yolk", crown=0.7)
     spec(g, 47, 59, 4.2, 2.3, -40, 0.95)

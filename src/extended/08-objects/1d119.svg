@@ -3,14 +3,13 @@
   <desc id="desc-1d119">Sillymoji musical symbol four-line staff: musical symbol four-line staff: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d119-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -24H1050V0H50ZM50 -268H1050V-244H50ZM50 -512H1050V-488H50ZM50 -756H1050V-732H50Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 9 101.8)" /></mask>
+    <mask id="s1d119-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 25.5 C 8 24.66 8.66 24 9.5 24 L 118.5 24 C 119.34 24 120 24.66 120 25.5 L 120 30.5 C 120 31.34 119.34 32 118.5 32 L 9.5 32 C 8.66 32 8 31.34 8 30.5 Z" fill="#FFFFFF" /><path d="M 8 49.5 C 8 48.66 8.66 48 9.5 48 L 118.5 48 C 119.34 48 120 48.66 120 49.5 L 120 54.5 C 120 55.34 119.34 56 118.5 56 L 9.5 56 C 8.66 56 8 55.34 8 54.5 Z" fill="#FFFFFF" /><path d="M 8 73.5 C 8 72.66 8.66 72 9.5 72 L 118.5 72 C 119.34 72 120 72.66 120 73.5 L 120 78.5 C 120 79.34 119.34 80 118.5 80 L 9.5 80 C 8.66 80 8 79.34 8 78.5 Z" fill="#FFFFFF" /><path d="M 8 97.5 C 8 96.66 8.66 96 9.5 96 L 118.5 96 C 119.34 96 120 96.66 120 97.5 L 120 102.5 C 120 103.34 119.34 104 118.5 104 L 9.5 104 C 8.66 104 8 103.34 8 102.5 Z" fill="#FFFFFF" /></mask>
     <radialGradient id="s1d119-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d119-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d119-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d119-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d119-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d119-blur-11)" /></g>
+    <g mask="url(#s1d119-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d119-p0-crown)" /></g>
   </g>
 </svg>

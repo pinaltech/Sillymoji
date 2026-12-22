@@ -32,14 +32,14 @@ def _(g):
 def _(g):
     for s in (-1, 1):
         ear_pt(g, 64 + s * 28, 36, 28, 36, s * 10, "fur_gray", "white_fur")
-    hd = ("M 16 62 C 16 34 38 24 64 24 C 90 24 112 34 112 62 L 118 76 L 106 84 "
-          "L 110 92 C 98 104 80 116 64 116 C 48 116 30 104 18 92 L 22 84 L 10 76 Z")
+    # Cheek tufts and chin shared by head and mask, so no grey sliver shows outside the white fur
+    jaw = ("C 119 77 114 80 109 82 C 113 86 112 90 108 94 C 97 106 80 116 64 116 C 48 116 31 106 20 94 C 16 90 15 86 19 82 C 14 80 9 77 10 74")
+    hd = f"M 16 62 C 16 34 38 24 64 24 C 90 24 112 34 112 62 C 113 67 116 70 118 74 {jaw} C 12 70 15 67 16 62 Z"
     P(g, hd, "fur_gray", bbox=(10, 24, 118, 116), gloss=True, crown=0.65)
     # Continuous sweeping lower facial fur leaving a classic dark widow's-peak brow dipping between the eyes
-    mask_d = ("M 14 75 C 24 64 40 60 52 68 C 58 72 62 72 64 66 C 66 72 70 72 76 68 "
-              "C 88 60 104 64 114 75 L 108 92 C 96 106 80 116 64 116 C 48 116 32 106 20 92 Z")
-    P(g, mask_d, "white_fur", hem=True, sh=False, bbox=(14, 60, 114, 116), clip=hd, crown=0.45)
-    eyes(g, 60, 19, 6.0)
+    mask_d = f"M 10 74 C 24 64 40 60 52 68 C 58 72 62 72 64 66 C 66 72 70 72 76 68 C 88 60 104 64 118 74 {jaw} Z"
+    P(g, mask_d, "white_fur", hem=True, sh=False, bbox=(10, 60, 118, 116), clip=hd, crown=0.45)
+    eyes(g, 60, 19.5, 7.6)
     nose(g, 64, 83, 8.5, 6.0)
     I(g, "M 64 89 V 96 M 53 101 Q 64 108 75 101", INKC, w=2.8)
 
@@ -53,7 +53,7 @@ def _(g):
     # White lower cheeks & chin shaded with light-mode-safe white_fur + hem, clipped cleanly so zero orange leaks at chin
     cheeks = "M 12 66 C 28 66 46 78 64 96 C 82 78 100 66 116 66 C 110 90 90 108 64 118 C 38 108 18 90 12 66 Z"
     P(g, cheeks, "white_fur", hem=True, sh=False, bbox=(12, 66, 116, 116), clip=hd, crown=0.45)
-    eyes(g, 60, 20, 6)
+    eyes(g, 58, 21, 7.9)
     nose(g, 64, 99, 11.4, 8.2)
 
 
@@ -61,8 +61,8 @@ def _(g):
 def _(g):
     for s in (-1, 1):
         ear_pt(g, 64 + s * 30, 38, 26, 30, s * 16, "white_fur", "plum", hem=True)
-    hd = ("M 16 66 C 18 36 40 28 64 28 C 88 28 110 36 112 66 L 116 78 L 104 88 "
-          "C 96 104 80 114 64 114 C 48 114 32 104 24 88 L 12 78 Z")
+    hd = ("M 16 66 C 18 36 40 28 64 28 C 88 28 110 36 112 66 C 113 70 115 73 117 76 C 118 80 110 85 104 89 "
+          "C 96 104 80 114 64 114 C 48 114 32 104 24 89 C 18 85 10 80 11 76 C 13 73 15 70 16 66 Z")
     P(g, hd, "fur_gray", hem=True, bbox=(12, 28, 116, 114), gloss=True, crown=0.6)
     # Clipped dark bandit eye patches + dark forehead bridge stripe (zero overhang past head edge!)
     for s in (-1, 1):
@@ -73,7 +73,7 @@ def _(g):
     for s in (-1, 1):
         I(g, f"M {64 + s * 10} 50 Q {64 + s * 24} 44 {64 + s * 38} 54", "#FAF9FF", w=5.0, op=0.92, clip=hd)
     P(g, ell(64, 92, 22, 17), "white_fur", hem=True, sh=False, bbox=(42, 75, 86, 109), crown=0.45)
-    eyes(g, 67, 20, 5.8)
+    eyes(g, 67, 21, 7.6)
     nose(g, 64, 85, 7.8, 5.6)
     I(g, "M 64 91 V 96 M 56 100 Q 64 106 72 100", INKC, w=2.6)
 
@@ -134,7 +134,7 @@ def _(g):
         m_d = Shape().fill("M 36 28 C 20 38 18 62 24 78 C 30 70 32 54 38 40 Z").tf(S(-1, 1, 64, 0) if s > 0 else IDENT)
         bb = (18, 28, 38, 78) if s < 0 else (90, 28, 110, 78)
         P(g, m_d, "fur_dark", sh=True, bbox=bb, gloss=False)
-    P(g, "M 34 26 C 26 50 28 88 38 106 C 46 118 82 118 90 106 C 100 88 102 50 94 26 C 82 18 46 18 34 26 Z",
+    P(g, "M 40 22 C 29 27 25 46 28 66 C 30 84 32 98 38 107 C 46 119 82 119 90 107 C 96 98 98 84 100 66 C 103 46 99 27 88 22 C 78 17 50 17 40 22 Z",
       "brown", bbox=(26, 18, 102, 118), gloss=True, crown=0.65)
     # Pale facial blaze
     P(g, rr(59.5, 24, 9, 54, 4.5), "white_fur", sh=False, flat=True)
@@ -142,11 +142,11 @@ def _(g):
     P(g, "M 48 20 C 56 14 72 14 80 20 C 76 30 70 36 62 40 C 60 32 54 28 48 20 Z",
       "fur_dark", sh=True, bbox=(48, 14, 80, 40), gloss=False, crown=0.35)
     # Velvety warm tan/sand equine muzzle (replaces bright pig-pink!)
-    P(g, ell(64, 98, 25, 18), "sand", sh=False, bbox=(39, 80, 89, 116), crown=0.5)
+    P(g, ell(64, 95, 24, 17), "sand", sh=False, bbox=(40, 78, 88, 112), crown=0.5)
     for s in (-1, 1):
-        I(g, Shape().fill(ell(64 + s * 10, 96, 3.0, 4.8)).tf(R(s * -24, 64 + s * 10, 96)), "#54222D")
+        I(g, Shape().fill(ell(64 + s * 10, 93, 3.0, 4.8)).tf(R(s * -24, 64 + s * 10, 93)), "#54222D")
         eye(g, 64 + s * 19, 58, 5.8)
-    I(g, "M 54 108 Q 64 112 74 108", "#54222D", w=2.4, op=0.7)
+    I(g, "M 54 104.5 Q 64 108.5 74 104.5", "#54222D", w=2.4, op=0.7)
 
 
 @sym("1f9ac", "bison: a shaggy dark-brown bison head with a wide fluffy wool crown, tucked ears beneath tapered curved horns, a warm-brown face with expressive eyes, dark charcoal snout and shaggy chin beard")
@@ -170,7 +170,7 @@ def _(g):
     P(g, "M 32 62 C 32 52 96 52 96 62 C 94 86 84 106 64 108 C 44 106 34 86 32 62 Z",
       "wood", sh=False, bbox=(32, 52, 96, 108), crown=0.45)
     # Eyes cleanly inside the face (not straddling the outer cheek boundary!)
-    eyes(g, 68, 19, 5.5)
+    eyes(g, 69, 19, 6.8)
     # Warm dark charcoal-brown snout
     P(g, ell(64, 94, 20, 13), "fur_dark", sh=True, bbox=(44, 81, 84, 107), gloss=False, crown=0.3)
     I(g, ell(56.5, 94, 3.0, 2.3), "#1E1129")
@@ -262,7 +262,7 @@ def _(g):
     P(g, ell(64, 84, 22, 17), "rose", sh=True, bbox=(42, 67, 86, 101), gloss=True)
     I(g, ell(56, 84, 4, 7), "#9C1E63")
     I(g, ell(72, 84, 4, 7), "#9C1E63")
-    eyes(g, 56, 22, 6.6)
+    eyes(g, 56, 22, 7.5)
     blush(g, 28, 80, 8, 5)
     blush(g, 100, 80, 8, 5)
 
@@ -283,7 +283,7 @@ def _(g):
     P(g, ell(64, 88, 24, 18), "wood", sh=True, bbox=(40, 70, 88, 106), gloss=True)
     I(g, ell(56, 88, 3.4, 5.8), "#26111F")
     I(g, ell(72, 88, 3.4, 5.8), "#26111F")
-    eyes(g, 60, 20, 5.4)
+    eyes(g, 59, 20, 6.9)
 
 
 @sym("1f43d", "pig nose: a huge pink rounded-rectangle snout face-on with two big dark-rose oval nostrils and a soft highlight")
@@ -342,7 +342,7 @@ def _(g):
         ear_rd(g, 64 + s * 36, 30, 16, "brown", "sand")
     head(g, "brown", rx=48)
     muzzle(g, 64, 86, 22, 17)
-    eyes(g, 62, 18, 6.4)
+    eyes(g, 61, 19, 7.4)
     nose(g, 64, 80, 9, 6.5)
     I(g, "M 64 86 V 92", INKC, w=3)
     I(g, "M 54 94 Q 64 104 74 94", INKC, w=3)
@@ -354,7 +354,7 @@ def _(g):
         ear_rd(g, 64 + s * 36, 30, 16, "white_fur", "rose", hem=True)
     head(g, "white_fur", rx=48, hem=True)
     muzzle(g, 64, 86, 22, 17, "cream")
-    eyes(g, 62, 18, 6.4)
+    eyes(g, 61, 19, 7.4)
     nose(g, 64, 80, 9, 6.5)
     I(g, "M 64 86 V 92 M 54 94 Q 64 104 74 94", INKC, w=3)
 
@@ -366,7 +366,7 @@ def _(g):
         P(g, circ(64 + s * 38, 42, 20), "fur_gray", hem=True, sh=True, bbox=bb, gloss=False)
         P(g, circ(64 + s * 38, 44, 11.5), "white_fur", sh=False, flat=True)
     head(g, "fur_gray", rx=42, ry=40, cy=72)
-    eyes(g, 64, 18, 5.4)
+    eyes(g, 63, 20, 6.7)
     P(g, ell(64, 78, 10.5, 14), "plum", sh=False, bbox=(53, 64, 75, 92), crown=0.6)
     I(g, Shape().fill(ell(60, 72, 3.2, 4.6)), "#FFFFFF", op=0.5)
     I(g, "M 52 96 Q 64 104 76 96", INKC, w=2.8)

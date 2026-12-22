@@ -66,7 +66,7 @@
       <ellipse cx="64" cy="106.7" rx="48.21" ry="27.86" fill="url(#s1f48c-env-bounce)" />
       <ellipse cx="56.29" cy="39.14" rx="32.79" ry="12.54" transform="rotate(-10 56.29 39.14)" fill="url(#s1f48c-env-crown)" />
     </g>
-    <path d="M 12 104 L 52 68 M 116 104 L 76 68" fill="none" stroke="#DE86B2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" />
+    <g clip-path="url(#s1f48c-clip-env)"><path d="M 12 104 L 52 68 M 116 104 L 76 68" fill="none" stroke="#DE86B2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" /></g>
   </g>
 
   <g id="layer-flap">

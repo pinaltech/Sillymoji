@@ -3,10 +3,10 @@
   <desc id="desc-1fa80">Sillymoji yo-yo: yo-yo: a red disc with a pearl inner ring and axle hanging from a periwinkle string that loops over a finger ring at the upper right</desc>
 
   <defs>
-    <mask id="s1fa80-p1-mask" maskUnits="userSpaceOnUse" x="0" y="-1" width="128" height="129"><path d="M 96 5 C 99.87 5 103 8.13 103 12 C 103 15.87 99.87 19 96 19 C 92.13 19 89 15.87 89 12 C 89 8.13 92.13 5 96 5 Z" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s1fa80-p1-base" gradientUnits="userSpaceOnUse" cx="95.13" cy="9.22" r="12.88" fx="92.52" fy="5.39"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
-    <radialGradient id="s1fa80-p1-bounce" gradientUnits="userSpaceOnUse" cx="96" cy="21.22" r="8"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1fa80-p1-crown" gradientUnits="userSpaceOnUse" cx="93.22" cy="6.26" r="5.57"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <mask id="s1fa80-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 96 6 C 99.87 6 103 9.13 103 13 C 103 16.87 99.87 20 96 20 C 92.13 20 89 16.87 89 13 C 89 9.13 92.13 6 96 6 Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1fa80-p0-base" gradientUnits="userSpaceOnUse" cx="95.12" cy="10.18" r="13.02" fx="92.48" fy="6.31"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s1fa80-p0-bounce" gradientUnits="userSpaceOnUse" cx="96" cy="22.33" r="8.1"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1fa80-p0-crown" gradientUnits="userSpaceOnUse" cx="93.18" cy="7.19" r="5.63"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
     <clipPath id="s1fa80-p2-mask"><path d="M 50 48 C 68.78 48 84 63.22 84 82 C 84 100.78 68.78 116 50 116 C 31.22 116 16 100.78 16 82 C 16 63.22 31.22 48 50 48 Z" /></clipPath>
     <radialGradient id="s1fa80-p2-base" gradientUnits="userSpaceOnUse" cx="46.6" cy="71.12" r="50.32" fx="36.4" fy="56.16"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s1fa80-p2-bounce" gradientUnits="userSpaceOnUse" cx="50" cy="118.04" r="31.28"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
@@ -23,12 +23,12 @@
     <filter id="s1fa80-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
   </defs>
 
-  <g id="fit" transform="matrix(1 0 0 1 0 3)">
-  <g id="layer-i1">
-    <path d="M 54 70 C 66 40 84 28 92 16" fill="none" stroke="#7E88B5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <g id="fit" transform="matrix(1 0 0 1 0 2)">
+  <g id="layer-p0">
+    <g mask="url(#s1fa80-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p0-crown)" /></g>
   </g>
-  <g id="layer-p1">
-    <g mask="url(#s1fa80-p1-mask)"><rect x="0" y="-1" width="128" height="129" fill="url(#s1fa80-p1-base)" /><rect x="0" y="-1" width="128" height="129" fill="url(#s1fa80-p1-bounce)" /><rect x="0" y="-1" width="128" height="129" fill="url(#s1fa80-p1-crown)" /></g>
+  <g id="layer-i2">
+    <path d="M 56 60 C 66 40 82 32 91 19" fill="none" stroke="#7E88B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-p2">
     <g clip-path="url(#s1fa80-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa80-p2-crown)" /><ellipse cx="36.4" cy="61.6" rx="11.56" ry="4.94" transform="rotate(-24 36.4 61.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1fa80-blur-11)" /></g>

@@ -8,13 +8,9 @@
     <radialGradient id="s1f9e9-p0-bounce" gradientUnits="userSpaceOnUse" cx="72" cy="114.94" r="45.08"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1f9e9-p0-crown" gradientUnits="userSpaceOnUse" cx="56.64" cy="30.66" r="31.36"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.7" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
     <filter id="s1f9e9-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s1f9e9-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s1f9e9-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9e9-p0-crown)" /><ellipse cx="52.8" cy="33.6" rx="16.32" ry="6.59" transform="rotate(-24 52.8 33.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f9e9-blur-11)" /></g>
-  </g>
-  <g id="layer-hl2">
-    <g filter="url(#s1f9e9-blur-09)" opacity="0.7"><path d="M 34 48 H 46" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
   </g>
 </svg>

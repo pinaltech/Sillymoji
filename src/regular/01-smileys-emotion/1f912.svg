@@ -101,8 +101,12 @@
       <stop offset="100%" stop-color="#E8402F" />
     </linearGradient>
 
+    <clipPath id="s1f912-clip-below-lips">
+      <rect x="0" y="90" width="128" height="38" />
+    </clipPath>
+
     <clipPath id="s1f912-clip-ink-7">
-      <path d="M 44.74 84.78 Q 56.74 87.38 68.74 89.98 A 3.5 3.5 0 0 1 67.26 96.82 Q 55.26 94.22 43.26 91.62 A 3.5 3.5 0 0 1 44.74 84.78 Z" />
+      <path d="M 43.33 88.56 Q 61.97 84.94 82.6 88.55 A 3.5 3.5 0 0 1 81.4 95.45 Q 62.03 92.06 44.67 95.44 A 3.5 3.5 0 0 1 43.33 88.56 Z" />
     </clipPath>
   </defs>
 
@@ -144,11 +148,11 @@
   </g>
 
   <g id="layer-thermometer">
-    <g transform="rotate(12 74.65 94.81)"><rect x="71.65" y="90.21000000000001" width="46" height="9.2" rx="4.6" transform="translate(1.2 2)" fill="#C9483B" fill-opacity="0.26" filter="url(#s1f912-blur-shadow)" /><rect x="71.65" y="90.21000000000001" width="46" height="9.2" rx="4.6" fill="url(#s1f912-thermo-glass)" /><rect x="77.65" y="93.01" width="22" height="3.6" rx="1.8" fill="url(#s1f912-thermo-merc)" /><rect x="77.65" y="91.31" width="34" height="1.4" rx="0.8" fill="#FFFFFF" fill-opacity="0.95" /><rect x="102.65" y="95.31" width="1.3" height="3.4" rx="0.6" fill="#7E88B5" fill-opacity="0.75" /><rect x="106.65" y="95.31" width="1.3" height="3.4" rx="0.6" fill="#7E88B5" fill-opacity="0.75" /><rect x="110.65" y="95.31" width="1.3" height="3.4" rx="0.6" fill="#7E88B5" fill-opacity="0.75" /></g>
+    <g clip-path="url(#s1f912-clip-below-lips)"><g transform="rotate(24 62 90)"><rect x="62" y="85" width="52" height="10" rx="5" transform="translate(1.2 2)" fill="#C9483B" fill-opacity="0.3" filter="url(#s1f912-blur-shadow)" /><rect x="62" y="85" width="52" height="10" rx="5" fill="url(#s1f912-thermo-glass)" /><rect x="66" y="88.1" width="28" height="3.8" rx="1.9" fill="url(#s1f912-thermo-merc)" /><rect x="76" y="86.2" width="33" height="1.3" rx="0.6" fill="#FFFFFF" fill-opacity="0.95" /><rect x="98" y="89.8" width="1.4" height="3.6" rx="0.7" fill="#7E88B5" fill-opacity="0.8" /><rect x="102" y="89.8" width="1.4" height="3.6" rx="0.7" fill="#7E88B5" fill-opacity="0.8" /><rect x="106" y="89.8" width="1.4" height="3.6" rx="0.7" fill="#7E88B5" fill-opacity="0.8" /></g></g>
   </g>
 
   <g id="layer-mouth">
-    <path d="M 44 89.9 Q 56 92.5 68 95.1" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f912-blur-shadow)" />
-    <g clip-path="url(#s1f912-clip-ink-7)"><path d="M 44.74 84.78 Q 56.74 87.38 68.74 89.98 A 3.5 3.5 0 0 1 67.26 96.82 Q 55.26 94.22 43.26 91.62 A 3.5 3.5 0 0 1 44.74 84.78 Z" fill="#3B1A2E" /><path d="M 44.37 86.49 Q 56.37 89.09 68.37 91.69" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f912-blur-ridge)" /></g>
+    <path d="M 44 93.7 Q 62 90.2 82 93.7" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f912-blur-shadow)" />
+    <g clip-path="url(#s1f912-clip-ink-7)"><path d="M 43.33 88.56 Q 61.97 84.94 82.6 88.55 A 3.5 3.5 0 0 1 81.4 95.45 Q 62.03 92.06 44.67 95.44 A 3.5 3.5 0 0 1 43.33 88.56 Z" fill="#3B1A2E" /><path d="M 43.67 90.28 Q 61.98 86.72 82.3 90.28" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f912-blur-ridge)" /></g>
   </g>
 </svg>

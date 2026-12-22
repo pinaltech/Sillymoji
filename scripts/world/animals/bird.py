@@ -26,38 +26,17 @@ def feet(g, x, y, ramp="orange", w=4.0, sep=14, h=14):
 
 
 def _taper_curve(pts, w0, w1):
-    """Smoothly tapering closed ribbon along polyline pts."""
-    n = len(pts)
-    left, right = [], []
-    for i, (x, y) in enumerate(pts):
-        t = i / max(1, n - 1)
-        w = w0 * (1 - t) + w1 * t
-        if i == 0:
-            dx, dy = pts[1][0] - x, pts[1][1] - y
-        elif i == n - 1:
-            dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
-        else:
-            dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
-        L_ = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / L_ * (w / 2), dx / L_ * (w / 2)
-        left.append((x + nx, y + ny))
-        right.append((x - nx, y - ny))
-    return rpoly(left + list(reversed(right)), max(1.6, w1 * 0.4))
+    return ribbon_d(pts, w0, w1)
 
 
 def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=31, bry=25, hx=35, hy=52, feet_c="orange", tail_len=24, crest=None, hem=None, gloss_body=True):
     feet(g, bx, by + bry - 3, feet_c)
     hm = (body in ("pearl", "white_fur")) if hem is None else hem
     if tail and tail_len:
-        # Cleanly tapered notched bird tail
-        tpts = [
-            (bx + brx - 8, by - 5),
-            (bx + brx + tail_len, by - 14),
-            (bx + brx + tail_len - 5, by - 1),
-            (bx + brx + tail_len - 1, by + 9),
-            (bx + brx - 8, by + 10),
-        ]
-        P(g, rpoly(tpts, 3.5), tail, sh=True, hem=(tail in ("pearl", "white_fur")), bbox=(bx + brx - 8, by - 15, bx + brx + tail_len, by + 11))
+        x0, x1 = bx + brx - 14, bx + brx + tail_len
+        for ex, ey in ((x1 - 9, by + 9), (x1 - 6, by - 13), (x1 - 5, by - 2)):
+            P(g, ribbon_d([(x0, by), ((x0 + ex) / 2, (by + ey) / 2 - 1.5), (ex, ey)], 8, 10), tail, sh=True,
+              hem=(tail in ("pearl", "white_fur")), bbox=(x0, by - 18, x1, by + 14))
     # Unified head + smooth neck bridge + tilted torso silhouette (eliminates hard circular neck seam!)
     torso = Shape().fill(ell(bx, by, brx, bry)).tf(R(-10, bx, by))
     neck_bridge = Shape().fill(rpoly([(hx - head_r * 0.65, hy + head_r * 0.4), (hx + head_r * 0.85, hy - 2), (bx - 2, by - bry * 0.6), (bx - brx * 0.72, by + bry * 0.55)], 6))
@@ -213,11 +192,11 @@ def _(g):
 
 @sym("1f985", "eagle: a brown eagle in left-facing side view perched, with a crisp white head, strong yellow hooked beak, tucked stern brow, broad folded wings and yellow talons")
 def _(g):
-    for x in (54, 68):
+    for x in (52, 70):
         L(g, f"M {x} 95 L {x - 2} 109", 5.2, "yellow", sh=False, flat=False)
-        for d in (f"M {x - 2} 109 Q {x - 10} 109 {x - 12} 115", f"M {x - 2} 109 Q {x - 3} 113 {x - 5} 116", f"M {x - 2} 109 Q {x + 5} 110 {x + 7} 115"):
+        for d in (f"M {x - 2} 109 Q {x - 8} 109.5 {x - 9} 115", f"M {x - 2} 109 Q {x - 2.5} 113 {x - 3} 116", f"M {x - 2} 109 Q {x + 3} 110 {x + 4} 115"):
             L(g, d, 3.0, "gold", sh=False, flat=True)
-        for tx, ty in ((x - 12, 115), (x - 5, 116), (x + 7, 115)):
+        for tx, ty in ((x - 9, 115), (x - 3, 116), (x + 4, 115)):
             I(g, Shape().disc(tx, ty, 1.3), "#3B1A2E")
     P(g, "M 76 80 L 110 104 C 111 108 106 112 100 111 L 88 112 C 80 113 74 110 70 102 L 66 88 Z", "brown", sh=True, bbox=(66, 80, 112, 113), gloss=False)
     P(g, ell(64, 72, 29, 31), "brown", bbox=(35, 41, 93, 103), gloss=True, crown=0.6)
@@ -267,7 +246,7 @@ def _(g):
     # Clean continuous S-curved neck flowing directly into base of head (42, 24) — ZERO dangling hook behind head!
     neck_pts = [(48, 76), (38, 66), (33, 50), (35, 34), (43, 24)]
     neck_d = _taper_curve(neck_pts, 15.5, 10.5)
-    body_d = "M 44 86 C 40 60 76 52 108 58 C 118 62 115 78 104 90 C 88 99 54 99 44 86 Z"
+    body_d = "M 43 80 C 43 62 78 53 106 58 C 119 61 117 79 104 89 C 90 99 56 100 47 90 C 44 87 43 84 43 80 Z"
     # Unified head + S-neck + body in light-mode-safe white_fur + hem (reads crisply on #FFFFFF!)
     swan_sh = Shape().fill(body_d).fill(neck_d).fill(circ(42, 24, 10.5))
     P(g, swan_sh, "white_fur", hem=True, sh=True, bbox=(28, 13, 118, 99), gloss=True, crown=0.58)
@@ -296,7 +275,7 @@ def _(g):
     feet(g, 64, 96, "orange", w=4.6, sep=18, h=14)
     # Unified head + gracefully curved neck + plump torso + upturned tail in light-mode-safe white_fur + hem!
     neck_d = _taper_curve([(50, 72), (41, 54), (36, 36), (34, 21)], 15.5, 11.0)
-    body_d = "M 38 86 C 34 62 70 52 104 62 C 118 67 118 80 106 92 C 88 102 54 102 38 86 Z"
+    body_d = "M 37 80 C 38 62 72 53 104 62 C 119 67 118 82 105 92 C 90 102 54 103 42 92 C 38 88 37 84 37 80 Z"
     tail_d = rpoly([(100, 64), (120, 56), (112, 82)], 4)
     goose_sh = Shape().fill(body_d).fill(neck_d).fill(circ(34, 21, 11)).fill(tail_d)
     P(g, goose_sh, "white_fur", hem=True, sh=True, bbox=(22, 10, 120, 102), gloss=True, crown=0.56)
@@ -329,7 +308,7 @@ def _(g):
             out.append((x, y))
         return out
     neck_d = _taper_curve(_cubic((54, 72), (24, 66), (26, 28), (45, 20)), 9.2, 6.8)
-    body_d = "M 44 86 C 44 60 80 56 108 64 C 118 68 115 81 104 89 C 84 99 52 99 44 86 Z"
+    body_d = "M 43 80 C 45 62 80 57 107 64 C 118 68 115 81 104 89 C 90 98 56 99 46 89 C 43 86 42.6 83 43 80 Z"
     P(g, Shape().fill(body_d).fill(neck_d).fill(circ(45, 20, 8.2)), "pink", sh=True, bbox=(26, 11, 118, 99), gloss=True, crown=0.68)
     # Pale pink-white upper beak base transitioning cleanly into bent dark tip (readable on #1E1F22!)
     beak_d = "M 39 17 C 26 16 21 23 26 30 C 30 32 33 27 35 24 Z"

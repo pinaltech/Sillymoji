@@ -3,14 +3,13 @@
   <desc id="desc-1d107">Sillymoji musical symbol right repeat sign: musical symbol right repeat sign: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d107-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M247 -1000H284V0H247ZM357 -1000H505V0H357ZM69 -323.5Q50 -342 50 -368Q50 -394 69 -413Q88 -432 114 -432Q140 -432 158.5 -413Q177 -394 177 -368Q177 -342 158.5 -323.5Q140 -305 114 -305Q88 -305 69 -323.5ZM69 -586.5Q50 -605 50 -631Q50 -657 69 -676Q88 -695 114 -695Q140 -695 158.5 -676Q177 -657 177 -631Q177 -605 158.5 -586.5Q140 -568 114 -568Q88 -568 69 -586.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 36.25 114)" /></mask>
+    <mask id="s1d107-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 80 13.5 C 80 12.66 80.66 12 81.5 12 L 102.5 12 C 103.34 12 104 12.66 104 13.5 L 104 114.5 C 104 115.34 103.34 116 102.5 116 L 81.5 116 C 80.66 116 80 115.34 80 114.5 Z" fill="#FFFFFF" /><path d="M 56 13.5 C 56 12.66 56.66 12 57.5 12 L 62.5 12 C 63.34 12 64 12.66 64 13.5 L 64 114.5 C 64 115.34 63.34 116 62.5 116 L 57.5 116 C 56.66 116 56 115.34 56 114.5 Z" fill="#FFFFFF" /><circle cx="36" cy="50" r="9" fill="#FFFFFF" /><circle cx="36" cy="78" r="9" fill="#FFFFFF" /></mask>
     <radialGradient id="s1d107-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d107-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d107-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d107-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d107-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d107-blur-11)" /></g>
+    <g mask="url(#s1d107-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d107-p0-crown)" /></g>
   </g>
 </svg>

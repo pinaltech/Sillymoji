@@ -31,7 +31,7 @@ RAMPS["corn"] = dict(highlight="#FFFBC0", core="#FFE040", falloff="#FFB420", dee
 
 @sym("1f951", "avocado: a halved avocado tilted with dark green rough skin, a creamy yellow-to-green flesh and a large glossy brown pit in the lower centre")
 def _(g):
-    AV = "M 64 8 C 86 8 90 34 96 54 C 110 70 114 94 102 108 C 90 122 38 122 26 108 C 14 94 18 70 32 54 C 38 34 42 8 64 8 Z"
+    AV = "M 64 8 C 80 8 86 22 89 38 C 92 54 109 66 109 88 C 109 110 88 121 64 121 C 40 121 19 110 19 88 C 19 66 36 54 39 38 C 42 22 48 8 64 8 Z"
     bb = (14, 8, 114, 120)
     g.xf = R(-14, 64, 70)
     P(g, AV, "avoskin", bbox=bb, gloss=False, crown=0.4)
@@ -75,10 +75,10 @@ def _(g):
     body = catmull(pts, closed=True)
     P(g, body, "spud", gloss=False, crown=0.6, bbox=(12, 32, 118, 100))
     soft(g, ell(46, 50, 22, 9), "#FFF0D0", 0.45, 4, clip=body)
-    # eyes: tiny crescent notches with a pale lip below (no dot-over-line pairs that could read as faces)
-    for x, y, a_ in ((34, 62, -10), (70, 54, 15), (96, 70, -25), (58, 82, 5)):
-        I(g, Shape().stroke(arc(x, y, 3.6, 200, 340), 2.0).tf(R(a_, x, y)), "#6E3A26", op=0.8)
-        I(g, Shape().stroke(arc(x, y + 1.6, 3.6, 210, 330), 1.2).tf(R(a_, x, y)), "#FFE6B8", op=0.6)
+    # eyes: shallow oval dimples of mixed size with a lit lower lip (crescents read as smiling closed eyes)
+    for x, y, r_, a_ in ((33, 66, 3.4, -30), (62, 49, 2.6, 20), (99, 60, 3.8, 50), (76, 84, 3.0, -15), (48, 87, 2.2, 10)):
+        I(g, Shape().fill(ell(x + 0.7, y + 1.1, r_ * 1.25, r_ * 0.85)).tf(R(a_, x, y)), "#FFE6B8", op=0.45, clip=body)
+        I(g, Shape().fill(ell(x, y, r_ * 1.2, r_ * 0.7)).tf(R(a_, x, y)), "#7A4630", op=0.75, clip=body)
     sp = Shape()
     for _ in range(26):
         sp.disc(rnd.uniform(22, 108), rnd.uniform(44, 90), rnd.uniform(0.7, 1.3))
@@ -101,7 +101,7 @@ def _(g):
         P(g, leaf_d(64, 36 - ln + 2, 64, 36 - ln - 10, 4), ramp, sh=False, gloss=False, flat=True, bbox=(58, 36 - ln - 12, 70, 36 - ln + 4))
     g.xf = base
     P(g, ell(64, 34, 8, 4), "leafd", sh=False, flat=True, bbox=(56, 30, 72, 38))
-    body = "M 44 38 C 44 28 84 28 84 38 C 84 70 74 100 66.5 121 C 65.5 124 62.5 124 61.5 121 C 54 100 44 70 44 38 Z"
+    body = "M 43 46 C 43 32 53 28 64 28 C 75 28 85 32 85 46 C 85 74 74 100 66.5 121 C 65.5 124 62.5 124 61.5 121 C 54 100 43 74 43 46 Z"
     P(g, body, "carrot", bbox=(44, 28, 84, 124), gloss=True, crown=0.7)
     # short alternating ridge creases that wrap the root
     for y, x0, w in ((48, 50, 13), (60, 64, 12), (72, 52, 10), (84, 64, 9), (96, 56, 7), (106, 64, 5)):
@@ -418,8 +418,8 @@ def _(g):
 
     def bean(cx, cy, ang, ramp, sp=False):
         g.xf = R(ang, cx, cy)
-        d = catmull([(cx + x, cy + y) for x, y in KID], closed=True)
-        P(g, d, ramp, bbox=(cx - 30, cy - 18, cx + 30, cy + 16), gloss=True, crown=0.7)
+        d = catmull([(cx + x * 1.12, cy + y * 1.12) for x, y in KID], closed=True)
+        P(g, d, ramp, bbox=(cx - 32, cy - 19, cx + 32, cy + 19), gloss=True, crown=0.7)
         if sp:  # pinto marbling: small irregular blotches (no arcs -> no accidental faces)
             bl = Shape()
             for _ in range(14):
@@ -427,13 +427,13 @@ def _(g):
                 bl = bl + Shape().fill(ell(x, y, rnd.uniform(1.4, 3.2), rnd.uniform(1.0, 2.0))).tf(R(rnd.uniform(-40, 40), x, y))
             I(g, bl, "#A8403A", op=0.55, clip=d)
         # hilum: small pale eye on the concave belly
-        I(g, Shape().fill(ell(cx - 1.5, cy + 7.5, 4.2, 1.6)).tf(R(-6, cx - 1.5, cy + 7.5)), "#FFF4E8", op=0.75)
-        spec(g, cx - 10, cy - 10, 7, 2.2, -8, 0.85)
+        I(g, Shape().fill(ell(cx - 1.5, cy + 7.4, 4.2, 1.5)), "#FFF4E8", op=0.5)
+        spec(g, cx - 14, cy - 10, 6, 2.2, -14, 0.85)
         g.xf = None
-    # tight triangular heap: two beans behind, one in front
-    bean(46, 62, -22, "bean_r")
-    bean(84, 66, 18, "choc")
-    bean(64, 92, -6, "bean_p", True)
+    # tight heap: the front bean sits high enough to cover the hollow undersides of the back pair (no gap between them)
+    bean(40, 56, -24, "bean_r")
+    bean(87, 58, 24, "choc")
+    bean(64, 82, -4, "bean_p", True)
 
 
 @sym("1f330", "chestnut: a glossy mahogany chestnut with a rounded body, a pointed top tuft, a paler tan patch at the base and a bright highlight, with a smaller second chestnut beside it")
@@ -457,7 +457,7 @@ def _(g):
     nut(90, 84, 0.58)
 
 
-@sym("1fada", "ginger root: a knobbly tan ginger rhizome branching into thick fingers with faint ring lines and pale yellow cut ends, a few small pink-tinged buds")
+@sym("1fada", "ginger root: a knobbly tan ginger rhizome branching into thick fingers with faint ring lines and one pale yellow cut end")
 def _(g):
     # knobbly fingers: chains of overlapping discs with varying radius (mask union -> lumpy rhizome)
     fingers = [((22, 70), (60, 74), 16), ((58, 72), (94, 44), 14), ((56, 76), (72, 106), 13), ((76, 70), (110, 84), 12), ((40, 72), (34, 100), 10.5)]
@@ -488,9 +488,6 @@ def _(g):
     I(g, fib, "#D8A040", op=0.6)
     I(g, Shape().stroke(ell(cx, cy, 9, 7), 1.6).tf(R(-40, cx, cy)), "#C58A52", op=0.8)
     I(g, "M 28 62 C 40 60 52 62 62 64", "#FFFFFF", w=3.2, op=0.55)
-    # small pink buds at two finger tips
-    for x, y in ((110, 84), (72, 106)):
-        soft(g, circ(x - 1, y, 5.5), "#F28CB0", 0.55, 1.6)
 
 
 @sym("1fadb", "pea pod: an open curved green pod showing a row of four round glossy green peas inside a pale lining, with a curling stem and a small leaf")
@@ -498,14 +495,14 @@ def _(g):
     rot = R(-22, 64, 66)
     g.xf = rot
     # slim back valve, pale lining, five peas along the seam, then the front valve cradling them
-    P(g, "M 8 68 C 30 40 92 36 120 56 C 92 50 40 54 8 68 Z", "leafd2", bbox=(8, 36, 120, 68), gloss=False, crown=0.5)
+    P(g, "M 8 68 C 30 40 92 36 121 57 C 100 68 40 70 8 68 Z", "leafd2", bbox=(8, 36, 120, 68), gloss=False, crown=0.5)
     P(g, "M 14 68 C 40 56 90 52 114 60 C 96 74 42 80 14 68 Z", "melon", sh=False, flat=True, bbox=(14, 52, 114, 80))
     seam = lambda x: 66 - (x - 14) * 0.06
     for i, x in enumerate((28, 46, 64, 82, 99)):
         r = 10.2 - abs(i - 2) * 0.6
         ball(g, x, seam(x) - 1, r, "gapple", crown=0.6, sh=True)
         dot_spec(g, x - r * 0.35, seam(x) - 1 - r * 0.45, 1.7, 0.85)
-    P(g, "M 8 68 C 34 66 92 62 120 58 C 112 88 44 104 8 68 Z", "leaf", bbox=(8, 58, 120, 98), gloss=True, crown=0.6)
+    P(g, "M 8 68 C 34 66 92 62 121 57 C 112 88 44 104 8 68 Z", "leaf", bbox=(8, 58, 120, 98), gloss=True, crown=0.6)
     I(g, "M 22 76 C 46 84 82 82 106 70", "#C8FA75", w=2.2, op=0.5)
     g.xf = None
     # stem end: small calyx, curling tendril and a leaf, all at the left tip
@@ -520,19 +517,17 @@ def _(g):
 
 @sym("1f344-200d-1f7eb", "brown mushroom: a mushroom with a glossy chestnut-brown domed cap with pale freckles and a cream stem with a periwinkle hem, tilted slightly, on a tiny grass tuft")
 def _(g):
-    # soft ground shadow + a small tuft of grass blades (no flat green plate)
-    soft(g, ell(64, 115, 30, 4.5), "#4A2A66", 0.28, 2.6)
+    # a small tuft of grass blades (no flat green plate, no shadow outside the glyph)
     for x0, x1, h, ramp in ((34, 28, 22, "leafd"), (40, 44, 26, "leaf"), (88, 94, 24, "leafd"), (82, 78, 18, "leaf"), (46, 40, 16, "leafd")):
         P(g, f"M {x0 - 3} 117 Q {x0} {117 - h * 0.6} {x1} {117 - h} Q {x0 + 2} {117 - h * 0.5} {x0 + 3} 117 Z", ramp, sh=False, flat=True, gloss=False, bbox=(x0 - 4, 117 - h, x0 + 8, 117))
     # stem, slightly flared at the base
     P(g, "M 50 72 C 48 92 48 106 43 116 C 54 118 74 118 85 116 C 80 106 80 92 78 72 Z", "cream2", hem=True, bbox=(42, 70, 86, 118), crown=0.5)
     # gill underside: darker inset ellipse with radial gill lines, then the cap
-    P(g, ell(64, 74, 50, 7.5), "gill", sh=False, bbox=(14, 66, 114, 82), flat=True)
+    P(g, ell(64, 73, 45, 8), "gill", sh=False, bbox=(14, 66, 114, 82), flat=True)
     gills = Shape()
     for k in range(-9, 10):
-        x = 64 + k * 5.2
-        gills = gills + Shape().stroke(f"M {f(64 + k * 1.2)} 76 L {f(x)} 71", 1.0)
-    I(g, gills, "#4A2030", op=0.5, clip=ell(64, 74, 50, 7.5))
+        gills = gills + Shape().stroke(f"M {f(64 + k * 3.9)} 82 L {f(64 + k * 5)} 70", 1.0)
+    I(g, gills, "#4A2030", op=0.4, clip=ell(64, 73, 45, 8))
     P(g, "M 10 66 C 10 30 36 10 64 10 C 92 10 118 30 118 66 C 118 74 104 74 64 72 C 24 74 10 74 10 66 Z", "mush", bbox=(10, 10, 118, 74), gloss=True, crown=0.7)
     for x, y, r in ((36, 40, 5.5), (64, 26, 5), (86, 42, 6), (54, 56, 4.4), (96, 62, 4), (24, 60, 3.6)):
         I(g, Shape().fill(ell(x, y, r, r * .75)), "#FFE3B8", op=0.85)

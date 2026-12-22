@@ -86,7 +86,7 @@ def _(g):
     ball(g, 62, 18, 8, "tomato", crown=0.6)
     I(g, "M 64 11 C 66 6 70 4 74 5", "#2F7A55", w=2.4)
     spec(g, 59, 14, 2.6, 1.4, -30, 0.9)
-    glass_wall(g, "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z", "glassw", 0.6, bbox=(12, 62, 116, 120))
+    glass_wall(g, "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z", "glassw", 0.36, bbox=(12, 62, 116, 120))
     I(g, "M 24 70 C 28 80 36 86 46 90", "#FFFFFF", w=3, op=0.85)
 
 
@@ -111,26 +111,22 @@ def _(g):
 def _(g):
     import random
     rnd = random.Random(36)
-    # bite: three overlapping circles cut from BOTH the wall and the top (consistent silhouette)
+    # bite: two circles cut from BOTH the wall and the top.  Ray-cast from the centre, so the bite edge stays clean.
     def bitten(dy):
         pts = []
-        for k in range(48):
-            a_ = math.radians(k * 7.5)
-            x, y = 64 + 54 * math.cos(a_), 64 + dy + 38 * math.sin(a_)
-            for bx, by, br in ((112, 36 + dy, 14), (118, 54 + dy, 12), (104, 26 + dy, 10)):
-                d = math.hypot(x - bx, y - by)
-                if d < br:
-                    x, y = bx + (x - bx) * br / d, by + (y - by) * br / d
-            pts.append((x, y))
-        return catmull(pts, closed=True)
+        for k in range(240):
+            c, s = math.cos(math.radians(k * 1.5)), math.sin(math.radians(k * 1.5))
+            r = 1 / math.hypot(c / 54, s / 38)
+            for bx, by, br in ((46, -32, 16), (57, -11, 13)):
+                b = bx * c + by * s
+                q = b * b - (bx * bx + by * by - br * br)
+                if q > 0 and b > 0:
+                    r = min(r, b - math.sqrt(q))
+            pts.append((64 + r * c, 64 + dy + r * s))
+        return poly_d(pts)
     P(g, bitten(12), "toast", sh=True, bbox=(10, 38, 118, 114), gloss=False, crown=0.3)
     top = bitten(0)
     P(g, top, "crust", sh=False, bbox=(10, 26, 118, 102), gloss=False, crown=0.8)
-    cr = Shape()
-    for _ in range(9):
-        x, y = rnd.uniform(24, 96), rnd.uniform(36, 92)
-        cr = cr + Shape().stroke(f"M {f(x)} {f(y)} l {f(rnd.uniform(-7, 7))} {f(rnd.uniform(-3, 3))} l {f(rnd.uniform(-5, 5))} {f(rnd.uniform(2, 4))}", 1.2)
-    I(g, cr, "#A8683E", op=0.45, clip=top)
     for x, y in ((36, 52), (62, 40), (82, 62), (46, 78), (70, 86), (96, 76), (26, 72), (58, 62)):
         pts = [(x + rnd.uniform(4, 7) * math.cos(math.radians(k * 72 + rnd.uniform(-15, 15))), y + rnd.uniform(3.5, 6) * math.sin(math.radians(k * 72 + rnd.uniform(-15, 15)))) for k in range(5)]
         P(g, rpoly(pts, 1.8), "choc", sh=True, bbox=(x - 8, y - 7, x + 8, y + 7), gloss=False, crown=0.9)
@@ -164,8 +160,8 @@ def _(g):
         y0a, y0b = tip[1] + H * t0, br[1] + H * t0
         y1a, y1b = tip[1] + H * t1, br[1] + H * t1
         return f"M {tip[0]} {f(y0a)} L {br[0]} {f(y0b)} L {br[0]} {f(y1b)} L {tip[0]} {f(y1a)} Z"
-    I(g, band(0.0, 0.14), "#FFFFFF", clip=sideface)
-    I(g, band(0.44, 0.62), "#FFFFFF", clip=sideface)
+    I(g, band(0.0, 0.14), "#E2E0F4", clip=sideface)
+    I(g, band(0.44, 0.62), "#E2E0F4", clip=sideface)
     for k in range(4):
         x = 28 + k * 24
         y = tip[1] + (br[1] - tip[1]) * (x - tip[0]) / (br[0] - tip[0]) + H * 0.53
@@ -259,12 +255,13 @@ def _(g):
 def _(g):
     g.xf = mm(S(.82, .82, 64, 64), R(-30, 64, 64))
     for sd in (-1, 1):
-        # pinched neck, then a pleated fan flaring out
+        # pinched neck, then a pleated fan with a rounded ruffled edge (concave scallops with points read as bat wings)
         P(g, rr(64 + sd * 34 - 5, 58, 10, 12, 4), "wrap1", sh=True, bbox=(0, 56, 128, 72), gloss=False, crown=0.6)
-        fan = "M {} 64 L {} 28 Q {} 36 {} 44 Q {} 54 {} 64 Q {} 74 {} 84 Q {} 92 {} 100 Z".format(
-            64 + sd * 36, 64 + sd * 60, 64 + sd * 54, 64 + sd * 60, 64 + sd * 54, 64 + sd * 60, 64 + sd * 54, 64 + sd * 60, 64 + sd * 54, 64 + sd * 60)
+        X = lambda v: 64 + sd * v
+        fan = (f"M {X(35)} 61 L {X(53)} 35 C {X(57)} 28 {X(67)} 32 {X(64)} 42 C {X(71)} 44 {X(71)} 52 {X(66)} 55 C {X(72)} 59 {X(72)} 69 {X(66)} 73 "
+               f"C {X(71)} 76 {X(71)} 84 {X(64)} 86 C {X(67)} 96 {X(57)} 100 {X(53)} 93 L {X(35)} 67 Z")
         P(g, fan, "wrap1", sh=True, bbox=(0, 26, 128, 102), gloss=False, crown=0.6)
-        I(g, f"M {64 + sd * 37} 64 L {64 + sd * 58} 44 M {64 + sd * 37} 64 L {64 + sd * 58} 64 M {64 + sd * 37} 64 L {64 + sd * 58} 84", "#9C1E63", w=1.4, op=0.45)
+        I(g, f"M {X(40)} 62 L {X(60)} 43 M {X(40)} 64 L {X(62)} 55 M {X(40)} 64 L {X(62)} 73 M {X(40)} 66 L {X(60)} 85", "#9C1E63", w=1.4, op=0.45)
     ball(g, 64, 64, 32, "pinkcake", crown=0.8, gloss=False)
     # pinwheel swirl: six curved wedges radiating from the centre
     sw = Shape()
@@ -275,8 +272,7 @@ def _(g):
         sw = sw + Shape().fill(catmull(pts + pts2, closed=True))
     I(g, sw, "#FF4E8E", op=0.85, clip=circ(64, 64, 32))
     g.xf = None
-    spec(g, 48, 46, 7, 3, -50, 0.9)
-    I(g, Shape().stroke(arc(64, 64, 26, 200, 250), 2.4), "#FFFFFF", op=0.7)
+    spec(g, 52, 51, 6, 2.8, -45, 0.9)
 
 
 @sym("1f36d", "lollipop: a round pink and white spiral lollipop on a white stick tilted diagonally, with a blue ribbon bow tied below the candy")
@@ -284,14 +280,14 @@ def _(g):
     g.xf = R(28, 64, 64)
     P(g, rr(61, 56, 7, 68, 3.5), "white", hem=True, sh=True, bbox=(61, 56, 68, 124), gloss=False)
     ball(g, 64, 44, 36, "pinkcake", crown=0.7, gloss=False)
-    sp = [(64 + (2 + t * 3.1) * math.cos(t * 1.2), 44 + (2 + t * 3.1) * math.sin(t * 1.2)) for t in [i * 0.5 for i in range(0, 21)]]
+    sp = [(64 + (2 + t * 2.85) * math.cos(t * 1.2), 44 + (2 + t * 2.85) * math.sin(t * 1.2)) for t in [i * 0.5 for i in range(0, 21)]]
     I(g, Shape().stroke(catmull(sp), 6.4), "#FF3F8A", op=0.9)
     I(g, Shape().stroke(catmull(sp), 2), "#FFFFFF", op=0.6)
     P(g, rpoly([(64, 82), (44, 74), (44, 94)], 3), "blue", sh=True, flat=True)
     P(g, rpoly([(64, 82), (84, 74), (84, 94)], 3), "blue", sh=True, flat=True)
     P(g, circ(64, 83, 6), "blue", sh=False, flat=True)
     g.xf = None
-    spec(g, 44, 32, 7, 3, -45, 0.9)
+    spec(g, 52, 28, 7, 3, -42, 0.9)
 
 
 @sym("1f36e", "custard: a golden vanilla flan pudding with a dark glossy caramel cap dripping down its sides, a red cherry on top, resting on a pale plate")

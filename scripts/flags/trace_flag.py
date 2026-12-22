@@ -282,6 +282,7 @@ def trace(path, budget=1800):
         if l["rule"] == "nonzero":
             l.pop("rule")
         l["polys"] = [[[round(x, 4), round(y, 4)] for x, y in p] for p in l["polys"]]
+    out[0]["aspect"] = round(vw / vh, 3)
     return out
 
 

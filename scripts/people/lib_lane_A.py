@@ -46,10 +46,15 @@ def S(a, d, color, w, op=None, cap="round", extra=""):
             f'stroke-linejoin="round"{o}{extra} />')
 
 
-def shadow(a, d, color="#2D1236", op=0.22, std=1.6, dy=1.4):
-    """Soft chromatic contact shadow = the shape shifted down-right and blurred."""
+def shadow(a, d, color="#2D1236", op=0.22, std=1.6, dy=1.4, on="torso"):
+    """Soft chromatic contact shadow = the shape shifted down-right and blurred, clipped to the receiving surface
+    ('torso' or 'hair') so it never spills outside the figure (spec 12.8)."""
     sd = map_path(d, lambda x, y: (a.cx + (x + 0.5) * a.s, a.cy + (y + dy) * a.s), a.s, a.s)
-    return f'<path d="{sd}" fill="{color}" fill-opacity="{op}" filter="{a.doc.blur(std)}" />'
+    if on == "hair":
+        clip = a.doc.clip(f"clip-haircap-{a.u}", f'<path d="{a.h(HAIR_PATHS["back_cap"])}" />')
+    else:
+        clip = a.torso_clip()
+    return f'<g clip-path="{clip}"><path d="{sd}" fill="{color}" fill-opacity="{op}" filter="{a.doc.blur(std)}" /></g>'
 
 
 def hand(a, x, y, r=5.0):
@@ -123,7 +128,7 @@ def hat_cap(a, ramp="blue", band=True, peak=True):
     g = rg(a, "cap", ramp, -20, -30, 20, -10)
     a.add("hat", hat_shadow(a, "M -19 -11 L 19 -11 L 19 -20 L -19 -20 Z"))
     if peak:
-        a.add("hat", P(a, "M -15 -11 C -9 -7.2 9 -7.2 15 -11 C 20 -12 28 -9.2 27.5 -6.2 C 27 -4.4 22 -5 15 -5.6 C 6 -3.6 -6 -3.6 -15 -5.6 Z",
+        a.add("hat", P(a, "M -18.4 -11 C -9 -15 9 -15 15 -11 C 20 -12 28 -9.2 27.5 -6.2 C 27 -4.4 22 -5 15 -5.6 C 6 -3.6 -6 -3.6 -15.6 -6.2 C -18 -6.9 -19 -9.4 -18.4 -11 Z",
                        rg(a, "peak", ramp, -16, -12, 28, -3)))
     a.add("hat", P(a, dome, g))
     a.add("hat", S(a, "M -12 -23.5 C -9 -27 -5 -28.4 -1 -28.6", "#FFFFFF", 1.8, 0.5, extra=f' filter="{a.doc.blur(0.9)}"'))
@@ -159,7 +164,7 @@ def hat_straw(a):
 def hat_police(a):
     g = rg(a, "pcap", "slate", -22, -30, 22, -10)
     a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))
-    a.add("hat", P(a, "M -14 -11 C -8 -7.4 8 -7.4 14 -11 C 18 -11 22 -10 21.4 -7.6 C 20 -5.2 8 -4.6 0 -4.6 C -8 -4.6 -20 -5.2 -21.4 -7.6 C -22 -10 -18 -11 -14 -11 Z",
+    a.add("hat", P(a, "M -14 -11 C -8 -15 8 -15 14 -11 C 18 -11 22 -10 21.4 -7.6 C 20 -5.2 8 -4.6 0 -4.6 C -8 -4.6 -20 -5.2 -21.4 -7.6 C -22 -10 -18 -11 -14 -11 Z",
                    rg(a, "ppeak", "slate", -22, -11, 22, -4)))
     a.add("hat", P(a, "M -23 -11 C -25 -24 -12 -32 0 -32 C 12 -32 25 -24 23 -11 C 14 -13.6 -14 -13.6 -23 -11 Z", g))
     a.add("hat", P(a, "M -18.5 -13.2 C -10 -15.4 10 -15.4 18.5 -13.2 L 18.8 -10.6 C 10 -13 -10 -13 -18.8 -10.6 Z", "#26111F", ' fill-opacity="0.65"'))
@@ -171,12 +176,16 @@ def hat_police(a):
 def hat_helmet_fire(a):
     g = rg(a, "fhelm", "red", -24, -32, 24, -8)
     a.add("hat", hat_shadow(a, "M -20 -10 L 20 -10 L 20 -20 L -20 -20 Z"))
-    a.add("hat", P(a, "M -22 -12 C -30 -10 -30 -4 -24 -3 C -18 -2 -14 -8 -14 -11 Z M 22 -12 C 30 -10 30 -4 24 -3 C 18 -2 14 -8 14 -11 Z",
-                   rg(a, "fbrim", "red", -30, -12, 30, -2)))
     a.add("hat", P(a, "M -20 -9 C -22 -25 -11 -33 0 -33 C 11 -33 22 -25 20 -9 C 12 -12.6 -12 -12.6 -20 -9 Z", g))
     a.add("hat", P(a, "M -3.2 -32.6 L 3.2 -32.6 L 3.4 -11.4 L -3.4 -11.4 Z", rg(a, "fcrest", "red", -4, -33, 4, -11), ' fill-opacity="0.9"'))
+    a.add("hat", P(a, "M -23 -10.4 C -12 -15.4 12 -15.4 23 -10.4 C 28 -7.6 27 -3.4 22 -3.8 C 12 -8.6 -12 -8.6 -22 -3.8 C -27 -3.4 -28 -7.6 -23 -10.4 Z",
+                   rg(a, "fbrim", "red", -28, -15, 28, -3)))
     a.add("hat", P(a, "M -8 -24 L 8 -24 L 8 -17.6 C 8 -15 5 -13.8 0 -13 C -5 -13.8 -8 -15 -8 -17.6 Z", rg(a, "fshield", "gold", -8, -24, 8, -13)))
     a.add("hat", S(a, "M -14 -25 C -11 -29 -6 -31 -2 -31.4", "#FFD4A3", 1.8, 0.55, extra=f' filter="{a.doc.blur(0.9)}"'))
+
+
+# deeper than the gold ramp's cream highlight, which vanishes on white
+CROWN_TIP = {"highlight": "#FFE27A", "core": "#FFC02E", "falloff": "#E38D1E", "deep": "#A64E29"}
 
 
 def hat_crown(a, ramp="gold", w=15.0, y=-26.0, gems=True, h=12.5):
@@ -184,13 +193,13 @@ def hat_crown(a, ramp="gold", w=15.0, y=-26.0, gems=True, h=12.5):
     g = rg(a, "crown", ramp, -w, y - h, w, y + 2)
     d = (f"M {-w} {y + 2} L {-w - 1.6} {y - h + 1} L {-w * 0.5} {y - h * 0.4} L {-w * 0.0} {y - h - 0.5} L {w * 0.5} {y - h * 0.4} "
          f"L {w + 1.6} {y - h + 1} L {w} {y + 2} Q 0 {y + 4.6} {-w} {y + 2} Z")
-    a.add("hat", shadow(a, d, op=0.2, std=1.2, dy=1.2))
+    a.add("hat", shadow(a, d, color="#5A1F1A", op=0.5, std=1.1, dy=1.5, on="hair"))
     a.add("hat", P(a, d, g))
     for (x, yy, c) in [(0, y - 2.2, "#FF5454"), (-w * 0.55, y - 0.6, "#2EA6FF"), (w * 0.55, y - 0.6, "#3BD466")]:
         if gems:
             a.add("hat", E(a, x, yy, 1.9, 1.9, rg(a, f"gem{int(x)}", {"#FF5454": "red", "#2EA6FF": "blue", "#3BD466": "green"}[c], x - 2, yy - 2, x + 2, yy + 2)))
     for (x, yy) in [(-w - 1.6, y - h + 1), (0, y - h - 0.5), (w + 1.6, y - h + 1)]:
-        a.add("hat", E(a, x, yy, 1.8, 1.8, "#FFFAD1"))
+        a.add("hat", E(a, x, yy, 1.9, 1.9, rg(a, f"tip{int(x)}", CROWN_TIP, x - 2, yy - 2, x + 2, yy + 2)))
 
 
 def hat_tophat(a):
@@ -202,6 +211,7 @@ def hat_tophat(a):
 def hat_pointed(a, ramp="purple", h=30.0, stars=True):
     """Wizard / witch hat: brim + bent cone."""
     top = -18 - h
+    a.hair_top = -11.0
     a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))
     a.add("hat", P(a, "M -30 -10.6 C -30 -15.6 -10 -17.6 0 -17.6 C 10 -17.6 30 -15.6 30 -10.6 C 30 -6.8 12 -5.2 0 -5.2 C -12 -5.2 -30 -6.8 -30 -10.6 Z",
                    rg(a, "wbrim", ramp, -30, -17, 30, -5)))
@@ -270,7 +280,7 @@ def collar_shirt(a, ramp="white", y=20.5):
 
 def buttons(a, ramp="gold", ys=(28, 34, 40), x=0.0, r=1.5):
     for y in ys:
-        a.add("outfit", E(a, x, y, r, r, rg(a, f"btn{int(y)}", ramp, x - r, y - r, x + r, y + r)))
+        a.add("outfit", E(a, x, y, r, r, rg(a, f"btn{int(x)}-{int(y)}", ramp, x - r, y - r, x + r, y + r)))
 
 
 def sash(a, ramp="gold"):
@@ -420,13 +430,61 @@ def wrapped_turban(a, ramp="purple", jewel=False):
         a.add("hat", sparkle(a, -0.7, -15.1, 1.0, "#FFFFFF", 0.9))
 
 
-def fur_collar(a, y=22.0, w=14.0, ramp="white", rows=1):
-    """Scalloped fur/ruff collar around the neck (circles)."""
+FLUFF = {"highlight": "#FFFFFF", "core": "#F3F5FC", "falloff": "#D3DAF0", "deep": "#A7B2DB"}
+
+
+def fluff_row(pts, r):
+    """Circles for a strip of fleece along a centre line: a core plus an irregular fringe of small tufts on both edges.
+    The sizes and gaps come from a fixed jitter table (rubric R8), so the edge never turns into a row of equal balls."""
+    segs = [math.dist(p, q) for p, q in zip(pts, pts[1:])]
+    total = sum(segs)
+
+    def at(s):
+        for (p, q), L in zip(zip(pts, pts[1:]), segs):
+            if s <= L or q is pts[-1]:
+                t = min(s / L, 1.0)
+                return p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, -(q[1] - p[1]) / L, (q[0] - p[0]) / L
+            s -= L
     out = []
-    n = 9
-    for i in range(n):
-        t = i / (n - 1)
-        x = -w + 2 * w * t
-        yy = y + 3.4 * math.sin(math.pi * t) + 1.0
-        out.append(E(a, x, yy, 4.4, 4.0, rg(a, f"fur{i}", ramp, x - 4.4, yy - 4, x + 4.4, yy + 4)))
-    return "".join(out)
+    n = max(6, round(total / (r * 0.6)))
+    for i in range(n + 1):
+        x, y, _, _ = at(total * i / n)
+        out.append((x, y, r * 0.92))
+    jit = (0.0, 0.32, -0.2, 0.42, 0.08, -0.34, 0.24, -0.08, 0.38, -0.28)
+    m = max(6, round(total / (r * 1.3)))
+    for side in (-1, 1):
+        for i in range(m + 1):
+            j = jit[(i * 3 + (4 if side > 0 else 0)) % len(jit)]
+            x, y, nx, ny = at(min(max(total * (i + j * 0.6) / m, 0), total))
+            k = side * r * (0.62 + 0.14 * j)
+            out.append((x + nx * k, y + ny * k, r * (0.74 + 0.26 * j)))
+    return out
+
+
+def fluff_ball(x, y, r):
+    """Circles for a pom-pom."""
+    jit = (0.0, 0.6, -0.4, 0.8, -0.2, 0.4, -0.5, 0.3)
+    out = [(x, y, r * 0.84)]
+    for i, j in enumerate(jit):
+        t = 2 * math.pi * (i + j * 0.25) / len(jit)
+        out.append((x + math.cos(t) * r * 0.74, y + math.sin(t) * r * 0.74, r * (0.4 + 0.07 * j)))
+    return out
+
+
+def fluff(a, name, circles):
+    """Fleece trim: the union of many small tufts under ONE gradient, with soft short curls of shade inside it.  A gradient
+    per circle turns each tuft into a polished ball, which is what made the old trim read as a string of beads."""
+    x0, x1 = min(x - r for x, _, r in circles), max(x + r for x, _, r in circles)
+    y0, y1 = min(y - r for _, y, r in circles), max(y + r for _, y, r in circles)
+    h = y1 - y0
+    m = a.doc.mask(f"{name}-{a.u}", "".join(E(a, x, y, r, r, "#FFFFFF") for x, y, r in circles))
+    g = a.doc.linear(f"fluff-{name}-{a.u}", a.X((x0 + x1) / 2 - h * 0.06), a.Y(y0), a.X((x0 + x1) / 2 + h * 0.06), a.Y(y1), shirt_stops(FLUFF))
+    rect = lambda fill: f'<rect x="{f(a.X(x0))}" y="{f(a.Y(y0))}" width="{f((x1 - x0) * a.s)}" height="{f(h * a.s)}" fill="{fill}" />'
+    curls = ""
+    for i, (x, y, r) in enumerate(c for c in circles if c[2] != circles[0][2]):
+        # a short arc under each tuft, on the side facing away from the light
+        q = r * 0.92
+        t0 = 0.1 + 0.5 * ((i * 7) % 5) / 5
+        p = [(x + q * math.cos(t0 + k * 0.6), y + q * math.sin(t0 + k * 0.6)) for k in range(4)]
+        curls += S(a, f"M {p[0][0]} {p[0][1]} C {p[1][0]} {p[1][1]} {p[2][0]} {p[2][1]} {p[3][0]} {p[3][1]}", "#8E9DCE", 1.1, 0.42)
+    return (f'<g mask="{m}">' + rect(g) + f'<g filter="{a.doc.blur(0.6)}">{curls}</g></g>')

@@ -2,7 +2,7 @@
 import math
 from animals.kit import *
 from reg import sym
-from animals.quad import quad, ear_f, ear_p, tail_up, spots
+from animals.quad import _far_ramp, quad, belly_patch, ear_f, ear_p, tail_up, spots
 
 
 @sym("1f98d", "gorilla: a dark violet-grey head with a tufted sagittal crest, heavy sculpted brow ridge shading warm dark-brown eyes, a broad flat nose with flared nostrils, a wide slate muzzle with a calm mouth line and small rounded ears")
@@ -172,15 +172,15 @@ def _(g):
 @sym("1f429", "poodle: a light-mode-safe white curly poodle in left-facing side view with a seamlessly blended topknot, a shaved cream muzzle with a plum nose, fluffy ear puffs, a ruffed chest, a fluffy haunch, tapered shaved legs with pom-pom cuffs and a pom-pom tail")
 def _(g):
     # Far legs (recessed warm sand for depth)
-    for x in (61, 97):
-        P(g, rr(x - 3.3, 74, 6.6, 30, 3), "sand", sh=True)
+    for x, bend in ((61, 0), (96, 5)):
+        P(g, ribbon_d([(x, 72), (x + bend, 90), (x, 105)], 8, 6), "sand", sh=True)
         P(g, ell(x, 105, 7.2, 6.5), "white_fur", hem=True, sh=True, bbox=(x - 8, 98, x + 8, 112), gloss=False)
     # Tail stem + puff
     L(g, "M 98 64 C 105 63 108 61 110 58", 4.6, "sand", sh=False)
     P(g, circ(111, 56, 10.5), "white_fur", hem=True, sh=True, bbox=(100, 45, 122, 67), gloss=True)
     # Near legs (slightly tapered cream with fluffy ankle puffs)
-    for x in (50, 86):
-        P(g, rr(x - 3.6, 74, 7.2, 31, 3.2), "cream", sh=True)
+    for x, bend in ((50, 0), (84, 5.5)):
+        P(g, ribbon_d([(x, 72), (x + bend, 90), (x, 106)], 9, 6.6), "cream", sh=True)
         P(g, ell(x, 106, 7.8, 6.8), "white_fur", hem=True, sh=True, bbox=(x - 8, 99, x + 8, 113), gloss=True)
     # Fluffy poodle body + chest ruff
     P(g, Shape().disc(74, 62, 22).disc(91, 65, 17).disc(58, 66, 16).fill(ell(76, 66, 31, 19)),
@@ -203,33 +203,37 @@ def _(g):
     P(g, circ(36, 72, 3.6), "rose", sh=False, flat=True)
 
 
-@sym("1f9ae", "guide dog: a golden labrador in left-facing side view in a white-lavender harness with a clean red chest strap and dark steel handle sweeping back toward a handler, a floppy ear, a cream muzzle and a happy tongue")
+@sym("1f9ae", "guide dog: a golden labrador in left-facing side view with two straight front legs, two angled hind legs, a white harness with a red chest strap and a dark steel handle sweeping back toward a handler, a floppy ear, a cream muzzle and a happy tongue")
 def _(g):
-    # Far legs darkened slightly via wood tone before main body
-    for x in (62, 94):
-        P(g, rr(x - 4.8, 76, 9.6, 31, 4.5), "wood", sh=True)
-        P(g, ell(x - 1.5, 107, 6.2, 3.8), "wood", sh=False, flat=True)
-    tail_up("gold", 8)(g, 104, 62)
-    # Near legs with soft rounded paws
-    for x in (50, 82):
-        P(g, rr(x - 5.2, 76, 10.4, 33, 4.8), "gold", sh=True)
-        P(g, ell(x - 1.5, 109, 6.8, 4.0), "gold", sh=False, flat=True)
-    body_e(g, 72, 62, 34, 22, "gold", "cream")
-    head(g, "gold", 28, 46, 18, 17)
+    far = _far_ramp("gold")
+    coat = (10, 24, 108, 114)
+
+    def front(x, bot, fur, sh):
+        leg = Shape().fill(rpoly([(x - 7, 66), (x + 7, 66), (x + 4.4, bot), (x - 4.4, bot)], 3.5)).fill(ell(x - 1.6, bot - 1, 6.6, 4))
+        P(g, leg, fur, sh=sh, bbox=coat, crown=0)
+
+    def hind(dx, bot, fur, sh):
+        d = smooth_d([(80 + dx, 60), (82 + dx, 78), (89 + dx, 90), (87 + dx, bot), (96 + dx, bot), (101 + dx, 91), (103 + dx, 80), (105 + dx, 62)], closed=True)
+        P(g, Shape().fill(d).fill(ell(89.7 + dx, bot - 1, 6.6, 4)), fur, sh=sh, bbox=coat, crown=0)
+
+    front(61, 106, far, False)
+    hind(-12, 106, far, False)
+    tail_up("gold", 8)(g, 102, 58)
+    front(47, 110, "gold", True)
+    hind(0, 110, "gold", True)
+    barrel = smooth_d([(38, 58), (48, 44), (72, 41), (96, 45), (106, 60), (99, 75), (82, 76), (66, 81), (48, 82), (39, 74)], closed=True)
+    neck = rpoly([(24, 37), (40, 34), (62, 42), (58, 76), (30, 60)], 8)
+    P(g, Shape().fill(barrel).fill(neck).fill(circ(28, 46, 17)), "gold", bbox=(10, 28, 106, 84), crown=0.6)
+    L(g, "M 62 38 Q 67 62 62 86", 8, "white_fur", sh=False, hem=True, clip=barrel)
+    L(g, "M 62 62 Q 48 72 34 68", 7.6, "white_fur", sh=False, hem=True, clip=barrel)
+    L(g, "M 60 63 Q 48 72 34 68", 3.2, "red", sh=False, flat=True, clip=barrel)
+    L(g, "M 60 42 L 84 20 Q 90 14 97 19 L 100 22 Q 105 27 98 33 L 74 43", 4.8, "rock", sh=True, flat=False)
+    L(g, "M 86 18 L 99 27", 7.4, "slate", sh=True, flat=True)
+    L(g, "M 53 45.5 Q 65 40.5 79 42", 6.4, "white_fur", sh=True, hem=True)
     muzzle(g, 16, 53, 10, 8, "cream")
     nose(g, 9, 50, 4.4, 3.4, "plum")
     eye_s(g, 23, 43, 3.4)
     ear_f("wood", 11, 26)(g, 28, 46, 18)
-    cl = ell(72, 62, 34, 22)
-    P(g, rr(56, 40, 10, 44, 4), "white_fur", sh=True, hem=True, clip=cl)
-    P(g, rr(57, 56, 8, 12, 2), "red", sh=False, flat=True, clip=cl)
-    # Clean chest strap clear of ear tip
-    L(g, "M 42 63 Q 50 66 59 61", 7.6, "white_fur", sh=True, hem=True)
-    L(g, "M 45 64 Q 51 65.5 57 62.5", 3.6, "red", sh=False, flat=True)
-    P(g, rr(52, 41, 24, 7.5, 3.8), "white_fur", sh=True, hem=True)
-    # Deeper metallic steel handle so it stays crisp on #FFFFFF
-    L(g, "M 60 44 L 84 20 Q 90 14 97 19 L 100 22 Q 105 27 98 33 L 71 46", 4.8, "rock", sh=True, flat=False)
-    L(g, "M 86 18 L 99 27", 7.4, "slate", sh=True, flat=True)
     P(g, "M 11 58 C 11 65 17 66 20 59 Z", "rose", sh=False, flat=True)
     I(g, "M 15.5 59 L 15 63.5", "#C91E63", w=1.2, op=0.6)
 
@@ -296,13 +300,13 @@ def _(g):
             for k in (-1, 0, 1):
                 I(g, f"M {pts[2][0]} {pts[2][1]} l {sx * 2.5 + k * 4.5} {fwd * 6.5 + 2}", "#12A67C", w=3.2)
     # Unified seamless organic body: wedge head + smooth oval torso + sinuous tapering tail (ZERO sharp rectangle or gap!)
-    tail_d = taper_d((64, 84), (62, 106), (86, 112), (114, 102), 18, 3)
-    head_d = "M 64 10 C 78 16 80 30 73 40 C 70 43 58 43 55 40 C 48 30 50 16 64 10 Z"
+    tail_d = ribbon_d(bez_pts((64, 84), (62, 106), (86, 112), (112, 102)), 18, 3)
+    head_d = "M 64 9 C 73 9 79 18 78 28 C 77 35 75 39 71 43 H 57 C 53 39 51 35 50 28 C 49 18 55 9 64 9 Z"
     torso_d = ell(64, 62, 14.5, 27)
     body_shape = Shape().fill(tail_d).fill(torso_d).fill(head_d)
     P(g, body_shape, "green", sh=True, bbox=(44, 10, 116, 114), gloss=True, crown=0.65)
     # Dorsal markings cleanly clipped inside torso ellipse
-    I(g, "M 64 38 V 86", "#5C4A7A", w=3.6, op=0.45, clip=torso_d)
+    I(g, "M 64 42 V 84", "#0D696B", w=2.8, op=0.5, clip=torso_d)
     for y in (48, 60, 72):
         I(g, f"M 53 {y} L 61 {y + 3} M 75 {y} L 67 {y + 3}", "#0D696B", w=2.4, op=0.55, clip=torso_d)
     for x, y in ((57, 54), (71, 64), (58, 74)):
@@ -322,7 +326,7 @@ def _(g):
       "rock", sh=True, bbox=(26, 98, 102, 119), gloss=False, crown=0.35)
     # Single unified branching coral silhouette (zero overlapping tube butt-ends!)
     branches = Shape()
-    for d, w in (("M 64 110 C 64 84 62 66 56 44 C 53 32 52 24 54 16", 15),
+    for d, w in (("M 64 104 C 64 84 62 66 56 44 C 53 32 52 24 54 16", 15),
                  ("M 64 96 C 78 84 90 68 94 40 C 95 34 96 30 96 26", 13),
                  ("M 64 100 C 48 88 34 76 28 50 C 27 44 26 40 27 36", 13),
                  ("M 56 58 C 46 48 38 38 34 24", 10.5),
@@ -330,11 +334,8 @@ def _(g):
                  ("M 64 78 C 72 62 76 48 76 34", 10)):
         branches = branches.stroke(d, w)
     # Smooth rounded holdfast base where trunk grips the rock (zero sharp corners)
-    branches = branches.fill(ell(64, 108, 14, 6.5))
+    branches = branches.fill(ell(64, 106, 15, 7))
     P(g, branches, "rose", sh=True, bbox=(18, 10, 118, 114), gloss=True, crown=0.65)
-    # Soft warm coral-orange secondary tint on outer arms + subtle tiny reef pore dimples (zero staring eyeballs!)
-    for d, w in (("M 64 100 C 48 88 34 76 28 50", 7), ("M 88 64 C 98 56 108 48 112 36", 5.5)):
-        L(g, d, w, "orange", sh=False, flat=True, op=0.45)
     for x, y in ((54, 17), (34, 25), (27, 37), (76, 35), (96, 27), (112, 37),
                  (62, 62), (44, 72), (82, 74), (66, 92)):
         I(g, circ(x, y, 2.2), "#FFE3EE", op=0.65)

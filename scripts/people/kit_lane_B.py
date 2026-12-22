@@ -455,6 +455,13 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         P[0] = (cs[0][0] + t0[0] * L0 * (0.18 if n == 2 else 0.4), cs[0][1] + t0[1] * L0 * (0.18 if n == 2 else 0.4))
         P[-1] = (cs[-1][0] - t1[0] * L1 * (0.08 if n == 2 else 0.2), cs[-1][1] - t1[1] * L1 * (0.08 if n == 2 else 0.2))
         lp, sp, prev = [], [], None
+        # an arched finger turns past the light direction, where the projected normal flips side and the stroke cuts
+        # across the digit as a blotch: keep the side that is lit at the top of the arch lit all the way along
+        arch_side = 0
+        if getattr(p, "arch", False):
+            top = min(range(n), key=lambda i: cs[i][1])
+            a_, b_ = cs[max(0, top - 1)], cs[min(n - 1, top + 1)]
+            arch_side = 1 if light[0] * (a_[1] - b_[1]) + light[1] * (b_[0] - a_[0]) > 0 else -1
         for k in range(n):
             a_, b_ = cs[max(0, k - 1)], cs[min(n - 1, k + 1)]
             t = _norm((b_[0] - a_[0], b_[1] - a_[1]))
@@ -464,6 +471,8 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
                 if prev is None:
                     continue
                 nrm = prev
+            if arch_side:
+                nrm = (-t[1] * arch_side, t[0] * arch_side)
             prev = nrm
             lp.append((P[k][0] + nrm[0] * rs[k] * 0.4, P[k][1] + nrm[1] * rs[k] * 0.4))
             sp.append((P[k][0] - nrm[0] * rs[k] * 0.62, P[k][1] - nrm[1] * rs[k] * 0.62))
@@ -508,7 +517,7 @@ def xf_part(p, pl):
         cx, cy, rx, ry, rr = p.pts
         q = Part("ell", (*pl(cx, cy), pl.r(rx), pl.r(ry), pl.ang(rr)), p.cast, p.sheen, p.tension, p.name)
     q.ext = getattr(p, "ext", False)  # keep "root hidden under the palm" through re-placement
-    for k in ("melted", "melted_root", "tube", "over_ok"):   # construction flags survive re-placement too
+    for k in ("melted", "melted_root", "tube", "over_ok", "arch"):   # construction flags survive re-placement too
         if hasattr(p, k):
             setattr(q, k, getattr(p, k))
     return q

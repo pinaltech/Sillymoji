@@ -19,14 +19,16 @@ def pent(cx, cy, r_, rot):
 @sym("26bd", "soccer ball: a pearl sphere with a plum pentagon in the middle, five plum pentagons around the rim and seam lines joining them")
 def _(g):
     ball(g, "pearl", hem=True)
+    # Truncated icosahedron: each corner of the centre patch points at a rim patch, so every seam ends on a patch corner.
     for k in range(5):
-        a = math.radians(-90 + 72 * k)
-        x0, y0 = 64 + 17 * math.cos(a), 64 + 17 * math.sin(a)
-        x1, y1 = 64 + 34 * math.cos(a), 64 + 34 * math.sin(a)
+        a = -90 + 72 * k
+        (x0, y0), (x1, y1) = arc_pt(64, 64, 16, a), arc_pt(64, 64, 37, a)
         I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#A7B2DB", w=3, clip=BALL)
-        b = math.radians(-90 + 36 + 72 * k)
-        I(g, pent(64 + 52 * math.cos(b), 64 + 52 * math.sin(b), 17, -90 + 36 + 72 * k + 180), INKC, clip=BALL)
-    I(g, pent(64, 64, 17, -90), INKC)
+        (x0, y0), (x1, y1) = arc_pt(64, 64, 49, a + 17), arc_pt(64, 64, 49, a + 55)
+        I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#A7B2DB", w=3, clip=BALL)
+        cx, cy = arc_pt(64, 64, 52, a)
+        I(g, pent(cx, cy, 17, a + 180), INKC, clip=BALL)
+    I(g, pent(64, 64, 18, -90), INKC)
     HL(g, arc(64, 64, 46, 200, 250), 4, 0.6)
 
 
@@ -77,9 +79,9 @@ def oval_ball(g, rot, ramp, rx=56, ry=34):
 @sym("1f3c8", "american football: a brown pointed-oval ball tilted diagonally with two pearl bands near the ends and a row of pearl laces in the middle")
 def _(g):
     g.xf = R(-35, 64, 64)
-    P(g, "M 6 64 C 22 22 106 22 122 64 C 106 106 22 106 6 64 Z", "brown", bbox=(6, 26, 122, 102), gloss=True)
-    for x in (30, 98):
-        I(g, f"M {x} 30 V 98", "#FFFFFF", w=5, op=0.95, clip="M 6 64 C 22 22 106 22 122 64 C 106 106 22 106 6 64 Z")
+    d = "M 7 61.5 C 43 25 85 25 121 61.5 Q 123 64 121 66.5 C 85 103 43 103 7 66.5 Q 5 64 7 61.5 Z"
+    P(g, d, "brown", bbox=(6, 32, 122, 96), gloss=True)
+    I(g, "M 34 26 Q 26 64 34 102 M 94 26 Q 102 64 94 102", "#FFFFFF", w=5, op=0.95, clip=d)
     I(g, "M 46 64 H 82", "#FFFFFF", w=3.4)
     for x in (52, 60, 68, 76):
         I(g, f"M {x} 56 V 72", "#FFFFFF", w=3)
@@ -89,11 +91,10 @@ def _(g):
 @sym("1f3c9", "rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a pearl lace seam")
 def _(g):
     g.xf = R(-35, 64, 64)
-    d = "M 8 64 C 14 18 114 18 120 64 C 114 110 14 110 8 64 Z"
-    P(g, d, "orange", bbox=(8, 22, 120, 106), gloss=True)
-    for x in (28, 44, 84, 100):
-        I(g, f"M {x} 26 V 102", "#FFFFFF", w=4, op=0.9, clip=d)
-    I(g, "M 52 64 H 76", "#FFFFFF", w=3)
+    d = "M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z"
+    P(g, d, "orange", bbox=(7, 28, 121, 100), gloss=True)
+    I(g, "M 32 24 Q 22 64 32 104 M 47 24 Q 39 64 47 104 M 81 24 Q 89 64 81 104 M 96 24 Q 106 64 96 104", "#FFFFFF", w=4, op=0.9, clip=d)
+    I(g, "M 53 64 H 75", "#FFFFFF", w=3)
     g.xf = None
 
 
@@ -108,10 +109,11 @@ def _(g):
 @sym("1f94f", "flying disc: a blue frisbee seen at a slant with a raised rim, a lighter inner ring and a pearl star-ring marking")
 def _(g):
     g.xf = R(-14, 64, 64)
-    P(g, ell(64, 70, 52, 24), "blue", bbox=(12, 46, 116, 94), gloss=True)
-    P(g, ell(64, 64, 52, 22), "blue", sh=False, gloss=True)
-    P(g, ell(64, 64, 38, 14), "teal", sh=False, flat=True)
-    I(g, Shape().stroke(ell(64, 64, 25, 8), 2.4), "#FFFFFF", op=0.9)
+    hull = f"{arc(64, 62, 54, 180, 360, ry=23)} L 118 70 {arc(64, 70, 54, 0, 180, ry=23, move=False)} Z"
+    P(g, hull, "blue", bbox=(10, 39, 118, 93))
+    P(g, ell(64, 62, 54, 23), dict(RAMPS["blue"], falloff=RAMPS["blue"]["core"]), sh=False, gloss=True)
+    P(g, ell(64, 62, 39, 15), "teal", sh=False, flat=True)
+    I(g, Shape().stroke(ell(64, 62, 25, 8.5), 2.4), "#FFFFFF", op=0.9)
     g.xf = None
 
 
@@ -154,14 +156,16 @@ def _(g):
     P(g, circ(98, 108, 11), "pearl", hem=True, bbox=(87, 97, 109, 119), gloss=True)
 
 
-@sym("1f3d2", "ice hockey: a wooden hockey stick with a plum taped blade and a flat black puck in front")
+@sym("1f3d2", "ice hockey: a wooden hockey stick with pearl tape on the blade and grip and a flat black puck in front")
 def _(g):
-    L(g, "M 100 8 L 56 94", 11, "wood", sh=True)
-    P(g, rr(18, 86, 48, 16, 5), "wood", sh=True, gloss=True)
-    P(g, rr(18, 92, 48, 6, 2), "pearl", sh=False, flat=True)
-    P(g, ell(94, 112, 24, 6), "plum", sh=True)
-    P(g, rr(70, 100, 48, 12, 0), "plum", sh=False, flat=True)
-    P(g, ell(94, 100, 24, 7), "slate", sh=False)
+    L(g, "M 100 10 L 60 88 Q 55 98 44 98 H 18", 12, "wood", sh=True, bbox=(12, 4, 106, 104))
+    L(g, "M 38 98 H 24", 12.6, "pearl", hem=True, sh=False)
+    I(g, "M 27 93 L 25 103 M 33 93 L 31 103 M 39 93 L 37 103", "#A7B2DB", w=1.8, op=0.85)
+    L(g, "M 100 10 L 91 27.5", 12.6, "pearl", hem=True, sh=False)
+    puck = f"M 70 102 V 111 {arc(94, 111, 24, 180, 0, ry=7, move=False)} V 102 Z"
+    P(g, puck, "plum", sh=True, bbox=(70, 96, 118, 118))
+    P(g, ell(94, 102, 24, 7), "slate", sh=False)
+    dark_rim(g, puck, op=0.5, k=(2, 2.4))
 
 
 @sym("1f3d3", "ping pong: a red round paddle with a rubber face, a wooden handle and a pearl ball near it")
@@ -174,36 +178,53 @@ def _(g):
     P(g, circ(98, 98, 14), "pearl", hem=True, bbox=(84, 84, 112, 112), gloss=True)
 
 
-@sym("1f94a", "boxing glove: a glossy red boxing glove with a rounded fist, a thumb along the side and a pearl cuff band with lace lines")
+@sym("1f94a", "boxing glove: a glossy red boxing glove with a rounded fist, a thumb folded across the side and a pearl cuff band with lace lines")
 def _(g):
-    P(g, "M 40 26 C 40 8 96 4 104 36 C 110 62 100 84 84 90 L 78 112 H 40 Z", "red", bbox=(34, 6, 108, 112), gloss=True, crown=0.7)
-    P(g, "M 30 52 C 22 52 22 70 36 74 C 44 76 56 74 62 66 C 54 60 44 62 38 52 Z", "red", sh=True, gloss=True)
-    P(g, rr(36, 94, 48, 24, 5), "pearl", hem=True, sh=True)
-    I(g, "M 46 100 L 60 112 M 60 100 L 46 112 M 64 100 L 78 112 M 78 100 L 64 112", "#A7B2DB", w=2)
-    HL(g, "M 54 20 C 70 16 88 22 96 36", 4, 0.5)
+    fist = "M 44 100 C 43 90 37 78 37 56 C 35 24 48 8 74 8 C 102 8 118 26 116 50 C 114 72 99 82 95 100 Z"
+    P(g, fist, "red", bbox=(36, 8, 116, 100), gloss=True, crown=0.7)
+    L(g, "M 27 51 C 27 66 42 76 62 73", 25, "red", sh=True, bbox=(14, 38, 78, 88))
+    I(g, "M 39.5 52 C 41 58 50 62 62 60.5", "#9C1143", w=2.4, op=0.45)
+    P(g, rr(39, 92, 61, 27, 8), "pearl", hem=True, sh=True)
+    I(g, "M 53 99 L 67 112 M 67 99 L 53 112 M 74 99 L 88 112 M 88 99 L 74 112", "#A7B2DB", w=2.4)
+    HL(g, "M 62 19 C 78 15 96 23 103 38", 4, 0.5)
 
 
-@sym("1f94b", "martial arts uniform: a white karate jacket with crossed collar lines and wide sleeves, tied with a plum black belt with two hanging ends")
+@sym("1f94b", "martial arts uniform: a white karate jacket with a wide collar band wrapped left over right and wide sleeves, tied with a knotted plum black belt")
 def _(g):
-    body = "M 44 10 L 64 40 L 84 10 L 116 28 L 122 88 L 98 92 L 94 50 V 112 H 34 V 50 L 30 92 L 6 88 L 12 28 Z"
-    P(g, body, "pearl", hem=True, bbox=(6, 10, 122, 112), gloss=True)
-    I(g, "M 44 10 L 78 80 M 84 10 L 52 80", "#A7B2DB", w=3)
-    P(g, rr(34, 76, 60, 11, 3), "plum", sh=True)
-    P(g, Shape().fill(rr(56, 86, 9, 28, 2)).fill(rr(68, 86, 9, 24, 2)), "plum", sh=False)
+    body = rpoly([(44, 10), (84, 10), (114, 25), (122, 86), (99, 91), (94, 56), (95, 114), (33, 114), (34, 56), (29, 91), (6, 86), (14, 25)],
+                 [3, 3, 9, 5, 5, 2, 5, 5, 2, 5, 5, 9])
+    P(g, body, "pearl", hem=True, bbox=(6, 10, 122, 114), gloss=True)
+    P(g, "M 46 10 H 82 L 66 46 Z", "storm", sh=False, clip=body)
+    band = dict(RAMPS["pearl"], deep="#A7B2DB")
+    for d in ("M 83 9 L 53 77", "M 45 9 L 77 77"):
+        I(g, d, "#A7B2DB", w=12, clip=body)
+        L(g, d, 9, band, sh=False, clip=body)
+    I(g, "M 74 88 L 80 113", "#A7B2DB", w=2.4, clip=body)
+    P(g, rr(31, 75, 66, 12, 4), "plum", sh=True)
+    P(g, rpoly([(57, 82), (66, 82), (59, 112), (49, 110)], 2.5), "plum", sh=True)
+    P(g, rpoly([(62, 82), (71, 82), (79, 108), (70, 111)], 2.5), "plum", sh=True)
+    P(g, rr(56, 73, 16, 16, 5), "plum", sh=True, gloss=True)
 
 
-@sym("1f945", "goal net: a pearl goal frame with a crossbar and two posts and a recessed periwinkle net grid tucked cleanly inside the posts")
+@sym("1f945", "goal net: a pearl goal frame standing on grass with a deep periwinkle net behind it, its white mesh running back from the posts to a recessed rear panel")
 def _(g):
-    net = poly_d([(16, 24), (112, 24), (112, 106), (100, 96), (28, 96), (16, 106)])
-    P(g, net, "storm", hem=True, sh=True, bbox=(16, 24, 112, 106), crown=0.3)
-    for x in range(28, 106, 12):
-        I(g, f"M {x} 24 L {x} 98", "#FFFFFF", w=1.6, op=0.82, clip=net)
-    for y in (42, 60, 78, 94):
-        I(g, f"M 16 {y} H 112", "#FFFFFF", w=1.6, op=0.82, clip=net)
-    I(g, "M 16 106 L 28 96 H 100 L 112 106", "#7E88B5", w=2.0, op=0.75)
-    P(g, rr(12, 16, 104, 10, 5), "pearl", hem=True, sh=True)
-    for x in (10, 108):
-        P(g, rr(x, 16, 10, 96, 5), "pearl", hem=True, sh=True)
+    recess = dict(highlight="#C3CEF7", core="#93A2E2", falloff="#6C7BC6", deep="#4A4F94", bounce="#8FD8B8")
+    P(g, rr(6, 100, 116, 16, 8), "green", sh=True)
+    outer = poly_d([(14, 20), (114, 20), (114, 108), (14, 108)])
+    P(g, outer, recess, sh=False, bbox=(14, 20, 114, 108), crown=0.3)
+    P(g, poly_d([(14, 108), (30, 94), (98, 94), (114, 108)]), "green", sh=False, flat=True)
+    mesh = Shape()
+    for k in range(7):
+        x = 30 + k * 68 / 6
+        mesh.stroke(f"M {f(x)} 34 V 94", 1.9)
+        mesh.stroke(f"M {f(x)} 34 L {f(14 + k * 100 / 6)} 20", 1.9)
+    for k in range(6):
+        y, yo = 34 + k * 12, 20 + k * 17.6
+        mesh.stroke(f"M 14 {f(yo)} L 30 {f(y)} H 98 L 114 {f(yo)}", 1.9)
+    I(g, mesh, "#FFFFFF", op=0.9, clip=outer)
+    for d in (rr(8, 12, 112, 10, 5), rr(8, 12, 10, 98, 5), rr(110, 12, 10, 98, 5)):
+        P(g, d, "pearl", hem=True, sh=True)
+    P(g, rr(9.5, 13.5, 109, 7, 3.5), "pearl", sh=False)
 
 
 @sym("26f3", "flag in hole: a red triangular flag on a pearl pole standing in a dark golf hole on a green mound with a pearl golf ball beside it")
@@ -215,78 +236,93 @@ def _(g):
     P(g, circ(96, 102, 7), "pearl", hem=True, sh=True)
 
 
-@sym("26f8", "ice skate: a pearl boot in left-facing side view with blue laces, a cuff, a dark heel block, twin stanchions and a steel blade curling upward at the front")
+@sym("26f8", "ice skate: a pearl boot in left-facing side view with blue laces, a cuff, a dark sole, twin stanchions and a steel blade curling upward at the front")
 def _(g):
-    P(g, "M 22 94 C 10 92 12 70 28 68 C 42 66 56 60 62 50 V 10 H 104 V 92 Z", "pearl", hem=True, bbox=(10, 10, 104, 94), gloss=True)
-    P(g, rr(60, 6, 48, 14, 6), "blue", sh=False, flat=True)
-    for y in (30, 44, 58):
-        I(g, f"M 64 {y} H 94", "#2B62F0", w=3)
-    P(g, rr(28, 91, 10, 18, 2), "storm", hem=True, sh=False)
-    P(g, rr(80, 93, 12, 16, 2), "storm", hem=True, sh=False)
-    P(g, rr(74, 90, 28, 8, 2), "slate", sh=False)
-    L(g, "M 108 110 H 26 Q 12 110 10 95", 6.5, "steel", hem=True, sh=True)
+    boot = "M 22 94 C 10 92 12 70 28 68 C 42 66 56 60 62 50 V 10 H 104 V 86 Q 104 94 96 94 Z"
+    P(g, boot, "pearl", hem=True, bbox=(10, 10, 104, 94), gloss=True)
+    P(g, rr(58, 6, 50, 14, 6), "blue", sh=True)
+    I(g, "M 58 30 H 80 M 58 41 H 80 M 56 52 L 77 55 M 46 60 L 60 69", "#2B62F0", w=3.4, clip=boot)
+    P(g, rr(30, 92, 11, 17, 2), "storm", hem=True, sh=False)
+    P(g, rr(82, 92, 12, 17, 2), "storm", hem=True, sh=False)
+    P(g, rr(14, 88, 92, 9, 4.5), "slate", sh=True)
+    L(g, "M 110 110 H 26 Q 12 110 9 97", 6.5, "steel", hem=True, sh=True)
 
 
-@sym("1f3a3", "fishing pole: a wooden rod slanting up to the right with a steel reel, a fishing line dropping from the tip to a steel hook catching a glossy orange fish")
+@sym("1f3a3", "fishing pole: a wooden rod slanting up to the right with a steel reel, a fishing line dropping from the tip to a steel hook in the mouth of a glossy orange fish")
 def _(g):
     L(g, "M 14 110 Q 56 54 96 14", 6.8, "wood", sh=True)
-    P(g, circ(34, 86, 10), "steel", sh=True)
-    P(g, rr(22, 92, 14, 6, 3), "red", sh=False, flat=True)
-    I(g, "M 96 14 C 102 32 98 48 96 62", "#92A0C4", w=2.0)
-    # Orange fish hanging directly on the hook at (96, 68)
-    P(g, rpoly([(96, 100), (84, 116), (108, 116)], 3), "orange", sh=False)
-    P(g, rpoly([(90, 83), (75, 91), (90, 99)], 2.5), "red", sh=False, flat=True)   # fin root hidden under the body
-    P(g, "M 96 66 C 110 74 112 94 96 104 C 80 94 82 74 96 66 Z", "orange", sh=True, bbox=(82, 66, 110, 104), gloss=True)
-    I(g, Shape().disc(91, 78, 2.4), INKC)
-    I(g, Shape().disc(90.3, 77.2, 0.8), "#FFFFFF")
-    L(g, "M 96 60 V 70 Q 96 76 90 74", 3.2, "steel", sh=False)
+    P(g, circ(35, 88, 10), "steel", sh=True)
+    P(g, circ(35, 88, 4), "slate", sh=False, flat=True)
+    L(g, "M 35 88 L 25 98", 3, "steel", sh=True)
+    P(g, circ(24, 99, 4), "red", sh=True)
+    I(g, "M 96 14 C 103 32 100 44 97 56", "#92A0C4", w=2.0)
+    P(g, rpoly([(96, 99), (82, 117), (96, 112), (110, 117)], 3), "red", sh=False)
+    P(g, rpoly([(88, 82), (73, 92), (89, 99)], 3), "red", sh=False, flat=True)   # fin root hidden under the body
+    P(g, "M 90 66 Q 96 62 102 66 C 113 76 112 94 96 105 C 80 94 79 76 90 66 Z", "orange", sh=True, bbox=(80, 62, 112, 105), gloss=True)
+    I(g, ell(96, 68, 4.6, 2.8), "#7A1E2E")
+    I(g, Shape().disc(89, 79, 3), INKC)
+    I(g, Shape().disc(88.1, 78, 1), "#FFFFFF")
+    L(g, "M 97 56 V 67", 3.2, "steel", sh=False)
 
 
-@sym("1f93f", "diving mask: a blue-framed scuba mask with a big sky-glass lens, a plum strap and an orange snorkel tube along its side")
+@sym("1f93f", "diving mask: a blue-framed scuba mask with a big sky-glass lens, a plum strap and an orange snorkel tube with a mouthpiece along its side")
 def _(g):
-    L(g, "M 100 52 C 118 44 118 14 104 10", 8, "orange", sh=True)
-    P(g, rr(98, 4, 14, 10, 4), "orange", sh=False)
-    P(g, rr(2, 50, 124, 18, 6), "plum", sh=False, flat=True)
-    P(g, "M 14 46 Q 14 36 24 36 H 104 Q 114 36 114 46 V 76 Q 114 98 92 98 H 82 Q 74 98 70 86 H 58 Q 54 98 46 98 H 36 Q 14 98 14 76 Z", "blue", bbox=(14, 36, 114, 98), gloss=True)
-    P(g, "M 24 50 H 104 V 74 Q 104 88 90 88 H 84 Q 78 88 76 78 H 52 Q 50 88 44 88 H 38 Q 24 88 24 74 Z", "glass", sh=False, crown=0.8)
-    HL(g, "M 32 58 H 60", 3.4, 0.8)
+    P(g, rr(4, 48, 108, 18, 6), "slate", sh=False, flat=True)
+    P(g, "M 12 44 Q 12 34 22 34 H 98 Q 108 34 108 44 V 74 Q 108 96 87 96 H 78 Q 71 96 67 84 H 53 Q 49 96 42 96 H 33 Q 12 96 12 74 Z", "blue", bbox=(12, 34, 108, 96), gloss=True)
+    P(g, "M 22 56 Q 22 47 31 47 H 89 Q 98 47 98 56 V 72 Q 98 86 85 86 H 80 Q 75 86 73 76 H 47 Q 45 86 40 86 H 35 Q 22 86 22 72 Z", "glass", sh=False, crown=0.8)
+    HL(g, "M 31 56 H 54", 3.4, 0.8)
+    L(g, "M 88 109 H 100 Q 114 109 114 94 V 12", 9, "orange", sh=True, bbox=(84, 8, 119, 114))
+    P(g, rr(107.5, 6, 13, 13, 4), "red", sh=True)
+    P(g, rr(80, 103, 11, 12, 4), "slate", sh=True)
+    P(g, rr(107, 51, 14, 9, 3), "slate", sh=True)
 
 
-@sym("1f3bd", "running shirt: a blue sleeveless athletic vest with wide armholes, a white edge trim and a bold white number on the chest")
+@sym("1f3bd", "running shirt: a blue sleeveless athletic vest with wide armholes, a sky edge trim and a bold white number on the chest")
 def _(g):
-    P(g, "M 34 8 H 50 C 54 28 74 28 78 8 H 94 C 90 30 98 46 100 64 L 96 116 H 32 L 28 64 C 30 46 38 30 34 8 Z", "blue", bbox=(28, 8, 100, 116), gloss=True)
-    I(g, "M 34 8 C 38 30 30 46 28 64 M 94 8 C 90 30 98 46 100 64", "#FFFFFF", w=3.6, op=0.9)
+    d = ("M 36 8 H 47 Q 50 8 51 11 C 55 28 73 28 77 11 Q 78 8 81 8 H 92 Q 95 8 94 12 C 91 32 98 46 100 62 L 97 111 Q 96.5 117 90 117 "
+         "H 38 Q 31.5 117 31 111 L 28 62 C 30 46 37 32 34 12 Q 33 8 36 8 Z")
+    P(g, d, "blue", bbox=(28, 8, 100, 117), gloss=True)
+    I(g, "M 34 6 C 38 30 30 46 28 64 M 94 6 C 90 30 98 46 100 64 M 50 6 C 54 28 74 28 78 6", "#BFE9FF", w=7, clip=d)
+    I(g, "M 30 110 H 98", "#BFE9FF", w=3, op=0.7, clip=d)
     I(g, Shape().glyphs("1", 64, 72, 30, grow=2.6), "#FFFFFF")
 
 
-@sym("1f3bf", "skis: a red ski and a blue ski with upturned tips crossed in an X, with two steel poles with plum grips and round baskets")
+@sym("1f3bf", "skis: a red ski and a blue ski with narrow waists and pointed upturned tips crossed in an X, with two steel poles with plum grips and round baskets")
 def _(g):
-    # poles first (behind): a steep X, grips at the top corners, ring baskets near the tips (v1.3.12; the old vertical
-    # poles hanging off the ski tails read as a slingshot)
-    # each pole leans OUTWARD past its ski (grip at the outer top corner, tip toward the centre bottom), so most of the
-    # shaft shows beside the skis; the basket is a filled disc near the tip, never an open ring (read as scissor loops)
-    for a, cx in ((-24, 36), (24, 92)):
+    # Poles stay outside the skis so their baskets show; hidden baskets made the poles read as loose sticks.
+    for a, cx in ((-9, 21), (9, 107)):
         g.xf = R(a, cx, 64)
-        P(g, rr(cx - 3, 12, 6, 104, 3), "steel", sh=True)
-        P(g, rr(cx - 5, 6, 10, 22, 4), "plum", sh=False)
-        P(g, ell(cx, 100, 8, 2.8), "slate", sh=False, flat=True)
+        P(g, rr(cx - 2.5, 12, 5, 104, 2.5), "steel", sh=True)
+        P(g, rr(cx - 4.5, 8, 9, 22, 4), "plum", sh=False)
+        P(g, ell(cx, 103, 8, 3), "slate", sh=False, flat=True)
         g.xf = None
-    for a, ramp in ((-28, "red"), (28, "blue")):
-        g.xf = R(a, 64, 64)
-        P(g, "M 52 6 C 56 -2 70 -2 74 6 V 112 Q 74 122 63 122 Q 52 122 52 112 Z", ramp, sh=True, gloss=True)
-        P(g, rr(54, 70, 20, 14, 3), "slate", sh=False, flat=True)
+    ski = "M 55 22 C 55 8 61 -2 64 -2 C 67 -2 73 8 73 22 C 73 44 69 52 70 72 C 71 92 74 104 73 116 Q 72 122 64 122 Q 56 122 55 116 C 54 104 57 92 58 72 C 59 52 55 44 55 22 Z"
+    for a, ramp in ((-29, "red"), (29, "blue")):
+        g.xf = R(a, 64, 62)
+        P(g, ski, ramp, sh=True, gloss=False, bbox=(54, -2, 74, 122))
+        I(g, "M 50 21 Q 64 27 78 21", RAMPS[ramp]["deep"], w=2.4, op=0.5, clip=ski)
+        P(g, ell(64, 11, 4.5, 8), dict(RAMPS[ramp], core=RAMPS[ramp]["highlight"]), sh=False, flat=True, op=0.6)
+        I(g, "M 50 33 H 78 M 50 104 H 78", "#FFFFFF", w=3.4, op=0.9, clip=ski)
+        P(g, rr(57, 70, 14, 21, 4), "slate", sh=True)
+        P(g, rr(59, 74, 10, 4, 2), "steel", sh=False, flat=True)
         g.xf = None
 
 
-@sym("1f6f7", "sled: a wooden sled with three slats anchored onto two steel runner struts, curled steel runners and a red pull rope")
+@sym("1f6f7", "sled: a wooden sled with three long planks on steel struts, steel runners curling up to meet the front of the deck and a red pull rope")
 def _(g):
-    L(g, "M 22 52 C 6 54 6 70 12 82", 3.2, "red", sh=False, flat=True)
-    for x in (34, 92):
-        P(g, rr(x, 48, 7, 52, 2.5), "storm", hem=True, sh=False)
-    for y in (46, 62, 78):
-        P(g, rr(20, y, 94, 11, 5), "wood", sh=True)
-    L(g, "M 22 98 H 104 Q 118 98 118 84", 6, "steel", hem=True, sh=True)
-    L(g, "M 22 98 Q 8 98 8 84", 6, "steel", hem=True, sh=False)
+    L(g, "M 24 66 C 4 50 2 82 15 92", 3.4, "red", sh=False, flat=True)
+    far = dict(RAMPS["steel"], highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8")
+    L(g, "M 118 92 H 46", 5, far, sh=False)
+    for x in (62, 106):
+        P(g, rr(x, 70, 6, 23, 2), far, sh=False)
+    for x in (44, 92):
+        P(g, rr(x, 74, 8, 34, 3), "steel", hem=True, sh=False)
+    L(g, "M 112 108 H 36 C 10 108 6 80 26 71", 7, "steel", hem=True, sh=True, bbox=(8, 68, 116, 112))
+    for x, y in ((40, 45), (32, 57), (24, 69)):
+        P(g, rr(x, y, 82, 11, 5), "wood", sh=True, gloss=True)
+    for x, y in ((40, 45), (32, 57), (24, 69)):
+        for dx in (22, 66):
+            I(g, Shape().disc(x + dx, y + 5.5, 1.7), "#6E3A26", op=0.7)
 
 
 @sym("1f94c", "curling stone: a polished violet-grey granite stone with a smooth rounded body, a lighter running band and a red handle on top")
@@ -301,11 +337,18 @@ def _(g):
 
 
 # ----------------------------------------------------------------- awards
+def raised_star(g, cx, cy, Ro):
+    # Pale fill over a bronze rim: a gold star on gold vanished below 48px.
+    I(g, star_d(cx, cy + 1, Ro + 2.4, 0.5, 5, 3), "#A64E29", op=0.75)
+    P(g, star_d(cx, cy, Ro, 0.5, 5, 2.5), dict(highlight="#FFFFFF", core="#FFF8CF", falloff="#FFE07A", deep="#E2A93A", bounce="#FFC98A"), sh=False, flat=True)
+
+
 def ribbon_medal(g, ramp, text=None, star=False, military=False):
     if military:
         P(g, rr(40, 4, 48, 34, 3), "red", sh=True)
         for x in (50, 74):
             P(g, rr(x, 4, 8, 34, 0), "pearl", sh=False, flat=True)
+        P(g, rr(55, 38, 18, 16, 4), "gold", sh=True)
         P(g, rr(36, 34, 56, 10, 3), "gold", sh=True)
     else:
         P(g, poly_d([(34, 4), (62, 4), (82, 52), (54, 52)]), "red", sh=True)
@@ -315,7 +358,7 @@ def ribbon_medal(g, ramp, text=None, star=False, military=False):
     if text:
         I(g, Shape().glyphs(text, 64, 82, 30, grow=2.4), {"gold": "#A64E29", "silver": "#5C678F", "bronze": "#6E3420"}[ramp])
     if star:
-        P(g, star_d(64, 84, 22, 0.48, 5, 3), "gold", sh=False, flat=True)
+        raised_star(g, 64, 83, 20)
 
 
 sym("1f396", "military medal: a red-and-pearl striped ribbon bar with a gold clasp above a round gold medal with a raised star")(lambda g: ribbon_medal(g, "gold", star=True, military=True))
@@ -325,13 +368,14 @@ sym("1f948", "second place medal: a red and blue ribbon above a glossy silver me
 sym("1f949", "third place medal: a red and blue ribbon above a glossy bronze medal with the number 3")(lambda g: ribbon_medal(g, "bronze", "3"))
 
 
-@sym("1f3c6", "trophy: a glossy gold cup with two curved handles, a star emblem, a short stem and a dark plum base block")
+@sym("1f3c6", "trophy: a glossy gold cup with a rolled rim, two curved handles, a raised pale star emblem, a short stem and a dark plum base block")
 def _(g):
     for sgn in (-1, 1):
-        L(g, f"M {64 + sgn * 38} 22 C {64 + sgn * 62} 22 {64 + sgn * 62} 62 {64 + sgn * 34} 64", 8, "gold", sh=True, flat=False)
-    P(g, "M 26 12 H 102 C 102 56 90 82 64 86 C 38 82 26 56 26 12 Z", "gold", bbox=(26, 12, 102, 86), gloss=True, crown=0.7)
+        L(g, f"M {64 + sgn * 32} 26 C {64 + sgn * 64} 20 {64 + sgn * 62} 64 {64 + sgn * 24} 66", 8, "gold", sh=True, flat=False)
+    P(g, "M 27 12 H 101 C 102 56 90 82 64 86 C 38 82 26 56 27 12 Z", "gold", bbox=(26, 12, 102, 86), gloss=True, crown=0.7)
     P(g, rr(54, 82, 20, 22, 4), "gold", sh=True)
     P(g, rr(34, 100, 60, 10, 4), "gold", sh=True)
     P(g, rr(30, 108, 68, 12, 4), "plum", sh=True)
-    P(g, star_d(64, 44, 16, 0.48, 5, 2), "yellow", sh=False, flat=True)
-    HL(g, "M 36 22 C 36 44 44 62 52 72", 4.4, 0.7)
+    P(g, rr(22, 8, 84, 10, 5), "gold", sh=True)
+    raised_star(g, 64, 48, 18)
+    HL(g, "M 37 26 C 38 46 45 62 52 71", 4.4, 0.7)

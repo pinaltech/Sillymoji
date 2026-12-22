@@ -10,7 +10,7 @@ def fontmark(ch, cx=64, cy=64, size=58, grow=2.0, mode="box"):
 
 
 def badge(g, sh, ramp, op=0.4):
-    tile(g, ramp)
+    slate_tile(g) if ramp == "slate" else tile(g, ramp)
     pict(g, "pict", sh, ramp, op=op)
 
 
@@ -27,7 +27,12 @@ def _(g):
 
 @sym("26a7", "purple badge with the white transgender sign combining ring, arrow, cross and bar")
 def _(g):
-    badge(g, fontmark("⚧", 64, 64, 68, 2.6), "purple")
+    sh = Shape().ring(64, 64, 14, 7.5)
+    sh.line(64, 78, 64, 102, 7.5).line(53.5, 91, 74.5, 91, 7.5)
+    for s in (-1, 1):
+        sh.line(64 + s * 10, 54, 64 + s * 31, 33, 7).stroke(f"M {64 + s * 19} 31.5 H {64 + s * 32.5} V 45", 7)
+    sh.line(41, 53, 53, 41, 6)
+    badge(g, sh, "purple")
 
 
 # ----------------------------------------------------------------- math
@@ -103,14 +108,14 @@ def _(g):
 
 @sym("203c", "two free-standing glossy red exclamation marks side by side")
 def _(g):
-    sh = scaled(bang(), 0.8, 64, 64, -23, 0) + scaled(bang(), 0.8, 64, 64, 23, 0)
-    lit(g, "mark", sh, "red", shadow_op=0.28)
+    lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -23, 0), "red", shadow_op=0.28)
+    lit(g, "mark-r", scaled(bang(), 0.8, 64, 64, 23, 0), "red", shadow_op=0.28)
 
 
 @sym("2049", "a glossy red exclamation mark beside a glossy red question mark")
 def _(g):
-    sh = scaled(bang(), 0.8, 64, 64, -24, 0) + scaled(quest(), 0.8, 64, 64, 24, 3)
-    lit(g, "mark", sh, "red", shadow_op=0.28)
+    lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -26, 0), "red", shadow_op=0.28)
+    lit(g, "mark-r", scaled(quest(), 0.8, 64, 64, 22, 1.2), "red", shadow_op=0.28)
 
 
 @sym("3030", "purple badge with a bold white wavy dash")
@@ -120,10 +125,10 @@ def _(g):
 
 
 # ----------------------------------------------------------------- currency
-@sym("1f4b1", "green badge with a white dollar sign and yen sign above two opposing exchange arrows")
+@sym("1f4b1", "green badge with a white dollar sign and yen sign on a diagonal, joined by two bent exchange arrows")
 def _(g):
-    sh = Shape().glyphs("$", 44, 44, 26, grow=2.2) + Shape().glyphs("¥", 84, 44, 26, grow=2.2)
-    sh = sh + at(harrow(54, 12, 15, 7, r=6), 64, 72, 0) + at(harrow(54, 12, 15, 7, r=6), 64, 90, 180)
+    top = Shape().stroke("M 67 36 H 79 " + arc(79, 46, 10, -90, 0, move=False) + " V 48", 6.5) + head_at(89, 60, 90, hl=15, hw=12, r=6)
+    sh = word("$", 43, 43, 28, grow=0.8) + word("¥", 85, 84, 27, grow=0.8) + top + top.tf(R(180))
     badge(g, sh, "green")
 
 
@@ -135,7 +140,10 @@ def _(g):
 # ----------------------------------------------------------------- other symbols
 @sym("2695", "teal badge with the white staff of Asclepius: a rod with a coiled serpent")
 def _(g):
-    badge(g, fontmark("⚕", 64, 64, 66, 2.6), "teal")
+    sh = Shape().line(64, 32, 64, 101, 7).disc(64, 29, 6.5)
+    sh.stroke("M 84 42 C 76 36 44 38 44 50 C 44 62 81 58 81 71 C 81 83 50 79 50 89 C 50 95 56 97 61 98", 6.8)
+    sh.fill("M 78 36 C 86 33 94 38 94 43 C 92 48 84 48 78 46 Z", r=2)
+    badge(g, sh, "teal")
 
 
 @sym("267b", "green badge with the white recycling symbol: three bent arrows chasing in a triangle")
@@ -143,9 +151,15 @@ def _(g):
     badge(g, fontmark("♻", 64, 64, 68, 2.6), "green")
 
 
-@sym("269c", "free-standing glossy gold fleur-de-lis with a bound base")
+@sym("269c", "free-standing glossy gold fleur-de-lis: a tall centre petal, two curling side petals and a band around the stems")
 def _(g):
-    lit(g, "lily", fontmark("⚜", 64, 64, 100, 2.6), "gold", shadow_op=0.3)
+    left = "M 59 78 C 58 62 50 38 32 37 C 17 37 10 52 15 64 C 18 73 29 74 32 66 C 33 60 38 57 43 61 C 48 66 49 72 49 78 Z"
+    foot = "M 60 82 C 59 94 52 105 41 104 C 34 103 32 95 37 92 C 43 93 48 89 49 82 Z"
+    sides = Shape().fill(left, r=3).fill(foot, r=3)
+    sides = sides + sides.tf(S(-1, 1, 64, 0))
+    lit(g, "sides", sides, "gold", bbox=(10, 12, 118, 118), shadow_op=0.3)
+    lit(g, "centre", Shape().fill("M 64 12 C 70 24 82 36 82 51 C 82 64 73 70 71 80 L 69 98 C 68 106 66 111 64 114 C 62 111 60 106 59 98 L 57 80 C 55 70 46 64 46 51 C 46 36 58 24 64 12 Z", r=3), "gold", shadow_op=0.45)
+    lit(g, "band", Shape().rrect(39, 73, 50, 12, 6), "gold", shadow_op=0.5)
 
 
 @sym("1f531", "free-standing glossy gold trident with three barbed prongs")
@@ -180,10 +194,13 @@ def _(g):
 
 @sym("1f530", "split beginner mark: a rounded V-shaped shield, yellow on the left half and green on the right")
 def _(g):
-    L = rpoly([(22, 20), (64, 40), (64, 114), (22, 72)], [9, 6, 6, 9])
-    Rr = rpoly([(106, 20), (64, 40), (64, 114), (106, 72)], [9, 6, 6, 9])
-    lit(g, "left", Shape().fill(L), "yellow", bbox=(22, 20, 106, 114), shadow_op=0.26)
-    lit(g, "right", Shape().fill(Rr), "green", bbox=(22, 20, 106, 114), shadow_op=0.26)
+    whole = Shape().fill(rpoly([(22, 20), (64, 40), (106, 20), (106, 72), (64, 114), (22, 72)], [9, 5, 9, 9, 8, 9]))
+    lit(g, "left", whole, "yellow", bbox=(22, 20, 106, 114), shadow_op=0.26)
+    lit(g, "right", whole, "green", bbox=(22, 20, 106, 114), shadow_op=0.26)
+    # one silhouette for both halves keeps the bottom tip a single point; yellow runs 0.5px under green to hide the seam
+    for i, (name, x, w) in enumerate((("half-l", 0, 64.5), ("half-r", 64, 64))):
+        half = g.once(name, f'<clipPath id="{g.i(name)}"><rect x="{x}" y="0" width="{w}" height="128" /></clipPath>')
+        g.layers[i] = f'  <g clip-path="url(#{half})">\n{g.layers[i]}\n  </g>'
 
 
 @sym("2b55", "glossy hollow red ring")
@@ -270,21 +287,24 @@ def _(g):
 
 @sym("2122", "dark plum badge with the white trade mark letters TM")
 def _(g):
-    badge(g, fontmark("™", 64, 64, 64, 2.0), "slate")
+    badge(g, word("TM", 64, 64, 36, maxw=74, gap=4.0, grow=2.0), "slate")
 
 
-@sym("1fadf", "glossy purple paint splatter: a round central blob with six pointed splashes and flying droplets")
+@sym("1fadf", "glossy purple paint splatter: a round blob throwing out uneven drips with bulbous ends, and flying droplets")
 def _(g):
-    pts = []
-    n = 120
-    spikes = [0.2, 1.25, 2.3, 3.4, 4.35, 5.4]
-    for i in range(n):
-        th = 2 * math.pi * i / n
-        r = 27 + 3.5 * math.sin(3 * th + 1) + 2 * math.sin(5 * th)
-        for k, sk in enumerate(spikes):
-            dth = math.atan2(math.sin(th - sk), math.cos(th - sk))
-            r += (17 + 5 * (k % 2)) * math.exp(-(dth / 0.2) ** 2)
-        pts.append((62 + r * math.cos(th), 66 + r * math.sin(th)))
-    sh = Shape().fill(catmull(pts[::3], closed=True), r=0)
-    sh.disc(104, 36, 6.5).disc(22, 98, 6).disc(100, 100, 4.5).disc(26, 34, 5).disc(112, 70, 3.5)
+    cx, cy = 62, 65
+    sh = Shape().disc(cx, cy, 27)
+    # angle, reach of the bulb centre, bulb radius; each drip leaves the blob along its tangent so there is no kink
+    for a, reach, r in ((-100, 44, 6.5), (-52, 39, 8), (-12, 46, 5.5), (28, 39, 7), (68, 43, 8), (112, 38, 5.5), (150, 44, 7.5),
+                        (-158, 40, 6)):
+        m = mm(T(cx, cy), R(a, 0, 0))
+        nk = r * 0.62
+        bx, by = arc_pt(0, 0, 27, 29)
+        kx = bx + (by - nk) * math.tan(math.radians(29))
+        P = [apply(m, x, y) for x, y in ((bx, -by), (kx, -nk), (reach, -nk), (reach, nk), (kx, nk), (bx, by))]
+        p = [f"{f(x)} {f(y)}" for x, y in P]
+        sh.fill(f"M {p[0]} Q {p[1]} {p[2]} L {p[3]} Q {p[4]} {p[5]} Z")
+        sh.disc(*apply(m, reach, 0), r)
+    for a, d, r in ((-76, 50, 4), (-32, 57, 5.5), (8, 55, 3.5), (47, 56, 5), (131, 54, 5), (-128, 51, 5.5)):
+        sh.disc(*arc_pt(cx, cy, d, a), r)
     lit(g, "splat", sh, "purple", shadow_op=0.28)

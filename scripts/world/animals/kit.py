@@ -26,6 +26,56 @@ def rim_all(g, op=0.55, k=(3.0, 3.4), color="#B3BCFF"):
     g.xf = xf
 
 
+def smooth_d(pts, closed=False, move=True):
+    n = len(pts)
+    at = (lambda i: pts[i % n]) if closed else (lambda i: pts[max(0, min(n - 1, i))])
+    d = [f"M {f(pts[0][0])} {f(pts[0][1])}"] if move else []
+    for i in range(n if closed else n - 1):
+        a, b, c, e = at(i - 1), at(i), at(i + 1), at(i + 2)
+        d.append(f"C {f(b[0] + (c[0] - a[0]) / 6)} {f(b[1] + (c[1] - a[1]) / 6)} "
+                 f"{f(c[0] - (e[0] - b[0]) / 6)} {f(c[1] - (e[1] - b[1]) / 6)} {f(c[0])} {f(c[1])}")
+    return " ".join(d) + (" Z" if closed else "")
+
+
+def ribbon_d(pts, w0, w1):
+    """Tapering ribbon along a curve through pts. Edges are cubics and both ends are round: polygon edges facet on wide bends."""
+    n = len(pts)
+    at = lambda i: pts[max(0, min(n - 1, i))]
+    segs = max(1, round(24 / (n - 1)))
+    line = []
+    for i in range(n - 1):
+        a, b, c, e = at(i - 1), at(i), at(i + 1), at(i + 2)
+        for j in range(segs):
+            t = j / segs
+            line.append(tuple(0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - e[q]) * t * t
+                                     + (3 * b[q] - a[q] - 3 * c[q] + e[q]) * t ** 3) for q in (0, 1)))
+    line.append(tuple(pts[-1]))
+    m = len(line) - 1
+    left, right = [], []
+    for i, (x, y) in enumerate(line):
+        a, c = line[max(0, i - 1)], line[min(m, i + 1)]
+        dx, dy = c[0] - a[0], c[1] - a[1]
+        ln = math.hypot(dx, dy) or 1.0
+        w = (w0 + (w1 - w0) * i / m) / 2
+        left.append((x - dy / ln * w, y + dx / ln * w))
+        right.append((x + dy / ln * w, y - dx / ln * w))
+    right.reverse()
+
+    def cap(p, q):
+        """Semicircle from p to q as two cubics (path_bbox has no arc command)."""
+        cx, cy, vx, vy = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[0] - q[0]) / 2, (p[1] - q[1]) / 2
+        ux, uy, k = vy, -vx, 0.5523
+        c = [(cx + vx + ux * k, cy + vy + uy * k), (cx + ux + vx * k, cy + uy + vy * k), (cx + ux, cy + uy),
+             (cx + ux - vx * k, cy + uy - vy * k), (cx - vx + ux * k, cy - vy + uy * k), q]
+        s = [f"{f(x)} {f(y)}" for x, y in c]
+        return f"C {' '.join(s[:3])} C {' '.join(s[3:])}"
+    return f"{smooth_d(left)} {cap(left[-1], right[0])} {smooth_d(right, move=False)} {cap(right[-1], left[0])} Z"
+
+
+def bez_pts(p0, p1, p2, p3, n=12):
+    return [bez(p0, p1, p2, p3, i / n) for i in range(n + 1)]
+
+
 def mirror(d, r=0):
     return Shape().fill(d, r) + Shape().fill(d, r).tf(S(-1, 1, 64, 0))
 

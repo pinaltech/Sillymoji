@@ -5,15 +5,23 @@ from core import CLOUD
 
 
 # -------------------------------------------------------------------- shared fantasy pieces
-def santa_hat(a, ramp="red", droop=1.0):
-    a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))
-    body = "M -19.6 -13 C -20 -26 -9 -34 4 -33 C 14 -32.4 22 -25 25 -15 C 27 -9 26 -4 22 -3 C 24 -12 20 -19 14 -21 C 8 -23 -8 -17 -19.6 -13 Z"
-    a.add("hat", P(a, body, rg(a, "shat", ramp, -20, -34, 27, -3)))
-    a.add("hat", P(a, "M -21 -10.6 C -21 -17 -12 -19 0 -19 C 12 -19 21 -17 21 -10.6 C 21 -6.4 12 -5 0 -5 C -12 -5 -21 -6.4 -21 -10.6 Z", rg(a, "sfur", "white", -21, -19, 21, -5)))
-    for x in (-15, -5, 5, 15):
-        a.add("hat", E(a, x, -11.4 + (0.9 if abs(x) > 10 else -0.4), 5.4, 4.4, rg(a, f"sf{x}", "white", x - 5, -16, x + 5, -7)))
-    a.add("hat", E(a, 24.6, -2.6, 4.4, 4.4, rg(a, "spom", "white", 20, -7, 29, 2)))
-    a.add("hat", sheen_line(a, "M -13 -25 C -9 -30 -2 -32 4 -31.6", "#FFD4A3", 2, 0.5))
+def santa_hat(a):
+    """A full stocking cap: the dome fills everything above the fur band, then the top folds over and hangs beside the
+    head.  Hair is cut at the band, so none shows between the band and the fold."""
+    a.hair_top = -12.5
+    a.add("hat", hat_shadow(a, "M -21 -10.6 Q 0 -7.4 21 -10.6 L 21 -20 L -21 -20 Z"))
+    body = ("M -20 -12 C -21.4 -26 -12 -36.6 2 -36.4 C 14 -36.2 22.6 -29.6 27 -20.4 C 29.6 -15 31 -9 30.6 -3 L 25 -3 "
+            "C 24.6 -7.4 23.4 -11.4 20 -13 L 20 -12 Z")
+    a.add("hat", P(a, body, rg(a, "shat", "red", -21, -37, 31, -3)))
+    clip = a.doc.clip(f"clip-shat-{a.u}", f'<path d="{a.p(body)}" />')
+    deep = ramp_of("red")["deep"]
+    fold = "M 6 -31 C 14 -28.4 19.4 -22 22.4 -12"
+    a.add("hat", clip_group(a, clip,
+                            S(a, fold, deep, 4.2, 0.34, extra=f' transform="translate({f(-1.6 * a.s)} {f(1.6 * a.s)})" filter="{a.doc.blur(1.6)}"')
+                            + S(a, "M -20 -16.6 Q 0 -13 20 -16.6", deep, 3.4, 0.4, extra=f' filter="{a.doc.blur(1.3)}"')))
+    a.add("hat", sheen_line(a, "M -13.6 -25.4 C -10 -31 -4 -33.4 2 -33.2", "#FFD4A3", 2.2, 0.55))
+    a.add("hat", fluff(a, "sfur", fluff_row([(-20, -13), (-10.5, -11.9), (0, -11.5), (10.5, -11.9), (20, -13)], 4.2)))
+    a.add("hat", fluff(a, "spom", fluff_ball(27.8, 0.6, 5.4)))
 
 
 def santa_suit(a, ramp="red", belt=True, collar_w=13.0):
@@ -22,7 +30,7 @@ def santa_suit(a, ramp="red", belt=True, collar_w=13.0):
         a.add("outfit", torso_overlay(a, "M -36 41.5 L 36 41.5 L 36 46.4 L -36 46.4 Z", rg(a, "sbelt", "slate", -36, 41, 36, 47)))
         a.add("outfit", P(a, "M -4.6 40 L 4.6 40 L 4.6 47.8 L -4.6 47.8 Z", rg(a, "sbuckle", "gold", -5, 40, 5, 48)))
         a.add("outfit", P(a, "M -2.6 42.4 L 2.6 42.4 L 2.6 45.4 L -2.6 45.4 Z", ramp_of("slate")["deep"]))
-    a.add("outfit", fur_collar(a, 20.4, collar_w))
+    a.add("outfit", fluff(a, "scol", fluff_row([(-13, 18.6), (-8, 22), (0, 23.8), (8, 22), (13, 18.6)], 3.9)))
 
 
 def wing_pair(a, ramp="white", y=24.0, span=50.0, h=34.0, alpha=1.0):
@@ -53,7 +61,7 @@ def spec_angel():
         wing_pair(a, "white", 22, 37)
         ring = ("M 0 -40.2 C 9.2 -40.2 15.2 -38.4 15.2 -36.0 C 15.2 -33.6 9.2 -31.8 0 -31.8 C -9.2 -31.8 -15.2 -33.6 -15.2 -36.0 C -15.2 -38.4 -9.2 -40.2 0 -40.2 Z "
                 "M 0 -37.8 C 5.2 -37.8 10.0 -37.0 10.0 -36.0 C 10.0 -35.0 5.2 -34.2 0 -34.2 C -5.2 -34.2 -10.0 -35.0 -10.0 -36.0 C -10.0 -37.0 -5.2 -37.8 0 -37.8 Z")
-        a.add("hat", shadow(a, ring, op=0.2, std=1.2))
+        a.add("hat", shadow(a, ring, op=0.2, std=1.2, on="hair"))
         a.add("hat", f'<path d="{a.p(ring)}" fill="{lg(a, "halo", "gold", -15.2, -40.4, 15.2, -31.6)}" fill-rule="evenodd" />')
     return dict(top=41, pre=pre, post=post)
 
@@ -325,15 +333,18 @@ def spec_hairy():
 
     def post(a):
         hf = a.hair_fill(40)
+        fk = HAIR["chestnut"]
+        # the head gradient is already at its darkest stop by the shoulders, so the body needs its own
+        bf = rg(a, "furbody", {"highlight": fk["highlight"], "core": fk["mid"], "falloff": fk["shadow"], "deep": fk["core"]}, -38, 17, 38, 54, 0.8)
         body = [(-26, 36, 8.5), (-18, 29, 8.0), (-9, 25, 7.6), (0, 24, 7.6), (9, 25, 7.6), (18, 29, 8.0), (26, 36, 8.5), (-31, 44, 7.6), (31, 44, 7.6),
                 (-20, 40, 8.6), (-8, 36, 8.8), (6, 36, 8.8), (19, 40, 8.6), (0, 43, 9.0)]
         # shaggy arms hanging at the sides, behind the chest
         for sg in (-1, 1):
-            a.add("back", bar(a, sg * 30, 30, sg * 35, 45, 11.5, hf))
-            a.add("back", fur_tufts(a, [(sg * 30.5, 33, 6.0), (sg * 33.5, 41, 6.0)], hf, 30, a.p))
-        a.add("outfit", fur_tufts(a, body[:9], hf, 36, a.p))
+            a.add("back", bar(a, sg * 30, 30, sg * 35, 45, 11.5, bf))
+            a.add("back", fur_tufts(a, [(sg * 30.5, 33, 6.0), (sg * 33.5, 41, 6.0)], bf, 30, a.p))
+        a.add("outfit", fur_tufts(a, body[:9], bf, 36, a.p))
         for (x, y, r) in body:
-            a.add("outfit", E(a, x, y, r, r, hf))
+            a.add("outfit", E(a, x, y, r, r, bf))
         # lighter belly fur lumps for contrast, then the head cloud tufts
         cream = rg(a, "furcream", {"highlight": "#FFE3C7", "core": "#E7B186", "falloff": "#B97455", "deep": "#8A4A48"}, -14, 30, 14, 52)
         a.add("outfit", E(a, 0, 44.5, 16.0, 8.5, cream))

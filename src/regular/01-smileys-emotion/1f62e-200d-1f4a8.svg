@@ -48,11 +48,11 @@
       <path d="M 58 84.4 Q 62 84.4 66 84.4 A 5.6 5.6 0 0 1 66 95.6 Q 62 95.6 58 95.6 A 5.6 5.6 0 0 1 58 84.4 Z" />
     </clipPath>
 
-    <radialGradient id="s1f62e-200d-1f4a8-cloud-puff" cx="36%" cy="28%" r="86%">
+    <radialGradient id="s1f62e-200d-1f4a8-cloud-puff" gradientUnits="userSpaceOnUse" cx="94.3" cy="86.2" r="32.47">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="46%" stop-color="#FAF9FF" />
-      <stop offset="76%" stop-color="#EEF0F9" />
-      <stop offset="100%" stop-color="#D3D9EE" />
+      <stop offset="76%" stop-color="#E9EBF6" />
+      <stop offset="100%" stop-color="#C5CCE6" />
     </radialGradient>
   </defs>
 
@@ -77,11 +77,8 @@
   </g>
 
   <g id="layer-wind">
-    <g fill="#7E88B5" fill-opacity="0.26" filter="url(#s1f62e-200d-1f4a8-blur-shadow)" transform="translate(0.8 2)"><circle cx="85" cy="91" r="7" /><circle cx="99" cy="94.5" r="9" /><circle cx="112" cy="87.5" r="7" /><circle cx="106" cy="105.5" r="5" /></g>
-    <g fill="#C5CCE6"><circle cx="85" cy="91" r="8.4" /><circle cx="99" cy="94.5" r="10.4" /><circle cx="112" cy="87.5" r="8.4" /><circle cx="106" cy="105.5" r="6.4" /></g>
-    <circle cx="85" cy="91" r="7" fill="url(#s1f62e-200d-1f4a8-cloud-puff)" />
-    <circle cx="99" cy="94.5" r="9" fill="url(#s1f62e-200d-1f4a8-cloud-puff)" />
-    <circle cx="112" cy="87.5" r="7" fill="url(#s1f62e-200d-1f4a8-cloud-puff)" />
-    <circle cx="106" cy="105.5" r="5" fill="url(#s1f62e-200d-1f4a8-cloud-puff)" />
+    <g fill="#7E88B5" fill-opacity="0.26" filter="url(#s1f62e-200d-1f4a8-blur-shadow)" transform="translate(0.8 2)"><circle cx="78" cy="91" r="4" /><circle cx="85" cy="90" r="6" /><circle cx="94" cy="86.5" r="7.5" /><circle cx="93.5" cy="96" r="7.5" /><circle cx="103.5" cy="86" r="8.5" /><circle cx="103" cy="98" r="8.5" /><circle cx="111.5" cy="92" r="7.6" /></g>
+    <g fill="#C5CCE6"><circle cx="78" cy="91" r="5.2" /><circle cx="85" cy="90" r="7.2" /><circle cx="94" cy="86.5" r="8.7" /><circle cx="93.5" cy="96" r="8.7" /><circle cx="103.5" cy="86" r="9.7" /><circle cx="103" cy="98" r="9.7" /><circle cx="111.5" cy="92" r="8.8" /></g>
+    <g fill="url(#s1f62e-200d-1f4a8-cloud-puff)"><circle cx="78" cy="91" r="4" /><circle cx="85" cy="90" r="6" /><circle cx="94" cy="86.5" r="7.5" /><circle cx="93.5" cy="96" r="7.5" /><circle cx="103.5" cy="86" r="8.5" /><circle cx="103" cy="98" r="8.5" /><circle cx="111.5" cy="92" r="7.6" /></g>
   </g>
 </svg>

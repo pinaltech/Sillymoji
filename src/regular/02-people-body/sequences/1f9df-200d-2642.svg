@@ -76,7 +76,7 @@
 
   <g id="actor-a1">
     <path d="M 16.79 112.28 L 16.79 103.7 C 16.79 96.4 35.68 79.38 64 79.38 C 92.32 79.38 111.21 96.4 111.21 103.7 L 111.21 112.28 L 111.21 121 L 100.72 111.42 L 90.22 119.72 L 79.74 112.71 L 69.25 119.72 L 58.75 111.42 L 48.26 121 L 37.78 111.42 L 27.28 119.72 L 16.79 112.71 Z" fill="url(#s1f9df-200d-2642-shirt-a1)" />
-    <ellipse cx="64" cy="81.81" rx="12.59" ry="7.44" fill="#1E1129" fill-opacity="0.34" />
+    <g clip-path="url(#s1f9df-200d-2642-clip-torso-a1)"><ellipse cx="64" cy="81.81" rx="12.59" ry="7.44" fill="#1E1129" fill-opacity="0.34" /></g>
     <ellipse cx="64" cy="79.23" rx="9.44" ry="6.29" fill="url(#s1f9df-200d-2642-neck-a1)" />
     <g clip-path="url(#s1f9df-200d-2642-clip-torso-a1)"><path d="M 15.36 90.82 L 28.24 86.53 L 33.96 95.11 L 26.81 99.4 L 32.53 107.99 L 21.09 103.7 L 13.93 112.28 Z" fill="#1E1129" stroke="#1E1129" stroke-width="3.72" stroke-linejoin="round" fill-opacity="0.95" /></g>
     <g clip-path="url(#s1f9df-200d-2642-clip-torso-a1)"><path d="M 15.36 90.82 L 28.24 86.53 L 33.96 95.11 L 26.81 99.4 L 32.53 107.99 L 21.09 103.7 L 13.93 112.28 Z" fill="url(#s1f9df-200d-2642-zp0-a1)" /></g>

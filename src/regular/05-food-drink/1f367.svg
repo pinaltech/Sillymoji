@@ -52,16 +52,13 @@
   <g id="layer-p7">
     <g clip-path="url(#s1f367-p7-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p7-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p7-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p7-crown)" /><ellipse cx="83.6" cy="34.4" rx="2.04" ry="1.86" transform="rotate(-24 83.6 34.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f367-blur-11)" /></g>
   </g>
-  <g id="layer-cs10">
-    <g mask="url(#s1f367-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f367-blur-16)" opacity="0.22"><path d="M 8 70 L 120 70 C 118 88 96 94 76 96 L 76 110 L 92 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 36 114 L 52 110 L 52 96 C 32 94 10 88 8 70 Z" fill="#8FB4EC" stroke="#8FB4EC" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-  </g>
   <g id="layer-p8" opacity="0.45">
     <g clip-path="url(#s1f367-p8-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p8-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p8-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f367-p8-crown)" /></g>
   </g>
-  <g id="layer-i11">
+  <g id="layer-i10">
     <path d="M 8 70 L 120 70 C 118 88 96 94 76 96 L 76 110 L 92 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 36 114 L 52 110 L 52 96 C 32 94 10 88 8 70 Z" fill="none" stroke="#8FA6E8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
   </g>
-  <g id="layer-i12">
+  <g id="layer-i11">
     <path d="M 20 76 C 24 84 34 88 44 90" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
   </g>
 </svg>

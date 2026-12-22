@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1db2b desc-1db2b">
   <title id="title-1db2b">Horizontal wavy line with bar above (U+1DB2B)</title>
-  <desc id="desc-1db2b">Sillymoji horizontal wavy line with bar above: horizontal wavy line with bar above: a triple wave under a straight bar in satin blue strokes</desc>
+  <desc id="desc-1db2b">Sillymoji horizontal wavy line with bar above: horizontal wavy line with bar above: three upright waves under a straight bar in satin blue strokes</desc>
 
   <defs>
-    <mask id="s1db2b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 14 74 C 25.666666666666664 58 35.66666666666667 90 47.333333333333336 74 C 59.0 58 69.0 90 80.66666666666667 74 C 92.33333333333334 58 102.33333333333334 90 114.0 74" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 14 40 L 114 40" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1db2b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 12 85 C 12 69 14.60 58 20.67 58 C 30.20 58 28.47 96 38.00 96 C 47.53 96 45.80 58 55.33 58 C 64.87 58 63.13 96 72.67 96 C 82.20 96 80.47 58 90.00 58 C 99.53 58 97.80 96 107.33 96 C 113.40 96 116 85 116 69" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 14 35 L 114 35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1db2b-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1db2b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1db2b-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
-    <filter id="s1db2b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1db2b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1db2b-blur-11)" /></g>
+    <g mask="url(#s1db2b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1db2b-p0-crown)" /></g>
   </g>
 </svg>

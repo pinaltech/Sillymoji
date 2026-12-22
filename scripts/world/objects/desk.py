@@ -145,9 +145,11 @@ sym("270f", "pencil: a yellow hexagonal pencil with a pink eraser, a steel ferru
 @sym("2712", "black nib: a gold pen nib with a centre slit and a round breather hole on a black plum holder, pointing down and to the left")
 def _(g):
     g.xf = R(45, 64, 64)
-    P(g, rr(52, 4, 24, 46, 6), "plum", sh=True, gloss=True)
+    holder = rr(52, 4, 24, 46, 6)
+    P(g, holder, "plum", sh=True, gloss=True)
+    dark_rim(g, holder, op=0.5)
     P(g, "M 50 48 H 78 L 76 66 C 72 90 66 104 64 118 C 62 104 56 90 52 66 Z", "gold", sh=True, bbox=(50, 48, 78, 118), gloss=True)
-    I(g, "M 64 74 V 118", "#A64E29", w=2.2)
+    I(g, "M 64 74 V 117", "#A64E29", w=2.2)
     P(g, circ(64, 72, 4.6), "plum", sh=False, flat=True)
     P(g, rr(50, 46, 28, 6, 3), "steel", sh=False)
     g.xf = None
@@ -262,9 +264,9 @@ sym("1f4c2", "open file folder: a golden-yellow manila folder with its front pan
 @sym("1f5c2", "card index dividers: a pearl card file with three coloured tabs, blue, red and yellow, staggered along the top")
 def _(g):
     P(g, rr(14, 40, 100, 74, 8), "pearl", hem=True, sh=True)
-    for i, c in enumerate(("blue", "red", "yellow")):
-        P(g, "M %d 40 V 28 Q %d 22 %d 22 H %d Q %d 22 %d 28 V 40 Z" % (20 + i * 34, 20 + i * 34, 28 + i * 34, 44 + i * 34, 52 + i * 34, 52 + i * 34), c, sh=True, flat=True)
-    lines(g, 26, 100, (62, 78, 94))
+    for x, c in ((21, "blue"), (50, "red"), (79, "yellow")):
+        P(g, f"M {x} 41 V 28 Q {x} 22 {x + 6} 22 H {x + 22} Q {x + 28} 22 {x + 28} 28 V 41 Z", c, sh=True, flat=True)
+    lines(g, 26, 102, (62, 78, 94))
 
 
 def cal(g, num, spiral=False, tear=False):
@@ -306,11 +308,13 @@ def _(g):
     P(g, "M 12 26 Q 12 16 22 16 H 106 Q 116 16 116 26 V 42 H 12 Z", "red", sh=False, flat=True)
     for x in range(22, 112, 12):
         L(g, f"M {x} 8 V 24", 5, "steel", sh=False)
-    sh_ = Shape()
+    days = Shape()
     for r_ in range(3):
         for c in range(5):
-            sh_.fill(rr(22 + c * 18, 52 + r_ * 20, 12, 12, 3))
-    P(g, sh_, "storm", sh=False, flat=True)
+            if (r_, c) != (1, 3):
+                days.fill(rr(22 + c * 18, 52 + r_ * 20, 12, 12, 3))
+    I(g, days, "#A7B2DB", op=0.85)
+    P(g, rr(76, 72, 12, 12, 3), "red", sh=False, flat=True)
 
 
 @sym("1f4c7", "card index: a pearl index card with a blue tab, a red header line and ruled text lines, with a second card behind it")
@@ -418,20 +422,22 @@ def _(g):
 
 @sym("1f4d0", "triangular ruler: a see-through teal set square in the shape of a right triangle with a triangular cut-out and tick marks along its edges")
 def _(g):
-    outer = "M 16 14 L 16 112 L 114 112 Z"
-    inner = "M 34 52 L 34 94 L 76 94 Z"
-    P(g, Shape().fill(rpoly([(14, 12), (14, 114), (116, 114)], 6) + " " + rpoly([(36, 56), (36, 92), (72, 92)], 3), eo=True), "teal", bbox=(14, 12, 116, 114), gloss=True)
-    for y in range(26, 106, 10):
-        I(g, f"M 14 {y} H {22 if y % 20 == 6 else 18}", "#0D696B", w=1.8, op=0.8)
-    for x in range(26, 108, 10):
-        I(g, f"M {x} 114 V {106 if x % 20 == 6 else 109}", "#0D696B", w=1.8, op=0.8)
+    outer = rpoly([(14, 12), (14, 114), (116, 114)], 6)
+    P(g, Shape().fill(outer + " " + rpoly([(36, 56), (36, 92), (72, 92)], 3), eo=True), "teal", bbox=(14, 12, 116, 114), gloss=True)
+    for y in range(36, 106, 10):
+        I(g, f"M 10 {y} H {23 if y % 20 == 16 else 19}", "#0D696B", w=2, op=0.8, clip=outer)
+    for x in range(26, 100, 10):
+        I(g, f"M {x} 118 V {105 if x % 20 == 6 else 109}", "#0D696B", w=2, op=0.8, clip=outer)
 
 
 @sym("2702", "scissors: two steel blades crossing at a gold screw and opening upward, with two red rounded finger loops at the bottom")
 def _(g):
     for sgn in (-1, 1):
-        L(g, f"M 64 64 L {64 + sgn * 22} 8", 13, "steel", sh=True, bbox=(30, 4, 98, 70), flat=False)
-        L(g, f"M 64 64 L {64 - sgn * 20} 88", 8, "steel", sh=False)
+        L(g, f"M 64 64 L {64 - sgn * 17} 84", 8, "steel", sh=True)
+    for sgn in (1, -1):
+        g.xf = mm(S(sgn, 1, 64, 64), R(20, 64, 64))
+        P(g, "M 57 66 V 14 Q 57 3 62 5 C 69 12 71 24 71 38 V 66 Q 70 71 64 71 Q 58 71 57 66 Z", "steel", sh=True, bbox=(50, 4, 78, 71))
+    g.xf = None
     for sgn in (-1, 1):
         L(g, circle_d(64 - sgn * 24, 100, 14), 8, "red", sh=True, bbox=(20, 82, 108, 120), flat=False)
     P(g, circ(64, 64, 6), "gold", sh=False)
@@ -459,8 +465,13 @@ def _(g):
 
 @sym("1f5d1", "wastebasket: a steel mesh bin tapering to the bottom with a flat rim, vertical grooves, and a crumpled pearl paper ball sticking out of the top")
 def _(g):
-    P(g, circ(60, 28, 16), "pearl", hem=True, sh=True)
-    I(g, "M 52 26 L 60 32 L 66 22", "#A7B2DB", w=2)
+    P(g, rpoly([(74, 40), (75, 27), (83, 21), (93, 25), (96, 40)], 2.5), "storm", hem=True, sh=True)
+    I(g, "M 81 27 L 87 30", "#8C99C9", w=1.8, op=0.6)
+    ball = rpoly([(39, 42), (35, 27), (41, 22), (43, 13), (53, 12), (58, 7), (67, 10), (71, 16), (77, 19), (77, 29), (74, 42)], 2.5)
+    P(g, ball, "pearl", hem=True, sh=True)
+    for tri, op in ((((66, 11), (75, 15), (78, 30), (68, 24)), 0.35), (((52, 27), (68, 24), (78, 30), (74, 42), (58, 42)), 0.5), (((36, 25), (46, 23), (52, 27), (44, 42), (38, 42)), 0.25)):
+        I(g, poly_d(tri), "#A7B2DB", op=op, clip=ball)
+    I(g, "M 54 13 Q 50 20 46 23 M 46 23 L 52 27 L 61 25 M 67 14 L 68 23", "#8C99C9", w=1.8, op=0.7)
     P(g, "M 22 38 H 106 L 96 116 Q 95 120 90 120 H 38 Q 33 120 32 116 Z", "steel", bbox=(22, 38, 106, 120), gloss=True)
     P(g, rr(14, 34, 100, 12, 6), "steel", sh=True)
     for x in (42, 54, 64, 74, 86):
@@ -482,17 +493,19 @@ sym("1f512", "locked padlock: a gold padlock body with a brushed-steel shackle c
 sym("1f513", "unlocked padlock: a gold padlock body with a brushed-steel shackle swung open on one side and a dark keyhole")(lambda g: padlock(g, open_=True))
 
 
-@sym("1f50f", "locked with pen: a gold padlock with a brushed-steel shackle and a dark-and-gold fountain pen resting naturally across its lower right")
+@sym("1f50f", "locked with pen: a gold padlock with a brushed-steel shackle and a dark fountain pen with a steel nib resting naturally across its lower right")
 def _(g):
     g.xf = mm(T(-10, 4), S(0.84, 0.84, 64, 64))
     padlock(g)
     g.xf = None
     g.xf = R(34, 92, 74)
-    P(g, rr(84, 28, 16, 46, 6), "plum", sh=True, gloss=True)
-    P(g, rr(83, 72, 18, 6, 2.5), "gold", sh=False)
-    P(g, "M 84 78 H 100 C 98 90 95 100 92 112 C 89 100 86 90 84 78 Z", "gold", sh=True, bbox=(84, 78, 100, 112), gloss=True)
-    I(g, "M 92 88 V 112", "#A64E29", w=1.8)
-    P(g, circ(92, 88, 2.6), "plum", sh=False, flat=True)
+    holder = rr(84, 28, 16, 46, 6)
+    P(g, holder, "plum", sh=True, gloss=True)
+    dark_rim(g, holder, op=0.5, k=(2, 2.4))
+    P(g, "M 83 76 H 101 C 99 90 95 101 92 113 C 89 101 85 90 83 76 Z", LOCK_STEEL, hem=True, sh=True, bbox=(83, 76, 101, 113), gloss=True)
+    I(g, "M 92 90 V 111", "#4D5880", w=1.8)
+    P(g, circ(92, 88, 2.8), "plum", sh=False, flat=True)
+    P(g, rr(82, 71, 20, 7, 3), "steel", hem=True, sh=False)
     g.xf = None
 
 
@@ -503,10 +516,9 @@ def _(g):
     g.xf = None
     # Contrasting silver/steel key offset cleanly to the lower-right of the gold padlock
     g.xf = R(-40, 94, 86)
-    P(g, Shape().fill(circle_d(72, 86, 15) + " " + circle_d(72, 86, 6), eo=True), LOCK_STEEL, hem=True, sh=True, bbox=(57, 71, 87, 101), gloss=True)
-    P(g, rr(84, 81, 36, 10, 4), LOCK_STEEL, hem=True, sh=True)
-    P(g, rr(104, 88, 6, 12, 2), LOCK_STEEL, hem=True, sh=False)
-    P(g, rr(113, 88, 6, 9, 2), LOCK_STEEL, hem=True, sh=False)
+    key = Shape().fill(circle_d(72, 86, 15) + " " + circle_d(72, 86, 6), eo=True)
+    key.fill(rr(81, 81, 39, 10, 4)).fill(rr(103, 84, 7, 16, 2)).fill(rr(113, 84, 7, 13, 2))
+    P(g, key, LOCK_STEEL, hem=True, sh=True, bbox=(57, 71, 120, 101), gloss=True)
     g.xf = None
 
 
@@ -517,20 +529,17 @@ def key_shape():
 @sym("1f511", "key: a glossy gold key with a round bow with a hole at the upper left, a long shaft and two teeth at the end, tilted diagonally")
 def _(g):
     g.xf = R(-45, 64, 64)
-    P(g, Shape().fill(circle_d(24, 64, 20) + " " + circle_d(24, 64, 8), eo=True), "gold", sh=True, bbox=(4, 44, 44, 84), gloss=True)
-    P(g, rr(40, 58, 76, 12, 5), "gold", sh=True)
-    P(g, rr(92, 66, 10, 18, 3), "gold", sh=False)
-    P(g, rr(108, 66, 10, 14, 3), "gold", sh=False)
+    key = Shape().fill(circle_d(24, 64, 20) + " " + circle_d(24, 64, 8), eo=True)
+    key.fill(rr(36, 58, 80, 12, 5)).fill(rr(91, 62, 10, 22, 3)).fill(rr(106, 62, 10, 18, 3))
+    P(g, key, "gold", sh=True, bbox=(4, 44, 116, 84), gloss=True)
     g.xf = None
 
 
 @sym("1f5dd", "old key: an ornate brown-and-gold skeleton key with a clover-shaped bow of three round lobes, a long shaft and a notched bit, tilted diagonally")
 def _(g):
     g.xf = R(-45, 64, 64)
+    P(g, Shape().fill(rr(30, 58, 86, 12, 5)).fill(rr(91, 62, 10, 24, 2)).fill(rr(105, 62, 11, 18, 2)), "wood", sh=True, bbox=(30, 58, 116, 86))
     sh_ = Shape().disc(20, 50, 14).disc(20, 78, 14).disc(8, 64, 14).disc(32, 64, 14)
     P(g, sh_, "brown", sh=True, bbox=(-6, 36, 46, 92), gloss=True)
-    I(g, Shape().disc(20, 64, 7), "#FFE3C7", op=0.0)
-    P(g, rr(36, 58, 80, 12, 5), "wood", sh=True)
-    P(g, Shape().fill(rr(92, 66, 10, 20, 2)).fill(rr(104, 66, 10, 14, 2)).fill(rr(108, 74, 8, 12, 2)), "wood", sh=False)
     P(g, circ(20, 64, 6), "gold", sh=False)
     g.xf = None

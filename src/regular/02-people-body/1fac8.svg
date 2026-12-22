@@ -9,6 +9,12 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
+    <radialGradient id="s1fac8-furbody-a1" gradientUnits="userSpaceOnUse" cx="57.09" cy="99.58" r="69.12" fx="36.35" fy="86.12">
+      <stop offset="0%" stop-color="#CF8E61" />
+      <stop offset="34%" stop-color="#94523A" />
+      <stop offset="74%" stop-color="#612D2B" />
+      <stop offset="100%" stop-color="#451C24" />
+    </radialGradient>
     <radialGradient id="s1fac8-furcream-a1" gradientUnits="userSpaceOnUse" cx="61.45" cy="107.54" r="30.24" fx="53.81" fy="99.54">
       <stop offset="0%" stop-color="#FFE3C7" />
       <stop offset="34%" stop-color="#E7B186" />
@@ -81,27 +87,27 @@
     <ellipse cx="87.14" cy="50.45" rx="10.52" ry="10.52" fill="url(#s1fac8-hair-chestnut-a1)" />
     <ellipse cx="85.21" cy="61.68" rx="7.82" ry="7.82" fill="url(#s1fac8-hair-chestnut-a1)" />
     <ellipse cx="64" cy="42.76" rx="17.03" ry="17.03" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <path d="M 23.69 95.47 L 18.01 112.52 L 30.41 116.66 L 36.1 99.6 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><ellipse cx="29.89" cy="97.54" rx="6.54" ry="6.54" fill="url(#s1fac8-hair-chestnut-a1)" /><ellipse cx="24.21" cy="114.59" rx="6.54" ry="6.54" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <path d="M 25.26 97.92 Q 20.67 100.08 19.14 101.95 Q 21 103.48 25.93 104.71 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 21.29 107.97 Q 17.29 111.08 16.2 113.24 Q 18.34 114.32 23.41 114.45 Z" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <path d="M 91.9 99.6 L 97.59 116.66 L 109.99 112.52 L 104.31 95.47 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><ellipse cx="98.11" cy="97.54" rx="6.54" ry="6.54" fill="url(#s1fac8-hair-chestnut-a1)" /><ellipse cx="103.79" cy="114.59" rx="6.54" ry="6.54" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <path d="M 102.07 104.71 Q 107 103.48 108.86 101.95 Q 107.33 100.08 102.74 97.92 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 104.59 114.45 Q 109.66 114.32 111.8 113.24 Q 110.71 111.08 106.71 107.97 Z" fill="url(#s1fac8-hair-chestnut-a1)" />
+    <path d="M 23.69 95.47 L 18.01 112.52 L 30.41 116.66 L 36.1 99.6 Z" fill="url(#s1fac8-furbody-a1)" /><ellipse cx="29.89" cy="97.54" rx="6.54" ry="6.54" fill="url(#s1fac8-furbody-a1)" /><ellipse cx="24.21" cy="114.59" rx="6.54" ry="6.54" fill="url(#s1fac8-furbody-a1)" />
+    <path d="M 25.26 97.92 Q 20.67 100.08 19.14 101.95 Q 21 103.48 25.93 104.71 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 21.29 107.97 Q 17.29 111.08 16.2 113.24 Q 18.34 114.32 23.41 114.45 Z" fill="url(#s1fac8-furbody-a1)" />
+    <path d="M 91.9 99.6 L 97.59 116.66 L 109.99 112.52 L 104.31 95.47 Z" fill="url(#s1fac8-furbody-a1)" /><ellipse cx="98.11" cy="97.54" rx="6.54" ry="6.54" fill="url(#s1fac8-furbody-a1)" /><ellipse cx="103.79" cy="114.59" rx="6.54" ry="6.54" fill="url(#s1fac8-furbody-a1)" />
+    <path d="M 102.07 104.71 Q 107 103.48 108.86 101.95 Q 107.33 100.08 102.74 97.92 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 104.59 114.45 Q 109.66 114.32 111.8 113.24 Q 110.71 111.08 106.71 107.97 Z" fill="url(#s1fac8-furbody-a1)" />
     <path d="M 36.02 44.3 Q 28.33 45.67 27.12 48.14 Q 27.45 50.86 34.28 54.68 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 43.63 29.74 Q 35.78 26.8 33.52 28.56 Q 32.16 31.1 36.35 38.33 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 57.18 21.06 Q 51.56 14.6 48.69 15.16 Q 46.21 16.7 46.46 25.25 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 70.47 19.38 Q 67.67 11.1 64.74 10.58 Q 61.79 11 58.71 19.17 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 82.09 25.37 Q 82.47 16.83 80.02 15.25 Q 77.15 14.65 71.43 21.02 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 91.89 38.39 Q 96.13 31.18 94.79 28.63 Q 92.52 26.85 84.67 29.75 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 93.72 54.68 Q 100.55 50.86 100.88 48.14 Q 99.67 45.67 91.98 44.3 Z" fill="url(#s1fac8-hair-chestnut-a1)" />
     <path d="M 28.36 110.04 L 28.36 106.63 C 28.36 100.83 42.62 87.31 64 87.31 C 85.38 87.31 99.64 100.83 99.64 106.63 L 99.64 110.04 Q 99.64 118 91.68 118 L 36.32 118 Q 28.36 118 28.36 110.04 Z" fill="url(#s1fac8-shirt-a1)" />
-    <path d="M 29.12 99.53 Q 22.37 101.95 21.37 104.36 Q 22.37 106.77 29.12 109.19 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 40.52 90.35 Q 33.76 90.16 31.88 91.86 Q 32.12 94.4 37.23 98.82 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 54.1 85.44 Q 48.6 82.12 46.14 82.53 Q 45.25 84.86 47.41 90.91 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 68.32 85.96 Q 66.16 79.92 64 78.67 Q 61.84 79.92 59.68 85.96 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 80.59 90.91 Q 82.75 84.86 81.86 82.53 Q 79.4 82.12 73.9 85.44 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 90.77 98.82 Q 95.88 94.4 96.12 91.86 Q 94.24 90.16 87.48 90.35 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 98.88 109.19 Q 105.63 106.77 106.63 104.36 Q 105.63 101.95 98.88 99.53 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 23.07 110.46 Q 17.76 114.06 17.09 116.47 Q 18.84 118.24 25.23 118.82 Z" fill="url(#s1fac8-hair-chestnut-a1)" /><path d="M 102.77 118.82 Q 109.16 118.24 110.91 116.47 Q 110.24 114.06 104.93 110.46 Z" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="34.44" cy="104.36" rx="9.66" ry="9.66" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="43.54" cy="96.4" rx="9.09" ry="9.09" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="53.77" cy="91.85" rx="8.64" ry="8.64" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="64" cy="90.72" rx="8.64" ry="8.64" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="74.23" cy="91.85" rx="8.64" ry="8.64" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="84.46" cy="96.4" rx="9.09" ry="9.09" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="93.56" cy="104.36" rx="9.66" ry="9.66" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="28.76" cy="113.45" rx="8.64" ry="8.64" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="99.24" cy="113.45" rx="8.64" ry="8.64" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="41.26" cy="108.91" rx="9.78" ry="9.78" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="54.91" cy="104.36" rx="10" ry="10" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="70.82" cy="104.36" rx="10" ry="10" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="85.6" cy="108.91" rx="9.78" ry="9.78" fill="url(#s1fac8-hair-chestnut-a1)" />
-    <ellipse cx="64" cy="112.32" rx="10.23" ry="10.23" fill="url(#s1fac8-hair-chestnut-a1)" />
+    <path d="M 29.12 99.53 Q 22.37 101.95 21.37 104.36 Q 22.37 106.77 29.12 109.19 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 40.52 90.35 Q 33.76 90.16 31.88 91.86 Q 32.12 94.4 37.23 98.82 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 54.1 85.44 Q 48.6 82.12 46.14 82.53 Q 45.25 84.86 47.41 90.91 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 68.32 85.96 Q 66.16 79.92 64 78.67 Q 61.84 79.92 59.68 85.96 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 80.59 90.91 Q 82.75 84.86 81.86 82.53 Q 79.4 82.12 73.9 85.44 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 90.77 98.82 Q 95.88 94.4 96.12 91.86 Q 94.24 90.16 87.48 90.35 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 98.88 109.19 Q 105.63 106.77 106.63 104.36 Q 105.63 101.95 98.88 99.53 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 23.07 110.46 Q 17.76 114.06 17.09 116.47 Q 18.84 118.24 25.23 118.82 Z" fill="url(#s1fac8-furbody-a1)" /><path d="M 102.77 118.82 Q 109.16 118.24 110.91 116.47 Q 110.24 114.06 104.93 110.46 Z" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="34.44" cy="104.36" rx="9.66" ry="9.66" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="43.54" cy="96.4" rx="9.09" ry="9.09" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="53.77" cy="91.85" rx="8.64" ry="8.64" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="64" cy="90.72" rx="8.64" ry="8.64" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="74.23" cy="91.85" rx="8.64" ry="8.64" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="84.46" cy="96.4" rx="9.09" ry="9.09" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="93.56" cy="104.36" rx="9.66" ry="9.66" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="28.76" cy="113.45" rx="8.64" ry="8.64" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="99.24" cy="113.45" rx="8.64" ry="8.64" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="41.26" cy="108.91" rx="9.78" ry="9.78" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="54.91" cy="104.36" rx="10" ry="10" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="70.82" cy="104.36" rx="10" ry="10" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="85.6" cy="108.91" rx="9.78" ry="9.78" fill="url(#s1fac8-furbody-a1)" />
+    <ellipse cx="64" cy="112.32" rx="10.23" ry="10.23" fill="url(#s1fac8-furbody-a1)" />
     <ellipse cx="64" cy="114.02" rx="18.19" ry="9.66" fill="url(#s1fac8-furcream-a1)" />
     <ellipse cx="64" cy="87.99" rx="8.41" ry="5.68" fill="url(#s1fac8-neck-a1)" />
     <ellipse cx="44.33" cy="65.71" rx="3.98" ry="5.12" fill="url(#s1fac8-ear-fur)" />

@@ -261,8 +261,8 @@ def spec_technologist():
         a.add("hat", S(a, "M -18.6 -4 C -19.4 -27.6 19.4 -27.6 18.6 -4", HAIR["dark"]["mid"], 2.8))
         for sg in (-1, 1):
             a.add("hat", E(a, sg * 18.8, 0.6, 3.8, 6.0, rg(a, f"cup{sg}", "pink", sg * 18.8 - 4, -5, sg * 18.8 + 4, 6)))
-        a.add("hat", S(a, "M 18.4 6.6 C 17 12 10 13.6 4.6 13.2", PLUM, 1.1))
-        a.add("hat", E(a, 4.2, 13.2, 1.8, 1.8, "#FF6EA6"))
+        a.add("hat", S(a, "M 18.4 6.6 C 18.4 13 14 16.4 9.4 16.4", PLUM, 1.1))
+        a.add("hat", E(a, 9.0, 16.4, 1.8, 1.8, "#FF6EA6"))
         # laptop (lid back toward viewer, softly rounded bottom corners)
         yb = a.yb()
         lap_d = (f"M -20 35.4 Q -20 32.6 -17.2 32.6 L 17.2 32.6 Q 20 32.6 20 35.4 "
@@ -500,7 +500,7 @@ def spec_princess():
             a.add("outfit", E(a, x, y, 1.15, 1.15, "#FFFFFF"))
         a.add("outfit", E(a, 0, 29.3, 1.8, 1.8, rg(a, "pgem", "blue", -2, 27.5, 2, 31.5)))
         a.add("outfit", torso_overlay(a, "M -34 52 L -34 44 C -14 41 14 41 34 44 L 34 52 Z", rg(a, "skirt", "pink", -34, 40, 34, 52)))
-        hat_crown(a, "gold", 8.8, -21, True, 7.6)
+        hat_crown(a, CROWN_TIP, 10.6, -21, True, 8.6)
     return dict(top=30, pre=pre, post=post)
 
 
@@ -546,6 +546,7 @@ def spec_headscarf():
         a.shirt, a.collar = "blue", "none"
         a.hide_hair = True
         a.style = "none"
+        a.hide_ears = True
 
     def post(a):
         g = rg(a, "scarf", "teal", -26, -28, 26, 40)
@@ -553,10 +554,12 @@ def spec_headscarf():
                  "C 30 30 27 38.4 18 40 C 8 41.6 -8 41.6 -18 40 C -27 38.4 -30 30 -27.4 24 C -22.6 14 -19 6 -19.6 -1 Z")
         face = "M 0 -18.6 C 9.4 -18.6 14.8 -10 14.8 0 C 14.8 11.4 8.6 20.4 0 20.4 C -8.6 20.4 -14.8 11.4 -14.8 0 C -14.8 -10 -9.4 -18.6 0 -18.6 Z"
         a.add("outfit", E(a, 0, 21, 12, 6, a._neck_fill()))
+        head = a.doc.clip(f"clip-head-{a.u}", a.ell(0, 0, 17, 21, None, head=True))
+        sc = "#CC5229" if a.skin == "yellow" else SKIN[a.skin]["edge"]
+        a.add("hat", clip_group(a, head, S(a, face, sc, 4.6, 0.32, extra=f' filter="{a.doc.blur(1.4)}"')))
         a.add("hat", f'<path d="{a.p(outer + " " + face)}" fill="{g}" fill-rule="evenodd" />')
         a.add("hat", sheen_line(a, "M -15 -17 C -11 -23.6 -5 -26 1 -26", "#FFFFFF", 2.2, 0.5))
         a.add("hat", sheen_line(a, "M -20 22 C -22 28 -18 34 -10 36", ramp_of("teal")["deep"], 2.0, 0.4))
-        a.add("hat", hat_shadow(a, "M -15 -12 L 15 -12 L 15 -22 L -15 -22 Z"))
     return dict(top=30, pre=pre, post=post)
 
 
@@ -578,7 +581,7 @@ def spec_tuxedo(bow="red"):
 def veil_shape(a):
     veil_ramp = {"highlight": "#FAF9FF", "core": "#E0E6F7", "falloff": "#B5C0E4", "deep": "#8D9BCE"}
     g = rg(a, "veil", veil_ramp, -32, -31, 32, 46)
-    vd = "M -21.4 -4 C -22 -26 -10 -31 0 -31 C 10 -31 22 -26 21.4 -4 C 22 8 27 25 32 41 C 14 46 -14 46 -32 41 C -27 25 -22 8 -21.4 -4 Z"
+    vd = "M -21.4 -4 C -22 -26 -10 -31 0 -31 C 10 -31 22 -26 21.4 -4 C 22 8 25 24 30 41 C 14 46 -14 46 -30 41 C -25 24 -22 8 -21.4 -4 Z"
     vclip = a.doc.clip(f"clip-veil-{a.u}", f'<path d="{a.p(vd)}" />')
     a.add("back", P(a, vd, g, ' fill-opacity="0.92"'))
     a.add("back", clip_group(a, vclip, P(a, vd, "none", f' stroke="#8695C9" stroke-opacity="0.45" stroke-width="{f(2.2 * a.s)}"')))

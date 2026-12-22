@@ -6,7 +6,7 @@ from reg import sym
 
 
 def av(g, sh, ramp="blue"):
-    tile(g, ramp)
+    slate_tile(g) if ramp == "slate" else tile(g, ramp)
     pict(g, "pict", sh, ramp)
 
 
@@ -103,13 +103,14 @@ def _(g):
 
 @sym("1f500", "blue badge with two white arrows crossing in a shuffle, heads pointing right")
 def _(g):
-    sh = Shape().stroke("M 29.5 47 H 40 C 60 47 60 81 80 81 H 84", 8.5).stroke("M 29.5 81 H 40 C 60 81 60 47 80 47 H 84", 8.5)
-    sh = sh + head_at(102.75, 47, 0, hl=20, hw=17, r=8) + head_at(102.75, 81, 0, hl=20, hw=17, r=8)
+    sh = Shape().stroke("M 29.5 44 H 38 C 60 44 58 84 80 84 H 84", 8.5).stroke("M 29.5 84 H 38 C 60 84 58 44 80 44 H 84", 8.5)
+    sh = sh + head_at(102.75, 44, 0, hl=20, hw=17, r=8) + head_at(102.75, 84, 0, hl=20, hw=17, r=8)
     av(g, sh)
 
 
 def repeat_pair():
-    return circ_arrow(64, 64, 34, 22, 208, 328, sw=9, hl=21, hw=19) + circ_arrow(64, 64, 34, 22, 28, 148, sw=9, hl=21, hw=19)
+    top = Shape().stroke("M 30.5 62 V 58 " + arc(46.5, 58, 16, 180, 270, move=False) + " H 80", 9) + head_at(102, 42, 0, hl=24, hw=17, r=8)
+    return top + top.tf(R(180))
 
 
 @sym("1f501", "blue badge with two white arrows looping clockwise around an oval for repeat")
@@ -119,7 +120,7 @@ def _(g):
 
 @sym("1f502", "blue badge with a looping white repeat oval and the numeral one in the middle for repeat single")
 def _(g):
-    av(g, repeat_pair() + Shape().glyphs("1", 64, 64, 20, grow=2.4))
+    av(g, repeat_pair() + Shape().glyphs("1", 64, 64, 20, grow=2.2))
 
 
 @sym("1f3a6", "pink badge with a white film camera: two reels on top, boxy body and a flared lens")

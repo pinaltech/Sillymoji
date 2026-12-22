@@ -305,10 +305,10 @@ def _(g):
     L(g, "M 64 64 V 120", 6, "green", sh=True, flat=False)
     P(g, leaf_d(64, 118, 15, 56, 14), "leaf", sh=True, bbox=(10, 54, 70, 120), gloss=False)
     P(g, leaf_d(64, 118, 113, 62, 14), "leaf", sh=True, bbox=(60, 60, 118, 120), gloss=False)
-    cup = "M 30 28 C 30 62 46 74 64 74 C 82 74 98 62 98 28 L 82 40 L 64 14 L 46 40 Z"
+    cup = "M 36 31 C 31 27 29.5 31 30 36 C 31.5 62 46 74 64 74 C 82 74 96.5 62 98 36 C 98.5 31 97 27 92 31 L 82 40 L 68.5 20 Q 64 13 59.5 20 L 46 40 Z"
     P(g, cup, "red", bbox=(30, 14, 98, 74), gloss=False, crown=0.62)
     # Center petal with saturated rose-pink highlight so pointed apex reads crisply on #FFFFFF
-    P(g, "M 64 14 C 50 34 48 58 64 74 C 80 58 78 34 64 14 Z", RAMP_TULIP_CENTER, sh=False, flat=False, bbox=(48, 14, 80, 74), gloss=False, crown=0.55)
+    P(g, "M 59.5 20 C 49 36 48 58 64 74 C 80 58 79 36 68.5 20 Q 64 13 59.5 20 Z", RAMP_TULIP_CENTER, sh=False, flat=False, bbox=(48, 14, 80, 74), gloss=False, crown=0.55)
     HL(g, "M 39 38 C 39 51 45 60 52 65", 3.4, 0.36)
 
 
@@ -431,12 +431,13 @@ def _(g):
 def _(g):
     # Closed tapered curved palm trunk so bark rings can be cleanly clipped inside it
     trunk_d = (
-        "M 49 120 Q 54 88 62 60 Q 65 46 65 34 "
-        "L 75 34 Q 76 48 73 64 Q 67 90 63 120 Z"
+        "M 48 117 Q 54 88 62 60 Q 65 46 65 34 "
+        "L 75 34 Q 76 48 73 64 Q 67 90 64 117 Q 56 122 48 117 Z"
     )
+    P(g, ell(57, 116, 32, 7), "sand", sh=True)
     P(g, trunk_d, "wood", sh=True, bbox=(49, 34, 76, 120), gloss=False, crown=0.55)
     # Curved bark rings strictly clipped inside trunk_d (zero protruding spikes!)
-    for y in range(44, 116, 10):
+    for y in range(44, 114, 10):
         I(g, f"M 44 {y + 2} Q 64 {y - 2} 82 {y + 2}", "#6E3A26", w=2.0, op=0.55, clip=trunk_d)
     # Tucked coconuts nestled tight under the crown with soft shadow
     P(g, circ(63, 41, 6.2), "brown", sh=True, bbox=(56, 34, 70, 48), gloss=True, crown=0.65)
@@ -461,7 +462,7 @@ def _(g):
 @sym("1f335", "cactus: a green saguaro cactus with two upturned arms, vertical ribs, small spines, a pink flower on top and a small sandy mound at its base")
 def _(g):
     P(g, ell(64, 116, 40, 8), "sand", sh=True)
-    sh_ = Shape().fill(rr(50, 14, 28, 104, 14)).fill(rr(18, 54, 14, 34, 7)).fill(rr(18, 78, 40, 14, 7)).fill(rr(96, 40, 14, 36, 7)).fill(rr(70, 64, 40, 14, 7))
+    sh_ = Shape().fill(rr(50, 14, 28, 104, 14)).stroke("M 25 61 V 75 Q 25 85 35 85 H 60", 14).stroke("M 103 47 V 61 Q 103 71 93 71 H 70", 14)
     P(g, sh_, "green", sh=True, bbox=(18, 14, 110, 118), gloss=True, crown=0.7)
     for x in (58, 64, 70):
         I(g, f"M {x} 20 V 112", "#0D696B", w=1.6, op=0.4)
@@ -473,41 +474,30 @@ def _(g):
 
 @sym("1f33e", "sheaf of rice: a bundle of golden rice stalks with drooping grain-heavy tops cinched tightly by a red ribbon and flaring below")
 def _(g):
-    # 5 golden stalks: flared at bottom (x=46..82, y=116), pinched narrow at red ribbon (x=56..72, y=86), fanning & drooping above
+    # (bottom x, waist x, panicle root, panicle bend, drooping tip)
     stalks = [
-        # (bot_x, waist_x, ctrl_x, ctrl_y, tip_x, tip_y)
-        (48, 57, 44, 58, 24, 38),
-        (56, 60, 52, 54, 42, 26),
-        (64, 64, 64, 52, 64, 20),
-        (72, 68, 76, 54, 86, 26),
-        (80, 71, 84, 58, 104, 38),
+        (48, 57, (41, 60), (30, 34), (14, 50)),
+        (80, 71, (87, 60), (98, 34), (114, 50)),
+        (56, 60, (52, 54), (44, 20), (30, 26)),
+        (72, 68, (76, 54), (84, 20), (98, 26)),
+        (64, 64, (64, 54), (63, 26), (66, 13)),
     ]
-    for bx, wx, cx, cy, tx, ty in stalks:
-        L(g, f"M {f(bx)} 116 Q {f(wx)} 86 {f(cx)} {f(cy)} Q {f((cx + tx) / 2)} {f(min(cy, ty) - 6)} {f(tx)} {f(ty)}", 3.8, "sand", sh=True, flat=False)
-
-    # Neat herringbone pairs of teardrop golden rice grains hugging each curved upper panicle
-    grains = Shape()
-    for bx, wx, cx, cy, tx, ty in stalks:
-        # Sample 5 points along upper panicle from (cx, cy) to (tx, ty)
-        mx_, my_ = (cx + tx) / 2, min(cy, ty) - 6
-        for k in range(5):
-            t = 0.14 + k * 0.19
-            # Quadratic bezier point & tangent
-            px = (1 - t) ** 2 * cx + 2 * (1 - t) * t * mx_ + t ** 2 * tx
-            py = (1 - t) ** 2 * cy + 2 * (1 - t) * t * my_ + t ** 2 * ty
-            dx = 2 * (1 - t) * (mx_ - cx) + 2 * t * (tx - mx_)
-            dy = 2 * (1 - t) * (my_ - cy) + 2 * t * (ty - my_)
+    for bx, wx, r0, r1, r2 in stalks:
+        L(g, f"M {bx} 116 Q {wx} 86 {r0[0]} {r0[1]} Q {r1[0]} {r1[1]} {r2[0]} {r2[1]}", 3.4, "sand", sh=True, flat=False)
+        grains = Shape()
+        for k in range(6):
+            t = 0.12 + k * 0.155
+            x, y = ((1 - t) ** 2 * r0[q] + 2 * (1 - t) * t * r1[q] + t * t * r2[q] for q in (0, 1))
+            dx, dy = ((1 - t) * (r1[q] - r0[q]) + t * (r2[q] - r1[q]) for q in (0, 1))
             ang = math.degrees(math.atan2(dy, dx))
+            size = 1.08 - 0.05 * k
             for side in (-1, 1):
-                a_rad = math.radians(ang + side * 42)
-                gx = px + 4.8 * math.cos(a_rad)
-                gy = py + 4.8 * math.sin(a_rad)
-                grains = grains + Shape().fill(ell(gx, gy, 5.2, 3.0)).tf(R(ang + side * 34, gx, gy))
-        # Terminal tip grain
-        dx, dy = tx - mx_, ty - my_
-        ang = math.degrees(math.atan2(dy, dx))
-        grains = grains + Shape().fill(ell(tx, ty, 5.2, 3.0)).tf(R(ang, tx, ty))
-    P(g, grains, "gold", sh=True, bbox=(14, 10, 114, 78), gloss=False, crown=0.42)
+                a = math.radians(ang + side * 52)
+                gx, gy = x + 4.6 * math.cos(a), y + 4.6 * math.sin(a)
+                grains = grains + Shape().fill(ell(gx, gy, 5.0 * size, 2.7 * size)).tf(R(ang + side * 30, gx, gy))
+        ang = math.degrees(math.atan2(r2[1] - r1[1], r2[0] - r1[0]))
+        grains = grains + Shape().fill(ell(r2[0], r2[1], 5.0, 2.7)).tf(R(ang, *r2))
+        P(g, grains, "gold", sh=True, gloss=False, crown=0.42)
 
     # Red cord wrapped snugly around the narrow waist (y=86) with small ribbon tails
     L(g, "M 60 88 Q 52 96 46 102", 4.0, "red", sh=True, flat=False)
@@ -598,11 +588,11 @@ def _(g):
     P(g, _taper_branch([(62, 120), (62, 108), (62, 96)], 5.2, 3.6), "brown", sh=True, bbox=(58, 94, 66, 120), gloss=False)
     # Rounded top oak lobes inside safe zone without flat horizontal chop or harsh white glare
     pts = [
-        (60, 12), (71, 18), (68, 28), (82, 30), (80, 42), (94, 48), (86, 60),
+        (61, 9), (71, 17), (68, 28), (82, 30), (80, 42), (94, 48), (86, 60),
         (96, 70), (84, 78), (86, 92), (72, 91), (62, 102), (52, 91), (38, 92),
-        (40, 78), (28, 70), (38, 60), (30, 48), (44, 42), (42, 30), (54, 28), (50, 18),
+        (40, 78), (28, 70), (38, 60), (30, 48), (44, 42), (42, 30), (54, 28), (51, 17),
     ]
-    oak = rpoly(pts, 4.0)
+    oak = smooth_d(pts, closed=True)
     P(g, oak, "wood", sh=True, bbox=(28, 12, 96, 102), gloss=False, crown=0.58)
     I(g, "M 46 38 Q 52 26 60 22", "#FFFFFF", w=3.2, op=0.28, clip=oak)
     I(g, "M 62 102 V 22 M 62 80 L 78 66 M 62 80 L 46 66 M 62 58 L 80 44 M 62 58 L 44 44", "#6E3A26", w=2.1, op=0.6, clip=oak)

@@ -48,9 +48,9 @@
       <path d="M 41.94 93.17 Q 54.87 83.77 67.88 92.05 A 3.5 3.5 0 0 1 64.12 97.95 Q 55.13 92.23 46.06 98.83 A 3.5 3.5 0 0 1 41.94 93.17 Z" />
     </clipPath>
 
-    <radialGradient id="s1f62a-snot-bubble" cx="40%" cy="36%" r="68%">
-      <stop offset="0%" stop-color="#E8FDFF" stop-opacity="0.78" />
-      <stop offset="55%" stop-color="#8CE6FF" stop-opacity="0.88" />
+    <radialGradient id="s1f62a-snot-bubble" gradientUnits="userSpaceOnUse" cx="79.9" cy="76.06" r="14.28">
+      <stop offset="0%" stop-color="#E8FDFF" stop-opacity="0.82" />
+      <stop offset="55%" stop-color="#8CE6FF" stop-opacity="0.92" />
       <stop offset="100%" stop-color="#2EA6FF" stop-opacity="0.96" />
     </radialGradient>
   </defs>
@@ -76,6 +76,6 @@
   </g>
 
   <g id="layer-bubble">
-    <circle cx="81" cy="80" r="10.5" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f62a-blur-shadow)" /><circle cx="81" cy="80" r="10.5" fill="url(#s1f62a-snot-bubble)" /><ellipse cx="77.01" cy="75.59" rx="3.15" ry="1.79" transform="rotate(-38 77.01 75.59)" fill="#FFFFFF" fill-opacity="0.92" /><circle cx="85.41" cy="84.83" r="1.36" fill="#FFFDF8" fill-opacity="0.85" />
+    <path d="M 64 69 C 70.74 74.67 67.9 83.18 76.9 88.18 A 10.5 10.5 0 0 0 87.1 69.82 C 78.1 64.82 72.38 71.73 64 69 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f62a-blur-shadow)" /><path d="M 64 69 C 70.74 74.67 67.9 83.18 76.9 88.18 A 10.5 10.5 0 0 0 87.1 69.82 C 78.1 64.82 72.38 71.73 64 69 Z" fill="url(#s1f62a-snot-bubble)" /><ellipse cx="78.01" cy="74.59" rx="3.15" ry="1.79" transform="rotate(-38 78.01 74.59)" fill="#FFFFFF" fill-opacity="0.92" /><circle cx="86.41" cy="83.83" r="1.36" fill="#FFFDF8" fill-opacity="0.85" />
   </g>
 </svg>

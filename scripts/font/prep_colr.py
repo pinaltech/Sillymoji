@@ -266,10 +266,8 @@ def blur_layers(el, parent, sd, scale_op=1.0):
     return out
 
 
-def process(src, dst):
-    tree = ET.parse(src)
-    root = tree.getroot()
-    parent = {c: p for p in root.iter() for c in p}
+def convert(svg):
+    root = ET.fromstring(svg)
     defs = root.find(Q("defs"))
     # --- filters: remember sigma
     sig = {}
@@ -309,7 +307,12 @@ def process(src, dst):
             par.remove(el)
             changed = True
             break
-    tree.write(dst, xml_declaration=False, encoding="unicode")
+    return ET.tostring(root, encoding="unicode")
+
+
+def process(src, dst):
+    with open(src, encoding="utf-8") as f, open(dst, "w", encoding="utf-8") as o:
+        o.write(convert(f.read()))
 
 
 def main():

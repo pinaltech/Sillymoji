@@ -5,8 +5,9 @@
  *   bun run build:fonts web              dist/web only (optimised SVG + PNG strikes)
  *   bun run build:fonts colrv1|extended|sbix|cbdt   one font only
  *   --with-preview                       also compile preview/ (and, for the extended font, extended-preview/); output names get "-Preview"
+ *   --clean                              drop the caches in .build/ and rebuild from scratch
  *
- * Needs `scripts/font/setup.sh` once (creates .venv with nanoemoji / picosvg / skia-pathops / resvg / ninja).
+ * Needs `scripts/font/setup.sh` once (creates .venv with nanoemoji / picosvg / skia-pathops / resvg).
  *
  * Tracks
  *   web     master SVGs, whitespace-minified, + PNG strikes 32/64/128/256 rendered with resvg
@@ -14,11 +15,15 @@
  *   extended  src/ + extended/ (Spec 27.2); text-default characters with a valid FE0F sequence are re-bound through cmap 14 (scripts/font/uvs.py)
  *   sbix    master SVGs straight to nanoemoji sbix, strikes 32/64/128/256
  *   cbdt    master SVGs straight to nanoemoji cbdt, strike 128
+ *
+ * All fonts of one run go to a single scripts/font/build.py process, which shares glyph work between them and caches it.
  */
 import { Glob } from "bun";
+import { availableParallelism } from "node:os";
 import { mkdir, rm, readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { Resvg } from "@resvg/resvg-js";
+import { version as RESVG_VERSION } from "@resvg/resvg-js/package.json";
+import { renderAsync } from "@resvg/resvg-js";
 
 const SRC_DIR = "src/regular";
 const PREVIEW_DIR = "src/preview";
@@ -27,17 +32,14 @@ const EXTENDED_PREVIEW_DIR = "src/extended-preview";
 const DIST_WEB = "dist/web";
 const DIST_FONTS = "dist/fonts";
 const STAGE = ".build";
-const VENV = ".venv/bin";
+const WEB_MANIFEST = join(STAGE, "web-manifest.json");
 const SIZES = [32, 64, 128, 256];
 
 const args = process.argv.slice(2);
 const WITH_PREVIEW = args.includes("--with-preview");
+const CLEAN = args.includes("--clean");
 const targets = new Set(args.filter((a) => !a.startsWith("--")));
 const want = (t: string) => targets.size === 0 || targets.has(t);
-
-function nanoName(stem: string): string {
-  return `emoji_u${stem.replaceAll("-", "_")}.svg`;
-}
 
 function minify(svg: string): string {
   return svg
@@ -57,95 +59,99 @@ async function sources(...dirs: string[]): Promise<string[]> {
   return out.sort();
 }
 
-async function run(cmd: string[], env: Record<string, string> = {}) {
-  const proc = Bun.spawn(cmd, {
-    stdout: "inherit",
-    stderr: "inherit",
-    env: { ...process.env, PATH: `${join(process.cwd(), VENV)}:${process.env.PATH}`, ...env },
-  });
-  const code = await proc.exited;
-  if (code !== 0) throw new Error(`${cmd[0]} failed (${code})`);
-}
-
 async function buildWeb(files: string[]) {
-  await rm(DIST_WEB, { recursive: true, force: true });
-  await mkdir(join(DIST_WEB, "svg"), { recursive: true });
-  for (const s of SIZES) await mkdir(join(DIST_WEB, "png", String(s)), { recursive: true });
+  const old: Record<string, string> = await Bun.file(WEB_MANIFEST).json().catch(() => ({}));
+  // the manifest is rewritten only on success, so an interrupted run must not leave a stale one behind
+  await rm(WEB_MANIFEST, { force: true });
+  const svgDir = join(DIST_WEB, "svg");
+  const pngDirs = SIZES.map((s) => join(DIST_WEB, "png", String(s)));
+  const present = new Map<string, Set<string>>();
+  for (const dir of [svgDir, ...pngDirs]) {
+    await mkdir(dir, { recursive: true });
+    present.set(dir, new Set(await readdir(dir)));
+  }
+  const manifest: Record<string, string> = {};
   let bytesRaw = 0;
   let bytesMin = 0;
-  for (const f of files) {
+  let rendered = 0;
+
+  const build = async (f: string) => {
     const stem = basename(f, ".svg");
     const raw = await Bun.file(f).text();
     const min = minify(raw);
     bytesRaw += raw.length;
     bytesMin += min.length;
-    await Bun.write(join(DIST_WEB, "svg", `${stem}.svg`), min);
-    for (const s of SIZES) {
-      const png = new Resvg(raw, { fitTo: { mode: "width", value: s }, font: { loadSystemFonts: false } }).render().asPng();
-      await Bun.write(join(DIST_WEB, "png", String(s), `${stem}.png`), png);
-    }
-  }
-  console.log(`web: ${files.length} SVG (${(bytesRaw / 1e6).toFixed(1)} MB -> ${(bytesMin / 1e6).toFixed(1)} MB) + PNG strikes ${SIZES.join("/")}`);
-}
-
-async function stageRaw(files: string[], dir: string) {
-  await rm(dir, { recursive: true, force: true });
-  await mkdir(dir, { recursive: true });
-  for (const f of files) await Bun.write(join(dir, nanoName(basename(f, ".svg"))), Bun.file(f));
-}
-
-async function nanoemoji(stage: string, fmt: string, out: string, extra: string[] = []) {
-  const svgs = (await readdir(stage)).filter((n) => n.endsWith(".svg")).sort().map((n) => join(stage, n));
-  await mkdir(DIST_FONTS, { recursive: true });
-  const buildDir = join(STAGE, `nano-${fmt}-${basename(out, ".ttf")}`);
-  await rm(buildDir, { recursive: true, force: true });
-  await run([join(VENV, "nanoemoji"), `--color_format=${fmt}`, "--family=Sillymoji", "--upem=1024", `--build_dir=${buildDir}`, `--output_file=${out}`, ...extra, ...svgs]);
-  await Bun.write(join(DIST_FONTS, basename(out)), Bun.file(join(buildDir, basename(out))));
-  console.log(`font: ${join(DIST_FONTS, basename(out))}`);
-}
-
-const SUFFIX = WITH_PREVIEW ? "-Preview" : "";
-
-async function colr(tag: string, files: string[], outName: string, uvsDirs: string[]) {
-  const stage = join(STAGE, `stage-${tag}`);
-  await rm(stage, { recursive: true, force: true });
-  await mkdir(stage, { recursive: true });
-  // 8 parallel pre-processors, 100 files each
-  const chunks: string[][] = [];
-  for (let i = 0; i < files.length; i += 100) chunks.push(files.slice(i, i + 100));
-  let next = 0;
+    const key = new Bun.CryptoHasher("sha256").update(`${RESVG_VERSION}\0${min}\0${raw}`).digest("hex");
+    manifest[stem] = key;
+    if (old[stem] === key && present.get(svgDir)!.has(`${stem}.svg`) && pngDirs.every((d) => present.get(d)!.has(`${stem}.png`))) return;
+    rendered++;
+    await Promise.all([
+      Bun.write(join(svgDir, `${stem}.svg`), min),
+      ...SIZES.map(async (s) => {
+        const image = await renderAsync(raw, { fitTo: { mode: "width", value: s }, font: { loadSystemFonts: false } });
+        await Bun.write(join(DIST_WEB, "png", String(s), `${stem}.png`), image.asPng());
+      }),
+    ]);
+  };
+  const queue = files.values();
   await Promise.all(
-    Array.from({ length: 8 }, async () => {
-      for (let chunk = chunks[next++]; chunk; chunk = chunks[next++]) {
-        await run([join(VENV, "python"), "scripts/font/prep_colr.py", stage, ...chunk]);
-      }
+    Array.from({ length: availableParallelism() }, async () => {
+      for (const f of queue) await build(f);
     }),
   );
-  await nanoemoji(stage, "glyf_colr_1", outName);
-  if (uvsDirs.length) {
-    const tmp = join(DIST_FONTS, outName + ".tmp");
-    await run([join(VENV, "python"), "scripts/font/uvs.py", join(DIST_FONTS, outName), tmp, ...uvsDirs]);
-    await Bun.write(join(DIST_FONTS, outName), Bun.file(tmp));
-    await rm(tmp);
+
+  for (const [dir, names] of present) {
+    for (const name of names) if (!(name.replace(/\.(svg|png)$/, "") in manifest)) await rm(join(dir, name), { recursive: true });
   }
+  await Bun.write(WEB_MANIFEST, JSON.stringify(manifest));
+  console.log(
+    `web: ${files.length} SVG (${(bytesRaw / 1e6).toFixed(1)} MB -> ${(bytesMin / 1e6).toFixed(1)} MB) + PNG strikes ${SIZES.join("/")}, ${rendered} re-rendered`,
+  );
+}
+
+type Job = { format: "glyf_colr_1" | "sbix" | "cbdt"; out: string; files: string[]; uvs?: string[]; pack?: boolean };
+
+async function buildFonts(jobs: Job[]) {
+  if (!jobs.length) return;
+  const proc = Bun.spawn([".venv/bin/python", "scripts/font/build.py"], {
+    stdin: new Blob([JSON.stringify(jobs)]),
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  const code = await proc.exited;
+  if (code !== 0) throw new Error(`scripts/font/build.py failed (${code})`);
 }
 
 async function main() {
   const files = await sources();
   console.log(`${files.length} master SVGs${WITH_PREVIEW ? " (+ preview sets)" : ""}`);
+  if (CLEAN) await rm(STAGE, { recursive: true, force: true });
   await mkdir(STAGE, { recursive: true });
-  if (want("web")) await buildWeb(files);
-  if (want("colrv1")) await colr("colrv1", await sources(SRC_DIR, ...(WITH_PREVIEW ? [PREVIEW_DIR] : [])), `Sillymoji-COLRv1${SUFFIX}.ttf`, []);
+
+  const suffix = WITH_PREVIEW ? "-Preview" : "";
+  const jobs: Job[] = [];
+  if (want("colrv1")) {
+    jobs.push({
+      format: "glyf_colr_1",
+      out: join(DIST_FONTS, `Sillymoji-COLRv1${suffix}.ttf`),
+      files: WITH_PREVIEW ? await sources(SRC_DIR, PREVIEW_DIR) : files,
+    });
+  }
   if (want("extended")) {
-    const dirs = [SRC_DIR, EXTENDED_DIR, ...(WITH_PREVIEW ? [PREVIEW_DIR, EXTENDED_PREVIEW_DIR] : [])];
-    await colr("extended", await sources(...dirs), `Sillymoji-Extended-COLRv1${SUFFIX}.ttf`, [EXTENDED_DIR, ...(WITH_PREVIEW ? [EXTENDED_PREVIEW_DIR] : [])]);
+    const extended = [EXTENDED_DIR, ...(WITH_PREVIEW ? [EXTENDED_PREVIEW_DIR] : [])];
+    jobs.push({
+      format: "glyf_colr_1",
+      out: join(DIST_FONTS, `Sillymoji-Extended-COLRv1${suffix}.ttf`),
+      files: await sources(SRC_DIR, ...extended, ...(WITH_PREVIEW ? [PREVIEW_DIR] : [])),
+      uvs: extended,
+      pack: true, // regular + extended needs more than the 65,535 glyphs OpenType allows without it
+    });
   }
-  if (want("sbix") || want("cbdt")) {
-    const stage = join(STAGE, "stage-bitmap");
-    await stageRaw(files, stage);
-    if (want("sbix")) await nanoemoji(stage, "sbix", "Sillymoji-sbix.ttf", ["--bitmap_resolution=" + SIZES.join(",")]);
-    if (want("cbdt")) await nanoemoji(stage, "cbdt", "Sillymoji-CBDT.ttf", ["--bitmap_resolution=128"]);
-  }
+  if (want("sbix")) jobs.push({ format: "sbix", out: join(DIST_FONTS, "Sillymoji-sbix.ttf"), files });
+  if (want("cbdt")) jobs.push({ format: "cbdt", out: join(DIST_FONTS, "Sillymoji-CBDT.ttf"), files });
+
+  if (want("web")) await buildWeb(files);
+  await buildFonts(jobs);
 }
 
-main();
+await main();

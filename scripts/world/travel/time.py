@@ -108,27 +108,30 @@ def _(g):
 
 
 def glass_body():
-    return "M 34 24 H 94 C 94 50 73 58 73 64 C 73 70 94 78 94 104 H 34 C 34 78 55 70 55 64 C 55 58 34 50 34 24 Z"
+    return "M 34 18 H 94 C 94 48 73 58 73 64 C 73 70 94 80 94 110 H 34 C 34 80 55 70 55 64 C 55 58 34 48 34 18 Z"
+
+
+def hourglass_caps(g):
+    for y in (8, 106):
+        P(g, rr(24, y, 80, 14, 7), "wood", bbox=(24, y, 104, y + 14))
 
 
 @sym("231b", "hourglass with wooden plates, blue glass bulbs and a full golden sand pile at the bottom")
 def _(g):
     gb = glass_body()
-    P(g, rr(24, 8, 80, 14, 7), "wood", bbox=(24, 8, 104, 22))
-    P(g, rr(24, 106, 80, 14, 7), "wood", bbox=(24, 106, 104, 120))
-    P(g, gb, "glass", bbox=(34, 24, 94, 104), crown=0.7)
-    P(g, "M 30 104 L 38 98 C 50 88 58 80 64 78 C 70 80 78 88 90 98 L 98 104 Z", "sand", sh=False, clip=gb)
-    P(g, "M 58 28 H 70 C 68 36 66 46 64 52 C 62 46 60 36 58 28 Z", "sand", sh=False, clip=gb)
+    P(g, gb, "glass", bbox=(34, 18, 94, 110), crown=0.7)
+    P(g, "M 30 110 V 100 C 46 94 56 82 64 78 C 72 82 82 94 98 100 V 110 Z", "sand", sh=False, clip=gb)
     HL(g, "M 41 30 Q 42 46 52 56", 3.2, 0.7)
+    hourglass_caps(g)
 
 
 @sym("23f3", "hourglass with wooden plates, blue glass bulbs, sand left on top and a thin golden stream falling")
 def _(g):
     gb = glass_body()
-    P(g, rr(24, 8, 80, 14, 7), "wood", bbox=(24, 8, 104, 22))
-    P(g, rr(24, 106, 80, 14, 7), "wood", bbox=(24, 106, 104, 120))
-    P(g, gb, "glass", bbox=(34, 24, 94, 104), crown=0.7)
-    P(g, "M 30 24 H 98 C 96 38 80 48 69 58 H 59 C 48 48 32 38 30 24 Z", "sand", sh=False, clip=gb)
-    I(g, Shape().line(64, 60, 64, 92, 3.4), "#E2B25E")
-    P(g, "M 30 104 L 44 100 C 54 98 58 94 64 92 C 70 94 74 98 84 100 L 98 104 Z", "sand", sh=False, clip=gb)
+    P(g, gb, "glass", bbox=(34, 18, 94, 110), crown=0.7)
+    P(g, "M 30 34 Q 64 40 98 34 C 94 48 76 54 66 64 H 62 C 52 54 34 48 30 34 Z", "sand", sh=False, clip=gb)
+    I(g, Shape().line(64, 62, 64, 96, 3.4), "#E2B25E")
+    P(g, "M 30 110 V 104 C 46 102 56 94 64 91 C 72 94 82 102 98 104 V 110 Z", "sand", sh=False, clip=gb)
     HL(g, "M 41 30 Q 42 46 52 56", 3.2, 0.7)
+    hourglass_caps(g)
+

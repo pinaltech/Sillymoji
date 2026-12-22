@@ -338,6 +338,16 @@ class Figure:
                 "C 8.2 11.5 4.8 10.5 0 10.5 C -4.8 10.5 -8.2 11.5 -10.6 15.2 "
                 "C -12.2 18.8 -15.8 19.6 -18.0 16.8 C -20.4 12.8 -20.2 5.5 -19.8 -3.5 Z")
 
+    @staticmethod
+    def _hair_under_hat(style, look):
+        """Hair that comes out from under a cap or helmet, unit-head coords: it starts inside the hat, leaves flush with the
+        hat's edge and hangs behind the ear.  A full hairstyle behind a hat shows as a loose crescent beside the dome."""
+        s = -1.0 if look > 0 else 1.0
+        d = {"long": "M 8 -8 L 18.2 -3 C 19.8 4 21.4 13 20.6 20 C 20 26.4 15.6 28 12.4 25 C 9.6 22 9 16 6 12 Z",
+             "bob": "M 8 -8 L 18.2 -3 C 19.4 3 20.2 10 18.8 14.6 C 17.2 18.8 12.6 18.6 9.6 15.4 L 4 8 Z",
+             "short": "M 8 -8 L 18.0 -3 C 18.4 2 18 7 16.2 11 C 15 13.4 12.6 13 11 11 L 4 4 Z"}[style]
+        return C.map_path(d, lambda x, y: (s * x, y))
+
     def _head_xml(self, doc, pl, h):
         cx, cy = pl(h["cx"], h["cy"])
         s = h["s"] * pl.sc
@@ -350,7 +360,8 @@ class Figure:
         a = C.Actor(doc, cx=cx, cy=cy, s=s, kind="adult", skin=skin, hair=h["hair"] or self.hair, style=style,
                     beard=self.beard if h["beard"] is None else h["beard"],
                     shirt="blue", collar="none", gender=d, eyes=False, smile=False, tilt=tilt)
-        a.hide_hair = h["hide_hair"]
+        under_hat = getattr(h["hat"], "covers_hair", False) and style in ("short", "bob", "long")
+        a.hide_hair = h["hide_hair"] or under_hat
         # Boost dark-hair sheen when skin is medium-dark/dark (§15.2) without emitting a dummy torso rim
         is_dark = tn in ("fe", "ff")
         a.rim_light = False
@@ -363,7 +374,9 @@ class Figure:
         a.parts["torso"] = []
         a.parts["neck"] = []
         # Replace chin-wrapping core back_bob/back_long with clean chin-free full-body back-hair
-        if not h["hide_hair"] and style in ("bob", "long"):
+        if under_hat:
+            a.parts["back"] = [a.path(self._hair_under_hat(style, look), a.hair_fill(reach=32), head=True)]
+        elif not h["hide_hair"] and style in ("bob", "long"):
             hf = a.hair_fill(reach=36 if style == "long" else 32)
             a.parts["back"] = [a.path(self._fullbody_back_hair(style, look), hf, head=True)]
         # Spec 15.2: soft #A9B4FF rim light on dark-skin heads/hair, clipped to safe rect (5..123)
@@ -381,7 +394,7 @@ class Figure:
                 guard = doc.clip(f"clip-rimguard-{a.u}", '<rect x="5" y="5" width="118" height="118" />')
                 a.parts["back"].insert(0, f'<g clip-path="{guard}"><g id="rim-{a.u}" opacity="0.76" filter="{doc.blur(1.0)}">' + "".join(rim_shapes) + "</g></g>")
             # Also brighten hair sheen for dark hair on dark skin (§15.2)
-            if not h["hide_hair"] and style not in ("bald", "none"):
+            if not a.hide_hair and style not in ("bald", "none"):
                 hk = C.HAIR[a.hair]
                 op = min(0.85, hk["sheenOpacity"] + 0.30)
                 a.parts["hair"].append(
@@ -398,7 +411,9 @@ def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
     ink = C.PLUM
     eg = d.linear("eye-simple", 0.5, 0, 0.5, 1, [(0, C.INK["eyeSimpleTop"]), (100, C.INK["eyeSimpleBottom"])], user=False)
     out = []
-    if eyes == "closed":
+    if eyes == "hidden":
+        pass
+    elif eyes == "closed":
         sw = 1.9 * a.s
         out.append("".join(f'<path d="{a.h(f"M {sg * ex + sh - 2.8} {ey + 0.8} Q {sg * ex + sh} {ey - 2.6} {sg * ex + sh + 2.8} {ey + 0.8}")}" fill="none" stroke="{ink}" stroke-width="{f(sw)}" stroke-linecap="round" />' for sg in (-1, 1)))
     elif eyes == "down":

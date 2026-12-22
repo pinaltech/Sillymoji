@@ -2,16 +2,16 @@
 (U+1FA00-1FA53) and the I Ching 64 Hexagrams (U+4DC0-4DFF).  Everything is generated parametrically."""
 import math, unicodedata
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, chess_piece, rr_d
+from waves.wave1_games import INK, chess_kit, chess_piece, plinth, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol, crown_d  # noqa: F401
 from objlib import *  # noqa: F401,F403
 from reg import sym
-from symlib import mm
+from symlib import IDENT, mm
 from data import wave5_table as T
 
 # ------------------------------------------------------------------------------ dominoes
 PIPXY = {0: [], 1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
-         5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}
+         5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (0, -1), (1, -1), (-1, 1), (0, 1), (1, 1)]}
 
 
 def domino(g, a, b, vertical, back=False):
@@ -26,9 +26,7 @@ def domino(g, a, b, vertical, back=False):
         for side, n in ((-1, a), (1, b)):
             cx = 64 + side * 29
             for dx, dy in PIPXY[n]:
-                x, y = cx + dx * 15 * (0.85 if n == 6 else 1.0), 64 + dy * 16
-                if n == 6 and dx:
-                    x = cx + dx * 13
+                x, y = cx + dx * (16.5 if n == 6 else 15), 64 + dy * 16
                 P(g, circ(x, y, 6.6), "plum", sh=False, bbox=(x - 7, y - 7, x + 7, y + 7), gloss=True)
         P(g, circ(64, 64, 3.4), "gold", sh=False, bbox=(60, 60, 68, 68), gloss=True)
     g.xf = None
@@ -69,45 +67,43 @@ def parse(cp):
 
 
 def fairy(g, col, piece, ang):
-    ramp = {True: "chessw", False: "chessb", "n": "chessn"}[col]
-    scale = 1.0
-    if ang % 90:
-        scale = 0.72
-    elif ang in (90, 270):
-        scale = 0.9
-    g.xf = mm(R(ang, 64, 64), S(scale, scale, 64, 64)) if ang else None
-    hem = col is True
-    if piece == "equihopper":
-        P(g, rr(26, 100, 76, 16, 8), ramp, hem=hem, bbox=(26, 100, 102, 116), gloss=True)
-        P(g, ell(64, 100, 34, 6), ramp, sh=False, hem=hem, bbox=(30, 94, 98, 106), gloss=False)
-        P(g, "M 44 100 C 44 78 54 62 64 54 C 74 62 84 78 84 100 Z", ramp, hem=hem, bbox=(44, 54, 84, 100), gloss=True)
-        P(g, ell(64, 46, 30, 12), ramp, hem=hem, bbox=(34, 34, 94, 58), gloss=True)
-        ink = INKC if col is True else ("#C9B8E8" if col is False else "#E6FFF8")
-        I(g, "M 44 24 Q 64 8 84 24", ink, w=4)
-        I(g, "M 40 22 L 46 30 L 52 20 M 88 22 L 82 30 L 76 20", ink, w=3.2)
-        I(g, "M 40 46 H 88", ink, w=3, op=0.6)
-    elif "-" in piece:
-        base, extra = piece.split("-")
-        g.xf = mm(g.xf or (1, 0, 0, 1, 0, 0), S(0.82, 0.82, 64, 106))
-        chess_piece(g, "knight", col)
-        g.xf = mm(R(ang, 64, 64), S(scale, scale, 64, 64)) if ang else None
-        hemw = hem
+    turn = R(ang, 64, 64) if ang else (1, 0, 0, 1, 0, 0)
+    if piece == "equihopper":       # chart geometry: a bow tie with end plates, an hourglass once rotated
+        g.xf = turn
+        part, rim, ink = chess_kit(g, col)
+        for m in (IDENT, S(-1, 1, 64, 64)):
+            part(Shape().fill(rpoly([(20, 28), (64, 58), (64, 70), (20, 100)], 4)).tf(m), (20, 28, 64, 100) if m is IDENT else (64, 28, 108, 100))
+            part(Shape().fill(rr(10, 20, 13, 88, 6)).tf(m), (10, 20, 23, 108) if m is IDENT else (105, 20, 118, 108))
+        part(rr(55, 46, 18, 36, 7), (55, 46, 73, 82))
+        rim()
+    elif "-" in piece:              # compound knights as in the chart: a queen's coronet behind the head, or a rook or bishop foot
+        extra = piece.split("-")[1]
+        part, rim, ink = chess_kit(g, col)
         if extra == "queen":
-            P(g, "M 44 24 L 48 8 L 56 16 L 64 4 L 72 16 L 80 8 L 84 24 Z", ramp, hem=hemw, bbox=(44, 4, 84, 24), gloss=True, r=1.5)
+            s = Shape()
+            for a in (-160, -125, -90, -55, -20):
+                s = s + Shape().fill(rpoly([(74, 53), (106, 58.5), (106, 61.5), (74, 67)], 1.2)).tf(R(a, 60, 60))
+            part(s, (10, 10, 110, 60), gloss=False)
+            for a in (-160, -125, -90, -55, -20):
+                x, y = 60 + 48 * math.cos(math.radians(a)), 60 + 48 * math.sin(math.radians(a))
+                part(circ(x, y, 6), (x - 6, y - 6, x + 6, y + 6), sh=False)
         elif extra == "rook":
-            P(g, "M 44 24 V 6 H 52 V 12 H 60 V 6 H 68 V 12 H 76 V 6 H 84 V 24 Z", ramp, hem=hemw, bbox=(44, 6, 84, 24), gloss=True, r=1)
+            part("M 26 100 H 102 V 118 H 86 V 110 H 74 V 118 H 54 V 110 H 42 V 118 H 26 Z", (26, 100, 102, 118), r=2)
+            part(rr(32, 92, 64, 10, 4), (32, 92, 96, 102))
         else:
-            P(g, ell(64, 15, 11, 14), ramp, hem=hemw, bbox=(53, 1, 75, 29), gloss=True)
+            part(Shape().stroke("M 20 112 C 40 116 58 112 64 98 C 70 112 88 116 108 112", 10), (14, 98, 114, 118))
+            part(rr(36, 92, 56, 10, 5), (36, 92, 92, 102))
+        rim()
+        g.xf = S(0.86, 0.86, 64, 116) if extra == "queen" else mm((1, 0, 0, 1, 0, -7), S(0.88, 0.88, 64, 100))
+        chess_piece(g, "knight", col, base=extra == "queen")
     else:
+        g.xf = mm(turn, S(0.88, 0.88, 64, 64)) if ang % 90 else turn
         chess_piece(g, piece, col)
     g.xf = None
 
 
 for _cp in range(0x1FA00, 0x1FA54):
     _col, _pc, _ang, _nm = parse(_cp)
-    if "-" in _pc and _pc != "equihopper":
-        # knight-<x>: the knight is scaled inside fairy(); handled by its own xf
-        pass
     sym(f"{_cp:x}", f"{_nm}: a lineless {_col if isinstance(_col, str) else ('ivory' if _col else 'plum-black')} fairy chess piece{(' turned or rotated ' + str(_ang) + ' degrees') if _ang else ''}, satin shaded")(
         lambda g, c=_col, p=_pc, a=_ang: fairy(g, c, p, a))
 
@@ -119,7 +115,7 @@ for _i, _p in enumerate(KW):
     bits = TRI[_p[1]] + TRI[_p[0]]          # lower trigram first (bottom -> top), then upper
 
     def _hx(g, bits=bits):
-        P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
+        P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), crown=0.45)
         for i, yang in enumerate(bits):
             y = 96 - i * 15.5
             if yang:

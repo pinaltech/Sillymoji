@@ -7,7 +7,6 @@
     <radialGradient id="s1ce61-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
     <radialGradient id="s1ce61-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1ce61-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.45" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
-    <filter id="s1ce61-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s1ce61-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 25 27 C 25 25.88 25.88 25 27 25 L 59 25 C 60.12 25 61 25.88 61 27 L 61 45 C 61 46.12 60.12 47 59 47 L 27 47 C 25.88 47 25 46.12 25 45 Z" fill="#FFFFFF" /><path d="M 25 83 C 25 81.88 25.88 81 27 81 L 59 81 C 60.12 81 61 81.88 61 83 L 61 101 C 61 102.12 60.12 103 59 103 L 27 103 C 25.88 103 25 102.12 25 101 Z" fill="#FFFFFF" /></mask>
     <radialGradient id="s1ce61-p1-base" gradientUnits="userSpaceOnUse" cx="59.8" cy="50.56" r="62.16" fx="47.2" fy="32.08"><stop offset="0%" stop-color="#F0FF9C" /><stop offset="26%" stop-color="#B6EB3F" /><stop offset="58%" stop-color="#84D445" /><stop offset="86%" stop-color="#5CC24A" /><stop offset="100%" stop-color="#2B9557" /></radialGradient>
     <radialGradient id="s1ce61-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
@@ -15,9 +14,9 @@
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1ce61-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ce61-blur-11)" /></g>
+    <g clip-path="url(#s1ce61-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p0-crown)" /></g>
   </g>
   <g id="layer-p1">
-    <g mask="url(#s1ce61-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-crown)" /><ellipse cx="47.2" cy="38.8" rx="14.28" ry="5.82" transform="rotate(-24 47.2 38.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1ce61-blur-11)" /></g>
+    <g mask="url(#s1ce61-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1ce61-p1-crown)" /></g>
   </g>
 </svg>

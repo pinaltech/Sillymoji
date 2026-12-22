@@ -134,7 +134,7 @@
 
   <g id="actor-a1">
     <path d="M 26.68 106.13 L 26.68 99.93 C 26.68 89.41 41.61 64.85 64 64.85 C 86.39 64.85 101.32 89.41 101.32 99.93 L 101.32 106.13 Q 101.32 118 89.45 118 Q 64 119.81 38.55 118 Q 26.68 118 26.68 106.13 Z" fill="url(#s1fac3-shirt-a1)" />
-    <ellipse cx="64" cy="66.77" rx="9.95" ry="5.88" fill="#2D32A6" fill-opacity="0.34" />
+    <g clip-path="url(#s1fac3-clip-torso-a1)"><ellipse cx="64" cy="66.77" rx="9.95" ry="5.88" fill="#2D32A6" fill-opacity="0.34" /></g>
     <ellipse cx="64" cy="64.74" rx="7.46" ry="4.98" fill="url(#s1fac3-neck-a1)" />
     <g clip-path="url(#s1fac3-clip-torso-a1)"><ellipse cx="64" cy="98.77" rx="28.72" ry="26.01" fill="url(#s1fac3-belly-a1)" /></g>
     <g clip-path="url(#s1fac3-clip-torso-a1)"><ellipse cx="56.65" cy="84.07" rx="12.44" ry="7.92" fill="#FFFFFF" fill-opacity="0.22" /></g>

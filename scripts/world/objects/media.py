@@ -128,14 +128,15 @@ def _(g):
 @sym("1f39b", "control knobs: a dark panel with three round steel knobs with pointer lines at different angles and small indicator dots above them")
 def _(g):
     P(g, rr(8, 24, 112, 80, 14), "slate", gloss=True)
-    for i, (x, a) in enumerate(((32, -130), (64, -60), (96, -20))):
+    for i, (x, a) in enumerate(((30, -130), (64, -60), (98, -20))):
         for k in range(5):
-            ang = math.radians(-215 + k * 50)
-            I(g, Shape().disc(x + 24 * math.cos(ang), 64 + 24 * math.sin(ang), 1.9), "#FFE03D" if k <= i + 1 else "#9CA8FF", op=0.9)
-        P(g, circ(x, 64, 17), "steel", sh=True, bbox=(x - 17, 47, x + 17, 81), gloss=True)
-        P(g, circ(x, 64, 11), "pearl", sh=False)
+            ang = math.radians(-135 + k * 22.5)
+            I(g, Shape().disc(x + 20.5 * math.cos(ang), 67 + 20.5 * math.sin(ang), 1.9), "#FFE03D" if k <= i + 1 else "#9CA8FF", op=0.9)
+        P(g, circ(x, 67, 14.5), "steel", sh=True, bbox=(x - 14.5, 52.5, x + 14.5, 81.5), gloss=True)
+        P(g, circ(x, 67, 9.5), "pearl", sh=False)
         ang = math.radians(a)
-        I(g, f"M {x} 64 L {f(x + 13 * math.cos(ang))} {f(64 + 13 * math.sin(ang))}", "#E53650", w=3.2)
+        I(g, f"M {x} 67 L {f(x + 11 * math.cos(ang))} {f(67 + 11 * math.sin(ang))}", "#E53650", w=3.2)
+        I(g, f"M {x - 7} 91 H {x + 7}", "#9CA8FF", w=2.4, op=0.5)
 
 
 @sym("1f3a4", "microphone: a steel mesh ball head with a clipped crosshatch grid on a slate handle with a red grip ring, tilted up to the left")
@@ -266,12 +267,17 @@ def _(g):
 @sym("1f3bb", "violin: a glossy orange-brown violin body with a waist, two f-holes, a dark fingerboard and scroll, and a wooden bow laid diagonally across it")
 def _(g):
     g.xf = R(30, 64, 64)
-    P(g, "M 64 56 C 44 52 40 70 50 80 C 36 86 36 118 64 120 C 92 118 92 86 78 80 C 88 70 84 52 64 56 Z", "orange", bbox=(36, 52, 92, 120), gloss=True, crown=0.7)
-    P(g, rr(60, 12, 9, 50, 3), "plum", sh=True)
-    P(g, circ(64.5, 10, 7), "orange", sh=False)
-    I(g, "M 54 84 C 52 92 54 100 58 106 M 74 84 C 76 92 74 100 70 106", "#54222D", w=2.6)
-    P(g, rr(52, 106, 24, 5, 2), "plum", sh=False, flat=True)
-    I(g, "M 62 22 V 106 M 66 22 V 106", "#E6EAF8", w=0.9, op=0.7)
+    for y in (13, 20):
+        L(g, f"M 55 {y} H 73", 3.6, "brown", sh=False, flat=True)
+    P(g, Shape().disc(64, 9, 6).fill(rr(60, 8, 8, 22, 3)), "brown", sh=True, bbox=(56, 2, 72, 30))
+    body = ("M 64 50 C 78 47 88 54 88 64 C 88 71 83 73 80 75 C 76 79 76 85 81 89 C 90 92 93 98 93 104 C 93 116 79 121 64 121 "
+            "C 49 121 35 116 35 104 C 35 98 38 92 47 89 C 52 85 52 79 48 75 C 45 73 40 71 40 64 C 40 54 50 47 64 50 Z")
+    P(g, body, "orange", bbox=(35, 48, 93, 121), gloss=True, crown=0.7)
+    I(g, "M 50 91 C 45 95 53 100 48 106 M 78 91 C 83 95 75 100 80 106", "#54222D", w=2.6)
+    P(g, poly_d([(60.5, 24), (67.5, 24), (69.5, 76), (58.5, 76)]), "plum", sh=True, flat=True)
+    P(g, rpoly([(58.5, 97), (69.5, 97), (67, 116), (61, 116)], 2), "plum", sh=False, flat=True)
+    P(g, rr(55, 91, 18, 4, 1.5), "sand", sh=False, flat=True)
+    I(g, "M 62.2 24 L 61.4 98 M 65.8 24 L 66.6 98", "#E6EAF8", w=1, op=0.8)
     g.xf = None
     L(g, "M 14 102 L 116 54", 4, "wood", sh=True)
     I(g, "M 18 100 L 112 56", "#E6EAF8", w=1.6, op=0.9)

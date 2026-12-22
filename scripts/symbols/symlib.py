@@ -339,7 +339,8 @@ class G:
         return self.i(name)
 
     def blur(self, sd):
-        key = "blur-" + str(sd).replace(".", "")
+        # 11 and 1.1 must not share an id
+        key = "blur-" + (f"{sd}0" if isinstance(sd, int) and sd >= 10 else str(sd).replace(".", ""))
         return self.once(key, f'<filter id="{self.i(key)}" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="{sd}" /></filter>')
 
     def guard(self):
@@ -449,11 +450,11 @@ def dark_rim(g, shape, op=0.55, k=(3.0, 3.4), color="#B3BCFF", name="drim"):
     g.layer(name, f'<g mask="url(#{mid})" opacity="{op}">{shape.render(color)}</g>')
 
 
-def tile(g, ramp, x=15, y=15, w=98, h=98, rx=22, name="tile", hem=False):
+def tile(g, ramp, x=15, y=15, w=98, h=98, rx=22, name="tile", hem=False, gloss=True):
     """The shared satin badge: bevel glow top, deepened lower lip."""
     rp = RAMPS[ramp] if isinstance(ramp, str) else ramp
     sh = shape_rrect(x, y, w, h, rx)
-    lit(g, name, sh, ramp, bbox=(x, y, x + w, y + h), shadow_op=0.26, shadow_off=(1.0, 2.0), hem=hem)
+    lit(g, name, sh, ramp, bbox=(x, y, x + w, y + h), shadow_op=0.26, shadow_off=(1.0, 2.0), hem=hem, gloss=gloss)
     cid = g.i(f"{name}-clip")
     g.defs.append(f'<clipPath id="{cid}"><path d="{rrect_d(x, y, w, h, rx)}" /></clipPath>')
     top, low = g.i(f"{name}-bevel"), g.i(f"{name}-lip")

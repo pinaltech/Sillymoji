@@ -460,10 +460,13 @@ def drop_path(T, d, L, r):
     C = (T[0] + d[0] * (L - r), T[1] + d[1] * (L - r))
     pl_ = (C[0] + n[0] * r, C[1] + n[1] * r)
     pr = (C[0] - n[0] * r, C[1] - n[1] * r)
-    k = (L - r) * 0.62
-    c1 = (T[0] + d[0] * k + n[0] * r * 0.42, T[1] + d[1] * k + n[1] * r * 0.42)
-    c2 = (T[0] + d[0] * k - n[0] * r * 0.42, T[1] + d[1] * k - n[1] * r * 0.42)
-    return (f"M {pt(T)} Q {pt(c1)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} Q {pt(c2)} {pt(T)} Z"), C
+    # the handles at the bulb run parallel to d, so the sides meet the arc tangentially (a free quadratic leaves a shoulder)
+    k, h = (L - r) * 0.42, (L - r) * 0.5
+    c1 = (T[0] + d[0] * k + n[0] * r * 0.16, T[1] + d[1] * k + n[1] * r * 0.16)
+    c2 = (T[0] + d[0] * k - n[0] * r * 0.16, T[1] + d[1] * k - n[1] * r * 0.16)
+    hl = (pl_[0] - d[0] * h, pl_[1] - d[1] * h)
+    hr = (pr[0] - d[0] * h, pr[1] - d[1] * h)
+    return (f"M {pt(T)} C {pt(c1)} {pt(hl)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} C {pt(hr)} {pt(c2)} {pt(T)} Z"), C
 
 
 def liquid(doc, paths, glints=(), tint="water"):
@@ -671,16 +674,16 @@ def open_hand(doc, pl, thumb=True, tips=(22, 27, 26, 21), fw=9.4, fan=1.0):
 
 
 def cloud_puffs(doc, puffs, shadow_clip=None):
-    """White-object-ramp cloud: scalloped union silhouette with a periwinkle hem, then softly lit puffs."""
-    gid = doc.rad("cloud-puff", 'cx="36%" cy="28%" r="86%"',
-                  [(0, "#FFFFFF"), (46, "#FAF9FF"), (76, "#EEF0F9"), (100, "#D3D9EE")])
+    """White-object-ramp cloud: one gradient across the scalloped union, inside a periwinkle hem."""
+    x0, x1 = min(x - r for x, y, r in puffs), max(x + r for x, y, r in puffs)
+    y0, y1 = min(y - r for x, y, r in puffs), max(y + r for x, y, r in puffs)
+    gid = doc.rad("cloud-puff", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + (x1 - x0) * 0.45)}" cy="{f(y0 + (y1 - y0) * 0.3)}" r="{f(max(x1 - x0, y1 - y0) * 0.72)}"',
+                  [(0, "#FFFFFF"), (46, "#FAF9FF"), (76, "#E9EBF6"), (100, "#C5CCE6")])
     sh = doc.filt("blur-shadow")
     body = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in puffs)
-    hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.4)}" />' for x, y, r in puffs)
-    out = [f'<g fill="#7E88B5" fill-opacity="0.26" filter="{sh}" transform="translate(0.8 2)">{body}</g>',
-           f'<g fill="#C5CCE6">{hem}</g>']
-    out += [f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{gid}" />' for x, y, r in puffs]
-    return "\n    ".join(out)
+    hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.2)}" />' for x, y, r in puffs)
+    return "\n    ".join([f'<g fill="#7E88B5" fill-opacity="0.26" filter="{sh}" transform="translate(0.8 2)">{body}</g>',
+                          f'<g fill="#C5CCE6">{hem}</g>', f'<g fill="{gid}">{body}</g>'])
 
 
 # ---------------------------------------------------------------- v1.2 anatomical smiley hands (§14.2, §15.3)

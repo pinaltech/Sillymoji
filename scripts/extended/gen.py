@@ -27,6 +27,9 @@ WAVES = [
     "waves.wave11_legacy_drawn",
     "waves.wave12_leibniz",
     "waves.wave13_tiles_phaistos",
+    "waves.wave14_hands",
+    "waves.wave15_flowers",
+    "waves.wave16_objects",
 ]
 for _w in WAVES:
     importlib.import_module(_w)

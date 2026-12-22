@@ -296,10 +296,13 @@ def drop_path(T, d, L, r):
     C = (T[0] + d[0] * (L - r), T[1] + d[1] * (L - r))
     pl_ = (C[0] + n[0] * r, C[1] + n[1] * r)
     pr = (C[0] - n[0] * r, C[1] - n[1] * r)
-    k = (L - r) * 0.62
-    c1 = (T[0] + d[0] * k + n[0] * r * 0.42, T[1] + d[1] * k + n[1] * r * 0.42)
-    c2 = (T[0] + d[0] * k - n[0] * r * 0.42, T[1] + d[1] * k - n[1] * r * 0.42)
-    return (f"M {pt(T)} Q {pt(c1)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} Q {pt(c2)} {pt(T)} Z"), C
+    # the handles at the bulb run parallel to d, so the sides meet the arc tangentially (a free quadratic leaves a shoulder)
+    k, h = (L - r) * 0.42, (L - r) * 0.5
+    c1 = (T[0] + d[0] * k + n[0] * r * 0.16, T[1] + d[1] * k + n[1] * r * 0.16)
+    c2 = (T[0] + d[0] * k - n[0] * r * 0.16, T[1] + d[1] * k - n[1] * r * 0.16)
+    hl = (pl_[0] - d[0] * h, pl_[1] - d[1] * h)
+    hr = (pr[0] - d[0] * h, pr[1] - d[1] * h)
+    return (f"M {pt(T)} C {pt(c1)} {pt(hl)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} C {pt(hr)} {pt(c2)} {pt(T)} Z"), C
 
 
 def liquid_defs(doc):

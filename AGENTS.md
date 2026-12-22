@@ -30,17 +30,17 @@ sillymoji/
 ├── src/
 │   ├── regular/              # strict Unicode 18.0 RGI catalog (3,972 SVGs across 01..10)
 │   ├── preview/              # unreleased RGI candidates (Emoji 19.0; 5 SVGs)
-│   ├── extended/             # opt-in non-RGI Unicode emojis & subdivision flags (6,516 SVGs)
+│   ├── extended/             # opt-in non-RGI Unicode emojis & subdivision flags (6,504 SVGs)
 │   └── extended-preview/     # unreleased/draft extended-set candidates
 ├── scripts/
 │   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
 │   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine)
-│   ├── font/                 # setup.sh, prep_colr.py, uvs.py, parity.py, requirements.txt
-│   ├── smileys/              # gen.py, gen_lane_A/B.py, gen_1f923.py, lib_lane_A/B.py
+│   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, fast_*.py, uvs.py, parity.py, requirements.txt
+│   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, lib_lane_A/B.py
 │   ├── people/               # gen.py, core.py, hands.py, lane A/B builders
 │   ├── world/                # gen.py, objlib.py, reg.py, fit.json, activities/, animals/, food/, objects/, travel/
 │   ├── symbols/              # gen.py, symlib.py, pics.py, reg.py, groups/
-│   ├── flags/                # gen.py, flaglib.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, ref/
+│   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, ref/
 │   ├── preview/              # gen.py, glyphs.py, worklist.txt, fit.json
 │   └── extended/             # gen.py, extract.py, fit.json, worklist*.txt, waves/, data/
 ├── dist/                     # gitignored build outputs (fonts/, web/, qa/)
@@ -70,7 +70,7 @@ Generators are the source of truth; SVGs are deterministic build outputs. Always
 | `bun run build:subdivisions` | Regenerate `src/extended/10-flags/` subdivision tag flags (`scripts/flags/gen.py --lane subdiv`) |
 | `bun run fetch:subdivisions` | Fetch & trace Wikimedia Commons flags (needs `SILLYMOJI_CONTACT=...` and `.venv`) |
 | `bun run setup:fonts` | Create `.venv` with `nanoemoji`, `picosvg`, `skia-pathops`, `fonttools`, `resvg-cli`, `ninja` |
-| `bun run build:fonts [targets]` | Build `web`, `colrv1`, `extended`, `sbix`, `cbdt` into `dist/`; add `--with-preview` to include preview sets |
+| `bun run build:fonts [targets]` | Build `web`, `colrv1`, `extended`, `sbix`, `cbdt` into `dist/`; add `--with-preview` to include preview sets; unchanged glyphs come from `.build/cache`, `--clean` rebuilds from scratch |
 | `bun run qa:parity` | Gate 7: CIE76 ΔE comparison between `dist/fonts/Sillymoji-COLRv1.ttf` and master SVGs |
 | `bun run build:showcase` | Regenerate `assets/brand/icon.png` and `assets/showcase-{light,dark}.png` |
 
@@ -126,7 +126,7 @@ bun run inspect <touched.svg>  # visual check on light/dark at 128/48/24/16px
 - Treat `[WARN]` lines from lint (rubric rules) as review items: fix them or say why the glyph is an exception.
 - For a pass over a whole group, follow the audit-first process in `docs/QUALITY_RUBRIC.md`: list failures, get approval, then fix shared helpers before single glyphs.
 - When changing shared hand/body helpers (`scripts/people/hands.py`, `core.py`, `rig_lane_B.py`), regenerate the whole affected group and spot-check `1f3ff` on `#1E1F22` (§15.5 F).
-- When changing `scripts/font/prep_colr.py` or `scripts/tools/build-fonts.ts`, run `bun run build:fonts colrv1` and `bun run qa:parity`.
+- When changing `scripts/font/*.py` or `scripts/tools/build-fonts.ts`, run `bun run build:fonts colrv1` and `bun run qa:parity`.
 
 ## Don't
 

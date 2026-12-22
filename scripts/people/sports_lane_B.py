@@ -77,6 +77,7 @@ def beanie(ramp="red", pom=True, goggles=False):
                 gc = a.hp(sg * 6.8 - 1.6, -2.5)
                 o.append(f'<ellipse cx="{f(gc[0])}" cy="{f(gc[1])}" rx="{f(rx * 0.42)}" ry="{f(ry * 0.28)}"{rot} fill="#FFFFFF" fill-opacity="0.82" />')
         return "".join(o)
+    fn.covers_hair = True
     return fn
 
 
@@ -88,6 +89,7 @@ def helmet(ramp="red", visor=False):
         o = solid(a.doc, "helmet", a.h(d), (c[0] - R, c[1] - R, c[0] + R, c[1] + R), ramp, shadow=False)
         o.append(f'<path d="{a.h("M -10 -22 C -4 -26 4 -26 9 -23")}" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="{f(1.8*a.s)}" stroke-linecap="round" />')
         return "".join(o)
+    fn.covers_hair = True
     return fn
 
 
@@ -101,8 +103,13 @@ def ball_prop(tag, c, r, ramp, lines="#3B1A2E", kind="basket"):
         ln = [f'<path d="M {f(C_[0]-R)} {f(C_[1])} L {f(C_[0]+R)} {f(C_[1])}" />', f'<path d="M {f(C_[0])} {f(C_[1]-R)} L {f(C_[0])} {f(C_[1]+R)}" />',
               f'<path d="M {f(C_[0]-R*0.62)} {f(C_[1]-R*0.8)} Q {f(C_[0]-R*0.2)} {f(C_[1])} {f(C_[0]-R*0.62)} {f(C_[1]+R*0.8)}" />',
               f'<path d="M {f(C_[0]+R*0.62)} {f(C_[1]-R*0.8)} Q {f(C_[0]+R*0.2)} {f(C_[1])} {f(C_[0]+R*0.62)} {f(C_[1]+R*0.8)}" />']
-        if kind == "plain":
-            ln = ln[:3]
+        at = lambda x, y: f"{f(C_[0] + R * x)} {f(C_[1] + R * y)}"
+        if kind == "polo":
+            ln = [f'<path d="M {at(-1, y0)} Q {at(-0.1, y1)} {at(1, y0 - 0.45)}" />' for y0, y1 in ((-0.35, -0.75), (0.3, 0.05), (0.95, 0.8))]
+        elif kind == "hand":
+            # three panels meeting at an off-centre point, as on a stitched handball
+            ln = [f'<path d="M {at(-0.12, -0.1)} Q {at(*q)} {at(*e)}" />' for q, e in
+                  (((0.05, -0.6), (0.5, -1)), ((0.45, 0.2), (0.9, 0.7)), ((-0.5, 0.25), (-0.8, 0.8)))]
         o.append(f'<g clip-path="{cl}" fill="none" stroke="{lines}" stroke-opacity="0.8" stroke-width="{f(max(0.9, R*0.1))}" stroke-linecap="round">{"".join(ln)}</g>')
         return o
     return fn
@@ -174,19 +181,21 @@ def pose_snowboard(F):
 
 
 def golf_cap():
-    """Light-mode-safe white golf cap with crisp periwinkle shading and a green visor brim."""
+    """White golf cap for a left-facing head: a dome that fits the skull (its hem runs from the brow to behind the ear) and a
+    green visor that grows out of the front of the hem and stays above the eyes."""
     def fn(a, pl):
-        d = "M -18.2 -1 C -19.6 -17 -11 -30.5 0 -30.5 C 11 -30.5 19.6 -17 18.2 -1 C 12 -7 -12 -7 -18.2 -1 Z"
-        P = a.h(d)
-        c = a.hp(0, -15)
-        R = 20 * a.s
         cap_stops = [(0, "#FAF9FF"), (32, "#DCE2F6"), (72, "#A8B5E0"), (100, "#7C8BC2")]
-        o = solid(a.doc, "gcap", P, (c[0] - R, c[1] - R, c[0] + R, c[1] + R), None, stops=cap_stops, bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False)
-        # Forward-pointing green visor brim so the cap reads crisply on light and dark backgrounds
-        brim = a.h("M -24 -1 C -16 -6 0 -6 8 -2 C 0 1 -16 3 -24 -1 Z")
-        bc = a.hp(-8, -2)
-        o += solid(a.doc, "gbrim", brim, (bc[0] - 18 * a.s, bc[1] - 6 * a.s, bc[0] + 18 * a.s, bc[1] + 6 * a.s), "green", shadow=False, bounce=False)
+        box = lambda x0, y0, x1, y1: (*a.hp(x0, y0), *a.hp(x1, y1))
+        dome = a.h("M -18.2 -5.6 C -19.4 -19 -11 -28 0.4 -28 C 12.4 -28 20 -17.4 19 0.4 C 12 -4.4 -6 -8.2 -18.2 -5.6 Z")
+        visor = a.h("M 5 -6 C -2 -8.8 -11 -9.6 -18.4 -8.2 C -25.6 -7 -31.6 -4 -32 -1.6 C -32.2 0.2 -29.8 0.2 -27 -0.9 "
+                    "C -18.6 -3.9 -6 -3.5 5 -6 Z")
+        o = solid(a.doc, "gcap", dome, box(-19, -28, 20, 1), None, stops=cap_stops, bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False)
+        o.append(f'<path d="{a.h("M 0.4 -27.6 C 4.6 -21 6 -13 5 -6")}" fill="none" stroke="#7C8BC2" stroke-opacity="0.45" '
+                 f'stroke-width="{f(0.9 * a.s)}" stroke-linecap="round" />')
+        o.append(a.ell(0.4, -28, 2.6, 1.6, RAMPS["green"][1][1], head=True))
+        o += solid(a.doc, "gbrim", visor, box(-32, -9, 5, 0), "green", shadow=False, bounce=False)
         return "".join(o)
+    fn.covers_hair = True
     return fn
 
 
@@ -204,7 +213,7 @@ def pose_golf(F):
         return solid(doc, "gball", d, (c[0] - r, c[1] - r, c[0] + r, c[1] + r), None,
                      stops=[(0, "#FFFFFF"), (42, "#D8E0F6"), (82, "#9AA8D6"), (100, "#707FB5")], bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False, bounce=False)
     F.prop(gball, [(10, 116)])
-    side_body(F, (74, 76), -26, ((10, -6), (-14, 8)), ((-10, -26), (-14, -30)), hat=golf_cap(), hair_hide=True, tilt=-12)
+    side_body(F, (74, 76), -26, ((10, -6), (-14, 8)), ((-10, -26), (-14, -30)), hat=golf_cap(), tilt=-12)
 
 
 def pose_surf(F):
@@ -249,7 +258,7 @@ def pose_row(F):
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.6)))
     na, nap = arm_chain((neck[0] + 1, neck[1] + 7), -52, -112)
-    F.seg("shirt", na)
+    F.seg("shirt", *melt_limb(na))
     F.place_head(head[0], head[1], look=-1.0, tilt=4, mouth="grin")
     # Oar passes directly through the rower's hand nap[2] with a flared paddle blade dipping cleanly into the water (§15.6)
     hx, hy = nap[2]
@@ -277,7 +286,8 @@ def pose_row(F):
         out += solid(doc, "oarblade", cr_d(W, True, 0.55), (min(xs), min(ys), max(xs), max(ys)), "orange", shadow=False)
         return out
     F.prop(oar_prop, [handle_end, (bx + ux * 9.5, by + uy * 9.5)])
-    F.seg("skin", hand_part(nap[2]))
+    # a closed fist across the shaft (a plain chain: the limb pass would tuck a hand_part under the sleeve, behind the oar)
+    F.seg("skin", chain([(hx - nx * 3.0, hy - ny * 3.0, 4.8), (hx + nx * 3.4, hy + ny * 3.4, 5.0)], cast=True, sheen=False))
     F.prop(water_prop(100, "wat", 2, 126, 130, 0.88), [(2, 96), (126, 130)])
 
 
@@ -290,10 +300,10 @@ def pose_swim(F):
     F.seg("shirt", as_body(chain([(48, 78, 11.5), (62, 79, 10.8), (74, 80, 10.0)], cast=True, sheen=False)))
     F.seg("pants", chain([(76, 81, 8.6), (88, 83, 8.0)], cast=True, sheen=False))
     F.seg("skin", chain([(40, 70, 5.6), (48, 74, 6.0)], sheen=False))
-    F.place_head(37, 63, tilt=-10, look=-0.8, mouth="smile", hat=beanie("red", pom=False, goggles=True), hide_hair=True, s=0.75)
+    F.place_head(37, 63, tilt=-10, look=-0.8, mouth="smile", hat=beanie("red", pom=False, goggles=True), s=0.75)
     F.seg("skin", arm_b, arm_f)
     F.seg("skin", hand_part((82, 42), 4.4), hand_part((14, 74), 4.4))
-    F.prop(water_prop(81, "wat", 0, 128, 140, 0.86), [(0, 77), (128, 140)])
+    F.prop(water_prop(81, "wat", 0, 128, 113, 0.86), [(0, 77), (128, 113)])
 
 
 def pose_dribble(F):
@@ -468,10 +478,10 @@ def pose_waterpolo(F):
           neck_part(neck, (62, 40)),
           chain([(52, 62, 5.6), (36, 72, 5.1), (24, 78, 4.8)], cast=False, sheen=False),
           chain([(72, 62, 5.8), (86, 44, 5.3), (90, 26, 4.9)], cast=False, sheen=False),
-          as_body(chain([(62, 62, 13), (62, 76, 13), (62, 92, 12.4)], cast=False, sheen=False)))
-    F.place_head(62, 40, tilt=6, mouth="grin", look=-0.6, hat=beanie("blue", pom=False), hide_hair=True, s=0.76)
-    F.prop(ball_prop("wball", (90, 17), 8.8, "gold", kind="plain"), [(90, 6)])
-    F.prop(water_prop(80, "wat", 2, 126, 134, 0.86), [(2, 76), (126, 134)])
+          as_body(chain([(62, 62, 13), (62, 76, 13), (62, 90, 12.4)], cast=False, sheen=False)))
+    F.place_head(62, 40, tilt=6, mouth="grin", look=-0.6, hat=beanie("blue", pom=False), s=0.76)
+    F.prop(ball_prop("wball", (90, 17), 8.8, "gold", kind="polo"), [(90, 6)])
+    F.prop(water_prop(80, "wat", 2, 126, 113, 0.86), [(2, 76), (126, 113)])
 
 
 def pose_handball(F):
@@ -500,7 +510,7 @@ def pose_handball(F):
     F.seg("shirt", na)
     F.seg("skin", hand_part(nap[2]))
     bc = (nap[2][0] + 6, nap[2][1] - 8)
-    F.prop(ball_prop("hball", bc, 8.4, "orange", kind="plain"), [(bc[0] - 9, bc[1] - 9), (bc[0] + 9, bc[1] + 9)])
+    F.prop(ball_prop("hball", bc, 8.4, "red", kind="hand"), [(bc[0] - 9, bc[1] - 9), (bc[0] + 9, bc[1] + 9)])
     F.place_head(head[0], head[1], tilt=-8, look=-1.0, mouth="grin")
 
 
@@ -544,12 +554,12 @@ def pose_fence(F):
     F.seg("shirt", torso_chain(hip, neck))
     ar, ap = arm_chain((neck[0] - 2, neck[1] + 7), -76, -96)
     foil_stops = [(0, "#E9EBF6"), (30, "#9CAAD0"), (70, "#6674A3"), (100, "#424D78")]
-    F.prop(prop_capsule("sword", (ap[2][0] - 2, ap[2][1]), (6, ap[2][1] + 1), 1.9, None, stops=foil_stops, bounce_c="#8A98CC", shadow_c="#424D78", bounce=False, crown=False), [(6, ap[2][1])])
+    F.prop(prop_capsule("sword", (ap[2][0] - 2, ap[2][1]), (-14, ap[2][1] + 2), 1.25, None, stops=foil_stops, bounce_c="#8A98CC", shadow_c="#424D78", bounce=False, crown=False), [(-14, ap[2][1] + 2)])
     F.seg("shirt", ar)
     F.seg("skin", hand_part(ap[2], 4.6))
     # Steel-silver bell guard (distinct from yellow hand, never blending into it)
     def bell_guard(doc, pl):
-        c, r = pl(ap[2][0] - 4.8, ap[2][1] + 0.5), pl.r(4.9)
+        c, r = pl(ap[2][0] - 5.4, ap[2][1] + 0.5), pl.r(4.4)
         d = f"M {f(c[0] - r)} {f(c[1])} A {f(r)} {f(r)} 0 1 0 {f(c[0] + r)} {f(c[1])} A {f(r)} {f(r)} 0 1 0 {f(c[0] - r)} {f(c[1])} Z"
         return solid(doc, "guard", d, (c[0] - r, c[1] - r, c[0] + r, c[1] + r), None,
                      stops=foil_stops, bounce_c="#8A98CC", shadow_c="#424D78", shadow=False, bounce=False)
@@ -572,7 +582,7 @@ def horse_parts(F):
     F.mat("mane", ramp_pal("slate"))
     F.mat("hoof", ramp_pal("slate"))
     # Flowing horse tail streaming behind hindquarters
-    F.seg("mane", as_body(chain([(100, 62, 5.2), (114, 65, 5.6), (120, 78, 4.4), (114, 92, 2.8)], cast=True, sheen=False)))
+    F.seg("mane", as_body(chain(smooth([(100, 62, 5.0), (112, 62.5, 5.8), (119, 75, 5.2), (117, 92, 2.4)]), cast=True, sheen=False)))
     # Far galloping legs (hind-right extended back, front-right extended forward) + dark hooves
     F.seg("horse",
           chain([(88, 76, 6.8), (102, 92, 4.8), (114, 102, 3.8)], cast=True, sheen=False),

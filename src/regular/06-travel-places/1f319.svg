@@ -3,22 +3,22 @@
   <desc id="desc-1f319">Sillymoji crescent moon: crescent moon in glossy cream-gold</desc>
 
   <defs>
-    <clipPath id="s1f319-p0-mask"><path d="M 72 10 C 34 12 8 36 8 66 C 8 98 34 120 68 118 C 88 117 104 108 112 96 C 84 106 56 90 56 64 C 56 38 80 22 100 24 C 94 16 84 10 72 10 Z" /></clipPath>
-    <radialGradient id="s1f319-p0-base" gradientUnits="userSpaceOnUse" cx="54.8" cy="46.72" r="79.92" fx="39.2" fy="22.96"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FFF3C9" /><stop offset="58%" stop-color="#FADFA7" /><stop offset="86%" stop-color="#F5CE8C" /><stop offset="100%" stop-color="#D29860" /></radialGradient>
-    <radialGradient id="s1f319-p0-bounce" gradientUnits="userSpaceOnUse" cx="60" cy="121.24" r="49.68"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f319-p0-crown" gradientUnits="userSpaceOnUse" cx="43.36" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f319-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 105.16 89.25 C 92.34 111.15 65.15 119.98 41.91 109.79 C 18.67 99.59 6.75 73.6 14.2 49.33 C 21.64 25.07 46.08 10.23 71.04 14.82 C 56.89 20.37 46.97 33.29 45.26 48.39 C 43.55 63.5 50.34 78.3 62.9 86.87 C 75.45 95.44 91.72 96.35 105.16 89.25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1f319-p0-base" gradientUnits="userSpaceOnUse" cx="53" cy="46.72" r="79.92" fx="38" fy="22.96"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FFF3C9" /><stop offset="58%" stop-color="#FADFA7" /><stop offset="86%" stop-color="#F5CE8C" /><stop offset="100%" stop-color="#D29860" /></radialGradient>
+    <radialGradient id="s1f319-p0-bounce" gradientUnits="userSpaceOnUse" cx="58" cy="121.24" r="49.68"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f319-p0-crown" gradientUnits="userSpaceOnUse" cx="42" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f319-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-crown)" /></g>
+    <g mask="url(#s1f319-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f319-p0-crown)" /></g>
   </g>
   <g id="layer-i2">
     <path d="M 26 64 C 29.31 64 32 66.69 32 70 C 32 73.31 29.31 76 26 76 C 22.69 76 20 73.31 20 70 C 20 66.69 22.69 64 26 64 Z" fill="#C98A55" opacity="0.22" />
   </g>
   <g id="layer-i3">
-    <path d="M 36 91.5 C 38.49 91.5 40.5 93.51 40.5 96 C 40.5 98.49 38.49 100.5 36 100.5 C 33.51 100.5 31.5 98.49 31.5 96 C 31.5 93.51 33.51 91.5 36 91.5 Z" fill="#C98A55" opacity="0.22" />
+    <path d="M 38 90.5 C 40.49 90.5 42.5 92.51 42.5 95 C 42.5 97.49 40.49 99.5 38 99.5 C 35.51 99.5 33.5 97.49 33.5 95 C 33.5 92.51 35.51 90.5 38 90.5 Z" fill="#C98A55" opacity="0.22" />
   </g>
   <g id="layer-i4">
-    <path d="M 28 40 C 30.21 40 32 41.79 32 44 C 32 46.21 30.21 48 28 48 C 25.79 48 24 46.21 24 44 C 24 41.79 25.79 40 28 40 Z" fill="#C98A55" opacity="0.22" />
+    <path d="M 31 41 C 33.21 41 35 42.79 35 45 C 35 47.21 33.21 49 31 49 C 28.79 49 27 47.21 27 45 C 27 42.79 28.79 41 31 41 Z" fill="#C98A55" opacity="0.22" />
   </g>
 </svg>

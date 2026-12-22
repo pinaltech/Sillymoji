@@ -22,8 +22,9 @@ def _(g):
 
 def axe_shape(g):
     P(g, rr(60, 14, 10, 108, 4), "wood", sh=True)
-    P(g, "M 70 14 C 104 4 124 26 120 60 C 112 46 94 46 70 50 Z", "steel", bbox=(66, 4, 124, 60), gloss=True)
-    P(g, rr(56, 10, 20, 46, 4), "slate", sh=True, flat=True)
+    P(g, "M 64 18 H 78 C 90 18 100 13 106 6 Q 109 3 111 7 C 122 24 122 44 111 61 Q 109 65 106 62 C 100 53 90 47 78 46 H 64 Z", "steel", bbox=(64, 4, 120, 64), gloss=True)
+    I(g, "M 109 4 C 122 22 122 46 109 64 L 105 60.5 C 114 44 114 24 105 7.5 Z", "#FFFFFF", op=0.6)
+    P(g, rr(54, 12, 22, 40, 5), "slate", sh=True, flat=True)
 
 
 @sym("1fa93", "axe: a steel axe blade with a curved sharp edge on a dark head collar mounted on a long wooden handle, tilted diagonally")
@@ -33,10 +34,12 @@ def _(g):
     g.xf = None
 
 
-def pick_shape(g):
+def pick_shape(g, span=1.0):
     P(g, rr(58, 24, 12, 94, 5), "wood", sh=True)
     # Bold curved brushed-steel pickaxe blade with proportional central collar
     blade = "M 10 47 C 32 10 96 10 118 47 L 113 51 C 94 31 80 28.5 64 28.5 C 48 28.5 34 31 15 51 Z"
+    if span != 1.0:
+        blade = f"M {f(64 - 54 * span)} 47 C {f(64 - 32 * span)} 10 {f(64 + 32 * span)} 10 {f(64 + 54 * span)} 47 L {f(64 + 49 * span)} 51 C {f(64 + 30 * span)} 31 {f(64 + 16 * span)} 28.5 64 28.5 C {f(64 - 16 * span)} 28.5 {f(64 - 30 * span)} 31 {f(64 - 49 * span)} 51 Z"
     P(g, blade, STEEL_DARK, hem=True, bbox=(10, 10, 118, 51), gloss=True)
     P(g, rr(56, 17, 16, 12, 4), "slate", sh=True, flat=True)
 
@@ -50,17 +53,17 @@ def _(g):
 
 @sym("2692", "hammer and pick: a brushed-steel hammer and a bold steel pickaxe crossed cleanly in an X on wooden handles")
 def _(g):
-    g.xf = mm(T(-7, 6), mm(R(-38, 64, 68), S(0.75, 0.75, 64, 68)))
+    g.xf = mm(T(-9, 8), mm(R(-45, 64, 68), S(0.75, 0.75, 64, 68)))
     P(g, rr(57, 34, 14, 84, 5), "wood", sh=True)
-    P(g, "M 30 14 Q 30 8 38 8 H 88 Q 96 8 96 14 V 34 Q 96 40 88 40 H 38 Q 30 40 30 34 Z", STEEL_DARK, hem=True, bbox=(30, 8, 96, 40), gloss=True)
+    P(g, "M 34 8 H 80 Q 86 8 86 14 V 34 Q 86 40 80 40 H 34 Z", STEEL_DARK, hem=True, bbox=(30, 8, 86, 40), gloss=True)
     P(g, rr(26, 6, 15, 36, 4), "slate", sh=False, flat=True)
-    g.xf = mm(T(7, 6), mm(R(38, 64, 68), S(0.75, 0.75, 64, 68)))
-    pick_shape(g)
+    g.xf = mm(T(9, 8), mm(R(45, 64, 68), S(0.75, 0.75, 64, 68)))
+    pick_shape(g, 0.78)
     g.xf = None
 
 
 def wrench_shape(g):
-    P(g, rr(56, 30, 16, 86, 7), "steel", sh=True, bbox=(36, 6, 92, 122), gloss=True)
+    P(g, rr(56, 30, 16, 73, 5), "steel", sh=True, bbox=(36, 6, 92, 122), gloss=True)
     # one head: round boss with a square-ish mouth cut into the top, tapering into the shaft
     jaw = ("M 56 46 C 44 42 36 34 36 22 C 36 12 42 6 50 4 L 54 20 C 56 24 72 24 74 20 L 78 4 "
            "C 86 6 92 12 92 22 C 92 34 84 42 72 46 Z")
@@ -129,12 +132,14 @@ def _(g):
 @sym("1f3f9", "bow and arrow: a curved wooden bow with a crisp periwinkle string and an arrow with a steel head and red feathers, pointing up and to the right")
 def _(g):
     g.xf = R(-34, 64, 64)
-    L(g, "M 36 12 C 8 40 8 88 36 116", 8, "wood", sh=True, flat=False)
-    I(g, "M 36 12 L 24 63.5 L 36 116", "#8C99C9", w=2.6, op=0.95)
-    P(g, rr(22, 61, 96, 5, 2.5), "sand", sh=True)
-    P(g, rpoly([(124, 63.5), (108, 54), (108, 73)], 2), STEEL_DARK, hem=True, sh=True)
-    for dx in (0, 9):
-        P(g, poly_d([(20 + dx, 63.5), (30 + dx, 52), (34 + dx, 52), (28 + dx, 63.5), (34 + dx, 75), (30 + dx, 75)]), "red", sh=False, flat=True)
+    # drawn bow: the limbs bulge toward the arrowhead and the string is pulled back to the nock
+    I(g, "M 46 12 L 20 64 L 46 116", "#8C99C9", w=2.6, op=0.95)
+    L(g, "M 46 12 C 88 34 88 94 46 116", 8, "wood", sh=True, flat=False)
+    P(g, rr(72, 51, 11, 26, 4), "brown", sh=True)
+    P(g, rr(20, 61.5, 92, 5, 2.5), "sand", sh=True)
+    P(g, rpoly([(124, 64), (106, 54), (106, 74)], 2), STEEL_DARK, hem=True, sh=True)
+    for dx in (4, 14):
+        P(g, poly_d([(20 + dx, 64), (12 + dx, 53), (18 + dx, 53), (28 + dx, 64), (18 + dx, 75), (12 + dx, 75)]), "red", sh=False, flat=True)
     g.xf = None
 
 
@@ -151,8 +156,9 @@ def _(g):
 @sym("1fa9a", "carpentry saw: a steel tapered blade with a row of sharp teeth along the lower edge and a red handle with a finger hole, tilted diagonally")
 def _(g):
     g.xf = R(-24, 64, 64)
-    P(g, f"M 22 52 L 120 38 V 74 L 120 92 {''.join(f' L {x} 82 L {x - 5} 92' for x in range(110, 22, -10))} L 22 82 Z", "steel", sh=True, bbox=(22, 38, 120, 92), gloss=True)
-    P(g, Shape().fill(rr(4, 34, 34, 56, 12) + " " + rr(12, 48, 18, 20, 8), eo=True), "red", sh=True, bbox=(4, 34, 38, 90), gloss=True)
+    teeth = "".join(f" L {x - 5} 82 L {x - 10} 91" for x in range(118, 48, -10))
+    P(g, f"M 32 50 L 115 38 Q 118 38 118 41 V 91{teeth} L 43 82 H 32 Z", "steel", sh=True, bbox=(32, 38, 118, 91), gloss=True)
+    P(g, Shape().fill(rr(4, 34, 34, 56, 12) + " " + rr(12, 48, 17, 26, 8), eo=True), "red", sh=True, bbox=(4, 34, 38, 90), gloss=True)
     g.xf = None
 
 
@@ -177,8 +183,8 @@ def _(g):
         I(g, f"M 68 {y} L 88 {y + 3}", "#5C678F", w=1.8, op=0.8)
     P(g, hexd(78, 56, 24), "steel", sh=True, bbox=(54, 32, 102, 80), gloss=True)
     g.xf = None
-    P(g, Shape().fill(hexd(44, 44, 32) + " " + circle_d(44, 44, 13), eo=True), "steel", sh=True, bbox=(12, 12, 76, 76), gloss=True)
-    I(g, Shape().ring(44, 44, 13.5, 2), "#5C678F", op=0.6)
+    P(g, Shape().fill(hexd(37, 40, 30) + " " + circle_d(37, 40, 12.5), eo=True), "steel", sh=True, bbox=(7, 10, 67, 70), gloss=True)
+    I(g, Shape().ring(37, 40, 13, 2), "#5C678F", op=0.6)
 
 
 @sym("2699", "gear: a steel cog with eight chunky teeth, a round hub hole and an inner ring, with a bright sheen at the upper left")
@@ -194,16 +200,16 @@ def _(g):
     I(g, Shape().ring(64, 64, 17.5, 2.4), "#5C678F", op=0.7)
 
 
-@sym("1f5dc", "clamp: a blue C-shaped clamp frame with a steel threaded screw passing through the lower jaw, a flat pressure pad and a red T-handle")
+@sym("1f5dc", "clamp: a blue C-shaped clamp frame with a steel threaded screw passing through the lower jaw, a flat pressure pad at its top and a red T-handle below")
 def _(g):
-    L(g, "M 96 20 H 40 Q 22 20 22 38 V 88 Q 22 106 40 106 H 96", 16, "blue", sh=True, bbox=(14, 12, 104, 114))
-    P(g, rr(52, 20, 20, 12, 3), "steel", sh=False)
-    P(g, rr(58, 30, 8, 66, 2), "steel", sh=True)
-    for y in range(36, 92, 7):
-        I(g, f"M 58 {y} H 66", "#5C678F", w=1.6, op=0.7)
-    P(g, rr(46, 90, 32, 10, 4), "steel", sh=True)
-    P(g, rr(36, 108, 52, 9, 4.5), "red", sh=True)
-    P(g, rr(52, 96, 20, 6, 2), "slate", sh=False, flat=True)
+    P(g, rr(72, 42, 9, 74, 2), "steel", sh=True)
+    for y in range(50, 112, 6):
+        I(g, f"M 72 {y + 1} L 81 {y - 1}", "#5C678F", w=1.6, op=0.7)
+    P(g, rr(66, 22, 21, 9, 3), "steel", sh=True)
+    L(g, "M 94 18 H 42 Q 24 18 24 36 V 76 Q 24 94 42 94 H 94", 15, "blue", sh=True, bbox=(16, 10, 102, 102))
+    P(g, rr(62, 38, 29, 9, 4), "steel", sh=True)
+    P(g, rr(66, 99, 21, 7, 3), "steel", sh=True)
+    P(g, rr(52, 111, 49, 9, 4.5), "red", sh=True)
 
 
 @sym("2696", "balance scale: a gold scale with a central pillar on a base, a horizontal beam, and two pans hanging from chains, one slightly lower")
@@ -231,8 +237,11 @@ def _(g):
 @sym("1f517", "link: two interlocked rounded steel chain links, one upright and one lying across it, tilted diagonally")
 def _(g):
     g.xf = R(45, 64, 64)
-    L(g, rrect_d(44, 14, 40, 70, 20), 13, "steel", sh=True, bbox=(36, 8, 92, 90), gloss=True)
-    L(g, rrect_d(44, 44, 40, 70, 20), 13, "storm", sh=True, bbox=(36, 38, 92, 120))
+    a, abb = rrect_d(40, 14, 34, 62, 17), (33, 7, 81, 83)
+    L(g, a, 12, "steel", sh=True, bbox=abb)
+    L(g, rrect_d(54, 52, 34, 62, 17), 12, "storm", sh=True, bbox=(47, 45, 95, 121))
+    # weave: the first link comes back over the second at their lower crossing
+    L(g, a, 12, "steel", sh=False, bbox=abb, clip=rr(38, 62, 26, 26, 0))
     g.xf = None
 
 
@@ -318,11 +327,12 @@ def _(g):
 @sym("2697", "alembic: a round-bottomed glass flask holding red liquid with a long neck, joined by a curved tube to a smaller glass receiver at the right")
 def _(g):
     P(g, circ(40, 84, 32), "glass", sh=True, bbox=(8, 52, 72, 116), crown=0.8)
-    P(g, "M 12 84 H 68 C 68 104 56 116 40 116 C 22 116 12 104 12 84 Z", "red", sh=False, clip=circle_d(40, 84, 32), flat=True)
+    P(g, arc(40, 84, 28, 6, 174) + " Z", "red", sh=False, flat=True)
+    P(g, ell(40, 87, 27.8, 4), "red", sh=False, op=0.75)
     P(g, rr(30, 14, 20, 46, 6), "glass", sh=True, crown=0.8)
     L(g, "M 40 18 H 70 C 94 18 98 44 98 62", 8, "glass", sh=True, flat=False)
     P(g, "M 84 62 H 112 L 108 108 Q 108 118 98 118 H 98 Q 88 118 88 108 Z", "glass", sh=True, bbox=(84, 62, 112, 118))
-    P(g, "M 88 92 H 108 L 108 108 Q 108 118 98 118 Q 88 118 88 108 Z", "orange", sh=False, flat=True)
+    P(g, "M 89.5 92 H 106.5 L 105 107 Q 104.5 114.5 98 114.5 Q 91.5 114.5 91 107 Z", "orange", sh=False, flat=True)
     HL(g, "M 20 76 C 22 66 28 60 36 58", 3.6, 0.8)
 
 
@@ -438,13 +448,15 @@ def _(g):
     g.xf = None
 
 
-@sym("1fa7c", "crutch: a steel forearm crutch with a padded underarm rest at the top, a handgrip with a red grip and a rubber foot, tilted")
+@sym("1fa7c", "crutch: a steel underarm crutch with a padded red rest, two rails joining into one shaft, a red handgrip between them and a rubber foot, tilted")
 def _(g):
     g.xf = R(18, 64, 64)
-    L(g, "M 64 22 V 118", 9, "steel", sh=True)
-    P(g, rr(36, 8, 56, 16, 8), "red", sh=True, gloss=True)
-    P(g, rr(46, 56, 36, 12, 6), "red", sh=True)
-    P(g, rr(58, 112, 12, 8, 3), "slate", sh=False)
+    for d in ("M 45 16 V 40 C 45 62 61 68 61 90", "M 83 16 V 40 C 83 62 67 68 67 90"):
+        L(g, d, 6.5, "steel", sh=True, bbox=(40, 12, 88, 94))
+    P(g, rr(57, 80, 14, 34, 5), "steel", hem=True, sh=True)
+    P(g, rr(55, 107, 18, 14, 5), "slate", sh=True, flat=True)
+    P(g, rr(42, 44, 44, 10, 5), "red", sh=True)
+    P(g, rr(34, 6, 60, 15, 7.5), "red", sh=True, gloss=True)
     g.xf = None
 
 

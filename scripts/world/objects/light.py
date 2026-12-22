@@ -6,6 +6,9 @@ from reg import sym
 PAGE = "#A7B2DB"
 
 
+STEEL_CORE = dict(highlight="#92A0C4", core="#7987B0", falloff="#5C678F", deep="#4D5880", bounce="#9CA8FF")
+
+
 def lines(g, x0, x1, ys, color=PAGE, w=2.4, op=1.0, clip=None):
     for y in ys:
         I(g, f"M {x0} {y} H {x1}", color, w=w, op=op, clip=clip)
@@ -40,8 +43,11 @@ def _(g):
 
 @sym("1f4fd", "film projector: a steel body with two slate film reels on top, a lens barrel projecting a wide glowing golden light beam across the left side and a base")
 def _(g):
-    soft(g, poly_d([(42, 73), (8, 42), (8, 104)]), "#FFE03D", 0.65, 2.2)
-    soft(g, poly_d([(42, 73), (8, 56), (8, 90)]), "#FFFCE0", 0.55, 1.6)
+    beam = g.i("beam")
+    g.defs.append(f'<linearGradient id="{beam}" gradientUnits="userSpaceOnUse" x1="42" y1="73" x2="7" y2="73"><stop offset="0%" stop-color="#FFE03D" stop-opacity="0.95" />'
+                  f'<stop offset="55%" stop-color="#FFE03D" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFE03D" stop-opacity="0" /></linearGradient>')
+    I(g, "M 40 69 L 7 42 V 104 L 40 77 Z", f"url(#{beam})")
+    I(g, "M 40 71 L 7 57 V 89 L 40 75 Z", f"url(#{beam})", op=0.6)
     for cx in (66, 100):
         P(g, circ(cx, 32, 19), "slate", sh=True, bbox=(cx - 19, 13, cx + 19, 51))
         for a in range(0, 360, 60):
@@ -88,7 +94,7 @@ def _(g):
 
 def camera_body(g, dy=0):
     P(g, rr(8, 36 + dy, 112, 72, 14), "slate", gloss=True)
-    P(g, rr(8, 44 + dy, 112, 16, 0), "plum", sh=False, flat=True)
+    P(g, rr(8, 44 + dy, 112, 16, 0), "plum", sh=False, flat=True, clip=rr(8, 36 + dy, 112, 72, 14))
     P(g, rr(40, 24 + dy, 48, 18, 6), "slate", sh=True)
     P(g, circ(64, 76 + dy, 29), "steel", sh=True, bbox=(35, 47 + dy, 93, 105 + dy))
     P(g, circ(64, 76 + dy, 23), "navy", sh=False, bbox=(41, 53 + dy, 87, 99 + dy))
@@ -173,11 +179,12 @@ def _(g):
 @sym("1f4a1", "light bulb: a glowing yellow glass bulb with an orange zig-zag filament, a steel screw base with two rings and a halo of light")
 def _(g):
     glow(g, 64, 46, 56, "#FFE03D", 0.4)
+    P(g, rr(49, 80, 30, 34, 3), STEEL_CORE, sh=True, flat=True)
     P(g, "M 64 6 C 96 6 112 30 102 54 C 98 64 88 72 86 84 H 42 C 40 72 30 64 26 54 C 16 30 32 6 64 6 Z", "yellow", bbox=(18, 6, 110, 84), gloss=True, crown=0.7)
     I(g, "M 52 84 V 62 L 58 52 L 64 66 L 70 52 L 76 62 V 84", "#FF832B", w=3.2)
-    P(g, rr(42, 84, 44, 10, 4), "steel", sh=True)
-    P(g, rr(44, 96, 40, 9, 4), "steel", sh=False)
-    P(g, rr(48, 107, 32, 9, 4), "slate", sh=False)
+    P(g, rr(42, 83, 44, 10, 4), "steel", sh=True)
+    P(g, rr(44, 95, 40, 9, 4), "steel", sh=True)
+    P(g, rr(48, 106, 32, 9, 4), "slate", sh=True)
     HL(g, "M 38 34 C 40 24 48 16 58 14", 4, 0.8)
 
 
@@ -211,15 +218,17 @@ def _(g):
 
 @sym("1fa94", "diya lamp: an orange clay oil lamp with a wide bowl and a spout on the left, gold dot decoration, a dark wick and a glowing flame above the spout")
 def _(g):
-    glow(g, 30, 56, 36, "#FFB326", 0.5)
-    I(g, "M 20 68 Q 25 63 30 58", "#3B1A2E", w=3.6)
-    P(g, drop_d(30, 54, 9), "flame", sh=False, bbox=(20, 30, 40, 62))
-    P(g, drop_d(30, 56, 4.6), "cream", sh=False, flat=True)
-    P(g, "M 8 66 C 22 66 34 70 48 70 H 80 C 108 70 118 76 118 86 C 118 108 90 116 64 116 C 36 116 10 104 8 66 Z", "orange", bbox=(8, 66, 118, 116), gloss=True)
-    P(g, ell(64, 72, 38, 7), "brown", sh=False, flat=True)
-    for x in (44, 64, 84):
-        I(g, Shape().disc(x, 98, 3.4), "#FFCF38")
-    I(g, "M 38 90 Q 64 100 92 90", "#FFCF38", w=2.4, op=0.8)
+    glow(g, 28, 46, 36, "#FFB326", 0.5)
+    lamp = Shape().fill("M 9 71 C 14 94 40 116 69 116 C 94 116 114 104 116 72 Z").fill(ell(69, 72, 47, 10))
+    lamp.fill("M 46 63 C 32 64 25 60 16 60 C 9 60 7 66 9 72 L 46 80 Z")
+    P(g, lamp, "orange", bbox=(8, 60, 116, 116), gloss=True)
+    P(g, Shape().fill(ell(71, 72, 39, 6)).fill("M 46 67.5 C 34 67 26 64.5 18 65 C 14 65.5 15 69 19 70 C 30 73 38 75 46 76.5 Z"), "brown", sh=False, flat=True)
+    I(g, "M 38 71 C 32 70 28 67 28 57", "#FFE3C7", w=3.4)
+    P(g, drop_d(28, 46, 9), "flame", sh=False, bbox=(18, 24, 38, 56))
+    P(g, drop_d(28, 48, 4.6), "cream", sh=False, flat=True)
+    for x in (49, 69, 89):
+        I(g, Shape().disc(x, 101, 3.4), "#FFCF38")
+    I(g, "M 40 89 Q 69 100 98 89", "#FFCF38", w=2.4, op=0.8)
 
 
 # ----------------------------------------------------------------- books & paper
@@ -354,12 +363,12 @@ def _(g):
 @sym("1f3f7", "label: an orange tag tilted with a punched hole at one end and a red string loop threaded cleanly through the hole")
 def _(g):
     g.xf = R(-35, 64, 64)
-    # Back half of red string loop behind the tag
-    L(g, "M 36 64 C 22 72 6 58 10 46 C 14 34 28 34 32 42", 3.4, "red", sh=False, flat=True)
-    tag = "M 18 64 L 38 44 H 108 Q 116 44 116 52 V 76 Q 116 84 108 84 H 38 Z"
+    bb = (2, 44, 38, 76)
+    # one loop through the hole: the lower strand passes behind the tag, the upper strand comes back over its tip
+    L(g, "M 36 63 C 28 76 3 76 3 61", 3.6, "red", sh=False, flat=True, bbox=bb)
+    tag = rpoly([(18, 64), (38, 44), (116, 44), (116, 84), (38, 84)], [4, 5, 8, 8, 5])
     P(g, Shape().fill(tag + " " + circle_d(36, 64, 6.2), eo=True), "orange", bbox=(18, 44, 116, 84), gloss=True)
-    # Front half of red string loop emerging cleanly through the punched hole at (36, 64)
-    L(g, "M 32 42 C 36 49 30 57 36 64", 3.4, "red", sh=False, flat=True)
+    L(g, "M 3 61 C 3 47 28 49 36 63", 3.6, "red", sh=False, flat=True, bbox=bb)
     lines(g, 58, 100, (58, 68), "#FFE3C7", 2.8, 0.9)
     g.xf = None
 
@@ -385,17 +394,16 @@ def _(g):
 
 @sym("1fa8e", "treasure chest: an open wooden chest with steel bands and a gold lock, a heap of shiny gold coins spilling over the rim and the lid tilted back")
 def _(g):
-    P(g, "M 14 54 C 14 18 114 18 114 54 L 106 62 H 22 Z", "wood", bbox=(14, 18, 114, 62), gloss=True)
-    P(g, rr(14, 56, 100, 56, 6), "wood", bbox=(14, 56, 114, 112), sh=True)
-    P(g, "M 14 56 H 114 V 64 H 14 Z", "brown", sh=False)
-    sh_ = Shape()
-    for x, y in ((28, 56), (48, 50), (68, 46), (88, 50), (104, 56), (38, 62), (60, 58), (80, 60), (96, 64)):
-        sh_.disc(x, y, 9)
-    P(g, sh_, "gold", sh=True, bbox=(18, 38, 112, 72), gloss=True)
-    for x in (34, 94):
+    P(g, "M 14 60 V 50 C 14 14 114 14 114 50 V 60 Z", "wood", bbox=(14, 22, 114, 66), gloss=True)
+    P(g, "M 23 60 V 53 C 23 28 105 28 105 53 V 60 Z", "brown", sh=False, flat=True)
+    P(g, "M 14 56 H 114 V 106 Q 114 112 108 112 H 20 Q 14 112 14 106 Z", "wood", bbox=(14, 56, 114, 112), sh=False)
+    for x in (30, 89):
         P(g, rr(x, 56, 9, 56, 2), "steel", sh=False)
-    P(g, rr(54, 70, 20, 22, 4), "gold", sh=True)
-    I(g, Shape().disc(64, 80, 3), "#A64E29")
+    for x, y in ((46, 45), (64, 40), (82, 45), (33, 53), (95, 53), (55, 53), (74, 53), (42, 61), (86, 61), (64, 62)):
+        P(g, circ(x, y, 9), "gold", sh=True)
+        I(g, Shape().ring(x, y, 5.6, 1.5), "#A64E29", op=0.4)
+    P(g, rr(54, 72, 20, 22, 4), "gold", sh=True)
+    I(g, Shape().disc(64, 82, 3), "#A64E29")
 
 
 def note(g, ramp, sym_, op=0.0):

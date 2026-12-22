@@ -9,8 +9,8 @@ First release.
 ### Added
 - **Unicode 18.0 RGI catalog (`src/regular/`, 3,972 SVGs):** every RGI emoji across the ten Unicode groups, drawn on a `128x128` grid with the locked desert-sunset tokens in `tokens/palette.json` and built by deterministic Python generators in `scripts/`.
 - **Emoji 19.0 preview (`src/preview/`, 5 SVGs):** candidates from UTC #189 (`L2/26-237`): eyes looking right, ornate bottle, orchid, vulture, and inukshuk.
-- **Opt-in extended set (`src/extended/`, 6,516 SVGs):** non-RGI Unicode characters in the same style, shipped as a separate font so system fallback stays strict RGI.
-  - 1,109 ISO 3166-2 subdivision tag flags.
+- **Opt-in extended set (`src/extended/`, 6,504 SVGs):** non-RGI Unicode characters in the same style, shipped as a separate font so system fallback stays strict RGI.
+  - 1,097 ISO 3166-2 subdivision tag flags.
   - Game sets: chess and fairy chess, xiangqi, shatranj, playing cards, tarot, mahjong, dominoes, dice, and draughts.
   - Complete or near-complete symbol blocks: Miscellaneous Symbols, Dingbats, Ornamental Dingbats, Miscellaneous Technical, Arrows, Geometric Shapes, Alchemical Symbols, Musical Symbols, Enclosed Alphanumerics, Enclosed CJK, CJK Compatibility, Letterlike Symbols, Control Pictures, Symbols for Legacy Computing, Braille, Sutton SignWriting, I Ching, Tai Xuan Jing, Phaistos Disc, and Leibnizian operators.
   - Regional indicator letters `🇦–🇿` as letter tiles, so a lone or unpaired indicator renders instead of falling back to another font.
@@ -18,3 +18,132 @@ First release.
 - **Font and web builds (`bun run build:fonts`):** `Sillymoji-COLRv1.ttf`, `Sillymoji-Extended-COLRv1.ttf`, `Sillymoji-sbix.ttf`, `Sillymoji-CBDT.ttf`, and minified SVG plus `32/64/128/256px` PNG web bundles in `dist/`. Preview sets are included only with `--with-preview`.
 - **QA tooling:** SVG linter (`bun run lint`) for bleed, colour, ID, clip-path, and face rules; a 4x diagnostic plate with light and dark size strips (`bun run inspect`); hero-face eye measurements (`bun run audit:eyes`); and a `COLRv1` CIE76 parity check against the master SVGs (`bun run qa:parity`).
 - **Design documentation:** the master specification (`docs/SILLYMOJI_DESIGN_SPEC_V1.md`) for grid, lighting, shaders, colour ramps, anatomy, and build gates, and a quality rubric (`docs/QUALITY_RUBRIC.md`) of 17 review rules with an audit-first process for group-wide passes.
+
+### Changed
+- **Font builds are incremental and faster.** Compiled glyphs are cached by content in `.build/cache` and shared between fonts, so a rebuild only touches edited glyphs. `bun run build:fonts --clean` rebuilds from scratch.
+- **`Sillymoji-Extended-COLRv1.ttf` builds again.** The set had outgrown the 65,535 glyphs OpenType allows; layers are now packed into fewer glyphs. Thin shapes with radial gradients no longer abort either `COLRv1` build.
+- **Distorted face (`1faea`) is redrawn as if pressed against a fisheye lens.** The head bloats into a lopsided pear, one giant eye bursts past the outline while the other stays small, and uneven puffed cheeks squash a tilted wavy mouth.
+- **Video game controller (`1f3ae`) has two thumbsticks.** The D-pad and action buttons moved up to make room.
+- **Subdivision flags cleanup (`src/extended/10-flags/`).**
+  - Emblems, seals, and lettering keep their true shape on the wave instead of shearing, and are no longer stretched when the source flag has a different aspect ratio.
+  - Every flag now uses its real design, traced from reference files (486 were stand-ins or simplified drawings), and 9 broken traces are redone (for example `ES-NC`, `PL-26`, `CZ-53`).
+  - Seals and shields that touch a stripe stay round instead of bending with it (16 flags, such as `KE-13` and `UY-FS`), and thin shield outlines and wreaths are kept (`EE-82`, `HU-BA`).
+  - Black flag (`2691`) has a light rim so it reads on dark backgrounds.
+  - Very dark navy, green, and purple fields keep their hue instead of turning plum black (South Carolina, Utah, Punjab).
+  - Removed 12 regions with no flag that could be confirmed: `FR-GES`, `NG-KT`, `FI-10`, `FI-12`, `FI-14`, `KE-41`, `NG-EB`, `NG-KD`, `NG-TA`, `PA-8`, `UY-MO`, `UY-TA`.
+- **Extended Travel & Places cleanup against the quality rubric (16 glyphs).**
+  - Corrected meaning: first and last quarter moons (`263d`, `263e`) were swapped; disabled car (`26cd`) is a broken-down car with a warning triangle; historic site (`26ec`) is a ruin with a snapped column.
+  - Redrawn: fire engine (`1f6f1`), castle (`26eb`), black truck (`26df`), black snowman (`26c7`), sliding car (`26d0`), headstone (`26fc`), pagoda (`1f6d4`), and diesel locomotive (`1f6f2`).
+  - Airplanes (`1f6e7`, `1f6ea`) have shaded wings and darker edges so they read on white; the northeast one is larger and centred.
+  - Snowflakes (`2745`, `2746`) lose the hard-edged highlight patch, as do five ornaments in Symbols (`269d`, `273f`, `2740`, `2741`, `2756`).
+- **Redrew the brand icon (`assets/brand/icon.svg`).** The beanie panels follow the dome, the band wraps the head, the propeller is one colour, and the eyes, grin, and tongue are larger.
+- **Extended preview redrawn to match the Unicode proposal charts (72 glyphs).**
+  - Redrawn: Belarusian ruble sign (`20c5`), calx-2 (`1ced1`), retort-2 (`1ced5`), the letterlike signs `1db1d`–`1db21`, casting out nines, lunate one, infinity with two dots, involved, both encircled v signs, and both wavy lines.
+  - Corrected structure: `1dc06` has two long bars and no centre stem; `1dc07` has three short bars on the left leg and two on the right.
+  - Shared fix for `1dc00`–`1dc35`: bars that stop at a stem end flush with it, and the signs are slightly larger.
+- **Emoji 19.0 preview cleanup against the quality rubric (4 glyphs).**
+  - Ornate bottle (`1fa7f`): the cork sits inside its gold lip, and the elixir is violet so the filigree stands out.
+  - Orchid (`1facb`): petals meet at the centre, the lip has three lobes, and the leaf tips are rounded.
+  - Vulture (`1faca`): hunched shoulders, a small low-slung head, a beak hooked at the tip, and toes that grip the branch.
+  - Inukshuk (`1f6da`): flatter, individually shaped stones with blunt arms, standing in a snow drift.
+- **Flags cleanup after a group-wide review against the quality rubric.**
+  - Shared fix: discs, stars, and crests keep their shape on the waving cloth instead of being slanted by it, so the disc of Japan is round.
+  - Redrawn emblems: Albania, American Samoa, Bermuda, Christmas Island, Egypt, Guatemala, Hong Kong, Kazakhstan, Mexico, Montserrat, Oman, Papua New Guinea, Sri Lanka, and Zimbabwe.
+  - Real outlines: Canada's maple leaf, the maps of Cyprus and Kosovo, and Arabic lettering on Iraq and Saudi Arabia.
+  - Smaller corrections: crescents of Western Sahara and Mauritania, shield contents of St. Helena, South Georgia, and Pitcairn, Cocos Islands palm, Uruguay's sun, the letters on the U.S. Virgin Islands, and larger crossed flags (`1f38c`).
+  - Every flag now comes from a generator. Seventeen had none that still ran, including the UK, US, China, Germany, and India.
+- **Symbols cleanup after a group-wide review against the quality rubric (54 glyphs).**
+  - Shared fixes: button lettering has an even gap between letters, four-letter words are taller so they read at `16px`, dark badges keep a visible edge on dark backgrounds, restroom figures have legs joined to the body, and circling arrows have heads that follow the curve.
+  - Redrawn: fleur-de-lis (`269c`), paint splatter (`1fadf`), baby (`1f6bc`), passport control (`1f6c2`), khanda (`1faaf`), part alternation mark (`303d`), currency exchange (`1f4b1`), repeat buttons (`1f501`, `1f502`), staff of Asclepius (`2695`), transgender symbol (`26a7`), congratulations and secret buttons (`3297`, `3299`), Leo, Virgo, and Aquarius.
+  - Smaller corrections: litter and figure clear of the slash, customs check mark, Om dot, shuffle arrowheads, beginner mark tip, double loop size, and the shine on `203c` and `2049`.
+- **Objects cleanup after a group-wide review against the quality rubric (41 glyphs).**
+  - Shared fixes: wrench ring holes are open, camera bands stay inside the body, keys are one piece, shoes and boots have shaped heels, and the dark-mode rim no longer tints light parts.
+  - Redrawn: axe (`1fa93`), safety pin (`1f9f7`), crutch (`1fa7c`), kimono (`1f458`), violin (`1f3bb`), woman's boot (`1f462`), and the paper in the wastebasket (`1f5d1`).
+  - Loose parts attach: handbag handle, clamp screw and handle, light bulb base, scissor shanks, card tabs, and tag string.
+  - Real-world geometry: the arrow points forward through the bow, chain links interlock, gloves are a left and a right, and flask liquid follows the glass.
+  - Smaller corrections: control knobs, saw, set square, coat, diya lamp, spiral calendar, lock with pen, treasure chest, hammer and pick, film projector, shower, and nut and bolt.
+- **Activities cleanup after a group-wide review against the quality rubric (47 glyphs).**
+  - Shared fixes: the star on medals and the trophy (`1f396`, `1f3c5`, `1f3c6`) stands out from the gold, and the dolls (`1f38e`) have shoulders under their heads.
+  - Redrawn: nesting dolls (`1fa86`), flower card (`1f3b4`), moon viewing (`1f391`), pine decoration (`1f38d`), tanabata branch (`1f38b`), skis (`1f3bf`), sled (`1f6f7`), yarn (`1f9f6`), goal (`1f945`), boxing glove (`1f94a`), karate jacket (`1f94b`), knot (`1faa2`), and confetti ball (`1f38a`).
+  - Loose parts attach: tree trunk, pumpkin stem, club stem, mirror ball cap, kite tail, slot machine lever, racket throat, dart flights, teddy arms, snorkel, and the fish on its hook.
+  - Real-world geometry: soccer ball patches line up with their seams, the die no longer shows 5 beside 2, and footballs have finished tips.
+  - Smaller corrections: joker card, sparkler, carp scales, paintbrush, running shirt, volleyball, hockey stick and puck, lacrosse net, flying disc, puzzle piece, ice skate, balloon knot, thread, and yo-yo string.
+- **Travel & Places cleanup after a group-wide review against the quality rubric (61 glyphs).**
+  - Shared fixes: clouds have one unbroken outline, hulls sit in the water, hourglass bulbs meet their caps, and front-view cars no longer show bodywork below the bumper.
+  - Redrawn: carousel horse (`1f3a0`), tornado (`1f32a`), Hindu temple (`1f6d5`), seat (`1f4ba`), skydiver (`1fa82`), and the crescent moon (`1f319`). Globes (`1f30d`, `1f30e`, `1f30f`) and the map of Japan (`1f5fe`) use real coastlines.
+  - Loose parts attach: tent flag, mosque crescent, bell knob and base, rotor mast, suitcase wheels, ferry ramp, and coaster supports.
+  - Smaller corrections: doors and signs no longer cover windows, mountains and dunes have finished edges, taxis say TAXI, and railway sleepers run the full track.
+- **Guide dog (`1f9ae`) legs redrawn:** two straight front legs and two angled hind legs, with the far pair in a darker coat.
+- **Smileys & Emotion cleanup after a group-wide review against the quality rubric (33 glyphs).**
+  - Shared fixes: liquid drops no longer have a hard shoulder where the tip meets the bulb, tongues look solid where they cross the lip, and the cat frown is one stroke.
+  - Redrawn: fight cloud (`1faef`), anger symbol (`1f4a2`), goblin and lying-face noses (`1f47a`, `1f925`), sneeze tissue (`1f927`), exhaled breath (`1f62e-200d-1f4a8`), dash (`1f4a8`), and the arrow's fletching (`1f498`).
+  - Props attach to the face: banknote, thermometer, snot bubble, icicles, and head bandage.
+  - Smaller corrections: envelope folds, separate Zs, exploding-head glow, face in clouds, cat brows, monkey hands, head-shake arcs, melting smile, and a visible edge on the anger bubble.
+  - Every glyph in the group now comes from a generator. Fourteen had none, including `1f600`, `1f62d`, `1f97a`, `2764`, and the skull that `2620` reads.
+- **Extended Smileys & Emotion cleanup against the quality rubric (13 glyphs).**
+  - Two and three speech bubbles (`1f5ea`, `1f5eb`), mood bubble, lightning mood bubble, and lightning mood (`1f5f0`–`1f5f2`), and the heart with tip on the left (`1f394`) are full-size drawings instead of small signs on a tablet.
+  - Right thought bubble (`1f5ed`) has its trail on the right and mirrors `1f5ec`. All pearl bubbles have a stronger edge on white, and `1f5e9` and `1f5ee` mirror their RGI partners `1f5e8` and `1f5ef`.
+  - Black skull and crossbones (`1f571`) redrawn with the proportions of `2620` and a visible edge on dark backgrounds.
+  - Black smiling face (`263b`) has bigger eyes, and white heart suit (`2661`) has an even outline.
+- **Extended People & Body cleanup against the quality rubric (29 glyphs).**
+  - Shared fix: all 22 hands use the same anatomy and shading as the standard hands. Black pointing hands wear a plum glove with a gold cuff, and the reversed thumbs up and down (`1f592`, `1f593`) show the back of the hand.
+  - Modern pentathlon (`1f93b`): five large coloured discs with a runner, target, swimmer, foil, and horseshoe replace the badge of blank dots and crossed swords.
+  - Lips (`1f5e2`): both lips are the same rose-red, with softer mouth corners.
+  - Stick figures (`1fbc5`–`1fbc9`): limbs join in one shape with no seams.
+- **Four-legged animals have redrawn legs, and the cats have new heads (24 glyphs).**
+  - Hind legs have a thigh, knee and hock, and the near legs run into the body without a seam.
+  - The cat (`1f408`), black cat (`1f408-200d-2b1b`), tiger (`1f405`), and leopard (`1f406`) have a short-muzzled cat head in three-quarter view, facing left like the body.
+- **Animals & Nature cleanup after a group-wide review against the quality rubric (63 glyphs).**
+  - Shared fixes: four-legged animals have a belly between the legs instead of a pasted oval, necks and tails curve without facets, songbird tails are feathers, and nine animal faces have bigger eyes.
+  - Redrawn parts: dragon flame and spines, lizard head and tail, shrimp head, T-rex jaws and feet, seal muzzle, hedgehog quills, sloth and badger claws, lobster pincers, and rice grains.
+  - The spiral shell (`1f41a`) is a new design: a tilted, banded spire with a wide rose opening, readable at `16px`.
+  - Harness and vest straps wrap the guide dog and service dog.
+  - Smaller corrections: tiger cheek stripes, cow horns, neck and udder, buffalo horns, crocodile belly, rhino nostril, skunk stripe, eagle talons, wolf and raccoon cheeks, horse muzzle, monarch spots, chipmunk stripes, fish scales, cricket leg, coral, cactus, tulip, palm, and fallen leaf.
+- **Extended Animals & Nature redrawn (3 glyphs).**
+  - Bouquet of flowers (`1f395`) and black rosette (`1f3f6`) are full-size drawings instead of small signs on a tablet: a leaning bouquet in violet paper, and seven black heart petals on a gold disc.
+  - Flower (`2698`) has flat creased petals instead of glossy balls, and round leaf tips.
+- **Extended Objects cleanup against the quality rubric (312 glyphs).**
+  - 31 office, phone, media, and computer glyphs are full-size drawings instead of small signs on a tablet, including the telephones, speakers, envelopes, floppy disks, mice, folders, documents, printer, and stock chart.
+  - Redrawn: hard disk (`1f5b4`), tape cartridge (`1f5ad`), flying envelope (`1f585`), telephone on modem (`1f580`), and both ringing bells (`1f56d`, `1fbfa`), which now match `1f514`.
+  - Musical symbols: thin signs lose the hard-edged highlight patch, stroked digits are larger, the octave clefs have a readable 8, beams and phrase marks clear their brackets, the short barline is short, and the longa rest sits on an even staff.
+  - Staves, barlines, hairpins, and other thin musical signs have heavier strokes, so they stay visible at `16px`.
+  - Notes and accidentals (`266a`–`266f`) have no seams where their parts join.
+  - Sticky notes are larger and stacked sheets stand apart.
+  - Smaller corrections: calculator digits, mouse cord, circled text, font size letters, overlapping windows, and a visible edge on dark objects.
+- **Extended Activities cleanup against the quality rubric.**
+  - Chess: bodies keep a real width under the collar instead of ending in a point, black pieces match the RGI pawn (`265f`) and stay visible on dark backgrounds, and rotated pieces are larger. Equihoppers and compound knights (`1fa48`–`1fa53`) follow the shapes in the Unicode chart.
+  - Dominoes: the six is turned the right way on every tile.
+  - Playing cards: pips no longer cover the corner indices or each other, court cards have a clean panel, and both jokers are drawn like the RGI joker (`1f0cf`).
+  - Mahjong: tiles share the body of the RGI red dragon (`1f004`), bamboo looks like bamboo instead of pills, and the bird stays on its tile.
+  - Tarot (`1f0e0`–`1f0f5`): all 22 pictures redrawn for the themes Unicode lists (life stages, times of day, seasons, dance, shopping, and so on) instead of the occult names, with readable numerals.
+  - Retro sprites: rifles (`1cc65`–`1cc68`) are pixel art in side profile, stick figures (`1cc02`–`1cc04`) point the way their names say, matching fins share one colour, and the bombs show on dark backgrounds.
+  - Rays inward and outward (`1cc69`, `1cc6a`) taper in the direction they point, and black draughts have a visible edge.
+- **Extended Symbols cleanup against the quality rubric (about 2,500 glyphs, most through shared fixes).**
+  - Alchemical and technical signs (`1f700`–`1f774`, `2300`–`23e8`) are traced from a lighter font weight, so their holes are open and strokes no longer merge into blobs.
+  - Block mosaics (`1cd00`–`1cde5`) are one outline each, without dark hairlines between cells.
+  - Braille, hexagram, and terminal tablets lose the hard highlight that collided with the art, and SignWriting ink is evenly dark.
+  - 42 arrows, keys, and pictographs are full-size drawings instead of small signs on a tablet; five circuit symbols (`1cc08`, `1cc10`, `1cc11`, `1cc15`, `1cc16`) share the terminal tablet of their block.
+  - Circled and squared letters and numbers keep one size and baseline per series, and circled 0–10 are blue like 11–50.
+  - Leibniz signs (`1db00`–`1db0f`) have clean corners where strokes meet.
+  - Visible on dark: recycling numbers (`2673`–`2679`), `220e`, `2234`, `2235`, `25cc`, `1f67e`, `1f757`, `1f76f`, `1f774`. Visible on white: scissors, silver alchemical signs, white latin cross (`1f546`), and half circles (`1f7f4`, `1f7f5`).
+  - Redrawn: hammer and sickle (`262d`) cross, attribution figure (`1f16f`) has two legs, and `1f12d`, `1f1a9`, `1f747` have larger lettering. IC, PA, SA, WC, DJ, 22.2, HC, and SHV match the other badges.
+  - One colour per family: unit squares are navy, paired arrows blue, vertical bars purple.
+- **Extended cup on black square (`26fe`) redrawn:** the cup has an open rim with coffee in it and sits on a full saucer, and the black tile keeps a visible edge on dark backgrounds.
+- **Food & Drink cleanup after a group-wide review against the quality rubric.**
+  - Shared fixes: drinks and ice cream behind glass keep their colour instead of turning grey, glass rims have no line across them, forks have no seams, and leaf veins stop inside the leaf.
+  - Redrawn: hot dog, fried shrimp, avocado, beans, tamale, wrapped candy, cookie bite, cut of meat, and the jar's cloth cover.
+  - Smaller corrections: banana stem, mango and pear blush, strawberry seeds, pizza tip, meat on bone, curry pickles, ramen noodles, sweet potato, fried egg edge, teacup, straw stripes, ice cubes, cheese corner, sandwich pick, potato eyes, carrot shoulders, ginger tips, pea pod tip, mushroom gills, and pretzel salt.
+- **Blur filters with radius 10 or more no longer share an ID with their decimal twin** (`11` and `1.1`), which made the second one render with the wrong blur.
+- **Components redrawn after a group-wide review against the quality rubric (9 glyphs).**
+  - Hair swatches (`1f9b0`, `1f9b1`, `1f9b2`, `1f9b3`) now share one bust seen from behind: long wavy red hair, a round cloud of curls, a bald head with neck and shoulders, and a white bob. The old tufts read as feathers, chocolates, and a thumb.
+  - Skin-tone swatches are one clean surface, without the inset tile and the pasted shine bar.
+- **People & Body cleanup after a group-wide review against the quality rubric.**
+  - Shared fixes: dark-tone rim light no longer cut off above buns and tufts; collar and prop shadows stay on the figure; caps meet their brims; crown tips show on white; dark-tone beards stand out from the skin.
+  - Swimmers and water polo players sit in a shallow stretch of water instead of a tub, and swimmers, golfers, and water polo players now differ between the neutral, woman, and man versions.
+  - Redrawn: feeding parents (`1f931`, `…-1f37c`), head massage, leg and mechanical leg, heart hands, and the hairy creature's body. The levitating person in a suit has a hat.
+  - Hands: the thumb now flows into the heel of the palm instead of leaving a bump beside the wrist, cuffed hands have a wrist inside the sleeve, and pointing at the viewer (`1faf5`) no longer looks like a fist. The hand audit rejects digits whose root pokes past the palm.
+  - Caps and helmets fit the head, with hair coming out from under them.
+  - Santa hats (`1f385`, `1f936`, `1f9d1-200d-1f384`): a full cap with no hair showing above the band, and fur trim that looks like fur.
+  - The troll (`1f9cc`) is redrawn and now comes from the People generator like every other glyph.
+  - Smaller corrections: hug, bathtub feet, mage hair, firefighter helmet brim, nose, hearing aid, OK-gesture arms, and racehorse tail.
+  - Also corrected: headscarf, facepalm, haircut, lotus pose feet, technologist headset, rower's grip, ballet arm, wedding veil, guard's buttons, fist and handshake outlines, fencing foil, and the water polo and handball balls.

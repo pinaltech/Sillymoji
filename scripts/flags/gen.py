@@ -1,7 +1,7 @@
 """Unified Flags generator (group 10 + extended subdivision flags).
 
-usage: python3 scripts/flags/gen.py                      # all RGI flags (lane A + lane B + fix)
-       python3 scripts/flags/gen.py --lane A|B|fix|subdiv [args...]
+usage: python3 scripts/flags/gen.py                      # all RGI flags (core + lane A + lane B + fix)
+       python3 scripts/flags/gen.py --lane core|A|B|fix|subdiv [args...]
        python3 scripts/flags/gen.py 1f1ef-1f1f5 ...      # selected RGI stems (auto-routed by lane)
 """
 import os
@@ -32,15 +32,18 @@ def main(argv):
             run("gen_lane_A.py", rest)
         elif lane == "b":
             run("gen_lane_B.py", env={"ONLY": ",".join(rest)} if rest else None)
+        elif lane == "core":
+            run("gen_core.py", rest)
         elif lane == "fix":
             run("gen_fix.py", rest)
         elif lane == "subdiv":
             run("gen_subdiv.py", rest)
         else:
-            sys.exit(f"unknown lane: {argv[1]} (expected A, B, fix, or subdiv)")
+            sys.exit(f"unknown lane: {argv[1]} (expected core, A, B, fix, or subdiv)")
         return
 
     if not argv:
+        run("gen_core.py")
         run("gen_lane_A.py")
         run("gen_lane_B.py")
         run("gen_fix.py")
@@ -50,10 +53,14 @@ def main(argv):
     lane_b = load_stems("lane_B.txt")
     stems_a = [s for s in argv if s in lane_a]
     stems_b = [s for s in argv if s in lane_b]
+    lane_c = load_stems("lane_core.txt")
+    stems_c = [s for s in argv if s in lane_c]
     fixes = [FIX_STEMS[s] for s in argv if s in FIX_STEMS]
-    unknown = [s for s in argv if s not in lane_a and s not in lane_b and s not in FIX_STEMS]
+    unknown = [s for s in argv if s not in lane_a and s not in lane_b and s not in lane_c and s not in FIX_STEMS]
     if unknown:
         sys.exit(f"unknown flag stem(s): {' '.join(unknown)}")
+    if stems_c:
+        run("gen_core.py", stems_c)
     if stems_a:
         run("gen_lane_A.py", stems_a)
     if stems_b:

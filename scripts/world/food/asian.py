@@ -96,7 +96,7 @@ def _(g):
     I(g, "M 40 52 C 44 42 50 32 58 26", "#FFFFFF", w=3, op=0.85, clip=rice)
     # nori: tall strip wrapping the bottom-centre, clipped to the rice silhouette
     nori = rr(42, 70, 44, 44, 4)
-    soft(g, rr(44, 66, 40, 6, 3), "#4A2A66", 0.25, 1.6, clip=rice)
+    soft(g, rr(42.5, 70.5, 45, 44, 4), "#4A2A66", 0.3, 1.4, clip=rice)
     P(g, nori, "nori", sh=False, bbox=(42, 70, 86, 114), gloss=False, crown=0.6, clip=rice)
     I(g, "M 46 76 L 46 106", "#8A86B8", w=1.6, op=0.5, clip=rice)
 
@@ -143,11 +143,8 @@ def _(g):
     I(g, gr, "#A7B2DB", op=0.75, clip=mound)
     I(g, "M 30 56 C 34 48 40 44 48 43", "#FFFFFF", w=2.4, op=0.8, clip=mound)
     # fukujinzuke: small heap of red chopped pickle at the rim
-    pk = Shape()
-    for _ in range(8):
-        x, y = rnd.uniform(102, 112), rnd.uniform(70, 78)
-        pk = pk + Shape().fill(rr(x - 2.4, y - 1.6, 4.8, 3.2, 1)).tf(R(rnd.uniform(0, 180), x, y))
-    I(g, pk, "#E8402E")
+    for x, y, a, col in ((103, 60, -30, "#C22A3E"), (109, 62, 35, "#C22A3E"), (104, 66, 15, "#E8402E"), (110, 68, -25, "#E8402E"), (106, 71, 40, "#FF6A4E")):
+        I(g, Shape().fill(rr(x - 4, y - 2, 8, 4, 2)).tf(R(a, x, y)), col)
     I(g, "M 74 82 C 84 86 92 84 98 76", "#FFC4A0", w=2.6, op=0.5)
 
 
@@ -157,8 +154,9 @@ def _(g):
     P(g, "M 10 56 L 118 56 C 114 96 96 116 64 116 C 32 116 14 96 10 56 Z", "lacbowl", sh=True, bbox=(10, 56, 118, 116), gloss=True, crown=0.7)
     P(g, ell(64, 56, 54, 16), "ceramic", sh=False, bbox=(10, 40, 118, 72), gloss=False, crown=0.9)
     P(g, ell(64, 57, 47, 12), "broth", sh=False, bbox=(17, 45, 111, 69), gloss=False, crown=0.5)
-    for i, x in enumerate(range(24, 106, 10)):
-        I(g, Shape().stroke(f"M {x} 54 Q {x + 5} {50 + (i % 2) * 6} {x + 10} 56", 3.4), "#FFF0A8", op=0.95)
+    broth = ell(64, 57, 47, 12)
+    for y0, x0, col in ((50, 14, "#F2C860"), (56, 8, "#FFE08A"), (62, 14, "#FFF0A8")):
+        I(g, Shape().stroke(f"M {x0} {y0} " + " ".join(f"Q {x0 + 6 + i * 12} {y0 + (4 if i % 2 else -4)} {x0 + 12 + i * 12} {y0}" for i in range(9)), 3.2), col, op=0.95, clip=broth)
     # nori sheet standing at the back left, halved egg (tilted, large) front right, small fish cake back right
     P(g, rpoly([(24, 34), (40, 38), (38, 60), (22, 58)], 2), "nori", sh=True, bbox=(22, 34, 40, 60), gloss=False)
     P(g, Shape().fill(ell(86, 62, 13, 7.5)).tf(R(-14, 86, 62)), "white", hem=True, sh=True, bbox=(73, 54, 99, 70), gloss=False)
@@ -247,16 +245,16 @@ def _(g):
     import random
     rnd = random.Random(360)
     g.xf = R(-28, 64, 70)
-    # spindle-shaped tuber with pointed, slightly curled root ends
-    body = catmull([(10, 72), (20, 62), (38, 50), (64, 46), (92, 50), (110, 60), (120, 70), (110, 80), (92, 92), (64, 96), (38, 92), (20, 82)], closed=True)
+    # spindle-shaped tuber with blunt rounded ends
+    body = catmull([(8, 72), (14, 62), (36, 50), (64, 45), (92, 48), (113, 59), (121, 69), (115, 80), (93, 92), (64, 97), (36, 93), (14, 82)], closed=True)
     P(g, body, "sweetp", bbox=(10, 46, 120, 96), gloss=False, crown=0.7)
     ch = Shape()
     for _ in range(10):
         x, y = rnd.uniform(18, 110), rnd.uniform(70, 92)
         ch = ch + Shape().fill(ell(x, y, rnd.uniform(2, 4), rnd.uniform(1, 2)))
     I(g, ch, "#2A1040", op=0.35, clip=body)
-    # jagged split along the top showing golden flesh, with steam-lit pale edge
-    split = "M 28 60 L 38 54 L 46 57 L 56 51 L 66 54 L 76 50 L 86 54 L 98 58 C 86 66 74 68 62 68 C 50 68 38 66 28 60 Z"
+    # torn split along the top showing golden flesh, with steam-lit pale edge
+    split = catmull([(26, 61), (37, 54), (49, 55), (60, 50), (73, 52), (86, 50), (101, 58), (88, 66), (70, 69), (50, 69), (36, 66)], closed=True)
     P(g, split, "flesh", sh=False, bbox=(28, 50, 98, 68), gloss=False, crown=0.8)
     I(g, "M 38 59 C 52 56 72 56 88 58", "#FFFFFF", w=1.8, op=0.7)
     I(g, Shape().stroke(split, 1.6), "#401E5A", op=0.5)
@@ -312,28 +310,39 @@ def _(g):
     import random
     rnd = random.Random(364)
     g.xf = R(-40, 64, 64)
-    # fanned tail at the left end
-    for dy, rp in ((-8, "tomato"), (8, "tomato"), (0, "salmon")):
-        P(g, leaf_d(24, 64, 2, 64 + dy * 1.6, 7), rp, sh=True, bbox=(0, 50, 26, 78), flat=True)
-    I(g, "M 22 64 L 6 64", "#8F1245", w=1.4, op=0.5)
-    # bumpy panko-crumbed body: fat at the head (right), tapering toward the tail
-    pts = []
-    for k in range(25):
-        t = k / 24
-        x = 22 + 102 * t
-        w = 6 + 16 * math.sin(math.pi * min(1, 0.15 + t * 0.85)) ** 0.7
-        bend = -7 * math.sin(math.pi * t)
-        pts.append((x, 64 + bend - w - rnd.uniform(0, 1.4)))
-    pts += [(x, 128 - y + 2 * (-7 * math.sin(math.pi * (x - 22) / 102)) + rnd.uniform(-0.6, 0.6)) for x, y in pts[::-1]]
-    body = catmull(pts, closed=True)
-    P(g, body, "panko", bbox=(20, 40, 126, 88), gloss=False, crown=0.7)
-    cr = Shape(); cr2 = Shape()
-    for _ in range(46):
-        x, y = rnd.uniform(26, 120), rnd.uniform(44, 84)
-        (cr if rnd.random() < 0.55 else cr2).fill(ell(x, y, rnd.uniform(1.0, 2.2), rnd.uniform(0.8, 1.4)))
-    I(g, cr, "#FFE6A0", op=0.7, clip=body)
-    I(g, cr2, "#A8552E", op=0.5, clip=body)
-    I(g, "M 34 54 C 56 48 86 46 112 50", "#FFF6D0", w=2.8, op=0.6, clip=body)
+    # tail fan rooted well inside the batter
+    for y1, rp, w in ((44, "tomato", 9), (86, "tomato", 9), (65, "salmon", 8)):
+        P(g, leaf_d(34, 66, 1, y1, w), rp, sh=True, bbox=(0, 44, 34, 86), flat=True)
+
+    # batter coat along an arched centre-line: slim at the tail, fat and round at the far end, soft uneven lumps
+    def mid(t):
+        return 24 + 78 * t, 68 - 13 * math.sin(math.pi * t)
+
+    def half(t):
+        return 10 + 10 * t ** 0.7
+    up, lo = [], []
+    for k in range(9):
+        t = k / 8
+        x, y = mid(t)
+        up.append((x, y - half(t) - (2.0 if k % 2 else 0) - rnd.uniform(0, 1)))
+        lo.append((x, y + half(t) + (0 if k % 2 else 1.8) + rnd.uniform(0, 1)))
+    x, y = mid(1)
+    end = [(x + half(1) * math.cos(math.radians(a)), y + half(1) * math.sin(math.radians(a))) for a in (-62, -32, 0, 32, 62)]
+    body = catmull(up + end + lo[::-1] + [(19, 68)], closed=True)
+    P(g, body, "panko", bbox=(18, 36, 124, 92), gloss=False, crown=0.7)
+    # crisp crumbs: scattered light flakes over a few darker fried pits
+    cr, cr2 = Shape(), Shape()
+    for k in range(44):
+        t, side = (k + rnd.random()) / 40, rnd.uniform(-0.85, 0.85)
+        cx, cy = mid(t)
+        s_ = Shape().fill(ell(cx, cy + side * half(min(t, 1)), rnd.uniform(1.4, 2.8), rnd.uniform(0.9, 1.6))).tf(R(rnd.uniform(0, 180), cx, cy + side * half(min(t, 1))))
+        if rnd.random() < 0.6:
+            cr = cr + s_
+        else:
+            cr2 = cr2 + s_
+    I(g, cr2, "#A8552E", op=0.45, clip=body)
+    I(g, cr, "#FFE6A0", op=0.75, clip=body)
+    I(g, "M 34 56 C 50 47 72 42 92 46", "#FFF6D0", w=3, op=0.55, clip=body)
     g.xf = None
 
 

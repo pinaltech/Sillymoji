@@ -4,9 +4,9 @@
 
   <defs>
     <clipPath id="s1f71b-p0-mask"><path d="M 87.80 20.06 A 52 52 0 1 0 87.80 107.94 A 44 44 0 0 1 87.80 20.06 Z" /></clipPath>
-    <radialGradient id="s1f71b-p0-base" gradientUnits="userSpaceOnUse" cx="40.4" cy="47.36" r="76.96" fx="29.6" fy="24.48"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
-    <radialGradient id="s1f71b-p0-bounce" gradientUnits="userSpaceOnUse" cx="44" cy="119.12" r="47.84"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f71b-p0-crown" gradientUnits="userSpaceOnUse" cx="32.48" cy="29.68" r="33.28"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f71b-p0-base" gradientUnits="userSpaceOnUse" cx="40.4" cy="47.36" r="76.96" fx="29.6" fy="24.48"><stop offset="0%" stop-color="#C3CCEA" /><stop offset="26%" stop-color="#8593C4" /><stop offset="58%" stop-color="#707EB2" /><stop offset="86%" stop-color="#5F6DA3" /><stop offset="100%" stop-color="#444F82" /></radialGradient>
+    <radialGradient id="s1f71b-p0-bounce" gradientUnits="userSpaceOnUse" cx="44" cy="119.12" r="47.84"><stop offset="0%" stop-color="#8C9CFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#8C9CFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#8C9CFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f71b-p0-crown" gradientUnits="userSpaceOnUse" cx="32.48" cy="29.68" r="33.28"><stop offset="0%" stop-color="#E4E8F6" stop-opacity="0.6" /><stop offset="100%" stop-color="#C3CCEA" stop-opacity="0" /></radialGradient>
     <filter id="s1f71b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 

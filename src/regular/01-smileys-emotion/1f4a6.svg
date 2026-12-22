@@ -16,16 +16,16 @@
   </defs>
 
   <g id="layer-drops">
-    <path d="M 44 12 Q 32.24 37.8 17.64 53.03 A 23 23 0 0 0 63.5 56.7 Q 51.5 39.35 44 12 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
-    <path d="M 44 12 Q 32.24 37.8 17.64 53.03 A 23 23 0 0 0 63.5 56.7 Q 51.5 39.35 44 12 Z" fill="url(#s1f4a6-liquid)" />
+    <path d="M 44 12 C 38.89 29.71 19.36 31.6 17.64 53.03 A 23 23 0 0 0 63.5 56.7 C 65.21 35.27 46.23 30.3 44 12 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
+    <path d="M 44 12 C 38.89 29.71 19.36 31.6 17.64 53.03 A 23 23 0 0 0 63.5 56.7 C 65.21 35.27 46.23 30.3 44 12 Z" fill="url(#s1f4a6-liquid)" />
     <ellipse cx="32.75" cy="47.96" rx="8.28" ry="5.52" transform="rotate(-32 32.75 47.96)" fill="#FFFFFF" fill-opacity="0.9" />
     <circle cx="49.77" cy="64.52" r="3.45" fill="#E0FBFF" fill-opacity="0.8" />
-    <path d="M 96 38 Q 91.49 55.09 83.77 66.16 A 15.5 15.5 0 0 0 114.55 62.46 Q 104.42 53.54 96 38 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
-    <path d="M 96 38 Q 91.49 55.09 83.77 66.16 A 15.5 15.5 0 0 0 114.55 62.46 Q 104.42 53.54 96 38 Z" fill="url(#s1f4a6-liquid)" />
+    <path d="M 96 38 C 94.86 49.35 82.19 53 83.77 66.16 A 15.5 15.5 0 0 0 114.55 62.46 C 112.97 49.31 99.79 48.76 96 38 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
+    <path d="M 96 38 C 94.86 49.35 82.19 53 83.77 66.16 A 15.5 15.5 0 0 0 114.55 62.46 C 112.97 49.31 99.79 48.76 96 38 Z" fill="url(#s1f4a6-liquid)" />
     <ellipse cx="93.89" cy="59.66" rx="5.58" ry="3.72" transform="rotate(-32 93.89 59.66)" fill="#FFFFFF" fill-opacity="0.9" />
     <circle cx="105.36" cy="70.82" r="2.32" fill="#E0FBFF" fill-opacity="0.8" />
-    <path d="M 88 84 Q 81.75 95.84 74.07 102.71 A 12 12 0 0 0 97.95 105.09 Q 91.78 96.84 88 84 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
-    <path d="M 88 84 Q 81.75 95.84 74.07 102.71 A 12 12 0 0 0 97.95 105.09 Q 91.78 96.84 88 84 Z" fill="url(#s1f4a6-liquid)" />
+    <path d="M 88 84 C 85.25 92.17 75.06 92.76 74.07 102.71 A 12 12 0 0 0 97.95 105.09 C 98.95 95.14 89.07 92.55 88 84 Z" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f4a6-blur-shadow)" />
+    <path d="M 88 84 C 85.25 92.17 75.06 92.76 74.07 102.71 A 12 12 0 0 0 97.95 105.09 C 98.95 95.14 89.07 92.55 88 84 Z" fill="url(#s1f4a6-liquid)" />
     <ellipse cx="81.93" cy="100.3" rx="4.32" ry="2.88" transform="rotate(-32 81.93 100.3)" fill="#FFFFFF" fill-opacity="0.9" />
     <circle cx="90.81" cy="108.94" r="1.8" fill="#E0FBFF" fill-opacity="0.8" />
   </g>

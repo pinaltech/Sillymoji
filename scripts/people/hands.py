@@ -51,19 +51,51 @@ def _inside(pt, poly):
     return c
 
 
+def _outline(p, n=10):
+    """Dense polygon of a blob, following the same Catmull-Rom curve cr_d() draws."""
+    P, k, out = p.pts, len(p.pts), []
+    for i in range(k):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[(i + 1) % k], P[(i + 2) % k]
+        c1 = [p1[j] + (p2[j] - p0[j]) / 6 * p.tension for j in (0, 1)]
+        c2 = [p2[j] - (p3[j] - p1[j]) / 6 * p.tension for j in (0, 1)]
+        for s in range(n):
+            t = s / n
+            out.append(tuple((1 - t) ** 3 * p1[j] + 3 * (1 - t) ** 2 * t * c1[j] + 3 * (1 - t) * t * t * c2[j] + t ** 3 * p2[j] for j in (0, 1)))
+    return out
+
+
+def _root_poke(p, contour):
+    """How far the back half of a digit's round root cap sticks out of the palm (0 = hidden)."""
+    (x, y, r), (x1, y1, _) = p.pts[0], p.pts[1]
+    a = math.atan2(y - y1, x - x1)
+    worst = 0.0
+    for k in range(-8, 9):
+        q = (x + r * math.cos(a + k * math.pi / 16), y + r * math.sin(a + k * math.pi / 16))
+        if not _inside(q, contour):
+            worst = max(worst, min(math.dist(q, c) for c in contour))
+    return worst
+
+
 def audit_pose(pose):
     """Construction audit (spec 15.5 A.1, A.4): returns a list of problems.
     * thenar-disc: an ellipse part drawn after a palm blob in the same group, centred inside the palm.
     * finger-on-palm: a chain drawn after the palm whose root sits inside the palm and whose tip leaves it (an extended
       digit lying on top of the hand; it must be ext() so the palm hides its root).  melt() digits and curled stubs
-      shorter than 20 units (15.5 C.10) are lying digits by design and are not flagged."""
+      shorter than 20 units (15.5 C.10) are lying digits by design and are not flagged.
+    * root-knob: the round root of an ext or melted digit sticks out past the palm contour (A.3)."""
     out = []
     for gi, g in enumerate(pose.groups):
         palm = None
+        contour = next((_outline(p) for p in g.parts if p.kind == "blob" and p.name == "palm"), None)
         for p in g.parts:
             if p.kind == "blob" and p.name == "palm" and palm is None:
                 palm = [(q[0], q[1]) for q in p.pts]
                 continue
+            if p.kind == "chain" and contour and not getattr(p, "over_ok", False) and (getattr(p, "ext", False) or getattr(p, "melted_root", False)):
+                k = _root_poke(p, contour)
+                if k > 1.4:
+                    out.append(f"group {gi} ({g.tag}): root-knob, the round root of the digit at ({p.pts[0][0]:.0f}, {p.pts[0][1]:.0f}) "
+                               f"pokes {k:.1f} past the palm")
             if palm is None or getattr(p, "ext", False) or getattr(p, "melted", False) or getattr(p, "over_ok", False):
                 continue
             if p.kind == "ell" and _inside((p.pts[0], p.pts[1]), palm):
@@ -90,7 +122,7 @@ def build_pose(stem, title, pose, tones, desc=None):
     shapes = [(g, SkinShape(g.parts, pl, g.seams), tones[g.slot % len(tones)]) for g in pose.groups]
     # Spec 15.2: soft #A9B4FF perimeter rim light on dark-skin (1f3fe/1f3ff) hands & body parts, clipped to safe rect (5..123)
     rim_els = [sh.all_els("#A9B4FF", ' stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"')
-               for g, sh, tn in shapes if isinstance(tn, str) and tn in ("fe", "ff")]
+               for g, sh, tn in shapes if (tn.get("dark") if isinstance(tn, dict) else tn in ("fe", "ff"))]
     if rim_els:
         guard = d.clip("clip-rimguard", '<rect x="5" y="5" width="118" height="118" />')
         d.add(layer("layer-rim", f'<g clip-path="{guard}"><g opacity="0.72" filter="{d.filt(1.0)}">' + "".join(rim_els) + "</g></g>"))
@@ -167,10 +199,62 @@ def palm_blob(wide=35.0, top=-8.0, bottom=54.0, name="palm"):
                  (w * 0.6, 47), (w * 0.9, 34), (w, 16), (w - 2, 0), (w * 0.5, top), (0, top - 2), (-w * 0.5, top)], name=name)
 
 
+def thumb_palm(thumb, left=(-34.4, 0.0, 0.0), right=(34.4, 5.0, 0.0), bottom=54.0, wrist=False):
+    """Palm whose contour carries the thumb (spec 15.5 A.6): the thumb's outer edge runs into the heel of the palm as one
+    convex curve and a soft web joins its inner edge to the index, so the thumb's round root never shows as a knob beside
+    the wrist.  thumb: the root-first control points of the digit; left/right: outer edges of the index and pinky roots as
+    (x, y, lean), so the palm leaves each finger along its own edge instead of stepping out as a shoulder.
+    wrist=True runs the palm down into a sleeve instead of closing it with a rounded heel."""
+    c = smooth(thumb, 8)
+
+    def edge(i, side, inset):
+        (x0, y0, _), (x, y, r), (x1, y1, _) = c[i - 1], c[i], c[i + 1]
+        L = math.hypot(x1 - x0, y1 - y0)
+        dx, dy = (x1 - x0) / L, (y1 - y0) / L
+        return (x + side * dy * (r - inset), y - side * dx * (r - inset)), (dx, dy)
+
+    def bez(p0, p1, p2, p3):
+        # sampled evenly: a Catmull-Rom blob through unevenly spaced points bulges at its corners
+        n = max(3, round(math.dist(p0, p3) / 4))
+        return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * q + t ** 3 * e for a, b, q, e in zip(p0, p1, p2, p3))
+                for t in [k / n for k in range(n)]]
+
+    def line(p0, p1):
+        return bez(p0, p0, p1, p1)
+
+    def go(p, d, k):
+        return (p[0] + d[0] * k, p[1] + d[1] * k)
+    lean = [(math.sin(math.radians(e[2])), -math.cos(math.radians(e[2]))) for e in (left, right)]   # up each outer finger
+    lf, rt = (left[0] + 0.5, left[1]), (right[0] - 0.5, right[1])
+    outer, d = edge(8, 1, 0.3)
+    wi = next((i for i in range(6, len(c) - 1) if edge(i, -1, 0)[0][0] < lf[0] - 1.5), len(c) - 3)
+    web, dw = edge(wi, -1, 0.5)
+    gap = max(math.dist(lf, web), 4)
+    pts = bez(lf, go(lf, lean[0], -0.6 * gap), go(web, dw, -0.3 * gap), web) + line(web, c[8][:2]) + line(c[8][:2], outer)
+    if wrist:
+        cuff_l, cuff_r = (-22.5, 58.0), (22.5, 58.0)
+        pts += bez(outer, go(outer, d, -10), (-22.5, 48), cuff_l) + line(cuff_l, (-22.5, 72)) + line((-22.5, 72), (22.5, 72)) + line((22.5, 72), cuff_r)
+        pts += bez(cuff_r, (22.5, 46), go(rt, lean[1], -26), rt)
+    else:
+        heel = (4.0, bottom)
+        pts += bez(outer, go(outer, d, -20), (heel[0] - 23, bottom), heel)
+        pts += bez(heel, (heel[0] + 24, bottom), go(rt, lean[1], -0.5 * (bottom - rt[1])), rt)
+    top = [(right[0] * 0.62, -8.0), (0.0, -10.0), (left[0] * 0.55, -9.0)]
+    for p, q in zip([rt] + top, top + [lf]):
+        pts += line(p, q)
+    return blob(pts, name="palm")
+
+
+def root_edge(x, y, ang, side, r=FW):
+    """Outer edge of a finger root leaning by ang degrees (side -1 = index side, 1 = pinky side)."""
+    a = math.radians(ang)
+    return (x + side * r * math.cos(a), y + side * r * math.sin(a), ang)
+
+
 def open_hand(spread=0.0, tips=(50, 58, 52, 42), fingers=(1, 1, 1, 1), thumb=True, gap_seams=True, together=0.0,
-              splay_thumb=0.0, palm_wide=35.0, thumb_len=1.0, back=False, wrist=54.0, angs=None, xoff=(0, 0, 0, 0), fold=True):
+              splay_thumb=0.0, palm_wide=35.0, thumb_len=1.0, back=False, wrist=False, angs=None, xoff=(0, 0, 0, 0), fold=True):
     """Palm-facing hand, fingers up, thumb on viewer-left.  fingers: 1 extended / 0 omitted."""
-    parts, seams = [palm_blob(palm_wide, bottom=wrist)], []
+    parts, seams = [], []
     xs = [x * (1 - together) + (-17.2 * 1.5 + 17.2 * i) * together + xoff[i] for i, x in enumerate(FX)]
     if angs is None:
         angs = [spread * (i - 1.5) / 1.5 for i in range(4)]
@@ -197,7 +281,11 @@ def open_hand(spread=0.0, tips=(50, 58, 52, 42), fingers=(1, 1, 1, 1), thumb=Tru
         k = thumb_len
         tip = (-50 - t, 8 - 0.4 * t - (k - 1) * 8)
         # one smooth curved digit whose root is hidden under the palm's lower-left edge (the palm forms the thenar mound)
-        parts.insert(0, ext(chain(smooth([(-17, 38, 11.8), (-34 - t * 0.4, 27 - t * 0.3, 10.4), (tip[0], tip[1], 9.2)], 4), cast=True, sheen=True)))
+        pts = [(-15, 35, 10.8), (-34 - t * 0.4, 26 - t * 0.3, 10.4), (tip[0], tip[1], 9.2)]
+        parts.insert(0, thumb_palm(pts, root_edge(xs[0], FBY[0], angs[0], -1), root_edge(xs[3], FBY[3], angs[3], 1), wrist=wrist))
+        parts.insert(0, ext(chain(smooth(pts), cast=True, sheen=True)))
+    else:
+        parts.insert(0, palm_blob(palm_wide))
     return parts, seams
 
 
@@ -305,7 +393,7 @@ def pose_raised():
 
 
 def pose_vulcan():
-    parts, seams = open_hand(angs=[-4, -1, 10, 15], xoff=(0, 0, 7, 9), palm_wide=38, splay_thumb=4, gap_seams=True)
+    parts, seams = open_hand(angs=[-4, -1, 10, 15], xoff=(0, 0, 6, 7), palm_wide=38, splay_thumb=4, gap_seams=True)
     return Pose([Group(parts, seams)])
 
 
@@ -329,13 +417,13 @@ def flat_hand(back=False, cup=0.0):
     """Open hand with the four fingers held together (palm or back view), thumb relaxed alongside; local fingers-up frame."""
     tips = (47, 54, 50, 41)
     angs = [-1.5 - cup * 0.2, 0, 1.5 + cup * 0.2, 3 + cup * 0.4]
-    parts, seams = open_hand(tips=tips, angs=angs, together=1.0, splay_thumb=-8, gap_seams=not back, palm_wide=33.0)
+    parts, seams = open_hand(tips=tips, angs=angs, together=1.0, splay_thumb=-8, gap_seams=not back, palm_wide=33.0, wrist=True)
     return parts, seams
 
 
 def _cuffed(parts, seams, rot, mirror=False, back=False):
-    return Pose([Group(parts, seams)], rot=rot, mirror=mirror, under=cuff(-30, 50, 30, 76, tag="cuff"),
-                extra_bbox=[(-30, 76), (30, 76)], box=(12, 14, 116, 114))
+    return Pose([Group(parts, seams)], rot=rot, mirror=mirror, over=cuff(-29, 56, 29, 80, tag="cuff"),
+                extra_bbox=[(-29, 80), (29, 80)], box=(12, 14, 116, 114))
 
 
 def pose_rightwards():
@@ -405,7 +493,7 @@ SIDE_ROLLS = (("pinky", 44.5, 7.3, -10, 18.5, 6, 1.22), ("ring", 30.5, 8.5, -12,
 ROLL_TAGS = tuple(t[0] for t in SIDE_ROLLS)
 
 
-def side_fist_groups(thumb="up"):
+def side_fist_groups(thumb="up", wrist=False):
     """Side-on fist in the thumbs-up frame (spec 15.3 / 15.5 C): a heel mass behind, four curled finger rolls that fan
     and stagger (middle reaches furthest, pinky shortest and lowest, each its own gradient + contact shadow), and ONE
     curvy thumb/thenar body drawn last whose edge hides the tucked fingertips, so no roll ends in a cap on the palm.
@@ -422,7 +510,9 @@ def side_fist_groups(thumb="up"):
     else:
         pad = blob([(-18, 56), (-30, 45), (-34, 26), (-33, 6), (-27, -8), (-17, -12), (-9, -6), (-3, 4), (1, 16), (-1, 32),
                     (-6, 45), (-11, 55)], name="palm")
-        th = melt([(-20, -2, 10.2), (-8, -9.5, 9.6), (5, -11.5, 9.0), (15, -10, 8.2)], split=0.4, sheen=False)
+        if wrist:
+            pad.pts[:7] = [(-17, 55), (-28, 49), (-40, 45), (-52, 44), (-66, 44), (-66, 6), (-54, 6), (-44, 3), (-34, -3.5), (-24, -11.5), (-14, -17.4), (-6, -10)]
+        th = melt(smooth([(-19, 0, 9.6), (-8, -9.5, 9.6), (5, -11.5, 9.0), (15, -10, 8.2)], 5), split=0.4, sheen=False)
         gs.append(Group([pad] + th, tag="thumb", shadow_k=0.48, share="fist", shadow_on=ROLL_TAGS))
     return gs
 
@@ -450,7 +540,7 @@ def oncoming_groups():
     for x, y0, y1, r in ((30.5, -11, 7, 9.4), (10.5, -17, 9, 10.2), (-10.0, -19, 10, 10.5), (-30.5, -15, 8, 9.8)):
         knuckles.append(chain([(x, y0, r), (x, y1, r * 0.98)], cast=True, sheen=False))
     seams = stub_seams(list(reversed(knuckles)), stop=11.0, t0=0.35, t1=0.9)
-    thumb = melt([(-27, 21, 10.6), (-14, 24.5, 10.6), (1, 24.5, 10.2), (14, 22.0, 9.6), (23, 18.0, 8.8)], split=0.26, sheen=False)
+    thumb = melt(smooth([(-27, 21, 10.6), (-14, 24.5, 10.6), (1, 24.5, 10.2), (14, 22.0, 9.6), (23, 18.0, 8.8)], 5), split=0.26, sheen=False)
     return [Group([body] + knuckles, seams, tag="fist", shadow=False, share="oncoming"),
             Group(thumb, [], tag="thumb", shadow=True, shadow_k=0.85, share="oncoming", shadow_on=("fist",))]
 
@@ -541,13 +631,14 @@ def pose_crossed():
 
 
 def pose_lovesign():
-    parts = [palm_blob(35)]
+    tp = [(-15, 35, 10.8), (-35, 30, 10.4), (-51, 21, 9.2)]
+    parts = [thumb_palm(tp, root_edge(-25.8, 0, -7, -1), root_edge(25.8, 5, 12, 1))]
     # Distinct domed knuckles drawn right-to-left so middle casts its 315-deg shadow onto ring cleanly
     mid, ring = stub(-8.8, -8.5, 22, 8.3), stub(8.8, -6.5, 22, 8.2)
     parts += [ring, mid]
     parts.append(finger(-25.8, 0, 56, -7))
     parts.append(finger(25.8, 5, 48, 12))
-    parts.insert(0, ext(chain(smooth([(-17, 38, 11.8), (-35, 31, 10.4), (-51, 21, 9.2)], 4), cast=True, sheen=True)))
+    parts.insert(0, ext(chain(smooth(tp), cast=True, sheen=True)))
     return Pose([Group(parts, [])])
 
 
@@ -563,12 +654,15 @@ def pose_horns():
 
 def pose_callme():
     """Call-me hand (1f919): thumb and pinky stretched out, index/middle/ring folded on the palm as tidy stubs."""
-    parts, seams = [palm_blob(34)], []
+    tp = [(-15, 35, 10.8), (-34, 26, 10.6), (-50, 13, 9.6)]
+    # right = the pinky's lower edge, so it flows into the side of the palm the same way the thumb's does
+    palm = thumb_palm(tp, (-33.0, 1.0, 0.0), (42.3, 1.2, 47.0))
+    parts, seams = [palm], []
     # Right-to-left draw order so each curled finger casts its 315-deg shadow onto its right neighbour
     for x, top, ln in ((9.0, -7, 20), (-7.5, -9, 21), (-24.0, -6, 20)):
         parts.append(chain([(x, top, 8.5), (x + 1.0, top + ln, 8.2)], cast=True, sheen=False))
     parts.insert(0, ext(chain([(24, 6, 8.8), (37, -5, 8.5), (49, -17, 8.2)], cast=True, sheen=True)))   # pinky out
-    parts.insert(0, ext(chain(smooth([(-17, 38, 11.8), (-34, 27, 10.6), (-50, 14, 9.6)], 4), cast=True, sheen=True)))  # thumb out
+    parts.insert(0, ext(chain(smooth(tp), cast=True, sheen=True)))  # thumb out
     return Pose([Group(parts, seams)], rot=22, box=(8, 12, 120, 116))
 
 
@@ -590,9 +684,9 @@ def pose_ok():
 
     # Group 2: smooth rounded palm + upward-curving opposing thumb with matching tubular 3D sheen,
     # leaving a tight, crisp ~2px separation gap between the aligned rounded index fingertip and thumb tip
-    palm = blob([(-7.5, 6), (-7.5, 19), (-11.5, 29), (-5.0, 39), (10, 44.5), (25, 43.5), (36, 31), (39, 13), (35, 0),
+    palm = blob([(-7.5, 6), (-7.5, 16), (-9.5, 23.5), (-8, 33), (-6.0, 40.9), (3.0, 42.8), (13, 44.8), (25, 43.8), (36, 31), (39, 13), (35, 0),
                  (22, -6), (7, -7), (-5, -3)], name="palm")
-    th_pts = [(3.0, 32.5, 9.0), (-12.5, 32.5, 8.4), (-26.5, 27.0, 7.6), (-31.8, 20.5, 6.8)]
+    th_pts = [(3.0, 33.5, 8.6), (-12.5, 32.5, 8.4), (-26.5, 27.0, 7.6), (-31.8, 20.5, 6.8)]
     th = ext(chain(smooth(th_pts, 4), cast=True, sheen=True))
     palm_g = Group([palm, th], [], tag="palm", shadow=False, share="ok")
 
@@ -605,7 +699,7 @@ def pose_pinched():
     zero fingers or thumb overlap the base of the hand), four arched fingers converging at the top apex, and a clearly
     bowed opposing thumb curving out-left and bending inward to pinch the index tip over a clean pinch window."""
     # Smooth palm + lower-right wrist; drawn AFTER ext() digits so all roots dissolve seamlessly into the hand base
-    palm = blob([(-18, 22), (-17, 36), (-6, 48), (7, 57), (22, 54), (27, 40), (30, 20), (27, 2),
+    palm = blob([(-16, 20), (-17, 28), (-20.0, 34.6), (-14.0, 42.5), (-4.5, 51), (7, 57), (22, 54), (27, 40), (30, 20), (27, 2),
                  (16, -6), (2, -4), (-11, 6)], name="palm")
     parts = [palm]
     # Four fingers (ext: roots hidden under palm, arching up from the right knuckles and bending left to one pinched cluster)
@@ -625,9 +719,10 @@ def pose_pinched():
                 rot=-14, box=(12, 10, 116, 118))
 
 
-def smooth(pts, n=4):
+def smooth(pts, n=7):
     """Catmull-Rom resample of (x, y, r) chain points (keeps curved fingers round instead of angular)."""
     out = []
+    n = max(n, 7)   # fewer steps show as straight facets on the silhouette at 128px and up
     P = pts
     for i in range(len(P) - 1):
         p0, p1, p2, p3 = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
@@ -646,9 +741,9 @@ def pose_pinching():
     thumb (bottom) over a tight, unmistakable pinch gap with a smooth U-shaped web (zero LEGO-clamp angles), and three
     gently curved fingers tucked compactly inside the palm."""
     # Organic rounded palm & back-of-hand (smooth continuous top/right curve, zero stairstep bumps)
-    palm = blob([(-2, -16), (8, -21), (26, -16), (36, -1), (34, 18), (23, 33), (7, 37), (-5, 30), (-5, 12), (-3, -4)], name="palm")
+    palm = blob([(-3, -19), (3, -31.4), (15, -27.5), (28, -17), (36, -1), (34, 18), (23, 33), (7, 37), (-5, 30), (-5, 12), (-3, -4)], name="palm")
     # Naturally arched index finger flowing seamlessly from upper knuckle with matching tubular 3D sheen
-    idx = ext(chain(smooth([(12, -19, 8.2), (-8, -26, 7.6), (-27, -21, 7.1), (-39, -10.5, 6.7)], 4), cast=True, sheen=True))
+    idx = ext(chain(smooth([(12, -17.5, 8.2), (-8, -26, 7.6), (-27, -21, 7.1), (-39, -10.5, 6.7)], 4), cast=True, sheen=True))
     gs = [Group([idx, palm], [], tag="palm", shadow=False, share="pinch")]
     # Three gently curved curled fingers tucked neatly inside the palm (curved organically, never flat horizontal slats)
     curled_specs = (
@@ -660,7 +755,7 @@ def pose_pinching():
     for tag, pts in curled_specs:
         gs.append(Group([chain(smooth(pts, 3), cast=True, sheen=False)], tag=tag, share="pinch", shadow_k=0.62))
     # Smooth rounded lower-left thenar mound (flush with inner web curve, zero upper bump) + upward-angled opposing thumb
-    pad = blob([(6, 36), (-6, 32), (-11, 22), (-7, 13), (2, 13), (9, 19), (10, 29), (7, 35)], name="palm")
+    pad = blob([(8, 37), (-3, 33.6), (-14, 28.9), (-15, 21), (-6, 16.6), (3, 15.6), (9, 20), (11, 29)], name="palm")
     th = ext(chain(smooth([(-3, 25, 8.7), (-16, 20.5, 8.0), (-29, 13.5, 7.4), (-38, 7.5, 6.9)], 4), cast=True, sheen=True))
     gs.append(Group([th, pad], [], tag="thumb", shadow=True, shadow_k=0.48, share="pinch", shadow_on=roll_tags))
     return Pose(gs, rot=-10, box=(10, 12, 118, 116))
@@ -683,18 +778,22 @@ def pose_cross_thumb():
         palm_parts.append(st)
     palm_g = Group(palm_parts, stub_seams(list(reversed(stubs))), tag="palm", shadow=False, share="fh")
     # thumb rises smoothly from the thenar side (shadow_on=('idx',) only so its root melts cleanly into palm, 15.5 A.2)
-    thumb_g = Group([chain(smooth([(-21, 28, 10.6), (-23, 10, 10.0), (-15, -10, 9.2), (-5, -28, 8.3)], 4), cast=True, sheen=False)],
+    thumb_g = Group([chain(smooth([(-18.5, 28, 10.2), (-22, 10, 10.0), (-15, -10, 9.2), (-5, -28, 8.3)], 4), cast=True, sheen=False)],
                     tag="thumb", shadow=True, shadow_k=1.22, share="fh", shadow_on=("idx",))
     return Pose([back, palm_g, thumb_g])
 
 
 # --- single finger raised from a closed hand ---
-def point_hand(up="index", view="palm"):
+def point_hand(up="index", view="palm", wrist=False):
     """One finger raised from a closed hand (palm view: thumb folded across the curled fingers; back view: smooth back
     of the hand, knuckle row along the top, thumb tucked along the side). The raised finger's root is hidden under the
     hand and the thumb's root melts into it, so nothing looks stuck on."""
     body = blob([(-31, -4), (-33, 14), (-30, 32), (-20, 44), (-2, 50), (16, 48), (30, 38), (35, 20), (34, 0), (26, -10),
                  (8, -13), (-14, -12)], name="palm")
+    if view == "back" or wrist:
+        # thumb edge flows into the wrist, and the wrist runs down into the cuff
+        body = blob([(-31, -4), (-33, 12), (-39.4, 24), (-36.5, 35), (-28, 46), (-23, 57), (-22.5, 72), (22.5, 72), (22.5, 57), (26, 45),
+                     (33, 32), (35, 18), (34, 0), (26, -10), (8, -13), (-14, -12)], name="palm")
     X = {"index": -17.0, "middle": -0.5, "ring": 15.5, "pinky": 29.8}
     tops = {"index": -11.0, "middle": -13.0, "ring": -11.0, "pinky": -5.0}
     parts = [body]
@@ -727,7 +826,7 @@ def point_hand(up="index", view="palm"):
             ]
         # thumb folded across the curled fingers, root melting into the thenar side of the palm (sheen=False per 15.5 B.8)
         tip_x = X["middle"] + 6 if up != "middle" else X["ring"] - 2
-        parts += melt([(-19, 33, 11.0), (-9, 27, 10.4), (tip_x - 6, 21.5, 9.8), (tip_x, 20, 9.2)], split=0.34, sheen=False)
+        parts += melt([(-15.5, 31, 10.4), (-9, 27, 10.2), (tip_x - 6, 21.5, 9.8), (tip_x, 20, 9.2)], split=0.34, sheen=False)
         # Clean lower thumb-fold crease aligned flush along the thumb's lower shadow contour
         seams.append([(-12.5, 38.2), (1.0, 31.8), (tip_x + 2.5, 26.8)])
     else:
@@ -736,6 +835,7 @@ def point_hand(up="index", view="palm"):
         for k in curled:
             r = 7.4 if k == "pinky" else 8.4
             humps[k] = ext(chain([(X[k], tops[k] + 2.5, r), (X[k], tops[k] + 12, r)], cast=True, sheen=False))
+            humps[k].over_ok = True   # drawn knuckle-first: its round start is the knuckle itself, not a root
             parts.insert(0, humps[k])
         # short grooves from the valleys between the knuckles down the back of the hand: the folded fingers read as four
         # fingers, not as a bumpy mitten (v1.3.8)
@@ -743,7 +843,7 @@ def point_hand(up="index", view="palm"):
         seams += stub_seams(order, t0=0.1, t1=1.9)
         # thumb tucked BEHIND the side of the hand (ext, drawn under the back of the hand): only its outer curve shows past
         # the hand's edge, so it never sits on the hand as a lump with a contact-shadow outline (spec 15.5 B.9)
-        parts.insert(0, ext(chain(smooth([(-22, 40, 10.6), (-29, 28, 10.2), (-32.5, 14, 9.8), (-31, 1, 9.2)], 4), cast=True, sheen=False)))
+        parts.insert(0, ext(chain(smooth([(-18, 36, 9.6), (-28.5, 26, 10.2), (-32.5, 14, 9.8), (-31, 1, 9.2)], 4), cast=True, sheen=False)))
     return parts, seams
 
 
@@ -759,36 +859,31 @@ def pose_middle():
 
 def pose_backhand_up(mirror=False, rot=0.0):
     parts, seams = point_hand("index", "back")
-    return Pose([Group(parts, seams)], mirror=mirror, rot=rot, under=cuff(-30, 46, 34, 72, tag="cuff"), extra_bbox=[(-30, 72), (34, 72)])
+    return Pose([Group(parts, seams)], mirror=mirror, rot=rot, over=cuff(-29, 54, 29, 78, tag="cuff"), extra_bbox=[(-29, 78), (29, 78)])
 
 
 def pose_point_viewer():
-    """Index pointing at viewer (1faf5, spec 15.3): compact foreshortened index barrel expanding into a domed fingertip
-    pad facing straight forward (pad radius <= 1.4x knuckle radius), flanked by tucked thumb and staggered knuckles.
-    All groups share one unified hand gradient box ('viewer') so shading matches 270a and every other hand."""
-    fist = blob([(-32, -24), (-36, -2), (-30, 16), (-12, 24), (12, 22), (29, 13), (36, -5), (34, -25), (18, -38), (-14, -38)])
-    gs = [
-        Group([fist], tag="fist", shadow=False, share="viewer"),
-        # Three naturally staggered curled knuckles behind on the right (middle tallest, pinky shortest; shared gradient)
-        Group([chain([(28.5, -22, 8.2), (28.5, 2, 8.2 * 0.97)], cast=True, sheen=False)], tag="pinky", share="viewer", shadow_k=0.82),
-        Group([chain([(13.0, -31, 9.0), (13.0, -2, 9.0 * 0.97)], cast=True, sheen=False)], tag="ring", share="viewer", shadow_k=0.82),
-        Group([chain([(-3.0, -35, 9.4), (-3.0, -4, 9.4 * 0.97)], cast=True, sheen=False)], tag="middle", share="viewer", shadow_k=0.82),
-        # Tucked thumb curving neatly around the left side of the fist
-        Group([chain(smooth([(-29, 12, 10.2), (-32, -4, 9.6), (-23, -17, 8.6)], 4), cast=True, sheen=False)],
-              tag="thumb", share="viewer", shadow_k=0.78),
-        # Compact foreshortened pointing index finger aimed straight at the viewer
-        Group([chain(smooth([(-14, -18, 10.8), (-11, -10, 12.4), (-8, -1, 14.0), (-6.5, 4.5, 14.8)], 4), cast=True, sheen=False)],
-              tag="point", share="viewer", shadow_k=0.95),
-    ]
+    """Index pointing at the viewer (1faf5, spec 15.3): the finger comes straight at us, so its domed pad is the nearest and
+    largest shape and breaks the outline of the closed hand.  The whole hand is turned so the arm comes in from the upper right, out of a
+    cuff, and the finger runs down-left: upright, the same shapes read as a plain fist or worse at 16px (R17)."""
+    hand = blob([(-26, -32), (-32, -16), (-27, 1), (-10, 9), (12, 9), (30, 5), (38, -10), (36, -27), (26, -38), (21, -48), (20, -64), (-14, -64), (-14, -48), (-19, -40)], name="palm")
+    rolls = [chain([(x, y, r), (x + 0.6, y + ln, r * 0.98)], cast=True, sheen=False)
+             for x, y, ln, r in ((33.0, -21, 17, 8.2), (18.0, -28, 24, 9.0), (2.5, -31, 26, 9.4))]
+    thumb = ext(chain(smooth([(-16, -10, 10.0), (-31, -17, 9.8), (-43, -31, 8.8)]), cast=True, sheen=True))
+    return Pose([
+        Group([thumb, hand] + rolls, stub_seams(list(reversed(rolls))), tag="fist", shadow=False, share="viewer"),
+        Group([chain(smooth([(-15, -26, 10.8), (-15, -14, 11.8), (-14.5, -1, 13.2), (-14, 9, 15.2)]), cast=True, sheen=False)],
+              tag="point", bounce_k=0.25, shadow_k=1.25),
+    ], over=compose(pad_bloom((-19, 5)), cuff(-21, -74, 27, -52, tag="cuff")), extra_bbox=[(-21, -74), (27, -74)],
+        rot=38, box=(12, 12, 116, 116))
 
-    def over(d, pl, tones):
-        S = SKIN[tones[0]]
-        hi = pl(-10, -1)
-        # no knuckle crease across the finger (spec 15.5 D.15); subtle soft crown bloom on the forward pad
-        return [
-            f'<ellipse cx="{f(hi[0])}" cy="{f(hi[1])}" rx="{f(pl.r(6.0))}" ry="{f(pl.r(4.4))}" transform="rotate(-26 {f(hi[0])} {f(hi[1])})" fill="{S["crown"]}" fill-opacity="0.34" filter="{d.filt(1.2)}" />',
-        ]
-    return Pose(gs, over=over, box=(22, 20, 106, 110))
+
+def pad_bloom(c):
+    def fn(d, pl, tones):
+        x, y = pl(*c)
+        return [f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(pl.r(8.5))}" ry="{f(pl.r(7))}" transform="rotate(-26 {f(x)} {f(y)})" '
+                f'fill="{SKIN[tones[0]]["crown"]}" fill-opacity="0.42" filter="{d.filt(1.8)}" />']
+    return fn
 
 
 # --- closed ---
@@ -835,9 +930,9 @@ def pose_oncoming_fist():
 
 def pose_fist_left():
     """1f91b: side fist pointing left (knuckles left), thumb folded on top, wrist running right into the cuff."""
-    def under(d, pl, tones):
-        return cuff(-54, -2, -24, 52, tag="cuff", ramp="blue")(d, pl, tones)
-    return Pose(side_fist_groups("fold"), mirror=True, rot=8, under=under, extra_bbox=[(-54, -2), (-54, 52)], box=(12, 16, 116, 112))
+    def sleeve(d, pl, tones):
+        return cuff(-72, -2, -48, 52, tag="cuff", ramp="blue")(d, pl, tones)
+    return Pose(side_fist_groups("fold", wrist=True), mirror=True, rot=8, over=sleeve, extra_bbox=[(-72, -2), (-72, 52)], box=(12, 16, 116, 112))
 
 
 def pose_fist_right():
@@ -957,13 +1052,17 @@ def pose_heart_hands():
             [(-37, 0, 7.8), (-37, -21, 7.6), (-28, -34, 7.2), (-15, -35, 6.8), (-7.5, -27, 6.2)],   # index
         )
         parts = [ext(chain(smooth(pts(f), 4), cast=True, sheen=(k == 2))) for k, f in enumerate(fingers)]
+        for p in parts:
+            p.arch = True
         # thumbs start high on the palm's inner edge and curve in, ending ~28 deg below horizontal: the window's sides
         # taper continuously into a soft, wide point (a straight 45 deg thumb gave vertical sides and a sharp V; flattening
         # only the tips gave a square bottom)
         parts.append(ext(chain(smooth(pts([(-37, 2, 9.4), (-29, 17, 8.8), (-19, 29, 8.0), (-7, 35.5, 7.0)]), 4),
                                cast=True, sheen=True)))
-        palm = blob([(sx * x, y) for x, y in ((-31, -6), (-40, -14), (-50, -13), (-55, -1), (-56, 16), (-55, 30),
-                                              (-51, 41), (-43, 46), (-35, 42), (-30, 32), (-27, 20), (-29, 6))], name="palm")
+        parts[-1].arch = True
+        # the wrist stays about as wide as the hand and ends flat-round (a narrow end reads as a drip)
+        palm = blob([(sx * x, y) for x, y in ((-31, -6), (-40, -14), (-50, -13), (-55, -1), (-56, 16), (-56, 32),
+                                              (-55, 43), (-49, 48), (-35, 48), (-29, 43), (-27, 32), (-26.5, 19), (-29, 6))], name="palm")
         return Group(parts + [palm], [], 0, "hl" if sx < 0 else "hr", share="heart", shadow_k=0.26)
     return Pose([half(-1), half(1)], box=(8, 10, 120, 118))
 
@@ -994,8 +1093,9 @@ def pose_handshake():
         if k < 3:
             ox, oy = nv[0] * sp * 0.5, nv[1] * sp * 0.5
             seams.append([(rx + ox + dv[0] * 9, ry + oy + dv[1] * 9), (rx + ox + dv[0] * (ln - 6), ry + oy + dv[1] * (ln - 6))])
+    parts[0].over_ok = True   # the near thumb, drawn last, covers this finger's root
     parts.append(near)
-    parts += melt([(34, -13, 9.4), (18, -21, 9.0), (0, -25, 8.6), (-18, -24, 7.8), (-30, -18, 7.2)], cast=True, sheen=False, split=0.45)
+    parts += melt(smooth([(34, -13, 9.4), (18, -21, 9.0), (0, -25, 8.6), (-18, -24, 7.8), (-30, -18, 7.2)], 5), cast=True, sheen=False, split=0.45)
 
     # a fuller clasp: stretch the hand parts 1.2x vertically (cuffs are already authored at that height)
     for prt in [far] + far_tips + parts:
@@ -1016,7 +1116,7 @@ def capsule_world(pl, a, b, r):
     return d, (min(A[0], B[0]) - R, min(A[1], B[1]) - R, max(A[0], B[0]) + R, max(A[1], B[1]) + R)
 
 
-def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0):
+def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0, crown=True):
     """Pen from a (top) to b (writing tip); plum tip cone."""
     def fn(d, pl, tones):
         ux, uy = b[0] - a[0], b[1] - a[1]
@@ -1024,7 +1124,7 @@ def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0):
         ux, uy = ux / L, uy / L
         bodyend = (b[0] - ux * tip_len, b[1] - uy * tip_len)
         dd, bb = capsule_world(pl, a, bodyend, r)
-        o = solid(d, "pen", dd, bb, ramp, shadow=False)
+        o = solid(d, "pen", dd, bb, ramp, shadow=False, crown=crown)
         n = (-uy, ux)
         p1 = pl(bodyend[0] + n[0] * r, bodyend[1] + n[1] * r)
         p2 = pl(bodyend[0] - n[0] * r, bodyend[1] - n[1] * r)
@@ -1057,7 +1157,10 @@ def pose_writing():
     # thumb pinching from below, tip resting on the pen just behind the index tip
     parts += melt([P(0.36, -21, 11.0), P(0.48, -16, 10.0), P(0.60, -11.5, 9.0), P(0.665, -10, 8.4)], split=0.34)
     # index along the top of the pen, tip near the nib
-    parts += melt([P(0.28, 3, 10.0), P(0.45, 7.5, 9.2), P(0.62, 8.0, 8.6), P(0.735, 6.2, 8.0)], split=0.3)
+    index = melt([P(0.28, 3, 10.0), P(0.45, 7.5, 9.2), P(0.62, 8.0, 8.6), P(0.735, 6.2, 8.0)], split=0.3)
+    for p in index:
+        p.over_ok = True   # its root is the hand's upper edge along the pen, not a knob on the palm
+    parts += index
     pen = pen_under(A, B, 4.6)
     squig = [(-62, 50), (-54, 45), (-47, 51), (-39, 46)]
 
@@ -1069,13 +1172,14 @@ def pose_writing():
 
 
 def pose_nail_polish():
-    parts = [palm_blob(34, bottom=54)]  # palm_blob is name="palm"; finger() parts are ext -> drawn beneath it
     angs = [-6, -2, 3, 9]
     xs = FX
+    tp = [(-15, 35, 10.8), (-34, 26, 10.2), (-47, 10, 9.0)]
+    parts = [thumb_palm(tp, root_edge(xs[0], FBY[0], angs[0], -1), root_edge(xs[3], FBY[3], angs[3], 1))]
     tips = (46, 54, 49, 40)
     for i in (3, 2, 1, 0):
         parts.append(finger(xs[i], FBY[i], tips[i], angs[i], cast=True))
-    parts.insert(1, ext(chain(smooth([(-16, 38, 11.6), (-34, 27, 10.2), (-47, 10, 9.0)], 4), cast=True, sheen=True)))
+    parts.insert(1, ext(chain(smooth(tp), cast=True, sheen=True)))
     seams = []
 
     def over(d, pl, tones):

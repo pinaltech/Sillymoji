@@ -9,119 +9,128 @@
     <radialGradient id="s1f39b-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="37.6" r="35.84"><stop offset="0%" stop-color="#C7C1D3" stop-opacity="0.5" /><stop offset="100%" stop-color="#82759E" stop-opacity="0" /></radialGradient>
     <filter id="s1f39b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f39b-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <clipPath id="s1f39b-p6-mask"><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" /></clipPath>
-    <radialGradient id="s1f39b-p6-base" gradientUnits="userSpaceOnUse" cx="30.3" cy="58.56" r="25.16" fx="25.2" fy="51.08"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
-    <radialGradient id="s1f39b-p6-bounce" gradientUnits="userSpaceOnUse" cx="32" cy="82.02" r="15.64"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p6-crown" gradientUnits="userSpaceOnUse" cx="26.56" cy="52.78" r="10.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f39b-p8-mask"><path d="M 32 53 C 38.08 53 43 57.92 43 64 C 43 70.08 38.08 75 32 75 C 25.92 75 21 70.08 21 64 C 21 57.92 25.92 53 32 53 Z" /></clipPath>
-    <radialGradient id="s1f39b-p8-base" gradientUnits="userSpaceOnUse" cx="30.9" cy="60.48" r="16.28" fx="27.6" fy="55.64"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
-    <radialGradient id="s1f39b-p8-bounce" gradientUnits="userSpaceOnUse" cx="32" cy="75.66" r="10.12"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p8-crown" gradientUnits="userSpaceOnUse" cx="28.48" cy="56.74" r="7.04"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f39b-p15-mask"><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" /></clipPath>
-    <radialGradient id="s1f39b-p15-base" gradientUnits="userSpaceOnUse" cx="62.3" cy="58.56" r="25.16" fx="57.2" fy="51.08"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
-    <radialGradient id="s1f39b-p15-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="82.02" r="15.64"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p15-crown" gradientUnits="userSpaceOnUse" cx="58.56" cy="52.78" r="10.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f39b-p17-mask"><path d="M 64 53 C 70.08 53 75 57.92 75 64 C 75 70.08 70.08 75 64 75 C 57.92 75 53 70.08 53 64 C 53 57.92 57.92 53 64 53 Z" /></clipPath>
-    <radialGradient id="s1f39b-p17-base" gradientUnits="userSpaceOnUse" cx="62.9" cy="60.48" r="16.28" fx="59.6" fy="55.64"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
-    <radialGradient id="s1f39b-p17-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="75.66" r="10.12"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p17-crown" gradientUnits="userSpaceOnUse" cx="60.48" cy="56.74" r="7.04"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f39b-p24-mask"><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" /></clipPath>
-    <radialGradient id="s1f39b-p24-base" gradientUnits="userSpaceOnUse" cx="94.3" cy="58.56" r="25.16" fx="89.2" fy="51.08"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
-    <radialGradient id="s1f39b-p24-bounce" gradientUnits="userSpaceOnUse" cx="96" cy="82.02" r="15.64"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p24-crown" gradientUnits="userSpaceOnUse" cx="90.56" cy="52.78" r="10.88"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f39b-p26-mask"><path d="M 96 53 C 102.08 53 107 57.92 107 64 C 107 70.08 102.08 75 96 75 C 89.92 75 85 70.08 85 64 C 85 57.92 89.92 53 96 53 Z" /></clipPath>
-    <radialGradient id="s1f39b-p26-base" gradientUnits="userSpaceOnUse" cx="94.9" cy="60.48" r="16.28" fx="91.6" fy="55.64"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
-    <radialGradient id="s1f39b-p26-bounce" gradientUnits="userSpaceOnUse" cx="96" cy="75.66" r="10.12"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f39b-p26-crown" gradientUnits="userSpaceOnUse" cx="92.48" cy="56.74" r="7.04"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <mask id="s1f39b-drm29" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#FFFFFF" /><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" fill="#FFFFFF" /><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill="#FFFFFF" /><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s1f39b-blur-11)"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#0A0006" /><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" fill="#0A0006" /><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill="#0A0006" /><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" fill="#0A0006" /></g></mask>
-    <mask id="s1f39b-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#FFFFFF" /><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" fill="#FFFFFF" /><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill="#FFFFFF" /><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" fill="#FFFFFF" /></mask>
+    <clipPath id="s1f39b-p6-mask"><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p6-base" gradientUnits="userSpaceOnUse" cx="28.55" cy="62.36" r="21.46" fx="24.2" fy="55.98"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f39b-p6-bounce" gradientUnits="userSpaceOnUse" cx="30" cy="82.37" r="13.34"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p6-crown" gradientUnits="userSpaceOnUse" cx="25.36" cy="57.43" r="9.28"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f39b-p8-mask"><path d="M 30 57.5 C 35.25 57.5 39.5 61.75 39.5 67 C 39.5 72.25 35.25 76.5 30 76.5 C 24.75 76.5 20.5 72.25 20.5 67 C 20.5 61.75 24.75 57.5 30 57.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p8-base" gradientUnits="userSpaceOnUse" cx="29.05" cy="63.96" r="14.06" fx="26.2" fy="59.78"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f39b-p8-bounce" gradientUnits="userSpaceOnUse" cx="30" cy="77.07" r="8.74"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p8-crown" gradientUnits="userSpaceOnUse" cx="26.96" cy="60.73" r="6.08"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f39b-p16-mask"><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p16-base" gradientUnits="userSpaceOnUse" cx="62.55" cy="62.36" r="21.46" fx="58.2" fy="55.98"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f39b-p16-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="82.37" r="13.34"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p16-crown" gradientUnits="userSpaceOnUse" cx="59.36" cy="57.43" r="9.28"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f39b-p18-mask"><path d="M 64 57.5 C 69.25 57.5 73.5 61.75 73.5 67 C 73.5 72.25 69.25 76.5 64 76.5 C 58.75 76.5 54.5 72.25 54.5 67 C 54.5 61.75 58.75 57.5 64 57.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p18-base" gradientUnits="userSpaceOnUse" cx="63.05" cy="63.96" r="14.06" fx="60.2" fy="59.78"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f39b-p18-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="77.07" r="8.74"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p18-crown" gradientUnits="userSpaceOnUse" cx="60.96" cy="60.73" r="6.08"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f39b-p26-mask"><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p26-base" gradientUnits="userSpaceOnUse" cx="96.55" cy="62.36" r="21.46" fx="92.2" fy="55.98"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
+    <radialGradient id="s1f39b-p26-bounce" gradientUnits="userSpaceOnUse" cx="98" cy="82.37" r="13.34"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p26-crown" gradientUnits="userSpaceOnUse" cx="93.36" cy="57.43" r="9.28"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f39b-p28-mask"><path d="M 98 57.5 C 103.25 57.5 107.5 61.75 107.5 67 C 107.5 72.25 103.25 76.5 98 76.5 C 92.75 76.5 88.5 72.25 88.5 67 C 88.5 61.75 92.75 57.5 98 57.5 Z" /></clipPath>
+    <radialGradient id="s1f39b-p28-base" gradientUnits="userSpaceOnUse" cx="97.05" cy="63.96" r="14.06" fx="94.2" fy="59.78"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f39b-p28-bounce" gradientUnits="userSpaceOnUse" cx="98" cy="77.07" r="8.74"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f39b-p28-crown" gradientUnits="userSpaceOnUse" cx="94.96" cy="60.73" r="6.08"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f39b-drm32" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#FFFFFF" /><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" fill="#FFFFFF" /><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" fill="#FFFFFF" /><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s1f39b-blur-11)"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#0A0006" /><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" fill="#0A0006" /><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" fill="#0A0006" /><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" fill="#0A0006" /></g></mask>
+    <mask id="s1f39b-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#FFFFFF" /><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" fill="#FFFFFF" /><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" fill="#FFFFFF" /><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" fill="#FFFFFF" /></mask>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s1f39b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p0-crown)" /><ellipse cx="41.6" cy="40" rx="19.04" ry="5.6" transform="rotate(-24 41.6 40)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
   </g>
   <g id="layer-i2">
-    <circle cx="12.34" cy="77.77" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="15.5" cy="52.5" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i3">
-    <circle cx="8.82" cy="57.79" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="22.15" cy="48.06" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i4">
-    <circle cx="21.86" cy="42.25" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="30" cy="46.5" r="1.9" fill="#9CA8FF" opacity="0.9" />
   </g>
   <g id="layer-i5">
-    <circle cx="42.14" cy="42.25" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="37.85" cy="48.06" r="1.9" fill="#9CA8FF" opacity="0.9" />
   </g>
   <g id="layer-i6">
-    <circle cx="55.18" cy="57.79" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="44.5" cy="52.5" r="1.9" fill="#9CA8FF" opacity="0.9" />
   </g>
   <g id="layer-cs8">
-    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
   </g>
   <g id="layer-p6">
-    <g clip-path="url(#s1f39b-p6-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-crown)" /><ellipse cx="25.2" cy="53.8" rx="5.78" ry="3.07" transform="rotate(-24 25.2 53.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
+    <g clip-path="url(#s1f39b-p6-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p6-crown)" /><ellipse cx="24.2" cy="58.3" rx="4.93" ry="2.79" transform="rotate(-24 24.2 58.3)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
   </g>
   <g id="layer-p8">
     <g clip-path="url(#s1f39b-p8-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p8-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p8-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p8-crown)" /></g>
   </g>
   <g id="layer-i10">
-    <path d="M 32 64 L 23.64 54.04" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 30 67 L 22.93 58.57" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-i11">
-    <circle cx="44.34" cy="77.77" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <path d="M 23 91 H 37" fill="none" stroke="#9CA8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
   </g>
   <g id="layer-i12">
-    <circle cx="40.82" cy="57.79" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="49.5" cy="52.5" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i13">
-    <circle cx="53.86" cy="42.25" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="56.15" cy="48.06" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i14">
-    <circle cx="74.14" cy="42.25" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="64" cy="46.5" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i15">
-    <circle cx="87.18" cy="57.79" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="71.85" cy="48.06" r="1.9" fill="#9CA8FF" opacity="0.9" />
   </g>
-  <g id="layer-cs17">
-    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+  <g id="layer-i16">
+    <circle cx="78.5" cy="52.5" r="1.9" fill="#9CA8FF" opacity="0.9" />
   </g>
-  <g id="layer-p15">
-    <g clip-path="url(#s1f39b-p15-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p15-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p15-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p15-crown)" /><ellipse cx="57.2" cy="53.8" rx="5.78" ry="3.07" transform="rotate(-24 57.2 53.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
+  <g id="layer-cs18">
+    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
   </g>
-  <g id="layer-p17">
-    <g clip-path="url(#s1f39b-p17-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p17-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p17-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p17-crown)" /></g>
+  <g id="layer-p16">
+    <g clip-path="url(#s1f39b-p16-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p16-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p16-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p16-crown)" /><ellipse cx="58.2" cy="58.3" rx="4.93" ry="2.79" transform="rotate(-24 58.2 58.3)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
   </g>
-  <g id="layer-i19">
-    <path d="M 64 64 L 70.5 52.74" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <g id="layer-p18">
+    <g clip-path="url(#s1f39b-p18-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p18-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p18-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p18-crown)" /></g>
   </g>
   <g id="layer-i20">
-    <circle cx="76.34" cy="77.77" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <path d="M 64 67 L 69.5 57.47" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-i21">
-    <circle cx="72.82" cy="57.79" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <path d="M 57 91 H 71" fill="none" stroke="#9CA8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
   </g>
   <g id="layer-i22">
-    <circle cx="85.86" cy="42.25" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="83.5" cy="52.5" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i23">
-    <circle cx="106.14" cy="42.25" r="1.9" fill="#FFE03D" opacity="0.9" />
+    <circle cx="90.15" cy="48.06" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
   <g id="layer-i24">
-    <circle cx="119.18" cy="57.79" r="1.9" fill="#9CA8FF" opacity="0.9" />
+    <circle cx="98" cy="46.5" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
-  <g id="layer-cs26">
-    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+  <g id="layer-i25">
+    <circle cx="105.85" cy="48.06" r="1.9" fill="#FFE03D" opacity="0.9" />
   </g>
-  <g id="layer-p24">
-    <g clip-path="url(#s1f39b-p24-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p24-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p24-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p24-crown)" /><ellipse cx="89.2" cy="53.8" rx="5.78" ry="3.07" transform="rotate(-24 89.2 53.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
+  <g id="layer-i26">
+    <circle cx="112.5" cy="52.5" r="1.9" fill="#9CA8FF" opacity="0.9" />
+  </g>
+  <g id="layer-cs28">
+    <g mask="url(#s1f39b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f39b-blur-16)" opacity="0.22"><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>
   </g>
   <g id="layer-p26">
-    <g clip-path="url(#s1f39b-p26-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-crown)" /></g>
+    <g clip-path="url(#s1f39b-p26-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p26-crown)" /><ellipse cx="92.2" cy="58.3" rx="4.93" ry="2.79" transform="rotate(-24 92.2 58.3)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f39b-blur-11)" /></g>
   </g>
-  <g id="layer-i28">
-    <path d="M 96 64 L 108.22 59.55" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <g id="layer-p28">
+    <g clip-path="url(#s1f39b-p28-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p28-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p28-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f39b-p28-crown)" /></g>
   </g>
-  <g id="layer-drim29">
-    <g mask="url(#s1f39b-drm29)" opacity="0.5"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#B3BCFF" /><path d="M 32 47 C 41.39 47 49 54.61 49 64 C 49 73.39 41.39 81 32 81 C 22.61 81 15 73.39 15 64 C 15 54.61 22.61 47 32 47 Z" fill="#B3BCFF" /><path d="M 64 47 C 73.39 47 81 54.61 81 64 C 81 73.39 73.39 81 64 81 C 54.61 81 47 73.39 47 64 C 47 54.61 54.61 47 64 47 Z" fill="#B3BCFF" /><path d="M 96 47 C 105.39 47 113 54.61 113 64 C 113 73.39 105.39 81 96 81 C 86.61 81 79 73.39 79 64 C 79 54.61 86.61 47 96 47 Z" fill="#B3BCFF" /></g>
+  <g id="layer-i30">
+    <path d="M 98 67 L 108.34 63.24" fill="none" stroke="#E53650" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="layer-i31">
+    <path d="M 91 91 H 105" fill="none" stroke="#9CA8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+  </g>
+  <g id="layer-drim32">
+    <g mask="url(#s1f39b-drm32)" opacity="0.5"><path d="M 8 38 C 8 30.16 14.16 24 22 24 L 106 24 C 113.84 24 120 30.16 120 38 L 120 90 C 120 97.84 113.84 104 106 104 L 22 104 C 14.16 104 8 97.84 8 90 Z" fill="#B3BCFF" /><path d="M 30 52.5 C 38.01 52.5 44.5 58.99 44.5 67 C 44.5 75.01 38.01 81.5 30 81.5 C 21.99 81.5 15.5 75.01 15.5 67 C 15.5 58.99 21.99 52.5 30 52.5 Z" fill="#B3BCFF" /><path d="M 64 52.5 C 72.01 52.5 78.5 58.99 78.5 67 C 78.5 75.01 72.01 81.5 64 81.5 C 55.99 81.5 49.5 75.01 49.5 67 C 49.5 58.99 55.99 52.5 64 52.5 Z" fill="#B3BCFF" /><path d="M 98 52.5 C 106.01 52.5 112.5 58.99 112.5 67 C 112.5 75.01 106.01 81.5 98 81.5 C 89.99 81.5 83.5 75.01 83.5 67 C 83.5 58.99 89.99 52.5 98 52.5 Z" fill="#B3BCFF" /></g>
   </g>
 </svg>

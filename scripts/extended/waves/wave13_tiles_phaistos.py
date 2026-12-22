@@ -52,7 +52,7 @@ for _cp in T.PHAISTOS:
 
 def control(g, cp):
     tablet(g, "plum")
-    Z(g, text_shape(chr(cp), 64, 64, 70, "box", 0.8), "lime", bbox=(14, 14, 114, 114))
+    Z(g, text_shape(chr(cp), 64, 64, 70, "box", 0.8), "lime", bbox=(14, 14, 114, 114), gloss=False)
 
 
 for _cp in T.CONTROL:
@@ -61,7 +61,7 @@ for _cp in T.CONTROL:
 
 def ocr(g, cp):
     tablet(g)
-    Z(g, text_shape(chr(cp), 64, 64, 74, "box", 2.0), "navy", bbox=(24, 24, 104, 104))
+    Z(g, text_shape(chr(cp), 64, 64, 74, "box", 2.0), "navy", bbox=(24, 24, 104, 104), gloss=False, crown=0.15)
 
 
 for _cp in T.OCR:
@@ -81,7 +81,7 @@ def checker(g, cols, rows, x0, y0, w, h, every=2):
         for c in range(cols):
             if (r + c) % every == 0:
                 s = s.fill(rr(x0 + c * cw + 0.6, y0 + r * ch + 0.6, cw - 1.2, ch - 1.2, 1.2))
-    Z(g, s + Shape().stroke(rr(x0 - 4, y0 - 4, w + 8, h + 8, 4), 3.5), "lime", bbox=(14, 14, 114, 114))
+    Z(g, s + Shape().stroke(rr(x0 - 4, y0 - 4, w + 8, h + 8, 4), 3.5), "lime", bbox=(14, 14, 114, 114), gloss=False)
 
 
 sym("2427", f"{T.name(0x2427)}: a lime square checkerboard in a thin frame on a plum terminal tablet")(lambda g: checker(g, 4, 4, 30, 30, 68, 68))
@@ -96,7 +96,7 @@ def _(g):
         for c in range(8):
             if (r + c) % 2 == 0:
                 s = s.disc(33 + c * 8.9, 33 + r * 8.9, 2.6)
-    Z(g, s + Shape().stroke(rr(26, 26, 76, 76, 4), 3.5), "lime", bbox=(14, 14, 114, 114))
+    Z(g, s + Shape().stroke(rr(26, 26, 76, 76, 4), 3.5), "lime", bbox=(14, 14, 114, 114), gloss=False)
 
 
 # ------------------------------------------------------------------------------ Letterlike Symbols

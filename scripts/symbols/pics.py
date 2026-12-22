@@ -1,5 +1,6 @@
 """Reusable pictogram parts (all return Shape, authored around the tile centre 64,64)."""
 import math
+import re
 from symlib import *
 
 
@@ -47,8 +48,9 @@ def man(cx, top, s=1.0):
     sh.rrect(cx - 8.2 * s, top + 18 * s, 16.4 * s, 23 * s, 5 * s)
     sh.stroke(f"M {f(cx - 14.2 * s)} {f(top + 22 * s)} L {f(cx - 14.2 * s)} {f(top + 38 * s)}", 5.6 * s)
     sh.stroke(f"M {f(cx + 14.2 * s)} {f(top + 22 * s)} L {f(cx + 14.2 * s)} {f(top + 38 * s)}", 5.6 * s)
-    sh.stroke(f"M {f(cx - 4.2 * s)} {f(top + 44 * s)} L {f(cx - 4.2 * s)} {f(top + 58 * s)}", 7 * s)
-    sh.stroke(f"M {f(cx + 4.2 * s)} {f(top + 44 * s)} L {f(cx + 4.2 * s)} {f(top + 58 * s)}", 7 * s)
+    # legs start inside the torso, flush with its sides, so the hip has no pinched seam
+    sh.stroke(f"M {f(cx - 4.7 * s)} {f(top + 35 * s)} L {f(cx - 4.7 * s)} {f(top + 59 * s)}", 7 * s)
+    sh.stroke(f"M {f(cx + 4.7 * s)} {f(top + 35 * s)} L {f(cx + 4.7 * s)} {f(top + 59 * s)}", 7 * s)
     return sh
 
 
@@ -58,8 +60,8 @@ def woman(cx, top, s=1.0):
     sh.fill(rpoly([(cx - 5 * s, top + 18 * s), (cx + 5 * s, top + 18 * s), (cx + 15 * s, top + 44 * s), (cx - 15 * s, top + 44 * s)], 4 * s))
     sh.stroke(f"M {f(cx - 11.5 * s)} {f(top + 22 * s)} L {f(cx - 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
     sh.stroke(f"M {f(cx + 11.5 * s)} {f(top + 22 * s)} L {f(cx + 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
-    sh.stroke(f"M {f(cx - 4.2 * s)} {f(top + 47 * s)} L {f(cx - 4.2 * s)} {f(top + 58 * s)}", 6.4 * s)
-    sh.stroke(f"M {f(cx + 4.2 * s)} {f(top + 47 * s)} L {f(cx + 4.2 * s)} {f(top + 58 * s)}", 6.4 * s)
+    sh.stroke(f"M {f(cx - 4.6 * s)} {f(top + 39 * s)} L {f(cx - 4.6 * s)} {f(top + 59 * s)}", 6.4 * s)
+    sh.stroke(f"M {f(cx + 4.6 * s)} {f(top + 39 * s)} L {f(cx + 4.6 * s)} {f(top + 59 * s)}", 6.4 * s)
     return sh
 
 
@@ -124,6 +126,61 @@ def circ_arrow(cx, cy, rx, ry, a0, a1, sw=9, hl=21, hw=20, r=8):
     L = math.hypot(tx, ty)
     sh = sh + head_at(px + tx / L * (hl - 6), py + ty / L * (hl - 6), ang, hl=hl, hw=hw, r=r)
     return sh
+
+
+def turn_arrow(cx, cy, r, a0, a1, sw=9, hl=21, hw=16, rh=8):
+    """Circular arrow whose head follows the curve: it starts on the arc end and aims along the chord it covers."""
+    sgn = 1 if a1 > a0 else -1
+    bx, by = arc_pt(cx, cy, r, a1)
+    ang = a1 + sgn * (90 + math.degrees(hl / r) / 2)
+    ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    sh = Shape().stroke(arc(cx, cy, r, a0, a1 + sgn * 4), sw)
+    return sh + head_at(bx + ux * hl, by + uy * hl, ang, hl=hl, hw=hw, r=rh)
+
+
+# optical kerning in em for pairs whose bounding boxes sit too far apart
+KERN = {"AT": -0.10, "TO": -0.05, "OP": 0.0, "TM": -0.02, "CK": -0.01, "AC": -0.03, "BA": -0.02, "VS": -0.04, "%&": 0.0}
+
+
+def place(d, sc, dx, dy, sy=None):
+    """Scale and move glyph path data. Baked in because Shape matrices keep two decimals, too coarse for letter fitting."""
+    out, axis = [], 0
+    sy = sc if sy is None else sy
+    for tok in re.findall(r"[MLHVQCZ]|-?\d*\.?\d+", d):
+        if tok.isalpha():
+            cmd, axis = tok, 0
+            out.append(tok)
+            continue
+        is_y = cmd == "V" or (cmd != "H" and axis % 2 == 1)
+        out.append(f(float(tok) * sy + dy if is_y else float(tok) * sc + dx))
+        axis += 1
+    return " ".join(out)
+
+
+def word(text, cx, cy, cap, maxw=82.0, gap=3.0, grow=2.0, tall=1.0):
+    """Lettering with a guaranteed clear gap (px) between the thickened letters, scaled down to fit `maxw`.
+    `tall` stretches it vertically: four-letter words run out of width, and height is what keeps them legible at 16px."""
+    from glyph_data import GLYPHS
+    boxes = [path_bbox(GLYPHS[c][1]) for c in text]
+    ink = sum(b[2] - b[0] for b in boxes) / 712.0
+    kern = [KERN.get(text[i:i + 2], 0.0) for i in range(len(text) - 1)]
+    fixed = grow * len(text) + gap * (len(text) - 1)
+    cap = min(cap, (maxw - fixed) / (ink + sum(kern)))
+    sc = cap / 712.0
+    y0, y1 = min(b[1] for b in boxes), max(b[3] for b in boxes)
+    total = (ink + sum(kern)) * cap + fixed
+    x = cx - total / 2 + grow / 2
+    sh = Shape()
+    for i, (c, b) in enumerate(zip(text, boxes)):
+        sh.fill(place(GLYPHS[c][1], sc, x - b[0] * sc, cy - (y0 + y1) / 2 * sc * tall, sc * tall), r=grow)
+        x += (b[2] - b[0]) * sc + grow + gap + (kern[i] * cap if i < len(kern) else 0)
+    return sh
+
+
+def slate_tile(g):
+    """Dark badge with the lilac hem and lower-right rim of the black squares, so its edge holds on #1E1F22 (spec 19.1)."""
+    tile(g, "slate", hem="#9C8CC4")
+    dark_rim(g, shape_rrect(15, 15, 98, 98, 22))
 
 
 def tri_dir(cx, cy, w, h, ang, r=7):

@@ -4,6 +4,8 @@ Camera: 18 degree tabletop tilt, so every round top (plate, bowl, cup, pie) is a
 ry ~ 0.3 rx and the front wall is visible below it.  Baked goods only ever use caramel / cinnamon
 shadows (never a cool grey), wet glazes carry hard unblurred speculars, glass carries caustics.
 """
+import re
+
 from objlib import *
 
 # ---------------------------------------------------------------------------- food ramps
@@ -98,7 +100,7 @@ def dots(g, pts, r, color, op=1.0):
 def leaf2(g, x0, y0, x1, y1, w=8, ramp="leaf", sh=True, vein=True):
     P(g, leaf_d(x0, y0, x1, y1, w), ramp, sh=sh, bbox=(min(x0, x1) - w, min(y0, y1) - w, max(x0, x1) + w, max(y0, y1) + w), gloss=False, crown=0.5)
     if vein:
-        I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#0D696B", w=1.4, op=0.4)
+        I(g, f"M {f(x0)} {f(y0)} L {f(x0 + (x1 - x0) * 0.86)} {f(y0 + (y1 - y0) * 0.86)}", "#0D696B", w=1.4, op=0.4)
 
 
 def leaf_d(x0, y0, x1, y1, w):
@@ -159,8 +161,22 @@ def plate(g, cx, cy, rx, ry=None, ramp="ceramic"):
     P(g, ell(cx, cy + 0.6, rx * 0.74, ry * 0.72), "white", sh=False, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), flat=True, op=0.55)
 
 
+def receive(g, d):
+    """Register `d` as a surface that catches contact shadows without casting one: clear glass poured over a drink must
+    not shadow its own contents (it turned beer, whisky and ice cream grey)."""
+    s = sh_of(d)
+    g.sh.append(s.tf(g.xf) if g.xf else s)
+
+
 def glass_wall(g, d, ramp="glassw", op=0.5, hem="#8FA6E8", bbox=None):
-    P(g, d, ramp, op=op, hem=hem, sh=True, bbox=bbox, crown=0.4, gloss=False)
+    P(g, d, ramp, op=op, hem=hem, sh=False, bbox=bbox, crown=0.4, gloss=False)
+    receive(g, d)
+
+
+def open_rim(d):
+    """Glass outline without its top edge; the rim ellipse draws that edge, and a straight line would cut across it."""
+    m = re.match(r"M (\S+ \S+) L (.*) Z$", d)
+    return f"M {m[2]} L {m[1]}" if m else d[:-2]
 
 
 def hl_v(g, x, y0, y1, w=3.2, op=0.8):
@@ -181,13 +197,15 @@ def petals(cx, cy, n, dist, rx, ry, rot=0):
 RAMPS.setdefault("leaf", dict(highlight="#C8FA75", core="#3BD466", falloff="#12A67C", deep="#0D696B", bounce="#5CEAD4"))
 
 
-def fork_d(cx, top, bot, w=26, t=5.0):
-    """Fork pointing up: four tines, a shoulder and a handle (single compound path)."""
-    hw = w / 2
-    gap = (w - 4 * t) / 3
-    d = ""
+def fork_d(cx, top, bot, w=26, t=4.4):
+    """Fork pointing up: four tines, a shoulder and a handle, as ONE outline (overlapping pieces show seams in the hem)."""
+    hw, gap, sy = w / 2, (w - 4 * t) / 3, top + 32
+    d = f"M {f(cx - hw)} {f(top + 30)} L {f(cx - hw)} {f(top + t / 2)} "
     for i in range(4):
         x = cx - hw + i * (t + gap)
-        d += f"M {f(x)} {f(top + t / 2)} " + arc(x + t / 2, top + t / 2, t / 2, 180, 360, move=False) + f" L {f(x + t)} {f(top + 34)} L {f(x)} {f(top + 34)} Z "
-    d += f"M {f(cx - hw)} {f(top + 30)} L {f(cx + hw)} {f(top + 30)} C {f(cx + hw)} {f(top + 48)} {f(cx + 5)} {f(top + 48)} {f(cx + 4)} {f(top + 58)} L {f(cx + 4)} {f(bot - 4)} C {f(cx + 4)} {f(bot + 2)} {f(cx - 4)} {f(bot + 2)} {f(cx - 4)} {f(bot - 4)} L {f(cx - 4)} {f(top + 58)} C {f(cx - 5)} {f(top + 48)} {f(cx - hw)} {f(top + 48)} {f(cx - hw)} {f(top + 30)} Z"
-    return d
+        d += arc(x + t / 2, top + t / 2, t / 2, 180, 360, move=False) + " "
+        if i < 3:
+            d += f"L {f(x + t)} {f(sy)} " + arc(x + t + gap / 2, sy, gap / 2, 180, 0, move=False) + f" L {f(x + t + gap)} {f(top + t / 2)} "
+    return d + (f"L {f(cx + hw)} {f(top + 30)} C {f(cx + hw)} {f(top + 48)} {f(cx + 5)} {f(top + 48)} {f(cx + 4)} {f(top + 58)} L {f(cx + 4)} {f(bot - 4)} "
+                f"C {f(cx + 4)} {f(bot + 2)} {f(cx - 4)} {f(bot + 2)} {f(cx - 4)} {f(bot - 4)} L {f(cx - 4)} {f(top + 58)} "
+                f"C {f(cx - 5)} {f(top + 48)} {f(cx - hw)} {f(top + 48)} {f(cx - hw)} {f(top + 30)} Z")

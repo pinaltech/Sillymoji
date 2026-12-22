@@ -24,24 +24,29 @@ def _(g):
 
 @sym("1f3e1", "house with a garden: a cream house with a red roof, a leafy tree, a white picket fence and flowers")
 def _(g):
+    P(g, rr(6, 106, 116, 13, 6.5), "green", bbox=(6, 100, 122, 119))
     g.xf = mm(T(-14, 8), S(0.8, 0.8, 64, 64))
     house(g)
     g.xf = None
-    tree(g, 102, 108, 1.0)
+    tree(g, 102, 112, 1.0)
     for i in range(7):
-        P(g, rr(8 + i * 11, 96, 7, 20, 3), "pearl", hem=True, sh=False)
-    P(g, rr(6, 100, 80, 5, 2), "pearl", hem=True, sh=False)
-    for x, c in ((28, "pink"), (58, "orange"), (84, "red")):
-        P(g, circ(x, 119, 3.4), c, sh=False, flat=True)
+        P(g, rr(8 + i * 11, 94, 7, 19, 3), "pearl", hem=True, sh=False)
+    P(g, rr(6, 99, 80, 5, 2), "pearl", hem=True, sh=False)
+    for x, c in ((28, "pink"), (58, "orange"), (94, "red")):
+        P(g, circ(x, 114, 3.6), c, sh=False, flat=True)
 
 
-@sym("1f3d8", "three small houses in different colours clustered together with a middle house set behind")
+@sym("1f3d8", "three houses in different colours clustered together with a taller white house set behind two small front houses")
 def _(g):
-    g.xf = mm(T(0, -4), S(0.7, 0.7, 64, 64))
-    house(g, "pearl", "purple", chim=False)
-    g.xf = mm(T(-36, 26), S(0.58, 0.58, 64, 64))
+    P(g, rr(36, 44, 56, 75, 3), "pearl", hem=True)
+    P(g, rpoly([(24, 50), (64, 10), (104, 50)], 5), "purple", gloss=True)
+    P(g, circ(64, 36, 5.5), "glass", sh=False)
+    windows(g, [(56, 58, 16, 16)], r=3)
+    I(g, "M 64 58 V 74 M 56 66 H 72", "#FFFFFF", w=1.6, op=0.85)
+    P(g, "M 57 119 V 102 Q 57 94 64 94 Q 71 94 71 102 V 119 Z", "wood", sh=False)
+    g.xf = mm(T(-36, 26), S(0.52, 0.58, 64, 64))
     house(g, "cream", "red")
-    g.xf = mm(T(38, 26), S(0.58, 0.58, 64, 64))
+    g.xf = mm(T(36, 26), S(0.52, 0.58, 64, 64))
     house(g, "rose", "blue", chim=False)
     g.xf = None
 
@@ -85,7 +90,7 @@ def _(g):
     P(g, rr(16, 30, 96, 86, 4), "pearl", hem=True)
     P(g, rr(12, 24, 104, 10, 4), "steel")
     P(g, cross_d_(64, 54, 17, 6.5), "red", gloss=True)
-    windows(g, grid(26, 78, 3, 1, 14, 14, 19, 0) + grid(80, 78, 2, 1, 14, 14, 0, 0))
+    windows(g, grid(22, 78, 2, 1, 12, 14, 16, 0) + grid(78, 78, 2, 1, 12, 14, 16, 0))
     P(g, rr(52, 84, 24, 32, 3), "glass", sh=False)
     I(g, "M 64 84 V 116", "#FFFFFF", w=1.6, op=0.8)
 
@@ -147,7 +152,7 @@ def _(g):
     P(g, circ(64, 38, 9), "pearl", sh=False, hem=True)
     I(g, "M 64 38 V 32 M 64 38 H 69", INKC, w=2.2)
     P(g, rr(10, 54, 108, 8, 3), "red")
-    windows(g, grid(20, 70, 2, 1, 16, 18, 22, 0) + grid(78, 70, 2, 1, 16, 18, 22, 0))
+    windows(g, grid(19, 70, 2, 1, 14, 18, 18, 0) + grid(77, 70, 2, 1, 14, 18, 18, 0))
     P(g, "M 54 116 V 94 Q 54 84 64 84 Q 74 84 74 94 V 116 Z", "wood", sh=False)
 
 
@@ -174,8 +179,8 @@ def _(g):
         P(g, rr(x + 1.5, 34, 11, 5, 1), "pearl", hem=True, sh=False)
     P(g, rr(10, 60, 108, 56, 3), "brown")
     P(g, "M 10 62 V 46 L 38 62 V 46 L 66 62 V 46 L 94 62 V 46 L 118 62 Z", "steel", gloss=False)
-    windows(g, grid(18, 78, 4, 1, 16, 14, 22, 0))
-    P(g, rr(96, 90, 14, 26, 2), "steel", sh=False)
+    windows(g, grid(18, 78, 3, 1, 16, 14, 24, 0))
+    P(g, rr(94, 84, 16, 32, 2), "steel", sh=False)
 
 
 @sym("1f3ef", "Japanese castle: three tiers of white walls under curved teal-blue tile roofs with gold finials on a stone base")
@@ -247,11 +252,13 @@ def _(g):
     glow(g, 86, 10, 14, "#FFE03D", 0.5)
     P(g, drop_d(86, 14, 6), "yellow", sh=False)
     P(g, "M 52 88 C 48 72 50 58 56 48 H 74 C 80 58 82 74 78 88 Z", "green", gloss=True)
-    P(g, circ(64, 38, 10), "green", sh=False)
     for a in (-150, -120, -90, -60, -30):
-        x, y = arc_pt(64, 38, 10, a)
-        x2, y2 = arc_pt(64, 38, 19, a)
-        I(g, f"M {f(x)} {f(y)} L {f(x2)} {f(y2)}", "#3BD466", w=3.6)
+        P(g, rpoly([arc_pt(64, 37, 9, a - 20), arc_pt(64, 37, 23, a), arc_pt(64, 37, 9, a + 20)], 0.8), "green", sh=False, flat=True)
+    P(g, circ(64, 38, 11), "green", sh=False)
+    I(g, "M 54.4 33.5 Q 64 28 73.6 33.5", "#0D696B", w=2.6, op=0.45)
+    for x in (60, 68):
+        I(g, ell(x, 39.5, 1.3, 1.9), INKC)
+    I(g, "M 61.8 44 Q 64 45.4 66.2 44", INKC, w=1.2)
     P(g, Shape().fill(rr(46, 58, 12, 20, 2)).tf(R(-12, 52, 68)), "sand", sh=False)
     I(g, "M 60 56 Q 64 74 62 86 M 70 56 Q 72 72 76 84", "#0D696B", w=1.6, op=0.4)
 

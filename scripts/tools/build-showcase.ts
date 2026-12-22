@@ -39,7 +39,7 @@ const SHOWCASE_GLYPHS = [
   "src/regular/06-travel-places/1f680.svg",
   "src/regular/06-travel-places/1f6d9.svg",
   "src/regular/06-travel-places/1fa8b.svg",
-  "src/regular/06-travel-places/1f30d.svg",
+  "src/regular/06-travel-places/1f30e.svg",
   // Row 4: Activities, Objects, Symbols & Flags
   "src/regular/07-activities/1f3c6.svg",
   "src/regular/07-activities/1f3ae.svg",

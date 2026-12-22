@@ -1,7 +1,7 @@
 """Pure data for wave 10 of the Extended set (shared by waves/wave10_block_fill2.py, extract.py --target fonts6 and the worklist).
 
 Every glyph is classified from its Unicode name into a style:
-  bare     satin font outline                       tab      outline in a ramp on a pearl tablet
+  bare     satin font outline                       squared  rounded square with a pearl abbreviation
   term     Legacy Computing cell art on the plum terminal tablet, placed in its true character cell
   ball     glossy disc with pearl text (circled)    ball2    disc with an inner pearl ring (double circled)
   sq       glossy rounded square with pearl text    sqglyph  rounded square with the pearl compatibility glyph (CJK units)
@@ -10,7 +10,9 @@ Every glyph is classified from its Unicode name into a style:
 import re
 import unicodedata
 
-from data.wave10_inventory import FONTS, ITEMS, NOFONT
+from data.wave10_inventory import FONTS, ITEMS as INVENTORY, NOFONT
+
+FONTS = {**FONTS, "SM": FONTS["SB"].replace("-Black", "-Medium")}
 
 LEGACY_CELL = (0, -839, 1000, 161)  # Noto Sans Symbols 2 Legacy Computing cell, y-down font units
 
@@ -73,19 +75,19 @@ RAMP_WORDS = [
     (("note", "notes", "music", "clef", "rest", "flat sign", "sharp sign", "natural sign", "beamed"), "purple"),
     (("index", "hand", "finger"), "orange"),
     (("telephone", "phone"), "red"),
-    (("scissors", "blade", "knife"), "silver"),
+    (("scissors", "blade", "knife"), "alloy"),
     (("pencil", "nib", "pen "), "gold"),
     (("check mark", "check", "tick"), "green"),
     (("asterisk", "florette", "floret", "flower", "rosette", "propeller", "snowflake", "sparkle"), "pink"),
     (("leaf", "vine", "aster", "tree", "hedera"), "green"),
     (("ampersand", "quotation", "ornament", "bracket", "parenthesis"), "purple"),
-    (("arrow", "arrowhead", "harpoon", "pointer", "chevron"), "blue"),
+    (("arrow", "arrows", "arrowhead", "harpoon", "pointer", "chevron"), "blue"),
     (("circle", "ellipse", "ring", "bullseye"), "orange"),
     (("square", "rectangle", "box", "block"), "teal"),
     (("triangle", "pentagon", "hexagon", "octagon"), "green"),
     (("lozenge", "rhombus", "diamond"), "purple"),
     (("cross",), "red"),
-    (("gold",), "gold"), (("silver", "tin", "mercury", "quicksilver", "antimony", "lead", "platinum"), "silver"),
+    (("gold",), "gold"), (("silver", "tin", "mercury", "quicksilver", "antimony", "lead", "platinum"), "alloy"),
     (("copper", "brass", "bronze", "cinnabar"), "orange"), (("iron", "rust", "regulus"), "brick"),
     (("sulfur", "sulphur", "arsenic"), "yellow"), (("water", "aqua", "aquafortis"), "blue"), (("salt", "alum", "borax"), "teal"),
     (("vinegar", "spirit", "wine"), "purple"),
@@ -95,6 +97,8 @@ CYCLE = ["teal", "purple", "orange", "blue", "green", "pink", "gold", "red"]
 
 def ramp_for(cp, default=None):
     n = name(cp)
+    if cp in (0x2758, 0x2759, 0x275A):
+        return "purple"
     for words, r in RAMP_WORDS:
         if any(re.search(r"\b" + re.escape(w.strip()) + r"\b", n) for w in words):
             return r
@@ -111,15 +115,25 @@ def block(cp):
     raise KeyError(hex(cp))
 
 
+# Noto Sans Symbols Black fills in the counters of these dense signs
+ITEMS = [(cp, "SM" if k == "SB" and (block(cp) == "alch" or block(cp) == "tech" and "apl" not in name(cp)) else k) for cp, k in INVENTORY]
+
 SUB = {"misc": "misc-symbol", "ding": "dingbat", "orn": "ornament", "tech": "tech", "arrows": "arrow", "msa": "arrow", "geo": "geometric",
        "alch": "alchemy", "music": "music", "encl": "enclosed", "cjk": "cjk", "legacy": "legacy"}
 KEYBOARD = ("key", "keyboard", "eject", "return", "enter", "command", "option", "shift", "backspace", "erase", "delete", "clear",
             "escape", "tab", "alternative", "place of interest", "print screen", "power", "insertion", "scroll", "cancellation", "page")
 
 
+# squared abbreviations the font only draws as cut-outs: (text, ramp)
+SQUARED = {0x1F18B: ("IC", "red"), 0x1F18C: ("PA", "red"), 0x1F18D: ("SA", "red"), 0x1F18F: ("WC", "red"), 0x1F190: ("DJ", "orange"),
+           0x1F1A2: ("22.2", "navy"), 0x1F1A6: ("HC", "teal"), 0x1F1AA: ("SHV", "purple")}
+
+
 def classify(cp):
     """(style, ramp, size, grow, sub, group) for one codepoint."""
     n, b = name(cp), block(cp)
+    if cp in SQUARED:
+        return ("squared", SQUARED[cp][1], 0, 0, SUB[b], "Symbols")
     sub, group = SUB[b], ("Objects" if b == "music" else "Symbols")
     if b == "music":
         return ("bare", "blue" if "clef" in n else "purple", 100, 1.2, sub, group)
@@ -129,7 +143,7 @@ def classify(cp):
         if "apl" in n:
             return ("bare", "blue", 96, 1.4, "apl", group)
         if any(re.search(r"\b" + k + r"\b", n) for k in KEYBOARD):
-            return ("tab", "navy", 74, 1.0, "keyboard", group)
+            return ("bare", "blue", 100, 1.4, "keyboard", group)
         return ("bare", ramp_for(cp, "teal"), 96, 1.4, sub, group)
     if b in ("encl", "cjk"):
         t = badge_text(cp)

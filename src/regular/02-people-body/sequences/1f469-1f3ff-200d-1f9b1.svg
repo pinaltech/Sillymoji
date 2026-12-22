@@ -9,6 +9,9 @@
       <stop offset="74%" stop-color="#E8502A" />
       <stop offset="100%" stop-color="#B82E42" />
     </radialGradient>
+    <clipPath id="s1f469-1f3ff-200d-1f9b1-clip-torso-a1">
+      <path d="M 29.13 109.78 L 29.13 106.26 C 29.13 100.27 43.08 86.3 64 86.3 C 84.92 86.3 98.87 100.27 98.87 106.26 L 98.87 109.78 Q 98.87 118 90.65 118 L 37.35 118 Q 29.13 118 29.13 109.78 Z" />
+    </clipPath>
     <linearGradient id="s1f469-1f3ff-200d-1f9b1-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="83.96" x2="64" y2="95.7">
       <stop offset="0%" stop-color="#572E2F" />
       <stop offset="100%" stop-color="#411D28" />
@@ -78,7 +81,7 @@
     <ellipse cx="85.9" cy="59.84" rx="8.08" ry="8.08" fill="url(#s1f469-1f3ff-200d-1f9b1-hair-chestnut-a1)" />
     <ellipse cx="64" cy="40.31" rx="17.59" ry="17.59" fill="url(#s1f469-1f3ff-200d-1f9b1-hair-chestnut-a1)" />
     <path d="M 29.13 109.78 L 29.13 106.26 C 29.13 100.27 43.08 86.3 64 86.3 C 84.92 86.3 98.87 100.27 98.87 106.26 L 98.87 109.78 Q 98.87 118 90.65 118 L 37.35 118 Q 29.13 118 29.13 109.78 Z" fill="url(#s1f469-1f3ff-200d-1f9b1-shirt-a1)" />
-    <ellipse cx="64" cy="88.3" rx="10.33" ry="6.1" fill="#B82E42" fill-opacity="0.34" />
+    <g clip-path="url(#s1f469-1f3ff-200d-1f9b1-clip-torso-a1)"><ellipse cx="64" cy="88.3" rx="10.33" ry="6.1" fill="#B82E42" fill-opacity="0.34" /></g>
     <ellipse cx="64" cy="86.19" rx="7.75" ry="5.17" fill="url(#s1f469-1f3ff-200d-1f9b1-neck-a1)" />
     <ellipse cx="43.69" cy="64" rx="4.11" ry="5.28" fill="url(#s1f469-1f3ff-200d-1f9b1-ear-1f3ff)" />
     <ellipse cx="84.31" cy="64" rx="4.11" ry="5.28" fill="url(#s1f469-1f3ff-200d-1f9b1-ear-1f3ff)" />

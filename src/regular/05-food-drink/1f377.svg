@@ -44,10 +44,10 @@
     <g clip-path="url(#s1f377-ic3)"><path d="M 64 35.6 C 81.67 35.6 96 37.57 96 40 C 96 42.43 81.67 44.4 64 44.4 C 46.33 44.4 32 42.43 32 40 C 32 37.57 46.33 35.6 64 35.6 Z" fill="none" stroke="#FF8DA0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" /></g>
   </g>
   <g id="layer-p3" opacity="0.18">
-    <g clip-path="url(#s1f377-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-crown)" /><path d="M 40 10 L 88 10 C 98 30 100 56 86 70 C 78 78 50 78 42 70 C 28 56 30 30 40 10 Z" fill="none" stroke="#8FA6E8" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s1f377-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p3-crown)" /></g>
   </g>
   <g id="layer-i5">
-    <path d="M 40 10 L 88 10 C 98 30 100 56 86 70 C 78 78 50 78 42 70 C 28 56 30 30 40 10 Z" fill="none" stroke="#7A90D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+    <path d="M 88 10 C 98 30 100 56 86 70 C 78 78 50 78 42 70 C 28 56 30 30 40 10 L 40 10" fill="none" stroke="#7A90D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
   </g>
   <g id="layer-p5" opacity="0.4">
     <g clip-path="url(#s1f377-p5-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p5-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p5-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f377-p5-crown)" /><path d="M 64 6 C 77.25 6 88 7.79 88 10 C 88 12.21 77.25 14 64 14 C 50.75 14 40 12.21 40 10 C 40 7.79 50.75 6 64 6 Z" fill="none" stroke="#8FA6E8" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>

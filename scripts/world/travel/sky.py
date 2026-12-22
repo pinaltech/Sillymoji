@@ -42,18 +42,21 @@ sym("1f311", "new moon: a dark violet-slate sphere with faint craters")(lambda g
 sym("1f315", "full moon: a cream-gold sphere with soft craters")(lambda g: moon(g, 0, "R", full=True))
 
 
+def crescent_d(x0, y0, r0, x1, y1, r1):
+    """Circle 0 minus circle 1, traced tip to tip."""
+    dx, dy = x1 - x0, y1 - y0
+    q = math.hypot(dx, dy)
+    m = (r0 * r0 - r1 * r1 + q * q) / (2 * q)
+    base = math.degrees(math.atan2(dy, dx))
+    a = math.degrees(math.acos(m / r0))
+    b = math.degrees(math.acos((q - m) / r1))
+    return arc(x0, y0, r0, base + a, base + 360 - a) + " " + arc(x1, y1, r1, base + 180 + b, base + 180 - b, move=False) + " Z"
+
+
 @sym("1f319", "crescent moon in glossy cream-gold")
 def _(g):
-    d = arc(70, 64, 54, -75, -285) + " " + arc(88, 56, 42, 245, 75, move=False) + " Z"
-    # outer arc from top-right tip round the left to bottom-right tip, inner arc back
-    ox, oy = arc_pt(70, 64, 54, -75)
-    d = f"M {f(ox)} {f(oy)} " + arc(70, 64, 54, -75, -285, move=False)
-    ex, ey = arc_pt(70, 64, 54, -285)
-    d += f" Q {f(ex + 20)} {f(ey - 20)} {f(ex + 36)} {f(ey - 12)} Q {f(58)} {f(64)} {f(ox - 10)} {f(oy + 10)} Z"
-    cres = ("M 72 10 C 34 12 8 36 8 66 C 8 98 34 120 68 118 C 88 117 104 108 112 96 C 84 106 56 90 56 64 C 56 38 80 22 100 24 C 94 16 84 10 72 10 Z")
-    P(g, cres, "cream", bbox=(8, 10, 112, 118), crown=0.6)
-    craters_small = ((26, 70, 6), (36, 96, 4.5), (28, 44, 4))
-    for cx, cy, r in craters_small:
+    P(g, Shape().fill(crescent_d(62, 64, 50, 86, 53, 41), 5), "cream", bbox=(8, 10, 108, 118), crown=0.6)
+    for cx, cy, r in ((26, 70, 6), (38, 95, 4.5), (31, 45, 4)):
         I(g, ell(cx, cy, r, r), "#C98A55", op=0.22)
 
 
@@ -71,7 +74,9 @@ def moon_face_feats(g, cx, cy, s, dark=False):
 @sym("1f31d", "full moon face: a cream-gold moon with closed smiling eyes, a gentle smile and rosy cheeks")
 def _(g):
     P(g, circ(64, 64, 56), "cream", bbox=BB)
-    craters(g, 0.10)
+    # Craters stay on the rim band, clear of the eyes, cheeks and mouth
+    for cx, cy, r in ((40, 30, 7), (86, 24, 5), (106, 52, 4), (22, 58, 4), (32, 96, 5.5), (92, 98, 7.5), (62, 108, 4)):
+        I(g, ell(cx, cy, r, r * 0.9), "#7A4E94", op=0.10)
     moon_face_feats(g, 64, 62, 1.0)
 
 
@@ -239,13 +244,14 @@ def _(g):
     P(g, bolt_d(64, 92, 0.85), "yellow", bbox=(50, 66, 80, 118), gloss=True)
 
 
-@sym("1f32a", "tornado: a funnel of stacked blue-lavender cloud bands narrowing to a point at the bottom")
+@sym("1f32a", "tornado: one blue-lavender funnel with a dark open mouth, curved wind bands wrapping its sides and a bent tip")
 def _(g):
-    ys = (22, 38, 54, 70, 86, 102)
-    ws = (104, 88, 72, 54, 38, 22)
-    xs = (64, 62, 66, 62, 65, 64)
-    for i in range(6):
-        P(g, ell(xs[i], ys[i], ws[i] / 2, 9), "storm" if i % 2 == 0 else "steel", hem=True, bbox=(xs[i] - ws[i] / 2, ys[i] - 9, xs[i] + ws[i] / 2, ys[i] + 9), crown=0.5)
+    cone = "M 10 22 C 16 42 32 48 38 62 C 43 74 46 86 58 98 C 64 104 62 110 57 113 C 55 118 64 120 72 115 C 82 108 82 98 82 88 C 82 78 90 70 94 58 C 99 44 114 38 118 22 Z"
+    P(g, Shape().fill(cone).fill(ell(64, 22, 54, 13)), "storm", bbox=(10, 9, 118, 120), crown=0.5)
+    P(g, ell(64, 21, 46, 8.5), dict(highlight="#92A0C4", core="#7582AE", falloff="#5C678F", deep="#5C678F", bounce="#9CA8FF"), sh=False)
+    for x0, y0, x1, y1, dip, w in ((14, 34, 113, 34, 15, 4.5), (28, 50, 101, 48, 13, 4.2), (38, 64, 92, 62, 11, 3.8), (43, 78, 84, 76, 9, 3.4), (51, 92, 82, 89, 7, 3)):
+        I(g, f"M {x0} {y0} Q {(x0 + x1) / 2} {y0 + 2 * dip} {x1} {y1}", "#FFFFFF", w=w, op=0.6, clip=cone)
+        I(g, f"M {x0} {y0 + 4} Q {(x0 + x1) / 2} {y0 + 4 + 2 * dip} {x1} {y1 + 4}", "#5C678F", w=w * 0.6, op=0.28, clip=cone)
 
 
 @sym("1f32b", "fog: a pearl cloud above three soft horizontal haze bands")

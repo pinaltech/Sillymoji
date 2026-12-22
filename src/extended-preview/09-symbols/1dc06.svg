@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1dc06 desc-1dc06">
   <title id="title-1dc06">Leibnizian system one plus-minus times plus-minus ambiguous sign (U+1DC06)</title>
-  <desc id="desc-1dc06">Sillymoji leibnizian system one plus-minus times plus-minus ambiguous sign: leibnizian system one plus-minus times plus-minus ambiguous sign: a satin blue arch over a centre stem, crossed by one long bar</desc>
+  <desc id="desc-1dc06">Sillymoji leibnizian system one plus-minus times plus-minus ambiguous sign: leibnizian system one plus-minus times plus-minus ambiguous sign: a satin blue arch crossed by two long bars</desc>
 
   <defs>
-    <mask id="s1dc06-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 32 104 L 32 56 C 32 38.33 46.33 24 64 24 C 81.67 24 96 38.33 96 56 L 96 104" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 64 24 L 64 112" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 20 70 L 108 70" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1dc06-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 38 108 L 38 46 C 38 31.64 49.64 20 64 20 C 78.36 20 90 31.64 90 46 L 90 108" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 17 46 L 111 46" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 17 65 L 111 65" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1dc06-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1dc06-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1dc06-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
-    <filter id="s1dc06-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1dc06-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1dc06-blur-11)" /></g>
+    <g mask="url(#s1dc06-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1dc06-p0-crown)" /></g>
   </g>
 </svg>

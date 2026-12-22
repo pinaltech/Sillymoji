@@ -2,10 +2,11 @@
 minor bodies, status marks & fleurons, Tarot trumps, Unicode 16 retro-arcade sprites (pixel art)."""
 import math
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, text_shape, rr_d, kanji
+from waves.wave1_games import INK, spaced, text_shape, rr_d, kanji
 from waves.wave2_board_astro import Z, ln, strk, pol, crescent_d, crown_d  # noqa: F401
 from waves.wave2_board_astro import crown_d  # noqa: F401,F811
 from waves.wave3_retro_xiangqi import *  # noqa: F401,F403
+from activities.game import jester
 from objlib import *  # noqa: F401,F403
 from reg import sym
 import symlib
@@ -26,7 +27,7 @@ def arrowhead(x, y, dx, dy, length=18, half=12):
 # ------------------------------------------------------------------------------ 1. licensing & legal marks
 def disc_plate(g):
     P(g, circ(64, 64, 54), "pearl", hem=True, sh=True, bbox=(10, 10, 118, 118), gloss=False)
-    Z(g, Shape().ring(64, 64, 45, 8), "plum", bbox=(14, 14, 114, 114))
+    Z(g, Shape().ring(64, 64, 45, 8), "plum", bbox=(14, 14, 114, 114), gloss=False, crown=0.15)
 
 
 def c_arc(cx, cy, r, w, left=False):
@@ -36,39 +37,38 @@ def c_arc(cx, cy, r, w, left=False):
 @sym("1f12f", "copyleft: a pearl disc with a plum ring around a mirrored letter C")
 def _(g):
     disc_plate(g)
-    Z(g, c_arc(64, 64, 22, 9, left=True), "plum", bbox=(38, 38, 90, 90))
+    Z(g, c_arc(64, 64, 22, 9, left=True), "plum", bbox=(38, 38, 90, 90), gloss=False, crown=0.15)
 
 
 @sym("1f16d", "creative commons: a pearl disc with a plum ring around two small letter Cs")
 def _(g):
     disc_plate(g)
-    Z(g, c_arc(48, 64, 15, 7.5) + c_arc(80, 64, 15, 7.5), "plum", bbox=(28, 44, 100, 84))
+    Z(g, c_arc(48, 64, 15, 7.5) + c_arc(80, 64, 15, 7.5), "plum", bbox=(28, 44, 100, 84), gloss=False, crown=0.15)
 
 
 @sym("1f16e", "public domain zero: a pearl disc with a plum ring around an oval zero crossed by a slash")
 def _(g):
     disc_plate(g)
-    Z(g, Shape().stroke(ell(64, 64, 15, 22), 8) + ln(46, 86, 82, 42, 7), "plum", bbox=(40, 38, 90, 90))
+    Z(g, Shape().stroke(ell(64, 64, 15, 22), 8) + ln(46, 86, 82, 42, 7), "plum", bbox=(40, 38, 90, 90), gloss=False, crown=0.15)
 
 
-@sym("1f16f", "attribution: a pearl disc with a plum ring around a plump person pictogram")
+@sym("1f16f", "attribution: a pearl disc with a plum ring around a standing person pictogram")
 def _(g):
     disc_plate(g)
-    P(g, circ(64, 38, 9), "plum", sh=False, bbox=(55, 29, 73, 47), gloss=True)
-    P(g, rr(48, 50, 32, 34, 7), "plum", sh=False, bbox=(48, 50, 80, 84), gloss=True)
-    P(g, rr(56, 80, 16, 20, 4), "plum", sh=False, bbox=(56, 80, 72, 100), gloss=True)
+    legs = Shape().fill(rr(52.5, 60, 10, 42, 3.5)).fill(rr(65.5, 60, 10, 42, 3.5))
+    P(g, Shape().disc(64, 35, 9).fill(rr(47, 47, 34, 28, 8)) + legs, "plum", sh=False, bbox=(47, 26, 81, 102), crown=0.15)
 
 
 @sym("1f10e", "share-alike: a pearl disc with a plum ring around a circular arrow")
 def _(g):
     disc_plate(g)
-    Z(g, strk(arc(64, 64, 24, -60, 228), 9) + arrowhead(50, 44, 0.77, -0.64, 18, 13), "plum", bbox=(34, 34, 94, 94))
+    Z(g, strk(arc(64, 64, 24, -60, 228), 9) + arrowhead(50, 44, 0.77, -0.64, 18, 13), "plum", bbox=(34, 34, 94, 94), gloss=False, crown=0.15)
 
 
 @sym("1f10f", "non-commercial: a pearl disc with a plum ring around a dollar sign struck by a slash")
 def _(g):
     disc_plate(g)
-    Z(g, text_shape("$", 64, 64, 46, "cap", 1.6) + ln(40, 90, 88, 38, 7), "plum", bbox=(36, 34, 92, 94))
+    Z(g, text_shape("$", 64, 64, 46, "cap", 1.6) + ln(40, 90, 88, 38, 7), "plum", bbox=(36, 34, 92, 94), gloss=False, crown=0.15)
 
 
 @sym("2117", "sound recording copyright: a blue ring around a bold letter P")
@@ -111,11 +111,13 @@ def _(g):
     P(g, rr(44, 44, 40, 40, 5), "brown", sh=False, bbox=(44, 44, 84, 84), gloss=False, flat=True)
 
 
-@sym("26fc", "headstone: a grey-blue rounded gravestone with an engraved cross on a green mound")
+@sym("26fc", "headstone: a grey-blue rounded gravestone with a deeply engraved cross on a grassy mound")
 def _(g):
-    P(g, "M 30 112 V 46 C 30 20 98 20 98 46 V 112 Z", "storm", hem=True, sh=True, bbox=(30, 18, 98, 112), gloss=True)
-    Z(g, ln(64, 40, 64, 84, 8) + ln(50, 54, 78, 54, 8), "steel", bbox=(46, 36, 82, 88))
-    P(g, "M 6 116 C 20 100 44 100 64 104 C 84 100 108 100 122 116 Z", "green", sh=False, bbox=(6, 100, 122, 116), gloss=True)
+    P(g, "M 30 112 V 42 C 30 6 98 6 98 42 V 112 Z", "storm", hem=True, sh=True, bbox=(30, 14, 98, 112), gloss=True)
+    cross_ = ln(64, 35, 64, 82, 9) + ln(48, 51, 80, 51, 9)
+    I(g, cross_.tf(T(1.4, 1.6)), "#FFFFFF", op=0.75)
+    I(g, cross_, "#5C678F")
+    P(g, "M 9 114 C 30 94 98 94 119 114 Z", "green", r=5, sh=True, bbox=(6, 97, 122, 117), gloss=True)
 
 
 for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (prosperity)"), (0x1F262, "壽", "Shou (longevity)"), (0x1F263, "喜", "Xi (joy)"),
@@ -219,10 +221,12 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ 6. Tarot trumps  U+1F0E0-1F0F5
-TAROT = ["the fool", "the magician", "the high priestess", "the empress", "the emperor", "the hierophant", "the lovers", "the chariot", "strength",
-         "the hermit", "wheel of fortune", "justice", "the hanged man", "death", "temperance", "the devil", "the tower", "the star", "the moon", "the sun",
-         "judgement", "the world"]
+# Themes are the NamesList.txt annotations (French Tarot Nouveau), not the occult major arcana.
+TRUMPS = ["fool", "individual", "childhood", "youth", "maturity", "old age", "morning", "afternoon", "evening", "night", "earth and air",
+          "water and fire", "dance", "shopping", "open air", "visual arts", "spring", "summer", "autumn", "winter", "the game", "collective"]
 ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"]
+SCENE = rr_d(35, 43, 58, 66, 6)
+RAMPS["hairgrey"] = dict(highlight="#FFFFFF", core="#DCE1F4", falloff="#B4BEE2", deep="#7E8DC2", bounce="#C5CCF2")
 
 
 def spokes(n, cx, cy, r0, r1, w, off=0):
@@ -233,142 +237,238 @@ def spokes(n, cx, cy, r0, r1, w, off=0):
     return s
 
 
+def scene(g, *stops):
+    vgrad(g, SCENE, stops, 43, 109)
+
+
+def land(g, d, ramp):
+    P(g, d, ramp, sh=False, clip=SCENE, bbox=(35, 80, 93, 112))
+
+
+def tarot_face(g, cx, cy, r, smile=True):
+    P(g, circ(cx, cy, r), "yellow", sh=False, bbox=(cx - r, cy - r, cx + r, cy + r))
+    I(g, Shape().fill(ell(cx - r * 0.36, cy, r * 0.12, r * 0.17)).fill(ell(cx + r * 0.36, cy, r * 0.12, r * 0.17)), INKC)
+    if smile:
+        I(g, f"M {cx - r * 0.34:.2f} {cy + r * 0.38:.2f} Q {cx} {cy + r * 0.72:.2f} {cx + r * 0.34:.2f} {cy + r * 0.38:.2f}", INKC, w=r * 0.13)
+
+
+def shoulders(g, cx, top, w, bot, ramp):
+    P(g, f"M {cx - w} {bot} V {top + 14} C {cx - w} {top + 4} {cx - w * 0.5} {top} {cx} {top} C {cx + w * 0.5} {top} {cx + w} {top + 4} {cx + w} {top + 14} V {bot} Z", ramp, sh=False,
+      bbox=(cx - w, top, cx + w, bot), r=2)
+
+
 def ic_fool(g):
-    Z(g, strk("M 64 70 V 90 M 64 90 L 52 106 M 64 90 L 76 106 M 64 76 L 46 84 M 64 76 L 84 64", 6), "blue", bbox=(40, 58, 90, 110))
-    P(g, circ(64, 60, 8), "yellow", sh=False, bbox=(56, 52, 72, 68), gloss=True)
-    P(g, circ(84, 44, 8), "gold", sh=False, bbox=(76, 36, 92, 52), gloss=True)
+    g.xf = mm(T(0, 14), S(0.68, 0.68, 64, 62))
+    jester(g, "purple", "green", "green", "yellow")
+    g.xf = None
 
 
-def ic_magician(g):
-    Z(g, Shape().ring(52, 58, 11, 6) + Shape().ring(76, 58, 11, 6), "purple", bbox=(36, 44, 92, 72))
-    Z(g, ln(64, 76, 64, 108, 6), "gold", bbox=(60, 72, 68, 110))
-    P(g, star_d(64, 74, 7, 0.5, 5, 1), "yellow", sh=False, bbox=(56, 66, 72, 82), gloss=True)
+def ic_individual(g):
+    shoulders(g, 64, 84, 24, 109, "blue")
+    tarot_face(g, 64, 65, 20)
 
 
-def ic_priestess(g):
-    P(g, crescent_d(58, 72, 26, 78, 22), "blue", sh=False, bbox=(32, 46, 78, 98), gloss=True)
-    P(g, rr(36, 100, 8, 8, 2), "slate", sh=False, bbox=(36, 100, 44, 108), flat=True)
-    P(g, rr(84, 100, 8, 8, 2), "slate", sh=False, bbox=(84, 100, 92, 108), flat=True)
-    P(g, circ(80, 72, 8), "pearl", sh=False, bbox=(72, 64, 88, 80), gloss=True)
+def ic_childhood(g):
+    for x in (40, 88):
+        P(g, circ(x, 78, 6), "yellow", sh=False, bbox=(x - 6, 72, x + 6, 84))
+    tarot_face(g, 64, 78, 27, smile=False)
+    I(g, "M 64 54 C 56 50 60 41 67 44 C 72 47 67 53 63 50", "#A9612F", w=3.4)
+    P(g, rr(52, 85, 24, 13, 6.5), "teal", sh=False, bbox=(52, 85, 76, 98))
+    I(g, Shape().ring(64, 99, 5.5, 3), "#FF6BA6")
+    P(g, circ(64, 91.5, 4), "pink", sh=False, bbox=(60, 87, 68, 96))
 
 
-def ic_empress(g):
-    Z(g, venus_(64, 62, 18, 40, 8), "pink", bbox=(40, 40, 88, 112))
+def ic_youth(g):
+    tarot_face(g, 64, 81, 27)
+    P(g, "M 36 72 C 34 36 94 36 92 72 C 76 62 52 62 36 72 Z", "red", sh=False, bbox=(36, 44, 92, 72), gloss=True, r=2)
+    P(g, "M 40 68 C 52 60 76 60 88 68 C 92 74 88 75 82 73 C 70 69 58 69 46 73 C 40 75 36 74 40 68 Z", "blue", sh=False, bbox=(38, 61, 90, 75))
+    P(g, circ(64, 45, 3.4), "blue", sh=False, bbox=(60, 41, 68, 49))
 
 
-def ic_emperor(g):
-    P(g, crown_d(64, 62, 1.4), "gold", sh=False, bbox=(40, 40, 88, 80), gloss=True)
-    Z(g, ln(64, 82, 64, 108, 8) + ln(50, 92, 78, 92, 8), "red", bbox=(46, 80, 82, 112))
+def ic_maturity(g):
+    shoulders(g, 64, 87, 27, 109, "navy")
+    P(g, rpoly([(54, 87), (74, 87), (64, 104)], 1.5), "pearl", sh=False, flat=True)
+    P(g, rpoly([(61, 90), (67, 90), (68, 104), (64, 109), (60, 104)], 1), "red", sh=False, flat=True)
+    tarot_face(g, 64, 68, 21)
+    P(g, "M 42 68 C 38 48 50 43 64 43 C 78 43 90 48 86 68 C 84 60 79 57 72 58 C 62 60 52 58 48 56 C 45 60 44 64 42 68 Z", "brown", sh=False, bbox=(40, 43, 88, 68), r=1.5)
 
 
-def ic_hierophant(g):
-    Z(g, ln(64, 40, 64, 108, 7) + ln(52, 54, 76, 54, 7) + ln(46, 70, 82, 70, 7) + ln(40, 86, 88, 86, 7), "purple", bbox=(34, 36, 94, 112))
+def ic_old_age(g):
+    for x in (40, 88):
+        P(g, circ(x, 74, 9), "hairgrey", hem=True, sh=False, bbox=(x - 9, 65, x + 9, 83))
+    tarot_face(g, 64, 77, 26)
+    P(g, Shape().disc(48, 55, 9).disc(64, 51, 10).disc(80, 55, 9), "hairgrey", hem=True, sh=False, bbox=(39, 41, 89, 64))
+    I(g, Shape().ring(54.6, 76, 7, 2.4).ring(73.4, 76, 7, 2.4).line(61.6, 75, 66.4, 75, 2.4), "#6D4AC4")
 
 
-def ic_lovers(g):
-    P(g, Shape().fill(heart_d(54, 66, 14)), "red", sh=True, bbox=(36, 50, 74, 86), gloss=True)
-    P(g, Shape().fill(heart_d(76, 88, 14)), "pink", sh=True, bbox=(58, 72, 96, 108), gloss=True)
+def ic_morning(g):
+    scene(g, (0, "#8FD8FF"), (60, "#FFE9C2"), (100, "#FFD08A"))
+    rays = Shape()
+    for a in (-150, -120, -90, -60, -30):
+        (x0, y0), (x1, y1) = arc_pt(64, 89, 22, a), arc_pt(64, 89, 28, a)
+        rays = rays + ln(x0, y0, x1, y1, 4.4)
+    I(g, rays, "#FFA22E")
+    P(g, circ(64, 89, 17), "yellow", sh=False, bbox=(47, 72, 81, 106))
+    land(g, "M 30 92 C 44 82 56 86 66 92 C 76 97 88 92 98 86 V 114 H 30 Z", "green")
 
 
-def ic_chariot(g):
-    Z(g, Shape().ring(64, 72, 24, 7) + spokes(4, 64, 72, 0, 24, 6, 45), "orange", bbox=(36, 44, 92, 100))
+def ic_afternoon(g):
+    scene(g, (0, "#2E9BFF"), (100, "#BDEBFF"))
+    Z(g, spokes(8, 64, 69, 16, 20, 4.2), "orange", bbox=(42, 47, 86, 91))
+    P(g, circ(64, 69, 12.5), "yellow", sh=False, bbox=(51, 56, 77, 82))
+    land(g, "M 30 98 C 46 90 60 92 70 96 C 80 99 90 97 98 94 V 114 H 30 Z", "green")
 
 
-def ic_strength(g):
-    Z(g, Shape().ring(50, 70, 13, 7) + Shape().ring(78, 70, 13, 7), "gold", bbox=(30, 54, 98, 86))
-    P(g, circ(64, 98, 7), "orange", sh=False, bbox=(56, 90, 72, 106), gloss=True)
+def ic_evening(g):
+    scene(g, (0, "#5B3FB8"), (45, "#F0528A"), (75, "#FFA24A"))
+    P(g, circ(64, 86, 19), "red", sh=False, bbox=(45, 67, 83, 105))
+    land(g, "M 30 88 H 98 V 114 H 30 Z", "indigo")
+    I(g, "M 52 93 H 76 M 56 99 H 72 M 60 105 H 68", "#FF9A6B", w=3)
 
 
-def ic_hermit(g):
-    P(g, rr(48, 58, 32, 42, 7), "glass", hem=True, sh=True, bbox=(48, 58, 80, 100), gloss=True)
-    P(g, star_d(64, 80, 11, 0.5, 5, 1), "yellow", sh=False, bbox=(52, 68, 76, 92), gloss=True)
-    Z(g, strk("M 54 58 Q 64 40 74 58", 5) + ln(94, 44, 94, 108, 6), "brown", bbox=(48, 38, 100, 110))
+def ic_night(g):
+    scene(g, (0, "#1F2A78"), (100, "#5B4FC0"))
+    P(g, crescent_d(60, 68, 17, 68, 14), "yellow", sh=False, bbox=(43, 51, 77, 85))
+    for x, y, r in ((80, 54, 5), (84, 76, 3.8), (44, 88, 3.4)):
+        I(g, star_d(x, y, r, 0.5, 5, 1), "#FFF3B0")
+    land(g, "M 30 100 C 48 90 62 94 72 99 C 82 103 90 99 98 95 V 114 H 30 Z", "navy")
 
 
-def ic_wheel(g):
-    Z(g, Shape().ring(64, 72, 26, 7) + spokes(8, 64, 72, 0, 26, 4.5), "teal", bbox=(34, 42, 94, 102))
-    P(g, circ(64, 72, 7), "gold", sh=False, bbox=(57, 65, 71, 79), gloss=True)
+def ic_earth_air(g):
+    I(g, "M 38 58 H 66 C 76 58 76 46 67 46 C 61 46 60 52 64 53", "#6B98F5", w=4.6)
+    I(g, "M 44 68 H 82 C 92 68 92 56 84 56 C 79 56 78 61 81 62", "#6B98F5", w=4.6)
+    P(g, "M 35 109 C 36 92 50 86 64 86 C 78 86 92 92 93 109 Z", "brown", sh=False, bbox=(35, 86, 93, 109), r=2)
+    L(g, "M 64 90 V 77", 3.6, "green", sh=False)
+    P(g, "M 64 82 C 52 84 48 78 48 73 C 58 71 64 75 64 82 Z", "leaf", sh=False, r=1.5)
+    P(g, "M 64 80 C 76 82 80 76 80 72 C 70 70 64 73 64 80 Z", "green", sh=False, r=1.5)
 
 
-def ic_justice(g):
-    Z(g, ln(38, 54, 90, 54, 5) + ln(64, 46, 64, 108, 6) + ln(46, 108, 82, 108, 6), "gold", bbox=(34, 42, 94, 112))
-    for x in (38, 90):
-        Z(g, strk(f"M {x} 54 L {x - 12} 78 M {x} 54 L {x + 12} 78", 3), "gold", bbox=(x - 14, 52, x + 14, 80))
-        P(g, f"M {x - 14} 78 H {x + 14} C {x + 14} 94 {x - 14} 94 {x - 14} 78 Z", "gold", sh=False, bbox=(x - 14, 78, x + 14, 90), gloss=True)
+def ic_water_fire(g):
+    fl = "M 64 6 C 72 30 100 44 100 78 C 100 104 84 120 64 120 C 42 120 26 104 26 80 C 26 62 38 52 44 38 C 48 52 54 58 58 58 C 56 40 56 22 64 6 Z"
+    for k, ramp in ((0.49, "red"), (0.33, "orange"), (0.18, "yellow")):
+        P(g, Shape().fill(fl).tf(mm(T(-11.5, -17), S(k, k, 64, 120))), ramp, sh=False, gloss=False)
+    P(g, "M 77 56 C 82 68 94 78 94 91 C 94 102 86 109 77 109 C 68 109 60 102 60 91 C 60 78 72 68 77 56 Z", "blue", hem="#FFFFFF", sh=True, bbox=(60, 56, 94, 109), gloss=True, r=2)
 
 
-def ic_hanged(g):
-    Z(g, ln(40, 42, 88, 42, 6) + ln(64, 42, 64, 54, 4), "brown", bbox=(36, 38, 92, 58))
-    Z(g, strk("M 64 54 V 82 M 64 82 L 52 62 M 64 82 L 76 62 M 64 62 L 46 74 M 64 62 L 82 74", 6), "blue", bbox=(40, 54, 90, 90))
-    P(g, circ(64, 94, 8), "yellow", sh=False, bbox=(56, 86, 72, 102), gloss=True)
+def ic_dance(g):
+    Z(g, strk("M 60 71 L 46 60 L 50 46 M 66 71 L 80 66 L 88 54", 5), "yellow", bbox=(44, 44, 92, 76))
+    Z(g, strk("M 60 92 L 56 109 M 68 90 L 84 98 L 92 92", 5), "yellow", bbox=(52, 88, 94, 112))
+    P(g, "M 57 69 H 69 L 70 80 C 78 86 84 90 86 96 C 74 100 54 101 42 97 C 46 90 54 86 57 80 Z", "red", sh=False, bbox=(42, 69, 86, 100), r=2.5, gloss=True)
+    P(g, circ(64, 57, 9.5), "yellow", sh=False, bbox=(54, 47, 74, 67))
+    P(g, "M 54 57 C 53 45 74 43 74 56 C 68 55 62 54 59 51 C 58 54 56 56 54 57 Z", "brown", sh=False, r=1)
+    P(g, circ(72, 47, 4.6), "brown", sh=False)
 
 
-def ic_death(g):
-    P(g, circ(64, 68, 22), "plum", sh=True, bbox=(42, 46, 86, 90), gloss=True)
-    P(g, rr(52, 82, 24, 18, 5), "plum", sh=True, bbox=(52, 82, 76, 100), gloss=True)
-    for x in (55, 73):
-        P(g, circ(x, 68, 6), "pearl", sh=False, bbox=(x - 6, 62, x + 6, 74), flat=True)
-    I(g, "M 58 94 V 100 M 64 94 V 100 M 70 94 V 100", "#CDD4EE", w=2.4)
+def ic_shopping(g):
+    I(g, "M 53 64 V 57 C 53 44 75 44 75 57 V 64", "#8A2A5E", w=4.4)
+    P(g, rpoly([(41, 61), (87, 61), (92, 108), (36, 108)], 5), "pink", sh=False, bbox=(36, 61, 92, 108), gloss=False)
+    P(g, Shape().fill(heart_d(64, 87, 12)), "pearl", sh=False, flat=True)
 
 
-def ic_temperance(g):
-    P(g, "M 38 44 H 64 L 60 66 H 42 Z", "gold", sh=True, bbox=(38, 44, 64, 66), gloss=True)
-    P(g, "M 64 84 H 90 L 86 106 H 68 Z", "blue", sh=True, bbox=(64, 84, 90, 106), gloss=True)
-    Z(g, strk("M 52 66 C 56 80 70 70 78 84", 4), "glass", bbox=(48, 62, 82, 88))
+def ic_open_air(g):
+    scene(g, (0, "#6EC6FF"), (100, "#D9F4FF"))
+    P(g, circ(80, 55, 7), "yellow", sh=False, bbox=(73, 48, 87, 62))
+    P(g, rr(43, 86, 5, 14, 1.5), "wood", sh=False)
+    P(g, Shape().fill(rpoly([(45.5, 50), (56, 74), (35, 74)], 3)).fill(rpoly([(45.5, 62), (58, 90), (33, 90)], 3)), "leaf", sh=False, bbox=(35, 52, 56, 90))
+    land(g, "M 30 98 C 50 92 76 92 98 98 V 114 H 30 Z", "green")
+    P(g, rpoly([(68, 68), (90, 103), (46, 103)], 3), "orange", sh=False, bbox=(46, 68, 90, 103))
+    P(g, rpoly([(68, 82), (76, 103), (60, 103)], 1.5), "plum", sh=False, flat=True)
 
 
-def ic_devil(g):
-    pts = [(64 + 24 * math.cos(math.radians(90 + i * 72)), 74 + 24 * math.sin(math.radians(90 + i * 72))) for i in range(5)]
-    Z(g, Shape().stroke(poly_d([pts[i] for i in (0, 2, 4, 1, 3)]), 6) + Shape().ring(64, 74, 30, 5), "red", bbox=(32, 42, 96, 106))
+def ic_visual_arts(g):
+    g.xf = mm(T(-3, 10), S(0.54, 0.52, 64, 64))
+    d = "M 64 10 C 108 10 124 44 112 74 C 104 96 80 88 78 100 C 74 118 40 122 22 104 C 2 84 6 36 28 20 C 38 12 50 10 64 10 Z"
+    P(g, Shape().fill(d + " " + circle_d(44, 86, 9), eo=True), "wood", sh=False, bbox=(6, 10, 118, 118))
+    for x, y, c in ((26, 60, "red"), (38, 34, "yellow"), (64, 27, "blue"), (90, 36, "green")):
+        P(g, circ(x, y, 10.5), c, sh=False, bbox=(x - 11, y - 11, x + 11, y + 11))
+    g.xf = R(36, 77, 80)
+    P(g, rr(71, 46, 6, 38, 3), "purple", sh=False)
+    P(g, rr(70, 80, 8, 8, 1.5), "steel", sh=False)
+    P(g, "M 70 88 H 78 C 80 95 76 99 74 104 C 72 99 68 95 70 88 Z", "red", sh=False, r=0.8)
+    g.xf = None
 
 
-def ic_tower(g):
-    P(g, "M 48 108 V 62 H 44 V 48 H 54 V 54 H 60 V 48 H 68 V 54 H 74 V 48 H 84 V 62 H 80 V 108 Z", "brick", sh=True, bbox=(44, 48, 84, 108), gloss=True, r=1.5)
-    for y in (72, 90):
-        P(g, rr(60, y, 8, 10, 3), "navy", sh=False, bbox=(60, y, 68, y + 10), flat=True)
-    P(g, bolt_d(88, 54, 1.0), "yellow", sh=True, bbox=(74, 38, 104, 78), gloss=True)
+def season(g, sky, ground, crown):
+    """One tree in one frame for all four seasons, so the set reads as a sequence."""
+    scene(g, *sky)
+    land(g, "M 30 100 C 50 94 78 94 98 100 V 114 H 30 Z", ground)
+    s = strk("M 64 104 V 78", 7) + strk("M 64 86 L 51 71 M 64 84 L 77 69 M 64 80 V 60 M 54 75 L 45 73 M 74 73 L 83 73", 4)
+    P(g, s, "wood", sh=False, bbox=(44, 58, 84, 106))
+    if crown:
+        P(g, Shape().disc(64, 60, 14).disc(50, 69, 11).disc(78, 69, 11).disc(64, 73, 13), crown, sh=False, bbox=(39, 46, 89, 86))
 
 
-def ic_star(g):
-    P(g, star_d(64, 70, 24, 0.45, 8, 2), "yellow", sh=False, bbox=(40, 46, 88, 94), gloss=True)
-    for x, y in ((42, 98), (86, 98)):
-        P(g, star_d(x, y, 8, 0.5, 5, 1), "teal", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), gloss=True)
+def ic_spring(g):
+    season(g, ((0, "#BDEBFF"), (100, "#F2FBFF")), "lime", "pink")
+    for x, y in ((56, 58), (70, 55), (48, 70), (64, 72), (79, 68)):
+        I(g, petal5(x, y, 2.3), "#FFFFFF")
+        I(g, Shape().disc(x, y, 1.3), "#FFC629")
+    for x, y in ((42, 98), (56, 104), (84, 101)):
+        I(g, petal5(x, y, 2), "#FF6BA6")
 
 
-def ic_moon(g):
-    P(g, crescent_d(60, 66, 24, 78, 20), "blue", sh=False, bbox=(36, 42, 80, 90), gloss=True)
-    for x, y in ((50, 100), (66, 106), (82, 98)):
-        P(g, circ(x, y, 4.5), "glass", sh=False, bbox=(x - 5, y - 5, x + 5, y + 5), gloss=True)
+def petal5(x, y, r):
+    s = Shape()
+    for k in range(5):
+        a = math.radians(-90 + 72 * k)
+        s.disc(x + r * 1.05 * math.cos(a), y + r * 1.05 * math.sin(a), r)
+    return s
 
 
-def ic_sun(g):
-    Z(g, spokes(8, 64, 72, 22, 32, 6, 22), "orange", bbox=(30, 38, 98, 106))
-    ball(g, 64, 72, 17, "yellow", sh=False, crown=0.5)
+def ic_summer(g):
+    season(g, ((0, "#2E9BFF"), (100, "#BDEBFF")), "green", "green")
+    P(g, circ(84, 53, 6.5), "yellow", sh=False, bbox=(77, 46, 91, 60))
+    for x, y in ((54, 62), (69, 58), (48, 73), (64, 76), (79, 72)):
+        P(g, circ(x, y, 3.2), "red", sh=False, bbox=(x - 3, y - 3, x + 3, y + 3))
 
 
-def ic_judgement(g):
-    P(g, "M 40 92 L 84 60 V 104 Z", "gold", sh=True, bbox=(40, 60, 84, 104), gloss=True, r=2)
-    Z(g, strk(arc(84, 82, 12, -50, 50), 4) + strk(arc(84, 82, 22, -50, 50), 4), "yellow", bbox=(80, 56, 108, 108))
+def ic_autumn(g):
+    season(g, ((0, "#FFE3B0"), (100, "#FFF6DF")), "sand", "orange")
+    for x, y, a, c in ((44, 90, 20, "#F0542E"), (84, 88, -30, "#FF9A2E"), (52, 103, 70, "#D9402E"), (78, 104, -70, "#F0542E"), (40, 102, -20, "#FF9A2E")):
+        I(g, Shape().fill(ell(x, y, 2.4, 4.4)).tf(R(a, x, y)), c)
 
 
-def ic_world(g):
-    Z(g, Shape().ring(64, 72, 28, 8), "green", bbox=(32, 40, 96, 104))
-    P(g, star_d(64, 72, 14, 0.45, 5, 1.5), "gold", sh=False, bbox=(50, 58, 78, 86), gloss=True)
+def ic_winter(g):
+    season(g, ((0, "#6E8FE8"), (100, "#C9DAFF")), "pearl", None)
+    I(g, strk("M 45 71 L 52 70 M 76 67 L 84 71 M 64 58 V 61", 3.6), "#FFFFFF")
+    for x, y in ((44, 54), (55, 60), (74, 52), (86, 60), (42, 86), (54, 92), (76, 88), (87, 84)):
+        I(g, Shape().disc(x, y, 2.3), "#FFFFFF")
 
 
-ICONS = [ic_fool, ic_magician, ic_priestess, ic_empress, ic_emperor, ic_hierophant, ic_lovers, ic_chariot, ic_strength, ic_hermit, ic_wheel,
-         ic_justice, ic_hanged, ic_death, ic_temperance, ic_devil, ic_tower, ic_star, ic_moon, ic_sun, ic_judgement, ic_world]
+def ic_game(g):
+    for a, ramp, mk in ((-15, "cardblack", spade_shape), (15, "cardred", heart_shape)):
+        g.xf = mm(T(-12 if a < 0 else 12, 0 if a < 0 else 4), R(a, 64, 74))
+        P(g, rr(49, 51, 30, 46, 5), "pearl", hem="#7E8BC4", sh=True, bbox=(49, 51, 79, 97))
+        P(g, mk(64 if a > 0 else 60, 73, 9.5), ramp, sh=False, gloss=False)
+        g.xf = None
+
+
+def ic_collective(g):
+    for x, ramp in ((47, "green"), (81, "orange")):
+        shoulders(g, x, 74, 13, 109, ramp)
+        tarot_face(g, x, 63, 11)
+    P(g, "M 45 109 V 98 C 45 86 53 82 64 82 C 75 82 83 86 83 98 V 109 Z", "blue", sh=True, bbox=(45, 82, 83, 109), r=2)
+    tarot_face(g, 64, 72, 14)
+
+
+ICONS = [ic_fool, ic_individual, ic_childhood, ic_youth, ic_maturity, ic_old_age, ic_morning, ic_afternoon, ic_evening, ic_night, ic_earth_air,
+         ic_water_fire, ic_dance, ic_shopping, ic_open_air, ic_visual_arts, ic_spring, ic_summer, ic_autumn, ic_winter, ic_game, ic_collective]
+
+
+def numeral(txt, cx, cy, size=13, gap=1.6):
+    """Even gaps between letters: the font advances fuse XVIII into one bar."""
+    return spaced(txt, cx, cy, size, gap, 0.3)
 
 
 def tarot(g, i):
     P(g, rr(22, 6, 84, 116, 11), "pearl", hem=True, sh=True, bbox=(22, 6, 106, 122), gloss=False)
     I(g, Shape().stroke(rr_d(29, 13, 70, 102, 7), 2.4), "#C98A55", op=0.6)
-    P(g, text_shape(ROMAN[i], 64, 27, 11, "cap", 0.7), "plum", sh=False, bbox=(40, 20, 88, 34), gloss=False, flat=True)
+    P(g, numeral(ROMAN[i], 64, 28), "plum", sh=False, bbox=(40, 20, 88, 34), gloss=False, flat=True)
     ICONS[i](g)
 
 
 for _i in range(22):
-    sym(f"{0x1F0E0 + _i:x}", f"tarot {'trump ' + ROMAN[_i] if _i else 'fool'} {TAROT[_i]}: a pearl tarot card with a gold frame, a plum Roman numeral and a satin pictogram")(lambda g, i=_i: tarot(g, i))
+    sym(f"{0x1F0E0 + _i:x}", f"tarot {'trump ' + ROMAN[_i] + ', ' if _i else ''}{TRUMPS[_i]}: a pearl tarot card with a gold frame, a plum Roman numeral and a picture of the trump's theme")(lambda g, i=_i: tarot(g, i))
 
 
 # ------------------------------------------------------------------------------ 7. retro arcade sprites (pixel art)
@@ -407,14 +507,12 @@ def sprite(g, rows, pal, rot=0, flip=False, cell=9):
 
 
 GOKART = ["..##....##..", ".##..##..##.", ".##.#oo#.##.", ".##.####.##.", "....####....", "....####....", ".....##.....", "...######...", ".##.####.##.", ".##.####.##.", ".##..##..##.", ".##......##."]
-STICK_DOWN = [".....##.....", "....####....", "....####....", ".....##.....", "..########..", ".#..####..#.", ".#..####..#.", "....#..#....", "....#..#....", "....#..#....", "...##..##...", "...##..##..."]
-STICK_LEFT = ["....##......", "...####.....", "...####.....", "....##......", "....##......", "...####.....", "..#.##.#....", "..#.##.#....", "....##......", "...#..#.....", "..#....#....", ".##....##..."]
 SAUCER = ["....####....", "..########..", ".##########.", "############", ".#o#o#o#o##.", "..###..###.."]
 SAUCER_BEAMS = SAUCER + ["..o..oo..o..", ".o...oo...o.", "o....oo....o"]
 MON_OPEN = ["..#.....#..", "...#...#...", "..#######..", ".##o###o##.", "###########", "#.#######.#", "#.#.....#.#", "...##.##..."]
 MON_CLOSED = ["..#.....#..", "#..#...#..#", "#.#######.#", "###o###o###", "###########", ".#########.", "..#.....#..", ".#.......#."]
 SQUID_OPEN = ["....###....", "..#######..", ".#########.", "###o###o###", "###########", "..##.#.##..", ".#..#.#..#.", "#..#...#..#"]
-SQUID_CLOSED = ["....###....", "..#######..", ".#########.", "###o###o###", "###########", "...##.##...", "..#..#..#..", "...#.....#."]
+SQUID_CLOSED = ["....###....", "..#######..", ".#########.", "###o###o###", "###########", "...##.##...", "..#..#..#..", "...#...#..."]
 CRAB_R = ["...####....", "..######...", ".##o##o##..", ".#########.", "..#######..", "...#.#.#...", "..#..#...#.", ".#....#..#."]
 SPIDER_C = ["..#.....#..", "#..#...#..#", "#.#######.#", "###o###o###", ".#########.", "..#######..", "..#.#.#.#..", ".#.......#."]
 SPIDER_S = ["#.#.....#.#", ".#.#...#.#.", "..#######..", ".##o###o##.", "###########", ".#########.", "#.#.....#.#", "#.........#"]
@@ -429,18 +527,27 @@ FISH = ["............", "....####....", "..########.#", ".##e#######.", ".######
 FISH_OPEN = ["............", "....####....", "..########.#", "..#e#######.", "..##########", "..#########.", "....####..#.", "............"]
 BIRD = ["##........##", "###......###", ".###....###.", "..###..###..", "...######...", "..###o####..", "..########..", "...######...", "....#..#...."]
 PAL = lambda c: {"#": c, "o": "pearl", "e": "plum", "f": "yellow", "r": "red"}
+# U+1CC02-1CC04 in the code chart: one figure whose head leads in the named direction.
+STICK = [".....##.....", "....####....", "....####....", ".....##.....", "..########..", ".#...##...#.", ".....##.....", ".....##.....", "....#..#....", "...#....#...", "..#......#..", ".##......##."]
+RAMPS["bombblack"] = dict(highlight="#9488B4", core="#54456F", falloff="#3D2F54", deep="#2E1E3D", bounce="#8A5CA6")
+
+
+def accent(ramp):
+    """Accent cells are lit across the whole sprite; a pale highlight would give matching fins two different colours."""
+    rp = RAMPS[ramp]
+    return dict(rp, highlight=mix(rp["highlight"], rp["core"], 0.75))
 
 
 def sp(stem, name, rows, main, rot=0, flip=False, pal=None):
-    p = pal or PAL(main)
+    p = {k: r if k == "#" else accent(r) for k, r in (pal or PAL(main)).items()}
     sym(f"{stem:x}", f"{name}: a chunky pixel-art sprite in satin {main} blocks")(lambda g: sprite(g, rows, p, rot, flip))
 
 
 sp(0x1CC00, "up-pointing go-kart", GOKART, "red", pal={"#": "red", "o": "yellow"})
 sp(0x1CC01, "right-pointing go-kart", GOKART, "red", rot=1, pal={"#": "red", "o": "yellow"})
-sp(0x1CC02, "left-pointing stick figure", STICK_LEFT, "blue")
-sp(0x1CC03, "right-pointing stick figure", STICK_LEFT, "blue", flip=True)
-sp(0x1CC04, "down-pointing stick figure", STICK_DOWN, "blue")
+sp(0x1CC02, "left-pointing stick figure", STICK, "blue", rot=3)
+sp(0x1CC03, "right-pointing stick figure", STICK, "blue", rot=1)
+sp(0x1CC04, "down-pointing stick figure", STICK, "blue", rot=2)
 sp(0x1CC4A, "flying saucer with beams", SAUCER_BEAMS, "purple", pal={"#": "purple", "o": "yellow"})
 sp(0x1CC4B, "flying saucer without beams", SAUCER, "purple", pal={"#": "purple", "o": "yellow"})
 sp(0x1CC4C, "alien monster open jaws", MON_OPEN, "green")
@@ -456,7 +563,7 @@ sp(0x1CC55, "alien monster step 2", OCTO_2, "lime")
 for _k, _n in enumerate(("left-pointing", "up-pointing", "right-pointing", "down-pointing")):
     _r = (3, 0, 1, 2)[_k]
     sp(0x1CC56 + _k, f"{_n} rocket ship", ROCKET, "steel", rot=_r, pal={"#": "steel", "o": "red", "e": "glass", "f": "yellow"})
-    sp(0x1CC60 + _k, f"{_n} atomic bomb", BOMB, "plum", rot=_r, pal={"#": "plum", "o": "yellow", "r": "red"})
+    sp(0x1CC60 + _k, f"{_n} atomic bomb", BOMB, "slate", rot=_r, pal={"#": "bombblack", "o": "yellow", "r": "red"})
     sp(0x1CC70 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with open mouth", SNAKE_OPEN, "green", rot=_r, pal={"#": "green", "e": "yellow"})
     sp(0x1CC74 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with closed mouth", SNAKE_CLOSED, "green", rot=_r, pal={"#": "green", "e": "yellow"})
 sp(0x1CC64, "mushroom cloud", MUSHROOM, "orange", pal={"#": "orange", "o": "yellow"})
@@ -469,7 +576,8 @@ sp(0x1CC96, "flapping bird", BIRD, "teal", pal={"#": "teal", "o": "pearl"})
 
 @sym("1cc6f", "black neutral face: a glossy plum-black ball with two pearl oval eyes and a straight pearl mouth")
 def _(g):
-    ball(g, 64, 64, 56, "plum", sh=False, crown=0.5)
+    ball(g, 64, 64, 56, "plum", sh=False, crown=0.5, hem="#9C8CC4")
+    dark_rim(g, circ(64, 64, 56))
     for x in (44, 84):
         P(g, ell(x, 52, 7, 11), "pearl", sh=False, bbox=(x - 7, 41, x + 7, 63), gloss=False, flat=True)
     Z(g, ln(42, 90, 86, 90, 8), "pearl", bbox=(38, 84, 90, 96))

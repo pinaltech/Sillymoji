@@ -16,19 +16,19 @@
     <clipPath id="s1f472-1f3ff-clip-torso-a1">
       <path d="M 18.31 108.31 L 18.31 104.15 C 18.31 97.09 36.58 80.62 64 80.62 C 91.42 80.62 109.69 97.09 109.69 104.15 L 109.69 108.31 Q 109.69 118 100 118 L 28 118 Q 18.31 118 18.31 108.31 Z" />
     </clipPath>
-    <radialGradient id="s1f472-1f3ff-btn33-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="96.82" r="3.95" fx="62.67" fy="95.49">
+    <radialGradient id="s1f472-1f3ff-btn0-33-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="96.82" r="3.95" fx="62.67" fy="95.49">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f472-1f3ff-btn39-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="105.12" r="3.95" fx="62.67" fy="103.79">
+    <radialGradient id="s1f472-1f3ff-btn0-39-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="105.12" r="3.95" fx="62.67" fy="103.79">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f472-1f3ff-btn45-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="113.43" r="3.95" fx="62.67" fy="112.1">
+    <radialGradient id="s1f472-1f3ff-btn0-45-a1" gradientUnits="userSpaceOnUse" cx="63.67" cy="113.43" r="3.95" fx="62.67" fy="112.1">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
@@ -113,9 +113,9 @@
     <ellipse cx="64" cy="79.92" rx="9.14" ry="6.09" fill="url(#s1f472-1f3ff-neck-a1)" />
     <path d="M 53.48 79.23 L 64 88.92 L 74.52 79.23 Z" fill="url(#s1f472-1f3ff-neck-a1)" />
     <g clip-path="url(#s1f472-1f3ff-clip-torso-a1)"><path d="M 52.09 79.23 L 61.23 79.78 L 61.23 93.08 Z M 75.91 79.23 L 66.77 79.78 L 66.77 93.08 Z" fill="url(#s1f472-1f3ff-mand-a1)" /></g>
-    <ellipse cx="64" cy="97.23" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn33-a1)" />
-    <ellipse cx="64" cy="105.54" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn39-a1)" />
-    <ellipse cx="64" cy="113.85" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn45-a1)" />
+    <ellipse cx="64" cy="97.23" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn0-33-a1)" />
+    <ellipse cx="64" cy="105.54" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn0-39-a1)" />
+    <ellipse cx="64" cy="113.85" rx="2.08" ry="2.08" fill="url(#s1f472-1f3ff-btn0-45-a1)" />
     <ellipse cx="40.05" cy="54.31" rx="4.85" ry="6.23" fill="url(#s1f472-1f3ff-ear-1f3ff)" />
     <ellipse cx="87.95" cy="54.31" rx="4.85" ry="6.23" fill="url(#s1f472-1f3ff-ear-1f3ff)" />
     <ellipse cx="64" cy="51.54" rx="23.54" ry="29.08" fill="url(#s1f472-1f3ff-skin-a1)" />

@@ -87,5 +87,5 @@ def _(g):
 
 @sym("1f532", "dark plum square button with a pearl-white square in the middle")
 def _(g):
-    tile(g, "slate")
+    slate_tile(g)
     lit(g, "core", Shape().rrect(37, 37, 54, 54, 9), "pearl", shadow=None, gloss=False)

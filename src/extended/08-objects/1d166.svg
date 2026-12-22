@@ -3,14 +3,13 @@
   <desc id="desc-1d166">Sillymoji musical symbol combining sprechgesang stem: musical symbol combining sprechgesang stem: a satin purple music mark</desc>
 
   <defs>
-    <mask id="s1d166-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M178 -591 67 -480 48 -498 172 -622 48 -746 68 -763 178 -654V-1009H205V-654L317 -764L334 -747L211 -622L334 -499L315 -481L205 -591V-207H178Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="19.1" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 44 127.68)" /></mask>
+    <mask id="s1d166-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M178 -591 67 -480 48 -498 172 -622 48 -746 68 -763 178 -654V-1009H205V-654L317 -764L334 -747L211 -622L334 -499L315 -481L205 -591V-207H178Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="52.51" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 44 127.68)" /></mask>
     <radialGradient id="s1d166-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d166-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d166-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d166-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d166-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d166-blur-11)" /></g>
+    <g mask="url(#s1d166-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d166-p0-crown)" /></g>
   </g>
 </svg>

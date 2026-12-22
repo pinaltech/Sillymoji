@@ -25,7 +25,7 @@ for _cp, _f, _r, _st, _sz, _gr, _sub in T.ITEMS:
         ch = chr(cp)
         if st == "tab":
             tablet(g)
-            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r)
+            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r, gloss=False, crown=0.15)  # a white bloom greys out thin dark ink
         elif st == "tile":
             P(g, rr(8, 8, 112, 112, 26), r, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             P(g, text_shape(ch, 64, 64, sz, "box", gr), "pearl", sh=False, bbox=(14, 14, 114, 114), gloss=False, flat=True)
@@ -103,12 +103,12 @@ for _cp, (_a0, _a1, _nm) in {0x25D0: (90, 270, "left half"), 0x25D1: (-90, 90, "
     sym(f"{_cp:x}", f"{N(_cp)}: a pearl disc with a blue ring and the {_nm} filled with satin blue")(_pc)
 
 
-@sym("25cc", "dotted circle: twelve plump grey-blue dots arranged in a circle")
+@sym("25cc", "dotted circle: twelve plump blue dots arranged in a circle")
 def _(g):
     for i in range(12):
         a = math.radians(i * 30 - 90)
         x, y = 64 + 46 * math.cos(a), 64 + 46 * math.sin(a)
-        P(g, circ(x, y, 8), "slate", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), gloss=True)
+        P(g, circ(x, y, 8), "blue", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), gloss=True)
 
 
 def sq_base(g):
@@ -134,10 +134,11 @@ def _(g):
 # ------------------------------------------------------------------------------ alarm bell (Unicode 17)
 @sym("1fbfa", "alarm bell symbol: a gold bell with a red ringing arcs on both sides")
 def _(g):
-    bell(g, 64, 8, 1.0)
-    for a0, a1 in ((150, 210), (-30, 30)):
-        Z(g, strk(arc(64, 60, 56, a0, a1), 8), "red", bbox=(4, 20, 124, 100))
-    Z(g, strk(arc(64, 60, 44, 152, 208), 6) + strk(arc(64, 60, 44, -28, 28), 6), "red", bbox=(14, 24, 114, 96))
+    bell(g, 64, 22, 0.84)
+    arcs = Shape()
+    for r_, w in ((54, 7), (42, 6)):
+        arcs = arcs + strk(arc(64, 58, r_, 156, 210), w) + strk(arc(64, 58, r_, -30, 24), w)
+    Z(g, arcs, "red", bbox=(6, 26, 122, 90), gloss=False)
 
 
 # ------------------------------------------------------------------------------ Tai Xuan Jing monograms, digrams, tetragrams  U+1D300-1D356
@@ -151,7 +152,7 @@ def txj_line(g, y, state):
 
 
 def txj(g, states):
-    P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
+    tablet(g, "plum")
     n = len(states)
     ys = {1: [64], 2: [46, 82], 4: [30, 54, 78, 102]}[n]
     for y, s in zip(ys, states):
@@ -172,7 +173,7 @@ for _i in range(87):
 BRAILLE_POS = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (0, 3), (1, 3)]
 for _i in range(256):
     def _br(g, v=_i):
-        P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
+        tablet(g, "plum")
         for bit, (c, r) in enumerate(BRAILLE_POS):
             x, y = 44 + c * 40, 28 + r * 24
             if v >> bit & 1:

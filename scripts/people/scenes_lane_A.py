@@ -44,6 +44,17 @@ def hand_abs(doc, name, skin, x, y, r=5.0):
     return aell(x, y, r, r * 1.08, g)
 
 
+def finger_row(doc, name, skin, x, y, dx, dy, ln, w=4.2):
+    """Three fingers held together, reaching from (x, y) along the unit direction (dx, dy); the middle one is longest."""
+    g = doc.radial(f"hand-{name}", x + dx * ln * 0.6, y + dy * ln * 0.6 - 2, 13, skin_stops(skin), fx=x + dx * ln * 0.6 - 3, fy=y + dy * ln * 0.6 - 5)
+    out = ""
+    for k, m in ((-1, 0.88), (0, 1.0), (1, 0.88)):
+        x0, y0 = x - dy * k * w * 0.8, y + dx * k * w * 0.8
+        x1, y1 = x0 + dx * ln * m, y0 + dy * ln * m
+        out += abar(x0, y0, x1, y1, w, g) + tube_abs(doc, x0, y0, x1, y1, w, ("skin", skin))
+    return out
+
+
 def heart_abs(doc, name, x, y, r, ramp="red"):
     d = (f"M {x} {y + r * 0.95} C {x - r * 1.5} {y - r * 0.1} {x - r * 0.95} {y - r * 1.15} {x} {y - r * 0.42} "
          f"C {x + r * 0.95} {y - r * 1.15} {x + r * 1.5} {y - r * 0.1} {x} {y + r * 0.95} Z")
@@ -57,13 +68,13 @@ def heart_abs(doc, name, x, y, r, ramp="red"):
 def lotus(doc, skin, gender):
     d = {"man": dict(hair="dark", style="short", shirt="blue"), "woman": dict(hair="chestnut", style="bun", shirt="pink"),
          "person": dict(hair="dark", style="bob", shirt="green")}[gender]
-    a = Actor(doc, cx=64, cy=39.5, s=0.88, skin=skin, gender=gender, eyes="closed", hw=24.0, bottom=96.0, **d)
+    a = Actor(doc, cx=64, cy=42 if gender == "woman" else 39.5, s=0.88, skin=skin, gender=gender, eyes="closed", hw=24.0, bottom=96.0, **d)
     # Use the torso's exact shirt gradient and root the sleeves inside the shoulders (behind the torso outline)
     # so the sleeves grow seamlessly out of the shoulders with zero white gaps or floating shoulder caps (§15.7)
     sl = a.shirt_fill()
     near = aradial(doc, "legn", "purple", 14, 90, 100, 114)
     far = aradial(doc, "legf", {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}, 30, 90, 116, 114)
-    skg = doc.radial("foot", 64, 108, 14, skin_stops(skin))
+    skg = lambda name, x, y: doc.radial(name, x, y, 9.5, skin_stops(skin), fx=x - 3, fy=y - 3)
     # arms grow seamlessly from inside the shoulders down to the knees
     for x0, x1 in ((52, 26), (76, 102)):
         a.parts["back"].append(abar(x0, 65, x1, 90, 10.6, sl))
@@ -71,12 +82,12 @@ def lotus(doc, skin, gender):
     # far leg (right knee -> left foot), then its foot, then the near leg crossing on top
     a.add("front", abar(108, 96, 46, 109, 16.5, far))
     a.add("front", tube_abs(doc, 108, 96, 46, 109, 16.5, {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}))
-    a.add("front", aell(41.5, 110.2, 7.4, 4.6, skg))
+    a.add("front", aell(41.5, 110.2, 7.4, 4.6, skg("footl", 41.5, 110.2)))
     near_d = "M 20 91 L 82 106 L 78 114 L 16 99 Z"
     a.add("front", ashadow(doc, near_d, 0.3, 1.8, 1.8))
     a.add("front", abar(20, 96, 82, 109, 16.5, near))
     a.add("front", tube_abs(doc, 20, 96, 82, 109, 16.5, "purple"))
-    a.add("front", aell(86.5, 110.4, 7.4, 4.6, skg))
+    a.add("front", aell(86.5, 110.4, 7.4, 4.6, skg("footr", 86.5, 110.4)))
     # forearms + hands resting cleanly on the knees
     a.add("front", hand_abs(doc, "l", skin, 24.5, 92.5, 5.2))
     a.add("front", hand_abs(doc, "r", skin, 103.5, 92.5, 5.2))
@@ -88,6 +99,10 @@ def bath(doc, skin):
     tub_ramp = {"highlight": "#FAF9FF", "core": "#E4E9F8", "falloff": "#BAC5E6", "deep": "#92A0D0"}
     tub = aradial(doc, "tub", tub_ramp, 6, 80, 122, 116)
     d_tub = "M 11 86 L 117 86 C 117 106 108 114 94 114 L 34 114 C 20 114 11 106 11 86 Z"
+    # claw feet are drawn first so they come out from under the tub
+    for x in (30, 98):
+        a.add("front", apath(f"M {x - 5} 108 L {x + 5} 108 C {x + 6} 113 {x + 8} 115 {x + 7} 118 C {x + 5} 120.6 {x - 5} 120.6 {x - 7} 118 C {x - 8} 115 {x - 6} 113 {x - 5} 108 Z",
+                             aradial(doc, f"foot{x}", "gold", x - 7, 110, x + 7, 121)))
     a.add("front", apath(d_tub, tub))
     tclip = doc.clip("clip-tub", f'<path d="{d_tub}" />')
     a.add("front", f'<g clip-path="{tclip}">' +
@@ -97,14 +112,12 @@ def bath(doc, skin):
     rclip = doc.clip("clip-tubrim", f'<path d="{d_rim}" />')
     a.add("front", apath(d_rim, aradial(doc, "rim", tub_ramp, 8, 80, 120, 92)))
     a.add("front", f'<g clip-path="{rclip}">' + apath(d_rim, "none", ' stroke="#7E8EC4" stroke-opacity="0.48" stroke-width="2.2"') + "</g>")
-    for x in (26, 102):
-        a.add("front", aell(x, 117, 7, 3.6, aradial(doc, f"foot{x}", "gold", x - 7, 114, x + 7, 121)))
     bub = aradial(doc, "bubble", "white", 0, 0, 20, 20)
     for (x, y, r) in [(26, 78, 7.4), (38, 74, 6), (50, 80, 7), (80, 79, 7.4), (92, 73, 6.6), (103, 79, 7), (66, 82, 6), (116, 82, 5)]:
         a.add("front", aell(x, y, r, r, doc.radial(f"b{int(x)}", x - r * 0.2, y - r * 0.3, r * 1.4, [(0, "#FFFFFF"), (60, "#E6FBFF"), (100, "#B0F3FF")])))
         a.add("front", aell(x - r * 0.3, y - r * 0.35, r * 0.28, r * 0.2, "#FFFFFF", ' fill-opacity="0.95"'))
     # rubber duck
-    duck = doc.radial("duck", 97, 70, 14, [(0, "#FFF587"), (50, "#FFE03D"), (100, "#FF832B")])
+    duck = doc.radial("duck", 99, 76, 22, [(0, "#FFF587"), (50, "#FFE03D"), (100, "#FF832B")])
     a.add("front", aell(98, 84.6, 11, 7.6, duck))
     a.add("front", aell(104, 72.2, 6.4, 6.4, duck))
     a.add("front", apath("M 109.6 72 C 114 70.6 116 72 116 73.6 C 114 75.4 111 75.2 109.6 74.4 Z", "#FF6EA6"))
@@ -117,10 +130,11 @@ def bed(doc, skin):
     a.parts["back"].append(apath("M 12 70 L 12 22 C 12 12 24 10 64 10 C 104 10 116 12 116 22 L 116 70 Z", aradial(doc, "headb", "brown", 12, 10, 116, 70)))
     a.parts["back"].append(apath("M 20 70 L 20 26 C 20 20 30 18 64 18 C 98 18 108 20 108 26 L 108 70 Z", "#FFFFFF", ' fill-opacity="0.12"'))
     pillow = aradial(doc, "pillow", "white", 14, 52, 114, 96)
-    a.parts["back"].append(apath("M 20 60 C 20 50 40 46 64 46 C 88 46 108 50 108 60 L 110 80 C 110 90 90 94 64 94 C 38 94 18 90 18 80 Z", pillow))
+    pillow_d = "M 20 60 C 20 50 40 46 64 46 C 88 46 108 50 108 60 L 110 80 C 110 90 90 94 64 94 C 38 94 18 90 18 80 Z"
+    a.parts["back"].append(apath(pillow_d, pillow))
     quilt = aradial(doc, "quilt", "blue", 8, 78, 120, 116)
     qd = "M 10 90 C 19 76 34 80 46 84 C 56 87 72 87 82 84 C 94 80 108 76 118 90 L 118 112 L 10 112 Z"
-    a.add("front", ashadow(doc, qd, 0.22, 2.0, 2.0))
+    a.add("front", f'<g clip-path="{doc.clip("clip-pillow", apath(pillow_d, "#FFFFFF"))}">' + ashadow(doc, qd, 0.22, 2.0, -1.6) + "</g>")
     a.add("front", apath(qd, quilt))
     qc = doc.clip("clip-quilt", f'<path d="{qd}" />')
     stripes = "".join(abar(x, 82, x - 8, 116, 5.4, "#FFD4E6", ' fill-opacity="0.35"') for x in (24, 44, 64, 84, 104))
@@ -232,27 +246,41 @@ def feeding(doc, T, gender, bottle):
          "person": dict(hair="dark", style="bob", shirt="green")}[gender]
     a = Actor(doc, cx=48, cy=40, s=1.08, skin=skin, gender=gender, bottom=116.0, hw=29.0, **d)
     bx = 88 if bottle else 82
-    baby = Actor(doc, cx=bx, cy=80, s=0.8, kind="baby", skin=skin, hair="dark", style="tuft", shirt="white", bottom=112.0, hw=20.0)
+    baby = Actor(doc, cx=bx, cy=78, s=0.8, kind="baby", skin=skin, hair="dark", style="tuft", shirt="white", bottom=112.0, hw=20.0,
+                 smile=not bottle)
     k = bx - 88
-    blanket_d = (f"M {66 + k} 96 C {70 + k} 90 {84 + k} 92 {90 + k} 96 C {96 + k} 92 {108 + k} 90 {112 + k} 98 L {112 + k} 116 "
-                 f"C {112 + k} 118 {110 + k} 118 {108 + k} 118 L {70 + k} 118 C {67 + k} 118 {66 + k} 117 {66 + k} 114 Z")
-    # adult arm cradling the baby cleanly around the chest/waist (no floating vertical sausage behind the baby's head!)
+    blanket_d = (f"M {63 + k} 104 C {63 + k} 93 {74 + k} 89 {80 + k} 92 C {84 + k} 94 {87 + k} 95.5 {89 + k} 96 "
+                 f"C {92 + k} 95 {95 + k} 93.5 {98 + k} 92 C {106 + k} 89 {114 + k} 95 {114 + k} 104 "
+                 f"C {114 + k} 114 {106 + k} 119 {96 + k} 119 L {80 + k} 119 C {70 + k} 119 {63 + k} 113 {63 + k} 104 Z")
     sleeve = a.shirt_fill()
+    on_adult = lambda xml: f'<g clip-path="{a.torso_clip()}">{xml}</g>'
     a.add("front", baby.render())
-    bg = aradial(doc, "blanket", "teal", 64, 88, 114, 120)
-    a.add("front", ashadow(doc, blanket_d, 0.2, 1.0, 1.2))
+    bg = aradial(doc, "blanket", "teal", 62, 88, 116, 121)
+    a.add("front", on_adult(ashadow(doc, blanket_d, 0.24, 1.6, 0.6)))
     a.add("front", apath(blanket_d, bg))
-    a.add("front", asheen(doc, f"M {70 + k} 99 C {78 + k} 95 {86 + k} 96 {92 + k} 100", "#FFFFFF", 1.6, 0.5))
-    # gentle cradling forearm curving from adult chest smoothly across the lower-left edge of the swaddle
-    a.add("front", abar(54, 100, 68 + k, 109, 9.2, sleeve))
-    a.add("front", tube_abs(doc, 54, 100, 68 + k, 109, 9.2, d["shirt"]))
-    a.add("front", hand_abs(doc, "cradle", skin, 73 + k, 110, 4.7))
+    a.add("front", asheen(doc, f"M {69 + k} 98 C {73 + k} 94.5 {78 + k} 95 {82 + k} 97", "#FFFFFF", 1.6, 0.5))
+    # the near arm runs shoulder -> elbow -> hand in the adult's own sleeve; the hand cups the bundle from the front
+    ex, ey, wx, wy = 31.0, 99.0, 70.0 + k, 108.0
+    bclip = doc.clip("clip-blanket", apath(blanket_d, "#FFFFFF"))
+    arm_shadow = ashadow(doc, f"M {ex + 8} {ey - 4} L {wx + 9} {wy - 5} L {wx + 9} {wy + 4.6} L {ex + 8} {ey + 7} Z", 0.42, 2.4, 1.8)
+    a.add("front", on_adult(arm_shadow) + f'<g clip-path="{bclip}">{arm_shadow}</g>')
+    hg = doc.radial("cradle", wx + 5, wy - 2, 13, skin_stops(skin), fx=wx + 2, fy=wy - 5)
+    for dy, ln in ((-3.3, 10.5), (0.0, 12.0), (3.3, 10.5)):
+        a.add("front", abar(wx + 2, wy + dy, wx + ln, wy + dy + 0.4, 4.2, hg))
+        a.add("front", tube_abs(doc, wx + 2, wy + dy, wx + ln, wy + dy + 0.4, 4.2, ("skin", skin)))
+    a.add("front", aell(wx + 2.5, wy, 5.4, 5.4, hg))
+    a.add("front", abar(ex, ey, wx - 1, wy, 11.0, sleeve))
+    a.add("front", tube_abs(doc, ex, ey, wx - 1, wy, 11.0, d["shirt"]))
     if bottle:
-        # Warm cream-white milk bottle with distinct golden-orange collar so it separates cleanly from the teal blanket
-        a.add("front", hand_abs(doc, "h1", skin, 103 + k, 106, 5.0))
-        a.add("front", abar(104, 108, 93, 97, 8.2, aradial(doc, "bot", "white", 86, 92, 110, 114)))
-        a.add("front", abar(94.5, 98.5, 96.5, 100.5, 8.8, aradial(doc, "botcap", "orange", 90, 94, 104, 106)))
-        a.add("front", abar(92.5, 96.5, 88.5, 92.5, 4.0, "#F2C499"))
+        # teat at the baby's mouth, bottle angled down to the hand that holds it
+        a.add("front", abar(88.6, 87.6, 91.5, 90.4, 3.6, "#C97A5A"))
+        a.add("front", abar(97.0, 96.2, 106.4, 106.8, 9.6, aradial(doc, "bot", "white", 92, 90, 112, 112)))
+        a.add("front", abar(92.6, 91.4, 95.0, 94.0, 7.6, aradial(doc, "botcap", "orange", 88, 88, 100, 100)))
+        hb = doc.radial("bottlehand", 107, 106, 9.5, skin_stops(skin), fx=104, fy=102)
+        for t_ in (-1, 0, 1):
+            px, py = 105.4 + t_ * 2.0, 106.0 + t_ * 2.3
+            a.add("front", abar(px - 3.0, py + 2.6, px + 4.0, py - 3.3, 3.2, hb))
+            a.add("front", tube_abs(doc, px + 4.0, py - 3.3, px - 3.0, py + 2.6, 3.2, ("skin", skin)))
     # breast-feeding: no shirt "drape" over the baby's face (it read as an arm across the face); the baby is held
     # high against the chest instead (cx/cy below) and the cradling arm runs under the blanket (v1.3.7)
     return a
@@ -296,14 +324,22 @@ def kiss(doc, T, g1, g2):
 def hug(doc, T):
     A, B = pair_actors(doc, [T[0], T[-1]], "person", "person", 45.0, 81.0, 46.0, 1.0, 11.0)
     sk1, sk2 = T[0], T[-1]
-    ar1 = A.shirt_fill()
     ar2 = B.shirt_fill()
     items = [A]
-    # A's arm reaches behind B with hand resting snugly on B's far shoulder (never floating out in mid-air)
-    items += [abar(82, 95, 93, 83, 10.5, ar1) + tube_abs(doc, 82, 95, 93, 83, 10.5, A.shirt), hand_abs(doc, "h1", sk1, 95.5, 80.5, 5.4), B]
-    # B's arm uses B's exact torso gradient and grows seamlessly out of B's chest across A's torso
-    items += [abar(80, 88, 44, 89, 11.0, ar2) + tube_abs(doc, 80, 88, 44, 89, 11.0, B.shirt),
-              abar(44, 89, 33, 82, 10.5, ar2) + tube_abs(doc, 44, 89, 33, 82, 10.5, B.shirt), hand_abs(doc, "h2", sk2, 30.5, 79.5, 5.4)]
+    # the crossing arm's shadow goes under B, so it lands on A's shirt only
+    cl = doc.clip("clip-hugged", apath(A.p(A.torso_d()), "#FFFFFF"))
+    items.append(f'<g clip-path="{cl}"><path d="M 72 98 C 62 100 52 99 42 91" fill="none" stroke="#2D1236" stroke-opacity="0.32" stroke-width="10" '
+                 f'stroke-linecap="round" filter="{doc.blur(1.6)}" /></g>')
+    items.append(B)
+    # A's arm goes round B's back: only the fingertips come round the far shoulder
+    items.append(finger_row(doc, "h1", sk1, 105.2, 91.5, -0.97, -0.24, 5.5, 3.8))
+    # B's arm crosses A's chest as one curved sleeve in B's own torso gradient; its root sits inside B's silhouette
+    arm = "M 84 91 C 68 99 52 98 41 88.5"
+    items.append(finger_row(doc, "h2", sk2, 41, 88.5, -0.76, -0.65, 11.5))
+    items.append(f'<path d="{arm}" fill="none" stroke="{ar2}" stroke-width="11" stroke-linecap="round" />')
+    hl, sh = tube_cols(B.shirt)
+    items.append(f'<path d="M 70 98.6 C 60 99.4 50 97 43 91.6" fill="none" stroke="{sh}" stroke-opacity="0.3" stroke-width="3.6" stroke-linecap="round" filter="{doc.blur(1.3)}" />'
+                 f'<path d="M 68 93.4 C 58 94.6 50 91.4 44 86.8" fill="none" stroke="{hl}" stroke-opacity="0.34" stroke-width="2.3" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
     return items
 
 

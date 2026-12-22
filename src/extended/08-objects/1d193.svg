@@ -3,14 +3,13 @@
   <desc id="desc-1d193">Sillymoji musical symbol decrescendo: musical symbol decrescendo: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d193-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -316 918 -500 50 -685 54 -709 1022 -500 54 -292Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.66" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 8.86 115.49)" /></mask>
+    <mask id="s1d193-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 12 34 L 114 64 L 12 94" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1d193-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d193-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d193-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d193-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d193-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d193-blur-11)" /></g>
+    <g mask="url(#s1d193-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d193-p0-crown)" /></g>
   </g>
 </svg>

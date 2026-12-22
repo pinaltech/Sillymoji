@@ -201,11 +201,10 @@ def _(g):
 
 @sym("1f34c", "banana: a single curved yellow banana with a darker brown stem at the top, ridged sides and a dark tip at the bottom, with a glossy highlight")
 def _(g):
-    # body tapers into a 12px neck at the top (x 37..49) that flows straight into the stem
-    body = "M 37 32 C 24 66 46 108 104 102 C 112 101 118 95 115 89 C 80 93 54 72 49 32 Z"
+    # body, neck and stem are one silhouette; the stem only turns green, so no seam shows at the neck
+    body = "M 40 15 C 40 24 39 28 37 34 C 25 68 46 108 104 102 C 112 101 118 95 115 89 C 80 93 55 72 50 34 C 49 28 48 22 48 15 C 47.5 12 40.5 12 40 15 Z"
     P(g, body, "banana", bbox=(26, 32, 118, 104), gloss=True, crown=0.7)
-    # tapered stem, slightly narrower than the neck, with a darker cut end
-    P(g, "M 37.2 36 C 38.6 30 40 22 40 15 C 40.5 12 47.5 12 48 15 C 48 22 48.4 30 49.2 36 Z", "olive", sh=False, flat=True, bbox=(38, 12, 48, 34))
+    soft(g, rr(30, 4, 28, 24, 2), "#7FA83A", 0.9, 4, clip=body)
     I(g, Shape().fill(ell(44, 14.2, 4.2, 2.2)), "#6A3A2C")
     # ridge along the length and the dark blossom tip on the rounded end
     I(g, "M 43 38 C 40 70 64 98 108 97", "#E8A02A", w=2.2, op=0.5)
@@ -253,8 +252,8 @@ def _(g):
     g.xf = rot
     d = "M 12 62 C 12 38 38 28 66 30 C 98 32 118 48 118 68 C 118 90 98 102 72 102 C 54 102 46 92 34 90 C 20 88 12 78 12 62 Z"
     P(g, d, "mango", bbox=(12, 30, 118, 102), gloss=True, crown=0.7)
-    soft(g, ell(32, 52, 22, 16), "#9CD83A", 0.55, 5, clip=d)
-    soft(g, ell(100, 76, 24, 22), "#E8402E", 0.6, 5, clip=d)
+    soft(g, ell(30, 52, 20, 16), "#9CD83A", 0.6, 9, clip=d)
+    soft(g, ell(106, 76, 24, 26), "#E8402E", 0.6, 11, clip=d)
     I(g, "M 36 84 C 48 90 60 94 74 94", "#FFFFFF", w=2.6, op=0.45)
     g.xf = None
     sx, sy = apply(rot, 15, 56)
@@ -301,7 +300,7 @@ def _(g):
     g.xf = rot
     body = "M 62 22 C 74 21 80 30 81 42 C 82 58 108 64 108 90 C 108 110 88 121 64 121 C 40 121 20 110 20 90 C 20 64 44 58 46 44 C 47 32 51 23 62 22 Z"
     P(g, body, "pear", bbox=(20, 22, 108, 121), gloss=True, crown=0.6)
-    soft(g, ell(94, 94, 16, 22), "#FFC23A", 0.5, 6, clip=body)
+    soft(g, ell(96, 94, 14, 22), "#FFC23A", 0.42, 10, clip=body)
     lent = Shape()
     for i in range(4, 34):
         k, a = math.sqrt(i / 34) * 0.78, i * 137.5
@@ -345,15 +344,16 @@ def _(g):
     # Soft plump berry contour with gentler cheeks and a rounded bottom nose (horizontal tangents at apex)
     body = "M 64 116 C 48 116 26 98 20 74 C 15 54 24 35 48 35 C 55 35 60 36 64 36 C 68 36 73 35 80 35 C 104 35 113 54 108 74 C 102 98 80 116 64 116 Z"
     P(g, body, "strawb", bbox=(18, 35, 110, 116), gloss=True, crown=0.7)
-    # seeds in shaded dimples, staggered rows that narrow smoothly with the rounded body
+    # seeds in shaded dimples on a staggered lattice, slightly jittered so no row reads as ruled
+    import random
+    rnd = random.Random(353)
     dim, sd = Shape(), Shape()
-    for j, y in enumerate(range(50, 110, 10)):
-        t = (y - 35) / 81.0
-        half = 42 * (1 - t ** 2.15) - 6
-        n = max(1, round(half / 11))
-        xs = [64] if half < 10 else [64 + (i + (0.5 if j % 2 else 0)) * (half / max(n, 1)) for i in range(-n - 1, n + 1)]
-        for x in xs:
-            if abs(x - 64) > half + 0.5 or (y < 58 and abs(x - 64) < 22):
+    for j, y0 in enumerate(range(50, 112, 10)):
+        t = (y0 - 35) / 81.0
+        half = 45 * (1 - t ** 2.6) - 5
+        for i in range(-4, 5):
+            x, y = 64 + (i + (0.5 if j % 2 else 0)) * 12.5 + rnd.uniform(-1, 1), y0 + rnd.uniform(-1, 1)
+            if abs(x - 64) > half or math.hypot(x - 64, y - 38) < 25:
                 continue
             dim = dim + Shape().fill(ell(x, y + 0.8, 2.6, 3.2))
             sd = sd + Shape().fill(f"M {f(x)} {f(y - 2.6)} C {f(x + 1.9)} {f(y - 0.6)} {f(x + 1.6)} {f(y + 2.4)} {f(x)} {f(y + 2.4)} C {f(x - 1.6)} {f(y + 2.4)} {f(x - 1.9)} {f(y - 0.6)} {f(x)} {f(y - 2.6)} Z")

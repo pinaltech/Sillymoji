@@ -1,7 +1,7 @@
 """Lane B body parts (flexed biceps, limbs, ears, nose, organs, eyes, mouth ...)."""
 import math
 from kit_lane_B import *
-from hands import Group, Pose, build_pose, motion_lines, compose, chain, blob, ell, FW, ext
+from hands import Group, Pose, build_pose, motion_lines, compose, chain, blob, ell, FW, ext, smooth
 
 
 def soft_lines(polys, color, op, width, blur=0.9, closed=False):
@@ -97,9 +97,12 @@ def pose_mech_arm():
 
 
 def leg_parts(cast=False):
-    """Bent leg (knee to the upper left, foot pointing left) as ONE continuous tapered chain from thigh through ankle
-    to foot so there is zero harsh colour cut or sheen seam at the ankle."""
-    return [chain([(38, -34, 18.5), (8, -6, 15.8), (-1, 32, 11.2), (-15, 43, 9.6), (-36, 45.5, 8.6)], cast=cast, sheen=False)]
+    """Bent leg (knee to the upper left, foot pointing left) in one shared gradient: a smooth thigh-knee-calf-ankle chain
+    running into a real foot with a heel, an arched instep and a rounded toe end."""
+    limb = chain(smooth([(36, -40, 18.0), (18, -20, 15.6), (6, -4, 13.6), (9, 14, 12.6), (12, 30, 9.8), (11, 44, 8.8)], 5), cast=cast, sheen=False)
+    foot = blob([(3, 36), (-4, 43), (-15, 47.5), (-29, 50), (-38, 53), (-41, 58.5), (-36, 63), (-20, 63.5), (-8, 62), (4, 63.5),
+                 (15, 63), (21, 57), (20.5, 48), (17, 38)])
+    return [limb, foot]
 
 
 def pose_leg():
@@ -109,12 +112,12 @@ def pose_leg():
 def pose_mech_leg():
     def over(d, pl_, tones):
         out = []
-        for seg in ([(-6, 10), (13, 12)], [(-10, 26), (8, 30)], [(16, -24), (34, -14)]):
+        for seg in ([(-1, 16), (18, 13)], [(4, 34), (19.5, 32)], [(16, -34), (33, -18)]):
             W = [pl_(*p) for p in seg]
             out.append(f'<path d="{poly_d(W)}" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="{f(pl_.r(2.0))}" stroke-linecap="round" />')
             W2 = [(p[0] + 1.0, p[1] + 1.0) for p in W]
             out.append(f'<path d="{poly_d(W2)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="{f(pl_.r(1.2))}" stroke-linecap="round" />')
-        c = pl_(8, -6)
+        c = pl_(9, -5)
         ring = d.rad("knee-ring", 'cx="40%" cy="35%" r="70%"', RAMPS["slate"])
         g = d.rad("knee-led", 'cx="40%" cy="35%" r="55%"', [(0, "#FFFFFF", 1), (35, "#C4FFFF", 1), (70, "#29D4E8", 0.95), (100, "#178CE0", 0.85)])
         out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl_.r(8.5))}" fill="{ring}" />')
@@ -179,7 +182,7 @@ def pose_ear(aid=False):
 def hearing_aid_under():
     def fn(d, pl, tones):
         a, b = (36, -34), (40, 14)
-        dd, bb = capsule_pair(pl, [(34, -30, 7.5), (44, -8, 9.0), (40, 18, 7.0)])
+        dd, bb = capsule_pair(pl, smooth([(33, -30, 7.0), (43, -12, 8.6), (42, 8, 8.2), (36, 24, 6.4)]))
         return solid(d, "aid", dd, bb, "teal", crown=True, shadow=False)
     return fn
 
@@ -212,6 +215,7 @@ def pose_nose():
     def over(d, pl, tones):
         S = SKIN[tones[0]]
         o = []
+        cl = d.clip("clip-nose", f'<path d="{cr_d([pl(*p) for p in body.pts], True)}" />')
         side = cr_d([pl(7, -40), pl(10, -20), pl(14, -2)], False)
         o.append(f'<path d="{side}" fill="none" stroke="{S["rim"]}" stroke-opacity="0.35" stroke-width="{f(pl.r(6))}" stroke-linecap="round" filter="{d.filt(2.0)}" />')
         for sg in (-1, 1):
@@ -221,7 +225,7 @@ def pose_nose():
             o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(6.4))}" ry="{f(pl.r(3.2))}" transform="rotate({f(sg * 14)} {f(c[0])} {f(c[1])})" fill="{INK}" fill-opacity="0.6" filter="{d.filt(1.1)}" />')
         h = pl(-4, 14)
         o.append(f'<ellipse cx="{f(h[0])}" cy="{f(h[1])}" rx="{f(pl.r(8))}" ry="{f(pl.r(6))}" fill="{S["crown"]}" fill-opacity="0.45" filter="{d.filt(1.6)}" />')
-        return o
+        return [f'<g clip-path="{cl}">' + "".join(o) + "</g>"]
     return Pose([Group([body], [])], over=over, box=(18, 10, 110, 118))
 
 

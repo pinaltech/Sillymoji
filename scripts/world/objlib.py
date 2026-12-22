@@ -138,8 +138,9 @@ def glow(g, cx, cy, r, color, op=0.5):
 
 # v1.3.13: stems whose dark body vanishes on #1E1F22 get dark_rim() on their whole surface silhouette (the union of
 # every sh=True part) in finish(); value = rim opacity.  Chosen by the edge-contrast audit (>= 25% of the outer edge
-# below 1.9:1 against #1E1F22) and confirmed on the svg-loop plates.
-DARK_RIM = {"1f6d7": 0.5, "1f39a": 0.5, "2328": 0.5, "1f39e": 0.5, "1f4fc": 0.5, "1f4df": 0.5, "1fa7b": 0.5, "1f5b2": 0.5, "1f3b9": 0.5, "1f39b": 0.5, "1f4f8": 0.5, "1f453": 0.5, "1f3a9": 0.5, "1f4f7": 0.5, "1f4f9": 0.5, "1f4f1": 0.5, "1f4f2": 0.5, "1f4a3": 0.5, "1f5a5": 0.5, "1f393": 0.5, "1f9ff": 0.5, "1f3ac": 0.5, "1f576": 0.5, "1f4d3": 0.5, "1f3a5": 0.5, "1f4fd": 0.5, "1f4bb": 0.5, "1f484": 0.5, "1fa7a": 0.5, "1fa92": 0.5, "1f399": 0.5, "1f3a4": 0.5, "2712": 0.5, "1f460": 0.5, "1f45e": 0.5, "1f9e4": 0.5, "1f52b": 0.5}
+# below 1.9:1 against #1E1F22) and confirmed on the svg-loop plates.  Objects with only one dark part (2712, 1f576,
+# 1f45e, 1f9e4 ...) call dark_rim() on that part instead, so the rim never tints the light parts.
+DARK_RIM = {"1f6d7": 0.5, "1f39a": 0.5, "2328": 0.5, "1f39e": 0.5, "1f4fc": 0.5, "1f4df": 0.5, "1fa7b": 0.5, "1f5b2": 0.5, "1f3b9": 0.5, "1f39b": 0.5, "1f4f8": 0.5, "1f453": 0.5, "1f3a9": 0.5, "1f4f7": 0.5, "1f4f9": 0.5, "1f4f1": 0.5, "1f4f2": 0.5, "1f4a3": 0.5, "1f5a5": 0.5, "1f393": 0.5, "1f9ff": 0.5, "1f3ac": 0.5, "1f4d3": 0.5, "1f3a5": 0.5, "1f4fd": 0.5, "1f4bb": 0.5, "1f484": 0.5, "1fa7a": 0.5, "1fa92": 0.5, "1f399": 0.5, "1f3a4": 0.5, "1f460": 0.5, "1f52b": 0.5}
 
 
 def finish(g, shadow_op=0.2):
@@ -245,8 +246,25 @@ def bolt_d(cx, cy, s=1.0, r=2.5):
 
 
 def cloud_shape(cx, cy, s=1.0):
-    return (Shape().fill(rr(cx - 38 * s, cy + 2 * s, 76 * s, 24 * s, 12 * s))
-            .disc(cx - 22 * s, cy + 8 * s, 17 * s).disc(cx - 2 * s, cy - 2 * s, 25 * s).disc(cx + 22 * s, cy + 8 * s, 18 * s))
+    # One continuous outline: stacked discs leave notches where their hems cross.
+    # Arc angles are the exact crossings of the three lobes, whose side lobes both end on the base line.
+    lobes = ((-22, 9, 17), (-2, -2, 25), (22, 8, 18))
+
+    def cross(a, b):
+        (x0, y0, r0), (x1, y1, r1) = a, b
+        dx, dy = x1 - x0, y1 - y0
+        q = math.hypot(dx, dy)
+        m = (r0 * r0 - r1 * r1 + q * q) / (2 * q)
+        h = math.sqrt(r0 * r0 - m * m)
+        return x0 + (m * dx + h * dy) / q, y0 + (m * dy - h * dx) / q
+
+    def ang(lobe, p):
+        return math.degrees(math.atan2(p[1] - lobe[1], p[0] - lobe[0])) % 360
+
+    p0, p1 = cross(lobes[0], lobes[1]), cross(lobes[1], lobes[2])
+    spans = ((90, ang(lobes[0], p0)), (ang(lobes[1], p0), ang(lobes[1], p1)), (ang(lobes[2], p1), 450))
+    d = " ".join(arc(cx + x * s, cy + y * s, r * s, a0, a1, move=(i == 0)) for i, ((x, y, r), (a0, a1)) in enumerate(zip(lobes, spans)))
+    return Shape().fill(d + " Z")
 
 
 def cloud(g, cx, cy, s=1.0, ramp="pearl"):

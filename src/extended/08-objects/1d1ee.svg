@@ -3,14 +3,13 @@
   <desc id="desc-1d1ee">Sillymoji musical symbol reversed flat and flat: musical symbol reversed flat and flat: a satin purple reversed flat and flat</desc>
 
   <defs>
-    <mask id="s1d1ee-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 53 30.4 L 53 89.8" fill="none" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 53.0 71.8 C 38.6 57.4 24.2 68.2 36.8 79.0 L 53.0 89.8" fill="none" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 69 30.4 L 69 89.8" fill="none" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 69.0 71.8 C 83.4 57.4 97.8 68.2 85.2 79.0 L 69.0 89.8" fill="none" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1d1ee-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 44 30.4 L 44 89.8" fill="none" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 44.0 71.8 C 29.6 57.4 15.2 68.2 27.8 79.0 L 44.0 89.8" fill="none" stroke="#FFFFFF" stroke-width="6.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M 84 30.4 L 84 89.8" fill="none" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 84.0 71.8 C 98.4 57.4 112.8 68.2 100.2 79.0 L 84.0 89.8" fill="none" stroke="#FFFFFF" stroke-width="6.75" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1d1ee-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="46.72" r="79.92" fx="44" fy="22.96"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d1ee-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d1ee-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="28.36" r="34.56"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d1ee-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d1ee-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-crown)" /><ellipse cx="44" cy="31.6" rx="17" ry="7.14" transform="rotate(-24 44 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1ee-blur-11)" /></g>
+    <g mask="url(#s1d1ee-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ee-p0-crown)" /></g>
   </g>
 </svg>

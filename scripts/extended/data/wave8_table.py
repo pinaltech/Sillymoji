@@ -15,26 +15,24 @@ def add(cps, font, ramp, style, size, grow, sub):
 
 for c, r in ((0x2047, "orange"), (0x2048, "orange"), (0x2020, "red"), (0x2021, "red"), (0xA7, "purple"), (0xB6, "blue"), (0x204B, "blue"), (0x2055, "pink"), (0x2030, "teal"), (0x2031, "teal")):
     add(c, NSB, r, "bare", 92, 1.0, "punctuation")
-for c, r in ((0x21BA, "green"), (0x21BB, "green"), (0x21B6, "blue"), (0x21B7, "blue"), (0x21B5, "navy"), (0x21AF, "orange"), (0x21F1, "navy"), (0x21F2, "navy"),
-             (0x21DE, "navy"), (0x21DF, "navy"), (0x219C, "teal"), (0x219D, "teal")):
-    add(c, MATH, r, "tab", 76, 3.0, "arrow")
+add([0x21BA, 0x21BB, 0x21B6, 0x21B7, 0x21B5, 0x21AF, 0x21F1, 0x21F2, 0x21DE, 0x21DF, 0x219C, 0x219D], MATH, "blue", "bare", 100, 2.0, "arrow")
 for c, r in ((0x221E, "purple"), (0x2205, "red"), (0x2211, "blue"), (0x220F, "blue"), (0x222B, "teal"), (0x221A, "green"), (0x2206, "orange"), (0x2207, "orange"),
-             (0x2260, "red"), (0x2248, "teal"), (0x2234, "navy"), (0x2235, "navy"), (0x220E, "plum"), (0x2295, "green"), (0x2296, "red"), (0x2297, "red"), (0x2298, "orange"),
+             (0x2260, "red"), (0x2248, "teal"), (0x2234, "blue"), (0x2235, "blue"), (0x220E, "blue"), (0x2295, "green"), (0x2296, "red"), (0x2297, "red"), (0x2298, "orange"),
              (0x2299, "gold"), (0x22C8, "purple")):
     add(c, MATH, r, "bare", 92, 3.0, "math")
 for c, r in ((0x2126, "orange"), (0x212B, "blue"), (0x212A, "red")):
     add(c, NSB, r, "bare", 92, 1.0, "math")
 add([0x1F77B, 0x1F77C, 0x1F77D, 0x1F77E, 0x1F77F], S2, ["purple", "orange", "blue", "teal", "red"], "bare", 100, 1.4, "dwarf-planet")
-add([0x1F774, 0x1F775, 0x1F776], S2, ["gold", "navy", "orange"], "bare", 100, 1.4, "sky-event")
+add([0x1F774, 0x1F775, 0x1F776], S2, ["gold", "purple", "orange"], "bare", 100, 1.4, "sky-event")
 add([0x1F7C2, 0x1F7C6], S2, "gold", "bare", 100, 1.4, "geometric")
 add([0x1F7D5, 0x1F7D6, 0x1F7D7, 0x1F7D8], S2, ["blue", "blue", "teal", "teal"], "bare", 100, 1.4, "geometric")
 add(list(range(0x1D372, 0x1D379)), S2, "navy", "tab", 74, 2.0, "tally")
 add(list(range(0x1D2C0, 0x1D2D4)), S2, "teal", "tab", 74, 2.0, "kaktovik")
 for c in (0x337E, 0x337D, 0x337C, 0x337B, 0x32FF):
     add(c, CJK, "brown", "tile", 78, 0.5, "era-seal")
-for c, r in ((0x33C2, "blue"), (0x33D8, "navy"), (0x337F, "gold"), (0x32CF, "teal")):
+for c, r in ((0x33C2, "navy"), (0x33D8, "navy"), (0x337F, "gold"), (0x32CF, "teal")):
     add(c, CJK, r, "tile", 78, 0.5, "business")
-add([0x339D, 0x339E, 0x33A1, 0x338F, 0x3390, 0x3392, 0x3393, 0x3371, 0x3376], CJK, "purple", "tile", 78, 0.5, "unit")
+add([0x339D, 0x339E, 0x33A1, 0x338F, 0x3390, 0x3392, 0x3393, 0x3371, 0x3376], CJK, "navy", "tile", 78, 0.5, "unit")
 add(list(range(0x32C0, 0x32CC)), CJK, "red", "tile", 78, 0.5, "telegraph-month")
 add(list(range(0x33E0, 0x33FF)), CJK, "orange", "tile", 78, 0.5, "telegraph-day")
 add([0x2440, 0x2441, 0x2442, 0x2443, 0x2445, 0x2447, 0x2449, 0x244A], S2, "navy", "tab", 74, 2.0, "ocr")

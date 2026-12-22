@@ -19,6 +19,21 @@ def ln(x1, y1, x2, y2, w):
     return Shape().line(x1, y1, x2, y2, w)
 
 
+BADGE_SIZE = {"digit": 50, "digits": 44, "upper": 52, "lower": 52}
+
+
+def badge_line(t, k=1.0):
+    """Badge lettering at one size per series; lower-case letters share a baseline instead of being centred one by one."""
+    kind = ("digit" if len(t) == 1 else "digits") if t.isdigit() else "lower" if t.islower() else "upper"
+    sh = Shape().glyphs(t, 64, 64, BADGE_SIZE[kind] * k, mode="cap", grow=1.8)
+    if kind == "lower":
+        base = 64 + BADGE_SIZE[kind] * k * 0.75 / 2  # x-height letters end up centred
+        ys = path_bbox(GLYPHS[t][1])
+        sc = BADGE_SIZE[kind] * k / 712
+        sh = sh.tf(T(0, base + sc * (ys[1] + ys[3]) / 2 - 64))
+    return sh
+
+
 def strk(d, w):
     return Shape().stroke(d, w)
 
@@ -47,10 +62,13 @@ def crown_d(cx, cy, s):
 
 
 def draught(g, white, king):
-    ramp = "chessw" if white else "chessb"
+    ramp, hem = ("chessw", True) if white else ("plum", "#9C8CC4")
     ink = "#8F6C3E" if white else "#B9A5DA"
-    P(g, circ(64, 68, 50), ramp, hem=white, sh=False, bbox=(14, 18, 114, 118), gloss=False, crown=0.4)   # side thickness
-    P(g, circ(64, 60, 50), ramp, hem=white, sh=False, bbox=(14, 10, 114, 110), gloss=True, crown=0.5)
+    side = Shape().disc(64, 60, 50).disc(64, 68, 50).fill(rr_d(14, 60, 100, 8, 0))
+    P(g, side, ramp, hem=hem, sh=False, bbox=(14, 18, 114, 118), gloss=False, crown=0.4)
+    if not white:
+        dark_rim(g, side)
+    P(g, circ(64, 60, 50), ramp, hem=hem, sh=False, bbox=(14, 10, 114, 110), gloss=True, crown=0.5)
     I(g, Shape().ring(64, 60, 37, 3.4), ink, op=0.55)
     if king:
         P(g, crown_d(64, 62, 1.35), "gold", sh=False, bbox=(40, 40, 88, 80), gloss=True)
@@ -82,30 +100,26 @@ def _(g):
 # ------------------------------------------------------------------------------ music  U+266C-266F
 @sym("266c", "beamed sixteenth notes: two purple notes with tilted oval heads and straight stems joined by two thick sloping beams")
 def _(g):
-    note_head(g, 34, 98)
-    note_head(g, 88, 86)
-    P(g, rr(42, 28, 9, 72, 4), "purple", sh=False, bbox=(42, 28, 51, 100), gloss=True)
-    P(g, rr(96, 16, 9, 72, 4), "purple", sh=False, bbox=(96, 16, 105, 88), gloss=True)
-    P(g, "M 42 22 L 105 8 L 105 26 L 42 40 Z", "purple", sh=False, bbox=(42, 8, 105, 40), gloss=True)
-    P(g, "M 42 46 L 105 32 L 105 50 L 42 64 Z", "purple", sh=False, bbox=(42, 32, 105, 64), gloss=True)
+    beamed_stems(g, [rpoly([(42, y), (105, y - 14), (105, y + 3), (42, y + 17)], 2) for y in (22, 47)], 99)
+    note_head(g, 38, 100)
+    note_head(g, 92, 88)
 
 
 @sym("266d", "music flat sign: a purple flat accidental with a tall stem and a thick looping bowl")
 def _(g):
-    Z(g, rr(36, 8, 11, 104, 5) + "", "purple") if False else Z(g, Shape().fill(rr(36, 8, 11, 106, 5)), "purple", bbox=(36, 8, 47, 114))
-    Z(g, strk("M 42 108 C 76 94 98 80 94 64 C 90 48 62 50 42 72", 11), "purple", bbox=(34, 44, 102, 112))
+    Z(g, Shape().fill(rr(33, 8, 11, 111, 5)) + strk("M 38.5 113 C 74 98 97 83 93 65 C 89 47 60 50 38.5 74", 11), "purple", bbox=(33, 8, 99, 119), gloss=False)
 
 
 @sym("266e", "music natural sign: a purple natural accidental with two offset stems and two sloping bars")
 def _(g):
-    Z(g, pol([(36, 12), (47, 12), (47, 94), (36, 94)], 3) + pol([(36, 50), (92, 36), (92, 56), (36, 70)], 3) + pol([(36, 82), (92, 68), (92, 88), (36, 102)], 3)
-      + pol([(81, 28), (92, 28), (92, 116), (81, 116)], 3), "purple", bbox=(36, 12, 92, 116))
+    Z(g, pol([(36, 12), (47, 12), (47, 100), (36, 102.7)], [3, 3, 0.5, 3]) + pol([(39, 50), (89, 37.5), (89, 57.5), (39, 70)], 0.5) + pol([(39, 82), (89, 69.5), (89, 89.5), (39, 102)], 0.3)
+      + pol([(81, 28), (92, 28), (92, 116), (81, 116)], 3), "purple", bbox=(36, 12, 92, 116), gloss=False)
 
 
 @sym("266f", "music sharp sign: a purple sharp accidental with two upright stems and two thick sloping bars")
 def _(g):
     Z(g, pol([(44, 14), (55, 14), (55, 114), (44, 114)], 3) + pol([(75, 8), (86, 8), (86, 108), (75, 108)], 3)
-      + pol([(24, 42), (104, 26), (104, 48), (24, 64)], 3) + pol([(24, 80), (104, 64), (104, 86), (24, 102)], 3), "purple", bbox=(24, 8, 104, 114))
+      + pol([(24, 42), (104, 26), (104, 48), (24, 64)], 3) + pol([(24, 80), (104, 64), (104, 86), (24, 102)], 3), "purple", bbox=(24, 8, 104, 114), gloss=False)
 
 
 # ------------------------------------------------------------------------------ high-demand standalone symbols
@@ -145,9 +159,10 @@ def _(g):
 @sym("262d", "hammer and sickle: a gold hammer and sickle crossed on a glossy red ball")
 def _(g):
     ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
-    P(g, strk(arc(60, 72, 28, 120, 340), 8) + ln(38, 88, 30, 106, 10), "gold", sh=False, bbox=(22, 30, 98, 110), gloss=True)
-    P(g, ln(46, 104, 84, 44, 9), "yellow", sh=True, bbox=(38, 40, 90, 108), gloss=True)
-    P(g, Shape().fill(rr(68, 22, 40, 20, 5)).tf(R(38, 88, 32)), "yellow", sh=True, bbox=(62, 8, 114, 58), gloss=True)
+    blade = "M 58 22 C 88 22 104 44 98 66 C 92 90 62 98 40 84 L 45 76 C 62 84 80 76 84 60 C 88 44 78 30 58 22 Z"
+    P(g, Shape().fill(blade, 1.5) + ln(43, 80, 28, 96, 11), "gold", sh=False, bbox=(22, 22, 100, 102), gloss=False)
+    P(g, ln(48, 48, 94, 97, 10), "yellow", sh=True, bbox=(40, 40, 100, 102), gloss=False)
+    P(g, Shape().fill(rr(27, 32, 38, 20, 4)).tf(R(-43, 46, 42)), "yellow", sh=True, bbox=(28, 24, 64, 60), gloss=False)
 
 
 def pentagram(g, ramp, inverted, ring_ramp):
@@ -288,27 +303,47 @@ def crescent_d(cx, cy, R_, cx2, r2, left=True):
     return f"M {top[0]:.2f} {top[1]:.2f} A {R_} {R_} 0 1 1 {bot[0]:.2f} {bot[1]:.2f} A {r2} {r2} 0 0 0 {top[0]:.2f} {top[1]:.2f} Z"
 
 
-@sym("263d", "first quarter moon: a plump golden crescent bulging to the left with soft satin shading")
-def _(g):
-    P(g, crescent_d(60, 64, 52, 90, 44), "yellow", sh=False, bbox=(8, 12, 80, 116), gloss=True, crown=0.6)
+def moon(g, right):
+    # r rounds the horn tips and grows the outline by the same amount, so the radii are inset by it
+    d = crescent_d(49.5, 64, 49.5, 19.5, 46.5) if right else crescent_d(78.5, 64, 49.5, 108.5, 46.5)
+    P(g, d, "yellow", r=5, sh=False, bbox=(26, 12, 102, 116), gloss=True, crown=0.6)
 
 
-@sym("263e", "last quarter moon: a plump golden crescent bulging to the right with soft satin shading")
+@sym("263d", "first quarter moon: a plump golden crescent bulging to the right with rounded horns and soft satin shading")
 def _(g):
-    P(g, crescent_d(68, 64, 52, 38, 44), "yellow", sh=False, bbox=(48, 12, 120, 116), gloss=True, crown=0.6)
+    moon(g, True)
+
+
+@sym("263e", "last quarter moon: a plump golden crescent bulging to the left with rounded horns and soft satin shading")
+def _(g):
+    moon(g, False)
 
 
 # ------------------------------------------------------------------------------ ARIB map & road leftovers
-@sym("26d0", "car sliding: a small red car tilted on a road with two curving slate skid marks behind it")
+def wheel(g, x, y, r=12):
+    P(g, circ(x, y, r), "slate", sh=True, bbox=(x - r, y - r, x + r, y + r))
+    P(g, circ(x, y, r * 0.56), "steel", sh=False, bbox=(x - r, y - r, x + r, y + r))
+    I(g, Shape().disc(x, y, r * 0.17), "#5C678F")
+
+
+def side_car(g, ramp):
+    """Left-facing sedan matching 1f697, spanning 6..122 x 35..104."""
+    hull = rr(6, 60, 116, 32, 14)
+    P(g, hull, ramp, gloss=True, bbox=(6, 35, 122, 92))
+    P(g, "M 26 62 L 41 40 Q 44 35 50 35 H 84 Q 90 35 94 40 L 110 62 Z", ramp, sh=False, bbox=(6, 35, 122, 92))
+    P(g, Shape().fill(rpoly([(38, 58), (47, 43), (62, 43), (62, 58)], 3)).fill(rpoly([(67, 58), (67, 43), (82, 43), (91, 58)], 3)), "glass", sh=False)
+    P(g, rr(7, 68, 8, 9, 3), "yellow", sh=False, flat=True)
+    P(g, rr(113, 68, 8, 9, 3), "red", sh=False, flat=True)
+    for x in (36, 94):
+        I(g, circ(x, 92, 15), "#26111F", op=0.88, clip=hull)
+        wheel(g, x, 92)
+
+
+@sym("26d0", "car sliding: a small red car thrown into a tilt with two curving skid marks trailing from its tyres")
 def _(g):
-    Z(g, strk("M 10 96 C 30 84 40 112 66 100", 6) + strk("M 10 112 C 30 100 40 124 66 116", 6), "slate", bbox=(6, 82, 70, 122), op=0.8)
-    g.xf = R(-14, 76, 62)
-    P(g, "M 30 74 C 30 62 38 56 46 54 L 58 40 C 62 36 66 36 70 36 L 92 36 C 100 36 104 40 108 48 L 114 56 C 120 58 122 66 122 74 L 122 78 L 30 78 Z", "red", sh=True, bbox=(30, 36, 122, 78), gloss=True, r=3)
-    P(g, "M 62 44 L 70 44 L 70 56 L 52 56 Z", "glass", sh=False, bbox=(52, 44, 70, 56), gloss=False, flat=True)
-    P(g, "M 78 44 L 92 44 C 96 44 98 46 100 56 L 78 56 Z", "glass", sh=False, bbox=(78, 44, 100, 56), gloss=False, flat=True)
-    for x in (52, 102):
-        P(g, circ(x, 80, 11), "plum", sh=True, bbox=(x - 11, 69, x + 11, 91), gloss=True)
-        P(g, circ(x, 80, 4.5), "silver", sh=False, bbox=(x - 5, 75, x + 5, 85), gloss=False, flat=True)
+    Z(g, strk("M 45 88 C 28 90 38 106 10 104", 7) + strk("M 95 76 C 88 104 68 92 62 104 C 58 114 48 116 34 116", 7), "rock", bbox=(6, 72, 100, 120))
+    g.xf = mm(mm(T(9, -14), R(-14, 64, 76)), S(-0.86, 0.86, 64, 76))
+    side_car(g, "red")
     g.xf = None
 
 
@@ -318,32 +353,37 @@ def _(g):
     P(g, Shape().fill(rr(54, 32, 20, 64, 5)).fill(rr(34, 52, 60, 20, 5)), "pearl", sh=False, bbox=(34, 32, 94, 96), gloss=False, flat=True)
 
 
-def tier(g, cx, y, wall_w, wall_h, roof_w, roof_h):
-    P(g, rr(cx - wall_w, y, 2 * wall_w, wall_h, 2), "pearl", hem=True, sh=True, bbox=(cx - wall_w, y, cx + wall_w, y + wall_h), gloss=False)
-    yr = y - roof_h + 4
-    P(g, rpoly([(cx - roof_w - 8, yr + roof_h - 8), (cx - roof_w * 0.5, yr), (cx + roof_w * 0.5, yr), (cx + roof_w + 8, yr + roof_h - 8), (cx + roof_w, yr + roof_h), (cx - roof_w, yr + roof_h)], 2.5),
-      "slate", sh=True, bbox=(cx - roof_w - 8, yr, cx + roof_w + 8, yr + roof_h), gloss=True)
+def tier(g, y, wall_w, wall_h, eave, ridge):
+    P(g, rr(64 - wall_w, y, 2 * wall_w, wall_h, 2), "pearl", hem=True, bbox=(64 - wall_w, y, 64 + wall_w, y + wall_h))
+    yb, yt = y + 6, y - 12
+    k = eave - ridge
+    P(g, f"M {64 - eave} {yb} Q {64 - ridge - k * 0.35} {yb - 2} {64 - ridge} {yt} H {64 + ridge} Q {64 + ridge + k * 0.35} {yb - 2} {64 + eave} {yb} Q 64 {yb - 8} {64 - eave} {yb} Z",
+      "slate", r=2, hem="#9C8CC4", bbox=(64 - eave, yt, 64 + eave, yb), gloss=True)
 
 
-@sym("26eb", "castle: a Japanese castle keep with a stone base, three white tiers and three slate-blue sweeping tiled roofs")
+@sym("26eb", "castle: a Japanese castle keep with a sloped stone base, three white tiers and three slate roofs with upswept eaves")
 def _(g):
-    P(g, "M 14 118 L 24 94 H 104 L 114 118 Z", "rock", sh=False, bbox=(14, 94, 114, 118), gloss=True)
-    tier(g, 64, 74, 36, 20, 46, 12)
-    tier(g, 64, 50, 26, 18, 36, 11)
-    tier(g, 64, 28, 17, 14, 26, 10)
-    for x in (48, 80):
-        I(g, rr(x - 4, 80, 8, 10, 2), "#5C678F", op=0.7)
-    I(g, rr(60, 56, 8, 8, 2), "#5C678F", op=0.7)
+    P(g, rpoly([(24, 92), (104, 92), (116, 118), (12, 118)], 4), "rock", bbox=(12, 92, 116, 118), gloss=True)
+    tier(g, 76, 36, 20, 54, 30)
+    tier(g, 50, 27, 18, 43, 21)
+    tier(g, 27, 18, 14, 31, 12)
+    for x in (53, 75):
+        P(g, rpoly([(x, 7), (x + 4, 17), (x - 4, 17)], 1.5), "gold", sh=False)
+    for x in (44, 60, 76):
+        I(g, rr(x, 83, 8, 9, 2), "#5C678F")
 
 
-@sym("26ec", "historic site: weathered sand-stone temple ruins with a lintel, a pediment, two standing columns and one broken column")
+@sym("26ec", "historic site: weathered sandstone temple ruins with a broken pediment and lintel over two standing columns, and one snapped column")
 def _(g):
-    P(g, rr(12, 100, 104, 14, 4), "rock", sh=True, bbox=(12, 100, 116, 114), gloss=True)
-    for x in (24, 54, 84):
-        P(g, rr(x, 40, 20, 62, 4), "sand", sh=True, bbox=(x, 40, x + 20, 102), gloss=True)
-    P(g, rr(14, 28, 100, 14, 4), "sand", sh=True, bbox=(14, 28, 114, 42), gloss=True)
-    P(g, "M 64 4 L 118 28 H 10 Z", "sand", sh=True, bbox=(10, 4, 118, 28), gloss=True, r=2)
-    P(g, circ(64, 21, 4), "rock", sh=False, bbox=(60, 17, 68, 25), flat=True)
+    P(g, rr(8, 106, 112, 12, 4), "rock", bbox=(8, 106, 120, 118), gloss=True)
+    P(g, rr(15, 98, 98, 10, 3), "sand", bbox=(15, 98, 113, 108))
+    stump = rpoly([(88, 100), (88, 70), (93, 64), (97, 70), (102, 62), (108, 74), (108, 100)], 1.6)
+    for x, d in ((20, rr(20, 42, 20, 58, 3)), (54, rr(54, 42, 20, 58, 3)), (88, stump)):
+        P(g, d, "sand", bbox=(x, 42, x + 20, 100))
+        for dx in (7, 13):
+            I(g, ln(x + dx, 78 if x == 88 else 52, x + dx, 92, 2.2), "#A8702E", op=0.4)
+    P(g, rpoly([(12, 31), (76, 31), (82, 35), (77, 38), (84, 45), (12, 45)], 2), "sand", bbox=(12, 31, 84, 45), gloss=True)
+    P(g, rpoly([(8, 32), (56, 9), (66, 14), (62, 20), (72, 25), (68, 32)], 2.5), "sand", bbox=(8, 9, 72, 32), gloss=True)
 
 
 @sym("26ef", "map symbol for lighthouse: a red-and-white striped lighthouse tower with a gold lamp room and light beams on both sides")
@@ -407,8 +447,8 @@ def recycle(g, n):
         tip = (e[0] + ux * hl, e[1] + uy * hl)
         nx, ny = -uy, ux
         Z(g, pol([tip, (e[0] + nx * hw, e[1] + ny * hw), (e[0] - nx * hw, e[1] - ny * hw)], 2.0), "green", bbox=(6, 6, 122, 118))
-    P(g, text_shape(str(n), 64, 76, 30, "cap", 1.6), "plum", sh=False, bbox=(50, 58, 78, 94), gloss=False, flat=True)
+    P(g, text_shape(str(n), 64, 75, 36, "cap", 2.0), "green", sh=False, bbox=(46, 55, 82, 95), gloss=False)
 
 
 for _n in range(1, 8):
-    sym(f"{0x2672 + _n:x}", f"plastic recycling symbol {_n}: a triangle of three green chasing arrows around a plum numeral {_n}")(lambda g, n=_n: recycle(g, n))
+    sym(f"{0x2672 + _n:x}", f"plastic recycling symbol {_n}: a triangle of three green chasing arrows around a green numeral {_n}")(lambda g, n=_n: recycle(g, n))

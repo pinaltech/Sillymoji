@@ -7,10 +7,9 @@
     <radialGradient id="s273f-p0-base" gradientUnits="userSpaceOnUse" cx="58.9" cy="48.11" r="75.48" fx="43.6" fy="26.27"><stop offset="0%" stop-color="#FFD4E6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
     <radialGradient id="s273f-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.62" r="46.92"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s273f-p0-crown" gradientUnits="userSpaceOnUse" cx="47.68" cy="31.24" r="32.64"><stop offset="0%" stop-color="#FFECF4" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFD4E6" stop-opacity="0" /></radialGradient>
-    <filter id="s273f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s273f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-crown)" /><ellipse cx="43.6" cy="34.22" rx="17.34" ry="6.66" transform="rotate(-24 43.6 34.22)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s273f-blur-11)" /></g>
+    <g mask="url(#s273f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s273f-p0-crown)" /></g>
   </g>
 </svg>

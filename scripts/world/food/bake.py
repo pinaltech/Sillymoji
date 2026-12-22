@@ -146,7 +146,7 @@ def _(g):
     L(g, catmull([(58, 52), (68, 70), (78, 86), (84, 98)]), W_, "crust", sh=True, bbox=(50, 44, 92, 106), gloss=True, crown=0.6)
     for d in ("M 22 70 C 16 52 20 34 32 28", "M 90 30 C 100 26 108 32 110 44", "M 58 58 C 64 66 70 76 76 86"):
         I(g, Shape().stroke(d, 2.8), "#FFF4CC", op=0.5)
-    for x, y, a in ((20, 52, 20), (36, 28, -30), (98, 30, 30), (110, 64, -15), (50, 104, 20), (78, 105, -25), (28, 90, 45), (100, 90, -45), (52, 78, 10), (74, 66, -20)):
+    for x, y, a in ((14, 52, 20), (35, 28, -30), (101, 27, 30), (113, 62, -15), (50, 104, 20), (78, 105, -25), (27, 89, 45), (101, 89, -45), (55, 78, 10), (67, 68, -20)):
         I(g, Shape().fill(rr(x - 3, y - 2.2, 6, 4.4, 1.2)).tf(R(a, x, y)), "#FFFFFF", op=0.95)
 
 
@@ -223,9 +223,9 @@ def _(g):
 @sym("1f9c0", "cheese wedge: a yellow cheese wedge with a slanted lighter top plane, a front face with three round holes and a rounded rind end")
 def _(g):
     # triangular prism, 3/4 view: depth vector (18,-16), steeper than the 82:44 slope so the top plane opens up
-    front = rpoly([(10, 108), (10, 80), (92, 36), (92, 108)], 4)
-    top = rpoly([(10, 80), (92, 36), (110, 20), (28, 64)], 3)
-    rind = rpoly([(92, 36), (110, 20), (110, 92), (92, 108)], 3)
+    front = rpoly([(10, 108), (10, 80), (92, 36), (92, 108)], [4, 4, 0.5, 1.5])
+    top = rpoly([(10, 80), (92, 36), (110, 20), (28, 64)], [1.5, 0.5, 3, 4])
+    rind = rpoly([(92, 36), (110, 20), (110, 92), (92, 108)], [0.5, 3, 4, 1.5])
     P(g, rind, "cheeserind", bbox=(92, 24, 114, 108), gloss=False, crown=0.4)
     P(g, top, "cheesetop", sh=False, bbox=(10, 24, 114, 80), gloss=False, crown=0.6)
     P(g, front, "cheese", sh=False, bbox=(10, 36, 92, 108), gloss=False, crown=0.7)
@@ -247,11 +247,10 @@ def _(g):
             .disc(114, 55, 8.5).disc(114, 73, 8.5))
     P(g, bone, "bone2", sh=True, bbox=(6, 46, 122, 82), crown=0.6)
     # rounded barrel: bulging top/bottom, slightly convex ends
-    P(g, "M 32 32 C 50 22 80 22 96 32 C 104 44 104 84 96 96 C 80 106 50 106 32 96 C 24 84 24 44 32 32 Z", "roast", sh=True, bbox=(24, 28, 102, 100), gloss=True, crown=0.7)
+    P(g, "M 32 32 C 48 23 72 21 87 28 C 101 35 106 50 106 64 C 106 78 101 93 87 100 C 72 107 48 105 32 96 C 24 84 24 44 32 32 Z", "roast", sh=True, bbox=(24, 24, 106, 104), gloss=True, crown=0.7)
     P(g, ell(32, 64, 9, 31), "meat", sh=False, bbox=(23, 33, 41, 95), gloss=False, crown=0.6)
     I(g, Shape().stroke(ell(32, 64, 6, 21), 1.4), "#CF3F5A", op=0.5)
     P(g, ell(32, 64, 4.5, 9), "bone2", sh=False, bbox=(27, 55, 37, 73), crown=0.6)
-    I(g, "M 46 42 C 58 38 74 38 86 42", "#FFD9A0", w=4.2, op=0.6)
     for x in (52, 68, 82):
         I(g, f"M {x} 40 C {x + 5} 56 {x + 5} 72 {x} 90", "#4F1E26", w=2.4, op=0.35)
     g.xf = None
@@ -301,9 +300,11 @@ def _(g):
     pts = [(10, 58), (20, 38), (44, 30), (66, 34), (90, 26), (110, 36), (116, 58), (106, 80), (84, 90), (62, 98), (36, 96), (16, 82)]
     P(g, catmull([(x, y + 8) for x, y in pts], closed=True), "steakside", sh=True, bbox=(12, 34, 114, 104), crown=0.2, gloss=False)
     top = catmull(pts, closed=True)
-    P(g, top, "steak", bbox=(12, 26, 114, 96), gloss=False, crown=0.7)
-    cap = "M 10 70 C 8 44 30 22 64 22 C 84 22 100 28 110 40 C 96 34 80 32 64 34 C 38 36 22 50 20 72 Z"
-    P(g, cap, "fat", sh=False, bbox=(8, 22, 110, 72), gloss=False, crown=0.6, clip=top)
+    # the fat rim is the whole top face; the lean is the same outline shrunk toward the lower right, so the rim tapers
+    # smoothly from a thick upper-left cap instead of ending in a cut edge
+    P(g, top, "fat", bbox=(10, 26, 116, 98), gloss=False, crown=0.6)
+    lean = catmull([(90 + (x - 90) * 0.86, 78 + (y - 78) * 0.84) for x, y in pts], closed=True)
+    P(g, lean, "steak", sh=False, bbox=(20, 34, 112, 96), gloss=False, crown=0.6)
     # T-bone strip along the right edge (elongated, no inner dot)
     bone = "M 92 40 C 98 36 108 44 110 52 C 112 62 108 76 102 84 C 98 88 94 84 96 78 C 100 68 100 56 94 48 C 90 44 90 42 92 40 Z"
     P(g, bone, "bone2", sh=False, bbox=(90, 36, 112, 88), gloss=False, crown=0.6, clip=top)
@@ -311,7 +312,7 @@ def _(g):
     mv = Shape()
     for d in ("M 28 62 C 40 56 52 60 64 54 C 72 50 80 52 88 48", "M 36 80 C 48 74 58 78 70 72", "M 58 88 C 66 84 76 84 86 76", "M 30 72 C 34 70 40 70 44 66"):
         mv = mv + Shape().stroke(d, 2.6)
-    soft(g, mv, "#FFE0E0", 0.6, 1.0, clip=top)
+    soft(g, mv, "#FFE0E0", 0.6, 1.0, clip=lean)
     spec(g, 40, 50, 6, 2.0, -25, 0.55)
 
 

@@ -5,6 +5,7 @@ from reg import sym
 # Custom ramps for crisp light-mode and dark-mode separation on insects
 RAMP_SNAIL_BODY = dict(highlight="#FFF0BE", core="#F2C77E", falloff="#D4954E", deep="#8F542C", bounce="#FFE0A6")
 RAMP_WING = dict(highlight="#EDF7FF", core="#C4E0FF", falloff="#84B2F2", deep="#4D78CC", bounce="#D6EBFF")
+RAMP_FAR_GREEN = dict(highlight="#78CF8E", core="#209B6A", falloff="#0E735E", deep="#084745", bounce="#4CB88C")
 RAMP_ANT_FAR = dict(highlight="#B07A62", core="#854E3A", falloff="#5E3126", deep="#3B1D19", bounce="#9E6550")
 RAMP_ROACH_WING = dict(highlight="#D68758", core="#9E4E2D", falloff="#6E2E1D", deep="#421814", bounce="#B8663E")
 RAMP_CLITELLUM = dict(highlight="#FFE0EC", core="#FFA8CB", falloff="#E66FA2", deep="#B03A70", bounce="#FFC4DC")
@@ -12,23 +13,7 @@ RAMP_WEB = dict(highlight="#D4DEFA", core="#A4B2E0", falloff="#7F8EC2", deep="#5
 
 
 def _taper_tube(pts, w0, w1):
-    """Build a smoothly tapering closed ribbon along polyline pts."""
-    n = len(pts)
-    left, right = [], []
-    for i, (x, y) in enumerate(pts):
-        t = i / max(1, n - 1)
-        w = w0 * (1 - t) + w1 * t
-        if i == 0:
-            dx, dy = pts[1][0] - x, pts[1][1] - y
-        elif i == n - 1:
-            dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
-        else:
-            dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
-        L_ = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / L_ * (w / 2), dx / L_ * (w / 2)
-        left.append((x + nx, y + ny))
-        right.append((x - nx, y - ny))
-    return rpoly(left + list(reversed(right)), max(1.8, w1 * 0.45))
+    return ribbon_d(pts, w0, w1)
 
 
 @sym("1f40c", "snail: a brown-orange spiral shell on a warm butter-tan body in left-facing side view, with two bounded eye stalks and a smiling head")
@@ -101,10 +86,10 @@ def _(g):
         for ex, ey in ((40, 74), (42, 92), (30, 105), (16, 104)):
             I(g, f"M {64 + s * 6} 70 Q {64 + s * (ex * 0.55)} {(70 + ey) * 0.5} {64 + s * ex} {ey}", "#2B1324", w=2.4, clip=lo, op=0.95)
         # Cream marginal spots nestled neatly inside the dark outer forewing border
-        for dx, y in ((49, 17), (54, 24), (56, 33), (55, 42), (48, 50), (38, 56)):
+        for dx, y in ((44, 21), (51, 25), (53.6, 32.5), (52.6, 40.5), (46.5, 47.6), (37, 53.2)):
             I(g, Shape().disc(64 + s * dx, y, 2.0), "#FFF3C9", clip=up)
         # Cream marginal spots nestled neatly inside the dark outer hindwing border
-        for dx, y in ((41, 78), (42, 87), (38, 96), (31, 103), (22, 106)):
+        for dx, y in ((39.4, 78), (40.2, 86), (36.6, 93.8), (30.4, 99.4), (23, 100.6)):
             I(g, Shape().disc(64 + s * dx, y, 1.9), "#FFF3C9", clip=lo)
     # Body & antennae with soft dark-mode rim visibility
     for s in (-1, 1):
@@ -234,7 +219,7 @@ def _(g):
     # Long sweeping antennae
     L(g, "M 36 56 Q 20 28 8 22 M 42 54 Q 40 26 28 12", 2.6, "green", sh=False, flat=True)
     # Recessed far-side hind jumping leg (proper inverted-V ^ peeking subtly behind)
-    L(g, "M 74 74 L 94 45 L 106 102", 4.6, "wood", sh=False, flat=True)
+    L(g, "M 74 74 L 94 45 L 106 102", 4.6, RAMP_FAR_GREEN, sh=False, flat=True)
     # Jointed front & middle legs with realistic knee bends
     L(g, "M 48 82 L 42 96 L 37 108", 4.2, "green", sh=False, flat=True)
     L(g, "M 62 84 L 60 97 L 66 109", 4.2, "green", sh=False, flat=True)

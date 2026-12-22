@@ -3,14 +3,13 @@
   <desc id="desc-1d1ad">Sillymoji musical symbol combining snap pizzicato: musical symbol combining snap pizzicato: a satin purple music mark</desc>
 
   <defs>
-    <mask id="s1d1ad-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M159 -848V-1389H183V-848Q212 -846 237 -829Q262 -812 277 -786Q292 -760 292 -730Q292 -698 275 -670Q258 -642 230.5 -625Q203 -608 171 -608Q140 -608 112 -625Q84 -642 67 -670Q50 -698 50 -729Q50 -760 65 -786Q80 -812 105 -829Q130 -846 159 -848ZM171 -633Q196 -633 218 -646.5Q240 -660 253.5 -682Q267 -704 267 -730Q267 -765 242.5 -792.5Q218 -820 183 -824V-711H159V-824Q123 -819 99 -791.5Q75 -764 75 -729Q75 -704 89 -682Q103 -660 125 -646.5Q147 -633 171 -633Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18.6" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 45.61 171.39)" /></mask>
+    <mask id="s1d1ad-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M159 -848V-1389H183V-848Q212 -846 237 -829Q262 -812 277 -786Q292 -760 292 -730Q292 -698 275 -670Q258 -642 230.5 -625Q203 -608 171 -608Q140 -608 112 -625Q84 -642 67 -670Q50 -698 50 -729Q50 -760 65 -786Q80 -812 105 -829Q130 -846 159 -848ZM171 -633Q196 -633 218 -646.5Q240 -660 253.5 -682Q267 -704 267 -730Q267 -765 242.5 -792.5Q218 -820 183 -824V-711H159V-824Q123 -819 99 -791.5Q75 -764 75 -729Q75 -704 89 -682Q103 -660 125 -646.5Q147 -633 171 -633Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="37.19" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 45.61 171.39)" /></mask>
     <radialGradient id="s1d1ad-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d1ad-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d1ad-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d1ad-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d1ad-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d1ad-blur-11)" /></g>
+    <g mask="url(#s1d1ad-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1ad-p0-crown)" /></g>
   </g>
 </svg>

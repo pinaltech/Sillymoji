@@ -28,6 +28,11 @@ def lights(g, front_x, tail_x, y=68):
 CAB = "M 26 62 L 41 40 Q 44 35 50 35 H 84 Q 90 35 94 40 L 110 62 Z"
 
 
+def taxi_sign(g, x, y, w, h):
+    P(g, rr(x, y, w, h, 4), "pearl", hem=True, sh=True)
+    I(g, Shape().glyphs("TAXI", x + w / 2, y + h / 2, h * 0.52, grow=0.5), INKC)
+
+
 def sedan(g, body, roof_sign=None, stripe=None, tall=0, bar=None):
     ground(g)
     hull = rr(6, 60, 116, 32, 14)
@@ -57,7 +62,8 @@ def _(g):
 
 @sym("1f695", "taxi: a yellow sedan in side view with a lit roof sign, a black chequer stripe and sky-glass windows")
 def _(g):
-    sedan(g, "yellow", roof_sign="pearl", stripe="plum")
+    sedan(g, "yellow", stripe="plum")
+    taxi_sign(g, 48, 20, 32, 14)
 
 
 @sym("1f693", "police car: a blue-and-white sedan in side view with a red-and-blue light bar on the roof")
@@ -98,8 +104,8 @@ def _(g):
     ground(g)
     P(g, "M 6 92 Q 8 78 26 74 L 52 62 Q 62 50 80 52 L 92 66 L 112 70 Q 122 72 122 92 Z", "red", bbox=(6, 50, 122, 92), gloss=True)
     P(g, rpoly([(58, 62), (68, 52), (82, 54), (88, 66), (66, 66)], 3), "glass", sh=False)
-    P(g, circ(46, 80, 8), "pearl", sh=False, hem=True)
-    I(g, Shape().glyphs("7", 46, 80, 8, grow=0.3), INKC)
+    P(g, circ(66, 80, 8.5), "pearl", sh=False, hem=True)
+    I(g, Shape().glyphs("7", 66, 80, 8, grow=0.3), INKC)
     L(g, "M 108 50 L 112 72 M 115 50 L 117 72", 4.2, "slate", sh=False)
     P(g, rpoly([(100, 44), (122, 42), (122, 52), (102, 52)], 3), "slate", sh=True)
     P(g, rr(8, 84, 22, 5, 2.5), "yellow", sh=False, flat=True)
@@ -220,15 +226,15 @@ def _(g):
 
 def front_view(g, ramp, glass_ramp="glass", tall=0, sign=None, bar=False, wide=True):
     ground(g)
-    P(g, rr(22, 22 - tall, 84, 80 + tall, 16), ramp, gloss=True)
+    P(g, rr(26, 90, 15, 25, 4), "slate", sh=True)
+    P(g, rr(87, 90, 15, 25, 4), "slate", sh=True)
+    P(g, rr(22, 22 - tall, 84, 74 + tall, 16), ramp, gloss=True)
     P(g, rr(30, 30 - tall, 68, 32, 9), "glass", sh=False, crown=0.5)
     I(g, "M 64 30 V 62", "#FFFFFF", w=1.8, op=0.6)
     P(g, rr(46, 70, 36, 11, 4), "plum", sh=False, flat=True)
-    P(g, circ(34, 74, 7), "yellow", sh=False, flat=True)
-    P(g, circ(94, 74, 7), "yellow", sh=False, flat=True)
+    P(g, circ(34, 74, 7), "cream" if ramp == "yellow" else "yellow", sh=False, flat=True)
+    P(g, circ(94, 74, 7), "cream" if ramp == "yellow" else "yellow", sh=False, flat=True)
     P(g, rr(24, 90, 80, 9, 4), "steel", sh=False)
-    P(g, rr(26, 98, 15, 17, 4), "slate", sh=True)
-    P(g, rr(87, 98, 15, 17, 4), "slate", sh=True)
     P(g, rr(15, 50, 7, 14, 3), ramp, sh=False)
     P(g, rr(106, 50, 7, 14, 3), ramp, sh=False)
 
@@ -241,8 +247,7 @@ def _(g):
 @sym("1f696", "oncoming taxi: a yellow car seen from the front with a roof sign, a windshield, headlights and a bumper")
 def _(g):
     front_view(g, "yellow")
-    P(g, rr(48, 12, 32, 12, 4), "pearl", sh=True)
-    I(g, "M 52 18 H 76", INKC, w=2.4, op=0.7)
+    taxi_sign(g, 46, 8, 36, 15)
 
 
 @sym("1f694", "oncoming police car: a blue car with a white lower panel seen from the front with a red-and-blue light bar")
@@ -349,7 +354,7 @@ def _(g):
     P(g, rr(6, 30, 116, 64, 12), "pearl", hem=True, gloss=True)
     P(g, rr(8, 64, 112, 10, 3), "blue", sh=False, flat=True)
     train_windows(g, 5, 16, 100, 42, 18)
-    P(g, rr(100, 40, 14, 50, 3), "glass", sh=False)
+    P(g, rr(101, 40, 13, 45, 3), "glass", sh=False)
     P(g, rr(14, 92, 24, 6, 2), "slate", sh=False)
     P(g, rr(90, 92, 24, 6, 2), "slate", sh=False)
     wheels_small(g, (22, 34, 94, 106))
@@ -495,11 +500,15 @@ def _(g):
 
 @sym("1f6e4", "railway track: two steel rails with brown wooden sleepers running away in perspective over sandy ballast")
 def _(g):
-    P(g, poly_d([(0, 118), (54, 8), (74, 8), (128, 118)]), "sand", bbox=(0, 8, 128, 118), sh=True)
-    for y, hw in ((106, 56), (92, 46), (80, 38), (70, 31), (62, 26), (55, 22), (49, 18), (43, 15)):
-        P(g, rr(64 - hw, y, 2 * hw, 5.5 * hw / 56 + 2.2, 1.5), "wood", sh=False)
-    I(g, "M 24 118 L 58 8 M 104 118 L 70 8", "#5C678F", w=4)
-    I(g, "M 24 118 L 58 8 M 104 118 L 70 8", "#D4DDF2", w=1.6, op=0.9)
+    P(g, rpoly([(4, 118), (54, 8), (74, 8), (124, 118)], 3), "sand", bbox=(4, 8, 124, 118), sh=True)
+    y = 110.0
+    while y > 11:
+        half = 6 + 32 * (y - 8) / 110
+        h = half * 0.17 + 0.6
+        P(g, rr(64 - half * 1.28, y - h, half * 2.56, h, min(1.5, h / 3)), "wood", sh=False)
+        y -= half * 0.42
+    I(g, "M 26 117 L 58 9 M 102 117 L 70 9", "#5C678F", w=4)
+    I(g, "M 26 117 L 58 9 M 102 117 L 70 9", "#D4DDF2", w=1.6, op=0.9)
 
 
 @sym("1f6e2", "oil drum: a blue barrel with raised steel rings, a pearl label disc with a yellow droplet and a pour spout on the lid")
@@ -689,16 +698,15 @@ def _(g):
 
 @sym("1f6fc", "roller skate: a pink boot in left-facing side view with white laces, a steel plate, metallic wheel trucks and four yellow wheels")
 def _(g):
-    ground(g, 64, 48, 112)
-    P(g, rr(72, 14, 40, 54, 8), "pink", sh=True, bbox=(72, 14, 112, 70))
-    P(g, "M 72 58 H 112 V 80 H 22 C 8 80 8 62 26 60 C 40 58 58 52 72 44 Z", "pink", bbox=(8, 14, 112, 80), gloss=True)
+    boot = "M 70 22 Q 70 14 78 14 H 104 Q 112 14 112 22 V 80 H 22 C 8 80 8 62 26 60 C 46 57 68 54 70 40 Z"
+    P(g, boot, "pink", bbox=(8, 14, 112, 80), gloss=True)
     for x in (30, 52, 80, 102):
         P(g, rr(x - 4, 84, 8, 15, 2), "storm", hem=True, sh=False)
     P(g, rr(14, 79, 100, 7, 3.5), "steel", hem=True, sh=False)
     for x in (30, 52, 80, 102):
         P(g, circ(x, 98, 8), "yellow", sh=True)
         I(g, Shape().disc(x, 98, 2.5), "#E38D1E")
-    I(g, "M 44 66 L 56 58 M 56 66 L 66 56 M 70 38 H 100 M 70 28 H 100 M 70 48 H 100", "#FFFFFF", w=3.2, op=0.9)
+    I(g, "M 44 67 L 52 57 M 57 65 L 64 54 M 74 24 H 94 M 74 34 H 94 M 73 44 H 93", "#FFFFFF", w=3.6, op=0.9)
 
 
 @sym("1f9bd", "manual wheelchair: a steel-framed chair with a big spoked rear wheel and a small front caster, a blue seat and back, armrest and footrest, side view facing left")

@@ -9,6 +9,9 @@
       <stop offset="74%" stop-color="#12A67C" />
       <stop offset="100%" stop-color="#0D696B" />
     </radialGradient>
+    <clipPath id="s1f9d2-1f3fe-clip-torso-a1">
+      <path d="M 22.68 107.5 L 22.68 94.11 C 22.68 87.58 39.21 72.36 64 72.36 C 88.79 72.36 105.32 87.58 105.32 94.11 L 105.32 107.5 Q 105.32 118 94.82 118 L 33.18 118 Q 22.68 118 22.68 107.5 Z" />
+    </clipPath>
     <linearGradient id="s1f9d2-1f3fe-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="69.36" x2="64" y2="84.36">
       <stop offset="0%" stop-color="#894D37" />
       <stop offset="100%" stop-color="#6E3531" />
@@ -69,7 +72,7 @@
     <g clip-path="url(#s1f9d2-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d2-1f3fe-blur-1)"><path d="M 37.53 40.21 C 38.19 19 48.78 9.49 64 9.49 C 79.22 9.49 89.81 19 90.47 40.21 C 91.26 53.07 92.32 63.36 89.68 70.43 C 86.5 76.21 77.24 78.14 64 78.14 C 50.76 78.14 41.5 76.21 38.32 70.43 C 35.68 63.36 36.74 53.07 37.53 40.21 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /><ellipse cx="64" cy="45.36" rx="22.5" ry="27" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /><path d="M 40.57 45.49 C 39.25 27.49 48.51 10.26 64 10.26 C 79.49 10.26 88.75 27.49 87.43 45.49 C 84.25 36.23 77.63 28 68.1 24.66 C 65.19 23.63 61.75 23.37 59.1 24.91 C 51.43 29.03 44.81 36.49 40.57 45.49 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /></g></g>
     <path d="M 37.53 40.21 C 38.19 19 48.78 9.49 64 9.49 C 79.22 9.49 89.81 19 90.47 40.21 C 91.26 53.07 92.32 63.36 89.68 70.43 C 86.5 76.21 77.24 78.14 64 78.14 C 50.76 78.14 41.5 76.21 38.32 70.43 C 35.68 63.36 36.74 53.07 37.53 40.21 Z" fill="url(#s1f9d2-1f3fe-hair-chestnut-a1)" />
     <path d="M 22.68 107.5 L 22.68 94.11 C 22.68 87.58 39.21 72.36 64 72.36 C 88.79 72.36 105.32 87.58 105.32 94.11 L 105.32 107.5 Q 105.32 118 94.82 118 L 33.18 118 Q 22.68 118 22.68 107.5 Z" fill="url(#s1f9d2-1f3fe-shirt-a1)" />
-    <ellipse cx="64" cy="74.91" rx="13.2" ry="7.8" fill="#0D696B" fill-opacity="0.34" />
+    <g clip-path="url(#s1f9d2-1f3fe-clip-torso-a1)"><ellipse cx="64" cy="74.91" rx="13.2" ry="7.8" fill="#0D696B" fill-opacity="0.34" /></g>
     <ellipse cx="64" cy="72.21" rx="9.9" ry="6.6" fill="url(#s1f9d2-1f3fe-neck-a1)" />
     <ellipse cx="43.88" cy="47.67" rx="3.97" ry="4.89" fill="url(#s1f9d2-1f3fe-ear-1f3fe)" />
     <ellipse cx="84.12" cy="47.67" rx="3.97" ry="4.89" fill="url(#s1f9d2-1f3fe-ear-1f3fe)" />

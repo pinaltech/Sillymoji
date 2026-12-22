@@ -2,7 +2,7 @@
 
 Opt-in full-color Sillymoji assets for select non-RGI Unicode characters (Spec §27.2):
 
-- **Subdivision flags (`10-flags/`, 1,109 SVGs):** ISO 3166-2 tag-sequence flags (`1f3f4-e00..-e007f`), built with `bun run build:subdivisions` (`scripts/flags/gen_subdiv.py`).
+- **Subdivision flags (`10-flags/`, 1,097 SVGs):** ISO 3166-2 tag-sequence flags (`1f3f4-e00..-e007f`), built with `bun run build:subdivisions` (`scripts/flags/gen_subdiv.py`).
 - **Non-RGI pictographs, game sets, and symbols (`01-smileys-emotion/` through `09-symbols/`, 2,311 SVGs):** Chess and fairy chess pieces, playing cards, mahjong tiles, dominoes, tarot trumps, xiangqi, dice, classic dingbats, retro arcade sprites, runes, hieroglyphs, I Ching, Braille, SignWriting, and more, built with `bun run build:extended` (`scripts/extended/gen.py`).
 
 ## Isolation & Build

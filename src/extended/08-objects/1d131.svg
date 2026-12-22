@@ -3,14 +3,13 @@
   <desc id="desc-1d131">Sillymoji musical symbol sharp down: musical symbol sharp down: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d131-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M154 270H195V34L128 52V247H97V59L50 71V-32L97 -46V-189L50 -177V-277L97 -290V-486H128V-298L195 -314V-509H226V-322L275 -333V-234L226 -220V-77L275 -89V14L226 26V270H266L210 348ZM128 -54 195 -70V-214L128 -197Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.28" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 45.04 73.39)" /></mask>
+    <mask id="s1d131-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M154 270H195V34L128 52V247H97V59L50 71V-32L97 -46V-189L50 -177V-277L97 -290V-486H128V-298L195 -314V-509H226V-322L275 -333V-234L226 -220V-77L275 -89V14L226 26V270H266L210 348ZM128 -54 195 -70V-214L128 -197Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20.57" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 45.04 73.39)" /></mask>
     <radialGradient id="s1d131-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d131-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d131-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d131-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d131-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d131-blur-11)" /></g>
+    <g mask="url(#s1d131-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d131-p0-crown)" /></g>
   </g>
 </svg>

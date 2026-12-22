@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rig_lane_B import *
 import rig_lane_B as R
+from hands import smooth
 
 HIP = (64, 78)
 NECK = (64, 50)
@@ -85,8 +86,8 @@ def pose_ok(F):
     F.place_head(HEAD[0], HEAD[1] + 5.0, mouth="smile")
     sl, sr = shoulders(NECK, 11, 5.5)
     # wrists stop short of the centre so the two hands (which grow out of the sleeves, spec 15.7) meet visibly overhead
-    a1 = chain([(sl[0], sl[1], 5.6), (34, 42, 5.2), (37, 22, 4.9), (46, 13, 4.7), (53.5, 10.5, 4.6)], cast=True, sheen=True)
-    a2 = chain([(sr[0], sr[1], 5.6), (94, 42, 5.2), (91, 22, 4.9), (82, 13, 4.7), (74.5, 10.5, 4.6)], cast=True, sheen=True)
+    a1 = chain([(sl[0], sl[1], 5.6)] + smooth([(34.5, 45, 5.2), (34, 31, 5.0), (39.5, 18.5, 4.8), (53.5, 10.5, 4.6)]), cast=True, sheen=True)
+    a2 = chain([(sr[0], sr[1], 5.6)] + smooth([(93.5, 45, 5.2), (94, 31, 5.0), (88.5, 18.5, 4.8), (74.5, 10.5, 4.6)]), cast=True, sheen=True)
     F.seg("shirt", a1, a2)
     F.seg("skin", hand_part((53.5, 10.5), 4.3), hand_part((74.5, 10.5), 4.3))
 
@@ -151,7 +152,7 @@ def pose_bow(F):
 def pose_facepalm(F):
     stand_legs(F)
     stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="frown", tilt=7, eyes="closed")
+    F.place_head(HEAD[0], HEAD[1], mouth="frown", tilt=7, eyes="hidden")
     sl, sr = shoulders(NECK)
     a1, p1 = arm_chain(sl, -6, -2)
     F.seg("shirt", a1)
@@ -159,7 +160,7 @@ def pose_facepalm(F):
     # the hand grows out of the sleeve (drawn first so the cuff covers the wrist, spec 15.7): a palm on the brow and four
     # fingers held together running up-left over the forehead, thumb along the temple; slightly higher so the frown and
     # chin read cleanly, with a crisp contact shadow separating hand from face.
-    w, d = (73.0, 35.5), (-0.72, -0.69)
+    w, d = (73.5, 31.0), (-0.78, -0.62)
     n = (-d[1], d[0])
     P = lambda t, o=0.0: (w[0] + d[0] * t + n[0] * o, w[1] + d[1] * t + n[1] * o)
     fingers = [chain([(*P(8.5, o), 2.7), (*P(8.5 + L, o * 1.08), 2.5)], cast=True, sheen=False)
@@ -385,6 +386,18 @@ def pose_dance_man(F):
     F.seg("skin", hand_part((97, 12), 5.0), hand_part((54, 80), 4.8))
 
 
+def fedora(a, pl):
+    d = a.doc
+    box = lambda x0, y0, x1, y1: (*a.hp(x0, y0), *a.hp(x1, y1))
+    brim = "M -28 -10.4 C -28 -15 -13 -17 0 -17 C 13 -17 28 -15 28 -10.4 C 28 -7 14 -5.6 0 -5.6 C -14 -5.6 -28 -7 -28 -10.4 Z"
+    crown = "M -18 -12 C -19 -26 -11 -34 -3 -33 C -1 -31 1 -31 3 -33 C 11 -34 19 -26 18 -12 C 8 -14.6 -8 -14.6 -18 -12 Z"
+    band = "M -18.4 -17 C -8 -19.6 8 -19.6 18.4 -17 L 18.1 -12.2 C 8 -14.8 -8 -14.8 -18.1 -12.2 Z"
+    o = solid(d, "fedbrim", a.h(brim), box(-28, -17, 28, -5), "slate", shadow=False)
+    o += solid(d, "fedcrown", a.h(crown), box(-19, -34, 19, -12), "slate", shadow=False)
+    o += solid(d, "fedband", a.h(band), box(-19, -20, 19, -12), "red", shadow=False, bounce=False, crown=False)
+    return "".join(o)
+
+
 def pose_levitate(F):
     F.mat("shirt", ramp_pal("slate"))
     F.mat("pants", ramp_pal("slate"))
@@ -402,7 +415,7 @@ def pose_levitate(F):
     F.seg("shirt", torso_chain(hip, neck))
     F.prop(prop_solid("shirtv", [(60, 44), (68, 44), (64, 64)], "white", smooth=False, shadow=False, bounce=False, crown=False), [])
     F.prop(prop_solid("tie", [(62.6, 48), (65.4, 48), (66.4, 62), (64, 66), (61.6, 62)], "red", shadow=False, bounce=False, crown=False), [])
-    F.place_head(head[0], head[1], mouth="flat")
+    F.place_head(head[0], head[1], mouth="flat", hat=fedora, top=8)
     ar1, p1 = arm_chain((neck[0] - 11, neck[1] + 6), -32, -18)
     ar2, p2 = arm_chain((neck[0] + 11, neck[1] + 6), 32, 18)
     F.seg("shirt", ar1, ar2)
@@ -520,12 +533,12 @@ def pose_ballet(F):
     F.prop(prop_solid("tutu", [(hip[0] - 25, hip[1] + 3), (hip[0] - 12, hip[1] - 4), (hip[0] + 12, hip[1] - 4), (hip[0] + 26, hip[1] + 4),
                                (hip[0] + 14, hip[1] + 11), (hip[0], hip[1] + 7), (hip[0] - 14, hip[1] + 11)], "pink", smooth=True, tension=0.9), [(hip[0] - 25, hip[1] + 11), (hip[0] + 26, hip[1] + 11)])
     a1, p1 = arm_chain((neck[0] - 2, neck[1] + 8), -78, -96)
-    a2, p2 = arm_chain((neck[0] + 4, neck[1] + 8), 70, 104)
+    a2, p2 = arm_chain((neck[0] + 4, neck[1] + 8), 128, 164)   # raised: level, its hand ran into the lifted foot
     F.seg("shirt", a2)
     F.seg("skin", hand_part(p2[2], 4.0))
     F.seg("shirt", a1)
     F.seg("skin", hand_part(p1[2], 4.0))
-    F.place_head(head[0], head[1], look=-1.0, tilt=-6, style="bun", hair="dark")
+    F.place_head(head[0], head[1], look=-1.0, tilt=-6, style="bun", hair="dark", top=11)
 
 
 def pose_steam(F):
@@ -624,14 +637,18 @@ def pose_massage(F):
     F.seg("skin", chain([(cx, 62, 6.6), (cx, 72, 7.0)], sheen=False))
     F.seg("shirt", bust_blob(cx, 72, 115, 29))
     F.place_head(cx, 48, s=0.96, mouth="smile", eyes="closed", tilt=0)
+    F.mat("cuff", ramp_pal("white"))
     for sg in (-1, 1):
         X = lambda x: cx + sg * x
-        # Gentle cupped hands resting along the temples from discreet side-top cuffs
-        palm = chain([(X(30), 30, 4.7), (X(24.0), 36, 4.8), (X(20.5), 42, 4.6)], cast=True, sheen=False)
-        f1 = chain([(X(20.5), 42, 4.3), (X(18.5), 49, 3.6)], cast=True, sheen=False)
-        f2 = chain([(X(22.2), 43, 3.9), (X(20.4), 50, 3.3)], cast=True, sheen=False)
-        F.seg("skin", palm, f2, f1)
-        F.seg("shirt2", chain([(X(35), 25, 5.5), (X(30.5), 29.5, 5.3)], cast=True, sheen=True))
+        # four fingertips pressed into the hair above the temple and a thumb by the ear: a working hand reaching in from
+        # outside.  The white cuff ends the sleeve, so the purple cannot read as a mitt on the client's own raised arm.
+        palm = blob([(X(29.5), 24.5), (X(33.5), 30), (X(31), 38), (X(25), 40), (X(20.5), 35), (X(21.5), 28)], cast=True)
+        fingers = [chain([(X(24), 27.5 + 3.3 * i, 2.7), (X(tx), ty, 2.4)], cast=True, sheen=False)
+                   for i, (tx, ty) in enumerate(((11.0, 29.0), (9.5, 34.5), (11.5, 39.8), (15.0, 44.0)))]
+        thumb = chain([(X(28), 36, 3.1), (X(24.5), 45, 2.9), (X(21), 50, 2.6)], cast=True, sheen=False)
+        F.seg("skin", chain([(X(37), 21, 4.8), (X(28), 31, 5.2)], cast=True, sheen=False), *fingers, thumb, palm)
+        F.seg("shirt2", chain([(X(50), 6, 7.6), (X(39), 18.5, 6.8)], cast=True, sheen=True))
+        F.seg("cuff", as_body(chain([(X(40.8), 21.6, 2.7), (X(34.4), 16.0, 2.7)], cast=True, sheen=False)))
 
 
 def scissors(cx, cy, ang=-145, s=1.3):
@@ -693,7 +710,6 @@ def pose_haircut(F):
     F.seg("skin", chain([(cx, 60, 6.4), (cx, 70, 6.8)], sheen=False))
     cape_pal = custom_pal([(0, "#FAF9FF"), (35, "#DCE2F6"), (75, "#B0BCE2"), (100, "#8695C9")], "#9CA8FF", "#6E7CB2")
     F.mat("cape", cape_pal)
-    F.seg("shirt", bust_blob(cx, 76, 114, 26))
     F.seg("cape", blob([(cx - 22, 82), (cx - 12, 70), (cx, 68), (cx + 12, 70), (cx + 22, 82), (cx + 31, 108), (cx + 22, 114), (cx, 116), (cx - 22, 114), (cx - 31, 108)], cast=True, tension=0.8))
     F.place_head(cx, 44, s=0.95, mouth="smile", eyes="open", tilt=-2)
     # Clean silver barber scissors snipping the side of the hair (clear of forehead!) + purple salon comb on left

@@ -49,43 +49,60 @@ def _taper_leg(x, top, bot, lw, tilt=0):
     ], max(2.2, w1 * 0.72))
 
 
+def front_leg(x, top, bot, lw, paw=False):
+    leg = Shape().fill(rpoly([(x - lw * 0.62, top), (x + lw * 0.62, top), (x + lw * 0.41, bot), (x - lw * 0.41, bot)], lw * 0.28))
+    return leg.fill(ell(x - lw * 0.16, bot - lw * 0.1, lw * 0.6, lw * 0.36)) if paw else leg
+
+
+def hind_d(x, hip, bot, lw):
+    """Thigh, tucked knee and a hock that bends backwards; x is the foot. Heavy animals get wider feet, not wider thighs."""
+    b, t = lw * 0.41, min(lw, 12)
+    y = lambda k: hip + (bot - hip) * k
+    return smooth_d([(x - b - t * 0.64, hip), (x - b - t * 0.45, y(0.38)), (x - b + t * 0.18, y(0.62)), (x - b, y(0.96)), (x - b * 0.6, bot),
+                     (x + b * 0.6, bot), (x + b, y(0.96)), (x + b + t * 0.06, y(0.82)), (x + b + t * 0.46, y(0.64)), (x + b + t * 0.6, y(0.44)), (x + b + t * 0.78, hip)], closed=True)
+
+
+def hind_leg(x, hip, bot, lw, paw=False):
+    leg = Shape().fill(hind_d(x, hip, bot, lw))
+    return leg.fill(ell(x - lw * 0.16, bot - lw * 0.1, lw * 0.6, lw * 0.36)) if paw else leg
+
+
+def belly_patch(g, ramp, body, xs, lw):
+    """Underbelly between the near legs, so each leg stays joined to the flank by its own coat colour."""
+    bcx, bcy, brx, bry = body
+    x0, x1 = min(xs) + lw * 0.45, max(xs) - lw * 0.95
+    P(g, ell((x0 + x1) / 2, bcy + bry * 1.02, (x1 - x0) / 2, bry * 0.46), ramp, sh=False, clip=ell(bcx, bcy, brx, bry), flat=True)
+
+
 def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, head=None, hr=16, neck=None,
          snout=None, ear=None, tail=None, eye=True, nose_c="plum", far=None, legx=None, sh_ground=True, hem=None,
-         paws=False, far_idx=(1, 2), extra_body=None, rim=False, hoof_col=None):
+         paws=False, extra_body=None, rim=False, hoof_col=None):
     bcx, bcy, brx, bry = body
     ybot = min(bcy + bry - 6 + leg, 112)
     top = bcy + bry - 14
     xs = legx or (bcx - brx * 0.56, bcx - brx * 0.22, bcx + brx * 0.28, bcx + brx * 0.62)
     hx, hy = head or (bcx - brx - 4, bcy - bry - 6)
     hm = (fur in ("pearl", "white_fur")) if hem is None else hem
-    near_fur = fur
     far_fur = far or _far_ramp(fur)
 
     if tail:
         tail(g, bcx + brx - 4, bcy - 6)
 
-    # 1. Far-side legs (darkened & slightly shorter/recessed behind body for authentic 3D depth!)
-    for i, x in enumerate(xs):
-        if i not in far_idx:
-            continue
-        yb = ybot - 3.5
-        P(g, _taper_leg(x, top, yb, lw * 0.92), far_fur, sh=False, hem=hm, bbox=(x - lw, top, x + lw, yb), crown=0.25)
-        if hoof:
-            P(g, rr(x - lw * 0.40, yb - 6.5, lw * 0.80, 6.5, 2.6), hoof, sh=False, flat=True)
-        elif paws:
-            P(g, ell(x - 1.5, yb - 2.0, lw * 0.54, 3.6), far_fur, sh=False, hem=hm, bbox=(x - lw, yb - 6, x + lw, yb + 3))
+    xs = list(xs)
+    xs[3] = min(xs[3], bcx + brx - lw * 0.41 - min(lw, 12) * 0.78)
+    coat = (min(hx - hr, bcx - brx), min(hy - hr, bcy - bry) - 18, bcx + brx, ybot)
 
-    # 2. Near-side legs (tapered, tucked behind torso contour so zero bulging specular caps protrude over belly!)
-    for i, x in enumerate(xs):
-        if i in far_idx:
-            continue
-        P(g, _taper_leg(x, top, ybot, lw), near_fur, sh=True, hem=hm, bbox=(x - lw, top, x + lw, ybot), crown=0.35)
-        if hoof:
-            P(g, rr(x - lw * 0.42, ybot - 7, lw * 0.84, 7, 2.8), hoof, sh=False, flat=True)
-        elif paws:
-            P(g, ell(x - 2.0, ybot - 2.2, lw * 0.58, 4.0), near_fur, sh=False, hem=hm, bbox=(x - lw, ybot - 7, x + lw, ybot + 3))
+    def hoof_at(x, bot):
+        P(g, rr(x - lw * 0.45, bot - 6.5, lw * 0.9, 6.5, 2.6), hoof, sh=False, flat=True)
 
-    # 3. Unified seamless head + smooth curved neck + barrel torso (+ optional humps via extra_body) -> ZERO neck/hump seams!
+    far_bot = ybot - 3.5
+    lift = 2 if hoof else 0  # the leg stops inside the hoof so no coat shows under it
+    for leg_, x in ((front_leg(xs[1], bcy, far_bot - lift, lw * 0.94, paws), xs[1]), (hind_leg(xs[2], bcy, far_bot - lift, lw * 0.94, paws), xs[2])):
+        P(g, leg_, far_fur, sh=False, hem=hm, bbox=coat, crown=0)
+        if hoof:
+            hoof_at(x, far_bot)
+
+    # Head, neck, torso and near legs are one silhouette, so the coat runs into each leg without a seam
     neck_poly = rpoly([
         (hx - hr * 0.25, hy - hr * 0.55),
         (hx + hr * 0.55, hy - hr * 0.65),
@@ -96,10 +113,17 @@ def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, he
     unified = Shape().fill(ell(bcx, bcy, brx, bry)).fill(neck_poly).fill(circ(hx, hy, hr))
     if extra_body is not None:
         unified = unified + extra_body
-    P(g, unified, fur, hem=hm, sh=True, bbox=(min(hx - hr, bcx - brx), min(hy - hr, bcy - bry) - 18, bcx + brx, bcy + bry), gloss=True, crown=0.68)
+    unified = unified + front_leg(xs[0], bcy, ybot - lift, lw, paws) + hind_leg(xs[3], bcy, ybot - lift, lw, paws)
+    # Chest fillet: without it the round barrel leaves a notch above the front leg
+    k = (bry + 4) / (ybot - lift - bcy)
+    unified.fill(poly_d([(bcx - brx * 0.96, bcy + bry * 0.28), (xs[0], bcy), (xs[0], bcy + bry + 4), (xs[0] - lw * (0.62 - 0.21 * k), bcy + bry + 4)]))
+    P(g, unified, fur, hem=hm, sh=True, bbox=coat, gloss=True, crown=0.68)
+    if hoof:
+        hoof_at(xs[0], ybot)
+        hoof_at(xs[3], ybot)
 
     if belly:
-        P(g, ell(bcx, bcy + bry * 0.52, brx * 0.80, bry * 0.46), belly, sh=False, clip=ell(bcx, bcy, brx, bry), flat=True)
+        belly_patch(g, belly, body, xs, lw)
 
     if snout:
         sx, sy, srx, sry, ramp = snout
@@ -158,7 +182,7 @@ def _(g):
     L(g, "M 92 66 C 116 66 118 32 104 26 C 95 24 94 36 102 38", 6.5, "brown", sh=True)
     q = quad(g, "brown", "sand", body=(68, 66, 28, 20), leg=30, lw=8.8, head=(32, 42), hr=15.5, snout=None, eye=False,
              ear=lambda g, hx, hy, hr: ear_rd(g, hx + hr * 0.72, hy - 2, 7.5, "brown", "skin"),
-             legx=(48, 58, 78, 90), paws=True)
+             legx=(48, 58, 78, 88), paws=True)
     # Warm tan monkey hands/feet integrated on near-side limbs
     for i, x in enumerate(q["xs"]):
         yb = q["ybot"] - (3.5 if i in (1, 2) else 0)
@@ -184,46 +208,91 @@ def _(g):
 @sym("1f415-200d-1f9ba", "service dog: a tan dog in side view wearing a contoured orange vest with chest/belly straps, harness handle and white cross, floppy brown ear and rounded paws")
 def _(g):
     q = quad(g, "fur_tan", "cream", head=(28, 46), snout=(-12, 7, 10, 8, "cream"), ear=None, tail=tail_up("fur_tan", 8), paws=True)
+    bcl = q["body_d"]
     # Top harness handle loop
     L(g, "M 56 44 Q 68 30 82 44", 3.6, "fur_dark", sh=False, flat=True)
+    # Straps go first and are clipped to the torso so they run under the vest and around the chest and belly
+    L(g, "M 54 56 Q 44 60 36 69", 5.2, "fur_dark", sh=False, flat=True, clip=bcl)
+    L(g, "M 72 70 Q 74 78 72 88", 5.2, "fur_dark", sh=False, flat=True, clip=bcl)
     # Contoured orange service vest clipped strictly to the torso (sh=False so zero shadow leaks outside!)
-    bcl = q["body_d"]
-    P(g, "M 48 38 H 96 V 76 Q 72 80 48 74 Z", "orange", sh=False, clip=bcl, bbox=(48, 38, 96, 80), gloss=True)
-    # Chest strap curving around shoulder & belly buckle strap under torso
-    L(g, "M 44 64 Q 52 58 60 63", 5.2, "fur_dark", sh=False, flat=True)
-    L(g, "M 70 72 V 83", 5.0, "fur_dark", sh=False, flat=True)
+    P(g, "M 50 36 Q 45 56 51 75 Q 72 80 94 75 Q 100 56 95 36 Z", "orange", sh=False, clip=bcl, bbox=(48, 38, 96, 80), gloss=True)
     # Crisp white rescue cross on the orange vest
     I(g, Shape().fill(rr(70, 50, 6, 16, 1)).fill(rr(65, 55, 16, 6, 1)), "#FFFFFF")
     # Distinct brown floppy ear layered cleanly in front
     ear_f("brown", 12, 25)(g, 28, 46, 16)
 
 
-@sym("1f408", "cat: an orange cat in left-facing side view with unified seamless neck, pointed ears, cream muzzle, tidy whiskers, rounded paws and tall S-curved tail")
+CAT = dict(body=(74, 67, 31, 19), leg=28, lw=9.5, head=(38, 50), hr=13, snout=None, eye=False, paws=True,
+           tail=lambda g, x, y, fur: L(g, f"M {x} {y + 4} C {x + 18} {y + 8} {x + 18} {y - 20} {x + 12} {y - 38}", 7.4, fur, sh=True))
+
+
+def cat_quad(g, fur, belly=None):
+    kw = dict(CAT)
+    tail = kw.pop("tail")
+    return quad(g, fur, belly, tail=lambda g, x, y: tail(g, x, y, fur), **kw)
+
+
+def cat_head(g, fur, inner, cheek, cheek_op=1.0, cx=35, cy=47, round_ears=False):
+    """Cat head in three-quarter view facing left. The near ear is part of the skull; the narrower far ear sits behind it."""
+    skull = Shape().fill(ell(cx, cy, 19.5, 16.5)).fill(ell(cx - 12.5, cy + 6.5, 9.5, 7.8))
+    if round_ears:
+        far_ear, far_in = ell(cx - 10, cy - 14, 5.6, 6.6), ell(cx - 10.4, cy - 14, 3, 3.9)
+        near_ear, near_in = circ(cx + 12, cy - 13.5, 7.2), circ(cx + 12, cy - 13.5, 4.2)
+    else:
+        far_ear = rpoly([(cx - 17.5, cy - 2), (cx - 13.5, cy - 30), (cx - 1, cy - 10)], [2, 2.8, 2])
+        far_in = rpoly([(cx - 14.5, cy - 11), (cx - 12.6, cy - 24), (cx - 6.4, cy - 14)], 1.4)
+        near_ear = rpoly([(cx - 1, cy - 11), (cx + 14.5, cy - 32), (cx + 19.4, cy + 1), (cx + 8, cy)], [2, 3.2, 2, 2])
+        near_in = rpoly([(cx + 4.5, cy - 15), (cx + 13.2, cy - 26), (cx + 16, cy - 9)], 1.8)
+    bb = (cx - 22, cy - 32, cx + 20, cy + 17)
+    P(g, far_ear, fur, sh=True, bbox=bb, crown=0)
+    P(g, far_in, inner, sh=False, flat=True)
+    P(g, skull.fill(near_ear), fur, sh=True, bbox=bb, gloss=False, crown=0.6)
+    P(g, near_in, inner, sh=False, flat=True)
+    P(g, Shape().fill(ell(cx - 5.4, cy + 8.2, 6.6, 5.2)).fill(ell(cx - 14.6, cy + 8.2, 5.2, 4.8)), cheek, sh=False, flat=True, op=cheek_op)
+
+
+def cat_face(g, ink, whisker, nose_c="pink", cx=35, cy=47):
+    x = cx - 11
+    P(g, rpoly([(x - 3.2, cy + 2.6), (x + 3, cy + 2.6), (x - 0.3, cy + 6.6)], 1.2), nose_c, sh=False, flat=True)
+    I(g, f"M {x - 0.3} {cy + 6} V {cy + 8} M {x - 4.2} {cy + 8.6} Q {x - 2.4} {cy + 11.4} {x - 0.3} {cy + 8} Q {x + 2} {cy + 11.8} {x + 4.8} {cy + 8.4}", ink, w=1.8)
+    for k in (-1, 0, 1):
+        y = cy + 7.6 + k * 3
+        I(g, f"M {cx + 1.5} {y} L {cx + 15} {y + k * 3.2 - 0.6}", whisker, w=1.8, op=0.78)
+        I(g, f"M {cx - 19.5} {y} L {cx - 25} {y + k * 1.8 - 0.3}", whisker, w=1.6, op=0.78)
+
+
+def cat_eyes(g, cx=35, cy=47):
+    """Both eyes sit left of the skull centre; the far one is narrower because the face turns away from it."""
+    for x, r, k in ((cx - 1.5, 4.4, 0.92), (cx - 16, 4.2, 0.72)):
+        P(g, ell(x, cy - 1.5, r * k, r * 1.1), "eye", sh=False, bbox=(x - r, cy - 1.5 - r * 1.1, x + r, cy - 1.5 + r * 1.1), crown=0)
+        I(g, ell(x - r * k * 0.34, cy - 1.5 - r * 0.42, r * k * 0.38, r * 0.44), "#FFFFFF", op=0.96)
+
+
+@sym("1f408", "cat: an orange tabby in left-facing side view, its head in three-quarter view with wide triangular ears rooted in the skull, two glossy eyes, a short cream muzzle, a pink nose, whiskers, angled hind legs and a tall curved tail")
 def _(g):
-    quad(g, "orange", "cream", body=(72, 66, 32, 20), leg=28, lw=9.5, head=(34, 48), hr=17, snout=(-10, 6, 9, 7, "cream"), paws=True,
-         ear=lambda g, hx, hy, hr: (ear_pt(g, hx - 6, hy - hr * 0.8, 15, 19, -8, "orange", "pink"), ear_pt(g, hx + 10, hy - hr * 0.75, 15, 19, 12, "orange", "pink")),
-         tail=lambda g, x, y: L(g, f"M {x} {y + 4} C {x + 22} {y + 10} {x + 22} {y - 20} {x + 14} {y - 38}", 7.8, "orange", sh=True))
-    for x in (60, 74, 88):
-        I(g, f"M {x} 46 q 2 8 -2 14", "#C07A3E", w=3, op=0.7, clip=ell(72, 66, 32, 20))
-    whiskers_side(g, 25, 54, 11, 3.2, col="#5C2820", op=0.72)
+    q = cat_quad(g, "orange", "cream")
+    for x in (66, 78, 90):
+        I(g, f"M {x} 45 q 3 9 -1 16", "#B8481F", w=3.4, op=0.6, clip=q["body_d"])
+    cat_head(g, "orange", "pink", "cream")
+    I(g, "M 26.6 35 L 27 38.6 M 32 33.4 L 31.6 38.6 M 37.4 33.4 L 36 37.8", "#B8481F", w=2.4, op=0.7)
+    cat_eyes(g)
+    cat_face(g, INKC, "#5C2820")
 
 
-@sym("1f408-200d-2b1b", "black cat: a dark violet-charcoal cat in side view with unified neck, glowing yellow-green slit eye, pink nose, crisp whiskers, rounded paws and dark-mode rim light")
+@sym("1f408-200d-2b1b", "black cat: a dark violet-charcoal cat in left-facing side view, its head in three-quarter view with wide triangular ears rooted in the skull, glowing yellow-green slit eyes, a pink nose, pale whiskers, angled hind legs and a dark-mode rim light")
 def _(g):
-    quad(g, "fur_dark", None, body=(72, 66, 32, 20), leg=28, lw=9.5, head=(34, 48), hr=17, snout=(-10, 6, 8, 6, "fur_dark"), eye=False, nose_c=None, paws=True, rim=True,
-         ear=lambda g, hx, hy, hr: (ear_pt(g, hx - 6, hy - hr * 0.8, 15, 19, -8, "fur_dark", "rose"), ear_pt(g, hx + 10, hy - hr * 0.75, 15, 19, 12, "fur_dark", "rose")),
-         tail=lambda g, x, y: L(g, f"M {x} {y + 4} C {x + 22} {y + 10} {x + 22} {y - 20} {x + 14} {y - 38}", 7.8, "fur_dark", sh=True))
-    I(g, ell(30, 44, 4, 5), "#E6FF6B")
-    I(g, ell(30, 44, 1.4, 4.4), "#26111F")
-    I(g, ell(17.5, 53.5, 2.8, 2.2), "#FF6BA6")
-    whiskers_side(g, 25, 54, 11, 3.2, col="#C4D0FF", op=0.82)
+    cat_quad(g, "fur_dark")
+    cat_head(g, "fur_dark", "rose", "rock", 0.45)
+    for x, k in ((33.5, 1), (19, 0.76)):
+        I(g, ell(x, 45.5, 4.5 * k, 5), "#E6FF6B")
+        I(g, ell(x - 0.7 * k, 45.5, 1.5 * k, 4.1), "#26111F")
+        I(g, Shape().disc(x - 1.9 * k, 43.6, 0.95), "#FFFFFF")
+    cat_face(g, "#C4D0FF", "#C4D0FF")
+    rim_all(g, op=0.48, k=(2.2, 2.6), color="#C0CAFF")
 
 
-@sym("1f405", "tiger: an orange tiger in left-facing side view with unified seamless neck, two ears, bold stripes cleanly above the white belly, striped tail and rounded paws")
+@sym("1f405", "tiger: an orange tiger in left-facing side view, its head in three-quarter view with round ears, two glossy eyes and a short white muzzle, bold stripes on the head, back and legs, a white belly, angled hind legs and a striped tail")
 def _(g):
-    def t_ears(g, hx, hy, hr):
-        ear_rd(g, hx - hr * 0.25, hy - hr * 0.85, 5.5, "orange", "cream")
-        ear_rd(g, hx + hr * 0.55, hy - hr * 0.80, 6.0, "orange", "cream")
     def t_tail(g, x, y):
         tp = ((x, y), (x + 14, y - 4), (x + 19, y + 18), (x + 10, y + 34))
         L(g, f"M {x} {y} C {x + 14} {y - 4} {x + 19} {y + 18} {x + 10} {y + 34}", 7.6, "orange", sh=True)
@@ -232,46 +301,45 @@ def _(g):
             I(g, ell(px, py, 4.2, 2.4), "#26111F", op=0.88)
         px, py = bez(*tp, 0.96)
         I(g, Shape().disc(px, py, 3.8), "#26111F")
-    q = quad(g, "orange", None, body=(72, 62, 34, 22), head=(29, 46), hr=17, snout=(-11, 7, 10, 8, "cream"), ear=t_ears, tail=t_tail, paws=True)
-    bcl = q["body_d"]
-    # Bold dorsal stripes terminating cleanly ABOVE the belly
-    stripes(g, (50, 60, 70, 80, 90), 40, 66, clip=bcl)
-    # Paint crisp white_fur belly OVER the lower stripe ends so stripes never slash across the white belly!
-    P(g, ell(72, 74, 28, 11), "white_fur", sh=False, clip=bcl, bbox=(44, 63, 100, 85), gloss=False)
-    # Subtle forehead & cheek stripes cleanly below the ears
-    I(g, "M 22 37 Q 26 39 30 37 M 34 52 Q 39 54 43 52", "#26111F", w=2.1, op=0.85)
+    q = quad(g, "orange", None, body=(72, 62, 34, 22), head=(37, 48), hr=14, snout=None, eye=False, tail=t_tail, paws=True)
+    stripes(g, (60, 70, 80, 90), 40, 66, clip=q["body_d"])
+    belly_patch(g, "white_fur", (72, 62, 34, 22), q["xs"], 11)
     for i, x in enumerate(q["xs"]):
         if i in (1, 2):
             continue
-        I(g, f"M {f(x - 4.2)} 88 H {f(x + 4.2)} M {f(x - 3.8)} 96 H {f(x + 3.8)}", "#26111F", w=2.8, op=0.85)
+        leg_d = hind_d(x, 62, q["ybot"], 11) if i == 3 else rr(x - 5.4, 80, 10.8, 30, 1)
+        I(g, f"M {f(x - 12)} 88 Q {f(x)} 91 {f(x + 14)} 87 M {f(x - 12)} 97 Q {f(x)} 99 {f(x + 14)} 96", "#26111F", w=2.8, op=0.85, clip=leg_d)
+    cat_head(g, "orange", "cream", "white_fur", cy=46, round_ears=True)
+    I(g, "M 26.4 34.4 L 26.9 37.8 M 32 32.6 L 31.6 38 M 37.6 32.6 L 36 37.2 M 52.6 41.2 L 47.4 42", "#26111F", w=2.8, op=0.88)
+    cat_eyes(g, cy=46)
+    cat_face(g, INKC, "#5C2820", cy=46)
 
 
-@sym("1f406", "leopard: a golden leopard in side view with unified seamless neck, two ears, crisp rosettes strictly on golden back/flanks, clean cream belly and rounded paws")
+@sym("1f406", "leopard: a golden leopard in left-facing side view, its head in three-quarter view with round ears, two glossy eyes and a short cream muzzle, rosettes on the back, spots on the head, legs and tail, a cream belly and angled hind legs")
 def _(g):
-    def l_ears(g, hx, hy, hr):
-        ear_rd(g, hx - hr * 0.25, hy - hr * 0.85, 5.2, "gold", "sand")
-        ear_rd(g, hx + hr * 0.55, hy - hr * 0.80, 5.8, "gold", "sand")
-    q = quad(g, "gold", "cream", body=(72, 62, 34, 21), head=(29, 46), hr=16, snout=(-11, 7, 10, 8, "sand"), ear=l_ears,
+    q = quad(g, "gold", "cream", body=(72, 62, 34, 21), head=(37, 48), hr=14, snout=None, eye=False,
              tail=lambda g, x, y: L(g, f"M {x} {y} C {x + 14} {y - 4} {x + 19} {y + 18} {x + 10} {y + 34}", 7.6, "gold", sh=True), paws=True)
     bcl = q["body_d"]
-    # Cleaner rosette layout restricted to golden back & upper flanks (leaving cream belly crisp & uncluttered!)
     rosettes = (
-        (52, 50, 3.8, 3.0, 15), (66, 47, 4.2, 3.2, 80), (80, 50, 4.0, 3.1, 140), (93, 52, 3.4, 2.8, 40),
+        (60.5, 50.5, 3.6, 2.9, 15), (71, 47, 4.2, 3.2, 80), (82, 50, 4.0, 3.1, 140), (93, 52, 3.4, 2.8, 40),
         (60, 62, 4.0, 3.1, 200), (74, 61, 4.2, 3.2, 25), (88, 62, 3.8, 2.9, 110),
     )
     for x, y, rx, ry, rot in rosettes:
         I(g, ell(x, y, rx, ry), "#C8742E", op=0.88, clip=bcl)
         I(g, Shape().stroke(arc(x, y, rx + 0.9, rot, rot + 115, ry=ry + 0.8), 2.2), "#3B1A2E", op=0.9, clip=bcl)
         I(g, Shape().stroke(arc(x, y, rx + 0.9, rot + 165, rot + 285, ry=ry + 0.8), 2.2), "#3B1A2E", op=0.9, clip=bcl)
-    spots(g, ((36, 40), (42, 48)), "#3B1A2E", 2.0)
     for i, x in enumerate(q["xs"]):
         if i not in (1, 2):
-            spots(g, ((x, 89), (x, 98)), "#3B1A2E", 2.1)
+            spots(g, ((x + 3, 82), (x + 2.5, 91), (x, 99)) if i == 3 else ((x, 86), (x, 96)), "#3B1A2E", 2.1)
     tx, ty = q["bcx"] + q["brx"] - 4, q["bcy"] - 6
     tp = ((tx, ty), (tx + 14, ty - 4), (tx + 19, ty + 18), (tx + 10, ty + 34))
     for t in (0.30, 0.56, 0.80, 0.95):
         px, py = bez(*tp, t)
         I(g, Shape().disc(px, py, 2.5 if t > 0.9 else 2.0), "#3B1A2E", op=0.9)
+    cat_head(g, "gold", "sand", "cream", cy=46, round_ears=True)
+    spots(g, ((26.4, 35.4), (32, 33.6), (37.4, 36.2), (43.6, 42.6), (50, 41.8)), "#3B1A2E", 1.8)
+    cat_eyes(g, cy=46)
+    cat_face(g, INKC, "#5C2820", cy=46)
 
 
 @sym("1f40e", "horse: a brown horse in left-facing side view with a unified arched neck, fuller tufted dark mane, subtle front forehead blaze, tapered equine legs and dark-mode-safe hooves")
@@ -317,8 +385,8 @@ def _(g):
 def _(g):
     def wb_horns(g, hx, hy, hr):
         # Smoothly rooted crescent horns with warm amber tips readable on #FFFFFF
-        P(g, taper_d((hx - 2, hy - 10), (hx - 14, hy - 26), (hx - 6, hy - 38), (hx + 6, hy - 34), 8.2, 2.4), RAMP_GOLD_HORN, sh=False, bbox=(8, 14, 54, 48), gloss=True)
-        P(g, taper_d((hx + 7, hy - 10), (hx + 22, hy - 22), (hx + 28, hy - 34), (hx + 16, hy - 38), 9.0, 2.5), RAMP_GOLD_HORN, sh=True, bbox=(16, 14, 62, 48), gloss=True)
+        P(g, ribbon_d(bez_pts((hx - 3, hy - 14), (hx - 14, hy - 26), (hx - 6, hy - 38), (hx + 6, hy - 34)), 8.2, 3.2), RAMP_GOLD_HORN, sh=False, bbox=(8, 14, 54, 48), gloss=True)
+        P(g, ribbon_d(bez_pts((hx + 8, hy - 14), (hx + 22, hy - 24), (hx + 28, hy - 34), (hx + 16, hy - 38)), 9.0, 3.4), RAMP_GOLD_HORN, sh=True, bbox=(16, 14, 62, 48), gloss=True)
         ear_f("fur_dark", 10, 13)(g, hx + hr * 0.45, hy - hr * 0.2, hr)
     quad(g, "fur_dark", "rock", body=(72, 62, 35, 24), leg=30, lw=12.5, hoof="fur_dark", head=(30, 56), hr=17, snout=(-11, 8, 12, 9, "rock"), ear=wb_horns, tail=tail_tuft("fur_dark", "fur_dark"), rim=True)
 
@@ -326,12 +394,15 @@ def _(g):
 @sym("1f404", "cow: a light-mode-safe white cow in side view with brown coat patches, visible ears and horns, pink muzzle, integrated soft udder and visible white tail shaft")
 def _(g):
     def cow_ears(g, hx, hy, hr):
+        L(g, f"M {hx - 5} {hy - 14} Q {hx - 7} {hy - 22} {hx - 12} {hy - 23}", 4.4, RAMP_GOLD_HORN, sh=False)
         L(g, f"M {hx + 4} {hy - 12} Q {hx + 2} {hy - 22} {hx - 2} {hy - 24}", 5, RAMP_GOLD_HORN, sh=True)
         ear_f("brown", 10, 15)(g, hx + hr * 0.35, hy - hr * 0.25, hr)
-    # Soft pink udder tucked cleanly underneath between hind legs BEHIND near hind leg
-    P(g, ell(84, 83, 10, 7.5), "pink", sh=False, bbox=(74, 75, 94, 91), gloss=False)
+    # Smooth crest and throat fillets: the white hem outlines every bump of the default neck polygon
+    neck = Shape().fill("M 30 37 C 42 38 46 43 58 40.2 L 60 60 L 48 79 C 42 73 40 71 30 71 Z")
     q = quad(g, "white_fur", None, body=(72, 62, 35, 24), leg=30, lw=11.5, hoof="fur_dark", head=(30, 54), hr=17, snout=(-11, 8, 12, 9, "rose"),
-             ear=cow_ears, tail=tail_tuft("white_fur", "brown"), hem=True)
+             ear=cow_ears, tail=tail_tuft("white_fur", "brown"), hem=True, extra_body=neck)
+    udder = Shape().fill("M 69 86 Q 79 86.6 87.4 84 C 88 90 84 92.5 78.5 92.5 C 73 92.5 69 91 69 86 Z").fill(rr(73, 89, 3.6, 6.4, 1.8)).fill(rr(80.4, 89, 3.6, 6.4, 1.8))
+    P(g, udder, "rose", sh=False, bbox=(69, 84, 88, 96), gloss=False)
     # Flat brown coat patches clipped cleanly inside the unified torso silhouette!
     cl = q["body_d"]
     P(g, ell(62, 54, 13, 10), "brown", sh=False, clip=cl, flat=True)
@@ -362,12 +433,12 @@ def sheep_eye(g, x, y, r=4.1):
 @sym("1f40f", "ram: a cream-wool ram in side view with crisp white_fur fleece, big curled golden-sand horns, expressive dark face and depth-recessed hooved legs")
 def _(g):
     # Far-side recessed dark legs + hooves
-    for x in (61, 87):
-        P(g, rr(x - 4.0, 70, 8.0, 36.5, 3.0), _far_ramp("fur_dark"), sh=False)
+    for x, leg_ in ((61, front_leg(61, 70, 104.5, 9)), (85, hind_leg(85, 66, 104.5, 9))):
+        P(g, leg_, _far_ramp("fur_dark"), sh=False)
         P(g, rr(x - 4.0, 101.5, 8.0, 5.5, 2.2), "plum", sh=False, flat=True)
     # Near-side dark legs + hooves
-    for x in (51, 96):
-        P(g, rr(x - 4.2, 70, 8.4, 40, 3.2), "fur_dark", sh=True)
+    for x, leg_ in ((51, front_leg(51, 70, 108, 9.5)), (96, hind_leg(96, 66, 108, 9.5))):
+        P(g, leg_, "fur_dark", sh=True)
         P(g, rr(x - 4.2, 104.5, 8.4, 5.8, 2.2), "plum", sh=False, flat=True)
     P(g, circ(106, 60, 7), "white_fur", hem=True, sh=False)
     P(g, Shape().disc(56, 56, 17).disc(72, 46, 18).disc(90, 52, 17).disc(98, 68, 14).disc(78, 74, 17).disc(58, 74, 14),
@@ -384,11 +455,11 @@ def _(g):
 @sym("1f411", "ewe: a fluffy white_fur sheep in side view with a protruding purple muzzle, clearly positioned ear, crisp wool tuft and depth-recessed hooved legs")
 def _(g):
     # Far-side & near-side legs with hooves
-    for x in (61, 87):
-        P(g, rr(x - 3.8, 70, 7.6, 36.5, 3.0), _far_ramp("fur_dark"), sh=False)
+    for x, leg_ in ((61, front_leg(61, 70, 104.5, 9)), (85, hind_leg(85, 66, 104.5, 9))):
+        P(g, leg_, _far_ramp("fur_dark"), sh=False)
         P(g, rr(x - 3.8, 101.5, 7.6, 5.5, 2.2), "plum", sh=False, flat=True)
-    for x in (51, 96):
-        P(g, rr(x - 4.0, 70, 8.0, 40, 3.0), "fur_dark", sh=True)
+    for x, leg_ in ((51, front_leg(51, 70, 108, 9.5)), (96, hind_leg(96, 66, 108, 9.5))):
+        P(g, leg_, "fur_dark", sh=True)
         P(g, rr(x - 4.0, 104.5, 8.0, 5.8, 2.2), "plum", sh=False, flat=True)
     P(g, Shape().disc(56, 56, 17).disc(72, 46, 18).disc(90, 52, 17).disc(98, 68, 14).disc(78, 74, 17).disc(58, 74, 14),
       "white_fur", hem=True, sh=True, bbox=(38, 28, 112, 90), gloss=True, crown=0.6)
@@ -478,13 +549,14 @@ def _(g):
 
 @sym("1f98f", "rhinoceros: a grey rhino in side view with unified heavy shoulder/neck, bold shaded ivory-slate double horns, vertical armor folds and recessed far legs")
 def _(g):
-    q = quad(g, "fur_gray", "storm", body=(76, 62, 37, 26), leg=26, lw=15.5, hoof="rock", head=(30, 61), hr=17, snout=(-12, 8, 14, 10, "fur_gray"), eye=False,
+    q = quad(g, "fur_gray", "storm", body=(76, 62, 37, 26), leg=26, lw=15.5, hoof="rock", head=(30, 61), hr=17, snout=(-12, 8, 14, 10, "fur_gray"), eye=False, nose_c=None,
              ear=lambda g, hx, hy, hr: ear_pt(g, hx + hr * 0.5, hy - hr * 0.8, 10, 14, 10, "fur_gray", "rose"),
              tail=lambda g, x, y: L(g, f"M {x} {y + 6} Q {x + 8} {y + 14} {x + 4} {y + 26}", 4, "fur_gray", sh=False),
              legx=(50, 64, 88, 102))
     # Bold warm-ivory-to-slate primary horn + small secondary horn tucked clearly left of the eye!
     P(g, "M 8 68 C 8 56 10 46 14 38 C 17 48 21 58 23 68 Q 16 71 8 68 Z", RAMP_RHINO_HORN, sh=True, bbox=(8, 38, 24, 71), gloss=True, crown=0.6)
     P(g, "M 20 65 C 21 59 23 55 25.5 52 C 27 57 28.5 61 29 65 Z", RAMP_RHINO_HORN, sh=False, bbox=(20, 52, 30, 66), gloss=False)
+    I(g, ell(10.5, 74, 2.6, 2.0), "#26111F")
     eye_s(g, 33, 56, 3.2)
     # Subtle curved vertical shoulder & hip armor skin folds following barrel curvature (ZERO belly frown-line!)
     I(g, "M 58 40 Q 53 60 58 80 M 92 44 Q 97 62 92 80", "#4A3B61", w=2.2, op=0.4, clip=q["body_d"])
@@ -603,8 +675,8 @@ def _(g):
     # Scaled-up unified head + plump striped body
     body_d = ell(66, 78, 31, 24)
     P(g, Shape().fill(body_d).fill(circ(38, 63, 18.5)), "wood", sh=True, bbox=(19, 44, 98, 104), gloss=True, crown=0.68)
-    for dy, c, w in ((-15, "#54222D", 3.6), (-8.5, "#FFF3C9", 3.6), (-2, "#54222D", 3.6)):
-        I(g, f"M 44 {78 + dy} Q 68 {64 + dy} 94 {80 + dy}", c, w=w, clip=body_d, op=0.92)
+    for dy, x1, c, w in ((-14, 79, "#54222D", 3.6), (-7.5, 83, "#FFF3C9", 3.6), (-1, 86, "#54222D", 3.6)):
+        I(g, f"M 49 {76 + dy} Q 66 {66 + dy} {x1} {74 + dy}", c, w=w, clip=body_d, op=0.92)
     P(g, ell(27, 71, 10, 8.5), "sand", sh=False, bbox=(17, 62, 37, 80), gloss=False)
     P(g, circ(47, 48, 7.5), "wood", sh=True, bbox=(39, 40, 55, 56))
     P(g, circ(47, 48, 4.2), "sand", sh=False, flat=True)
@@ -655,14 +727,14 @@ def _(g):
 def _(g):
     # Rounded rear rump curvature on the quill dome (ZERO ruler-flat horizontal cut or sharp corner at (114,98)!)
     pts = []
-    for i in range(25):
-        a = math.radians(-172 + i * 7.6)
-        for r_, da in ((44, 0), (31, 3.8)):
+    for i in range(27):
+        a = math.radians(-160 + i * 7.6)
+        for r_, da in ((44, 0), (34, 3.8)):
             ang = a + math.radians(da)
-            pts.append((72 + r_ * 1.12 * math.cos(ang), 76 + r_ * math.sin(ang)))
+            pts.append((72 + r_ * 1.08 * math.cos(ang), 74 + r_ * math.sin(ang)))
     # Smoothly rounded bottom-rear contour from rightmost quill around under rump to face
-    pts.extend([(110, 92), (100, 99), (82, 102), (56, 101), (36, 98)])
-    P(g, Shape().fill(rpoly(pts, 2.2)), "brown", sh=True, bbox=(22, 32, 120, 103), gloss=True, crown=0.7)
+    pts = pts[1:] + [(94, 95), (56, 98), (38, 96)]
+    P(g, Shape().fill(rpoly(pts, 2.2)).fill(ell(72, 78, 39, 24.5)), "brown", sh=True, bbox=(22, 32, 120, 103), gloss=True, crown=0.7)
     P(g, "M 34 98 C 14 96 8 82 14 78 C 26 74 40 64 54 66 C 64 76 66 96 62 100 Z", "sand", bbox=(8, 64, 66, 100), gloss=True)
     I(g, Shape().disc(10, 82, 3.4), "#26111F")
     eye_s(g, 32, 80, 3.2)
@@ -705,15 +777,17 @@ def _(g):
     # Continuous long shaggy limbs curving UPWARD from the sloth torso to wrap cleanly OVER the branch!
     for s in (-1, 1):
         # Back/hind limb reaching up behind branch
-        L(g, f"M {64 + s * 16} 88 C {64 + s * 40} 82 {64 + s * 44} 46 {64 + s * 36} 24", 10.5, _far_ramp("fur_tan"), sh=False, flat=False)
+        L(g, f"M {64 + s * 16} 88 C {64 + s * 40} 82 {64 + s * 46} 46 {64 + s * 41} 24", 10.5, _far_ramp("fur_tan"), sh=False, flat=False)
         # Front arm curving UPWARD from shoulder to grip branch cleanly (ZERO drooping dog-ear arms!)
-        L(g, f"M {64 + s * 18} 60 C {64 + s * 34} 54 {64 + s * 36} 36 {64 + s * 28} 23", 11.5, "fur_tan", sh=True, flat=False)
+        L(g, f"M {64 + s * 18} 60 C {64 + s * 34} 54 {64 + s * 34} 36 {64 + s * 26} 23", 11.5, "fur_tan", sh=True, flat=False)
     # Hanging shaggy sloth torso
     P(g, "M 42 54 C 36 74 42 104 64 108 C 86 104 92 74 86 54 C 78 44 50 44 42 54 Z", "fur_tan", sh=True, bbox=(36, 44, 92, 108), gloss=True, crown=0.68)
     # Connected curved medium-taupe claws gripping PHYSICALLY OVER the top of the branch (readable on BOTH #FFFFFF and #1E1F22!)
-    for cx_ in (28, 36, 92, 100):
-        for dx in (-3.2, 0, 3.2):
-            L(g, f"M {f(cx_ + dx)} 20 Q {f(cx_ + dx)} 26 {f(cx_ + dx)} 32", 3.0, RAMP_SLOTH_CLAW, sh=False, flat=True)
+    for cx_ in (23, 38, 90, 105):
+        for dx in (-4.2, 0, 4.2):
+            x = cx_ + dx
+            bow = -0.8 if cx_ < 64 else 0.8
+            P(g, ribbon_d([(x, 21), (x + bow, 28), (x - bow, 36)], 3.2, 1.6), RAMP_SLOTH_CLAW, sh=False, flat=True)
     # Cute pale cream sloth face with brown eye patches & smile
     P(g, ell(64, 62, 23, 20), "cream", sh=True, bbox=(41, 42, 87, 82), crown=0.52)
     for s in (-1, 1):
@@ -760,11 +834,13 @@ def _(g):
     P(g, "M 98 74 C 114 60 116 32 102 28 C 108 42 104 58 92 70 Z", "white_fur", sh=False, bbox=(90, 26, 118, 76), gloss=False)
     # Unified dark skunk body (draw ear AFTER stripe so the stripe NEVER slashes across the ear!)
     q = quad(g, "fur_dark", None, body=(66, 74, 30, 17), leg=22, lw=9.0, hoof=None, head=(32, 66), hr=14, snout=(-10, 6, 9, 7, "fur_dark"),
-             nose_c=None, ear=None, tail=None, legx=(47, 56, 76, 86), paws=True, rim=True)
+             nose_c=None, eye=False, ear=None, tail=None, legx=(47, 56, 76, 86), paws=True, rim=True)
     # One continuous crisp white stripe starting at brow (24,57), running BELOW the ear along the upper flank into the tail, with dark outer back rim visible above on #FFFFFF!
-    I(g, "M 24 58 Q 42 60 58 63 Q 78 64 96 68", "#FAF9FF", w=5.2, op=0.96)
+    I(g, "M 27 55.6 Q 42 55.5 58 61.5 Q 78 63.5 96 68", "#FAF9FF", w=4.8, op=0.96)
     # Round skunk ear layered cleanly ABOVE the white stripe!
     ear_rd(g, 39, 53, 5.2, "fur_dark", "rose")
+    I(g, Shape().disc(29.5, 64.5, 4.3), "#8C7AA8", op=0.8)
+    eye_s(g, 29.5, 64.5, 3.3)
     I(g, ell(14.8, 71.3, 2.8, 2.3), "#FF6BA6")
 
 
@@ -799,13 +875,15 @@ def _(g):
     # Recessed far-side dark short legs + neat warm-ivory claws
     for x in (58, 86):
         P(g, rr(x - 5.5, 82, 11, 20, 4.5), _far_ramp("fur_dark"), sh=False)
-        for dx in (-3, 0, 3):
-            I(g, f"M {x + dx} 100.5 L {x + dx - 1} 103.5", "#E6CFA0", w=1.6)
+        P(g, ell(x - 2, 100.5, 7.5, 4), _far_ramp("fur_dark"), sh=False)
+        for dx in (-6, -2.5, 1):
+            I(g, f"M {x + dx} 101 l -0.8 2", "#E6CFA0", w=2.0)
     # Near-side short strong dark badger legs + neat claws
     for x in (48, 94):
         P(g, rr(x - 6.0, 82, 12, 23, 5.0), "fur_dark", sh=True)
-        for dx in (-3.5, 0, 3.5):
-            I(g, f"M {x + dx} 103.5 L {x + dx - 1.2} 107.0", "#F0DFB8", w=1.8)
+        P(g, ell(x - 2, 104, 8.6, 4.6), "fur_dark", sh=True)
+        for dx in (-7, -3, 1):
+            I(g, f"M {x + dx} 104.6 l -0.9 2.2", "#F0DFB8", w=2.3)
     # Short badger tail
     P(g, ell(106, 78, 8, 6), RAMP_BADGER_COAT, sh=False, bbox=(98, 72, 114, 84))
     # Unified low-slung sleek badger head + neck + grizzled grey back silhouette!

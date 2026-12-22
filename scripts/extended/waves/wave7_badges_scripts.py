@@ -5,8 +5,9 @@ import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji
 from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
-from waves.wave4_tarot_arcade import sprite, arrowhead  # noqa: F401
+from waves.wave4_tarot_arcade import sprite  # noqa: F401
 from waves.wave5_pictographs import tablet
+from waves.wave2_board_astro import badge_line
 from objlib import *  # noqa: F401,F403
 from reg import sym
 import symlib
@@ -41,34 +42,29 @@ for _cp, _r, _k in T.CJK:
     sym(f"{_cp:x}", f"{N(_cp)}: a {'glossy ' + _r + ' ball' if _k == 'circle' else 'glossy ' + _r + ' rounded square' if _k == 'square' else 'honey tortoise-shell tile with brackets'} carrying the character {T.cjk_char(_cp)}")(_cj)
 
 # ------------------------------------------------------------------------------ 3. more arcade sprites
-RIFLE = [".....##.....", ".....##.....", ".....##.....", ".....##.....", ".....##.....", ".....##.....", "....####....", "....####....", "....oooo....", "...oooooo...", "...oooooo...", "...oo..oo..."]
-for _k, (_n, _r) in enumerate((("left", 3), ("up", 0), ("right", 1), ("down", 2))):
-    sym(f"{0x1CC65 + _k:x}", f"{_n}-pointing rifle: a chunky pixel-art rifle in satin steel and wood blocks")(
-        lambda g, r=_r: sprite(g, RIFLE, {"#": "steel", "o": "wood"}, r))
+# Side profile pointing right, as in the code chart: front sight, barrel, trigger, stock dropping at the butt.
+RIFLE = ["..........#.", "...#########", "ooo####oooo.", "oooo.##.....", "oooo..#.....", "oo.........."]
+for _k, (_n, _r, _f) in enumerate((("left", 0, True), ("up", 3, False), ("right", 0, False), ("down", 1, False))):
+    sym(f"{0x1CC65 + _k:x}", f"{_n}-pointing rifle: a chunky pixel-art rifle in side profile, in satin steel and wood blocks")(
+        lambda g, r=_r, fl=_f: sprite(g, RIFLE, {"#": "steel", "o": "wood"}, r, fl))
 
 
 def rays(g, inward):
     s = Shape()
     for i in range(8):
-        a = math.radians(i * 45)
-        r0, r1 = (30, 54) if not inward else (22, 50)
-        s = s + ln(64 + r0 * math.cos(a), 64 + r0 * math.sin(a), 64 + r1 * math.cos(a), 64 + r1 * math.sin(a), 9)
+        a = i * 45
+        r0, r1, w0, w1 = (18, 54, 3, 13) if inward else (22, 56, 13, 3)
+        s = s + Shape().fill(rpoly([(64 + r0, 64 - w0 / 2), (64 + r1, 64 - w1 / 2), (64 + r1, 64 + w1 / 2), (64 + r0, 64 + w0 / 2)], 1.4)).tf(R(a, 64, 64))
     Z(g, s, "orange", bbox=(8, 8, 120, 120))
-    if inward:
-        for i in range(8):
-            a = math.radians(i * 45)
-            Z(g, arrowhead(64 + 36 * math.cos(a), 64 + 36 * math.sin(a), -math.cos(a), -math.sin(a), 16, 10), "yellow", bbox=(8, 8, 120, 120))
-    else:
-        P(g, circ(64, 64, 10), "yellow", sh=False, bbox=(54, 54, 74, 74), gloss=True)
 
 
-sym("1cc69", "eight rays inward: eight orange rays converging on the centre, each ending in a yellow arrowhead")(lambda g: rays(g, True))
-sym("1cc6a", "eight rays outward: eight orange rays radiating from a yellow centre dot")(lambda g: rays(g, False))
+sym("1cc69", "eight rays inward: eight orange rays narrowing towards an open centre")(lambda g: rays(g, True))
+sym("1cc6a", "eight rays outward: eight orange rays narrowing outwards from an open centre")(lambda g: rays(g, False))
 
 # ------------------------------------------------------------------------------ 4. geomantic figures & asteroid symbols (Unicode 17.0)
 for _i, (_nm, _pat) in enumerate(T.GEO.items()):
     def _geo(g, pat=_pat):
-        P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
+        tablet(g, "plum")
         for row, c in enumerate(pat):
             y = 30 + row * 23
             for x in ((64,) if c == "1" else (44, 84)):
@@ -191,17 +187,15 @@ for _i, _fn in enumerate(ASTER_FN):
 # ------------------------------------------------------------------------------ 5-8 + Linear B: font-based glyphs
 for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
     def _fg(g, cp=_cp, r=_r, st=_st, sz=_sz, gr=_gr):
-        if st == "tab":
-            tablet(g)
-        elif st == "term":
+        if st == "term":
             tablet(g, "plum")
         elif st == "disc":
             P(g, circ(64, 64, 56), "terra", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             Z(g, Shape().ring(64, 64, 48, 2.6), "plum", bbox=(14, 14, 114, 114), op=0.35)
             P(g, text_shape(chr(cp), 64, 64, sz, "box", gr), "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
             return
-        Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114))
-    sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st in ("tab", "term") else ""))(_fg)
+        Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare")
+    sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st == "term" else ""))(_fg)
 
 # ------------------------------------------------------------------------------ Mayan numerals U+1D2E0-1D2F3
 for _n in range(20):
@@ -227,12 +221,12 @@ for _n in range(20):
     sym(f"{0x1D2E0 + _n:x}", f"mayan numeral {_n}: " + ("a brick-red shell glyph" if _n == 0 else f"{_n // 5} bar(s) and {_n % 5} dot(s)") + " on a sand stone tablet")(_my)
 
 # ------------------------------------------------------------------------------ circled & negative circled numbers
+# blue like 11-50 (246A-2473, 3251-325F, 32B1-32BF)
 for _k, _cp in enumerate(T.CIRCLED_NUM):
     def _cn(g, k=_k):
-        P(g, circ(64, 64, 54), "pearl", hem=True, sh=True, bbox=(10, 10, 118, 118), gloss=False)
-        Z(g, Shape().ring(64, 64, 45, 7), "plum", bbox=(14, 14, 114, 114))
-        P(g, text_shape(str(k), 64, 64, 44 if k < 10 else 36, "cap", 2.4), "plum", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
-    sym(f"{_cp:x}", f"{N(_cp)}: a pearl disc with a plum ring around the numeral {_k}")(_cn)
+        ball(g, 64, 64, 56, "blue", sh=False, crown=0.6)
+        P(g, badge_line(str(k)), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
+    sym(f"{_cp:x}", f"{N(_cp)}: a glossy blue ball with the pearl numeral {_k}")(_cn)
 for _k, _cp in enumerate(T.NEG_NUM):
     def _nn(g, k=_k):
         ball(g, 64, 64, 56, "navy", sh=False, crown=0.6)

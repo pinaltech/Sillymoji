@@ -113,7 +113,7 @@ def _(g):
     P(g, ell(85, 44, 21, 5), "slate", sh=False, flat=True)
     for i, x in enumerate((69, 77, 85, 93, 101)):
         L(g, f"M {x} 49 V {82 + (i % 3) * 8}", 3.6, "glass", sh=False, flat=True)
-    for x, y in ((72, 105), (84, 114), (96, 102), (90, 116)):
+    for x, y in ((69, 97), (77, 105), (85, 113), (93, 97), (101, 105)):
         P(g, drop_d(x, y, 3.6), "glass", sh=False)
 
 
@@ -171,13 +171,14 @@ def _(g):
     HL(g, "M 44 40 V 104", 4, 0.5)
 
 
-@sym("1f9f7", "safety pin: a steel safety pin with a coil spring at the left, a straight pin and a hooked clasp end at the right, tilted diagonally")
+@sym("1f9f7", "safety pin: a steel safety pin with a round coil at one end, a separate pin arm above the back arm and a wide clasp cap at the other, tilted diagonally")
 def _(g):
-    g.xf = R(-30, 64, 64)
-    L(g, "M 36 44 H 106 Q 120 44 120 56 Q 120 66 108 66 H 36", 6, "steel", sh=True, flat=False)
-    L(g, "M 36 66 C 12 66 12 44 36 44", 6, "steel", sh=False, flat=False)
-    L(g, "M 26 60 H 102", 5, "steel", sh=False)
-    P(g, rr(96, 50, 14, 18, 4), "steel", sh=False, gloss=False)
+    g.xf = R(-38, 64, 64)
+    L(g, "M 22 76 H 104", 6.5, "steel", hem=True, sh=True, bbox=(8, 48, 120, 80))
+    L(g, "M 22 52 C 46 46 76 50 104 56", 5, "steel", hem=True, sh=True, bbox=(8, 46, 120, 80))
+    L(g, circle_d(20, 64, 12), 6.5, "steel", hem=True, sh=True, bbox=(4, 48, 36, 80))
+    P(g, "M 96 46 H 108 C 119 46 123 54 123 65 C 123 76 119 84 108 84 H 96 Q 92 84 92 80 V 50 Q 92 46 96 46 Z", "steel", hem=True, sh=True, bbox=(92, 46, 123, 84), gloss=True)
+    I(g, "M 100 53 V 77", "#5C678F", w=2.4, op=0.5)
     g.xf = None
 
 

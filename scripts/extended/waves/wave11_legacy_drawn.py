@@ -41,9 +41,9 @@ def adw(g, cp):
     if bb[0] - fx0 < edge or fx1 - bb[2] < edge or bb[1] - fy0 < edge or fy1 - bb[3] < edge:
         sx, sy = CW / (fx1 - fx0), CW / (fy1 - fy0)
         tf = mm(TR(CELL[0], CELL[1]), mm(S(sx, sy), TR(-fx0, -fy0)))
-        Z(g, Shape()._add("fill", f'd="{d}"', bb, 0.8 / min(sx, sy), tf), "lime", bbox=CELL)
+        Z(g, Shape()._add("fill", f'd="{d}"', bb, 0.8 / min(sx, sy), tf), "lime", bbox=CELL, gloss=False)
     else:
-        Z(g, text_shape(chr(cp), 64, 64, 78, "box", 1.0), "lime", bbox=CELL)
+        Z(g, text_shape(chr(cp), 64, 64, 78, "box", 1.0), "lime", bbox=CELL, gloss=False)
 
 
 for _cp in T.ADW:
@@ -51,25 +51,28 @@ for _cp in T.ADW:
         sym(f"{_cp:x}", f"{T.name(_cp)}: lime terminal graphics on a plum terminal tablet")(lambda g, cp=_cp: adw(g, cp))
 
 # ------------------------------------------------------------------------------ musical combining marks & controls
+MARK_WEIGHT = {0x1D166: 3.5, 0x1D1AD: 2, 0x1D18A: 3, 0x1D18B: 3, 0x1D1AB: 2, 0x1D16E: 2, 0x1D16F: 2, 0x1D170: 1.2}  # strokes under 1px at 16px
 for _cp in T.MARKS:
     if _cp in T.CONTROLS or chr(_cp) not in symlib.GLYPHS:
         continue
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple music mark")(
-        lambda g, cp=_cp: Z(g, text_shape(chr(cp), 64, 64, 84, "box", 2.0), "purple", bbox=(14, 14, 114, 114)))
+        lambda g, cp=_cp: Z(g, Shape().fill(rr(56, 22, 8, 84, 1.5)) if cp == 0x1D165 else text_shape(chr(cp), 64, 64, 84, "box", 2.0 + MARK_WEIGHT.get(cp, 0)), "purple", bbox=(14, 14, 114, 114), gloss=cp in (0x1D16D, 0x1D17C)))
 
 
 def music_control(g, kind, begin):
     tablet(g)
+    dx = 5 if begin else -5  # keeps the sign clear of the bracket
     if kind == "beam":
-        sh = Shape().fill("M 40 40 L 92 30 L 92 42 L 40 52 Z") + ln(43, 46, 43, 88, 4) + ln(89, 36, 89, 80, 4)
-        sh = sh + Shape().fill(ell(36, 90, 8, 6)) + Shape().fill(ell(82, 82, 8, 6))
+        sh = pol([(44, 38), (90, 28), (90, 41), (44, 51)], 1.5) + pol([(44, 42), (49, 42), (49, 90), (44, 90)], 1) + pol([(85, 32), (90, 32), (90, 81), (85, 81)], 1)
+        for x, y in ((39.5, 90), (80.5, 81)):
+            sh = sh + Shape().fill(ell(x, y, 10, 7.5)).tf(R(-20, x, y))
     elif kind == "tie":
-        sh = strk("M 36 70 Q 64 50 92 70", 6)
+        sh = strk("M 38 72 Q 64 50 90 72", 7)
     elif kind == "slur":
-        sh = strk("M 30 78 C 44 40 84 40 98 78", 6)
+        sh = strk("M 34 80 C 44 40 84 40 94 80", 7)
     else:
-        sh = strk("M 26 84 C 40 34 88 34 102 84", 5) + ln(26, 84, 26, 94, 5) + ln(102, 84, 102, 94, 5)
-    Z(g, sh, "purple", bbox=(20, 24, 108, 100))
+        sh = strk("M 33 94 V 84 C 37 36 91 36 95 84 V 94", 6)
+    Z(g, sh.tf(TR(dx, 0)), "purple", bbox=(24, 24, 104, 100), gloss=False)
     x = 22 if begin else 106
     d = 8 if begin else -8
     Z(g, strk(f"M {x + d} 24 L {x} 24 L {x} 104 L {x + d} 104", 5), "blue", bbox=(14, 18, 114, 110))
@@ -94,7 +97,7 @@ def pix_cell(g, rows, x0=0, y0=0, n=8, gap=0.6):
         for k in range(n):
             if rows[y0 + r][x0 + k] == "#":
                 s = s.fill(rr_d(CELL[0] + k * c + gap, CELL[1] + r * c + gap, c - 2 * gap, c - 2 * gap, 1.2))
-    Z(g, s, "lime", bbox=CELL)
+    Z(g, s, "lime", bbox=CELL, gloss=False)
 
 
 KING = mirror([".......#", ".....###", ".......#", "....####", "...#####", "...#####", "....####", ".....###", ".....###", "....####",
@@ -153,14 +156,14 @@ sym("1cc47", "speckle fill frame-2: the lime speckle shifted by two pixels on a 
 @sym("1fbcb", "white cross mark: a thick lime outlined saltire on a plum terminal tablet")
 def _(g):
     term(g)
-    Z(g, ln(34, 34, 94, 94, 22) + ln(94, 34, 34, 94, 22), "lime", bbox=CELL)
+    Z(g, ln(34, 34, 94, 94, 22) + ln(94, 34, 34, 94, 22), "lime", bbox=CELL, gloss=False)
     P(g, ln(34, 34, 94, 94, 9) + ln(94, 34, 34, 94, 9), "plum", sh=False, bbox=CELL, flat=True)
 
 
 @sym("1fbcd", "black small up-pointing chevron: a small solid lime chevron on a plum terminal tablet")
 def _(g):
     term(g)
-    Z(g, pol([(64, 46), (88, 74), (76, 82), (64, 66), (52, 82), (40, 74)], 2), "lime", bbox=CELL)
+    Z(g, pol([(64, 46), (88, 74), (76, 82), (64, 66), (52, 82), (40, 74)], 2), "lime", bbox=CELL, gloss=False)
 
 
 @sym("332c", "square paatu: the katakana word paatu in pearl on a glossy navy rounded square")
@@ -234,40 +237,40 @@ PURPLE_BOX = (14, 10, 114, 118)
 
 def flat_shape(cx, cy, s=1.0, rev=False):
     k = -1 if rev else 1
-    stem = ln(cx - k * 10 * s, cy - 44 * s, cx - k * 10 * s, cy + 22 * s, 6 * s)
+    stem = ln(cx - k * 10 * s, cy - 44 * s, cx - k * 10 * s, cy + 22 * s, 8 * s)
     bowl = strk(f"M {cx - k * 10 * s} {cy + 2 * s} C {cx + k * 6 * s} {cy - 14 * s} {cx + k * 22 * s} {cy - 2 * s} {cx + k * 8 * s} {cy + 10 * s} "
-                f"L {cx - k * 10 * s} {cy + 22 * s}", 6 * s)
+                f"L {cx - k * 10 * s} {cy + 22 * s}", 7.5 * s)
     return stem + bowl
 
 
 def sharp_shape(cx, cy, stems, s=1.0):
     sh = Shape()
-    w = 12 * (stems - 1) + 22
+    w = 16 * (stems - 1) + 26
     for i in range(stems):
-        x = cx - 6 * (stems - 1) + 12 * i
-        sh = sh + ln(x, cy - 40 * s, x, cy + 40 * s, 5 * s)
-    for dy in (-12, 12):
-        sh = sh + ln(cx - w / 2, cy + dy * s + 5, cx + w / 2, cy + dy * s - 5, 8 * s)
+        x = cx - 8 * (stems - 1) + 16 * i
+        sh = sh + ln(x, cy - 40 * s, x, cy + 40 * s, 7.5 * s)
+    for dy in (-14, 14):
+        sh = sh + ln(cx - w / 2, cy + dy * s + 5, cx + w / 2, cy + dy * s - 5, 9 * s)
     return sh
 
 
 def arrow_mark(x, y, up):
     d = -1 if up else 1
-    return ln(x, y - d * 2, x, y + d * 18, 5) + pol([(x - 9, y + d * 14), (x + 9, y + d * 14), (x, y + d * 28)], 1.5)
+    return ln(x, y - d * 2, x, y + d * 18, 7) + pol([(x - 10, y + d * 14), (x + 10, y + d * 14), (x, y + d * 28)], 1.5)
 
 
 def accidental(g, kind, arrow=None):
     if kind == "half sharp":
-        sh, x_ar = sharp_shape(56, 60, 1), 80
+        sh, x_ar = sharp_shape(56, 60, 1), 84
     elif kind == "one and a half sharp":
-        sh, x_ar = sharp_shape(56, 60, 3), 90
+        sh, x_ar = sharp_shape(50, 60, 3), 100
     elif kind == "reversed flat":
-        sh, x_ar = flat_shape(60, 70, 1.0, rev=True), 86
+        sh, x_ar = flat_shape(60, 70, 1.0, rev=True), 92
     else:
-        sh, x_ar = flat_shape(44, 70, 0.9, rev=True) + flat_shape(78, 70, 0.9), 104
+        sh, x_ar = flat_shape(35, 70, 0.9, rev=True) + flat_shape(93, 70, 0.9), 104
     if arrow:
         sh = sh + arrow_mark(x_ar if kind != "reversed flat and flat" else 64, 34 if arrow == "up" else 92, arrow == "up")
-    Z(g, sh, "purple", bbox=PURPLE_BOX)
+    Z(g, sh, "purple", bbox=PURPLE_BOX, gloss=False)
 
 
 for _cp, _k, _a in ((0x1D1EB, "half sharp", None), (0x1D1EC, "one and a half sharp", None), (0x1D1ED, "reversed flat", None),
@@ -279,17 +282,17 @@ for _cp, _k, _a in ((0x1D1EB, "half sharp", None), (0x1D1EC, "one and a half sha
 for _cp, _dg, _low in ((0x1D1F7, "2", False), (0x1D1F8, "4", False), (0x1D1F9, "5", False), (0x1D1FA, "6", False), (0x1D1FB, "7", False),
                        (0x1D1FC, "9", False), (0x1D1FD, "5", True), (0x1D1FE, "7", True)):
     def _fb(g, dg=_dg, low=_low):
-        Z(g, text_shape(dg, 64, 64, 64, "cap", 2.4), "purple", bbox=PURPLE_BOX)
-        y = 84 if low else 64
-        Z(g, ln(36, y + 12, 92, y - 12, 7), "blue", bbox=PURPLE_BOX)
+        Z(g, text_shape(dg, 64, 64, 94, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
+        y = 92 if low else 64
+        Z(g, ln(22, y + 17, 106, y - 17, 10), "blue", bbox=PURPLE_BOX, gloss=False)
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple figured-bass digit {_dg} crossed by a blue {'low ' if _low else ''}stroke")(_fb)
 
 
 @sym("1d1ff", "musical symbol longa rest: a tall satin purple block spanning two spaces of a thin blue staff")
 def _(g):
-    Z(g, Shape().fill(rr(54, 40, 20, 48, 2)), "purple", bbox=PURPLE_BOX)
-    for y in (28, 40, 64, 88, 100):
-        Z(g, ln(22, y, 106, y, 2.6), "blue", bbox=PURPLE_BOX, op=0.6)
+    for y in (12, 36, 60, 84, 108):
+        Z(g, ln(14, y, 114, y, 8), "blue", bbox=PURPLE_BOX, gloss=False)
+    Z(g, Shape().fill(rr(48, 36, 32, 48, 2)), "purple", bbox=PURPLE_BOX, gloss=False)
 
 
 sym("1d127", "musical symbol combining stress: a satin purple downward wedge accent")(
@@ -326,6 +329,7 @@ sym("1f77a", "parthenope form two: a satin blue fish below a gold five-point sta
                Z(g, Shape().fill("M 24 80 C 40 60 70 60 86 80 C 70 100 40 100 24 80 Z") + pol([(84, 80), (106, 66), (106, 94)], 2), "blue", bbox=ASTRO)))
 
 GEO = (12, 12, 116, 116)
+RAMPS["halfdisc"] = dict(highlight="#F4F5FD", core="#D5DBF2", falloff="#A7B2DB", deep="#7E8BC4", bounce="#9CA8FF")  # pearl fades into #FFFFFF at 16px
 
 
 def ring_bar(g):
@@ -343,9 +347,9 @@ sym("1f7f2", "double circle with double horizontal line: two satin orange rings 
 sym("1f7f3", "circled bottom right oblique half black circle: a satin orange ring around a disc whose lower right half is filled")(
     lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 26, 5) + Shape().fill(arc(64, 64, 26, -45, 135) + " Z"), "orange", bbox=GEO))
 sym("1f7f4", "left half white circle: a satin orange ring whose left half is filled pearl")(
-    lambda g: (P(g, arc(64, 64, 46, 90, 270) + " Z", "pearl", sh=False, hem=True, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
+    lambda g: (P(g, arc(64, 64, 46, 90, 270) + " Z", "halfdisc", sh=False, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
 sym("1f7f5", "right half white circle: a satin orange ring whose right half is filled pearl")(
-    lambda g: (P(g, arc(64, 64, 46, -90, 90) + " Z", "pearl", sh=False, hem=True, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
+    lambda g: (P(g, arc(64, 64, 46, -90, 90) + " Z", "halfdisc", sh=False, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
 _CUBE_F = [(30, 50), (78, 50), (78, 98), (30, 98)]
 _CUBE_B = [(50, 30), (98, 30), (98, 78), (50, 78)]
 

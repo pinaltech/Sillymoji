@@ -56,26 +56,27 @@ def _(g):
 
 @sym("1f503", "blue badge with two white arrows chasing clockwise around a circle, heads pointing down on the right and up on the left")
 def _(g):
-    sh = circ_arrow(64, 64, 30, 30, -70, 50) + circ_arrow(64, 64, 30, 30, 110, 230)
+    sh = turn_arrow(64, 64, 30, -80, 25) + turn_arrow(64, 64, 30, 100, 205)
     arrow_tile(g, sh)
 
 
 @sym("1f504", "blue badge with two white arrows chasing counterclockwise around a circle, heads pointing left on top and right below")
 def _(g):
-    sh = circ_arrow(64, 64, 30, 30, 340, 220) + circ_arrow(64, 64, 30, 30, 160, 40)
+    sh = turn_arrow(64, 64, 30, 350, 245) + turn_arrow(64, 64, 30, 170, 65)
     arrow_tile(g, sh)
 
 
 # dark navigation buttons -------------------------------------------------------------
-def nav(g, word, arrow=None, wsize=22):
-    tile(g, "slate")
-    sh = Shape().glyphs(word, 64, 47.5 if arrow else 64, wsize, grow=2.4)
+def nav(g, text, arrow, wsize=22):
+    slate_tile(g)
+    four = len(text) > 3
+    sh = word(text, 64, 46, wsize, maxw=81 if four else 80, gap=3.0 if four else 4.0, grow=1.6, tall=1.45 if four else 1.2)
     if arrow == "left":
-        sh = sh + at(harrow(56, 14, 18, 8, r=7), 64, 80.5, 180)
+        sh = sh + at(harrow(56, 14, 18, 8, r=7), 64, 84, 180)
     elif arrow == "right":
-        sh = sh + at(harrow(56, 14, 18, 8, r=7), 64, 80.5, 0)
+        sh = sh + at(harrow(56, 14, 18, 8, r=7), 64, 84, 0)
     elif arrow == "both":
-        sh = sh + at(harrow(60, 14, 18, 8, both=True, r=7), 64, 80.5, 0)
+        sh = sh + at(harrow(60, 14, 18, 8, both=True, r=7), 64, 84, 0)
     elif arrow == "up":
         sh = sh + at(harrow(40, 14, 18, 8, r=7), 64, 83, -90)
     pict(g, "pict", sh, "slate", op=0.5)
@@ -83,7 +84,7 @@ def nav(g, word, arrow=None, wsize=22):
 
 @sym("1f519", "dark plum badge with the white word BACK above a left-pointing arrow")
 def _(g):
-    nav(g, "BACK", "left", 21)
+    nav(g, "BACK", "left", 24)
 
 
 @sym("1f51a", "dark plum badge with the white word END above a right-pointing arrow")
@@ -98,11 +99,11 @@ def _(g):
 
 @sym("1f51c", "dark plum badge with the white word SOON above a right-pointing arrow")
 def _(g):
-    nav(g, "SOON", "right", 20.5)
+    nav(g, "SOON", "right", 24)
 
 
 @sym("1f51d", "dark plum badge with an up arrow above the white word TOP")
 def _(g):
-    tile(g, "slate")
-    sh = Shape().glyphs("TOP", 64, 83, 24, grow=2.4) + at(harrow(32, 14, 18, 8, r=7), 64, 48, -90)
+    slate_tile(g)
+    sh = word("TOP", 64, 84, 24, gap=3.6, grow=1.8, tall=1.2) + at(harrow(32, 14, 18, 8, r=7), 64, 44, -90)
     pict(g, "pict", sh, "slate", op=0.5)

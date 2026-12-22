@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 from kit_lane_B import *
 import hands as H
 import bodyparts_lane_B as B
+import troll_lane_B as T
 
 LANE = os.path.join(HERE, "lane_B.txt")
 
@@ -154,6 +155,10 @@ def build_hand_or_body(stem, name):
         if len(tt) == 1:
             tt = (tt[0], tt[0])
         return H.build_pose(stem, title, H.pose_handshake(), tt, make_desc(stem, name, tt, "two hands clasped in a handshake from blue and purple cuffs"))
+    if base == "1f9cc":
+        return H.build_pose(stem, title, T.pose_troll(), T.TONES,
+                            "Lineless Sillymoji troll emoji: a stout green troll with shaggy plum hair, big pointed ears, a round nose, ivory underbite "
+                            "tusks, long arms, a ragged brown leather tunic and a wooden club, lit from the upper left with a teal bounce.")
     if base in BODY_SKIN:
         fn, what = BODY_SKIN[base]
         tt = tuple(tones) if tones else ("",)
@@ -183,7 +188,7 @@ def in_group(sub, group):
 
 
 def builder_for(stem, name, sub):
-    if sub.startswith("hand-") or sub in ("hands", "body-parts"):
+    if sub.startswith("hand-") or sub in ("hands", "body-parts") or stem == "1f9cc":
         return build_hand_or_body(stem, name)
     try:
         import sports_lane_B as PL

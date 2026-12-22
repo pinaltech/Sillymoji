@@ -46,7 +46,7 @@ def _(g):
 def _(g):
     P(g, fork_d(36, 6, 122, 30), "cutlery", hem="#7E88B5", sh=True, bbox=(20, 6, 52, 122), gloss=True, crown=0.9)
     P(g, knife_d(92, 6, 122, 26), "cutlery", hem="#7E88B5", sh=True, bbox=(76, 4, 110, 124), gloss=True, crown=0.9)
-    I(g, "M 28 20 L 28 36", "#FFFFFF", w=2.6, op=0.9)
+    I(g, "M 23.2 12 L 23.2 38", "#FFFFFF", w=1.6, op=0.9)
     I(g, "M 82 24 C 80 40 82 52 84 60", "#FFFFFF", w=3, op=0.9)
     # cutting-edge bevel along the curved blade + bolster line where blade meets handle
     kd = knife_d(92, 6, 122, 26)
@@ -84,7 +84,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1fad9", "jar: a clear glass preserving jar with a silver screw lid with a gingham cloth cover and string, filled with glossy red jam and whole berries, a cream label with a red berry and a bright highlight")
+@sym("1fad9", "jar: a clear glass preserving jar with a gingham cloth cover gathered over the lid with string, filled with glossy red jam and whole berries, a cream label with a red berry and a bright highlight")
 def _(g):
     jar = "M 32 40 L 96 40 C 100 46 104 52 104 62 L 104 104 C 104 114 98 120 88 120 L 40 120 C 30 120 24 114 24 104 L 24 62 C 24 52 28 46 32 40 Z"
     # jam fills only up to y=58: clear glass headspace above shows the jar is glass
@@ -98,16 +98,17 @@ def _(g):
     leaf2(g, 64, 80, 72, 74, 3.2, "leaf", sh=False, vein=False)
     glass(g, jar, 0.22, bbox=(24, 40, 104, 120))
     I(g, jar, "#7A90D8", w=2.2, op=0.7)
-    P(g, rr(26, 22, 76, 20, 6), "tin", sh=True, bbox=(26, 22, 102, 42), gloss=True, crown=0.9)
-    cloth = "M 22 30 C 36 22 92 22 106 30 L 100 44 C 80 38 48 38 28 44 Z"
-    P(g, cloth, "redware", sh=True, bbox=(22, 22, 106, 44), gloss=False, crown=0.6)
+    # the cloth covers the whole lid, is gathered by the string and flares into a ruffled skirt below it
+    cloth = ("M 28 35 C 27 20 44 15 64 15 C 84 15 101 20 100 35 L 109 47 Q 102 53 94 48 Q 87 54 79 49 Q 72 55 64 49 "
+             "Q 56 55 49 49 Q 41 54 34 48 Q 26 53 19 47 Z")
+    P(g, cloth, "redware", sh=True, bbox=(19, 15, 109, 53), gloss=False, crown=0.6)
     gh = Shape()
     for x in range(26, 106, 10):
-        gh = gh + Shape().stroke(f"M {x} 22 L {x - 2} 46", 4)
-    for y in (29, 37):
+        gh = gh + Shape().stroke(f"M {f(64 + (x - 64) * 0.8)} 14 L {f(64 + (x - 64) * 0.92)} 35 L {f(64 + (x - 64) * 1.12)} 56", 4)
+    for y in (22, 30, 44):
         gh = gh + Shape().stroke(f"M 20 {y} L 108 {y}", 3.4)
     I(g, gh, "#FFE6E0", op=0.5, clip=cloth)
-    L(g, "M 30 42 Q 64 50 98 42", 2.6, "wood", sh=False, flat=True)
+    L(g, "M 29 36 Q 64 42 99 36", 2.6, "wood", sh=False, flat=True)
     I(g, "M 32 52 C 30 70 30 92 36 108", "#FFFFFF", w=3.4, op=0.85)
 
 

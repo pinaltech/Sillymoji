@@ -33,13 +33,13 @@
     <clipPath id="s1f9dd-1f3fb-200d-2642-clip-torso-a1">
       <path d="M 17.71 108.18 L 17.71 103.97 C 17.71 96.82 36.23 80.13 64 80.13 C 91.77 80.13 110.29 96.82 110.29 103.97 L 110.29 108.18 Q 110.29 118 100.47 118 L 27.53 118 Q 17.71 118 17.71 108.18 Z" />
     </clipPath>
-    <radialGradient id="s1f9dd-1f3fb-200d-2642-btn30-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="92.33" r="4" fx="62.65" fy="90.99">
+    <radialGradient id="s1f9dd-1f3fb-200d-2642-btn0-30-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="92.33" r="4" fx="62.65" fy="90.99">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f9dd-1f3fb-200d-2642-btn36-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="100.75" r="4" fx="62.65" fy="99.4">
+    <radialGradient id="s1f9dd-1f3fb-200d-2642-btn0-36-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="100.75" r="4" fx="62.65" fy="99.4">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
@@ -117,8 +117,8 @@
     <path d="M 59.79 78.73 L 48.57 79.57 L 54.74 91.91 L 63.72 84.9 Z" fill="url(#s1f9dd-1f3fb-200d-2642-col-1-a1)" />
     <path d="M 68.21 78.73 L 79.43 79.57 L 73.26 91.91 L 64.28 84.9 Z" fill="url(#s1f9dd-1f3fb-200d-2642-col1-a1)" />
     <g clip-path="url(#s1f9dd-1f3fb-200d-2642-clip-torso-a1)"><path d="M 13.51 123.61 L 13.51 106.78 C 44.36 112.39 83.64 112.39 114.49 106.78 L 114.49 123.61 Z" fill="url(#s1f9dd-1f3fb-200d-2642-etrim-a1)" /></g>
-    <ellipse cx="64" cy="92.75" rx="2.1" ry="2.1" fill="url(#s1f9dd-1f3fb-200d-2642-btn30-a1)" />
-    <ellipse cx="64" cy="101.17" rx="2.1" ry="2.1" fill="url(#s1f9dd-1f3fb-200d-2642-btn36-a1)" />
+    <ellipse cx="64" cy="92.75" rx="2.1" ry="2.1" fill="url(#s1f9dd-1f3fb-200d-2642-btn0-30-a1)" />
+    <ellipse cx="64" cy="101.17" rx="2.1" ry="2.1" fill="url(#s1f9dd-1f3fb-200d-2642-btn0-36-a1)" />
     <ellipse cx="39.74" cy="53.48" rx="4.91" ry="6.31" fill="url(#s1f9dd-1f3fb-200d-2642-ear-1f3fb)" />
     <ellipse cx="88.26" cy="53.48" rx="4.91" ry="6.31" fill="url(#s1f9dd-1f3fb-200d-2642-ear-1f3fb)" />
     <path d="M 42.12 46.47 C 34.55 43.66 28.94 38.05 24.73 32.44 C 24.73 43.66 28.94 56.29 40.16 61.9 Z" fill="url(#s1f9dd-1f3fb-200d-2642-ear-1f3fb)" />

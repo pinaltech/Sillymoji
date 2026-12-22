@@ -3,14 +3,13 @@
   <desc id="desc-1d18a">Sillymoji musical symbol combining double tongue: musical symbol combining double tongue: a satin purple music mark</desc>
 
   <defs>
-    <mask id="s1d18a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 59 69 39Q96 67 132.5 90Q169 113 211 127Q253 141 294 141Q335 141 376.5 127.5Q418 114 455 90.5Q492 67 519 39L538 58Q485 109 425.5 138.5Q366 168 294 168Q222 168 162.5 139Q103 110 50 59ZM229 20Q240 20 247 27Q254 34 254 45Q254 69 229 69Q219 69 212 62Q205 55 205 44.5Q205 34 212 27Q219 20 229 20ZM358 20Q369 20 376 27Q383 34 383 45Q383 69 358 69Q348 69 341 62Q334 55 334 44.5Q334 34 341 27Q348 20 358 20Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.62" stroke-linejoin="round" transform="matrix(0.17 0 0 0.17 13.39 47.82)" /></mask>
+    <mask id="s1d18a-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 59 69 39Q96 67 132.5 90Q169 113 211 127Q253 141 294 141Q335 141 376.5 127.5Q418 114 455 90.5Q492 67 519 39L538 58Q485 109 425.5 138.5Q366 168 294 168Q222 168 162.5 139Q103 110 50 59ZM229 20Q240 20 247 27Q254 34 254 45Q254 69 229 69Q219 69 212 62Q205 55 205 44.5Q205 34 212 27Q219 20 229 20ZM358 20Q369 20 376 27Q383 34 383 45Q383 69 358 69Q348 69 341 62Q334 55 334 44.5Q334 34 341 27Q348 20 358 20Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="29.05" stroke-linejoin="round" transform="matrix(0.17 0 0 0.17 13.39 47.82)" /></mask>
     <radialGradient id="s1d18a-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d18a-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1d18a-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d18a-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d18a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d18a-blur-11)" /></g>
+    <g mask="url(#s1d18a-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d18a-p0-crown)" /></g>
   </g>
 </svg>

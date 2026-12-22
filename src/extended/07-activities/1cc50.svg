@@ -9,9 +9,9 @@
     <radialGradient id="s1cc50-p0-crown" gradientUnits="userSpaceOnUse" cx="46.67" cy="40.5" r="25.66"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
     <filter id="s1cc50-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s1cc50-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 37.4 48 C 37.4 47.1 38.1 46.4 39 46.4 L 44 46.4 C 44.9 46.4 45.6 47.1 45.6 48 L 45.6 53 C 45.6 53.9 44.9 54.6 44 54.6 L 39 54.6 C 38.1 54.6 37.4 53.9 37.4 53 Z" fill="#FFFFFF" /><path d="M 64.4 48 C 64.4 47.1 65.1 46.4 66 46.4 L 71 46.4 C 71.9 46.4 72.6 47.1 72.6 48 L 72.6 53 C 72.6 53.9 71.9 54.6 71 54.6 L 66 54.6 C 65.1 54.6 64.4 53.9 64.4 53 Z" fill="#FFFFFF" /></mask>
-    <linearGradient id="s1cc50-p1-base" gradientUnits="userSpaceOnUse" x1="37.4" y1="46.4" x2="72.6" y2="54.6"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <linearGradient id="s1cc50-p1-base" gradientUnits="userSpaceOnUse" x1="37.4" y1="46.4" x2="72.6" y2="54.6"><stop offset="0%" stop-color="#FCFBFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
     <radialGradient id="s1cc50-p1-bounce" gradientUnits="userSpaceOnUse" cx="55" cy="54.85" r="16.19"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1cc50-p1-crown" gradientUnits="userSpaceOnUse" cx="49.37" cy="47.79" r="11.26"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1cc50-p1-crown" gradientUnits="userSpaceOnUse" cx="49.37" cy="47.79" r="11.26"><stop offset="0%" stop-color="#FEFDFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FCFBFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">

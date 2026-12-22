@@ -2,9 +2,12 @@
 import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji
-from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d  # noqa: F401
+from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
-from reg import sym
+import objects.media  # noqa: F401  (registers the RGI phones, printers and disks reused by REG[stem])
+from reg import REG, sym
+
+RAMPS["lips"] = dict(highlight="#FF9AA8", core="#FF4D6A", falloff="#D41F5C", deep="#8E1048", bounce="#FF8DA8")
 
 
 
@@ -54,26 +57,34 @@ def _(g):
     I(g, "M 60 52 H 76", "#5CEAD4", w=4)
 
 
-@sym("1f5b4", "hard disk: a steel hard-drive case seen from above with a silver platter, a pivoting arm and a green status light")
+@sym("1f5b4", "hard disk: an open steel hard drive standing upright, with a mirror platter, a slate read arm reaching in from the lower right and corner screws")
 def _(g):
-    P(g, rr(10, 22, 108, 84, 12), "steel", hem=True, sh=True, bbox=(10, 22, 118, 106), gloss=True)
-    ball(g, 54, 64, 30, "silver", sh=False, crown=0.5)
-    P(g, circ(54, 64, 8), "slate", sh=False, bbox=(46, 56, 62, 72), gloss=False, flat=True)
-    P(g, "M 98 34 L 104 38 L 62 70 L 58 64 Z", "slate", sh=True, bbox=(58, 34, 104, 70), gloss=True, r=1.5)
-    P(g, circ(104, 94, 4), "green", sh=False, bbox=(100, 90, 108, 98), gloss=True)
+    # upright 3.5 inch proportions: a landscape case with a round pivot reads as a record player
+    P(g, rr(19, 6, 90, 116, 9), "steel", hem=True, sh=True, bbox=(19, 6, 109, 122), gloss=False)
+    I(g, Shape().disc(64, 51, 39.5), "#5C678F", op=0.55)
+    P(g, circ(64, 51, 38), "pearl", hem=True, sh=False, bbox=(26, 13, 102, 89), gloss=False)
+    disc = circ(64, 51, 37)
+    for a0, op in ((-75, 0.5), (105, 0.5)):
+        (x0, y0), (x1, y1) = arc_pt(64, 51, 60, a0), arc_pt(64, 51, 60, a0 + 34)
+        I(g, poly_d([(64, 51), (x0, y0), (x1, y1)]), "#9CA8D6", op=op, clip=disc)
+    P(g, circ(64, 51, 12), "steel", sh=True, bbox=(52, 39, 76, 63), gloss=False)
+    P(g, circ(64, 51, 4), "slate", sh=False, flat=True)
+    P(g, rr(68, 92, 34, 23, 5), "slate", sh=True, bbox=(68, 92, 102, 115), gloss=False)
+    P(g, rpoly([(76, 105), (94, 94), (52, 65), (47, 69)], 2), "slate", sh=True, bbox=(47, 65, 94, 105), gloss=False)
+    P(g, circ(85, 99, 6), "silver", sh=False, bbox=(79, 93, 91, 105), gloss=False)
+    P(g, rr(28, 100, 30, 13, 3), "green", sh=False, bbox=(28, 100, 58, 113), gloss=False)
+    I(g, Shape().disc(27, 14, 2.8).disc(101, 14, 2.8).disc(27, 91, 2.8), "#5C678F")
 
 
-@sym("1f580", "telephone on top of modem: a red desk phone with a handset resting on a cream modem box with green indicator lights")
+@sym("1f580", "telephone on top of modem: a red desk phone with its handset on the cradle, standing on a cream modem box with indicator lights")
 def _(g):
-    P(g, rr(12, 76, 104, 36, 8), "cream", hem=True, sh=True, bbox=(12, 76, 116, 112), gloss=True)
-    for i, x in enumerate((28, 44, 60)):
-        P(g, circ(x, 94, 4), "green" if i != 1 else "yellow", sh=False, bbox=(x - 4, 90, x + 4, 98), gloss=True)
-    P(g, rr(26, 50, 76, 28, 8), "red", sh=True, bbox=(26, 50, 102, 78), gloss=True)
-    P(g, rr(20, 30, 88, 16, 8), "red", sh=True, bbox=(20, 30, 108, 46), gloss=True)
-    P(g, rr(14, 34, 14, 22, 5), "red", sh=False, bbox=(14, 34, 28, 56), gloss=True)
-    P(g, rr(100, 34, 14, 22, 5), "red", sh=False, bbox=(100, 34, 114, 56), gloss=True)
-    for x in (48, 64, 80):
-        I(g, Shape().disc(x, 64, 4), "#FFE3EE", op=0.9)
+    P(g, rr(10, 82, 108, 36, 9), "cream", hem="#C98A55", sh=True, bbox=(10, 82, 118, 118), gloss=False)
+    for x, c in ((26, "green"), (42, "yellow"), (58, "green")):
+        P(g, circ(x, 101, 5), c, sh=False, bbox=(x - 5, 96, x + 5, 106), gloss=False)
+    P(g, rr(78, 98, 28, 6, 3), "plum", sh=False, flat=True)
+    g.xf = mm(T(0, -31), S(0.82, 0.82, 64, 112))
+    REG["260e"][1](g)
+    g.xf = None
 
 
 @sym("1f5d4", "desktop window: a pearl application window with a blue title bar, three round buttons and soft content lines")
@@ -107,18 +118,21 @@ def _(g):
 
 
 def bell(g, cx=64, cy=0, s=1.0):
-    P(g, f"M {cx - 28 * s} {cy + 80 * s} C {cx - 20 * s} {cy + 66 * s} {cx - 22 * s} {cy + 52 * s} {cx - 22 * s} {cy + 40 * s} C {cx - 22 * s} {cy + 20 * s} {cx - 10 * s} {cy + 10 * s} {cx} {cy + 10 * s} C {cx + 10 * s} {cy + 10 * s} {cx + 22 * s} {cy + 20 * s} {cx + 22 * s} {cy + 40 * s} C {cx + 22 * s} {cy + 52 * s} {cx + 20 * s} {cy + 66 * s} {cx + 28 * s} {cy + 80 * s} Z",
-      "gold", sh=True, bbox=(cx - 28 * s, cy + 10 * s, cx + 28 * s, cy + 80 * s), gloss=True)
-    P(g, rr(cx - 34 * s, cy + 76 * s, 68 * s, 11 * s, 5.5 * s), "gold", sh=True, bbox=(cx - 34 * s, cy + 76 * s, cx + 34 * s, cy + 87 * s), gloss=True)
-    P(g, circ(cx, cy + 96 * s, 8 * s), "gold", sh=True, bbox=(cx - 8 * s, cy + 88 * s, cx + 8 * s, cy + 104 * s), gloss=True)
-    P(g, circ(cx, cy + 8 * s, 6 * s), "gold", sh=False, bbox=(cx - 6 * s, cy + 2 * s, cx + 6 * s, cy + 14 * s), gloss=True)
+    """The RGI bell (1f514) at a size that leaves room for sound arcs."""
+    g.xf = mm(T(cx, cy + 1 * s), mm(S(0.78 * s), T(-64, -8)))
+    P(g, circ(64, 108, 12), "gold", sh=True, bbox=(52, 96, 76, 120), gloss=False)
+    L(g, circle_d(64, 16, 6), 5, "gold", sh=False)
+    P(g, "M 64 22 C 40 22 34 44 34 62 C 34 78 24 86 14 96 H 114 C 104 86 94 78 94 62 C 94 44 88 22 64 22 Z", "gold", bbox=(14, 22, 114, 96), gloss=True, crown=0.7)
+    P(g, rr(10, 94, 108, 11, 5.5), "gold", sh=True)
+    HL(g, "M 44 36 C 40 50 40 66 38 78", 4.5, 0.65)
+    g.xf = None
 
 
 @sym("1f56d", "ringing bell: a gold bell with a clapper and curved motion arcs on both sides")
 def _(g):
-    bell(g, 64, 8, 1.0)
+    bell(g, 64, 14, 1.0)
     for a0, a1 in ((150, 210), (-30, 30)):
-        Z(g, strk(arc(64, 60, 56, a0, a1), 7), "orange", bbox=(4, 20, 124, 100))
+        Z(g, strk(arc(64, 56, 53, a0 + 4 * (1 if a0 > 0 else -1), a1 + 4 * (1 if a0 > 0 else -1)), 7), "orange", bbox=(4, 20, 124, 100), gloss=False)
 
 
 @sym("1f584", "envelope with lightning: a pearl envelope with a slate flap and a yellow lightning bolt across its corner")
@@ -128,127 +142,52 @@ def _(g):
     P(g, bolt_d(98, 82, 1.25), "yellow", sh=True, bbox=(70, 52, 126, 118), gloss=True)
 
 
-@sym("1f585", "flying envelope: a pearl envelope with two feathery wings and soft speed lines")
+@sym("1f585", "flying envelope: a pearl envelope lifted by two feathered wings, with three soft speed lines below")
 def _(g):
-    for sx in (-1, 1):
-        P(g, f"M {64 + sx * 22} 52 C {64 + sx * 44} 30 {64 + sx * 54} 36 {64 + sx * 60} 24 C {64 + sx * 64} 46 {64 + sx * 52} 64 {64 + sx * 22} 76 Z", "storm", sh=True, bbox=(4, 24, 124, 76), gloss=True)
+    wing = "M 82 70 C 84 40 98 14 119 11 C 124 21 121 30 114 35 C 121 37 120 47 110 51 C 114 56 108 67 96 70 Z"
+    for sx in (1, -1):
+        s = Shape().fill(wing, 2).tf((sx, 0, 0, 1, 64 - sx * 64, 0))
+        P(g, Shape().fill(wing).tf((sx, 0, 0, 1, 64 - sx * 64, 0)), "storm", hem="#7E8BC4", sh=True, bbox=s.bbox(), gloss=False)
+        I(g, Shape().stroke("M 114 35 C 106 38 100 41 95 47 M 110 51 C 104 53 100 55 96 59", 2.4).tf((sx, 0, 0, 1, 64 - sx * 64, 0)), "#7E8BC4", op=0.75)
     g.xf = R(-8, 64, 66)
-    P(g, rr(36, 50, 56, 40, 7), "pearl", hem=True, sh=True, bbox=(36, 50, 92, 90), gloss=False)
-    I(g, "M 40 56 L 64 74 L 88 56", "#9CA8D6", w=3.6)
+    P(g, rr(30, 46, 68, 48, 8), "pearl", hem="#7E8BC4", sh=True, bbox=(30, 46, 98, 94), gloss=False)
+    I(g, "M 35 53 L 64 75 L 93 53", "#9CA8D6", w=4.4)
     g.xf = None
-    for y, x0 in ((100, 40), (110, 54), (118, 70)):
-        Z(g, ln(x0, y, x0 + 22, y, 5), "steel", bbox=(x0, y - 3, x0 + 22, y + 3))
+    for x, y0, y1 in ((46, 106, 113), (64, 104, 119), (82, 102, 109)):
+        I(g, f"M {x} {y0} V {y1}", "#9CA8D6", w=5, op=0.8)
 
 
 # ------------------------------------------------------------------------------ 2. hands, faces & figures
 @sym("263b", "black smiling face: a glossy plum-black ball with two yellow oval eyes and a wide yellow smile")
 def _(g):
     ball(g, 64, 64, 56, "plum", sh=False, crown=0.5)
-    for x in (44, 84):
-        P(g, ell(x, 50, 7, 10), "yellow", sh=False, bbox=(x - 7, 40, x + 7, 60), gloss=False, flat=True)
+    dark_rim(g, circ(64, 64, 56), op=0.5)
+    for x in (45, 83):
+        P(g, ell(x, 50, 8.6, 12.4), "yellow", sh=False, gloss=False, flat=True)
     Z(g, strk("M 32 74 Q 64 112 96 74", 8), "yellow", bbox=(28, 70, 100, 100))
 
 
-@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow, a plum mouth line and soft highlights")
+@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow, a berry mouth line and a soft highlight on the lower lip")
 def _(g):
-    P(g, "M 8 64 C 28 50 44 34 64 48 C 84 34 100 50 120 64 C 100 70 82 72 64 72 C 46 72 28 70 8 64 Z", "red", sh=True, bbox=(8, 36, 120, 72), gloss=True, r=2)
-    P(g, "M 8 64 C 40 72 88 72 120 64 C 104 98 82 108 64 108 C 46 108 24 98 8 64 Z", "rose", sh=True, bbox=(8, 64, 120, 108), gloss=True, r=2)
-    I(g, "M 12 64 C 40 71 88 71 116 64", INK, w=3)
-
-
-def fingers(g, specs, ramp="yellow"):
-    for x, top, w, rot in specs:
-        P(g, Shape().fill(rr(x, top, w, 70 - top, w / 2)).tf(R(rot, x + w / 2, 70)), ramp, sh=True, gloss=True)
-
-
-def raised(g, mirror):
-    g.xf = S(-1, 1, 64, 64) if mirror else None
-    fingers(g, ((36, 22, 14, -4), (52, 12, 14, 0), (68, 18, 14, 3), (84, 34, 13, 8)))
-    P(g, Shape().fill(rr(10, 62, 40, 15, 7.5)).tf(R(-38, 34, 70)), "yellow", sh=True, gloss=True)
-    P(g, rr(34, 54, 62, 58, 22), "yellow", sh=True, bbox=None, gloss=True)
-    for x in (43, 59, 75):
-        I(g, Shape().stroke(f"M {x - 4} 66 Q {x} 62 {x + 4} 66", 2.4), "#C9483B", op=0.5)
-    g.xf = None
-
-
-sym("1f591", "reversed raised hand: the back of an open yellow hand with four fingers and a thumb pointing to the right")(lambda g: raised(g, True))
-
-
-def thumb_hand(g, flip_v, mirror):
-    m = (1, 0, 0, 1, 0, 0)
-    if mirror:
-        m = mm(S(-1, 1, 64, 64), m)
-    if flip_v:
-        m = mm(S(1, -1, 64, 64), m)
-    g.xf = m
-    P(g, rr(8, 62, 22, 48, 7), "blue", sh=True, gloss=True)
-    P(g, rr(28, 56, 66, 54, 18), "yellow", sh=True, gloss=True)
-    P(g, rr(34, 10, 20, 56, 10), "yellow", sh=True, gloss=True)
-    for y in (72, 85, 98):
-        I(g, Shape().stroke(f"M 62 {y} H 90", 2.6), "#C9483B", op=0.5)
-    g.xf = None
-
-
-sym("1f592", "reversed thumbs up: a yellow fist with a raised thumb and blue cuff, mirrored so the thumb is on the right")(lambda g: thumb_hand(g, False, True))
-sym("1f593", "reversed thumbs down: a yellow fist with a lowered thumb and blue cuff, mirrored so the thumb is on the right")(lambda g: thumb_hand(g, True, True))
-
-
-@sym("1f594", "reversed victory hand: a yellow fist from behind with index and middle fingers raised in a V and a blue cuff")
-def _(g):
-    g.xf = S(-1, 1, 64, 64)
-    P(g, rr(8, 64, 22, 48, 7), "blue", sh=True, gloss=True)
-    fingers(g, ((40, 8, 15, -9), (62, 8, 15, 9)))
-    P(g, rr(30, 58, 64, 54, 18), "yellow", sh=True, gloss=True)
-    P(g, Shape().fill(rr(64, 70, 30, 13, 6.5)), "yellow", sh=True, gloss=True)
-    for y in (90, 102):
-        I(g, Shape().stroke(f"M 60 {y} H 90", 2.6), "#C9483B", op=0.5)
-    g.xf = None
-
-
-@sym("1f58f", "turned OK hand: a yellow OK gesture with a thumb-and-index ring and three fingers, rotated half a turn")
-def _(g):
-    g.xf = R(180, 64, 64)
-    fingers(g, ((60, 10, 13, 8), (74, 16, 13, 14), (88, 28, 12, 20)))
-    P(g, rr(30, 58, 64, 54, 20), "yellow", sh=True, gloss=True)
-    Z(g, Shape().ring(48, 46, 17, 11), "yellow", sh=True)
-    g.xf = None
-
-
-def manicule(g, mode):
-    m = {"r": None, "l": S(-1, 1, 64, 64), "d": R(90, 64, 64)}[mode]
-    g.xf = m
-    P(g, rr(6, 46, 24, 46, 6), "blue", sh=True, gloss=True)
-    P(g, rr(26, 52, 50, 42, 15), "yellow", sh=True, gloss=True)
-    P(g, rr(60, 52, 58, 15, 7.5), "yellow", sh=True, gloss=True)
-    P(g, rr(52, 40, 28, 15, 7.5), "yellow", sh=True, gloss=True)
-    for y in (70, 80, 90):
-        I(g, Shape().stroke(f"M 58 {y} H 76", 2.4), "#C9483B", op=0.5)
-    g.xf = None
-
-
-sym("261c", "white left pointing index: a yellow hand with a blue cuff and one long finger pointing left")(lambda g: manicule(g, "l"))
-sym("261e", "white right pointing index: a yellow hand with a blue cuff and one long finger pointing right")(lambda g: manicule(g, "r"))
-sym("261f", "white down pointing index: a yellow hand with a blue cuff and one long finger pointing down")(lambda g: manicule(g, "d"))
+    # both lips share one gradient box so they read as one material; the wide round stroke softens the mouth corners
+    box_ = (10, 34, 118, 106)
+    P(g, "M 14 64 C 38 68 90 68 114 64 C 100 90 82 101 64 101 C 46 101 28 90 14 64 Z", "lips", sh=True, bbox=box_, r=8)
+    P(g, "M 14 64 C 30 46 48 32 64 47 C 80 32 98 46 114 64 C 90 67 38 67 14 64 Z", "lips", sh=True, bbox=box_, r=8)
+    I(g, "M 14 64.5 C 40 71 88 71 114 64.5", "#6E1038", w=2.8, op=0.75)
+    HL(g, "M 40 86 Q 50 91 62 91", 6, op=0.4, color="#FFE0EC", blur=1.4)
 
 
 def stick(g, kind):
-    m = None
-    if kind == "left":
-        m = R(-16, 64, 116)
-    elif kind == "right":
-        m = R(16, 64, 116)
-    g.xf = m
-    P(g, circ(64, 20, 12), "blue", sh=False, gloss=True, bbox=(52, 8, 76, 32))
-    Z(g, ln(64, 36, 64, 74, 10), "blue")
-    if kind == "up":
-        Z(g, strk("M 64 48 L 38 22", 10) + strk("M 64 48 L 90 22", 10), "blue")
-    else:
-        Z(g, strk("M 64 48 L 38 66", 10) + strk("M 64 48 L 90 66", 10), "blue")
+    lean = {"left": -16, "right": 16}.get(kind, 0)
+    arms = "M 38 24 L 64 47 L 90 24" if kind == "up" else "M 37 66 L 64 47 L 91 66"
+    legs = "M 54 92 V 115 M 74 92 V 115" if kind == "dress" else "M 44 114 L 64 76 L 84 114"
+    # one outline and one gradient for the whole figure: separate limbs showed a seam at every joint
+    body = Shape().disc(64, 20, 13) + strk(f"M 64 24 V 76 {arms} {legs}", 11)
+    g.xf = R(lean, 64, 66) if lean else None
+    Z(g, body, "blue", bbox=(20, -14, 108, 120), gloss=False, crown=0.15)
     if kind == "dress":
-        P(g, rpoly([(64, 40), (92, 96), (36, 96)], 4), "pink", sh=False, gloss=True)
-        Z(g, ln(54, 100, 54, 118, 9) + ln(74, 100, 74, 118, 9), "blue")
-    else:
-        Z(g, strk("M 64 74 L 44 114", 10) + strk("M 64 74 L 84 114", 10), "blue")
+        P(g, rpoly([(64, 36), (94, 97), (34, 97)], 7), "pink", sh=False, gloss=True)
+    HL(g, "M 57 17 Q 59 13 63 12", 3.4, op=0.6)
     g.xf = None
 
 
@@ -282,7 +221,7 @@ def _(g):
 
 @sym("1f71b", "alchemical symbol for silver: a silver crescent moon")
 def _(g):
-    P(g, crescent_d(60, 64, 52, 90, 44), "silver", sh=False, bbox=(8, 12, 80, 116), gloss=True, crown=0.6)
+    P(g, crescent_d(60, 64, 52, 90, 44), "alloy", sh=False, bbox=(8, 12, 80, 116), gloss=True, crown=0.6)
 
 
 @sym("1f70d", "alchemical symbol for sulfur: a yellow upward triangle over a cross")
@@ -292,23 +231,30 @@ def _(g):
 
 @sym("1f714", "alchemical symbol for salt: a steel ring bisected by a horizontal bar")
 def _(g):
-    Z(g, Shape().ring(64, 64, 44, 11) + ln(20, 64, 108, 64, 11), "steel", bbox=(14, 14, 114, 114))
+    Z(g, Shape().ring(64, 64, 44, 11) + ln(20, 64, 108, 64, 11), "alloy", bbox=(14, 14, 114, 114))
 
 
 # ------------------------------------------------------------------------------ 4. vehicles, weather & objects
-@sym("1f6f1", "oncoming fire engine: a red fire truck seen head-on with a glass windscreen, gold lamps, roof ladder and siren lights")
+@sym("1f6f1", "oncoming fire engine: a red fire truck seen head-on with a glass windscreen, gold lamps, a roof ladder and siren lights")
 def _(g):
-    P(g, rr(22, 10, 84, 10, 5), "silver", sh=True, bbox=(22, 10, 106, 20), gloss=True)
-    P(g, rr(18, 22, 92, 74, 14), "red", sh=True, bbox=(18, 22, 110, 96), gloss=True)
-    P(g, rr(28, 30, 72, 28, 8), "glass", sh=False, bbox=(28, 30, 100, 58), gloss=True)
-    P(g, rr(44, 68, 40, 16, 5), "slate", sh=False, bbox=(44, 68, 84, 84), gloss=True)
+    for x in (27, 101):
+        tyre = rr(x - 9, 92, 18, 29, 5)
+        P(g, tyre, "plum", hem="#9C8CC4", sh=True, bbox=(x - 9, 92, x + 9, 121), gloss=False)
+    ladder = Shape().fill(rr(42, 7, 5, 24, 2)).fill(rr(81, 7, 5, 24, 2))
+    for y in (10, 17):
+        ladder.fill(rr(42, y, 44, 4, 1.5))
+    P(g, ladder, "storm", sh=False, bbox=(42, 7, 86, 31))
     for x in (30, 98):
-        P(g, circ(x, 76, 7), "yellow", sh=False, bbox=(x - 7, 69, x + 7, 83), gloss=True)
-    for x, c in ((34, "blue"), (94, "blue")):
-        P(g, rr(x - 8, 2, 16, 8, 4), c, sh=False, bbox=(x - 8, 2, x + 8, 10), gloss=True)
-    P(g, rr(14, 92, 100, 14, 6), "storm", sh=True, bbox=(14, 92, 114, 106), gloss=True)
-    for x in (26, 102):
-        P(g, rr(x - 7, 100, 14, 20, 5), "plum", sh=False, bbox=(x - 7, 100, x + 7, 120), gloss=True)
+        P(g, rr(x - 8, 12, 16, 14, 5), "blue", sh=False, bbox=(x - 8, 12, x + 8, 26), gloss=True)
+    P(g, rr(18, 28, 92, 80, 13), "red", sh=True, bbox=(18, 28, 110, 108), gloss=True)
+    P(g, rr(20, 22, 88, 9, 4.5), "silver", sh=True, bbox=(20, 22, 108, 31))
+    P(g, rr(28, 38, 72, 27, 8), "glass", sh=False, bbox=(28, 38, 100, 65), gloss=True)
+    P(g, rr(45, 73, 38, 17, 5), "slate", sh=False, bbox=(45, 73, 83, 90))
+    for y in (78, 84):
+        I(g, ln(51, y, 77, y, 2.4), "#9CA8D6", op=0.7)
+    for x in (32, 96):
+        P(g, circ(x, 81, 8), "yellow", sh=False, bbox=(x - 8, 73, x + 8, 89), gloss=True)
+    P(g, rr(12, 95, 104, 14, 6), "storm", sh=True, bbox=(12, 95, 116, 109), gloss=True)
 
 
 @sym("1f6e6", "military airplane: a steel fighter jet seen from above with swept wings, tailplanes and a glass cockpit")
@@ -320,79 +266,94 @@ def _(g):
     P(g, rr(61, 60, 6, 42, 3), "slate", sh=False, bbox=(61, 60, 67, 102), gloss=False, flat=True)
 
 
-def wheel(g, x, y, r=11):
-    P(g, circ(x, y, r), "plum", sh=True, bbox=(x - r, y - r, x + r, y + r), gloss=True)
-    P(g, circ(x, y, r * 0.4), "silver", sh=False, bbox=(x - r * .4, y - r * .4, x + r * .4, y + r * .4), gloss=False, flat=True)
-
-
-@sym("26df", "black truck: a plum-black box truck in side view with a cab window and silver wheels")
+@sym("26df", "black truck: a plum-black box truck in side view with a sky-glass cab window, yellow and red lights and silver wheels")
 def _(g):
-    P(g, rr(6, 28, 72, 62, 8), "plum", sh=True, bbox=(6, 28, 78, 90), gloss=True)
-    P(g, "M 80 48 H 100 Q 108 48 112 58 L 120 74 V 90 H 80 Z", "plum", sh=True, bbox=(80, 48, 120, 90), gloss=True, r=3)
-    P(g, "M 88 55 H 99 L 108 70 H 88 Z", "glass", sh=False, bbox=(88, 55, 108, 70), gloss=False, flat=True)
-    for x in (28, 100):
-        wheel(g, x, 94)
+    cab = "M 74 46 H 98 Q 107 46 111 55 L 119 71 Q 122 76 122 82 V 90 Q 122 96 116 96 H 74 Z"
+    box = rr(6, 26, 74, 70, 8)
+    for d, bb in ((cab, (74, 46, 122, 96)), (box, (6, 26, 80, 96))):
+        P(g, d, "plum", hem="#B3BCFF", sh=True, bbox=bb, gloss=True)
+        dark_rim(g, d)
+    P(g, rr(12, 74, 62, 6, 3), "steel", sh=False, flat=True)
+    P(g, rpoly([(87, 55), (99, 55), (109, 73), (87, 73)], 3), "glass", sh=False, bbox=(87, 55, 109, 73))
+    P(g, rr(113, 79, 8, 9, 3), "yellow", sh=False, flat=True)
+    P(g, rr(7, 83, 7, 9, 3), "red", sh=False, flat=True)
+    for x in (32, 98):
+        wheel(g, x, 96)
 
 
-@sym("26cd", "disabled car: a blue car in side view carrying a pearl wheelchair pictogram on its door")
+@sym("26cd", "disabled car: a broken-down blue car in side view behind a yellow warning triangle with a plum exclamation mark")
 def _(g):
-    P(g, "M 6 80 C 6 70 12 64 20 62 L 36 40 C 40 34 46 32 54 32 H 80 C 88 32 94 36 100 44 L 108 62 C 118 64 122 70 122 80 V 92 H 6 Z", "blue", sh=True, bbox=(6, 32, 122, 92), gloss=True, r=3)
-    P(g, circ(60, 52, 7), "pearl", sh=False, bbox=(53, 45, 67, 59), gloss=False, flat=True)
-    Z(g, strk("M 58 62 V 74 H 70 L 76 84", 5) + strk(arc(58, 78, 10, 40, 300), 4.5), "pearl", bbox=(46, 60, 80, 90))
-    for x in (30, 98):
-        wheel(g, x, 94)
+    g.xf = mm(T(0, -20), S(0.82, 0.82, 6, 64))
+    side_car(g, "blue")
+    g.xf = None
+    P(g, rpoly([(92, 50), (123, 112), (61, 112)], 7), "yellow", sh=True, bbox=(61, 50, 123, 112), gloss=False)
+    # 8px wide on x=88..96 so the mark fills whole pixels at 16px
+    I(g, ln(92, 75, 92, 85, 8) + Shape().dot(92, 100, 8))
 
 
-@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, an orange carrot nose, a red scarf and a gold top hat")
+@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, a carrot nose, twig arms, a red scarf and a gold top hat")
 def _(g):
-    ball(g, 64, 86, 32, "plum", sh=True, crown=0.5)
-    ball(g, 64, 42, 24, "plum", sh=True, crown=0.5)
-    P(g, rr(36, 62, 56, 11, 5.5), "red", sh=True, bbox=(36, 62, 92, 73), gloss=True)
-    P(g, rr(36, 16, 56, 8, 4), "gold", sh=True, bbox=(36, 16, 92, 24), gloss=True)
-    P(g, rr(46, 2, 36, 18, 4), "gold", sh=True, bbox=(46, 2, 82, 20), gloss=True)
-    for x in (54, 74):
-        P(g, circ(x, 38, 3.4), "pearl", sh=False, bbox=(x - 4, 34, x + 4, 42), gloss=False, flat=True)
-    P(g, "M 64 44 L 90 50 L 64 54 Z", "orange", sh=False, bbox=(64, 44, 90, 54), gloss=False, flat=True, r=1)
-    for y in (82, 96):
-        P(g, circ(64, y, 3.4), "pearl", sh=False, bbox=(60, y - 4, 68, y + 4), gloss=False, flat=True)
+    edge = "#B3BCFF"
+    for x0, y0, x1, y1 in ((40, 82, 17, 67), (88, 82, 111, 67)):
+        P(g, ln(x0, y0, x1, y1, 5), "wood", sh=False)
+    for y, r in ((90, 30), (46, 23)):
+        P(g, circ(64, y, r), "plum", hem=edge, bbox=(64 - r, y - r, 64 + r, y + r), gloss=True)
+        dark_rim(g, circ(64, y, r))
+    P(g, rr(69, 68, 11, 23, 4), "red", bbox=(69, 68, 80, 91))
+    P(g, rr(41, 63, 46, 11, 5.5), "red", bbox=(41, 63, 87, 74), gloss=True)
+    P(g, rr(42, 23, 44, 8, 4), "gold", bbox=(42, 23, 86, 31))
+    P(g, rr(49, 6, 30, 20, 4), "gold", bbox=(49, 6, 79, 26), gloss=True)
+    P(g, rr(49, 19, 30, 5, 1.5), "red", sh=False)
+    for x in (55, 73):
+        P(g, circ(x, 43, 3.8), "pearl", sh=False, flat=True)
+    P(g, rpoly([(63, 47), (86, 54), (63, 57)], 3), "orange", sh=False, flat=True)
+    for y in (88, 104):
+        P(g, circ(61, y, 3.8), "pearl", sh=False, flat=True)
 
 
-@sym("2698", "flower: a pink five-petal flower with a gold centre on a green stem with two leaves")
+@sym("26fe", "cup on black square: a white cup of coffee with a handle, a saucer and rising steam on a slate-black rounded square")
 def _(g):
-    Z(g, strk("M 64 60 C 62 84 66 100 64 120", 8), "green", bbox=(56, 60, 72, 120))
-    P(g, "M 64 100 C 80 92 94 94 102 82 C 92 70 76 78 64 100 Z", "green", sh=False, bbox=(64, 70, 102, 100), gloss=True)
-    P(g, "M 64 108 C 50 102 38 104 30 94 C 40 84 56 90 64 108 Z", "green", sh=False, bbox=(30, 84, 64, 108), gloss=True)
-    for i in range(5):
-        a = math.radians(-90 + i * 72)
-        x, y = 64 + 22 * math.cos(a), 36 + 22 * math.sin(a)
-        P(g, circ(x, y, 15), "pink", sh=True, bbox=(x - 15, y - 15, x + 15, y + 15), gloss=True)
-    P(g, circ(64, 36, 11), "yellow", sh=False, bbox=(53, 25, 75, 47), gloss=True)
+    sq = rr(8, 8, 112, 112, 24)
+    P(g, sq, "slate", hem="#9C8CC4", bbox=(8, 8, 120, 120))
+    dark_rim(g, sq)
+    g.xf = T(3, 0)
+    for x in (46, 58, 70):
+        I(g, f"M {x} 38 C {x - 6} 31 {x + 6} 25 {x} 18", "#C5CCE6", w=4.6)
+    saucer = ell(61, 98, 45, 10)
+    P(g, saucer, "ceramic", sh=True, bbox=(16, 88, 106, 108))
+    soft(g, ell(61, 96, 27, 6.5), "#5B629E", 0.6, 1.8, clip=saucer)
+    P(g, Shape().stroke("M 84 60 C 106 56 106 84 80 83", 7.5), "ceramic", sh=True, bbox=(80, 54, 104, 88))
+    cup = "M 27 53 H 89 C 89 80 78 97 58 97 C 38 97 27 80 27 53 Z"
+    P(g, cup, "ceramic", sh=True, bbox=(27, 53, 89, 98), crown=0.8)
+    P(g, ell(58, 53, 31, 9), "pearl", sh=False, bbox=(27, 44, 89, 62))
+    P(g, ell(58, 53.6, 26, 6.4), "coffee", sh=False, bbox=(32, 47, 84, 60))
+    g.xf = None
 
 
-@sym("26fe", "cup on black square: a pearl coffee cup with a handle and rising steam on a plum-black rounded square")
+# Slate lifted one step: thin bones in the stock ramp sink into #1E1F22 at 16px.
+RAMPS["boneblack"] = dict(highlight="#9488B4", core="#5D4D7C", falloff="#453659", deep="#2E1E3D", bounce="#8A5CA6")
+
+
+@sym("1f571", "black skull and crossbones: a slate-black skull with pearl eye sockets, nose and tooth seams over two crossed slate-black bones")
 def _(g):
-    P(g, rr(8, 8, 112, 112, 20), "plum", sh=False, bbox=(8, 8, 120, 120), gloss=True)
-    Z(g, Shape().stroke(arc(88, 70, 14, -90, 90), 8), "pearl", bbox=(74, 56, 102, 84))
-    P(g, "M 30 52 H 88 V 78 C 88 96 76 104 59 104 C 42 104 30 96 30 78 Z", "pearl", sh=False, bbox=(30, 52, 88, 104), gloss=True)
-    P(g, rr(24, 104, 70, 7, 3.5), "pearl", sh=False, bbox=(24, 104, 94, 111), gloss=True)
-    for x in (46, 62):
-        Z(g, strk(f"M {x} 42 C {x - 6} 34 {x + 6} 28 {x} 18", 5), "pearl", bbox=(x - 8, 16, x + 8, 44), op=0.8)
-
-
-@sym("1f571", "black skull and crossbones: a plum-black skull with pearl eye sockets and nose over two crossed plum bones")
-def _(g):
-    for a in (40, -40):
-        g.xf = R(a, 64, 80)
-        P(g, rr(10, 74, 108, 12, 6), "plum", sh=False, bbox=(10, 74, 118, 86), gloss=True)
-        for x, y in ((12, 74), (12, 86), (116, 74), (116, 86)):
-            P(g, circ(x, y, 7), "plum", sh=False, bbox=(x - 7, y - 7, x + 7, y + 7), gloss=True)
-        g.xf = None
-    P(g, "M 64 8 C 94 8 108 28 106 52 C 105 64 98 70 90 74 V 92 H 38 V 74 C 30 70 23 64 22 52 C 20 28 34 8 64 8 Z", "plum", sh=True, bbox=(20, 8, 108, 92), gloss=True)
-    for x in (46, 82):
-        P(g, circ(x, 54, 11), "pearl", sh=False, bbox=(x - 11, 43, x + 11, 65), gloss=False, flat=True)
-    P(g, "M 64 66 L 72 80 H 56 Z", "pearl", sh=False, bbox=(56, 66, 72, 80), gloss=False, flat=True, r=1.5)
-    for x in (50, 64, 78):
-        I(g, Shape().stroke(f"M {x} 82 V 92", 3.4), "#CDD4EE", op=0.9)
+    for x0, y0, x1, y1 in ((22, 38, 106, 104), (106, 38, 22, 104)):
+        q = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / q, (y1 - y0) / q
+        nx, ny = -uy * 7, ux * 7
+        s = ln(x0 + ux * 7, y0 + uy * 7, x1 - ux * 7, y1 - uy * 7, 14)
+        for x, y in ((x0, y0), (x1, y1)):
+            s.disc(x + nx, y + ny, 7.4).disc(x - nx, y - ny, 7.4)
+        P(g, s, "boneblack", gloss=False, bbox=(4, 20, 150, 170))
+        dark_rim(g, s, op=0.85, k=(2.0, 2.4))
+    g.xf = mm(T(19.2, 1), S(0.7))
+    skull = "M 64 10 C 94 10 113 31 113 58 C 113 74 106 84 94 90 V 104 C 94 111 89 116 82 116 H 46 C 39 116 34 111 34 104 V 90 C 22 84 15 74 15 58 C 15 31 34 10 64 10 Z"
+    P(g, skull, "slate", gloss=True)
+    dark_rim(g, skull, op=0.85, k=(3.2, 3.6))
+    for x, a in ((43, 8), (85, -8)):
+        P(g, Shape().fill(ell(x, 60, 13.5, 15)).tf(R(a, x, 60)), "pearl", sh=False, flat=True)
+    I(g, "M 64 77 C 61 77 56 87 58 91 C 59 93 62 92 64 90 C 66 92 69 93 70 91 C 72 87 67 77 64 77 Z", "#E6EAF8")
+    I(g, ln(45, 101, 83, 101, 3.4) + ln(54.5, 101, 54.5, 109, 3.4) + ln(64, 101, 64, 109, 3.4) + ln(73.5, 101, 73.5, 109, 3.4), "#C5CCE6")
+    g.xf = None
 
 
 @sym("1f54f", "bowl of Hygieia: a gold bowl on a short stem with a green snake rising out of it")
@@ -433,12 +394,15 @@ def _(g):
 
 def flag(g, ramp, hem):
     P(g, rr(18, 8, 10, 112, 5), "rock", sh=True, bbox=(18, 8, 28, 120), gloss=True)
-    P(g, "M 28 16 C 52 4 68 28 94 18 C 104 14 110 14 114 16 V 74 C 106 72 100 72 94 76 C 68 86 52 62 28 74 Z", ramp, hem=hem, sh=True, bbox=(28, 4, 114, 86), gloss=True)
+    cloth = "M 28 16 C 52 4 68 28 94 18 C 104 14 110 14 114 16 V 74 C 106 72 100 72 94 76 C 68 86 52 62 28 74 Z"
+    P(g, cloth, ramp, hem=hem, sh=True, bbox=(28, 4, 114, 86), gloss=True)
+    if ramp == "plum":
+        dark_rim(g, cloth, op=0.6, k=(2.2, 2.6))
     P(g, circ(23, 8, 8), "gold", sh=False, bbox=(15, 0, 31, 16), gloss=True)
 
 
 sym("2690", "white flag: a pearl pennant waving on a stone-coloured pole with a gold finial")(lambda g: flag(g, "pearl", True))
-sym("2691", "black flag: a plum-black pennant waving on a stone-coloured pole with a gold finial")(lambda g: flag(g, "plum", False))
+sym("2691", "black flag: a plum-black pennant waving on a stone-coloured pole with a gold finial")(lambda g: flag(g, "plum", "#9C8CC4"))
 
 
 @sym("1f548", "celtic cross: a gold cross with a ring around the crossing")

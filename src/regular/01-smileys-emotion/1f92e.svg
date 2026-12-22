@@ -67,8 +67,14 @@
       <stop offset="100%" stop-color="#5E9A34" />
     </linearGradient>
 
+    <linearGradient id="s1f92e-vomit-throat" gradientUnits="userSpaceOnUse" x1="0" y1="83" x2="0" y2="101">
+      <stop offset="0%" stop-color="#26101E" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#3D4A1E" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#5E9A34" stop-opacity="0" />
+    </linearGradient>
+
     <clipPath id="s1f92e-clip-vomit">
-      <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 Z" />
+      <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 C 74.5 86 70 83 64 83 C 58 83 53.5 86 53.5 92 Z" />
     </clipPath>
   </defs>
 
@@ -101,8 +107,9 @@
   </g>
 
   <g id="layer-vomit" transform="translate(0 -6)">
-    <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 Z" transform="translate(1.2 1.8)" fill="#0D696B" fill-opacity="0.22" filter="url(#s1f92e-blur-shadow)" />
-    <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 Z" fill="url(#s1f92e-vomit-body)" />
+    <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 C 74.5 86 70 83 64 83 C 58 83 53.5 86 53.5 92 Z" transform="translate(1.2 1.8)" fill="#0D696B" fill-opacity="0.22" filter="url(#s1f92e-blur-shadow)" />
+    <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 C 74.5 86 70 83 64 83 C 58 83 53.5 86 53.5 92 Z" fill="url(#s1f92e-vomit-body)" />
+    <path d="M 53.5 92 C 52.5 100 49 104 45.5 109 C 41.5 115 46 121 55 121.5 Q 64 122.6 73 121.5 C 83 121 87 115 82 109.5 C 78.5 105 75.5 100 74.5 92 C 74.5 86 70 83 64 83 C 58 83 53.5 86 53.5 92 Z" fill="url(#s1f92e-vomit-throat)" />
     <g clip-path="url(#s1f92e-clip-vomit)"><circle cx="60" cy="112" r="3" fill="#E9F58C" fill-opacity="0.8" /><circle cx="70.5" cy="116" r="2.3" fill="#5E9A34" fill-opacity="0.6" /><circle cx="52" cy="116.5" r="2.1" fill="#E9F58C" fill-opacity="0.7" /></g>
     <path d="M 58.5 96 Q 57 104 54 108" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round" />
     <ellipse cx="50.5" cy="115.2" rx="3.6" ry="1.3" transform="rotate(-18 50.5 115.2)" fill="#FFFFFF" fill-opacity="0.75" />

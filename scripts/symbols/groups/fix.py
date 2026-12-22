@@ -58,45 +58,44 @@ def _(g):
     ink(g, "mark", center(sh, 64, 64, 1.1))
 
 
-@sym("1f6c2", "blue badge with a white passport booklet showing a globe emblem with meridians above two text lines, and a ribbon bookmark at the bottom")
+@sym("1f6c2", "blue badge with a solid white passport booklet: a spine crease, a globe emblem and two text lines")
 def _(g):
-    sh = Shape().stroke(rrect_d(41.5, 26.5, 45, 74, 8), 7)
-    sh.ring(64, 52, 11, 4.4)
-    sh.stroke("M 64 41 V 63 M 53 52 H 75", 3.4)
-    sh.line(52, 78, 76, 78, 4.6).line(56, 88, 72, 88, 4.6)
     tile(g, "blue")
-    pict(g, "pict", sh, "blue")
+    pict(g, "pict", Shape().rrect(34, 27, 60, 74, 9), "blue")
+    cut = Shape().line(44, 30.5, 44, 97.5, 3.4)
+    cut.ring(70, 55, 14, 4).stroke(arc(70, 55, 6, -90, 270, ry=14) + " Z", 3.4).line(56, 55, 84, 55, 3.4)
+    cut.line(59, 80, 81, 80, 4.6).line(63, 89.5, 77, 89.5, 4.6)
+    lit(g, "cut", cut, "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
 @sym("27bf", "free-standing glossy orange double curly loop: a ribbon that swings through two clear round loops side by side")
 def _(g):
     pts = []
     n = 160
-    a, b, c = 7.2, 21, 20
+    a, b, c = 9.0, 23, 24
     for i in range(n + 1):
-        t = -2.5 + (2 * math.pi + 5.0) * i / n
-        pts.append((64 + a * (t - math.pi) - b * math.sin(t), 56 - c * math.cos(t) + 0))
-    lit(g, "loop", Shape().stroke(catmull(pts), 9.5), "orange", shadow_op=0.28)
+        t = -2.75 + (2 * math.pi + 5.5) * i / n
+        pts.append((64 + a * (t - math.pi) - b * math.sin(t), 64 - c * math.cos(t)))
+    lit(g, "loop", Shape().stroke(catmull(pts), 10.5), "orange", shadow_op=0.28)
 
 
-@sym("303d", "orange badge with a hand-drawn white part-alternation mark: a bold rounded double-peak zigzag whose strokes rise and fall like a musical-notation chevron")
+@sym("303d", "orange badge with a white part-alternation mark: a short rise to a low first peak, a dip, then a tall second peak with a long fall")
 def _(g):
-    sh = Shape().stroke("M 29 89 L 46.5 39 L 64 76 L 81.5 39 L 99 89", 11.5)
+    sh = Shape().stroke("M 29 78 L 45 50 L 58 68 L 76 34 L 99 94", 10.5)
     tile(g, "orange")
     pict(g, "pict", sh, "orange")
 
 
-@sym("1f6bc", "blue badge with a white crawling baby in left-facing side view: a round head with a curl on top, a diaper-bulged body, one reaching arm and two bent knees on the floor")
+@sym("1f6bc", "blue badge with a white baby crawling to the left: a round head with a curl on top, a rounded back, a diaper, and an arm and knee on the floor")
 def _(g):
-    sh = Shape().disc(36, 50, 13)
-    sh.stroke("M 30 37 Q 34 30 41 34", 4.4)
-    sh.fill(rrect_d(46, 54, 44, 24, 12))
-    sh.stroke("M 52 60 L 40 78 L 34 90", 8.4)
-    sh.stroke("M 62 62 L 60 82 L 58 92", 8.4)
-    sh.stroke("M 84 70 L 96 86 L 90 94 L 76 94", 8.4)
-    sh.stroke("M 30 94 H 96", 5)
+    sh = Shape().disc(41, 47, 14.5)
+    sh.stroke("M 40 31 C 40 26 47 25 48 30", 4.2)
+    sh.fill("M 50 53 C 62 50 74 47 84 50 C 97 54 101 66 96 76 C 92 84 82 84 76 78 C 68 74 60 74 54 74 C 46 70 44 58 50 53 Z", r=2)
+    sh.stroke("M 53 66 L 49 92 H 42", 9)
+    sh.stroke("M 86 74 L 74 92 H 98", 9)
     tile(g, "blue")
-    pict(g, "pict", center(sh, 64, 66, 1.0), "blue")
+    pict(g, "pict", sh, "blue")
+    lit(g, "diaper", Shape().stroke("M 74 48.5 C 70 58 71 68 77 77", 3.2), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
 def kid(cx, top, s):

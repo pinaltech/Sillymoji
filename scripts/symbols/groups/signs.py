@@ -1,5 +1,6 @@
 """Transport signs, warnings, religion and zodiac symbols."""
 import math
+import re
 from symlib import *
 from pics import *
 from reg import sym
@@ -23,7 +24,7 @@ def blue_badge(g, shape, ramp="blue", op=0.4):
 # ----------------------------------------------------------------- transport signs
 @sym("1f3e7", "blue badge with the bold white letters ATM above a card slot bar")
 def _(g):
-    sh = Shape().glyphs("ATM", 64, 52, 27, grow=2.6)
+    sh = word("ATM", 64, 52, 29, gap=3.0, grow=1.8)
     sh.rrect(34, 78, 60, 12, 6)
     blue_badge(g, sh)
 
@@ -90,11 +91,10 @@ def _(g):
     blue_badge(g, Shape().glyphs("WC", 64, 64, 32, grow=3.0))
 
 
-@sym("1f6c3", "blue badge with a white suitcase and a bold check mark across it")
+@sym("1f6c3", "blue badge with a solid white suitcase and a bold blue check mark cut into it")
 def _(g):
-    sh = suitcase(64, 68, 58, 40, solid=False, sw=7)
-    sh.stroke(check_d(64, 68, 0.8), 7)
-    blue_badge(g, sh)
+    blue_badge(g, suitcase(64, 69, 64, 46, solid=True))
+    lit(g, "check", Shape().stroke(check_d(64, 69.5, 1.0), 8), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
 @sym("1f6c4", "blue badge with a solid white suitcase riding a conveyor belt line")
@@ -166,19 +166,17 @@ def _(g):
     prohibit(g, sh, auto_center=False)
 
 
-@sym("1f6af", "no-littering sign: plum figure tossing litter into a bin under a red ring and slash")
+@sym("1f6af", "no-littering sign: plum figure tossing litter toward a bin under a red ring and slash")
 def _(g):
-    sh = Shape()
-    # person on right facing left so head and lower-left bin both stay completely clear of the TL->BR slash
-    sh.disc(78, 40, 5.8)
-    sh.rrect(72.5, 48, 11, 17.5, 4.5)
-    sh.stroke("M 82 51 L 86 64", 4.4)
-    sh.stroke("M 74 51 L 58 55", 4.4)
-    sh.stroke("M 75 65.5 L 74 84", 5.2).stroke("M 81 65.5 L 83 84", 5.2)
-    # falling litter piece dropping from hand toward open bin
-    sh.fill(rpoly([(52, 57.5), (56.5, 61), (53, 65.5), (48.5, 62)], 1.2))
-    # slightly tilted open-top trapezoid litter bin on lower-left
-    sh.fill(rpoly([(39.5, 70), (57.5, 72.5), (53.5, 87.5), (41.5, 86)], 2.2))
+    # the figure stands above the slash and the bin sits below it, so the slash hides neither
+    sh = Shape().disc(81, 33, 5.6)
+    sh.rrect(76, 41, 11.5, 17, 4.5)
+    sh.stroke("M 85.5 44.5 L 91 56", 4.4)
+    sh.stroke("M 78 44 L 66 47", 4.4)
+    sh.stroke("M 79 55 L 78 67", 5).stroke("M 84.6 55 L 87.5 72", 5)
+    sh.fill(rpoly([(55, 38), (60.5, 40), (58.5, 45.5), (53, 43.5)], 1.2))
+    sh.fill(rpoly([(43.5, 55.5), (48.5, 58.5), (45.5, 63.5), (40.5, 60.5)], 1.2))
+    sh.fill(rpoly([(33.5, 69.5), (58.5, 69.5), (55, 91), (37, 91)], 2.6))
     prohibit(g, sh, auto_center=False)
 
 
@@ -246,9 +244,21 @@ def _(g):
     tile(g, "teal"); pict(g, "pict", sh2, "teal")
 
 
+def om():
+    from glyph_data import GLYPHS
+    parts = [p for p in re.split(r"(?=M)", GLYPHS["ॐ"][1]) if p]
+    bb = path_bbox(GLYPHS["ॐ"][1])
+    sc = 66 / max(bb[2] - bb[0], bb[3] - bb[1])
+    dx, dy = 64 - (bb[0] + bb[2]) / 2 * sc, 66 - (bb[1] + bb[3]) / 2 * sc
+    sh = Shape().fill(place("".join(parts[:3]), sc, dx, dy), r=1.2)
+    sh.fill(place(parts[4], sc, dx, dy - 1), r=1.2)
+    x0, y0, x1, y1 = path_bbox(place(parts[3], sc, dx, dy))
+    return sh.disc((x0 + x1) / 2, y0 - 4.5, 5.4)   # raised clear of the crescent it touches in the font
+
+
 @sym("1f549", "red badge with the white Om syllable")
 def _(g):
-    tile(g, "red"); pict(g, "pict", fontmark("ॐ", 64, 64, 62, 2.0), "red")
+    tile(g, "red"); pict(g, "pict", om(), "red")
 
 
 def triangle_outline(cx, cy, R_, ang):
@@ -333,24 +343,47 @@ def _(g):
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
-@sym("1faaf", "orange badge with a white khanda: central double-edged blade inside a ring and two curved swords")
+@sym("1faaf", "orange badge with a white khanda: central double-edged blade inside a ring and two curved swords crossing at the hilts")
 def _(g):
-    sh = Shape()
-    sh.fill("M 64 24 C 72 36 74 46 72 56 C 70 64 66 70 64 72 C 62 70 58 64 56 56 C 54 46 56 36 64 24 Z", r=2)
-    sh.ring(64, 58, 19, 5.5)
-    sh.line(64, 74, 64, 98, 7).line(54, 88, 74, 88, 6)
-    sh.fill("M 52 94 C 24 88 22 56 40 30 C 34 56 38 80 56 86 Z", r=3)
-    sh.fill("M 76 94 C 104 88 106 56 88 30 C 94 56 90 80 72 86 Z", r=3)
-    tile(g, "orange"); pict(g, "pict", sh, "orange")
+    sh = Shape().fill("M 64 23 C 70 31 71.5 38 70 48 L 67 72 H 61 L 58 48 C 56.5 38 58 31 64 23 Z", r=2)
+    sh.ring(64, 56, 16.5, 5)
+    sh.line(64, 72, 64, 88, 5.5)
+    sword = Shape().fill("M 36 29 C 20 50 24 78 53.5 86.5 L 55 83 C 38 75 32 54 36 29 Z", r=2.5)
+    sword.stroke("M 53 84 C 62 88 70 93 76 101", 5.5)
+    badge = sh + sword + sword.tf(S(-1, 1, 64, 0))
+    tile(g, "orange"); pict(g, "pict", badge, "orange")
 
 
 # ----------------------------------------------------------------- zodiac
 ZODIAC = {"2648": "♈", "2649": "♉", "264a": "♊", "264b": "♋", "264c": "♌", "264d": "♍", "264e": "♎",
           "264f": "♏", "2650": "♐", "2651": "♑", "2652": "♒", "2653": "♓", "26ce": "⛎"}
+
+
+def leo():
+    sh = Shape().ring(49, 71, 9, 7.5)
+    return sh.stroke("M 55.5 64.5 C 50 56 44 50 44 43 C 44 34 52 28.5 62 28.5 C 73 28.5 80 35 80 44 C 80 56 70 72 70 86 C 70 94 78 99 87 93", 8)
+
+
+def virgo():
+    sh = Shape().stroke("M 30 36 C 35 36 37 39 37 44 V 88", 7.5)
+    sh.stroke("M 37 45 C 38 33 53 33 53 45 V 88", 7.5)
+    sh.stroke("M 53 45 C 54 33 69 33 69 45 V 82 C 69 92 78 98 90 98", 7.5)
+    return sh.stroke("M 69 56 C 74 44 90 46 90 60 C 90 76 76 86 60 97", 7.5)
+
+
+def aquarius():
+    sh = Shape()
+    for y in (50, 78):
+        sh.stroke(f"M 32 {y + 7} L 45 {y - 7} L 56 {y + 7} L 69 {y - 7} L 80 {y + 7} L 93 {y - 7}", 9)
+    return sh
+
+
+# the font outlines of these three clog when thickened
+ZODIAC_DRAWN = {"♌": leo, "♍": virgo, "♒": aquarius}
 for _stem, _ch in ZODIAC.items():
     def _mk(ch):
         def fn(g):
             tile(g, "purple")
-            pict(g, "pict", fontmark(ch, 64, 64, 56, 3.0), "purple")
+            pict(g, "pict", ZODIAC_DRAWN[ch]() if ch in ZODIAC_DRAWN else fontmark(ch, 64, 64, 56, 3.0), "purple")
         return fn
     sym(_stem, "violet badge with the white zodiac glyph in bold rounded line work")(_mk(_ch))

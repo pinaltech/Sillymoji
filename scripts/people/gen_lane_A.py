@@ -145,13 +145,8 @@ FA.register(REG, bust)
 SC.register(REG, bust)
 
 
-PROTECTED_ANCHORS = {"1f468-200d-1f469-200d-1f467-200d-1f466"}
-
-
 # =============================================================================== driver
 def build_one(stem, out_dir=None):
-    if out_dir is None and stem in PROTECTED_ANCHORS:
-        return None
     key, tones = split_stem(stem)
     fn = REG.get(key)
     if fn is None:

@@ -151,12 +151,16 @@ def clip(poly,x0,y0,x1,y1):
 def band(x0,y0,x1,y1,hw):
     dx,dy=x1-x0,y1-y0; l=math.hypot(dx,dy); nx,ny=-dy/l,dx/l
     return [(x0+nx*hw,y0+ny*hw),(x1+nx*hw,y1+ny*hw),(x1-nx*hw,y1-ny*hw),(x0-nx*hw,y0-ny*hw)]
+class Field(list):
+    """Points that belong to the cloth itself (Union Flag canton): emblem.settle() leaves them on the wave."""
+
+
 def ujack(x0,y0,w,h):
     mx,my=x0+w/2,y0+h/2; out=[]
     def C(p,fill):
         q=clip(p,x0,y0,x0+w,y0+h)
-        if len(q)>2: out.append((dens(q,2.0),fill,None))
-    out.append((rect(x0,y0,x0+w,y0+h),"navy",None))
+        if len(q)>2: out.append((Field(dens(q,2.0)),fill,None))
+    out.append((Field(rect(x0,y0,x0+w,y0+h)),"navy",None))
     dirs=[(-1,-1),(1,-1),(1,1),(-1,1)]
     ext=lambda dx,dy:(mx+dx*300,my+dy*300*h/w)
     for dx,dy in dirs: C(band(mx,my,*ext(dx,dy),0.1*h),"pearl")

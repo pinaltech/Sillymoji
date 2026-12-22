@@ -24,11 +24,11 @@
       <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <mask id="s1f4a8-clip-wind" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 20 40 L 68 40 C 90 40 96 16 78 16 C 66 16 66 30 78 30" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M 20 66 L 90 66 C 110 66 114 92 98 92 C 86 92 86 79 98 79" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M 34 92 L 62 92 C 74 92 78 108 66 108" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1f4a8-clip-wind" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 18 40 L 71 40 A 13.5 13.5 0 1 0 57.5 26.5" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 18 63 L 94 63 A 15.5 15.5 0 1 1 78.5 78.5" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M 32 86 L 57 86 A 11 11 0 1 1 46 97" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
   </defs>
 
   <g id="layer-wind">
-    <g transform="translate(1.2 1.8)" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f4a8-blur-shadow)"><path d="M 20 40 L 68 40 C 90 40 96 16 78 16 C 66 16 66 30 78 30" stroke-width="12" /><path d="M 20 66 L 90 66 C 110 66 114 92 98 92 C 86 92 86 79 98 79" stroke-width="12" /><path d="M 34 92 L 62 92 C 74 92 78 108 66 108" stroke-width="10" /></g>
+    <g transform="translate(1.2 1.8)" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f4a8-blur-shadow)"><path d="M 18 40 L 71 40 A 13.5 13.5 0 1 0 57.5 26.5" stroke-width="10" /><path d="M 18 63 L 94 63 A 15.5 15.5 0 1 1 78.5 78.5" stroke-width="10" /><path d="M 32 86 L 57 86 A 11 11 0 1 1 46 97" stroke-width="9" /></g>
     <g mask="url(#s1f4a8-clip-wind)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f4a8-wind-base)" />
       <ellipse cx="62" cy="106.82" rx="50" ry="32.86" fill="url(#s1f4a8-wind-bounce)" />

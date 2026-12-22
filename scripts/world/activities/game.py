@@ -10,16 +10,17 @@ def _(g):
     for r_, ramp in ((54, "red"), (43, "pearl"), (32, "red"), (21, "pearl"), (10, "red")):
         P(g, circ(60, 68, r_), ramp, sh=(r_ == 54), hem=(ramp == "pearl"), bbox=(60 - r_, 68 - r_, 60 + r_, 68 + r_), flat=(r_ < 54))
     g.xf = R(40, 60, 68)
-    P(g, rr(57, 0, 6, 58, 2), "steel", sh=True)
+    P(g, rpoly([(60, 68), (57.4, 50), (62.6, 50)], 0.8), "slate", sh=True)
+    P(g, rr(56.8, 6, 6.4, 48, 2.5), "steel", sh=True)
+    for s in (-1, 1):
+        P(g, rpoly([(60 + s * 1.5, 26), (60 + s * 12, 15), (60 + s * 12, -1), (60 + s * 1.5, 9)], 2), "blue", sh=True)
     g.xf = None
-    P(g, Shape().fill(poly_d([(96, 12), (112, 8), (108, 24)])), "blue", sh=True)
-    P(g, Shape().fill(poly_d([(84, 12), (94, 6), (98, 22)])), "blue", sh=False)
 
 
 @sym("1fa80", "yo-yo: a red disc with a pearl inner ring and axle hanging from a periwinkle string that loops over a finger ring at the upper right")
 def _(g):
-    I(g, "M 54 70 C 66 40 84 28 92 16", "#7E88B5", w=2.8)
-    L(g, circle_d(96, 12, 7), 3.4, "gold", sh=False)
+    L(g, circle_d(96, 13, 7), 3.6, "gold", sh=False)
+    I(g, "M 56 60 C 66 40 82 32 91 19", "#7E88B5", w=3)
     P(g, circ(50, 82, 34), "red", bbox=(16, 48, 84, 116), gloss=True, crown=0.7)
     P(g, circ(50, 82, 24), "red", sh=False, gloss=True)
     I(g, Shape().ring(50, 82, 20, 3), "#FFFFFF", op=0.9)
@@ -29,16 +30,23 @@ def _(g):
 
 @sym("1fa81", "kite: a diamond kite quartered in red, yellow, blue and pink with crossed sticks and a long curving tail tied with small coloured bows")
 def _(g):
-    I(g, "M 52 80 C 40 96 66 104 50 120", "#92A0C4", w=2)
-    for x, y, c in ((46, 96, "blue"), (60, 106, "pink"), (50, 116, "yellow")):
-        P(g, Shape().fill(rpoly([(x, y), (x - 8, y - 5), (x - 8, y + 5)], 1.5)).fill(rpoly([(x, y), (x + 8, y - 5), (x + 8, y + 5)], 1.5)), c, sh=False, flat=True)
+    # Tail starts under the kite's bottom corner, (64, 80) after the tilt.
+    s1, s2 = ((73, 78), (62, 96), (94, 92), (87, 107)), ((87, 107), (82, 118), (66, 104), (54, 118))
+    I(g, "M 73 78 C 62 96 94 92 87 107 C 82 118 66 104 54 118", "#7E88B5", w=2.6)
+    for seg, t, c in ((s1, 0.42, "blue"), (s1, 0.94, "yellow"), (s2, 0.62, "pink")):
+        x, y = bez(*seg, t)
+        (xa, ya), (xb, yb) = bez(*seg, t - 0.05), bez(*seg, t + 0.05)
+        g.xf = mm(T(x, y), R(math.degrees(math.atan2(yb - ya, xb - xa)) + 90, 0, 0))
+        P(g, Shape().fill(rpoly([(1.5, 0), (-9, -6), (-9, 6)], 2)).fill(rpoly([(-1.5, 0), (9, -6), (9, 6)], 2)), c, sh=False, flat=True)
+        P(g, circ(0, 0, 2.6), c, sh=False)
+        g.xf = None
     g.xf = R(-14, 64, 40)
     pts = [(64, 6), (110, 40), (64, 84), (18, 40)]
     P(g, rpoly(pts, 4), "red", bbox=(18, 6, 110, 84), gloss=True)
     P(g, poly_d([(64, 6), (110, 40), (64, 40)]), "yellow", sh=False, clip=rpoly(pts, 4), flat=True)
     P(g, poly_d([(64, 40), (18, 40), (64, 84)]), "blue", sh=False, clip=rpoly(pts, 4), flat=True)
     P(g, poly_d([(64, 40), (110, 40), (64, 84)]), "pink", sh=False, clip=rpoly(pts, 4), flat=True)
-    I(g, "M 64 6 V 84 M 18 40 H 110", "#FFFFFF", w=2.2, op=0.9)
+    I(g, "M 64 6 V 84 M 18 40 H 110", "#FFFFFF", w=2.2, op=0.9, clip=rpoly(pts, 4))
     g.xf = None
 
 
@@ -75,20 +83,26 @@ def _(g):
         P(g, spark_d(x, y, r_, 1), "yellow", sh=False, flat=True)
 
 
-@sym("1f3ae", "video game controller: a slate gamepad with two grips, a pearl cross D-pad on the left, four coloured action buttons on the right and two small centre buttons")
+@sym("1f3ae", "video game controller: a slate gamepad with two grips, a pearl cross D-pad on the left, four coloured action buttons on the right, two thumbsticks below them and two small centre buttons")
 def _(g):
     # shoulder humps with a slight centre dip and bumpers behind them; a flat top edge read as cropped by the canvas
-    body = "M 28 36 C 42 29 54 33 64 35 C 74 33 86 29 100 36 C 118 42 124 78 116 102 C 110 116 94 114 88 98 C 84 90 78 88 64 88 C 50 88 44 90 40 98 C 34 114 18 116 12 102 C 4 78 10 42 28 36 Z"
+    body = "M 28 36 C 42 29 54 33 64 35 C 74 33 86 29 100 36 C 118 42 124 78 116 102 C 110 116 94 116 88 101 C 85 95 78 93 64 93 C 50 93 43 95 40 101 C 34 116 18 116 12 102 C 4 78 10 42 28 36 Z"
     for x in (24, 78):
         P(g, rr(x, 27, 26, 12, 5), "steel", sh=False, bbox=(x, 27, x + 26, 39), gloss=True, crown=0.6)
     P(g, body, "slate", bbox=(6, 29, 122, 116), gloss=True)
     dark_rim(g, body, op=0.45)
-    # D-pad and face buttons pushed outward so the centre buttons keep a >= 4px gap on both sides
-    P(g, Shape().fill(rr(24, 52, 24, 8, 3)).fill(rr(32, 44, 8, 24, 3)), "pearl", sh=True)
-    for x, y, c in ((94, 47, "yellow"), (94, 69, "green"), (83, 58, "blue"), (105, 58, "red")):
+    # D-pad and face buttons sit high and outward to leave the lower middle to the thumbsticks
+    P(g, Shape().fill(rr(18, 51, 24, 8, 3)).fill(rr(26, 43, 8, 24, 3)), "pearl", sh=True)
+    for x, y, c in ((95.5, 43, "yellow"), (95.5, 64, "green"), (85, 53.5, "blue"), (106, 53.5, "red")):
         P(g, circ(x, y, 6), c, sh=True, flat=False)
-    P(g, rr(55, 54, 7, 4, 2), "pearl", sh=False)
-    P(g, rr(66, 54, 7, 4, 2), "pearl", sh=False)
+    P(g, rr(55, 52, 7, 4, 2), "pearl", sh=False)
+    P(g, rr(66, 52, 7, 4, 2), "pearl", sh=False)
+    # the dish is shaded opposite to the cap, dark at the upper left, so it reads as hollow
+    for x in (48, 80):
+        P(g, circ(x, 77, 11.5), "plum", sh=False, flat=True)
+        P(g, circ(x, 75.5, 9), "steel", sh=True, gloss=True)
+        I(g, circ(x, 75.5, 6.2), "#8E9ACB")
+        I(g, circ(x + 0.9, 76.4, 5.1), "#C5CCE6")
 
 
 @sym("1f579", "joystick: a slate base with a red glossy ball on a short stick, two small coloured buttons and a rounded front edge")
@@ -103,29 +117,31 @@ def _(g):
 
 @sym("1f3b0", "slot machine: a red cabinet with a gold top lamp, a pearl window showing three red sevens, a coin tray and a steel side lever with a red ball knob")
 def _(g):
-    L(g, "M 108 44 V 82", 5, "steel", sh=True)
-    P(g, circ(108, 38, 9), "red", sh=True, gloss=True)
-    P(g, rr(18, 12, 84, 104, 10), "red", bbox=(18, 12, 102, 116), gloss=True)
-    P(g, rr(30, 8, 60, 12, 6), "gold", sh=True)
-    P(g, rr(28, 36, 64, 36, 5), "pearl", hem=True, sh=False)
-    for x in (34, 54, 74):
-        I(g, rr(x, 40, 16, 28, 2), "#E6EAF8")
-        I(g, Shape().glyphs("7", x + 8, 54, 20, grow=1.6), "#E53650")
-    P(g, rr(34, 88, 52, 12, 4), "plum", sh=False, flat=True)
-    P(g, circ(60, 82, 3.5), "gold", sh=False)
+    L(g, "M 96 70 H 110 V 40", 5.4, "steel", sh=True)
+    P(g, circ(110, 36, 9.5), "red", sh=True, gloss=True)
+    P(g, rr(14, 12, 84, 104, 10), "red", bbox=(14, 12, 98, 116), gloss=True)
+    P(g, rr(96, 62, 8, 16, 3), "gold", sh=True)
+    P(g, rr(26, 8, 60, 12, 6), "gold", sh=True)
+    P(g, rr(22, 34, 68, 38, 5), "pearl", hem=True, sh=False)
+    for x in (26, 47, 68):
+        I(g, rr(x, 38, 18, 30, 2.5), "#E6EAF8")
+        I(g, Shape().glyphs("7", x + 9, 53, 19, grow=1.4), "#E53650")
+    P(g, rr(30, 88, 52, 14, 4), "slate", sh=False, flat=True)
+    P(g, circ(56, 80, 4), "gold", sh=False)
 
 
-@sym("1f3b2", "game die: a pearl cube in three-quarter view showing five pips on the front face, three on the top and two on the right side, with rounded edges")
+@sym("1f3b2", "game die: a pearl cube in three-quarter view showing five pips on the front face, three on the top and one on the right side, with rounded edges")
 def _(g):
-    P(g, poly_d([(18, 44), (82, 44), (82, 112), (18, 112)]), "pearl", hem=True, bbox=(18, 44, 82, 112), gloss=True)
-    P(g, poly_d([(82, 44), (112, 24), (112, 90), (82, 112)]), "storm", sh=False, bbox=(82, 24, 112, 112))
-    P(g, poly_d([(18, 44), (48, 24), (112, 24), (82, 44)]), "pearl", sh=False, hem=True, bbox=(18, 24, 112, 44))
-    for x, y in ((32, 58), (68, 58), (50, 78), (32, 98), (68, 98)):
+    hull = rpoly([(18, 44), (48, 24), (112, 24), (112, 90), (82, 112), (18, 112)], 7)
+    P(g, poly_d([(18, 44), (82, 44), (82, 112), (18, 112)]), "pearl", hem=True, bbox=(18, 44, 82, 112), gloss=True, clip=hull)
+    P(g, poly_d([(82, 44), (112, 24), (112, 90), (82, 112)]), "storm", sh=False, bbox=(82, 24, 112, 112), clip=hull)
+    P(g, poly_d([(18, 44), (48, 24), (112, 24), (82, 44)]), "pearl", sh=False, hem=True, bbox=(18, 24, 112, 44), clip=hull)
+    for x, y in ((32, 59), (68, 59), (50, 78), (32, 97), (68, 97)):
         I(g, Shape().disc(x, y, 6), INKC)
     for x, y in ((44, 39), (65, 34), (86, 29)):
         I(g, ell(x, y, 4.4, 2.5), INKC)
-    for x, y in ((92, 54), (102, 82)):
-        I(g, ell(x, y, 3.2, 4.8), "#3B1A2E")
+    # Opposite faces add up to 7, so 2 can never sit beside 5.
+    I(g, Shape().fill(ell(97, 68, 4.6, 7.4)), INKC)
 
 
 @sym("1f9e9", "puzzle piece: a teal jigsaw piece with round knobs sticking out of the top and right sides and matching round dents on the left and bottom")
@@ -137,9 +153,7 @@ def _(g):
            + arcpts(106, 74, 14, 244.6, 475.4) + arcpts(90, 102, 10, 0, 90, 6)
            + arcpts(62, 112, 13, 0, -180) + arcpts(34, 102, 10, 90, 180, 6)
            + arcpts(24, 74, 13, 90, -90) + arcpts(34, 46, 10, 180, 270, 6))
-    body = poly_d(pts)
-    P(g, body, "teal", bbox=(24, 14, 120, 112), gloss=True, crown=0.7)
-    HL(g, "M 34 48 H 46", 4, 0.7)
+    P(g, poly_d(pts), "teal", bbox=(24, 14, 120, 112), gloss=True, crown=0.7)
 
 
 @sym("1f9f8", "teddy bear: a brown bear sitting front-on with round ears with pink inner ears, a sand muzzle, dark eyes and nose, a red bow tie, arms and feet pads")
@@ -147,49 +161,63 @@ def _(g):
     for x in (30, 98):
         P(g, circ(x, 28, 14), "brown", sh=True)
         P(g, circ(x, 28, 7), "rose", sh=False, flat=True)
-    for x in (27, 101):
-        P(g, circ(x, 78, 12), "brown", sh=True)
+    P(g, ell(64, 88, 30, 30), "brown", bbox=(34, 58, 94, 118), gloss=True)
+    P(g, ell(64, 92, 18, 20), "sand", sh=False)
+    for s in (-1, 1):
+        L(g, f"M {64 + s * 27} 77 C {64 + s * 35} 80 {64 + s * 39} 86 {64 + s * 37} 94", 19, "brown", sh=True)
     for x in (36, 92):
         P(g, circ(x, 110, 13), "brown", sh=True)
-        P(g, circ(x, 112, 6), "sand", sh=False, flat=True)
-    P(g, ell(64, 86, 30, 30), "brown", bbox=(34, 56, 94, 116), gloss=True)
-    P(g, ell(64, 90, 18, 20), "sand", sh=False)
+        P(g, circ(x, 112, 6.5), "sand", sh=False, flat=True)
     P(g, circ(64, 40, 32), "brown", bbox=(32, 8, 96, 72), gloss=True, crown=0.7)
     P(g, ell(64, 50, 15, 12), "sand", sh=False)
     for x in (52, 76):
-        I(g, Shape().disc(x, 38, 3.6), INKC)
-        I(g, Shape().disc(x - 1, 37, 1.1), "#FFFFFF")
+        I(g, Shape().disc(x, 38, 3.9), INKC)
+        I(g, Shape().disc(x - 1.1, 36.8, 1.2), "#FFFFFF")
     P(g, ell(64, 46, 5.5, 4), "plum", sh=False, flat=True)
     I(g, "M 64 50 V 54 M 58 56 Q 64 60 70 56", INKC, w=2)
-    P(g, Shape().fill(rpoly([(64, 70), (46, 62), (46, 78)], 3)).fill(rpoly([(64, 70), (82, 62), (82, 78)], 3)), "red", sh=True, flat=False)
+    P(g, Shape().fill(rpoly([(67, 72), (45, 63), (45, 81)], 4)).fill(rpoly([(61, 72), (83, 63), (83, 81)], 4)), "red", sh=True, flat=False)
+    P(g, rr(58.5, 66.5, 11, 11, 4), "red", sh=True)
 
 
 @sym("1faa9", "mirror ball: a silver sphere covered in a grid of shiny square mirror tiles with bright white sparkle stars and a small gold cap on top")
 def _(g):
-    P(g, rr(58, 4, 12, 12, 3), "gold", sh=True)
-    P(g, circ(64, 68, 50), "steel", bbox=(14, 18, 114, 118), gloss=True, crown=0.7)
-    cl = circle_d(64, 68, 50)
-    for k in range(-4, 5):
-        I(g, Shape().stroke(f"M {64 + k * 12} 18 Q {64 + k * 18} 68 {64 + k * 12} 118", 1.6), "#5C678F", op=0.5, clip=cl)
-    for y in range(26, 118, 13):
-        half = math.sqrt(max(0, 50 ** 2 - (y - 68) ** 2))
-        I(g, f"M {64 - half} {y} Q 64 {y + 6} {64 + half} {y}", "#5C678F", w=1.6, op=0.5, clip=cl)
-    for x, y, r_ in ((40, 44, 9), (92, 78, 7), (86, 38, 6), (50, 96, 6)):
-        P(g, spark_d(x, y, r_ * 1.3, 1), "pearl", sh=False, flat=True)
+    L(g, circle_d(64, 9, 4), 2.8, "gold", sh=False, flat=True)
+    P(g, circ(64, 70, 49), "steel", bbox=(15, 21, 113, 119), gloss=True, crown=0.7)
+    cl = circle_d(64, 70, 49)
+    # Meridians and parallels of one tilted sphere, so tiles shrink toward the edge.
+    for a in (-66, -44, -22, 0, 22, 44, 66):
+        rx = 49 * math.sin(math.radians(a))
+        I(g, f"M 64 21 C {f(64 + rx * 1.33)} 26 {f(64 + rx * 1.33)} 114 64 119", "#5C678F", w=1.7, op=0.5, clip=cl)
+    for a in (-58, -36, -14, 8, 30, 52):
+        y, half = 70 + 49 * math.sin(math.radians(a)), 49 * math.cos(math.radians(a))
+        I(g, f"M {f(64 - half)} {f(y)} Q 64 {f(y + 10 * math.cos(math.radians(a)))} {f(64 + half)} {f(y)}", "#5C678F", w=1.7, op=0.5, clip=cl)
+    P(g, rr(55, 13, 18, 13, 4), "gold", sh=True)
+    for x, y, r_ in ((40, 46, 12), (92, 80, 9), (86, 42, 8), (50, 98, 8)):
+        P(g, spark_d(x, y, r_, 1), "pearl", sh=False, flat=True)
 
 
-@sym("1fa86", "nesting dolls: a large red matryoshka with a pearl face and flowered apron beside a smaller blue one and a tiny yellow one, each with a head scarf")
+@sym("1fa86", "nesting dolls: a large red matryoshka with a round scarfed head, a pearl face and a flowered apron beside a smaller blue one and a tiny yellow one")
 def _(g):
-    def doll(cx, base, h, ramp, s):
-        P(g, f"M {cx - 22 * s} {base} C {cx - 30 * s} {base - h * 0.5} {cx - 18 * s} {base - h * 0.9} {cx} {base - h} C {cx + 18 * s} {base - h * 0.9} {cx + 30 * s} {base - h * 0.5} {cx + 22 * s} {base} Z", ramp, sh=True, gloss=True, bbox=(cx - 30 * s, base - h, cx + 30 * s, base))
-        P(g, circ(cx, base - h * 0.64, 13 * s), "pearl", hem=True, sh=False)
-        I(g, Shape().disc(cx - 4 * s, base - h * 0.66, 1.6 * s) + Shape().disc(cx + 4 * s, base - h * 0.66, 1.6 * s), INKC)
-        I(g, Shape().disc(cx, base - h * 0.58, 1.4 * s), "#E53650")
-        P(g, ell(cx, base - h * 0.3, 11 * s, 14 * s), "yellow", sh=False, flat=True)
-        P(g, circ(cx, base - h * 0.3, 4 * s), "red", sh=False, flat=True)
-    doll(40, 116, 100, "red", 1.4)
-    doll(92, 116, 72, "blue", 1.0)
-    doll(116 - 4, 116, 44, "yellow", 0.7)
+    d = ("M -18 0 C -28 -5 -32 -20 -31 -34 C -30 -48 -20 -53 -17 -62 C -27 -76 -21 -101 0 -101 C 21 -101 27 -76 17 -62 "
+         "C 20 -53 30 -48 31 -34 C 32 -20 28 -5 18 0 Q 0 3 -18 0 Z")
+    for cx, s, robe, scarf, apron in ((38, 1.08, "red", "yellow", "sand"), (83, 0.8, "blue", "pink", "cream"), (109, 0.52, "yellow", "teal", "cream")):
+        g.xf = mm(T(cx, 118), S(s))
+        P(g, d, robe, sh=True, gloss=False, bbox=(-31, -101, 31, 0))
+        P(g, "M -40 -110 H 40 V -56 Q 0 -44 -40 -56 Z", scarf, sh=False, clip=d, bbox=(-24, -101, 24, -50))
+        P(g, circ(0, -78, 15), "pearl", hem=True, sh=True)
+        I(g, "M -15 -78 C -14 -98 14 -98 15 -78 C 9 -80 3 -85 0 -89 C -3 -85 -9 -80 -15 -78 Z", "#7A3B26")
+        I(g, Shape().disc(-5.4, -76, 2.2) + Shape().disc(5.4, -76, 2.2), INKC)
+        I(g, Shape().disc(-9, -71, 2.4) + Shape().disc(9, -71, 2.4), "#FF6BA6", op=0.45)
+        I(g, "M -3 -70 Q 0 -67.5 3 -70", "#E53650", w=2)
+        P(g, Shape().fill(rpoly([(1, -58), (-11, -63), (-10, -51)], 2.5)).fill(rpoly([(-1, -58), (11, -63), (10, -51)], 2.5)), scarf, sh=True)
+        P(g, circ(0, -58, 3.4), scarf, sh=True)
+        P(g, ell(0, -26, 17, 19), apron, sh=False)
+        petals = Shape()
+        for k in range(5):
+            petals.disc(*arc_pt(0, -26, 6.2, -90 + 72 * k), 4.6)
+        P(g, petals, "red" if robe != "yellow" else "pink", sh=False)
+        I(g, Shape().disc(0, -26, 3), "#FFCF38")
+        g.xf = None
 
 
 def suit(g, kind):
@@ -202,7 +230,8 @@ def suit(g, kind):
         lit(g, "s", sh_, "plum", bbox=(16, 12, 112, 118), shadow=None, gloss=True, hem="#B7A9D9")
         dark_rim(g, sh_)
     else:
-        sh_ = Shape().disc(64, 36, 25).disc(36, 74, 25).disc(92, 74, 25).fill("M 64 64 C 64 96 58 106 44 118 H 84 C 70 106 64 96 64 64 Z")
+        # the stem starts inside the top lobe and fills the gap between the side lobes, so all four parts are one piece
+        sh_ = Shape().disc(64, 36, 25).disc(36, 74, 25).disc(92, 74, 25).fill("M 50 50 L 57 80 C 58 98 55 108 44 118 H 84 C 73 108 70 98 71 80 L 78 50 Z")
         lit(g, "s", sh_, "plum", bbox=(10, 10, 118, 118), shadow=None, gloss=True, hem="#B7A9D9")
         dark_rim(g, sh_)
 
@@ -220,23 +249,32 @@ def _(g):
     dark_rim(g, sh_)
 
 
+def jester(g, hat, middle, suit, skin="skin"):
+    P(g, rr(58, 84, 12, 16, 4), skin, sh=False, flat=True)
+    P(g, rpoly([(40, 97), (50, 91), (57, 99), (64, 93), (71, 99), (78, 91), (88, 97), (86, 111), (42, 111)], 2.5), suit, sh=True)
+    P(g, circ(64, 75, 16), skin, sh=True, flat=False)
+    # Three-pointed jester hat raised cleanly clear of forehead and eyes
+    P(g, "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z", hat, sh=True, gloss=True)
+    P(g, "M 64 20 L 73 42 L 64 56 L 55 42 Z", middle, sh=False, flat=True)
+    P(g, "M 47 63 Q 64 57 81 63 L 82 57 Q 64 51 46 57 Z", "gold", sh=False, flat=True)
+    for x, y in ((38, 27), (64, 18), (90, 27)):
+        P(g, circ(x, y, 5), "gold", sh=True)
+    I(g, Shape().disc(58, 74, 2.5) + Shape().disc(70, 74, 2.5), INKC)
+    I(g, "M 57 82 Q 64 88 71 82", "#E53650", w=2.6)
+
+
+def joker_card(g, hat, middle, suit, ink):
+    P(g, rr(26, 6, 76, 116, 9), "pearl", hem=True, bbox=(26, 6, 102, 122), gloss=True)
+    g.xf = mm(T(0, 3), S(0.88, 0.88, 64, 70))
+    jester(g, hat, middle, suit)
+    g.xf = None
+    I(g, Shape().glyphs("J", 35, 19, 12, grow=0.35), ink)
+    I(g, Shape().glyphs("J", 93, 109, 12, grow=0.35).tf(R(180, 93, 109)), ink)
+
+
 @sym("1f0cf", "joker card: a pearl playing card with a periwinkle edge showing a smiling jester in a purple and red three-pointed hat with gold bells and crisp J corner indices")
 def _(g):
-    P(g, rr(26, 6, 76, 116, 9), "pearl", hem=True, bbox=(26, 6, 102, 122), gloss=True)
-    # Ruffled jester collar
-    P(g, "M 42 96 L 50 91 L 57 99 L 64 89 L 71 99 L 78 91 L 86 96 L 84 108 H 44 Z", "red", sh=False, flat=True)
-    P(g, circ(64, 75, 16), "skin", sh=False, flat=False)
-    # Three-pointed jester hat raised cleanly clear of forehead and eyes
-    P(g, "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z", "purple", sh=True, gloss=True)
-    P(g, "M 64 20 L 73 42 L 64 56 L 55 42 Z", "red", sh=False, flat=True)
-    P(g, "M 47 62 Q 64 56 81 62 L 82 58 Q 64 52 46 58 Z", "gold", sh=False, flat=True)
-    for x, y in ((38, 26), (64, 17), (90, 26)):
-        P(g, circ(x, y, 4.4), "gold", sh=True)
-    I(g, Shape().disc(58, 74, 2.2) + Shape().disc(70, 74, 2.2), INKC)
-    I(g, "M 57 82 Q 64 88 71 82", "#E53650", w=2.4)
-    # Crisp small J corner indices cleanly separated from artwork
-    I(g, Shape().glyphs("J", 35, 18, 11, grow=0.35), "#E53650")
-    I(g, Shape().glyphs("J", 93, 111, 11, grow=0.35).tf(R(180, 93, 111)), "#E53650")
+    joker_card(g, "purple", "red", "red", "#E53650")
 
 
 @sym("1f004", "mahjong red dragon tile: a pearl tile with a green edge showing the bold red character zhong")
@@ -246,16 +284,24 @@ def _(g):
     I(g, Shape().glyphs("中", 62, 60, 62, mode="box", grow=2.6), "#E53650")
 
 
-@sym("1f3b4", "flower playing cards: a red hanafuda card with a pearl inner panel showing a pink plum blossom of five petals on a brown branch, with a dark lower label strip")
+@sym("1f3b4", "flower playing cards: a red-bordered hanafuda card with a cream face showing a dark plum branch with three pink plum blossoms and a red poem ribbon")
 def _(g):
-    P(g, rr(26, 6, 76, 116, 8), "red", bbox=(26, 6, 102, 122), gloss=True)
-    P(g, rr(34, 14, 60, 80, 4), "pearl", sh=False, hem=True)
-    L(g, "M 38 90 C 52 72 60 60 84 36", 4, "brown", sh=False, flat=True)
-    for k in range(5):
-        a = math.radians(-90 + 72 * k)
-        P(g, circ(66 + 11 * math.cos(a), 52 + 11 * math.sin(a), 8), "pink", sh=False, flat=True)
-    P(g, circ(66, 52, 5), "yellow", sh=False, flat=True)
-    P(g, rr(34, 100, 60, 14, 3), "plum", sh=False, flat=True)
+    P(g, rr(26, 6, 76, 116, 7), "red", bbox=(26, 6, 102, 122), gloss=True)
+    face = rr(33, 13, 62, 102, 3)
+    P(g, face, dict(RAMPS["cream"], falloff="#FBE6BC", deep="#EBC58E"), sh=False, crown=0.4)
+    P(g, "M 26 96 Q 52 82 70 96 Q 84 104 102 98 V 122 H 26 Z", "slate", sh=False, clip=face, flat=True)
+    g.xf = R(9, 84, 72)
+    P(g, rr(78, 60, 12, 36, 2), "red", sh=True, flat=True)
+    g.xf = None
+    I(g, "M 40 102 C 42 80 60 72 62 54 C 64 40 74 34 84 24 M 53 74 C 46 66 44 56 44 46 M 62 54 C 70 54 78 58 84 58", "#54222D", w=4.6, clip=face)
+    for cx, cy, r_, rot in ((70, 38, 8.2, 0), (45, 50, 7.2, 20), (56, 74, 7.6, -14)):
+        petals = Shape()
+        for k in range(5):
+            petals.disc(*arc_pt(cx, cy, r_ * 0.86, rot - 90 + 72 * k), r_ * 0.62)
+        P(g, petals.disc(cx, cy, r_ * 0.6), "pink", sh=True)
+        I(g, Shape().disc(cx, cy, r_ * 0.36), "#FFCF38")
+    for x, y in ((85, 22), (84, 58)):
+        P(g, circ(x, y, 3.6), "pink", sh=False)
 
 
 @sym("1f52b", "pistol: a simple semi-automatic handgun in left-facing side view with a brushed steel slide with rear serrations, front and rear sights and an ejection port, a dark frame with a trigger guard and trigger, and a textured dark grip raked gently back")

@@ -7,7 +7,6 @@
     <radialGradient id="s2426-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
     <radialGradient id="s2426-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
     <radialGradient id="s2426-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.45" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
-    <filter id="s2426-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s2426-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M249 -201V-218Q249 -252 240 -275.5Q231 -299 210 -321.5Q189 -344 152 -373Q97 -417 74 -457Q51 -497 51 -549Q51 -630 102.5 -677Q154 -724 250 -724Q355 -724 447 -675L416 -605Q331 -647 256 -647Q197 -647 166 -621Q135 -595 135 -547Q135 -522 142.5 -501Q150 -480 169.5 -458Q189 -436 225 -406Q261 -376 281.5 -351Q302 -326 310.5 -297.5Q319 -269 319 -228V-201ZM280 14Q255 14 237 -2Q219 -18 219 -54Q219 -121 280 -121Q342 -121 342 -54Q342 14 280 14Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.43" stroke-linejoin="round" transform="matrix(0.09 0 0 0.09 40.38 97.67)" /></mask>
     <radialGradient id="s2426-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#F0FF9C" /><stop offset="26%" stop-color="#B6EB3F" /><stop offset="58%" stop-color="#84D445" /><stop offset="86%" stop-color="#5CC24A" /><stop offset="100%" stop-color="#2B9557" /></radialGradient>
     <radialGradient id="s2426-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
@@ -15,9 +14,9 @@
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s2426-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2426-blur-11)" /></g>
+    <g clip-path="url(#s2426-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p0-crown)" /></g>
   </g>
   <g id="layer-p1">
-    <g mask="url(#s2426-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2426-blur-11)" /></g>
+    <g mask="url(#s2426-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2426-p1-crown)" /></g>
   </g>
 </svg>

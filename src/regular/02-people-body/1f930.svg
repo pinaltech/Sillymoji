@@ -135,7 +135,7 @@
   <g id="actor-a1">
     <path d="M 40.25 35.45 C 41.04 17.69 50.77 9.55 64 9.55 C 77.23 9.55 87.18 17.69 87.86 35.45 C 88.77 52.97 91.03 67.11 86.73 78.42 C 83.56 86.45 75.42 88.71 64 88.71 C 52.58 88.71 44.44 86.45 41.27 78.42 C 36.97 67.11 39.23 52.97 40.25 35.45 Z" fill="url(#s1f930-hair-chestnut-a1)" />
     <path d="M 30.41 106.13 L 30.41 99.93 C 30.41 89.41 43.85 64.85 64 64.85 C 84.15 64.85 97.59 89.41 97.59 99.93 L 97.59 106.13 Q 97.59 118 85.71 118 Q 64 119.81 42.29 118 Q 30.41 118 30.41 106.13 Z" fill="url(#s1f930-shirt-a1)" />
-    <ellipse cx="64" cy="66.77" rx="9.95" ry="5.88" fill="#9C1E63" fill-opacity="0.34" />
+    <g clip-path="url(#s1f930-clip-torso-a1)"><ellipse cx="64" cy="66.77" rx="9.95" ry="5.88" fill="#9C1E63" fill-opacity="0.34" /></g>
     <ellipse cx="64" cy="64.74" rx="7.46" ry="4.98" fill="url(#s1f930-neck-a1)" />
     <g clip-path="url(#s1f930-clip-torso-a1)"><ellipse cx="64" cy="98.77" rx="28.72" ry="26.01" fill="url(#s1f930-belly-a1)" /></g>
     <g clip-path="url(#s1f930-clip-torso-a1)"><ellipse cx="56.65" cy="84.07" rx="12.44" ry="7.92" fill="#FFFFFF" fill-opacity="0.22" /></g>
