@@ -443,7 +443,7 @@ TEETH_D = "M 36.8 72.2 Q 64.0 75.5 91.2 72.2 L 91.0 77.0 C 90.8 78.6 89.4 79.6 8
 TSHADOW_D = "M 35.0 78.8 Q 64.0 82.0 93.0 78.8 L 93.0 81.8 Q 64.0 85.0 35.0 81.8 Z"
 
 
-def grin(doc, sx=1.0, sy=1.0, ty=0.0, teeth=True, tongue=True, tongue_ry=10.4):
+def grin(doc, sx=1.0, sy=1.0, ty=0.0, teeth=True, tongue=True, tongue_ry=10.4, extra=""):
     fn = affine(sx, sy, 0, ty, 64, 71.9)
     d = map_path(MOUTH_D, fn)
     td = map_path(TEETH_D, fn) if teeth else None
@@ -453,7 +453,7 @@ def grin(doc, sx=1.0, sy=1.0, ty=0.0, teeth=True, tongue=True, tongue_ry=10.4):
         cy = 102.8
         y = 71.9 + (cy - 71.9) * sy + ty
         tg = (64, y, 19.5 * sx, tongue_ry * sy)
-    return doc.open_mouth(d, teeth=td, shadow=ts, tongue=tg)
+    return doc.open_mouth(d, teeth=td, shadow=ts, tongue=tg, extra=extra)
 
 
 # ---------------------------------------------------------------- liquids (Shader 3)
@@ -576,27 +576,6 @@ def cr_path(points, closed=True, tension=1.0):
 def layer(id_, *parts):
     inner = "\n".join(f"    {p}" for p in parts if p)
     return f'  <g id="{id_}">\n{inner}\n  </g>'
-
-
-def tongue_tab(doc, cx, top, w, h, rot=0.0, groove=True, shadow=True):
-    """Single smooth tongue tab (round-bottomed), hanging from y=top; rotates about (cx, top)."""
-    r = w / 2
-    x0, x1 = cx - r, cx + r
-    yb = top + h - r
-    d = f"M {pt((x0, top))} L {pt((x0, yb))} A {f(r)} {f(r)} 0 0 0 {pt((x1, yb))} L {pt((x1, top))} Z"
-    tg = doc.rad(f"tongue-tab-{f(cx)}-{f(top)}-{f(w)}-{f(h)}".replace(".", "_"),
-                 f'gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(top + h * 0.28)}" r="{f(h * 1.08)}" fx="{f(cx - 3)}" fy="{f(top + h * 0.1)}"',
-                 [(0, "#FF8DA8"), (50, "#FF5480"), (100, "#D1285C")])
-    sh = doc.filt("blur-shadow")
-    fine = doc.filt("blur-fine")
-    tf = f' transform="rotate({f(rot)} {f(cx)} {f(top)})"' if rot else ""
-    o = []
-    if shadow:
-        o.append(f'<path d="{d}" transform="translate(0.6 1.8)" fill="#C9483B" fill-opacity="0.22" filter="{sh}" />')
-    o.append(f'<path d="{d}" fill="{tg}" stroke="{TONGUE_EDGE}" stroke-opacity="0.85" stroke-width="2.2" stroke-linejoin="round" />')
-    if groove:
-        o.append(f'<path d="M {pt((cx, top + 3))} L {pt((cx, top + h * 0.62))}" stroke="{TONGUE_EDGE}" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" filter="{fine}" />')
-    return f'<g{tf}>' + "".join(o) + "</g>"
 
 
 def star_path(cx, cy, ro, ri, rot_deg=-90):

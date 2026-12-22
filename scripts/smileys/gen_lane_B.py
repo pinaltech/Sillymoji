@@ -1268,15 +1268,15 @@ def hand(doc, name, cx, cy, s=1.0, rot=0.0, thumb=1):
     return sh + "\n    " + volume_masked(doc, name, mask, HAND, (cx - 24 * s, cy - 22 * s, 48 * s, 44 * s), inside=seams)
 
 
-def monkey_head(doc, nostril_y=84, ear_r=15, ear_x=20):
+def monkey_head(doc, nostril_y=84, ear_r=15, ear_x=20, ear_y=64, ear_in=0.55, head_rx=50):
     blur_filters(doc)
     parts = []
     doc.d("skin-under", '<mask id="@skin-under" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF">'
-          + "".join(circles_shapes([(64, 64, 50), (ear_x, 64, ear_r), (128 - ear_x, 64, ear_r)])) + "</g></mask>")
+          + ell(64, 64, head_rx, 50) + "".join(circles_shapes([(ear_x, ear_y, ear_r), (128 - ear_x, ear_y, ear_r)])) + "</g></mask>")
     for nm, x in (("l", ear_x), ("r", 128 - ear_x)):
-        parts.append(volume(doc, f"ear-{nm}", circles_shapes([(x, 64, ear_r)]), BROWN, cbox([(x, 64, ear_r)])))
-        parts.append(volume(doc, f"ear-in-{nm}", [ell(x, 65, ear_r * 0.55, ear_r * 0.64)], HONEY, ebox(x, 65, ear_r * 0.55, ear_r * 0.64)))
-    parts.append(volume(doc, "head", [ell(64, 64, 50, 50)], BROWN, (14, 14, 100, 100)))
+        parts.append(volume(doc, f"ear-{nm}", circles_shapes([(x, ear_y, ear_r)]), BROWN, cbox([(x, ear_y, ear_r)])))
+        parts.append(volume(doc, f"ear-in-{nm}", [ell(x, ear_y + 1, ear_r * ear_in, ear_r * (ear_in + 0.09))], HONEY, ebox(x, ear_y + 1, ear_r * ear_in, ear_r * (ear_in + 0.09))))
+    parts.append(volume(doc, "head", [ell(64, 64, head_rx, 50)], BROWN, (64 - head_rx, 14, 2 * head_rx, 100)))
     parts.append(f'<path d="M 38 28 C 46 20 58 18 68 20" fill="none" stroke="#E8AA7C" stroke-opacity="0.44" stroke-width="3.4" stroke-linecap="round" filter="url(#@blur-soft)" />')
     doc.add(G("layer-head", *parts))
     mask_shapes = [ell(46, 60, 20, 20), ell(82, 60, 20, 20), ell(64, 86, 27, 23)]
@@ -1309,11 +1309,12 @@ def e_1f648():
 def e_1f649():
     d = new("1f649", "hear-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, a gentle smile, and two plump caramel hands pressed over its ears.")
     s0 = len(d.layers)
-    monkey_head(d, ear_r=17.5, ear_x=21.5)  # bigger ears, so a rim shows all round the hand that covers them
+    # The head hides the inner half of each ear, so the hands centre on the visible outer half.
+    monkey_head(d, ear_r=21, ear_x=22.5, ear_y=57, ear_in=0.7, head_rx=46)
     d.add(monkey_eyes(d))
     d.add(monkey_smile(d))
-    d.add(G("layer-hands", hand(d, "hand-l", 23, 66.5, 0.9, 8, 0), hand(d, "hand-r", 105, 66.5, 0.9, -8, 0)))
-    scaled_layers(d, s0, 0.93, 6.5)
+    d.add(G("layer-hands", hand(d, "hand-l", 17.5, 59.5, 0.94, 28, 0), hand(d, "hand-r", 110.5, 59.5, 0.94, -28, 0)))
+    scaled_layers(d, s0, 0.9, 6.4)
     return d
 
 

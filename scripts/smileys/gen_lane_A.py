@@ -439,38 +439,143 @@ def g_1f972():
 
 # ============================================================ face-tongue
 def throat_shade(d, key, shape, tf, unrot, mouth_d, top, lip):
-    """Darkens the part of a tongue-like shape still inside the mouth. The fade reaches zero before the lip at y=lip:
-    ending on the lip leaves a hard line that makes the tongue look transparent."""
+    """Darkens the part of a shape still inside the mouth. The fade reaches zero before the lip at y=lip:
+    ending on the lip leaves a hard line that makes the shape look transparent."""
     shade = d.lin(f"throat-{key}", f'gradientUnits="userSpaceOnUse" x1="0" y1="{f(top)}" x2="0" y2="{f(top + (lip - top) * 0.86)}"',
                   [(0, "#451732", .92), (45, "#5A1233", .5), (100, "#5A1233", 0)], True)
     mcl = d.clip(d.uid("clip-mouth-tongue-"), f'<path d="{mouth_d}" />')
     return f'<g clip-path="{mcl}" transform="{unrot}"><g transform="{tf}"><path d="{shape}" fill="{shade}" /></g></g>'
 
 
-def tongue_pill(d, mouth_d, cx, top, w, h, lip, rot=0.0):
-    r = w / 2
-    pill = (f"M {f(cx - r)} {f(top + r)} A {f(r)} {f(r)} 0 0 1 {f(cx + r)} {f(top + r)} L {f(cx + r)} {f(top + h - r)} "
-            f"A {f(r)} {f(r)} 0 0 1 {f(cx - r)} {f(top + h - r)} Z")
-    key = f"{f(cx)}-{f(top)}".replace(".", "_")
-    tg = d.rad(f"tongue-out-{key}", f'gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(top + h * 0.45)}" r="{f(h * 0.9)}" fx="{f(cx - 3)}" fy="{f(top + h * 0.3)}"',
-               [(0, "#FF8DA8"), (50, "#FF5480"), (100, "#D1285C")])
-    sh = d.filt("blur-shadow")
-    tf = f'rotate({f(rot)} {f(cx)} {f(top)})'
-    unrot = f'rotate({f(-rot)} {f(cx)} {f(top)})'
-    return (f'<path d="{pill}" transform="{tf} translate(0.6 1.8)" fill="#C9483B" fill-opacity="0.22" filter="{sh}" />'
-            f'<g transform="{tf}"><path d="{pill}" fill="{tg}" stroke="{TONGUE_EDGE}" stroke-opacity="0.85" stroke-width="2.2" />'
-            f'<path d="M {f(cx)} {f(top + h * 0.45)} L {f(cx)} {f(top + h * 0.72)}" stroke="{TONGUE_EDGE}" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" filter="{d.filt("blur-fine")}" />'
-            f'{throat_shade(d, key, pill, tf, unrot, mouth_d, top, lip)}</g>')
+def _flatten(d, n=24):
+    out, cur = [], None
+    for cmd, v in parse_path(d):
+        if cmd == "Z":
+            continue
+        pts = [(v[i], v[i + 1]) for i in range(0, len(v), 2)]
+        if cmd in "ML":
+            out += pts
+        else:
+            c = [cur] + pts
+            for k in range(1, n + 1):
+                q, t = c, k / n
+                while len(q) > 1:
+                    q = [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t) for (x0, y0), (x1, y1) in zip(q, q[1:])]
+                out.append(q[0])
+        cur = pts[-1]
+    return out
 
 
-def tongue_out(d, sx, sy, ty, cx=64.0, w=21.0, h=27.0, rot=0.0, depth=0.45, teeth=True):
-    """Open grin with the tongue sticking out (spec 5.4): one rounded pill that starts INSIDE the cavity (its
-    hidden part is shaded dark so it emerges from the throat) and runs out over the lower lip, hanging below the mouth.
-    Never a flat tab pasted under a closed smile line.  Returns (mouth_xml, tongue_xml)."""
+def _inside(p, poly):
+    hit = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > p[1]) != (y1 > p[1]) and p[0] < x0 + (p[1] - y0) * (x1 - x0) / (y1 - y0):
+            hit = not hit
+    return hit
+
+
+def tongue_out(d, mouth_d, root, bend, tip, w, flare=1.2, cast=None):
+    """One tongue swept along the curve root-bend-tip (spec 14.2). Returns (inner, outer): `inner` is the broad base for
+    open_mouth(extra=...), so it sits under the lip seam; `outer` is the part past the lip, painted over the seam with
+    the same gradient. Only the outer part gets an edge line: an outline that closes inside the mouth reads as a sticker.
+    `cast` is a closed lip line that drops its shadow on the tongue."""
+    N, r = 60, w / 2
+    ax = [((1 - t) ** 2 * root[0] + 2 * t * (1 - t) * bend[0] + t * t * tip[0],
+           (1 - t) ** 2 * root[1] + 2 * t * (1 - t) * bend[1] + t * t * tip[1]) for t in (k / N for k in range(N + 1))]
+    arc = [0.0]
+    for p, q in zip(ax, ax[1:]):
+        arc.append(arc[-1] + math.dist(p, q))
+    total, lips = arc[-1], _flatten(mouth_d)
+    lip = max(k for k in range(N + 1) if _inside(ax[k], lips))
+    # the side edges leave a curved lip before the axis does, so the base has to finish narrowing there
+    neck = min(max([k for k in range(lip + 1) if _inside((ax[k][0] + r * s * (ax[k + 1][1] - ax[k][1]) / math.dist(ax[k], ax[k + 1]),
+                                                          ax[k][1] - r * s * (ax[k + 1][0] - ax[k][0]) / math.dist(ax[k], ax[k + 1])), lips)] or [0])
+               for s in (1, -1))
+    narrow = arc[neck] + 1.0
+    cap, dome = r * 0.95, min(r * 0.8, arc[lip] * 0.75)
+
+    def half(u):
+        k = min(1.0, max(0.0, (narrow - u) / narrow))
+        h = r * (1 + (flare - 1) * k * k * (3 - 2 * k))
+        if u > narrow:
+            h *= 1 + 0.07 * math.sin(math.pi * (u - narrow) / (total - narrow))
+        if u < dome:
+            h *= math.sqrt(max(0.0, 1 - (1 - u / dome) ** 2))
+        if u > total - cap:
+            h *= math.sqrt(max(0.0, 1 - ((u - total + cap) / cap) ** 2))
+        return h
+
+    # denser samples at both ends keep the round caps smooth
+    us = [total * (1 - math.cos(math.pi * k / 44)) / 2 for k in range(45)]
+
+    def at(u):
+        k = min(N - 1, max(i for i in range(N + 1) if arc[i] <= u + 1e-9))
+        t = (u - arc[k]) / (arc[k + 1] - arc[k])
+        (x0, y0), (x1, y1) = ax[k], ax[k + 1]
+        n = math.dist(ax[k], ax[k + 1])
+        return (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t), ((x1 - x0) / n, (y1 - y0) / n)
+
+    def side(u, s):
+        (x, y), (tx, ty) = at(u)
+        return (x - ty * half(u) * s, y + tx * half(u) * s)
+
+    def exit_u(s):
+        return max(u for u in (total * k / 300 for k in range(301)) if _inside(side(u, s), lips))
+
+    def outline(back):
+        ua, ub = max(0, exit_u(1) - back), max(0, exit_u(-1) - back)
+        a = [side(ua, 1)] + [side(u, 1) for u in us if u > ua + 0.4]
+        b = [side(ub, -1)] + [side(u, -1) for u in us if ub + 0.4 < u < total - 1e-6]
+        return a + b[::-1]
+
+    full = [side(u, 1) for u in us] + [side(u, -1) for u in us[1:-1]][::-1]
+    (lx, ly), (dx, dy) = at(arc[lip])
+    out_len = total - arc[lip]
+    n = d.uid("tongue-")
+    gx, gy = lx + dx * out_len * 0.22 - 2, ly + dy * out_len * 0.22 - 1
+    skin = d.rad(n, f'gradientUnits="userSpaceOnUse" cx="{f(gx)}" cy="{f(gy)}" r="{f(out_len * 0.95 + 2)}"',
+                 [(0, "#FF8DA8"), (52, "#FF5480"), (100, "#D1285C")])
+    # the shade must reach zero before the outer part starts, or its cut line shows
+    end = max(2.0, min(exit_u(1), exit_u(-1), arc[lip]) - 2.4)
+    (sx, sy), _ = at(end)
+    throat = d.lin(f"throat-{n}", f'gradientUnits="userSpaceOnUse" x1="{f(root[0])}" y1="{f(root[1])}" x2="{f(sx)}" y2="{f(sy)}"',
+                   [(0, "#3B1230", .95), (50, "#5A1233", .55), (100, "#5A1233", 0)], True)
+    body = cr_path(full)
+    inner = f'<path d="{body}" fill="{skin}" /><path d="{body}" fill="{throat}" />'
+
+    # each side's edge line fades in where that side crosses the lip, so it has no visible start; the two strokes are
+    # opaque because they overlap at the tip
+    rims = ""
+    for i, sd in enumerate((1, -1)):
+        u0 = max(0, exit_u(sd) - 1.4)
+        (ex0, ey0), (ex1, ey1) = side(u0, sd), side(u0 + 3.6, sd)
+        rim = d.lin(f"rim{i}-{n}", f'gradientUnits="userSpaceOnUse" x1="{f(ex0)}" y1="{f(ey0)}" x2="{f(ex1)}" y2="{f(ey1)}"',
+                    [(0, "#B32458", 0), (100, "#B32458", 1)], True)
+        line = [side(u0, sd)] + [side(u, sd) for u in us if u > u0 + 0.4] + [side(us[-2], -sd)]
+        rims += f'<path d="{cr_path(line, closed=False)}" fill="none" stroke="{rim}" stroke-width="1.7" stroke-linejoin="round" />'
+    edge = cr_path(outline(2.2), closed=False)
+    hang = cr_path(outline(2.2), closed=False) + " Z"
+    groove = [at(arc[lip] + out_len * k)[0] for k in (-0.12, 0.12, 0.34, 0.56)]
+    lit = 1 if dy > dx * 0.6 else -1
+    sheen = [tuple(c + (e - c) * 0.55 for c, e in zip(at(u)[0], side(u, lit))) for u in (arc[lip] + out_len * k for k in (0.14, 0.32, 0.5))]
+    fine = d.filt("blur-fine")
+    outer = (f'<path d="{edge}" transform="translate(0.8 2)" fill="#9E2F1A" fill-opacity="0.3" filter="{d.filt("blur-shadow")}" />'
+             f'<path d="{hang}" fill="{skin}" />'
+             f'{rims}'
+             f'<path d="{cr_path(sheen, closed=False)}" fill="none" stroke="#FFD0DC" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round" filter="{fine}" />'
+             f'<path d="{cr_path(groove, closed=False)}" fill="none" stroke="{TONGUE_EDGE}" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" filter="{fine}" />')
+    if cast:
+        cl = d.clip(d.uid("clip-tongue-"), f'<path d="{hang}" />')
+        outer += (f'<g clip-path="{cl}"><path d="{cast}" fill="none" stroke="#5A1233" stroke-opacity="0.8" stroke-width="5" '
+                  f'filter="{d.filt("blur-soft")}" /></g>')
+    return inner, outer
+
+
+def grin_tongue(d, sx, sy, ty, root, bend, tip, w, flare=1.2, teeth=True):
     mouth_d = map_path(MOUTH_D, affine(sx, sy, 0, ty, 64, 71.9))
-    top = 71.9 + ty + 31.9 * sy * depth
-    mouth = grin(d, sx=sx, sy=sy, ty=ty, tongue=False, teeth=teeth)
-    return mouth, tongue_pill(d, mouth_d, cx, top, w, h, 71.9 + ty + 31.9 * sy, rot)
+    inner, outer = tongue_out(d, mouth_d, root, bend, tip, w, flare)
+    d.add(layer("layer-mouth", grin(d, sx=sx, sy=sy, ty=ty, tongue=False, teeth=teeth, extra=inner)))
+    d.add(layer("layer-tongue", outer))
 
 
 def tongue_smile(d, y=82, w=22):
@@ -479,12 +584,16 @@ def tongue_smile(d, y=82, w=22):
 
 @reg("1f60b")
 def g_1f60b():
-    d = make("1f60b", "Sillymoji face savoring food on a lineless circular sunset-shaded sphere with happy upward closed-eye arcs, a contented smile and a glossy rosy tongue licking the corner of the mouth.")
+    d = make("1f60b", "Sillymoji face savoring food on a lineless circular sunset-shaded sphere with happy upward closed-eye arcs, a contented closed smile and a glossy rosy tongue poking out between the lips to one side.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
-    d.add(layer("layer-mouth",
-                tongue_tab(d, 76, 83, 18, 21, rot=-14),
-                d.ink((42, 78), (62, 97), (84, 77), r=3.6, kind="mouth")))
+    # closed smile: the lips part along the middle of the ink line, so the tongue starts there and laps over the lower half
+    seam = "M 42 77 Q 64 97 86 77"
+    _, outer = tongue_out(d, "M 42 70 Q 64 90 86 70 L 86 77 Q 64 97 42 77 Z", root=(71.4, 80.6), bend=(76, 93), tip=(80.5, 106),
+                          w=18, flare=1.0, cast=seam)
+    below = d.clip("clip-below-seam", f'<path d="{seam} L 128 77 L 128 128 L 0 128 L 0 77 Z" />')
+    d.add(layer("layer-mouth", d.ink((42, 78), (64, 98), (86, 78), r=3.6, kind="mouth")))
+    d.add(layer("layer-tongue", f'<g clip-path="{below}">{outer}</g>'))
     return d
 
 
@@ -493,9 +602,7 @@ def g_1f61b():
     d = make("1f61b", "Sillymoji face with tongue on a lineless circular sunset-shaded sphere with glossy plum eyes, a playful open smile and a smooth rosy tongue sticking out over the lower lip.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=50)))
-    m, t = tongue_out(d, 0.7, 0.56, 4.0, cx=64, w=21, h=28)
-    d.add(layer("layer-mouth", m))
-    d.add(layer("layer-tongue", t))
+    grin_tongue(d, 0.76, 0.68, 1.5, root=(64, 82.5), bend=(64, 96), tip=(64, 113), w=23)
     return d
 
 
@@ -506,27 +613,22 @@ def g_1f61c():
     l = d.eye(43, 51, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
     r = wink_eye(d, 85, 51)
     d.add(layer("layer-eyes", l, r))
-    m, t = tongue_out(d, 0.72, 0.56, 4.0, cx=69, w=21, h=28, rot=10)
-    d.add(layer("layer-mouth", m))
-    d.add(layer("layer-tongue", t))
+    grin_tongue(d, 0.76, 0.68, 1.5, root=(66, 82.5), bend=(68.5, 96), tip=(73, 112), w=22)
     return d
 
 
 @reg("1f92a")
 def g_1f92a():
-    d = make("1f92a", "Sillymoji zany face on a lineless circular sunset-shaded sphere with its features tilted 30 degrees to the left: one oversized glossy eye, one small glossy eye, mismatched brows, a lopsided open grin and a long rosy tongue lolling out.")
+    d = make("1f92a", "Sillymoji zany face on a lineless circular sunset-shaded sphere with mismatched googly white eyes, one huge with its pupil rolled up and left and one small with its pupil dropped down and right, cocked brows, and a crooked open grin sliding up one cheek with a long rosy tongue flopping out.")
     d.add(d.sphere())
-    tilt = -30
-    d.add(f'  <g id="layer-features" transform="rotate({tilt} 64 64)">')
-    big = d.eye(42, 50, 11.6, 14.6, side=-1, tilt=tilt).replace("<g>", '<g id="eye-left">', 1)
-    small = d.eye(86, 53, 7.4, 9.6, side=1, tilt=tilt).replace("<g>", '<g id="eye-right">', 1)
+    big = d.eye_sclera(39, 56, 17, 18, -5.4, -6.2, 9.2, side=-1).replace("<g>", '<g id="eye-left">', 1)
+    small = d.eye_sclera(86, 41, 11.5, 12, 3.4, 4.0, 6.4, side=1).replace("<g>", '<g id="eye-right">', 1)
     d.add(layer("layer-eyes", big, small))
     d.add(layer("layer-eyebrows",
-                d.ink((28, 31), (41, 17), (56, 27), r=3.5),
-                d.ink((76, 37), (87, 33.5), (97, 37.5), r=3.4)))
-    m, t = tongue_out(d, 0.84, 0.72, 4.5, cx=69, w=23, h=30, rot=7, depth=0.343)
-    d.add(layer("layer-mouth", m))
-    d.add(layer("layer-tongue", t))
+                d.ink((22, 33), (31, 20), (48, 28), r=3.5),
+                d.ink((75, 24), (85, 18), (96, 22), r=3.4)))
+    d.add('  <g id="layer-grin" transform="translate(2 -1) rotate(-27 64 64)">')
+    grin_tongue(d, 0.92, 0.78, 4.5, root=(65, 85), bend=(66, 99), tip=(67, 116), w=25)
     d.add("  </g>")
     return d
 
@@ -536,9 +638,7 @@ def g_1f61d():
     d = make("1f61d", "Sillymoji squinting face with tongue on a lineless circular sunset-shaded sphere with squeezed plum chevron eyes, a goofy smile and a big rosy tongue sticking out.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *chevrons(d, y=48)))
-    m, t = tongue_out(d, 0.86, 0.66, 2.0, cx=64, w=25, h=32)
-    d.add(layer("layer-mouth", m))
-    d.add(layer("layer-tongue", t))
+    grin_tongue(d, 0.88, 0.74, 0.0, root=(64, 82), bend=(64, 96), tip=(64, 113.5), w=27)
     return d
 
 
@@ -1443,7 +1543,9 @@ def g_1f975():
     r = d.eye_lidded(84, 52, 8.8, 11.6, 47.5, 50, side=1, lid_r=2.9)
     d.add(layer("layer-eyes", l.replace("<g>", '<g id="eye-left">', 1), r.replace("<g>", '<g id="eye-right">', 1)))
     mouth = "M 40 78 C 40 74 44 72.5 48 73.4 Q 64 77.5 80 73.4 C 84 72.5 88 74 88 78 C 87.5 86 78 92 64 92 C 50 92 40.5 86 40 78 Z"
-    d.add(layer("layer-mouth", d.open_mouth(mouth, shadow="M 39 80 Q 64 84 89 80 L 89 83 Q 64 87 39 83 Z"), tongue_pill(d, mouth, 64, 78.5, 26, 37, 92)))
+    inner, outer = tongue_out(d, mouth, root=(64, 79.5), bend=(64, 94), tip=(64, 113.5), w=28)
+    d.add(layer("layer-mouth", d.open_mouth(mouth, shadow="M 39 80 Q 64 84 89 80 L 89 83 Q 64 87 39 83 Z", extra=inner)))
+    d.add(layer("layer-tongue", outer))
     return d
 
 

@@ -233,8 +233,10 @@ def _(g):
     nose(g, 9, 50, 4.4, 3.4, "plum")
     eye_s(g, 23, 43, 3.4)
     ear_f("wood", 11, 26)(g, 28, 46, 18)
-    P(g, "M 11 58 C 11 65 17 66 20 59 Z", "rose", sh=False, flat=True)
-    I(g, "M 15.5 59 L 15 63.5", "#C91E63", w=1.2, op=0.6)
+    P(g, "M 9.6 57 C 9.6 63.4 13 66.4 18 66 C 24 65.4 27.4 61 27 54 Z", "cream", sh=False, bbox=(9, 48, 27, 66), crown=0.3)
+    I(g, "M 8.4 56.6 Q 14 59.6 24 56 C 22.6 60.6 19 62.6 15.6 62.2 C 12 61.8 9.4 59.8 8.4 56.6 Z", INKC)
+    P(g, "M 11 61 C 11.6 59 18 58.8 18.6 61 L 18.2 66.4 C 17.8 71.4 11 71.2 10.8 66.4 Z", "tongue", sh=True, bbox=(11, 59, 19, 71), crown=0.4)
+    I(g, "M 14.6 62.4 V 66.6", "#A3164C", w=1.2, op=0.55)
 
 
 @sym("1f43e", "paw prints: two brown animal paw prints, each with a soft rounded bean-shaped main pad and four plump oval toe pads fanning above it, one tilted left and one lower right")

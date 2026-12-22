@@ -24,7 +24,13 @@ def _(g):
     muzzle(g, 64, 86, 24, 18)
     eyes(g, 62, 18, 7)
     nose(g, 64, 78, 10, 7)
-    P(g, "M 54 93 Q 64 111 74 93 Z", "rose", sh=False, flat=True)
+    # the open mouth hangs from the smile line, so the tongue has a cavity to come out of
+    mouth = "M 53 92.4 Q 58.5 95 64 91 Q 69.5 95 75 92.4 C 74 99.5 70 102.5 64 102.5 C 58 102.5 54 99.5 53 92.4 Z"
+    I(g, mouth, INKC)
+    tongue = "M 57.6 99 C 57.6 95.6 60.6 94.8 64 94.8 C 67.4 94.8 70.4 95.6 70.4 99 L 70.8 102.6 C 70.8 106.8 68 109 64 109 C 60 109 57.2 106.8 57.2 102.6 Z"
+    P(g, tongue, "tongue", sh=True, bbox=(57, 95, 71, 109), crown=0.4)
+    I(g, ell(64, 94.6, 8, 3.2), "#5A1233", op=0.55, clip=tongue)
+    I(g, "M 64 99 V 104", "#A3164C", w=1.6, op=0.55)
     I(g, "M 64 85 V 91 M 50 90 Q 57 97 64 91 Q 71 97 78 90", INKC, w=3.0)
 
 
