@@ -193,8 +193,8 @@
   <g id="layer-tongue">
     <g transform="rotate(-8 68 92)">
       <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" transform="translate(0.6 1.8)" fill="#C9483B" fill-opacity="0.24" filter="url(#sicon-blur-shadow)" />
-      <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" fill="url(#sicon-tongue)" />
-      <path d="M 68 97 V 106" fill="none" stroke="#D1285C" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round" filter="url(#sicon-blur-ridge)" />
+      <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" fill="url(#sicon-tongue)" stroke="#A3164C" stroke-opacity="0.85" stroke-width="2" />
+      <path d="M 68 101 V 107.5" fill="none" stroke="#A3164C" stroke-opacity="0.6" stroke-width="1.9" stroke-linecap="round" filter="url(#sicon-blur-ridge)" />
     </g>
     <g clip-path="url(#sicon-clip-mouth)">
       <rect x="58.5" y="90.5" width="19" height="24" rx="9.5" transform="rotate(-8 68 92)" fill="url(#sicon-throat)" />

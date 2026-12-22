@@ -30,4 +30,4 @@ First release.
 ### Tooling and docs
 - **Generators:** deterministic Python generators in `scripts/` build every SVG, with selective regeneration by code point.
 - **QA tooling:** SVG linter (`bun run lint`) for bleed, colour, ID, clip-path, and face rules; a 4x diagnostic plate with light and dark size strips (`bun run inspect`); hero-face eye measurements (`bun run audit:eyes`); and a `COLRv1` CIE76 parity check against the master SVGs (`bun run qa:parity`).
-- **Design documentation:** the master specification (`docs/SILLYMOJI_DESIGN_SPEC_V1.md`) for grid, lighting, shaders, colour ramps, anatomy, and build gates, and a quality rubric (`docs/QUALITY_RUBRIC.md`) of 17 review rules with an audit-first process for group-wide passes.
+- **Design documentation:** the master specification (`docs/SILLYMOJI_DESIGN_SPEC_V1.md`) for grid, lighting, shaders, colour ramps, anatomy, and build gates, and a quality rubric (`docs/QUALITY_RUBRIC.md`) of 20 review rules with an audit-first process for group-wide passes.

@@ -1091,7 +1091,7 @@ Items still open for second-pass polish (items resolved in Passes 1–2, Food Pa
 | `🫂` Hug, `🧘` Lotus legs, `🫆` Fingerprint | Simplified silhouettes | Second-pass poses and finer fingerprint ridges | Distinguishable from siblings at `24px` |
 | `🥻` `🩲` | Flat fabric fill | Subtle woven/pleat shading without cluttering `16px` | Clean at `48px` and `16px` |
 | Cat/monkey/invader micro-features | Fine at `128px`, mushy at `16px` | Slightly larger whiskers/ears, fewer fine strokes | Crisp in the `16px` inline strip |
-| Hands, other poses (`✌️ 🤞 🤟 🤘 🤙 👌 🤌 🫰 🙌 👏 🤝` …) | Still built from the original pill/finger helpers (straight seams remain on open hands); whole-hand shadow is gone, anatomy is not yet reworked | Extend the staggered-digit / per-finger-group pattern of `thumb_up_groups()` to open and gesture hands | Natural finger fan at `48px`; no ruler-straight seams |
+| Hands, other poses (`✌️ 🤞 🤟 🤘 🤙 👌 🤌 🫰 🙌` …) | Still built from the original pill/finger helpers (straight seams remain on open hands); whole-hand shadow is gone, anatomy is not yet reworked | Extend the staggered-digit / per-finger-group pattern of `thumb_up_groups()` to open and gesture hands | Natural finger fan at `48px`; no ruler-straight seams |
 | Single-prim `lit()` for strokes | Stroked single paths (`L()`) still use a `<mask>`; fine for `COLRv1` (§29) but heavier than a clip | Outline strokes once at author time and reuse `<clipPath>` | `< 1.1` mask per glyph on average |
 | `🌌 💫` `COLRv1` fidelity | Large blur / gradient-fade mask approximated (ΔE `3.7` / `3.3`) | Author the fade as a gradient-filled shape instead of a gradient mask | ΔE `< 2.5` |
 
@@ -1129,6 +1129,10 @@ Items still open for second-pass polish (items resolved in Passes 1–2, Food Pa
 * **Review at full size AND `16px`.** Defects like halo slivers, awkward finger stacks, and outer-stroke hems hide on medium thumbnails—inspect at `300–400px` *and* `16px`.
 * **Fix classes, not instances.** When a review catches a defect (halo slivers, whisker offset, hot-dog fingers, outer-stroke hems), fix the shared primitive (`objlib.py`, `hands.py`, `core.py`) so the entire class improves together.
 * **Regenerate the whole group after scripted edits.** Prevents silent constant/import breakage across sibling builders.
+* **Refit only what you changed.** `gen.py --refit STEM…` with the edited stems. Refitting a whole module moves glyphs whose drawing did not change and hides the real edits in the diff.
+* **Generate, then lint, then build, then parity, in that order.** `qa:parity` compares against whatever font is in `dist/`. If the build failed or was skipped, the ΔE numbers describe the old font.
+* **Prove there is no drift before a commit.** Stage the SVGs, rerun the generators, and expect an empty `git diff`.
+* **Parallel reviewers split by generator directory** (`smileys` + `people`, `world` + `symbols`), carry the list of requested changes so none is undone, and leave commits and font builds to the lead.
 
 ---
 
@@ -1165,7 +1169,7 @@ Ramp choice: blue = navigation and media, red = prohibition/blood type/danger, g
 All `489` glyphs (`221` Travel & Places, `268` Objects) come from `scripts/world/gen.py` into `src/06-travel-places/` and `src/08-objects/`. ZWJ stems (`⛓️‍💥`) route to `sequences/` per §16.
 
 * **Dark-bodied objects carry the inner rim.** Any object whose outer edge is mostly below `1.9:1` contrast against `#1E1F22` is listed in `objlib.DARK_RIM`; `finish()` then pours `dark_rim()` (§21.1) over the union of its surface parts. Re-run the edge-contrast audit after adding a dark object. Objects with only one dark part (`✒️ 🕶 👞 🧤 🥾 👢 🔏`) call `dark_rim()` on that part instead, right after it is drawn, so the rim never tints the light parts.
-* **Attached parts are drawn under the body they grow from** (`📹`'s viewfinder, like `🎣`'s fin): never butted against it with a gap.
+* **Attached parts are drawn under the body they grow from** (`📹`'s eyepiece and handle, like `🎣`'s fin): never butted against it with a gap.
 
 ### 20.1 Part-Stack Construction
 
@@ -1191,7 +1195,10 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 
 * **Parts grow from under the body they belong to.** Handles, grips, fins and tails are drawn *before* the body so its edge hides their roots. A handle floating below a loudspeaker or megaphone (`📢 📣`) is a reject.
 * **No implied faces** (extends §25.2 to every group). Two matching dots or dark ovals above a bar or arc read as eyes. The trackball (`🖲`) puts its ball off-centre with the buttons stacked beside it, the videocassette (`📼`) shows one full and one nearly empty reel with spoked hubs, the confetti ball (`🎊`) has a lit rose lining instead of two dark lenses, and the hatching chick's (`🐣`) shell has one off-centre crack instead of two ticks.
-* **A telephone handset is not headphones** (`📞`): a shallow-bowed handle laid on the diagonal, with the ear- and mouth-cups in line with its ends.
+* **A telephone handset is not headphones** (`📞`): one curved piece laid on the diagonal, its ear- and mouthpiece caps both facing inward, ringing arcs between them.
+* **Devices are current products** (`📱 📲 💻`): `smartphone()` has an edge-to-edge screen with a camera cut-out, app icons and a dock; the laptop shows a keyboard and trackpad in perspective.
+* **Wire objects are one wire** (`📎 🖇`, `gem_clip()`): two loose ends and no closed loop. Chains (`⛓`, `chain_strand()`) alternate face-on and edge-on links.
+* **Planes over a runway are in side view** (`🛫 🛬`, `plane_side()`): nose up for departure, nose down for arrival.
 * **One tool, one silhouette** (`🔧`): the jaw is a single head with a cut mouth that the shaft runs into.
 * **Cut-outs are real cut-outs** (`🧩`): jigsaw dents are bites out of the contour, never outline strokes laid on a square.
 * **Tabletop tilt for pools and basins** (`♨️`): an elliptical water surface inside a rock basin with a front wall, not a flat pill.
@@ -1212,7 +1219,7 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 * **Props held as a pair show both members.** `🎿` poles stand outside the skis from grip to tip, so the solid disc baskets stay visible; open rings near the tips read as scissor loops.
 * **Emblems contrast with their metal.** Stars on gold (`🏅 🎖 🏆`) use `raised_star()`: a pale fill over a bronze rim. Gold on gold vanishes below `48px`.
 * **Ball markings stop at the seams.** Panel lines and wound strands are clipped to their own sector (`🏐 🧶`); strands that cross read as basketball seams.
-* **Committed SVGs must equal a fresh generator run.** Run `gen.py --refit` over a whole group before review; stale files hide fixed bugs.
+* **Committed SVGs must equal a fresh generator run.** Run `gen.py` (without `--refit`, §18.3) over a whole group before review; stale files hide fixed bugs.
 
 * **Balls** reuse the `r = 56` three-pass sphere with clipped flat ink markings so satin volume and bounce light stay unbroken.
 * **Awards** use brushed metal ramps (`gold`, `silver`, `bronze`) with outlined glyph numerals (§19.2).
@@ -1244,7 +1251,7 @@ All `161` Animals & Nature glyphs come from `scripts/world/animals/`. Five ZWJ s
 
 ### 22.2 Review Pass Rules (Normative)
 
-* **Four-legged animals stand level (`quad()`).** The torso is `barrel_d()`: a straight back from withers to rump. The hind leg (`hind_d()`) has a full thigh and a vertical shank under the rump. An elliptical body with the feet drawn forward reads as an animal squatting.
+* **Four-legged animals stand level (`quad()`).** Head, neck, torso and near legs are one closed outline (`silhouette_d()`), so no notch shows at chest or rump. The torso follows `barrel_d()`: a straight back from withers to rump. The hind leg (`hind_d()`) has a full thigh and a vertical shank under the rump. An elliptical body with the feet drawn forward reads as an animal squatting.
 * **Ears grow out of the skull.** `🐱`'s ears and head are one silhouette; `🦁`'s ears are rooted behind the face, not loose in the mane.
 * **Swimming birds (`🦆 🪿`)** sit in the water: `float_on()` draws the surface over the lower body.
 * **Fins and flukes share the body ramp** (`🐬`) and are drawn first. Steel-coloured fins read as separate parts.
@@ -1510,7 +1517,7 @@ Sequences (ZWJ, skin tones, flags, keycaps, `FE0F`) come from the `GSUB` ligatur
 
 ### 29.4 Gate 7 — `COLRv1` Parity
 
-`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for the shipped `Sillymoji-COLRv1.ttf` after the hem/shadow/clip changes: **mean `0.38`, max `3.51`, `2` of `3,972` glyphs ≥ `2.5`** (`1f30c` Milky Way: large nebula blur; `1f4ab` Dizzy: gradient-faded swirl tail, whose gradient mask is approximated by its silhouette); `1f32b` Fog is the next at `2.5`. Per-glyph data: `dist/qa/colrv1-parity.json`. The extended font scores mean `0.30` over its own `6,516` glyphs (`--src src/extended`); the worst drawn glyphs are `1f572` (`11.4`) and `1fa28` (`5.2`). The invisible musical controls `1d173`–`1d17a` read `11`–`16` because HarfBuzz hides them.
+`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for the shipped `Sillymoji-COLRv1.ttf` after the hem/shadow/clip changes: **mean `0.38`, max `3.51`, `2` of `3,972` glyphs ≥ `2.5`** (`1f30c` Milky Way: large nebula blur; `1f4ab` Dizzy: gradient-faded swirl tail, whose gradient mask is approximated by its silhouette); `1f32b` Fog is the next at `2.5`. Per-glyph data: `dist/qa/colrv1-parity.json`. The extended font scores mean `0.30` over its own glyphs (`--src src/extended`); the worst drawn glyphs are `1f572` (`11.4`) and `1fa28` (`5.2`). The invisible musical controls `1d173`–`1d17a` read `11`–`16` because HarfBuzz hides them.
 
 ### 29.5 Known Limitations
 
@@ -1521,6 +1528,7 @@ Sequences (ZWJ, skin tones, flags, keycaps, `FE0F`) come from the `GSUB` ligatur
 | Web SVG weight | `~70 MB` (blur and long paths dominate) | `svgo` path rounding, brotli on the CDN |
 | Browser support | Desktop Firefox does not render `CBDT` web fonts; `sbix` is Apple-only | `COLRv1` for the web, `sbix`/`CBDT` for native |
 | `03-components` | The nine swatch tiles compile as ordinary glyphs | Confirm per platform whether they belong in the font |
+| Fill plus stroke of one path in one part | An outline made by stroking the same path that is filled can render differently in the font (`📲` arrow edge) | Draw the larger outline as its own filled shape |
 | Extended font size | `61,930` of the `65,535` glyphs OpenType allows are in use | Split the subdivision flags into their own font before the set grows by another `~3,500` shapes |
 
 ### 29.6 Build Pipeline (`scripts/font/build.py`)
