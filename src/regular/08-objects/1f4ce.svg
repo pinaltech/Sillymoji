@@ -1,16 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4ce desc-1f4ce">
   <title id="title-1f4ce">Paperclip (U+1F4CE)</title>
-  <desc id="desc-1f4ce">Sillymoji paperclip: paperclip: a steel wire paperclip with three nested oblong loops, tilted diagonally</desc>
+  <desc id="desc-1f4ce">Sillymoji paperclip: paperclip: a steel Gem paperclip bent from one wire, its three legs side by side with two loose ends, tilted diagonally</desc>
 
   <defs>
-    <mask id="s1f4ce-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 44 84 V 30 Q 44 12 62 12 Q 80 12 80 30 V 94 Q 80 114 62 114 Q 44 114 44 94 V 44 Q 44 32 56 32 Q 68 32 68 44 V 86" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
-    <radialGradient id="s1f4ce-p0-base" gradientUnits="userSpaceOnUse" cx="57.98" cy="43.58" r="85.35" fx="43.11" fy="18.2"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#D4DDF2" /><stop offset="58%" stop-color="#B0BBD9" /><stop offset="86%" stop-color="#92A0C4" /><stop offset="100%" stop-color="#67729A" /></radialGradient>
-    <radialGradient id="s1f4ce-p0-bounce" gradientUnits="userSpaceOnUse" cx="62.94" cy="123.17" r="53.06"><stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.70" /><stop offset="50%" stop-color="#B8C8F5" stop-opacity="0.30" /><stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4ce-p0-crown" gradientUnits="userSpaceOnUse" cx="47.07" cy="23.97" r="36.91"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
-    <mask id="s1f4ce-p0-hem0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect x="0" y="0" width="128" height="128" fill="#FFFFFF" /><path d="M 44 84 V 30 Q 44 12 62 12 Q 80 12 80 30 V 94 Q 80 114 62 114 Q 44 114 44 94 V 44 Q 44 32 56 32 Q 68 32 68 44 V 86" fill="none" stroke="#020005" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
+    <mask id="s1f4ce-p0-mask" maskUnits="userSpaceOnUse" x="0" y="-4" width="128" height="136"><path d="M 44 42 V 98 C 44 124 84 124 84 98 V 26 C 84 4 53 4 53 26 V 88 C 53 104 75 104 75 88 V 40" fill="none" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
+    <radialGradient id="s1f4ce-p0-base" gradientUnits="userSpaceOnUse" cx="58.82" cy="44.92" r="88.26" fx="43.29" fy="18.67"><stop offset="0%" stop-color="#DCE4F8" /><stop offset="26%" stop-color="#B8C6E8" /><stop offset="58%" stop-color="#95A3C9" /><stop offset="86%" stop-color="#7987B0" /><stop offset="100%" stop-color="#56618A" /></radialGradient>
+    <radialGradient id="s1f4ce-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="127.22" r="54.87"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f4ce-p0-crown" gradientUnits="userSpaceOnUse" cx="47.43" cy="24.64" r="38.17"><stop offset="0%" stop-color="#EFF3FC" stop-opacity="0.5" /><stop offset="100%" stop-color="#DCE4F8" stop-opacity="0" /></radialGradient>
+    <mask id="s1f4ce-p0-hem0" maskUnits="userSpaceOnUse" x="0" y="-4" width="128" height="136"><rect x="0" y="-4" width="128" height="136" fill="#FFFFFF" /><path d="M 44 42 V 98 C 44 124 84 124 84 98 V 26 C 84 4 53 4 53 26 V 88 C 53 104 75 104 75 88 V 40" fill="none" stroke="#020005" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></mask>
+    <filter id="s1f4ce-blur-05" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.5" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1f4ce-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4ce-p0-crown)" /><g mask="url(#s1f4ce-p0-hem0)"><rect x="0" y="0" width="128" height="128" fill="#A7B2DB" fill-opacity="0.38" /></g></g>
+    <g mask="url(#s1f4ce-p0-mask)"><rect x="0" y="-4" width="128" height="136" fill="url(#s1f4ce-p0-base)" /><rect x="0" y="-4" width="128" height="136" fill="url(#s1f4ce-p0-bounce)" /><rect x="0" y="-4" width="128" height="136" fill="url(#s1f4ce-p0-crown)" /><g mask="url(#s1f4ce-p0-hem0)"><rect x="0" y="-4" width="128" height="136" fill="#A7B2DB" fill-opacity="0.38" /></g></g>
+  </g>
+  <g id="layer-hl2">
+    <g filter="url(#s1f4ce-blur-05)" opacity="0.75"><path d="M 82.6 30 V 92 M 51.6 34 V 84" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 0.57 -0.57 0.82 48.28 -25.13)" /></g>
   </g>
 </svg>

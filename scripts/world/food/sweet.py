@@ -107,7 +107,7 @@ def _(g):
     I(g, "M 26 54 C 30 44 40 36 52 32", "#FFFFFF", w=3.2, op=0.8)
 
 
-@sym("1f36a", "cookie: a round golden-baked chocolate chip cookie at a tilt with a slightly bumpy edge, dark chocolate chunks and a bite taken out of the upper right")
+@sym("1f36a", "cookie: a round golden-baked chocolate chip cookie at a tilt with a slightly bumpy edge, dark chocolate chunks and a big three-scalloped bite taken out of the upper right")
 def _(g):
     import random
     rnd = random.Random(36)
@@ -117,17 +117,22 @@ def _(g):
         for k in range(240):
             c, s = math.cos(math.radians(k * 1.5)), math.sin(math.radians(k * 1.5))
             r = 1 / math.hypot(c / 54, s / 38)
-            for bx, by, br in ((46, -32, 16), (57, -11, 13)):
+            for bx, by, br in ((25, -41, 17), (44, -21, 20), (60, 3, 16)):
                 b = bx * c + by * s
                 q = b * b - (bx * bx + by * by - br * br)
                 if q > 0 and b > 0:
                     r = min(r, b - math.sqrt(q))
             pts.append((64 + r * c, 64 + dy + r * s))
         return poly_d(pts)
-    P(g, bitten(12), "toast", sh=True, bbox=(10, 38, 118, 114), gloss=False, crown=0.3)
+    wall = Shape()
+    for dy in (12, 9, 6, 3):   # the wall is the top swept downward, so the bite cuts through the full thickness
+        wall.fill(bitten(dy))
+    xm, ym = max((tuple(map(float, q.split())) for q in bitten(0)[2:-2].split(" L ")))
+    wall.fill(poly_d([(xm, ym), (xm, ym + 12), (xm - 10, ym + 12), (xm - 10, ym)]))
+    P(g, wall, "toast", sh=True, bbox=(10, 38, 118, 114), gloss=False, crown=0.3)
     top = bitten(0)
     P(g, top, "crust", sh=False, bbox=(10, 26, 118, 102), gloss=False, crown=0.8)
-    for x, y in ((36, 52), (62, 40), (82, 62), (46, 78), (70, 86), (96, 76), (26, 72), (58, 62)):
+    for x, y in ((36, 46), (60, 44), (74, 66), (46, 80), (70, 88), (96, 82), (25, 68), (52, 62)):
         pts = [(x + rnd.uniform(4, 7) * math.cos(math.radians(k * 72 + rnd.uniform(-15, 15))), y + rnd.uniform(3.5, 6) * math.sin(math.radians(k * 72 + rnd.uniform(-15, 15)))) for k in range(5)]
         P(g, rpoly(pts, 1.8), "choc", sh=True, bbox=(x - 8, y - 7, x + 8, y + 7), gloss=False, crown=0.9)
     I(g, "M 22 56 C 26 44 36 36 48 32", "#FFF4CC", w=3, op=0.7, clip=top)
@@ -306,24 +311,19 @@ def _(g):
     spec(g, 61, 36, 2.6, 1.4, -30, 0.9)
 
 
-@sym("1f36f", "honey pot: an amber glass honey jar with a round belly and a small hexagon label, honey overflowing and dripping down the rim, with a wooden dipper loaded with honey resting beside it")
+@sym("1f36f", "honey pot: a round brown clay honey pot brim-full of golden honey that pours over the rim in long thick drips and pools at the foot, with a wooden dipper standing in it")
 def _(g):
-    # Classic ribbed/grooved wooden honey dipper at a jaunty angle beside the jar
-    g.xf = R(22, 93, 56)
-    L(g, "M 93 36 L 93 108", 5.2, "wood", sh=True, flat=False)
-    for y, w_, h_ in ((12, 22, 5.2), (18, 30, 5.8), (24.5, 30, 5.8), (31, 22, 5.2)):
-        P(g, rr(93 - w_ / 2, y, w_, h_, h_ / 2), "wood", sh=True, bbox=(77, 10, 109, 38), gloss=True, crown=0.7)
-    for y in (17.5, 24.0, 30.5):
-        I(g, f"M 81 {y} L 105 {y}", "#6E3A26", w=1.4, op=0.7)
-    P(g, "M 80 24 C 80 34 87 38 93 38 C 99 38 106 34 106 24 C 101 28 85 28 80 24 Z", "honey", sh=False, bbox=(80, 24, 106, 38), gloss=True, crown=0.8)
+    P(g, "M 14 112 C 12 104 28 100 46 102 C 60 98 78 99 88 102 C 106 100 118 105 115 113 C 112 121 92 120 78 119 C 58 122 38 121 28 120 C 20 120 15 118 14 112 Z", "honey", sh=False, bbox=(12, 98, 118, 122), gloss=False, crown=0.6)
+    g.xf = R(24, 78, 40)
+    L(g, "M 78 -4 L 78 46", 6, "wood", sh=False, flat=False)
     g.xf = None
-    P(g, drop_d(107, 52, 4.0), "honey", sh=True, bbox=(103, 46, 111, 58), gloss=True)
-    I(g, Shape().disc(105.8, 51, 1.1), "#FFFFFF", op=0.9)
-    # Amber glass honey jar shifted slightly left to frame the dipper cleanly
-    P(g, "M 14 68 C 14 50 28 46 32 38 L 32 34 L 78 34 L 78 38 C 82 46 96 50 96 68 C 96 98 82 116 55 116 C 28 116 14 98 14 68 Z", "honey", sh=True, bbox=(14, 34, 96, 116), gloss=True, crown=0.8)
-    P(g, rr(28, 26, 54, 14, 6), "wood", sh=True, bbox=(28, 26, 82, 40), gloss=False)
-    P(g, "M 30 38 C 28 50 34 50 36 58 L 36 70 C 36 76 44 76 44 70 L 44 54 C 44 48 48 48 50 40 Z", "honey", sh=False, bbox=(28, 36, 52, 78), gloss=True)
-    P(g, rpoly([(55, 62), (69, 70), (69, 86), (55, 94), (41, 86), (41, 70)], 4), "cream2", sh=False, hem=True, bbox=(41, 62, 69, 94), gloss=False)
-    I(g, Shape().stroke(rpoly([(55, 70), (62, 74), (62, 82), (55, 86), (48, 82), (48, 74)], 1.5), 2), "#E8801E", op=0.9)
-    I(g, "M 22 72 C 22 86 28 98 38 106", "#FFFFFF", w=3.4, op=0.7)
-    I(g, "M 28 54 C 28 46 32 42 36 40", "#FFFFFF", w=2.6, op=0.7)
+    pot = "M 26 40 C 8 52 6 90 26 110 C 32 116 40 117 50 117 L 78 117 C 88 117 96 116 102 110 C 122 90 120 52 102 40 Z"
+    P(g, pot, "brown", bbox=(10, 40, 118, 117), gloss=False, crown=0.7)
+    P(g, rr(20, 28, 88, 17, 8), "brown", bbox=(20, 28, 108, 45), gloss=False, crown=0.8)
+    I(g, "M 18 74 C 18 90 24 100 33 107", "#FFD2A0", w=4, op=0.55)
+    flow = ("M 24 32 C 22 22 42 18 64 18 C 86 18 106 22 104 32 C 106 40 104 52 104 60 C 104 69 93 69 93 60 C 93 52 90 49 86 50 C 82 51 82 60 82 74 L 82 90 C 82 100 68 100 68 90 L 68 70 "
+            "C 68 60 64 57 60 60 C 57 62 58 70 58 76 C 58 84 47 84 47 76 L 47 60 C 47 53 43 51 40 54 C 37 57 38 78 38 98 C 38 107 26 107 26 98 L 25 52 C 24 44 25 38 24 32 Z")
+    P(g, flow, "honey", bbox=(22, 18, 106, 108), gloss=False, crown=0.9)
+    P(g, ell(64, 27, 35, 6.4), "honey", sh=False, bbox=(29, 10, 99, 34), gloss=False, crown=0.9)
+    I(g, "M 31 56 V 94 M 74 62 V 88 M 52 62 V 74 M 98 46 V 59", "#FFF6C0", w=3, op=0.85)
+    I(g, "M 32 24.6 C 42 21.6 52 20.6 62 20.4", "#FFFDE0", w=2.6, op=0.85)

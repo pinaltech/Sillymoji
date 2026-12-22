@@ -295,17 +295,28 @@ def _(g):
 
 
 # ----------------------------------------------------------------- arts & crafts
-@sym("1f3ad", "performing arts: a smiling yellow comedy mask behind a frowning blue tragedy mask, each with dark eye cut-outs and ribbon ties")
+@sym("1f3ad", "performing arts: a golden comedy mask with arched laughing eyes and a wide open grin, overlapping a blue tragedy mask with drooping eyes and a downturned open mouth, each with ribbon ties")
 def _(g):
-    def mask(cx, cy, ramp, happy, rot):
-        g.xf = R(rot, cx, cy)
-        P(g, f"M {cx - 30} {cy - 30} C {cx - 14} {cy - 36} {cx + 14} {cy - 36} {cx + 30} {cy - 30} C {cx + 34} {cy + 10} {cx + 22} {cy + 40} {cx} {cy + 46} C {cx - 22} {cy + 40} {cx - 34} {cy + 10} {cx - 30} {cy - 30} Z", ramp, sh=True, gloss=True, bbox=(cx - 34, cy - 36, cx + 34, cy + 46))
+    def mask(cx, cy, ramp, deep, rot, happy, k):
+        g.xf = mm(R(rot, cx, cy), mm(T(cx, cy), S(k, k, 0, 0)))
+        side = -1 if happy else 1
+        L(g, f"M {side * 30} -14 C {side * 42} -6 {side * 34} 10 {side * 44} 20 C {side * 48} 26 {side * 42} 34 {side * 46} 40", 6, "red" if happy else "purple", sh=False)
+        d = "M -33 -33 C -20 -26 20 -26 33 -33 C 40 -8 34 28 0 45 C -34 28 -40 -8 -33 -33 Z"
+        P(g, d, ramp, bbox=(-37, -34, 37, 46), gloss=True, crown=0.8)
+        soft(g, Shape().stroke("M 0 -10 C 3 0 5 6 0 9", 4), deep, 0.45, 1.6, clip=d)
         for s in (-1, 1):
-            I(g, Shape().fill(ell(cx + s * 12, cy - 8, 7, 4.5)).tf(R(s * (-14 if happy else 14), cx + s * 12, cy - 8)), "#26111F")
-        I(g, arc(cx, cy + (16 if happy else 30), 16, 20, 160) if happy else arc(cx, cy + 34, 14, 200, 340), "#26111F", w=3.6)
+            brow = f"M {s * 6} -19 Q {s * 15} -27 {s * 25} -19" if happy else f"M {s * 5} -23 Q {s * 14} -21 {s * 26} -13"
+            I(g, brow, deep, w=3.4, op=0.75)
+            eye_d = (f"M {s * 5} -5 C {s * 8} -16 {s * 22} -16 {s * 25} -5 C {s * 20} -9.5 {s * 10} -9.5 {s * 5} -5 Z" if happy else
+                     f"M {s * 5} -9 C {s * 11} -13 {s * 21} -8 {s * 25} 0 C {s * 18} 3 {s * 8} 0 {s * 5} -9 Z")
+            I(g, Shape().fill(eye_d, 1.2), "#26111F")
+        mouth = "M -19 10 C -10 15 10 15 19 10 C 19 26 10 34 0 34 C -10 34 -19 26 -19 10 Z" if happy else "M -16 32 C -15 19 -8 13 0 13 C 8 13 15 19 16 32 C 9 25 -9 25 -16 32 Z"
+        I(g, Shape().fill(mouth, 1.5), "#26111F")
+        # the lit thickness of the mask along the lower edge of the cut-out
+        I(g, "M -15 24 C -11 31 -6 34 0 34 C 6 34 11 31 15 24" if happy else "M -13.5 28 C -8 23.5 8 23.5 13.5 28", "#FFFFFF", w=1.8, op=0.5)
         g.xf = None
-    mask(80, 48, "yellow", True, 14)
-    mask(46, 72, "blue", False, -12)
+    mask(89, 79, "blue", "#1D2F9C", 13, False, 0.94)
+    mask(41, 47, "gold", "#A64E29", -11, True, 0.98)
 
 
 @sym("1f5bc", "framed picture: a gold frame with an inner bevel around a landscape of a sky-blue sky, a yellow sun, violet hills and green grass")

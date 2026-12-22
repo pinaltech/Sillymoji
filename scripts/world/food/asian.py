@@ -437,21 +437,25 @@ def _(g):
     I(g, "M 26 78 C 34 68 46 62 58 60", "#FFFFFF", w=2.6, op=0.7, clip=body)
 
 
-@sym("1f960", "fortune cookie: a golden half-moon fortune cookie with a pinched fold seam down the front and a dark open mouth at the top, a white paper fortune slip with red marks standing up out of the opening")
+@sym("1f960", "fortune cookie: a crisp golden fortune cookie folded into two plump lobes that pinch together at a deep notch below, a dark crease between them and a white paper fortune with red print hanging out of the open edge at the right")
 def _(g):
-    # thick crescent arch, horns down; dark interior visible under the concave edge
-    inside = "M 22 92 C 30 70 46 62 64 62 C 82 62 98 70 106 92 C 92 82 36 82 22 92 Z"
-    P(g, inside, "toast", sh=False, bbox=(22, 62, 106, 92), flat=True)
-    # paper slip leaving the opening at the centre
-    P(g, Shape().fill(rr(58, 78, 52, 11, 2)).tf(R(18, 60, 83)), "white", hem="#9CA8D6", sh=True, bbox=(54, 74, 112, 108), gloss=False, crown=0.8)
-    I(g, Shape().stroke("M 74 84 L 100 84", 1.8).tf(R(18, 60, 83)), "#E8402E", op=0.85)
-    arch = "M 6 96 C 4 56 30 26 64 26 C 98 26 124 56 122 96 C 116 102 108 100 106 92 C 98 70 82 62 64 62 C 46 62 30 70 22 92 C 20 100 12 102 6 96 Z"
-    P(g, arch, "fcookie", sh=True, bbox=(4, 26, 124, 102), gloss=False, crown=0.7)
-    # central crease dent on the crown + caramel edge along the inner lip
-    soft(g, Shape().stroke("M 64 28 C 62 40 62 52 64 62", 6), "#A8603A", 0.55, 2.2, clip=arch)
-    I(g, Shape().stroke("M 22 92 C 30 70 46 62 64 62 C 82 62 98 70 106 92", 2.2), "#A8603A", op=0.6)
-    I(g, "M 16 74 C 18 56 30 40 46 34", "#FFFBD0", w=3.2, op=0.75)
-    I(g, "M 84 34 C 98 40 108 52 112 66", "#FFFBD0", w=2.4, op=0.55)
+    # far lobe, its open mouth and the slip coming out of it, then the near lobe folded across
+    far = "M 58 26 C 84 14 116 32 120 60 C 122 80 110 94 95 91 C 82 88 76 74 64 66 Z"
+    P(g, far, "fcookie", bbox=(56, 18, 122, 92), gloss=False, crown=0.6)
+    mouth = "M 66 67 C 78 73 84 87 96 90 C 108 92 116 82 118 70 C 113 79 105 82 97 79 C 86 75 78 66 66 62 Z"
+    P(g, mouth, "choc", sh=False, flat=True, bbox=(66, 62, 118, 92))
+    P(g, "M 64 65 C 77 69 84 82 97 85 C 108 87 116 80 119 69 C 122 84 110 96 95 93 C 80 90 74 77 64 65 Z", "fcookie", bbox=(56, 40, 122, 92), gloss=False, crown=0.2)
+    # the slip hangs out of the mouth over the lower edge; the upper edge covers its inner end
+    out = "M 66 62 C 78 66 86 75 97 79 C 105 82 113 79 118 70 L 128 70 V 128 H 60 Z"
+    m = R(-24, 97, 82)
+    P(g, Shape().fill(rr(87.5, 60, 19, 50, 1.5)).tf(m), "white", hem="#9CA8D6", sh=False, bbox=(84, 72, 122, 116), gloss=False, crown=0.8, clip=out)
+    I(g, Shape().stroke("M 92.5 91 H 101.5 M 92.5 96.5 H 101.5 M 92.5 102 H 98", 2.2).tf(m), "#E8402E", op=0.9)
+    near = "M 68 24 C 44 10 12 30 8 62 C 5 88 20 108 39 105 C 56 102 58 82 66 66 C 72 52 76 36 68 24 Z"
+    P(g, near, "fcookie", bbox=(6, 16, 74, 106), gloss=False, crown=0.9)
+    soft(g, Shape().stroke("M 69 28 C 74 40 68 56 62 70 C 57 84 54 98 40 102", 5), "#9A5A2A", 0.55, 2.0, clip=near)
+    dots(g, [(24, 74), (34, 86), (42, 62), (28, 54), (50, 46)], 1.5, "#A8683E", 0.45)
+    I(g, "M 17 60 C 21 44 32 32 47 28", "#FFFBD0", w=4.4, op=0.85)
+    I(g, "M 86 28 C 98 31 108 40 111 51", "#FFFBD0", w=3, op=0.65)
 
 
 @sym("1f961", "takeout box: a red and white oyster-pail takeout carton with folded top flaps, a pale front panel with a small red pagoda mark, a wire handle arching over the top and two wooden chopsticks poking out")

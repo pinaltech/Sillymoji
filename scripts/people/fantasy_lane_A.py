@@ -306,57 +306,6 @@ def spec_zombie(gender):
     return dict(top=27.5, pre=pre, post=post)
 
 
-def fur_tufts(a, circles, hf, cy0, mapper):
-    """Pointed fur tufts radiating outward from circle lumps (mapper(d) bakes local path -> absolute)."""
-    out = []
-    for (x, y, r) in circles:
-        dx, dy = x, y - cy0
-        n = math.hypot(dx, dy) or 1.0
-        ux, uy = dx / n, dy / n
-        px, py = -uy, ux
-        bx, by = x + ux * r * 0.55, y + uy * r * 0.55
-        tx, ty = x + ux * (r + 3.0), y + uy * (r + 3.0)
-        w = r * 0.5
-        d = (f"M {f(bx + px * w)} {f(by + py * w)} Q {f(bx + ux * r * 0.7 + px * w * 0.5)} {f(by + uy * r * 0.7 + py * w * 0.5)} {f(tx)} {f(ty)} "
-             f"Q {f(bx + ux * r * 0.7 - px * w * 0.5)} {f(by + uy * r * 0.7 - py * w * 0.5)} {f(bx - px * w)} {f(by - py * w)} Z")
-        out.append(f'<path d="{mapper(d)}" fill="{hf}" />')
-    return "".join(out)
-
-
-def spec_hairy():
-    def pre(a):
-        a.skin = "fur"
-        a.hair = "chestnut"
-        a.style = "curly"
-        a.shirt, a.collar = "brown", "none"
-        a.mouth = "grin"
-
-    def post(a):
-        hf = a.hair_fill(40)
-        fk = HAIR["chestnut"]
-        # the head gradient is already at its darkest stop by the shoulders, so the body needs its own
-        bf = rg(a, "furbody", {"highlight": fk["highlight"], "core": fk["mid"], "falloff": fk["shadow"], "deep": fk["core"]}, -38, 17, 38, 54, 0.8)
-        body = [(-26, 36, 8.5), (-18, 29, 8.0), (-9, 25, 7.6), (0, 24, 7.6), (9, 25, 7.6), (18, 29, 8.0), (26, 36, 8.5), (-31, 44, 7.6), (31, 44, 7.6),
-                (-20, 40, 8.6), (-8, 36, 8.8), (6, 36, 8.8), (19, 40, 8.6), (0, 43, 9.0)]
-        # shaggy arms hanging at the sides, behind the chest
-        for sg in (-1, 1):
-            a.add("back", bar(a, sg * 30, 30, sg * 35, 45, 11.5, bf))
-            a.add("back", fur_tufts(a, [(sg * 30.5, 33, 6.0), (sg * 33.5, 41, 6.0)], bf, 30, a.p))
-        a.add("outfit", fur_tufts(a, body[:9], bf, 36, a.p))
-        for (x, y, r) in body:
-            a.add("outfit", E(a, x, y, r, r, bf))
-        # lighter belly fur lumps for contrast, then the head cloud tufts
-        cream = rg(a, "furcream", {"highlight": "#FFE3C7", "core": "#E7B186", "falloff": "#B97455", "deep": "#8A4A48"}, -14, 30, 14, 52)
-        a.add("outfit", E(a, 0, 44.5, 16.0, 8.5, cream))
-        a.add("outfit", E(a, 0, 21.6, 7.4, 5, a._neck_fill()))
-        head_c = [(x * 1.06, (y - 4) * 1.04 - 0.5, r * 1.08 + 0.4) for (x, y, r) in CLOUD[:-1]]
-        a.add("back", fur_tufts(a, [c for c in head_c if c[1] < -2], hf, -8, a.h))
-        a.add("face", a.ell(0, 5.2, 3.6, 2.6, PLUM, ' fill-opacity="0.9"', head=True))
-        a.add("face", a.ell(-1.2, 4.4, 1.2, 0.7, "#8C5978", ' fill-opacity="0.8"', head=True))
-        a.add("face", brows(a, 1.6, HAIR["chestnut"]["core"], 2.4, -6.4))
-    return dict(top=47, pre=pre, post=post)
-
-
 def tail_merperson(a, ramp="teal"):
     pass
 
@@ -390,4 +339,3 @@ def register(REG, bust):
         REG["1f9dd" + suffix] = mk(lambda g=g: spec_elf(g), g)
         REG["1f9de" + suffix] = mk(lambda g=g: spec_genie(g), g)
         REG["1f9df" + suffix] = mk(lambda g=g: spec_zombie(g), g)
-    REG["1fac8"] = mk(spec_hairy, "person")

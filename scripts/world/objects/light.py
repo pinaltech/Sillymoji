@@ -1,6 +1,7 @@
 """Light & video (16), books & paper (17), money (11)."""
 import math
 from objlib import *
+from animals.kit import ribbon_d
 from reg import sym
 
 PAGE = "#A7B2DB"
@@ -118,16 +119,28 @@ def _(g):
     P(g, spark_d(100, 28, 20, 2), "yellow", sh=False, flat=True)
 
 
-@sym("1f4f9", "video camera: a slate body with a big glass lens at the left, a flared viewfinder wedge on the right, a red recording dot and a steel grip")
+@sym("1f4f9", "video camera: a handheld camcorder pointing left: a dark rounded body with a big barrel lens, a carrying handle with a microphone on top, an eyepiece at the back, a flip-out screen showing the picture and a red recording light")
 def _(g):
-    # wedge first, its narrow end tucked under the body's right side (it floated 2px clear of the body)
-    P(g, rpoly([(80, 54), (120, 38), (120, 92), (80, 78)], 5), "slate", sh=True, bbox=(80, 38, 120, 92))
-    P(g, rr(8, 34, 80, 62, 12), "slate", gloss=True)
-    P(g, circ(32, 66, 18), "steel", sh=True)
-    P(g, circ(32, 66, 12), "glass", sh=False, crown=0.9)
-    P(g, circ(64, 46, 4.6), "red", sh=False, flat=True)
-    glow(g, 64, 46, 12, "#FF4545", 0.5)
-    P(g, rr(44, 22, 34, 14, 5), "steel", sh=True)
+    L(g, "M 50 42 V 30 C 50 25 53 22 58 22 H 92 C 97 22 100 25 100 30 V 42", 8.5, "slate", sh=False, bbox=(44, 18, 106, 46))
+    P(g, rr(26, 16, 34, 12, 6), "slate", bbox=(26, 16, 60, 28), gloss=True)
+    I(g, "M 32 18 V 26 M 37 18 V 26 M 42 18 V 26", "#8C7AA8", w=1.8, op=0.8)
+    P(g, rr(104, 42, 20, 19, 5), "slate", bbox=(104, 42, 124, 61))
+    P(g, rr(119, 40, 6, 23, 3), "steel", sh=False)
+    P(g, rr(18, 50, 30, 42, 5), "slate", bbox=(18, 50, 48, 92), gloss=False)
+    P(g, rr(12, 46, 13, 50, 6), "steel", bbox=(12, 46, 25, 96), gloss=False)
+    P(g, ell(13, 71, 7.5, 22), "slate", bbox=(5, 49, 21, 93), flat=True)
+    P(g, ell(12, 71, 5.6, 18), "glass", sh=False, bbox=(6, 53, 18, 89), crown=1.0)
+    I(g, Shape().fill(ell(10.8, 63, 1.9, 5)), "#FFFFFF", op=0.85)
+    P(g, rr(34, 38, 80, 64, 13), "slate", bbox=(34, 38, 114, 102), gloss=True)
+    P(g, rr(50, 51, 54, 38, 5), "steel", bbox=(50, 51, 104, 89), gloss=False)
+    scr = rr(54, 55, 46, 30, 2.5)
+    vgrad(g, scr, ((0, "#5AB8FF"), (60, "#C4F1FF"), (100, "#FFE7B0")), 55, 85)
+    P(g, circ(88, 64, 4.6), "yellow", sh=False, flat=True)
+    P(g, "M 52 86 L 66 68 L 75 78 L 82 71 L 102 86 Z", "green", sh=False, clip=scr, flat=True)
+    P(g, circ(43, 48, 3.6), "red", sh=False, flat=True)
+    glow(g, 43, 48, 9, "#FF4545", 0.55)
+    for y in (68, 77):
+        P(g, circ(108.5, y, 2.4), "steel", sh=False, flat=True)
 
 
 @sym("1f4fc", "videocassette: a slate tape cassette with a pearl label, a smoked window showing two pearl reels and a wide bottom edge")
@@ -410,7 +423,7 @@ def note(g, ramp, sym_, op=0.0):
     P(g, rr(6, 32, 116, 64, 8), ramp, bbox=(6, 32, 122, 96), gloss=True)
     I(g, Shape().stroke(rr(13, 39, 102, 50, 5), 2), "#FFFFFF", op=0.45)
     P(g, circ(64, 64, 19), "pearl", sh=False, hem=True)
-    I(g, Shape().glyphs(sym_, 64, 64, 22, grow=1.4), INKC, op=0.85)
+    I(g, Shape().glyphs(sym_, 64, 64, 25, mode="box", grow=1.4), INKC, op=0.85)
     for x in (22, 106):
         P(g, circ(x, 64, 6.5), "pearl", sh=False)
 
@@ -421,13 +434,19 @@ sym("1f4b6", "euro banknote: a blue banknote with a lighter inner border, a pear
 sym("1f4b7", "pound banknote: a purple banknote with a lighter inner border, a pearl medallion holding a plum pound sign and a pearl dot at each end")(lambda g: note(g, "purple", "£"))
 
 
-@sym("1f4b8", "money with wings: a green dollar banknote tilted slightly with a pair of pearl feathered wings spread out from its sides")
+WING = dict(highlight="#FFFFFF", core="#EDF1FD", falloff="#C3CEF0", deep="#8E9CD6", bounce="#B4BEF5")   # the pearl ramp is too pale for wings on white
+
+
+@sym("1f4b8", "money with wings: a green dollar banknote with the dollar sign centred in its medallion, flying level on two big pearl feathered wings that rise from its ends")
 def _(g):
-    for sgn in (-1, 1):
-        for k, (dy, ln) in enumerate(((0, 22), (9, 28), (18, 24), (27, 18))):
-            x0 = 64 + sgn * 32
-            P(g, Shape().fill(ell(x0 + sgn * ln / 2, 52 + dy, ln / 2, 6.5)).tf(R(sgn * (-22 + k * 5), x0, 52 + dy)), "pearl", hem=True, sh=(k == 0))
-    g.xf = mm(R(-8, 64, 64), S(0.6, 0.6, 64, 64))
+    for s in (-1, 1):
+        x = lambda v: 64 + s * v
+        # four feathers fan up and out from the end of the note; the shorter ones lie on top at the root
+        for tx, ty, w in ((58, 21, 14), (58, 38, 13), (54, 53, 12), (47, 66, 11)):
+            root = (x(24), 72)
+            mid = (x(24 + (tx - 24) * 0.52), 72 + (ty - 72) * 0.36)
+            P(g, ribbon_d([root, mid, (x(tx), ty)], 11, w), WING, hem="#8E9CD6", sh=False, bbox=(4, 14, 124, 84))
+    g.xf = mm(T(0, 8), S(0.72, 0.72, 64, 64))
     note(g, "green", "$")
     g.xf = None
 

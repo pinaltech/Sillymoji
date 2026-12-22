@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f92f desc-1f92f">
   <title id="title-1f92f">Exploding Head (U+1F92F)</title>
-  <desc id="desc-1f92f">Sillymoji exploding head on a lineless circular sunset-shaded sphere with wide glossy plum eyes, raised brows and a gaping amazed mouth, with the crown of the head bursting into a glowing white-yellow-orange-red blast with flying sparks.</desc>
+  <desc id="desc-1f92f">Sillymoji exploding head on a lineless circular sunset-shaded sphere with wide glossy plum eyes, raised brows and a gaping amazed mouth. The whole top of the head is blown off along a jagged edge, and a glowing white-yellow-orange-red blast bursts out of the opening with flying shards.</desc>
 
   <defs>
+    <linearGradient id="s1f92f-skull-inside" gradientUnits="userSpaceOnUse" x1="64" y1="29" x2="64" y2="47">
+      <stop offset="0%" stop-color="#8A2430" />
+      <stop offset="60%" stop-color="#D9472E" />
+      <stop offset="100%" stop-color="#FF9A3D" />
+    </linearGradient>
+
+    <radialGradient id="s1f92f-blast-fire" gradientUnits="userSpaceOnUse" cx="64" cy="34" r="42" fx="62" fy="36">
+      <stop offset="0%" stop-color="#FFFCE0" />
+      <stop offset="26%" stop-color="#FFE03D" />
+      <stop offset="54%" stop-color="#FF832B" />
+      <stop offset="84%" stop-color="#FF4545" />
+      <stop offset="100%" stop-color="#E8342F" />
+    </radialGradient>
+
     <radialGradient id="s1f92f-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
       <stop offset="0%" stop-color="#FFF587" />
       <stop offset="28%" stop-color="#FFE03D" />
@@ -25,7 +39,7 @@
     </radialGradient>
 
     <clipPath id="s1f92f-clip-face">
-      <circle cx="64" cy="64" r="56" />
+      <path d="M 14.5 38 L 22 45 L 30 37 L 39 46.5 L 49 39 L 58 47.5 L 67 40 L 76 47.5 L 86 38.5 L 95 46 L 103 37.5 L 108 44 L 113.5 38 A 56 56 0 1 1 14.5 38 Z" />
     </clipPath>
 
     <filter id="s1f92f-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
@@ -33,7 +47,7 @@
     </filter>
 
     <clipPath id="s1f92f-clip-halo-1">
-      <rect x="34.6" y="60" width="18.8" height="18.6" />
+      <rect x="34.8" y="71" width="18.4" height="18" />
     </clipPath>
 
     <linearGradient id="s1f92f-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
@@ -50,7 +64,7 @@
     </linearGradient>
 
     <clipPath id="s1f92f-clip-eye-2">
-      <ellipse cx="44" cy="60" rx="9.4" ry="12.6" />
+      <ellipse cx="44" cy="71" rx="9.2" ry="12" />
     </clipPath>
 
     <radialGradient id="s1f92f-eye-berry" cx="50%" cy="58%" r="50%">
@@ -65,15 +79,15 @@
     </linearGradient>
 
     <clipPath id="s1f92f-clip-halo-3">
-      <rect x="74.6" y="60" width="18.8" height="18.6" />
+      <rect x="74.8" y="71" width="18.4" height="18" />
     </clipPath>
 
     <clipPath id="s1f92f-clip-eye-4">
-      <ellipse cx="84" cy="60" rx="9.4" ry="12.6" />
+      <ellipse cx="84" cy="71" rx="9.2" ry="12" />
     </clipPath>
 
     <clipPath id="s1f92f-clip-ink-5">
-      <path d="M 26.01 38.12 Q 40.55 28.05 57.3 34.75 A 3.5 3.5 0 0 1 54.7 41.25 Q 41.45 35.95 29.99 43.88 A 3.5 3.5 0 0 1 26.01 38.12 Z" />
+      <path d="M 27.28 55.42 Q 40.63 46.52 56.13 52.61 A 3.1 3.1 0 0 1 53.87 58.39 Q 41.37 53.48 30.72 60.58 A 3.1 3.1 0 0 1 27.28 55.42 Z" />
     </clipPath>
 
     <filter id="s1f92f-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
@@ -81,7 +95,7 @@
     </filter>
 
     <clipPath id="s1f92f-clip-ink-6">
-      <path d="M 70.7 34.75 Q 87.45 28.05 101.99 38.12 A 3.5 3.5 0 0 1 98.01 43.88 Q 86.55 35.95 73.3 41.25 A 3.5 3.5 0 0 1 70.7 34.75 Z" />
+      <path d="M 71.87 52.61 Q 87.37 46.52 100.72 55.42 A 3.1 3.1 0 0 1 97.28 60.58 Q 86.63 53.48 74.13 58.39 A 3.1 3.1 0 0 1 71.87 52.61 Z" />
     </clipPath>
 
     <linearGradient id="s1f92f-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
@@ -91,79 +105,79 @@
     </linearGradient>
 
     <clipPath id="s1f92f-clip-mouth-7">
-      <path d="M 49 84 C 49 76 55 72.5 64 72.5 C 73 72.5 79 76 79 84 C 79 94 73 101 64 101 C 55 101 49 94 49 84 Z" />
+      <path d="M 50 98 C 50 91 56 87.5 64 87.5 C 72 87.5 78 91 78 98 C 78 107 72 112.5 64 112.5 C 56 112.5 50 107 50 98 Z" />
     </clipPath>
 
-    <radialGradient id="s1f92f-tongue-64-99-12-8" gradientUnits="userSpaceOnUse" cx="64" cy="94.15" r="12.36" fx="60" fy="91.46">
+    <radialGradient id="s1f92f-tongue-64-111-11-7_4" gradientUnits="userSpaceOnUse" cx="64" cy="106.52" r="11.33" fx="60" fy="104.03">
       <stop offset="0%" stop-color="#FF8DA8" />
       <stop offset="55%" stop-color="#FF5480" />
       <stop offset="100%" stop-color="#D1285C" />
     </radialGradient>
 
-    <radialGradient id="s1f92f-blast-fire" gradientUnits="userSpaceOnUse" cx="64" cy="28" r="38" fx="60" fy="24">
-      <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="24%" stop-color="#FFE03D" />
-      <stop offset="52%" stop-color="#FF832B" />
-      <stop offset="82%" stop-color="#FF4545" />
-      <stop offset="100%" stop-color="#E8342F" />
-    </radialGradient>
-
-    <radialGradient id="s1f92f-blast-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF49E" stop-opacity="0.5" />
-      <stop offset="60%" stop-color="#FF9A3D" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FF832B" stop-opacity="0" />
-    </radialGradient>
+    <linearGradient id="s1f92f-shard" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF06A" />
+      <stop offset="55%" stop-color="#FFB326" />
+      <stop offset="100%" stop-color="#FF7A2E" />
+    </linearGradient>
   </defs>
 
-  <g id="layer-head" transform="translate(64 74) scale(0.86) translate(-64 -64)">
+  <g id="layer-skull-inside" transform="translate(64 71) scale(0.92) translate(-64 -64)">
+    <path d="M 14.5 38 A 49.5 9 0 0 1 113.5 38 L 107 48 L 21 48 Z" fill="url(#s1f92f-skull-inside)" />
+  </g>
+
+  <g id="layer-blast">
+    <g fill="url(#s1f92f-blast-fire)"><path d="M 47 28 L 81 28 C 80 38 84 46 94 54 L 34 54 C 44 46 48 38 47 28 Z" /><circle cx="64" cy="23" r="15" /><circle cx="46" cy="25" r="11.5" /><circle cx="82" cy="25" r="11.5" /><circle cx="35" cy="32" r="7.5" /><circle cx="93" cy="32" r="7.5" /><circle cx="54" cy="14" r="8.5" /><circle cx="74" cy="14" r="8.5" /><circle cx="39" cy="18" r="6" /><circle cx="89" cy="18" r="6" /></g>
+    <ellipse cx="57" cy="17" rx="8" ry="4.2" transform="rotate(-20 57 17)" fill="#FFFCE0" fill-opacity="0.75" />
+  </g>
+
+  <g id="layer-head" transform="translate(64 71) scale(0.92) translate(-64 -64)">
 
   <g id="layer-face-sphere">
-    <circle cx="64" cy="64" r="56" fill="url(#s1f92f-face-base)" />
+    <path d="M 14.5 38 L 22 45 L 30 37 L 39 46.5 L 49 39 L 58 47.5 L 67 40 L 76 47.5 L 86 38.5 L 95 46 L 103 37.5 L 108 44 L 113.5 38 A 56 56 0 1 1 14.5 38 Z" fill="url(#s1f92f-face-base)" />
     <g clip-path="url(#s1f92f-clip-face)">
       <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f92f-face-bounce)" />
       <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f92f-face-crown)" />
     </g>
   </g>
 
+  <g id="layer-broken-edge" clip-path="url(#s1f92f-clip-face)"><path d="M 14.5 38 L 22 45 L 30 37 L 39 46.5 L 49 39 L 58 47.5 L 67 40 L 76 47.5 L 86 38.5 L 95 46 L 103 37.5 L 108 44 L 113.5 38" fill="none" stroke="#FFF6B8" stroke-width="4" stroke-linejoin="round" /></g>
+
   <g id="layer-eyes">
     <g id="eye-left">
-      <g clip-path="url(#s1f92f-clip-halo-1)"><ellipse cx="44" cy="62.8" rx="9.4" ry="12.6" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f92f-blur-shadow)" /><ellipse cx="44" cy="61.6" rx="9.4" ry="12.6" fill="url(#s1f92f-eye-halo)" /></g>
-      <ellipse cx="44" cy="60" rx="9.4" ry="12.6" fill="url(#s1f92f-eye-base)" />
-      <g clip-path="url(#s1f92f-clip-eye-2)"><ellipse cx="44" cy="67.56" rx="7.43" ry="5.97" fill="url(#s1f92f-eye-berry)" /></g>
-      <ellipse cx="40.83" cy="54.46" rx="3.17" ry="4.02" transform="rotate(-20 40.83 54.46)" fill="url(#s1f92f-catchlight)" />
-      <circle cx="47.83" cy="65.64" r="1.74" fill="#FFFDF8" fill-opacity="0.88" />
+      <g clip-path="url(#s1f92f-clip-halo-1)"><ellipse cx="44" cy="73.8" rx="9.2" ry="12" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f92f-blur-shadow)" /><ellipse cx="44" cy="72.6" rx="9.2" ry="12" fill="url(#s1f92f-eye-halo)" /></g>
+      <ellipse cx="44" cy="71" rx="9.2" ry="12" fill="url(#s1f92f-eye-base)" />
+      <g clip-path="url(#s1f92f-clip-eye-2)"><ellipse cx="44" cy="78.2" rx="7.27" ry="5.69" fill="url(#s1f92f-eye-berry)" /></g>
+      <ellipse cx="40.9" cy="65.72" rx="3.1" ry="3.83" transform="rotate(-20 40.9 65.72)" fill="url(#s1f92f-catchlight)" />
+      <circle cx="47.74" cy="76.38" r="1.66" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
     <g id="eye-right">
-      <g clip-path="url(#s1f92f-clip-halo-3)"><ellipse cx="84" cy="62.8" rx="9.4" ry="12.6" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f92f-blur-shadow)" /><ellipse cx="84" cy="61.6" rx="9.4" ry="12.6" fill="url(#s1f92f-eye-halo)" /></g>
-      <ellipse cx="84" cy="60" rx="9.4" ry="12.6" fill="url(#s1f92f-eye-base)" />
-      <g clip-path="url(#s1f92f-clip-eye-4)"><ellipse cx="84" cy="67.56" rx="7.43" ry="5.97" fill="url(#s1f92f-eye-berry)" /></g>
-      <ellipse cx="80.83" cy="54.46" rx="3.17" ry="4.02" transform="rotate(-20 80.83 54.46)" fill="url(#s1f92f-catchlight)" />
-      <circle cx="87.83" cy="65.64" r="1.74" fill="#FFFDF8" fill-opacity="0.88" />
+      <g clip-path="url(#s1f92f-clip-halo-3)"><ellipse cx="84" cy="73.8" rx="9.2" ry="12" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f92f-blur-shadow)" /><ellipse cx="84" cy="72.6" rx="9.2" ry="12" fill="url(#s1f92f-eye-halo)" /></g>
+      <ellipse cx="84" cy="71" rx="9.2" ry="12" fill="url(#s1f92f-eye-base)" />
+      <g clip-path="url(#s1f92f-clip-eye-4)"><ellipse cx="84" cy="78.2" rx="7.27" ry="5.69" fill="url(#s1f92f-eye-berry)" /></g>
+      <ellipse cx="80.9" cy="65.72" rx="3.1" ry="3.83" transform="rotate(-20 80.9 65.72)" fill="url(#s1f92f-catchlight)" />
+      <circle cx="87.74" cy="76.38" r="1.66" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
   </g>
 
   <g id="layer-eyebrows">
-    <path d="M 28 42.7 Q 41 33.7 56 39.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f92f-blur-shadow)" />
-    <g clip-path="url(#s1f92f-clip-ink-5)"><path d="M 26.01 38.12 Q 40.55 28.05 57.3 34.75 A 3.5 3.5 0 0 1 54.7 41.25 Q 41.45 35.95 29.99 43.88 A 3.5 3.5 0 0 1 26.01 38.12 Z" fill="#3B1A2E" /><path d="M 27 39.56 Q 40.78 30.03 56.65 36.38" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f92f-blur-ridge)" /></g>
-    <path d="M 72 39.7 Q 87 33.7 100 42.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f92f-blur-shadow)" />
-    <g clip-path="url(#s1f92f-clip-ink-6)"><path d="M 70.7 34.75 Q 87.45 28.05 101.99 38.12 A 3.5 3.5 0 0 1 98.01 43.88 Q 86.55 35.95 73.3 41.25 A 3.5 3.5 0 0 1 70.7 34.75 Z" fill="#3B1A2E" /><path d="M 71.35 36.38 Q 87.22 30.03 101 39.56" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f92f-blur-ridge)" /></g>
+    <path d="M 29 59.7 Q 41 51.7 55 57.2" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="6.4" stroke-linecap="round" filter="url(#s1f92f-blur-shadow)" />
+    <g clip-path="url(#s1f92f-clip-ink-5)"><path d="M 27.28 55.42 Q 40.63 46.52 56.13 52.61 A 3.1 3.1 0 0 1 53.87 58.39 Q 41.37 53.48 30.72 60.58 A 3.1 3.1 0 0 1 27.28 55.42 Z" fill="#3B1A2E" /><path d="M 28.14 56.71 Q 40.81 48.26 55.57 54.06" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.6" stroke-linecap="round" filter="url(#s1f92f-blur-ridge)" /></g>
+    <path d="M 73 57.2 Q 87 51.7 99 59.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="6.4" stroke-linecap="round" filter="url(#s1f92f-blur-shadow)" />
+    <g clip-path="url(#s1f92f-clip-ink-6)"><path d="M 71.87 52.61 Q 87.37 46.52 100.72 55.42 A 3.1 3.1 0 0 1 97.28 60.58 Q 86.63 53.48 74.13 58.39 A 3.1 3.1 0 0 1 71.87 52.61 Z" fill="#3B1A2E" /><path d="M 72.43 54.06 Q 87.19 48.26 99.86 56.71" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.6" stroke-linecap="round" filter="url(#s1f92f-blur-ridge)" /></g>
   </g>
 
   <g id="layer-mouth">
-    <path d="M 49 84 C 49 76 55 72.5 64 72.5 C 73 72.5 79 76 79 84 C 79 94 73 101 64 101 C 55 101 49 94 49 84 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f92f-blur-shadow)" />
-      <path d="M 49 84 C 49 76 55 72.5 64 72.5 C 73 72.5 79 76 79 84 C 79 94 73 101 64 101 C 55 101 49 94 49 84 Z" fill="url(#s1f92f-mouth-cavity)" />
+    <path d="M 50 98 C 50 91 56 87.5 64 87.5 C 72 87.5 78 91 78 98 C 78 107 72 112.5 64 112.5 C 56 112.5 50 107 50 98 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f92f-blur-shadow)" />
+      <path d="M 50 98 C 50 91 56 87.5 64 87.5 C 72 87.5 78 91 78 98 C 78 107 72 112.5 64 112.5 C 56 112.5 50 107 50 98 Z" fill="url(#s1f92f-mouth-cavity)" />
       <g clip-path="url(#s1f92f-clip-mouth-7)">
-        <path d="M 49 84 C 49 76 55 72.5 64 72.5 C 73 72.5 79 76 79 84 C 79 94 73 101 64 101 C 55 101 49 94 49 84 Z" fill="none" stroke="#331528" stroke-width="2.6" />
-        <ellipse cx="64" cy="99" rx="12" ry="8" fill="url(#s1f92f-tongue-64-99-12-8)" />
+        <ellipse cx="64" cy="111" rx="11" ry="7.4" fill="url(#s1f92f-tongue-64-111-11-7_4)" />
+        <path d="M 50 98 C 50 91 56 87.5 64 87.5 C 72 87.5 78 91 78 98 C 78 107 72 112.5 64 112.5 C 56 112.5 50 107 50 98 Z" fill="none" stroke="#331528" stroke-width="2.6" />
       </g>
   </g>
 
   </g>
 
-  <g id="layer-blast">
-    <ellipse cx="64" cy="27" rx="44" ry="22" fill="url(#s1f92f-blast-glow)" />
-    <g fill="url(#s1f92f-blast-fire)"><circle cx="64" cy="27" r="16" /><circle cx="47" cy="29" r="12" /><circle cx="81" cy="29" r="12" /><circle cx="36" cy="38" r="7.5" /><circle cx="92" cy="38" r="7.5" /><circle cx="55" cy="16" r="9.5" /><circle cx="73" cy="16" r="9.5" /><circle cx="64" cy="12" r="8" /><circle cx="40" cy="20" r="6.5" /><circle cx="88" cy="20" r="6.5" /></g>
-    <ellipse cx="57" cy="22" rx="9" ry="5" transform="rotate(-20 57 22)" fill="#FFFCE0" fill-opacity="0.8" />
-    <g fill="#FFD23A"><circle cx="22" cy="26" r="3.4" /><circle cx="106" cy="27" r="3.8" /><circle cx="15" cy="46" r="2.6" /><circle cx="113" cy="47" r="2.6" /><circle cx="30" cy="11" r="2.4" /><circle cx="98" cy="11" r="2.8" /></g>
+  <g id="layer-shards">
+    <g fill="url(#s1f92f-shard)" stroke="url(#s1f92f-shard)" stroke-width="2.4" stroke-linejoin="round"><path d="M 17 26 L 26 22 L 25 33 Z" /><path d="M 102 21 L 112 26 L 103 32 Z" /><path d="M 24 9 L 32 7 L 29 15 Z" /><path d="M 98 6 L 106 10 L 99 14 Z" /><path d="M 10 41 L 16 39 L 15 46 Z" /><path d="M 112 40 L 118 42 L 113 47 Z" /></g>
   </g>
 </svg>

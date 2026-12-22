@@ -383,7 +383,7 @@ def as_body(part):
 
 
 def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), shadow_k=1.0, seams_on=True,
-                bounce_k=1.0, extra_over="", rim=False, shadow_mask=None, bbox=None, shadow_shape=None, seam_op=0.44):
+                bounce_k=1.0, extra_over="", rim=False, shadow_mask=None, bbox=None, shadow_shape=None, seam_op=0.44, seam_lip=True):
     """Shader 1: base volume + warm contact shadow + bottom bounce + crown bloom + tubular sheen + seam grooves.
     bbox: optional gradient box shared by several groups that form one continuous body (palm + thumb pad), so their
     gradients line up and the join between them shows no colour seam.
@@ -457,7 +457,7 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         lp, sp, prev = [], [], None
         # an arched finger turns past the light direction, where the projected normal flips side and the stroke cuts
         # across the digit as a blotch: keep the side that is lit at the top of the arch lit all the way along
-        arch_side = 0
+        arch_side = getattr(p, "lit_side", 0)   # fixes the lit side outright: 1 or -1
         if getattr(p, "arch", False):
             top = min(range(n), key=lambda i: cs[i][1])
             a_, b_ = cs[max(0, top - 1)], cs[min(n - 1, top + 1)]
@@ -496,7 +496,8 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         g1 = "".join(f'<path d="{_seam_d(sm, 0, 0)}" />' for sm in shape.seams)
         g2 = "".join(f'<path d="{_seam_d(sm, 0.8, 0.6)}" />' for sm in shape.seams)
         ov.append(f'<g filter="{doc.filt(0.65)}" fill="none" stroke="{S["seam"]}" stroke-opacity="{f(seam_op)}" stroke-width="1.2" stroke-linecap="round">{g1}</g>')
-        ov.append(f'<g fill="none" stroke="{S["lip"]}" stroke-opacity="{f(seam_op * 0.62)}" stroke-width="0.8" stroke-linecap="round">{g2}</g>')
+        if seam_lip:   # off for grooves on a bare hand back, where the lit edge reads as a scratch
+            ov.append(f'<g fill="none" stroke="{S["lip"]}" stroke-opacity="{f(seam_op * 0.62)}" stroke-width="0.8" stroke-linecap="round">{g2}</g>')
     if rim:
         # rim light on the lower-right silhouette (stroke shifted up-left so only the inner lower-right band survives the mask)
         ov.append(f'<g transform="translate(-1.1 -1.1)" filter="{fine}" opacity="0.62">{shape.all_els("none", f" stroke=\"{S["bounce"]}\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"")}</g>')
@@ -517,7 +518,7 @@ def xf_part(p, pl):
         cx, cy, rx, ry, rr = p.pts
         q = Part("ell", (*pl(cx, cy), pl.r(rx), pl.r(ry), pl.ang(rr)), p.cast, p.sheen, p.tension, p.name)
     q.ext = getattr(p, "ext", False)  # keep "root hidden under the palm" through re-placement
-    for k in ("melted", "melted_root", "tube", "over_ok", "arch"):   # construction flags survive re-placement too
+    for k in ("melted", "melted_root", "tube", "over_ok", "arch", "lit_side"):   # construction flags survive re-placement too
         if hasattr(p, k):
             setattr(q, k, getattr(p, k))
     return q

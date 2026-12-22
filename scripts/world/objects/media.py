@@ -23,6 +23,9 @@ sym("1f509", "medium volume speaker: a steel speaker with two teal sound waves")
 sym("1f50a", "high volume speaker: a steel speaker with three teal sound waves")(lambda g: speaker(g, 3, dx=-6))
 
 
+RAMPS["wine_d"] = dict(highlight="#B82448", core="#8F1245", falloff="#6E0E38", deep="#4A0A28", bounce="#B8406A")
+
+
 @sym("1f4e2", "loudspeaker: a red bullhorn with a dark handle pointing right and three yellow sound arcs")
 def _(g):
     # pistol grip starts inside the cone neck (drawn first, so the cone covers its root)
@@ -361,28 +364,44 @@ def _(g):
 
 
 # ----------------------------------------------------------------- phones
-def screen_icons(g, x, y, w, h):
-    cols = ("orange", "blue", "green", "pink", "yellow", "purple")
-    for i in range(6):
-        P(g, rr(x + 6 + (i % 3) * ((w - 12) / 3), y + 8 + (i // 3) * 20, (w - 12) / 3 - 4, 14, 4), cols[i], sh=False, flat=True)
+def smartphone(g, x, y, w, h):
+    """Current smartphone: thin metal frame with side keys, a black border, an edge-to-edge screen with a camera cut-out, rows of square
+    app icons, a dock and a gesture bar."""
+    for yy, hh in ((0.2, 0.07), (0.31, 0.11)):
+        P(g, rr(x - 1.8, y + h * yy, 4, h * hh, 1.6), "steel", sh=False, flat=True)
+    P(g, rr(x + w - 2.2, y + h * 0.26, 4, h * 0.15, 1.6), "steel", sh=False, flat=True)
+    P(g, rr(x, y, w, h, 14), "steel", bbox=(x, y, x + w, y + h), gloss=False, crown=0.4)
+    I(g, rr(x + 2.2, y + 2.2, w - 4.4, h - 4.4, 12), "#26111F")
+    sx, sy, sw, sh_ = x + 5, y + 5, w - 10, h - 10
+    scr = rr(sx, sy, sw, sh_, 9.5)
+    vgrad(g, scr, ((0, "#5B6BFF"), (42, "#A866F5"), (74, "#FF7FB0"), (100, "#FFC27A")), sy, sy + sh_)
+    soft(g, circ(sx + sw * 0.15, sy + sh_ * 0.12, sw * 0.5), "#8FE3FF", 0.6, 7, clip=scr)
+    I(g, rr(x + w / 2 - 8.5, sy + 4, 17, 5, 2.5), "#26111F")
+    s_, gap = sw * 0.185, sw * 0.052
+    cols = ("green", "yellow", "blue", "red", "teal", "pearl", "orange", "purple", "pink", "lime", "navy", "gold")
+    for k in range(12):
+        ix = sx + gap + (k % 4) * (s_ + gap)
+        P(g, rr(ix, sy + sh_ * 0.17 + (k // 4) * (s_ + gap * 2.1), s_, s_, s_ * 0.27), cols[k], sh=False, flat=True)
+    dy = sy + sh_ - s_ - gap * 3.1
+    I(g, rr(sx + gap * 0.5, dy - gap * 0.8, sw - gap, s_ + gap * 1.6, s_ * 0.45), "#FFFFFF", op=0.35)
+    for k, c in enumerate(("green", "blue", "pearl", "orange")):
+        P(g, rr(sx + gap + k * (s_ + gap), dy, s_, s_, s_ * 0.27), c, sh=False, flat=True)
+    I(g, rr(x + w / 2 - 10, sy + sh_ - 3.4, 20, 1.8, 0.9), "#FFFFFF", op=0.9)
+    I(g, f"M {sx + sw * 0.52} {sy} L {sx + sw} {sy} L {sx + sw} {sy + sh_ * 0.3} Z", "#FFFFFF", op=0.12, clip=scr)
 
 
-@sym("1f4f1", "mobile phone: a slate smartphone with a glowing sky-glass screen holding six coloured app tiles, a speaker slot and a home bar")
+@sym("1f4f1", "mobile phone: a modern smartphone with a thin steel frame, a screen that reaches the edges with a camera cut-out, rows of coloured app icons over a violet to peach wallpaper and a dock")
 def _(g):
-    P(g, rr(32, 4, 64, 120, 14), "slate", gloss=True)
-    P(g, rr(38, 14, 52, 94, 8), "glass", sh=False, crown=0.5)
-    screen_icons(g, 38, 20, 52, 94)
-    P(g, rr(56, 114, 16, 4, 2), "pearl", sh=False)
-    I(g, rr(54, 8, 20, 3, 1.5), "#26111F", op=0.7)
+    smartphone(g, 33, 4, 62, 120)
 
 
-@sym("1f4f2", "mobile phone with arrow: a slate smartphone with a sky-glass screen and a green circle with a white arrow pointing into it from the upper left")
+@sym("1f4f2", "mobile phone with arrow: a modern smartphone with app icons on its screen and a big green arrow coming in from the left and pointing at it")
 def _(g):
-    P(g, rr(40, 8, 60, 112, 13), "slate", gloss=True)
-    P(g, rr(46, 18, 48, 86, 7), "glass", sh=False, crown=0.5)
-    screen_icons(g, 46, 40, 48, 86)
-    P(g, circ(34, 34, 24), "green", gloss=True, bbox=(10, 10, 58, 58))
-    L(g, "M 22 22 L 40 40 M 40 28 V 40 H 28", 6, "pearl", sh=False, flat=True)
+    smartphone(g, 56, 6, 60, 116)
+    a = rpoly([(8, 53), (40, 53), (40, 36), (76, 64), (40, 92), (40, 75), (8, 75)], [5, 2, 5, 5, 5, 2, 5])
+    # the white edge is its own larger outline: a fill plus a stroke of the same path does not survive the COLRv1 build
+    P(g, rpoly([(4.5, 49.5), (36.5, 49.5), (36.5, 28.8), (81.6, 64), (36.5, 99.2), (36.5, 78.5), (4.5, 78.5)], [8, 2, 8, 8, 8, 2, 8]), "pearl", bbox=(4, 29, 82, 99), gloss=False)
+    P(g, a, "green", sh=False, bbox=(8, 36, 76, 92), gloss=True)
 
 
 @sym("260e", "telephone: a red desk telephone with a curved handset seated smoothly on twin cradle prongs, a round pearl rotary dial with holes and a wide base")
@@ -399,17 +418,20 @@ def _(g):
     P(g, "M 10 42 C 10 22 30 26 38 30 H 90 C 98 26 118 22 118 42 V 52 C 118 56 108 56 108 50 V 44 H 90 V 54 H 38 V 44 H 20 V 50 C 20 56 10 56 10 52 Z", "red", bbox=(10, 22, 118, 56), gloss=True)
 
 
-@sym("1f4de", "telephone receiver: a blue curved handset with a fat earpiece and mouthpiece and three teal ringing arcs, tilted")
+@sym("1f4de", "telephone receiver: a classic red handset lying diagonally, one smooth curved piece with a round earpiece at the top and mouthpiece at the bottom right, both facing inward with speaker holes, and two ringing arcs")
 def _(g):
-    g.xf = R(-40, 60, 72)
-    L(g, "M 26 76 C 36 52 84 52 94 76", 18, "blue", sh=True, bbox=(8, 52, 112, 96))
-    # ear- and mouth-cups: wide flat pads whose open faces point down, in line with the handle ends
-    for x in (8, 76):
-        P(g, "M %s 70 C %s 62 %s 62 %s 70 L %s 92 C %s 98 %s 98 %s 92 Z" % (x + 4, x + 8, x + 28, x + 32, x + 36, x + 30, x + 6, x),
-          "blue", sh=True, gloss=True, bbox=(x, 62, x + 36, 98))
+    g.xf = R(-135, 64, 58)
+    body = ("M 4 66 C 4 36 32 22 64 22 C 96 22 124 36 124 66 L 124 80 C 124 88 119 92 112 92 L 99 92 C 93 92 90 87 90 80 L 90 62 "
+            "C 90 50 80 44 64 44 C 48 44 38 50 38 62 L 38 80 C 38 87 35 92 29 92 L 16 92 C 9 92 4 88 4 80 Z")
+    P(g, body, "red", bbox=(4, 22, 124, 92), gloss=False, crown=0.6)
+    for x in (21, 107):
+        P(g, rr(x - 15.5, 84, 31, 10, 4.5), "wine_d", sh=False, bbox=(x - 16, 84, x + 16, 94), flat=True)
+        for dx in (-7.5, -2.5, 2.5, 7.5):
+            I(g, Shape().disc(x + dx, 89, 1.5), "#FFB58A", op=0.8)
     g.xf = None
-    for r_ in (12, 24, 36):
-        L(g, arc(90, 38, r_, -95, -5), 5.5, "teal", sh=False, flat=True)
+    HL(g, "M 29 37 C 25 55 35 74 51 87", 6, 0.6)
+    for r_ in (13, 25):
+        L(g, arc(74, 48, r_, -72, 18), 5.5, "teal", sh=False, flat=True)
 
 
 @sym("1f4df", "pager: a slate pager with a green glowing display showing text lines, three buttons below and a belt clip on the back")
@@ -455,25 +477,53 @@ def _(g):
     I(g, "M 42 36 H 86 M 42 52 H 86 M 42 68 H 86", "#3C3258", w=2.4, op=0.7)
 
 
-@sym("1f50c", "electric plug: a plum plug body with two steel prongs and a curving black cord, tilted diagonally")
+@sym("1f50c", "electric plug: a long moulded blue plug with two slim steel prongs, a finger grip, a ribbed strain relief and a long cord that loops away behind it, tilted diagonally")
 def _(g):
-    g.xf = R(40, 64, 64)
-    L(g, "M 64 96 C 64 112 40 112 40 122", 8, "slate", sh=False, flat=True)
-    P(g, rr(36, 52, 56, 48, 12), "blue", sh=True, bbox=(36, 52, 92, 100), gloss=True)
-    P(g, rr(46, 20, 10, 36, 3), "steel", sh=True)
-    P(g, rr(72, 20, 10, 36, 3), "steel", sh=True)
-    P(g, rr(36, 84, 56, 16, 6), "navy", sh=False, flat=True)
+    g.xf = R(42, 64, 64)
+    L(g, "M 64 96 C 64 122 88 118 94 132 C 100 148 80 158 64 150 C 46 141 34 150 22 146", 7.5, "rock", sh=False, bbox=(18, 92, 104, 158))
+    for x in (51, 77):
+        P(g, rr(x - 3.6, -20, 7.2, 40, 2.6), "steel", bbox=(x - 4, -20, x + 4, 20), gloss=False, crown=0.8)
+        I(g, Shape().disc(x, -12, 1.7), "#5C678F", op=0.8)
+    P(g, "M 42 16 C 42 12 45 10 49 10 L 79 10 C 83 10 86 12 86 16 L 86 40 C 86 58 74 62 72 76 L 72 82 L 56 82 L 56 76 C 54 62 42 58 42 40 Z", "blue", bbox=(42, 10, 86, 82), gloss=False, crown=0.9)
+    P(g, rr(39, 8, 50, 9, 4), "navy", sh=True, bbox=(39, 8, 89, 17))
+    I(g, "M 52 34 H 76 M 53 41 H 75 M 55 48 H 73", "#1D3FA8", w=2.8, op=0.55)
+    HL(g, "M 48 24 V 42", 4, 0.7)
+    for k, w in enumerate((17, 15, 13)):
+        P(g, rr(64 - w / 2, 80 + k * 6.4, w, 5.4, 2.4), "navy", sh=False, flat=True)
     g.xf = None
 
 
-@sym("1f4bb", "laptop: a slate screen bezel around a glowing sky-glass display with a sunset glow, on a steel base with a dotted keyboard and a trackpad")
+@sym("1f4bb", "laptop: a slim open laptop seen from the front and slightly above: a steel lid with a thin black border and a bright wallpaper screen with a dock, a hinge, and a wide steel deck with rows of dark keys and a trackpad")
 def _(g):
-    P(g, rr(20, 14, 88, 62, 8), "slate", gloss=True)
-    P(g, rr(26, 20, 76, 50, 4), "glass", sh=False, crown=0.5)
-    soft(g, circ(80, 64, 18), "#FF8C6B", 0.45, 4, clip=rr(26, 20, 76, 50, 4))
-    P(g, rr(6, 78, 116, 14, 6), "steel", sh=True, gloss=True)
-    P(g, rr(48, 84, 32, 3.5, 1.7), "slate", sh=False, flat=True)
-    HL(g, "M 32 26 H 56", 3, 0.7)
+    P(g, rr(18, 12, 92, 66, 7), "steel", bbox=(18, 12, 110, 78), gloss=False)
+    I(g, rr(20, 14, 88, 62, 5.5), "#26111F")
+    scr = rr(23.5, 18, 81, 53, 2.5)
+    vgrad(g, scr, ((0, "#3A6BFF"), (45, "#8A6BFF"), (75, "#FF86B8"), (100, "#FFC98A")), 18, 71)
+    P(g, "M 23 58 C 38 46 52 60 68 52 C 84 44 94 50 106 44 L 106 72 L 23 72 Z", "purple", sh=False, clip=scr, flat=True, op=0.75)
+    P(g, "M 23 66 C 42 56 60 70 80 62 C 92 57 100 60 106 58 L 106 72 L 23 72 Z", "navy", sh=False, clip=scr, flat=True, op=0.8)
+    P(g, circ(86, 33, 6.5), "cream", sh=False, flat=True)
+    I(g, rr(43, 62, 42, 7.4, 2.6), "#FFFFFF", op=0.45)
+    for k, c in enumerate(("blue", "green", "yellow", "red", "purple")):
+        P(g, rr(45.5 + k * 7.8, 63.3, 5, 5, 1.4), c, sh=False, flat=True)
+    I(g, "M 72 18 L 104.5 18 L 104.5 40 Z", "#FFFFFF", op=0.13, clip=scr)
+    I(g, Shape().disc(64, 16, 0.9), "#8FA6E8")
+    P(g, rr(24, 76, 80, 5, 2), "slate", sh=False, flat=True)
+    P(g, "M 19 79 L 109 79 L 124 108 L 4 108 Z", "steel", bbox=(4, 79, 124, 108), gloss=False, crown=0.7)
+    # keyboard and trackpad share the deck's vanishing point
+    ex = lambda x, y: 64 + (x - 64) * (45 + (y - 79) / 29 * 15) / 45
+    q = lambda x0, x1, y0, y1, r: rpoly([(ex(x0, y0), y0), (ex(x1, y0), y0), (ex(x1, y1), y1), (ex(x0, y1), y1)], r)
+    I(g, q(26, 102, 81.6, 96.6, 1.5), "#26111F", op=0.9)
+    keys = Shape()
+    for r_, (y0, y1) in enumerate(((82.6, 85.3), (86.2, 89), (89.9, 92.8))):
+        for k in range(12):
+            keys.fill(q(27 + k * 6.17, 27 + k * 6.17 + 5, y0, y1, 0.6))
+    for a, b in ((27, 32), (33.2, 38.2), (39.4, 44.4), (45.6, 81.4), (82.6, 87.6), (88.8, 93.8), (95, 100)):
+        keys.fill(q(a, b, 93.6, 95.9, 0.6))
+    I(g, keys, "#76688F")
+    P(g, q(49, 79, 98.4, 106, 1.4), "storm", sh=False, bbox=(40, 98, 88, 106), flat=True)
+    I(g, Shape().stroke(q(49, 79, 98.4, 106, 1.4), 0.9), "#7E8DC2", op=0.8)
+    P(g, "M 4 107 L 124 107 L 124 111 C 124 114 121 116 117 116 L 11 116 C 7 116 4 114 4 111 Z", "steel", bbox=(4, 100, 124, 116), gloss=False, crown=0.2)
+    I(g, rr(53, 107, 22, 3.4, 1.7), "#7E8DC2", op=0.75)
 
 
 @sym("1f5a5", "desktop computer: a slate monitor with a glowing sky-glass screen on a steel neck and wide oval base")

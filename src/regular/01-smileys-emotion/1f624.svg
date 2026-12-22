@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f624 desc-1f624">
   <title id="title-1f624">Face with Steam From Nose (U+1F624)</title>
-  <desc id="desc-1f624">Sillymoji face with steam from nose on a lineless circular sunset-shaded sphere with glossy plum eyes under determined inward-slanting brows, a firm small frown, and two soft white steam clouds puffing out of the nose.</desc>
+  <desc id="desc-1f624">Sillymoji face with steam from nose on a lineless circular sunset-shaded sphere with glossy plum eyes under determined inward-slanting brows, a firm small frown, and two white jets of steam that shoot out of the nostrils and swell into clouds over the cheeks.</desc>
 
   <defs>
     <clipPath id="s1f624-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
@@ -63,42 +63,42 @@
     <clipPath id="s1f624-clip-brow-l"><path d="M 26.04 32.87 Q 39.46 36.7 52.97 46.35 A 3.5 3.5 0 0 0 57.03 40.65 Q 42.54 30.3 27.96 26.13 A 3.5 3.5 0 0 0 26.04 32.87 Z" /></clipPath>
     <clipPath id="s1f624-clip-brow-r"><path d="M 100.04 26.13 Q 85.46 30.3 70.97 40.65 A 3.5 3.5 0 0 0 75.03 46.35 Q 88.54 36.7 101.96 32.87 A 3.5 3.5 0 0 0 100.04 26.13 Z" /></clipPath>
     <clipPath id="s1f624-clip-mouth"><path d="M 54.37 104.58 Q 64 95.75 73.63 104.58 A 3.5 3.5 0 0 0 78.37 99.42 Q 64 86.25 49.63 99.42 A 3.5 3.5 0 0 0 54.37 104.58 Z" /></clipPath>
-    <radialGradient id="s1f624-steam-l-base" gradientUnits="userSpaceOnUse" cx="25.84" cy="89.89" r="19.61" fx="22.52" fy="84.63">
+    <radialGradient id="s1f624-steam-l-base" gradientUnits="userSpaceOnUse" cx="31.55" cy="81.54" r="30.2" fx="25.66" fy="74.86">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="24%" stop-color="#FAF9FF" />
       <stop offset="52%" stop-color="#E9EBF6" />
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f624-steam-l-bounce" gradientUnits="userSpaceOnUse" cx="27.5" cy="108.08" r="11.35">
+    <radialGradient id="s1f624-steam-l-bounce" gradientUnits="userSpaceOnUse" cx="34.5" cy="104.61" r="17.48">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f624-steam-l-crown" gradientUnits="userSpaceOnUse" cx="25.29" cy="84.63" r="8.77">
+    <radialGradient id="s1f624-steam-l-crown" gradientUnits="userSpaceOnUse" cx="30.57" cy="74.86" r="13.51">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
       <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <mask id="s1f624-clip-steam-l" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><circle cx="19" cy="96" r="7" /><circle cx="27" cy="89" r="8.2" /><circle cx="28" cy="101" r="6.6" /><circle cx="37" cy="95" r="6" /></g></mask>
-    <radialGradient id="s1f624-steam-r-base" gradientUnits="userSpaceOnUse" cx="98.84" cy="89.89" r="19.61" fx="95.52" fy="84.63">
+    <mask id="s1f624-clip-steam-l" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><path d="M 59 74.5 C 52 77.5 44 79 35 78 L 33 95 C 42 92 52 86 61.5 79.5 A 2.9 2.9 0 0 0 59 74.5 Z" /><circle cx="35" cy="87" r="9" /><circle cx="27" cy="79.5" r="9.2" /><circle cx="17" cy="88" r="8.2" /><circle cx="25" cy="95.5" r="8.4" /></g></mask>
+    <radialGradient id="s1f624-steam-r-base" gradientUnits="userSpaceOnUse" cx="90.55" cy="81.54" r="30.2" fx="84.66" fy="74.86">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="24%" stop-color="#FAF9FF" />
       <stop offset="52%" stop-color="#E9EBF6" />
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f624-steam-r-bounce" gradientUnits="userSpaceOnUse" cx="100.5" cy="108.08" r="11.35">
+    <radialGradient id="s1f624-steam-r-bounce" gradientUnits="userSpaceOnUse" cx="93.5" cy="104.61" r="17.48">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f624-steam-r-crown" gradientUnits="userSpaceOnUse" cx="98.29" cy="84.63" r="8.77">
+    <radialGradient id="s1f624-steam-r-crown" gradientUnits="userSpaceOnUse" cx="89.57" cy="74.86" r="13.51">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
       <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <mask id="s1f624-clip-steam-r" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><circle cx="109" cy="96" r="7" /><circle cx="101" cy="89" r="8.2" /><circle cx="100" cy="101" r="6.6" /><circle cx="91" cy="95" r="6" /></g></mask>
+    <mask id="s1f624-clip-steam-r" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><path d="M 69 74.5 C 76 77.5 84 79 93 78 L 95 95 C 86 92 76 86 66.5 79.5 A 2.9 2.9 0 0 1 69 74.5 Z" /><circle cx="93" cy="87" r="9" /><circle cx="101" cy="79.5" r="9.2" /><circle cx="111" cy="88" r="8.2" /><circle cx="103" cy="95.5" r="8.4" /></g></mask>
   </defs>
 
   <g id="layer-face-sphere">
@@ -163,17 +163,19 @@
   </g>
 
   <g id="layer-steam">
-    <g transform="translate(1.2 1.8)" fill="#CC5229" fill-opacity="0.18" filter="url(#s1f624-blur-shadow)"><circle cx="19" cy="96" r="7" /><circle cx="27" cy="89" r="8.2" /><circle cx="28" cy="101" r="6.6" /><circle cx="37" cy="95" r="6" /></g>
-    <g fill="url(#s1f624-steam-l-base)"><circle cx="19" cy="96" r="7" /><circle cx="27" cy="89" r="8.2" /><circle cx="28" cy="101" r="6.6" /><circle cx="37" cy="95" r="6" /></g>
+    <g clip-path="url(#s1f624-clip-face)"><g transform="translate(1 1.8)" fill="#CC5229" fill-opacity="0.24" filter="url(#s1f624-blur-shadow)"><path d="M 59 74.5 C 52 77.5 44 79 35 78 L 33 95 C 42 92 52 86 61.5 79.5 A 2.9 2.9 0 0 0 59 74.5 Z" /><circle cx="35" cy="87" r="9" /><circle cx="27" cy="79.5" r="9.2" /><circle cx="17" cy="88" r="8.2" /><circle cx="25" cy="95.5" r="8.4" /></g></g>
+    <g fill="url(#s1f624-steam-l-base)"><path d="M 59 74.5 C 52 77.5 44 79 35 78 L 33 95 C 42 92 52 86 61.5 79.5 A 2.9 2.9 0 0 0 59 74.5 Z" /><circle cx="35" cy="87" r="9" /><circle cx="27" cy="79.5" r="9.2" /><circle cx="17" cy="88" r="8.2" /><circle cx="25" cy="95.5" r="8.4" /></g>
     <g mask="url(#s1f624-clip-steam-l)">
-      <ellipse cx="27.5" cy="107.84" rx="13.84" ry="5.26" fill="url(#s1f624-steam-l-bounce)" />
-      <ellipse cx="25.29" cy="84.63" rx="9.41" ry="4.31" transform="rotate(-10 25.29 84.63)" fill="url(#s1f624-steam-l-crown)" />
+      <ellipse cx="34.5" cy="104.3" rx="24.55" ry="6.68" fill="url(#s1f624-steam-l-bounce)" />
+      <ellipse cx="30.57" cy="74.86" rx="16.7" ry="5.46" transform="rotate(-10 30.57 74.86)" fill="url(#s1f624-steam-l-crown)" />
     </g>
-    <g transform="translate(1.2 1.8)" fill="#CC5229" fill-opacity="0.18" filter="url(#s1f624-blur-shadow)"><circle cx="109" cy="96" r="7" /><circle cx="101" cy="89" r="8.2" /><circle cx="100" cy="101" r="6.6" /><circle cx="91" cy="95" r="6" /></g>
-    <g fill="url(#s1f624-steam-r-base)"><circle cx="109" cy="96" r="7" /><circle cx="101" cy="89" r="8.2" /><circle cx="100" cy="101" r="6.6" /><circle cx="91" cy="95" r="6" /></g>
+    <g clip-path="url(#s1f624-clip-face)"><g transform="translate(1 1.8)" fill="#CC5229" fill-opacity="0.24" filter="url(#s1f624-blur-shadow)"><path d="M 69 74.5 C 76 77.5 84 79 93 78 L 95 95 C 86 92 76 86 66.5 79.5 A 2.9 2.9 0 0 1 69 74.5 Z" /><circle cx="93" cy="87" r="9" /><circle cx="101" cy="79.5" r="9.2" /><circle cx="111" cy="88" r="8.2" /><circle cx="103" cy="95.5" r="8.4" /></g></g>
+    <g fill="url(#s1f624-steam-r-base)"><path d="M 69 74.5 C 76 77.5 84 79 93 78 L 95 95 C 86 92 76 86 66.5 79.5 A 2.9 2.9 0 0 1 69 74.5 Z" /><circle cx="93" cy="87" r="9" /><circle cx="101" cy="79.5" r="9.2" /><circle cx="111" cy="88" r="8.2" /><circle cx="103" cy="95.5" r="8.4" /></g>
     <g mask="url(#s1f624-clip-steam-r)">
-      <ellipse cx="100.5" cy="107.84" rx="13.84" ry="5.26" fill="url(#s1f624-steam-r-bounce)" />
-      <ellipse cx="98.29" cy="84.63" rx="9.41" ry="4.31" transform="rotate(-10 98.29 84.63)" fill="url(#s1f624-steam-r-crown)" />
+      <ellipse cx="93.5" cy="104.3" rx="24.55" ry="6.68" fill="url(#s1f624-steam-r-bounce)" />
+      <ellipse cx="89.57" cy="74.86" rx="16.7" ry="5.46" transform="rotate(-10 89.57 74.86)" fill="url(#s1f624-steam-r-crown)" />
     </g>
   </g>
+
+  <g id="layer-nostrils" fill="#8A3A24"><ellipse cx="59.6" cy="75.6" rx="2.6" ry="2" transform="rotate(-18 59.6 75.6)" /><ellipse cx="68.4" cy="75.6" rx="2.6" ry="2" transform="rotate(18 68.4 75.6)" /></g>
 </svg>

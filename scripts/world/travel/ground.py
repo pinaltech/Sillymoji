@@ -310,23 +310,42 @@ def _(g):
     g.xf = None
 
 
-@sym("1f6eb", "airplane departure: a white jet climbing up and to the right above a dark runway with white centre dashes")
-def _(g):
-    P(g, rr(6, 100, 116, 16, 4), "slate", sh=False)
+def plane_side(g):
+    """Airliner in side view, nose to the right, level; the caller tilts it."""
+    P(g, "M 70 52 L 48 24 C 47 22 48 20 51 20 L 58 20 L 88 50 Z", "storm", sh=False, bbox=(47, 20, 88, 52))
+    P(g, "M 22 50 L 8 22 C 7 19 9 17 12 17 L 20 17 L 44 46 Z", "blue", sh=False, bbox=(7, 17, 44, 50))
+    hull = "M 14 47 C 34 42 70 41 96 42 C 110 43 121 50 122 56 C 122 62 112 66 98 67 L 44 67 C 30 66 18 58 12 51 C 11 49 12 47.5 14 47 Z"
+    P(g, hull, "pearl", hem=True, bbox=(11, 41, 122, 67), gloss=False, crown=0.7)
+    I(g, "M 14 57 C 50 60 90 60 122 57 L 122 61 C 90 64 50 64 24 62 Z", "#3DA0FF", op=0.85, clip=hull)
+    P(g, "M 101 46.5 C 107 47 112 49.5 114 53 L 102 53 C 100 53 99 51.5 99 50 C 99 48 99.6 46.4 101 46.5 Z", "navy", sh=False, flat=True)
+    dots = Shape()
+    for x in range(42, 94, 7):
+        dots.fill(rr(x, 49, 3.8, 4.8, 1.8))
+    I(g, dots, "#3A5FC8", op=0.85)
+    P(g, "M 12 50 L 2 42 C 1 40 2 39 4 39 L 12 39 L 32 50 Z", "storm", sh=False, bbox=(1, 39, 32, 50))
+    P(g, rr(60, 70, 21, 11, 5.5), "blue", sh=False, bbox=(60, 70, 81, 81), gloss=False)
+    P(g, "M 82 59 L 40 88 C 38 90 34 90 33 87 L 33 84 L 56 58 C 64 56 76 56 82 59 Z", "storm", hem=True, bbox=(33, 56, 82, 90), gloss=False, crown=0.6)
+
+
+def runway(g):
+    P(g, rr(6, 104, 116, 14, 4), "slate", sh=False)
     for x in range(14, 112, 22):
-        I(g, rr(x, 107, 12, 3.2, 1.6), "#E6EAF8")
-    g.xf = mm(T(4, -10), mm(R(62, 64, 64), S(0.64, 0.64, 64, 64)))
-    plane_up(g)
+        I(g, rr(x, 109.6, 12, 3, 1.5), "#E6EAF8")
+
+
+@sym("1f6eb", "airplane departure: a white airliner in side view climbing away to the upper right, nose up, above a dark runway with white centre dashes")
+def _(g):
+    runway(g)
+    g.xf = mm(T(1, -1), mm(R(-24, 64, 54), S(0.92, 0.92, 64, 54)))
+    plane_side(g)
     g.xf = None
 
 
-@sym("1f6ec", "airplane arrival: a white jet descending to the right toward a dark runway with white centre dashes")
+@sym("1f6ec", "airplane arrival: a white airliner in side view descending to the lower right, nose down, toward a dark runway with white centre dashes")
 def _(g):
-    P(g, rr(6, 100, 116, 16, 4), "slate", sh=False)
-    for x in range(14, 112, 22):
-        I(g, rr(x, 107, 12, 3.2, 1.6), "#E6EAF8")
-    g.xf = mm(T(-4, -14), mm(R(118, 64, 64), S(0.64, 0.64, 64, 64)))
-    plane_up(g)
+    runway(g)
+    g.xf = mm(T(0, -4), mm(R(20, 64, 54), S(0.92, 0.92, 64, 54)))
+    plane_side(g)
     g.xf = None
 
 

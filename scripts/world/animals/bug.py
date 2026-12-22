@@ -41,15 +41,18 @@ def _(g):
 
 def _wing_paths(s):
     up = f"M {64 + s * 4} 60 C {64 + s * 20} 8 {64 + s * 60} 6 {64 + s * 58} 40 C {64 + s * 58} 56 {64 + s * 30} 66 {64 + s * 4} 64 Z"
-    lo = f"M {64 + s * 4} 66 C {64 + s * 28} 62 {64 + s * 50} 74 {64 + s * 44} 94 C {64 + s * 38} 116 {64 + s * 10} 110 {64 + s * 4} 74 Z"
+    # the hindwing starts under the forewing's trailing edge, so no gap opens between them
+    lo = f"M {64 + s * 4} 60 C {64 + s * 26} 51 {64 + s * 51} 58 {64 + s * 46} 84 C {64 + s * 40} 112 {64 + s * 10} 110 {64 + s * 4} 74 Z"
     return up, lo
 
 
 def wing4(g, up_a, lo_a):
     for s in (-1, 1):
-        up, lo = _wing_paths(s)
-        P(g, Shape().fill(up), up_a, sh=True, bbox=(4, 6, 124, 66), gloss=True, crown=0.6)
-        P(g, Shape().fill(lo), lo_a, sh=True, bbox=(10, 62, 118, 112), gloss=True, crown=0.6)
+        P(g, Shape().fill(_wing_paths(s)[1]), lo_a, sh=True, bbox=(10, 54, 118, 110), gloss=True, crown=0.6)
+
+
+def fore(g, s, ramp):
+    P(g, Shape().fill(_wing_paths(s)[0]), ramp, sh=True, bbox=(4, 6, 124, 66), gloss=True, crown=0.6)
 
 
 @sym("1f98b", "butterfly: a front-view butterfly with large blue upper wings and violet lower wings with clipped pearl spots, a slim body and two curled antennae")
@@ -58,10 +61,11 @@ def _(g):
     # Wing spots moved strictly inside wing silhouettes and clipped so ZERO pixels spill outside!
     for s in (-1, 1):
         up, lo = _wing_paths(s)
+        for dx, y, r_ in ((22, 85, 4.8), (33, 76, 3.2)):
+            I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=lo)
+        fore(g, s, "blue")
         for dx, y, r_ in ((24, 38, 5.4), (40, 36, 3.8), (34, 48, 3.0)):
             I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=up)
-        for dx, y, r_ in ((21, 88, 4.8), (32, 80, 3.2)):
-            I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=lo)
     # Dark-mode-safe body and antennae with cool lavender rim
     for s in (-1, 1):
         L(g, f"M {64 + s * 3} 34 Q {64 + s * 12} 14 {64 + s * 22} 14", 2.8, "fur_dark", sh=False, flat=True)
@@ -77,20 +81,20 @@ def _(g):
     wing4(g, "orange", "orange")
     for s in (-1, 1):
         up, lo = _wing_paths(s)
-        # Complete outer dark monarch border around FULL perimeter of both forewings AND hindwings
-        I(g, Shape().stroke(up, 9.5), "#2B1324", clip=up, op=0.96)
+        # hindwing first with its border, veins and spots, then the forewing over it
         I(g, Shape().stroke(lo, 9.0), "#2B1324", clip=lo, op=0.96)
+        for ex, ey in ((41, 68), (43, 84), (32, 101), (16, 102)):
+            I(g, f"M {64 + s * 6} 66 Q {64 + s * (ex * 0.55)} {(66 + ey) * 0.5} {64 + s * ex} {ey}", "#2B1324", w=2.4, clip=lo, op=0.95)
+        for dx, y in ((41, 69), (41.4, 78), (38.6, 87), (32.6, 95), (24.6, 99)):
+            I(g, Shape().disc(64 + s * dx, y, 1.9), "#FFF3C9", clip=lo)
+        fore(g, s, "orange")
+        I(g, Shape().stroke(up, 9.5), "#2B1324", clip=up, op=0.96)
         # Slender radiating monarch veins on forewings and hindwings
         for ex, ey in ((18, 24), (36, 18), (52, 28), (54, 46), (40, 56)):
             I(g, f"M {64 + s * 6} 60 Q {64 + s * (ex * 0.55)} {(60 + ey) * 0.48} {64 + s * ex} {ey}", "#2B1324", w=2.5, clip=up, op=0.95)
-        for ex, ey in ((40, 74), (42, 92), (30, 105), (16, 104)):
-            I(g, f"M {64 + s * 6} 70 Q {64 + s * (ex * 0.55)} {(70 + ey) * 0.5} {64 + s * ex} {ey}", "#2B1324", w=2.4, clip=lo, op=0.95)
         # Cream marginal spots nestled neatly inside the dark outer forewing border
         for dx, y in ((44, 21), (51, 25), (53.6, 32.5), (52.6, 40.5), (46.5, 47.6), (37, 53.2)):
             I(g, Shape().disc(64 + s * dx, y, 2.0), "#FFF3C9", clip=up)
-        # Cream marginal spots nestled neatly inside the dark outer hindwing border
-        for dx, y in ((39.4, 78), (40.2, 86), (36.6, 93.8), (30.4, 99.4), (23, 100.6)):
-            I(g, Shape().disc(64 + s * dx, y, 1.9), "#FFF3C9", clip=lo)
     # Body & antennae with soft dark-mode rim visibility
     for s in (-1, 1):
         L(g, f"M {64 + s * 3} 34 Q {64 + s * 12} 14 {64 + s * 22} 14", 2.8, "fur_dark", sh=False, flat=True)

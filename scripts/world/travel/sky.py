@@ -396,11 +396,14 @@ def _(g):
     HL(g, "M 44 84 Q 46 98 58 104", 4, 0.75)
 
 
-@sym("1f321", "thermometer: a pearl glass tube and round bulb with red mercury and plum tick marks")
+@sym("1f321", "thermometer: a pearl glass tube and round bulb with red mercury, slate-blue graduation marks running out from the edge of the tube")
 def _(g):
-    tube = Shape().fill(rr(52, 8, 24, 80, 12)).disc(64, 98, 21)
-    P(g, tube, "pearl", hem=True, bbox=(43, 8, 85, 119))
-    P(g, Shape().fill(rr(59, 38, 10, 60, 5)).disc(64, 98, 14), "red", sh=False, bbox=(50, 38, 78, 112))
-    for y in (22, 34, 46, 58):
-        I(g, Shape().line(88, y, 100 if y % 24 == 22 or True else 96, y, 3.6), INKC, op=0.8)
-    HL(g, "M 56 18 V 34", 3, 0.7)
+    # the marks start under the glass, so each one is joined to it
+    for k, y in enumerate((20, 31, 42, 53, 64)):
+        I(g, Shape().line(66, y, 96 if k % 2 == 0 else 88, y, 4.4), "#7682B4")   # beside the glass on the UI background: a mid value reads on both themes
+    tube = (f"{arc(60, 20, 14, 180, 360)} L 74 74 C 74 78.4 75 80.2 {f(60 + 23 * math.cos(math.radians(40)))} {f(97 - 23 * math.sin(math.radians(40)))} "
+            f"{arc(60, 97, 23, -40, 220, move=False)} C 45 80.2 46 78.4 46 74 Z")
+    P(g, tube, "pearl", hem=True, bbox=(37, 6, 83, 120))
+    P(g, Shape().fill(rr(54.5, 34, 11, 62, 5.5)).disc(60, 97, 15.5), "red", sh=False, bbox=(44, 34, 76, 113))
+    HL(g, "M 52 16 V 32", 3, 0.7)
+    I(g, Shape().fill(ell(54, 91, 3.6, 5)).tf(R(35, 54, 91)), "#FFFFFF", op=0.7)

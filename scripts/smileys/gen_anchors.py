@@ -248,8 +248,8 @@ def g_1f600():
     <g clip-path="url(#@clip-mouth)">
       <path d="M 35.0 78.8 Q 64.0 82.0 93.0 78.8 L 93.0 81.8 Q 64.0 85.0 35.0 81.8 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#@blur-soft)" />
       <path d="{teeth}" fill="url(#@teeth)" />
-      <path d="{mouth}" fill="none" stroke="#331528" stroke-width="2.6" />
       <ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" fill="url(#@tongue)" />
+      <path d="{mouth}" fill="none" stroke="#331528" stroke-width="2.6" />
     </g>
   </g>'''
     return svg("1f600", "Grinning Face (U+1F600)", "Sillymoji grinning face emoji on a lineless circular sunset-shaded sphere with glossy warm-plum vertical-oval eyes, dual specular catchlights, and a joyful open grin featuring a tucked upper tooth bar framed by a clean plum lip seam and a smooth rosy tongue.",
@@ -358,76 +358,51 @@ def g_1f97a():
 
 
 # ---------------------------------------------------------------- cracking face
-CHIPPED = ("M 15.90 35.33 L 22.80 34.50 L 19.99 29.37 A 56 56 0 0 1 86.78 12.84 L 82.80 22.80 L 90.00 29.00 L 99.50 36.50 L 105.00 34.00 L 114.33 39.45 "
-           "A 56 56 0 0 1 71.41 119.51 L 66.90 115.50 L 64.78 119.99 A 56 56 0 0 1 17.30 94.91 L 17.20 88.50 L 13.58 88.37 A 56 56 0 0 1 15.90 35.33 Z")
-# faint light and shade changes between neighbouring shards
-PLATES = [
-    ("M 103.5 20.2 L 90.0 29.0 L 75.5 25.5 L 62.0 19.8 L 55.0 5.0 L 118.0 5.0 Z", "#FFFCE0", "0.12"),
-    ("M 18.0 32.0 L 29.5 38.0 L 36.5 31.0 L 50.5 25.2 L 44.0 6.0 L 6.0 6.0 Z", "#FFFCE0", "0.08"),
-    ("M 11.9 91.7 L 24.0 84.5 L 33.0 92.0 L 43.5 100.5 L 40.0 123.0 L 6.0 123.0 Z", "#E65145", "0.10"),
-    ("M 69.0 119.8 L 64.0 109.5 L 54.0 106.2 L 48.0 110.2 L 50.0 123.0 L 74.0 123.0 Z", "#E65145", "0.09"),
-    ("M 114.0 95.3 L 102.0 88.0 L 95.0 99.0 L 86.5 103.5 L 92.0 123.0 L 122.0 123.0 Z", "#E65145", "0.10"),
+# The face has split along a few long cracks and one shard has come loose from the upper right edge.
+CHIPPED = "M 110.25 32.0 A 56 56 0 1 1 82.0 11.0 L 79.5 25.0 L 88.0 31.0 L 93.5 41.0 Z"
+SHARD = "M 82.0 11.0 A 56 56 0 0 1 110.25 32.0 L 93.5 41.0 L 88.0 31.0 L 79.5 25.0 Z"
+SHARD_TF = "translate(4.6 -3.6) rotate(7 95 27)"
+# (centreline from the wide end to the tip, width at the wide end)
+CRACK_LINES = [
+    ([(79.5, 25), (69, 29), (73, 39), (62.5, 45), (66, 55), (61, 62), (63.5, 70)], 5.2),
+    ([(69, 29), (58, 25), (50, 30.5), (41, 28)], 3.4),
+    ([(93.5, 41), (101, 47), (107, 45), (112, 51)], 3.8),
+    ([(7.6, 66), (17, 70), (21, 79), (31.5, 80), (36, 89)], 5.0),
+    ([(21, 79), (16.5, 87), (22, 94)], 3.0),
+    ([(114.5, 88), (104, 86.5), (99, 95), (88.5, 97)], 4.8),
+    ([(99, 95), (101.5, 103.5), (96, 109)], 3.0),
 ]
-# lit lower-right lip of each fissure: centreline, stroke width, opacity
-CRACK_LIPS = [
-    ("M 86.78 12.84 L 82.80 22.80 L 90.00 29.00 L 99.50 36.50 L 105.00 34.00 L 114.33 39.45", "2.2", "0.62"),
-    ("M 91.1 30.1 L 76.6 26.6 L 64.6 37.6 L 68.9 48.1 L 63.9 58.6 L 68.1 68.6 L 63.6 76.6 L 66.3 82.3", "1.35", "0.8"),
-    ("M 76.6 26.6 L 63.1 20.9 L 51.6 26.3 L 43.6 21.9 L 36.6 24.9", "1.15", "0.68"),
-    ("M 100.6 37.6 L 109.6 45.1 L 114.9 54.1", "1.15", "0.68"),
-    ("M 64.6 37.6 L 54.6 39.3 L 47.1 42.9", "0.95", "0.56"),
-    ("M 13.0 92.8 L 25.1 85.6 L 34.1 93.1 L 44.6 101.6 L 52.6 99.6 L 57.6 103.6", "1.35", "0.8"),
-    ("M 25.1 85.6 L 28.6 74.6 L 23.6 66.6 L 19.6 59.1", "0.95", "0.56"),
-    ("M 115.1 96.4 L 103.1 89.1 L 94.1 82.6 L 85.1 78.6 L 77.1 80.6 L 72.6 77.6", "1.35", "0.8"),
-    ("M 103.1 89.1 L 96.1 100.1 L 87.6 104.6 L 80.6 110.6 L 75.6 109.1", "1.15", "0.68"),
-    ("M 19.1 33.1 L 30.6 39.1 L 37.6 32.1 L 45.1 36.6", "1.3", "0.78"),
-    ("M 30.6 39.1 L 26.6 49.6 L 30.1 57.6", "0.95", "0.56"),
-    ("M 70.1 120.9 L 65.1 110.6 L 69.1 102.9 L 64.6 97.9", "1.3", "0.75"),
-    ("M 65.1 110.6 L 55.1 107.3 L 49.1 111.3", "1.0", "0.60"),
-]
-# tapered fissures: group name, gradient, outlines (trunk first, then branches)
-CRACKS = [
-    ("upper", "upper", [
-        "M 92.6 26.8 L 75.0 23.8 L 62.0 36.1 L 66.6 47.0 L 61.9 57.5 L 66.2 67.5 L 61.9 75.4 L 65.2 81.2 L 63.1 75.6 L 67.8 67.5 L 63.7 57.5 L 69.0 47.0 L 65.0 36.9 L 76.0 27.2 L 91.2 31.2 Z",
-        "M 76.0 24.3 L 62.0 18.8 L 50.5 24.4 L 42.5 20.2 L 35.5 23.8 L 42.5 21.4 L 50.5 26.0 L 62.0 20.8 L 75.0 26.7 Z",
-        "M 98.4 37.4 L 107.9 44.5 L 113.8 53.0 L 109.1 43.5 L 100.6 35.5 Z",
-        "M 63.4 35.7 L 53.3 37.5 L 46.0 41.8 L 53.7 38.9 L 63.6 37.3 Z",
-    ]),
-    ("lower-left", "lower", [
-        "M 13.0 93.5 L 23.9 86.2 L 32.2 93.0 L 43.2 101.4 L 51.4 99.1 L 56.5 102.5 L 51.6 97.9 L 43.8 99.6 L 33.8 91.0 L 24.1 82.8 L 10.8 89.9 Z",
-        "M 25.0 84.8 L 28.2 73.4 L 23.1 65.3 L 18.5 58.0 L 21.9 65.7 L 26.8 73.6 L 23.0 84.2 Z",
-    ]),
-    ("lower-right", "lr", [
-        "M 115.0 93.6 L 102.8 86.6 L 93.5 80.5 L 84.1 76.7 L 76.1 78.9 L 71.5 76.5 L 75.9 80.1 L 83.9 78.3 L 92.5 82.5 L 101.2 89.4 L 113.0 97.0 Z",
-        "M 101.1 87.4 L 94.4 98.5 L 86.1 103.0 L 79.5 108.9 L 74.5 108.0 L 79.5 110.1 L 86.9 104.0 L 95.6 99.5 L 102.9 88.6 Z",
-    ]),
-    ("upper-left", "ul", [
-        "M 18.9 30.2 L 29.8 36.5 L 36.4 30.1 L 44.0 35.5 L 36.6 31.9 L 29.2 39.5 L 17.1 33.8 Z",
-        "M 30.5 38.4 L 26.1 48.6 L 29.0 56.5 L 24.9 48.4 L 28.5 37.6 Z",
-    ]),
-    ("bottom", "bot", [
-        "M 67.2 120.7 L 62.7 109.7 L 67.2 101.8 L 63.5 96.8 L 68.8 101.8 L 65.3 109.3 L 70.8 118.9 Z",
-        "M 64.3 108.5 L 54.0 105.6 L 48.0 110.2 L 54.0 106.8 L 63.7 110.5 Z",
-    ]),
-]
+
+
+def crack(pts, w):
+    """Tapered fissure: outline of a zigzag centreline whose width runs from w to nothing, mitred at every corner."""
+    n = len(pts) - 1
+    left, right = [], []
+    for k, (x, y) in enumerate(pts):
+        (x0, y0), (x1, y1) = pts[max(0, k - 1)], pts[min(n, k + 1)]
+        L = math.hypot(x1 - x0, y1 - y0)
+        h = w / 2 * (1 - k / n) ** 0.75
+        nx, ny = -(y1 - y0) / L * h, (x1 - x0) / L * h
+        left.append((x + nx, y + ny))
+        right.append((x - nx, y - ny))
+    return "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in left + right[::-1]) + " Z"
 
 
 @anchor("1faeb")
 def g_1faeb():
     xs, cy, rx, ry = (43.5, 84.5), 58.5, 8.8, 11.5
     smile = Ink("mouth", [(47, 84.5), (64, 95.5), (81, 84.5)], 3.4, [(47.4, 82.4), (64, 93.2), (80.6, 82.4)], 2.8, 7.0, "#C9483B")
-    crack = lambda name, x1, y1, x2, y2, mid: lin(f"crack-{name}", f'{USER} x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"', (0, "#3B1A2E"), (mid, "#7A2E26"), (100, "#B84434"))
     defs = [clips(("face", f'<path d="{CHIPPED}" />'), *eye_clips(xs, cy, rx, ry), smile.clip()), blurs(SHADOW, RIDGE), join(*face_grads()),
-            join(crack("upper", 90, 29, 62, 82, 46), crack("lower", 12, 92, 57, 102, 50), crack("lr", 114, 95, 71, 77, 48),
-                 crack("ul", 18, 32, 44, 56, 48), crack("bot", 69, 120, 54, 97, 48)),
             eye_grads()]
-    plates = [f'<path d="{d}" fill="{c}" fill-opacity="{o}" />' for d, c, o in PLATES]
-    lips = "\n".join(f'      <path d="{d}" stroke-width="{w}" stroke-opacity="{o}" />' for d, w, o in CRACK_LIPS)
-    groups = [f'    <g id="crack-{name}" fill="url(#@crack-{g})">\n' + "\n".join(f'      <path d="{d}" />' for d in ds) + "\n    </g>" for name, g, ds in CRACKS]
-    cracks = ('  <g id="layer-cracks" clip-path="url(#@clip-face)">\n    \n'
-              f'    <g fill="none" stroke="#FFFCE0" stroke-linecap="round" stroke-linejoin="round">\n{lips}\n    </g>\n\n    \n'
-              + "\n\n    \n".join(groups[:3]) + "\n\n" + "\n\n".join(groups[3:]) + "\n  </g>")
-    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular sunset-shaded sphere with tiny chipped rim notches, glossy warm-plum eyes, a composed closed smile, and five balanced branching porcelain fissures radiating from the upper-left, upper-right, lower-left, bottom, and lower-right edges.",
-               defs, [sphere(plates, CHIPPED), cracks, eyes(xs, cy, rx, ry, "7.0", 3.0, 5.3), ink_mouth(smile)])
+    # flat plum ink with softened corners, like the eyes and mouth: no lit lips and no shell thickness
+    gaps = "".join(f'<path d="{crack(p, w)}" />' for p, w in CRACK_LINES)
+    cracks = ('''  <g id="layer-cracks" clip-path="url(#@clip-face)">
+    <g fill="#3B1A2E" stroke="#3B1A2E" stroke-width="1.1" stroke-linejoin="round">''' + gaps + "</g>\n  </g>")
+    shard = f'''  <g id="layer-shard" transform="{SHARD_TF}">
+    <path d="{SHARD}" fill="url(#@face-base)" stroke="url(#@face-base)" stroke-width="1.6" stroke-linejoin="round" />
+  </g>'''
+    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular sunset-shaded sphere with glossy warm-plum eyes and a composed closed smile, splitting along three long tapered cracks from the top and both sides, with one shard broken loose from the upper right edge.",
+               defs, [sphere(outline=CHIPPED), cracks, shard, eyes(xs, cy, rx, ry, "7.0", 3.0, 5.3), ink_mouth(smile)])
 
 
 # ---------------------------------------------------------------- objects

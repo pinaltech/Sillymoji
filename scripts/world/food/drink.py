@@ -1,5 +1,6 @@
 """Drinks (20)."""
 from food.kit import *
+from animals.kit import ribbon_d
 from reg import sym
 
 RAMPS["icecube"] = dict(highlight="#FFFFFF", core="#CDEBFF", falloff="#8EC4F4", deep="#4A7EDA", bounce="#A8C0F8")
@@ -171,7 +172,7 @@ def _(g):
     I(g, "M 72 96 C 76 108 84 112 90 113", "#FFFFFF", w=2, op=0.6)
 
 
-@sym("1f37e", "bottle with popping cork: a tilted dark green champagne bottle with a gold foil neck and a cream label, a cork flying off the top right with a burst of foamy spray and little sparkles")
+@sym("1f37e", "bottle with popping cork: a tilted dark green champagne bottle with a gold foil neck and a cream label, a cork flying off the top right ahead of four arcing jets of golden champagne and flying drops")
 def _(g):
     rot = R(30, 52, 76)
     g.xf = rot
@@ -182,20 +183,22 @@ def _(g):
     I(g, "M 43 60 L 43 116", "#FFFFFF", w=2.6, op=0.45)
     g.xf = None
     mx, my = apply(rot, 52, 14)                         # bottle mouth
-    cx, cy = mx + 34, my - 6                           # cork, flying along the bottle axis
-    # foam spray fanning from the mouth toward the cork
-    foam = Shape()
-    for k, (t, r) in enumerate(((0.1, 5), (0.3, 7), (0.5, 8), (0.7, 6.5), (0.25, 5), (0.55, 5.5))):
-        off = (-1) ** k * 4
-        foam.disc(mx + (cx - mx) * t + off * 0.4, my + (cy - my) * t + off, r)
-    P(g, foam, "white", hem="#8FA6E8", sh=False, bbox=(mx - 6, cy - 12, cx + 6, my + 10), gloss=False, crown=0.8)
-    for x, y in ((mx + 10, my - 14), (mx + 22, my + 12), (mx + 4, my + 10)):
-        I(g, Shape().ring(x, y, 3, 1.2), "#8FA6E8", op=0.9)
-    g.xf = R(30, cx, cy)
-    P(g, rr(cx - 6, cy - 9, 12, 18, 4), "wood", sh=True, bbox=(cx - 6, cy - 9, cx + 6, cy + 9), gloss=True)
+    # champagne bursts out as jets of liquid that fan from the neck, arc over under their own weight and break into drops
+    jets = (((0, 0), (12, -11), (26, -13), (39, 1), 17), ((0, 0), (4, -16), (8, -30), (22, -36), 15), ((0, 0), (14, -6), (28, -2), (32, 16), 14), ((0, 0), (-3, -12), (-8, -26), (-20, -26), 12))
+    for p0, p1, p2, p3, w in jets:
+        q = [(mx + x, my + y) for x, y in (p0, p1, p2, p3)]
+        P(g, ribbon_d([bez(*q, k / 12) for k in range(13)], w, 4.6), "beer", sh=False, bbox=(mx - 26, my - 40, mx + 42, my + 20), gloss=False, crown=0.8)
+        m = [bez(*q, t) for t in (0.12, 0.35, 0.6, 0.85)]
+        I(g, catmull(m), "#FFFFFF", w=2.4, op=0.75)
+    for x, y, r_ in ((44, 0, 4), (30, -42, 3.6), (36, 24, 3.6), (-27, -23, 3.2), (17, -42, 2.6), (42, 12, 2.6), (-14, -34, 2.4), (47, -9, 2.6)):
+        P(g, circ(mx + x, my + y, r_), "beer", sh=False, bbox=(mx + x - r_, my + y - r_, mx + x + r_, my + y + r_), gloss=True)
+    cx, cy = mx + 36, my - 27                           # the cork leads the burst along the bottle axis
+    g.xf = R(38, cx, cy)
+    P(g, rr(cx - 7, cy - 9, 14, 17, 4), "wood", sh=True, bbox=(cx - 7, cy - 9, cx + 7, cy + 9), gloss=True)
+    P(g, rr(cx - 8.5, cy - 12, 17, 7, 3.4), "wood", sh=False, bbox=(cx - 9, cy - 12, cx + 9, cy - 5), gloss=False)
     g.xf = None
-    for x, y in ((cx + 10, cy + 18), (cx - 4, cy - 16), (24, 24)):
-        P(g, spark_d(x, y, 7, 1.4), "gold", sh=False, flat=True)
+    P(g, spark_d(24, 26, 8, 1.4), "gold", sh=False, flat=True)
+    P(g, spark_d(108, 98, 7, 1.4), "gold", sh=False, flat=True)
 
 
 @sym("1f377", "wine glass: a stemmed wine glass with a rounded bowl holding deep red wine with a crimson surface ellipse, a slim stem, a round foot and white highlights")

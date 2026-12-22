@@ -107,7 +107,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128
       <stop offset="55%" stop-color="#FF5480" />
       <stop offset="100%" stop-color="#D1285C" />
     </radialGradient>
-    <linearGradient id="{P}-tear-body" gradientUnits="userSpaceOnUse" x1="10" y1="44" x2="118" y2="100">
+    <linearGradient id="{P}-tear-body" x1="20%" y1="0%" x2="80%" y2="120%">
       <stop offset="0%" stop-color="#B0F3FF" stop-opacity="0.96" />
       <stop offset="30%" stop-color="#3DBBFF" stop-opacity="0.95" />
       <stop offset="72%" stop-color="#2B6AF0" stop-opacity="0.94" />
@@ -125,7 +125,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128
 
   <!-- tears of joy, world-space so they fall/fly downward-outward regardless of tilt -->
   <g id="layer-tears">
-    <g fill="#C94563" fill-opacity="0.22" filter="url(#{P}-blur-shadow)" transform="translate(1.2 1.8)">{dropsvg}</g>
+    <g clip-path="url(#{P}-clip-face)"><g fill="#C94563" fill-opacity="0.22" filter="url(#{P}-blur-shadow)" transform="translate(1.2 1.8)">{dropsvg}</g></g>
     <g fill="url(#{P}-tear-body)">{dropsvg}</g>
     <g fill="#FFFFFF" fill-opacity="0.88">
       <ellipse cx="{f(C1[0]-1.8)}" cy="{f(C1[1]-2.2)}" rx="1.9" ry="1.1" transform="rotate(-30 {f(C1[0]-1.8)} {f(C1[1]-2.2)})" />
@@ -161,8 +161,8 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128
       <g clip-path="url(#{P}-clip-mouth)">
         <path d="M 35.0 78.8 Q 64.0 82.0 93.0 78.8 L 93.0 81.8 Q 64.0 85.0 35.0 81.8 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#{P}-blur-soft)" />
         <path d="M 36.8 72.2 Q 64.0 75.5 91.2 72.2 L 91.0 77.0 C 90.8 78.6 89.4 79.6 87.4 79.9 Q 64.0 82.6 40.6 79.9 C 38.6 79.6 37.2 78.6 37.0 77.0 Z" fill="url(#{P}-teeth)" />
-        <path d="{MOUTH}" fill="none" stroke="#331528" stroke-width="2.6" />
         <ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" fill="url(#{P}-tongue)" />
+        <path d="{MOUTH}" fill="none" stroke="#331528" stroke-width="2.6" />
       </g>
     </g>
   </g>

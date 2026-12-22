@@ -21,6 +21,9 @@ def envelope(g, x=8, y=30, w=112, h=76, ramp="pearl"):
 sym("2709", "envelope: a pearl envelope with a periwinkle hem, a V-shaped flap seam and two lower diagonal folds")(lambda g: envelope(g))
 
 
+LOCK_STEEL = dict(highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
+
+
 @sym("1f4e7", "e-mail: a pearl envelope with a periwinkle V flap and a blue at-sign badge on its lower right corner")
 def _(g):
     envelope(g, 6, 20, 108, 72)
@@ -385,26 +388,38 @@ def _(g):
     HL(g, arc(78, 44, 24, 200, 250), 4.4, 0.75)
 
 
-@sym("1f4ce", "paperclip: a steel wire paperclip with three nested oblong loops, tilted diagonally")
+def gem_clip(g, ramp, w=5.6, clip=None, sh=True, x=0, y=0):
+    """Gem paper clip: one wire with two loose ends. From the end beside the left leg it runs down, round the wide bottom bend, up the
+    right leg, round the top bend and down inside to the small bend. No loop closes, which is what makes it a clip."""
+    d = (f"M {44 + x} {42 + y} V {98 + y} C {44 + x} {124 + y} {84 + x} {124 + y} {84 + x} {98 + y} V {26 + y} C {84 + x} {4 + y} {53 + x} {4 + y} {53 + x} {26 + y} "
+         f"V {88 + y} C {53 + x} {104 + y} {75 + x} {104 + y} {75 + x} {88 + y} V {40 + y}")
+    L(g, d, w, ramp, hem=(ramp != "blue"), sh=sh, bbox=(40 + x, 8 + y, 88 + x, 120 + y), clip=clip, flat=False)
+    HL(g, f"M {82.6 + x} {30 + y} V {92 + y} M {51.6 + x} {34 + y} V {84 + y}", 1.5, 0.75, blur=0.5)
+    if clip:
+        cid = g.i(f"gem{g.k}")
+        g.defs.append(f'<clipPath id="{cid}"><path d="{clip}" transform="matrix({" ".join(f(v) for v in g.xf)})" /></clipPath>')
+        g.layers[-1] = g.layers[-1].replace("<g filter=", f'<g clip-path="url(#{cid})"><g filter=', 1).replace("\n  </g>", "</g>\n  </g>")
+
+
+@sym("1f4ce", "paperclip: a steel Gem paperclip bent from one wire, its three legs side by side with two loose ends, tilted diagonally")
 def _(g):
     g.xf = R(35, 64, 64)
-    L(g, "M 44 84 V 30 Q 44 12 62 12 Q 80 12 80 30 V 94 Q 80 114 62 114 Q 44 114 44 94 V 44 Q 44 32 56 32 Q 68 32 68 44 V 86", 7, "steel", hem=True, sh=True, bbox=(40, 8, 84, 118), flat=False)
+    gem_clip(g, LOCK_STEEL)
     g.xf = None
 
 
-LOCK_STEEL = dict(highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
 
 
-@sym("1f587", "linked paperclips: a brushed-steel paperclip and a blue paperclip physically interlocked at an angle")
+@sym("1f587", "linked paperclips: a steel and a blue Gem paperclip hooked through each other")
 def _(g):
-    clip1 = "M 32 92 V 30 Q 32 14 48 14 Q 64 14 64 30 V 98 Q 64 116 48 116 Q 32 116 32 98 V 44 Q 32 34 42 34 Q 52 34 52 44 V 88"
-    g.xf = R(-24, 64, 64)
-    L(g, clip1, 7.4, LOCK_STEEL, hem=True, sh=True, bbox=(28, 10, 68, 120), flat=False)
-    g.xf = R(26, 64, 64)
-    L(g, "M 60 92 V 30 Q 60 14 76 14 Q 92 14 92 30 V 98 Q 92 116 76 116 Q 60 116 60 98 V 44 Q 60 34 70 34 Q 80 34 80 44 V 88", 7.4, "blue", sh=True, bbox=(56, 10, 96, 120), flat=False)
-    # Seamless clipped over-pass of steel clip's right leg ON TOP of the blue clip's left leg (zero end-cap seams)
-    g.xf = R(-24, 64, 64)
-    L(g, clip1, 7.4, LOCK_STEEL, hem=True, sh=False, bbox=(28, 10, 68, 120), clip=rr(58, 48, 12, 24, 0), flat=False)
+    a, b = mm(R(-38, 50, 74), S(0.86, 0.86, 64, 64)), mm(R(34, 78, 74), S(0.86, 0.86, 64, 64))
+    g.xf = a
+    gem_clip(g, LOCK_STEEL, x=-14, y=-6)
+    g.xf = b
+    gem_clip(g, "blue", x=14, y=-6, sh=False)   # no contact shadow: it would end in a hard step where the steel wire comes back on top
+    # the steel wire comes back over the blue one on one side only, so the two are hooked together
+    g.xf = a
+    gem_clip(g, LOCK_STEEL, x=-14, y=-6, sh=False, clip=rr(65.5, 40, 9, 36, 0))
     g.xf = None
 
 

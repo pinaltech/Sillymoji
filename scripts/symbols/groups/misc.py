@@ -148,7 +148,17 @@ def _(g):
 
 @sym("267b", "green badge with the white recycling symbol: three bent arrows chasing in a triangle")
 def _(g):
-    badge(g, fontmark("♻", 64, 64, 68, 2.6), "green")
+    # one arrow turned by 120 degrees twice about the badge centre: the font glyph is not symmetric and sat off centre
+    c, s = 0.5, 0.866
+    k = 1.16
+    at = lambda x, y, side, t, h: (x + side * c * t + side * s * h, y + s * t - c * h)      # t down the side, h outward
+    P1, P2 = (-8, -27), (8, -27)
+    out = [at(*P1, -1, 12, 6), (-11.5, -33), (11.5, -33), at(*P2, 1, 8.5, 6), at(*P2, 1, 8.5, 12), at(*P2, 1, 21.5, 0),
+           at(*P2, 1, 8.5, -12), at(*P2, 1, 8.5, -6), (4.5, -21), (-4.5, -21), at(*P1, -1, 12, -6)]
+    sh = Shape()
+    for a in (0, 120, 240):
+        sh = sh + Shape().fill(rpoly([(64 + x * k, 67 + y * k) for x, y in out], [2.4, 3, 3, 0.8, 2, 2, 2, 0.8, 1, 1, 2.4])).tf(R(a, 64, 67))
+    badge(g, sh, "green")
 
 
 @sym("269c", "free-standing glossy gold fleur-de-lis: a tall centre petal, two curling side petals and a band around the stems")

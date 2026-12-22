@@ -292,26 +292,49 @@ def _(g):
     P(g, rr(28, 58, 18, 8, 2), "red", sh=False)
 
 
-@sym("1f3df", "stadium: an oval bowl with rose stands around a green pitch with a white centre circle and four yellow floodlight masts")
+@sym("1f3df", "stadium: a tall oval stadium seen from above and in front, its curved outer wall with a row of arches, two tiers of rose and blue seats stepping down to a striped green pitch, and four floodlight masts")
 def _(g):
-    for x in (14, 114):
-        I(g, f"M {x} 80 V 26", "#5C678F", w=3.6)
-        P(g, rr(x - 7, 14, 14, 12, 3), "yellow", sh=False)
-    P(g, ell(64, 78, 58, 38), "steel")
-    P(g, ell(64, 76, 50, 30), "rose", sh=False)
-    P(g, ell(64, 80, 38, 20), "green", sh=False)
-    I(g, Shape().ring(64, 80, 8, 1.6) + Shape().line(64, 61, 64, 99, 1.6), "#FFFFFF", op=0.8)
+    def mast(x, y0, y1):
+        I(g, f"M {x} {y1} V {y0 + 6}", "#5C678F", w=3.4)
+        P(g, rr(x - 8, y0, 16, 9, 2.5), "yellow", sh=False)
+        dots_ = Shape()
+        for k in (-4.5, 0, 4.5):
+            dots_.disc(x + k, y0 + 4.5, 1.5)
+        I(g, dots_, "#FFFFFF", op=0.9)
+    for x in (30, 98):
+        mast(x, 8, 36)
+    wall = "M 6 56 C 6 32 32 22 64 22 C 96 22 122 32 122 56 L 117 86 C 113 106 88 116 64 116 C 40 116 15 106 11 86 Z"
+    P(g, wall, "steel", bbox=(6, 22, 122, 116), gloss=False, crown=0.4)
+    # arches follow the curve of the wall and narrow toward its sides
+    arches = Shape()
+    for k in range(-4, 5):
+        a = k * 0.275
+        x, w = 64 + 55 * math.sin(a), 8.2 * math.cos(a) + 0.6
+        y = 89 + 10.5 * math.cos(a)
+        arches.fill(f"M {f(x - w / 2)} {f(y + 7)} V {f(y - 4)} C {f(x - w / 2)} {f(y - 10)} {f(x + w / 2)} {f(y - 10)} {f(x + w / 2)} {f(y - 4)} V {f(y + 7)} Z")
+    P(g, arches, "navy", sh=False, bbox=(8, 76, 120, 112), flat=True, op=0.85, clip=wall)
+    P(g, ell(64, 56, 58, 33), "pearl", bbox=(6, 23, 122, 89), gloss=False, crown=0.8)
+    for rx, ry, dy, c in ((54, 30, 0.5, "rose"), (45, 24, 2.5, "blue")):
+        P(g, ell(64, 56 + dy, rx, ry), c, sh=False, bbox=(64 - rx, 56 - ry, 64 + rx, 60 + ry), gloss=False, crown=0.4)
+    aisles = " ".join(f"M {f(64 + 37 * math.cos(t))} {f(60 + 18.5 * math.sin(t))} L {f(64 + 54 * math.cos(t))} {f(56.5 + 30 * math.sin(t))}" for t in [math.radians(18 + 36 * k) for k in range(10)])
+    I(g, aisles, "#FFFFFF", w=1.6, op=0.6)
+    I(g, ell(64, 59, 37.5, 19), "#14164F", op=0.45)
+    pitch = ell(64, 61, 35, 17)
+    P(g, pitch, "green", sh=False, bbox=(29, 44, 99, 78), gloss=False)
+    for x in (38, 54, 70, 86):
+        I(g, rr(x - 4, 40, 8, 42, 0), "#C8FA75", op=0.35, clip=pitch)
+    I(g, Shape().stroke(ell(64, 61, 7.5, 3.8), 1.6) + Shape().line(64, 44, 64, 78, 1.6), "#FFFFFF", op=0.9, clip=pitch)
+    for x in (12, 116):
+        mast(x, 32, 66)
 
 
-@sym("1f9f1", "brick: a stack of glossy orange-red bricks in three offset rows set in pale mortar")
+@sym("1f9f1", "brick: a tall wall of glossy orange-red bricks in five offset rows set in pale mortar")
 def _(g):
-    P(g, rr(12, 30, 104, 68, 4), "pearl", hem=True)
-    for ri in range(3):
-        y = 32 + ri * 22
-        xs = [(16, 36), (56, 36), (96, 18)] if ri != 1 else [(16, 16), (36, 36), (76, 36), (116, 0)]
-        for x, w in xs:
-            if w > 4:
-                P(g, rr(x, y, w - 3, 18, 3), "brick", sh=False)
+    P(g, rr(14, 8, 100, 112, 4), "pearl", hem=True)
+    for ri in range(5):
+        y = 11 + ri * 21.4
+        for x, w in ([(17, 45), (65, 46)] if ri % 2 == 0 else [(17, 21), (41, 46), (90, 21)]):
+            P(g, rr(x, y, w, 18.4, 3), "brick", sh=False)
 
 
 @sym("1faa8", "rock: a faceted violet-slate boulder with a lighter sunlit top-left facet and a small stone beside it")

@@ -240,49 +240,101 @@ def merperson(doc, skin, gender):
 
 
 # -------------------------------------------------------------------- feeding scenes
+def cradled_baby(doc, skin, cx, cy, r, turn):
+    """Head of a swaddled newborn in profile: big round cranium, full cheek, button nose, closed eye, small ear and one curl.
+    Drawn facing left with the crown up, then turned clockwise by `turn` degrees about (cx, cy)."""
+    a_ = math.radians(turn)
+    ca, sa = math.cos(a_), math.sin(a_)
+
+    def at(x, y):
+        x, y = x * r, y * r
+        return cx + x * ca - y * sa, cy + x * sa + y * ca
+
+    def path(d):
+        return map_path(d, lambda x, y: at(x, y))
+    k = SKIN[skin]
+    hx, hy = cx - r * 0.35, cy - r * 0.4
+    g = doc.radial("baby-skin", cx - r * 0.1, cy - r * 0.1, r * 1.5, skin_stops(skin), fx=hx, fy=hy)
+    head = "M -0.62 -0.72 C -0.3 -1.08 0.3 -1.12 0.7 -0.78 C 1.12 -0.42 1.12 0.28 0.78 0.66 C 0.5 0.96 0 1.0 -0.36 0.92 C -0.66 0.86 -0.8 0.66 -0.84 0.46 C -1.06 0.42 -1.08 0.14 -0.92 0.06 C -0.98 -0.22 -0.86 -0.5 -0.62 -0.72 Z"
+    curl = "M -0.3 -0.84 C -0.36 -1.16 -0.16 -1.42 0.14 -1.42 C 0.24 -1.42 0.26 -1.32 0.18 -1.28 C 0.06 -1.2 0.1 -1.02 0.26 -0.84 Z"
+    down = "M -0.5 -1.3 C -0.42 -0.78 -0.1 -0.56 0.26 -0.52 C 0.62 -0.46 0.72 -0.2 0.84 0.14 L 1.4 0.1 L 1.2 -1.3 Z"
+    ear, blush = at(0.3, 0.16), at(-0.42, 0.42)
+    hg = doc.radial("baby-hair", *at(0.1, -1.2), r * 1.5, hair_stops("dark"))
+    clip = doc.clip("clip-baby", f'<path d="{path(head)}" />')
+    rim = ""
+    if skin in ("1f3fe", "1f3ff"):
+        rim = f'<path d="{path(head)}" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" opacity="0.7" filter="{doc.blur(1.0)}" />'
+    ink = f'fill="none" stroke="{PLUM}" stroke-linecap="round"'
+    return (rim + f'<path d="{path(head)}" fill="{g}" />'
+            f'<g clip-path="{clip}"><circle cx="{f(blush[0])}" cy="{f(blush[1])}" r="{f(r * 0.34)}" fill="{"#FF5E8A" if skin == "yellow" else k["rimBounce"]}" fill-opacity="0.34" filter="{doc.blur(1.3)}" /></g>'
+            f'<g clip-path="{clip}"><path d="{path(down)}" fill="{hg}" /></g><path d="{path(curl)}" fill="{hg}" />'
+            f'<circle cx="{f(ear[0])}" cy="{f(ear[1])}" r="{f(r * 0.21)}" fill="{mix(k["falloff"], k["edge"], 0.35)}" fill-opacity="0.75" />'
+            f'<path d="{path("M -0.68 -0.02 C -0.58 0.12 -0.38 0.12 -0.28 -0.02")}" {ink} stroke-width="{f(r * 0.15)}" />')
+
+
 def feeding(doc, T, gender, bottle):
+    """The baby lies along the parent's forearm, swaddled, its face turned up to the breast (1f931) or to a bottle held in the other hand."""
     skin = T[0]
     d = {"man": dict(hair="dark", style="short", shirt="blue"), "woman": dict(hair="chestnut", style="long", shirt="pink"),
          "person": dict(hair="dark", style="bob", shirt="green")}[gender]
-    a = Actor(doc, cx=48, cy=40, s=1.08, skin=skin, gender=gender, bottom=116.0, hw=29.0, **d)
-    bx = 88 if bottle else 82
-    baby = Actor(doc, cx=bx, cy=78, s=0.8, kind="baby", skin=skin, hair="dark", style="tuft", shirt="white", bottom=112.0, hw=20.0,
-                 smile=not bottle)
-    k = bx - 88
-    blanket_d = (f"M {63 + k} 104 C {63 + k} 93 {74 + k} 89 {80 + k} 92 C {84 + k} 94 {87 + k} 95.5 {89 + k} 96 "
-                 f"C {92 + k} 95 {95 + k} 93.5 {98 + k} 92 C {106 + k} 89 {114 + k} 95 {114 + k} 104 "
-                 f"C {114 + k} 114 {106 + k} 119 {96 + k} 119 L {80 + k} 119 C {70 + k} 119 {63 + k} 113 {63 + k} 104 Z")
+    a = Actor(doc, cx=62, cy=38, s=1.03, skin=skin, gender=gender, bottom=118.0, hw=35.0, eyes=False, smile=False, tilt=7, **d)
+    from rig_lane_B import face_xml
+    a.add("face", face_xml(a, 0.35, "smile", "down"))   # looking down at the baby
+    w = ramp_of(d["shirt"])
     sleeve = a.shirt_fill()
     on_adult = lambda xml: f'<g clip-path="{a.torso_clip()}">{xml}</g>'
-    a.add("front", baby.render())
-    bg = aradial(doc, "blanket", "teal", 62, 88, 116, 121)
-    a.add("front", on_adult(ashadow(doc, blanket_d, 0.24, 1.6, 0.6)))
-    a.add("front", apath(blanket_d, bg))
-    a.add("front", asheen(doc, f"M {69 + k} 98 C {73 + k} 94.5 {78 + k} 95 {82 + k} 97", "#FFFFFF", 1.6, 0.5))
-    # the near arm runs shoulder -> elbow -> hand in the adult's own sleeve; the hand cups the bundle from the front
-    ex, ey, wx, wy = 31.0, 99.0, 70.0 + k, 108.0
-    bclip = doc.clip("clip-blanket", apath(blanket_d, "#FFFFFF"))
-    arm_shadow = ashadow(doc, f"M {ex + 8} {ey - 4} L {wx + 9} {wy - 5} L {wx + 9} {wy + 4.6} L {ex + 8} {ey + 7} Z", 0.42, 2.4, 1.8)
-    a.add("front", on_adult(arm_shadow) + f'<g clip-path="{bclip}">{arm_shadow}</g>')
-    hg = doc.radial("cradle", wx + 5, wy - 2, 13, skin_stops(skin), fx=wx + 2, fy=wy - 5)
-    for dy, ln in ((-3.3, 10.5), (0.0, 12.0), (3.3, 10.5)):
-        a.add("front", abar(wx + 2, wy + dy, wx + ln, wy + dy + 0.4, 4.2, hg))
-        a.add("front", tube_abs(doc, wx + 2, wy + dy, wx + ln, wy + dy + 0.4, 4.2, ("skin", skin)))
-    a.add("front", aell(wx + 2.5, wy, 5.4, 5.4, hg))
-    a.add("front", abar(ex, ey, wx - 1, wy, 11.0, sleeve))
-    a.add("front", tube_abs(doc, ex, ey, wx - 1, wy, 11.0, d["shirt"]))
+    stroke = lambda p, wd, fill, extra="": f'<path d="{p}" fill="none" stroke="{fill}" stroke-width="{wd}" stroke-linecap="round" stroke-linejoin="round"{extra} />'
+    if not bottle:
+        # the shirt is drawn aside: a scooped opening shows the breast the baby is latched to
+        opening = "M 63 66 C 74 64 86 69 89 78 C 89 90 78 95 69 91 C 61 87 59 75 63 66 Z"
+        breast = "M 62 66 C 74 64 86 69 87.5 79 C 87 89 78 92.5 71 89.5 C 63 85.5 60 75 62 66 Z"
+        bg_ = doc.radial("breast", 70, 75, 19, skin_stops(skin), fx=67, fy=70)
+        a.add("outfit", on_adult(f'<path d="{opening}" transform="translate(0.8 2)" fill="{w["deep"]}" fill-opacity="0.55" filter="{doc.blur(1.0)}" />'
+                                 f'<path d="{breast}" fill="{bg_}" />'))
+        a.add("outfit", on_adult(stroke("M 61.5 65.5 C 59.5 76 62.5 87 71 91.5", 4.2, w["core"]) + stroke("M 71 65 C 80 66 87 70 90 77", 4.0, w["core"])))
+    body = "M 98 82 C 106 88 107 100 98 106 C 84 114 60 119 44 117 C 34 115.5 31 106 38 101 C 52 95 66 97 78 88 C 84 83 91 79 98 82 Z"
+    bg = aradial(doc, "blanket", "teal", 32, 80, 106, 119)
+    clip = doc.clip("clip-blanket", f'<path d="{body}" />')
+    a.add("front", on_adult(ashadow(doc, body, 0.34, 2.0, 1.8)))
+    a.add("front", apath(body, bg))
+    teal = WARDROBE["teal"]
+    a.add("front", f'<g clip-path="{clip}">' + stroke("M 76 90 C 74 102 64 110 50 112", 2.6, teal["deep"], f' stroke-opacity="0.4" filter="{doc.blur(0.9)}"')
+          + stroke("M 88 84 C 88 98 80 108 66 114", 2.6, teal["deep"], f' stroke-opacity="0.34" filter="{doc.blur(0.9)}"')
+          + stroke("M 42 103 C 54 99 64 100 74 94", 2.2, "#FFFFFF", f' stroke-opacity="0.6" filter="{doc.blur(0.9)}"') + "</g>")
+    bx, by = (93, 84) if bottle else (91.5, 83.5)
+    a.add("front", on_adult(f'<circle cx="{bx - 1.5}" cy="{by + 1}" r="15.5" fill="{mix(SKIN[skin]["edge"], "#2D1236", 0.35)}" fill-opacity="0.55" filter="{doc.blur(1.8)}" />'))
+    a.add("front", cradled_baby(doc, skin, bx, by, 14.5, 14 if bottle else 8))
+    # fold of the blanket round the neck, then the near arm under the bundle with the hand round the legs
+    a.add("front", stroke("M 80 92 C 88 98 98 98 104 91", 7.0, bg) + stroke("M 81 90.4 C 89 95.6 97 95.6 102.5 90", 1.6, "#FFFFFF", f' stroke-opacity="0.55" filter="{doc.blur(0.6)}"'))
+    arm = "M 99 101 C 98 109 86 113 60 113.5"
+    hg = doc.radial("cradle", 44, 108, 14, skin_stops(skin), fx=40, fy=103)
+    a.add("front", f'<g clip-path="{clip}">' + stroke(arm, 13, "#2D1236", f' stroke-opacity="0.34" transform="translate(0 -2)" filter="{doc.blur(1.8)}"') + "</g>")
+    for dy, ln in ((-4.6, 12.5), (-0.4, 14.5), (3.6, 12.5)):
+        a.add("front", abar(56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, hg) + tube_abs(doc, 56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, ("skin", skin)))
+    a.add("front", aell(56, 111.8, 6.2, 6.0, hg))
+    a.add("front", stroke(arm, 11.5, sleeve) + stroke("M 94 104.5 C 86 108 74 109.8 62 110", 2.2, w["highlight"], f' stroke-opacity="0.45" filter="{doc.blur(0.9)}"'))
     if bottle:
-        # teat at the baby's mouth, bottle angled down to the hand that holds it
-        a.add("front", abar(88.6, 87.6, 91.5, 90.4, 3.6, "#C97A5A"))
-        a.add("front", abar(97.0, 96.2, 106.4, 106.8, 9.6, aradial(doc, "bot", "white", 92, 90, 112, 112)))
-        a.add("front", abar(92.6, 91.4, 95.0, 94.0, 7.6, aradial(doc, "botcap", "orange", 88, 88, 100, 100)))
-        hb = doc.radial("bottlehand", 107, 106, 9.5, skin_stops(skin), fx=104, fy=102)
-        for t_ in (-1, 0, 1):
-            px, py = 105.4 + t_ * 2.0, 106.0 + t_ * 2.3
-            a.add("front", abar(px - 3.0, py + 2.6, px + 4.0, py - 3.3, 3.2, hb))
-            a.add("front", tube_abs(doc, px + 4.0, py - 3.3, px - 3.0, py + 2.6, 3.2, ("skin", skin)))
-    # breast-feeding: no shirt "drape" over the baby's face (it read as an arm across the face); the baby is held
-    # high against the chest instead (cx/cy below) and the cradling arm runs under the blanket
+        # teat in the baby's mouth, the bottle tilted down to it, the other hand round its base
+        ux, uy = -0.95, -0.31
+        mx, my = bx - 14.2, by + 4.6
+        at = lambda t: (mx + ux * t, my + uy * t)
+        a.add("front", on_adult(stroke(f"M {f(at(4)[0])} {f(at(4)[1] + 3)} L {f(at(26)[0])} {f(at(26)[1] + 3)}", 11, "#2D1236", f' stroke-opacity="0.3" filter="{doc.blur(1.6)}"')))
+        a.add("front", abar(*at(-0.5), *at(4), 4.0, "#D98A5E"))
+        a.add("front", abar(*at(12.5), *at(25), 11.4, aradial(doc, "bot", "white", at(28)[0] - 4, at(28)[1] - 4, at(8)[0] + 4, at(8)[1] + 4)))
+        a.add("front", stroke(f"M {f(at(12)[0])} {f(at(12)[1] + 1)} L {f(at(22)[0])} {f(at(22)[1] + 1)}", 6.4, "#FFF3D6", ' stroke-opacity="0.95"'))
+        a.add("front", abar(*at(3.6), *at(5.4), 6.6, "#D98A5E"))
+        # screw collar: a flat ring across the neck of the bottle (a round one reads as an orange ball)
+        a.add("front", abar(at(8.6)[0] - uy * 3.4, at(8.6)[1] + ux * 3.4, at(8.6)[0] + uy * 3.4, at(8.6)[1] - ux * 3.4, 4.6,
+                            aradial(doc, "botcap", "orange", at(12)[0], at(12)[1] - 4, at(5)[0] + 2, at(5)[1] + 5)))
+        hx, hy = at(23)
+        hb = doc.radial("bottlehand", hx, hy, 12, skin_stops(skin), fx=hx - 4, fy=hy - 5)
+        a.add("front", on_adult(stroke("M 32 82 Q 33 101 51 89", 13, "#2D1236", f' stroke-opacity="0.28" transform="translate(1 2)" filter="{doc.blur(1.8)}"')))
+        a.add("front", aell(hx - 2.0, hy + 5.0, 6.0, 5.8, hb))
+        for t_, ln in ((-1, 8.5), (0, 9.5), (1, 8.5)):
+            px, py = hx + t_ * -ux * 4.0, hy + t_ * -uy * 4.0
+            q = (px - 1.0, py + 4.0, px - 1.0 + 0.3 * ln, py + 4.0 - 0.95 * ln)
+            a.add("front", abar(*q, 4.2, hb) + tube_abs(doc, *q, 4.2, ("skin", skin)))
+        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve) + stroke("M 30.5 84 Q 32 95 41 92", 2.0, w["highlight"], f' stroke-opacity="0.45" filter="{doc.blur(0.9)}"'))
     return a
 
 

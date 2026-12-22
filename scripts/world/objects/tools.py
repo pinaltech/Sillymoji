@@ -245,33 +245,53 @@ def _(g):
     g.xf = None
 
 
-def chain_links(g, n, broken=False):
+def chain_strand(g, x, y0, n, steel, dark):
+    """Real chain: long links seen face on, joined by links seen edge on that pass round both of their ends."""
     for i in range(n):
-        y = 12 + i * 24
-        if i % 2 == 0:
-            L(g, rrect_d(46, y, 36, 34, 14), 10, "steel", sh=True, bbox=(40, y - 4, 88, y + 40))
-        else:
-            L(g, rrect_d(54, y + 2, 20, 34, 9), 10, "storm", sh=True, bbox=(48, y - 2, 80, y + 42))
+        y = y0 + i * 40
+        L(g, rrect_d(x - 10.5, y, 21, 33, 10.5), 7, steel, hem=True, sh=False, bbox=(x - 15, y - 4, x + 15, y + 37), flat=False)
+        HL(g, f"M {x - 11.5} {y + 10} V {y + 23}", 1.8, 0.8, blur=0.5)
+    for i in range(n - 1):
+        y = y0 + i * 40 + 25
+        P(g, rr(x - 4.2, y, 8.4, 23, 4.2), dark, sh=True, bbox=(x - 5, y, x + 5, y + 23))
 
 
-@sym("26d3", "chains: a vertical steel chain of alternating wide and narrow rounded links, tilted diagonally")
+@sym("26d3", "chains: two steel chains hanging side by side, each made of long links joined by links turned edge on")
 def _(g):
-    g.xf = R(35, 64, 64)
-    chain_links(g, 5)
+    dark = dict(highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
+    g.xf = R(10, 64, 64)
+    chain_strand(g, 42, 6, 3, STEEL_DARK, dark)
+    chain_strand(g, 86, 6, 3, STEEL_DARK, dark)
     g.xf = None
 
 
-@sym("26d3-200d-1f4a5", "broken chain: two steel chain pieces snapped apart with open broken middle link ends facing a yellow-orange burst spark, tilted diagonally")
+@sym("26d3-200d-1f4a5", "broken chain: a steel chain pulled apart: its middle link has snapped into two jagged halves that fly away from each other in front of a big orange and yellow burst, with glowing sparks and metal splinters")
 def _(g):
-    steel_mid = dict(highlight="#C8D3ED", core="#9AA9D0", falloff="#64739E", deep="#3D4870", bounce="#9CA8FF")
-    g.xf = R(35, 64, 64)
-    L(g, rrect_d(46, 6, 36, 32, 14), 10, STEEL_DARK, hem=True, sh=True)
-    L(g, "M 54 48 V 36 Q 54 26 64 26 Q 74 26 74 36 V 46", 9.5, steel_mid, hem=True, sh=True)
-    L(g, rrect_d(46, 86, 36, 32, 14), 10, STEEL_DARK, hem=True, sh=True)
-    L(g, "M 54 78 V 90 Q 54 100 64 100 Q 74 100 74 90 V 80", 9.5, steel_mid, hem=True, sh=True)
-    g.xf = None
-    glow(g, 64, 64, 22, "#FF832B", 0.5)
-    P(g, spark_d(64, 64, 19, 3), "yellow", sh=False, flat=True)
+    dark = dict(highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
+    import random
+    rnd = random.Random(26)
+
+    def burst(r0, r1, n, turn):
+        return rpoly([(64 + (r1 * rnd.uniform(0.82, 1.12) if k % 2 == 0 else r0) * math.cos(math.radians(turn + k * 180 / n)),
+                       64 + (r1 * rnd.uniform(0.82, 1.12) if k % 2 == 0 else r0) * math.sin(math.radians(turn + k * 180 / n))) for k in range(2 * n)], 1.6)
+    glow(g, 64, 64, 50, "#FF832B", 0.5)
+    P(g, burst(24, 45, 11, 8), "orange", sh=False, bbox=(20, 20, 108, 108), gloss=False)
+    P(g, burst(16, 31, 10, 20), "yellow", sh=False, bbox=(34, 34, 94, 94), gloss=False)
+    P(g, burst(8, 17, 8, 0), "cream", sh=False, flat=True)
+    for s in (-1, 1):
+        # each half: whole link, edge-on link, then half of the broken link, pushed out and twisted away from the break
+        g.xf = mm(R(45 if s > 0 else 225, 64, 64), R(5, 64, 30))
+        half = "M 53.5 48 V 34 C 53.5 20 74.5 20 74.5 34 V 43"
+        L(g, half, 7.4, STEEL_DARK, hem=True, sh=False, bbox=(49, 18, 79, 52), flat=False)
+        I(g, rpoly([(49.4, 47), (51.6, 53), (53.6, 48.5), (55.6, 54), (57.6, 47)], 0.5), "#FFE9A0")
+        I(g, rpoly([(70.4, 42), (72.6, 48), (74.4, 43.5), (76.6, 49), (78.6, 42)], 0.5), "#FFE9A0")
+        L(g, rrect_d(53.5, -24, 21, 33, 10.5), 7.4, STEEL_DARK, hem=True, sh=False, bbox=(49, -28, 79, 13), flat=False)
+        P(g, rr(59.8, 1, 8.4, 26, 4.2), dark, sh=False, bbox=(59, 1, 69, 27))
+        g.xf = None
+    for x, y, x1, y1 in ((36, 34, 26, 24), (94, 92, 103, 102), (28, 52, 16, 48), (100, 76, 112, 80), (50, 24, 46, 12), (78, 104, 82, 116)):
+        I(g, f"M {x} {y} L {x1} {y1}", "#FFB326", w=4)
+    for x, y, a in ((22, 38, 20), (106, 90, 40), (40, 14, 70)):
+        P(g, Shape().fill(rpoly([(x - 4, y + 3), (x + 4, y + 2), (x + 1, y - 5)], 0.8)).tf(R(a, x, y)), dark, sh=False, flat=True)
 
 
 @sym("1fa9d", "hook: a steel hook with an eye ring at the top, a straight shank and a curved barbed end")

@@ -135,12 +135,15 @@ def hat_cap(a, ramp="blue", band=True, peak=True):
 
 
 def hat_toque(a):
-    wh = "white"
-    a.add("hat", hat_shadow(a, "M -14 -13 L 14 -13 L 14 -22 L -14 -22 Z"))
-    for (x, y, r) in [(-8.6, -30, 7.6), (8.6, -30, 7.6), (0, -34.6, 8.6), (-13, -24, 6), (13, -24, 6)]:
-        a.add("hat", E(a, x, y, r, r, rg(a, f"toque{int(x)}", wh, x - r, y - r, x + r, y + r)))
-    a.add("hat", P(a, "M -14.5 -24 L 14.5 -24 L 13.4 -12 C 8 -10 -8 -10 -13.4 -12 Z", rg(a, "toqueband", wh, -15, -24, 15, -10)))
-    a.add("hat", S(a, "M -12.5 -34 C -9 -38 -4 -39.4 0 -39.2", "#FFFFFF", 1.8, 0.8, extra=f' filter="{a.doc.blur(0.9)}"'))
+    # hair may only show below the band: the crown puffs do not cover the top of the head, so it showed between them
+    a.hair_top = -13.0
+    a.add("hat", hat_shadow(a, "M -17 -13 L 17 -13 L 17 -22 L -17 -22 Z"))
+    puffs = [(-10, -31, 8.6), (10, -31, 8.6), (0, -34.6, 9.4), (-15.5, -25.5, 6.8), (15.5, -25.5, 6.8)]
+    a.add("hat", P(a, "M -17 -26 L 17 -26 L 17 -20 L -17 -20 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
+    for (x, y, r) in puffs:
+        a.add("hat", E(a, x, y, r, r, rg(a, f"toque{int(x)}", "white", x - r, y - r, x + r, y + r)))
+    a.add("hat", P(a, "M -19.4 -24 C -8 -21.6 8 -21.6 19.4 -24 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
+    a.add("hat", S(a, "M -12.5 -35 C -9 -39.6 -4 -41 0 -41", "#FFFFFF", 1.8, 0.8, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_beret(a, ramp="red"):

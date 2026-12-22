@@ -194,7 +194,7 @@ def spec_cook():
             for y in (36, 43):
                 a.add("outfit", E(a, sg * 5.6, y, 1.5, 1.5, rg(a, f"cbt{sg}{y}", "blue", sg * 5.6 - 1.5, y - 1.5, sg * 5.6 + 1.5, y + 1.5)))
         hat_toque(a)
-    return dict(top=40, pre=pre, post=post)
+    return dict(top=44.5, pre=pre, post=post)
 
 
 def spec_mechanic():
@@ -647,35 +647,53 @@ def plump_hand(a, x, y, deg, mirror=1):
     return shadow + body
 
 
-def spec_pregnant(shirt):
-    def pre(a):
-        a.shirt, a.collar = shirt, "crew"
-        a.rb, a.hem_curve = 10.5, 1.6
-
-    def post(a):
-        yb = a.yb()
-        hw = a.hw
-        clip = a.torso_clip()
-        belly = rg(a, "belly", shirt, -24, 28, 24, yb, 0.85)
-        a.add("outfit", clip_group(a, clip, E(a, 0, yb - 17, 25.4, 23, belly)))
-        a.add("outfit", clip_group(a, clip, E(a, -6.5, yb - 30, 11, 7, "#FFFFFF", ' fill-opacity="0.22"')))
-        # Connected sleeved arms sweeping down from shoulders around the torso to the cradling hands on the belly
-        sh_g = a.shirt_fill()
-        arm_deep = ramp_of(shirt)["deep"]
-        for sg in (-1, 1):
-            sh_x, sh_y = sg * (hw - 8.6), 37.5
-            el_x, el_y = sg * (hw - 4.8), yb - 22.0
-            wr_x, wr_y = sg * 21.5, yb - 16.0
-            # Soft contact shadow under the forearm onto the belly
-            a.add("front", clip_group(a, clip, S(a, f"M {el_x} {el_y + 1.5} Q {el_x + sg * 1.0} {yb - 17.5} {wr_x - sg * 2.0} {wr_y + 1.5}", arm_deep, 10.6, 0.24, extra=f' filter="{a.doc.blur(1.4)}"')))
-            # Upper arm + forearm capsule smoothly tucked inside the shoulder slope (no protruding shoulder pads!)
-            a.add("front", bar(a, sh_x, sh_y, el_x, el_y, 9.4, sh_g))
-            a.add("front", tube(a, sh_x, sh_y, el_x, el_y, 9.4, shirt))
-            a.add("front", bar(a, el_x, el_y, wr_x, wr_y, 8.8, sh_g))
-            a.add("front", tube(a, el_x, el_y, wr_x, wr_y, 8.8, shirt))
-        a.add("front", plump_hand(a, -19.5, yb - 15.5, 34, 1))
-        a.add("front", plump_hand(a, 19.5, yb - 15.5, 146, -1))
-    return dict(top=27.5, pre=pre, post=post, solo=dict(body_local=47.0, max_s=1.3))
+def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
+    """Side profile facing left: the belly is the widest part of the outline, the back arches, and the near arm rests on the belly."""
+    from rig_lane_B import Figure, face_xml
+    a = Actor(doc, cx=69, cy=37.5, s=1.07, skin=skin, gender=gender, hair=hair, style=style, beard=beard, shirt=shirt, collar="none",
+              eyes=False, smile=False, bottom=118.0)
+    a.hide_ears = True
+    # features turn with the head (they sit 5 units toward the front), and only the near ear shows
+    a.beard_dx = -4.2
+    if beard:   # the mouth is foreshortened with the opening of the beard, so skin shows all round it
+        hw, *rest = a.g["smile"]
+        a.g = {**a.g, "smile": (hw * 0.72, *rest)}
+    a.add("face", face_xml(a, -0.92 if beard else -1.15))
+    a.build()
+    if style in ("long", "bob"):
+        d = Figure._fullbody_back_hair(style, -1.0)
+        if style == "long":
+            d = ("M -17.8 -2 C -18.6 -19.5 -10.5 -27.8 0 -27.8 C 12.2 -27.8 21.4 -20.2 21.8 -3 C 22.6 10 26 24 23.5 36 C 21.5 43 12 43.5 7.5 38.5 "
+                 "C 4 30 5 20 2 12 C -4.5 10.5 -12 9 -16 4 C -17.4 2 -17.8 0 -17.8 -2 Z")
+        a.parts["back"] = [a.path(d, a.hair_fill(36), head=True)]
+        if a._rim_on():
+            a.parts["back"].insert(0, a._rim_glow())
+    # the near ear sits at the back of the head; the nose breaks the outline at the front
+    a.parts["hair"].append(a.ell(15.4, 3.2, 3.3, 4.4, a._ear_fill(), head=True))
+    a.parts["head"].append(a.ell(-16.9, 5.0, 2.7, 2.3, a.skin_fill(), head=True))
+    body = ("M 74 54.5 C 84 56 93 62 96 73 C 98.5 83 95 91 95.5 100 C 96 106 97.5 109 97.5 111 Q 97.5 118 90.5 118 L 47 118 "
+            "C 38 118 32 114.5 28 107.5 C 22.5 97 26 84 38 79 C 43 77 46.5 75 48 70 C 50 62 57 56 64 54.5 Z")
+    w = ramp_of(shirt)
+    fill = doc.radial("side-shirt", 56, 78, 62, shirt_stops(shirt), fx=44, fy=66)
+    clip = doc.clip("clip-side", f'<path d="{body}" />')
+    belly = doc.radial("side-belly", 46, 94, 27, [(0, w["highlight"], 0.85), (55, w["core"], 0.4), (100, w["core"], 0)], fx=39, fy=86)
+    a.parts["neck"] = []
+    a.parts["torso"] = [
+        f'<path d="{body}" fill="{fill}" />',
+        f'<g clip-path="{clip}"><ellipse cx="50" cy="97" rx="26" ry="22" fill="{belly}" />'
+        f'<path d="M 40 81 C 52 78 60 82 66 92" fill="none" stroke="{w["deep"]}" stroke-opacity="0.34" stroke-width="3.4" stroke-linecap="round" filter="{doc.blur(1.6)}" />'
+        f'<path d="M 97 74 C 99 88 94 98 98 114" fill="none" stroke="{w["deep"]}" stroke-opacity="0.4" stroke-width="7" filter="{doc.blur(2.6)}" /></g>']
+    a.parts["neck"] = [f'<ellipse cx="70" cy="57" rx="8.4" ry="5.8" fill="{a._neck_fill()}" />']
+    arm = "M 82 75 Q 90 97 62 99.5"
+    hx, hy = 57, 99
+    X = lambda v: (v - a.cx) / a.s
+    Y = lambda v: (v - a.cy) / a.s
+    a.add("front", f'<g clip-path="{clip}"><path d="{arm}" transform="translate(1 3)" fill="none" stroke="{w["deep"]}" stroke-opacity="0.5" stroke-width="15" stroke-linecap="round" filter="{doc.blur(1.8)}" /></g>')
+    a.add("front", plump_hand(a, X(hx), Y(hy), 176, -1))
+    sl = doc.radial("side-sleeve", 80, 80, 34, shirt_stops(shirt), fx=74, fy=68)
+    a.add("front", f'<path d="{arm}" fill="none" stroke="{sl}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />')
+    a.add("front", f'<path d="M 79 76 Q 85 91.5 64 95.6" fill="none" stroke="{w["highlight"]}" stroke-opacity="0.4" stroke-width="2.8" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
+    return a
 
 
 PROFS = {
@@ -716,9 +734,9 @@ def register(REG, bust):
     REG["1f470"] = mk1(lambda: spec_veil("dress"))
     REG["1f470-200d-2642"] = mk1(lambda: spec_veil("tux"), "man")
     REG["1f470-200d-2640"] = mk1(lambda: spec_veil("dress"), "woman")
-    REG["1f930"] = mk1(lambda: spec_pregnant("pink"), "woman")
-    REG["1fac3"] = mk1(lambda: spec_pregnant("blue"), "man", beard=True)
-    REG["1fac4"] = mk1(lambda: spec_pregnant("green"), "person")
+    REG["1f930"] = lambda doc, T: [pregnant_side(doc, T[0], "woman", "pink", "chestnut", "long")]
+    REG["1fac3"] = lambda doc, T: [pregnant_side(doc, T[0], "man", "blue", "dark", "short", beard=True)]
+    REG["1fac4"] = lambda doc, T: [pregnant_side(doc, T[0], "person", "green", "dark", "bob")]
 
     def mk(specfn, gender, **extra):
         def fn(doc, T):
@@ -730,7 +748,7 @@ def register(REG, bust):
     for cp, specfn in PROFS.items():
         REG[f"1f9d1-200d-{cp}"] = mk(specfn, "person")
         REG[f"1f468-200d-{cp}"] = mk(specfn, "man")
-        REG[f"1f469-200d-{cp}"] = mk(specfn, "woman", **({"style": "bun"} if cp in ("1f373", "1f3eb", "1f52c") else {}))
+        REG[f"1f469-200d-{cp}"] = mk(specfn, "woman", **({"style": "bun"} if cp in ("1f3eb", "1f52c") else {}))
     for base, specfn in GENDERED.items():
         REG[base] = mk(specfn, "person")
         REG[f"{base}-200d-2642"] = mk(specfn, "man")

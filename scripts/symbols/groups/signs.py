@@ -236,10 +236,10 @@ def _(g):
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
-@sym("269b", "teal badge with a white atom: three tilted orbits around a round nucleus")
+@sym("269b", "teal badge with a white atom: one upright orbit crossed by two tilted ones around a round nucleus")
 def _(g):
     sh2 = Shape().disc(64, 64, 8)
-    for a in (0, 60, 120):
+    for a in (30, 90, 150):
         sh2 = sh2 + Shape().stroke(arc(64, 64, 36, -90, 270, ry=14) + " Z", 5.5).tf(R(a, 64, 64))
     tile(g, "teal"); pict(g, "pict", sh2, "teal")
 
@@ -334,12 +334,9 @@ def _(g):
     tile(g, "blue"); pict(g, "pict", sh, "blue")
 
 
-@sym("1f52f", "purple badge with a white six-pointed star whose six tips end in round dots")
+@sym("1f52f", "purple badge with a white six-pointed star with plain pointed tips and a dot in the middle")
 def _(g):
-    R_ = 29
-    sh = Shape().stroke(triangle_outline(64, 64, R_, -90), 5).stroke(triangle_outline(64, 64, R_, 90), 5)
-    for i in range(6):
-        sh.disc(64 + R_ * math.cos(math.radians(-90 + 60 * i)), 64 + R_ * math.sin(math.radians(-90 + 60 * i)), 6)
+    sh = Shape().stroke(triangle_outline(64, 64, 33, -90), 6).stroke(triangle_outline(64, 64, 33, 90), 6).disc(64, 64, 6.5)
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 

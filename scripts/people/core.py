@@ -369,6 +369,7 @@ class Actor:
         self.parts = {k: [] for k in ("back", "torso", "neck", "outfit", "ears", "head", "face", "hair", "hat", "front")}
         self.hide_hair = False          # outfits/hats set True to drop the front hair cap
         self.hide_ears = False
+        self.beard_dx = 0.0             # shifts the mouth opening of the beard when the features are turned to one side
         self.hair_top = None            # unit-head y: hair above it is hidden (inside a hat narrower than the hair)
         self.smile_dy = 1.5 if beard else 0.0
         self._built = False
@@ -715,6 +716,8 @@ class Actor:
                  "C 6.4 6.2 3 7 0 8.2 C -3 7 -6.4 6.2 -10.5 7.2 C -13.2 6.4 -15.6 4.6 -17.3 0 Z")
         hole = ("M -9.2 11.4 C -8.4 17.2 -4.2 19.4 0 19.4 C 4.2 19.4 8.4 17.2 9.2 11.4 C 6 9.8 3 10.2 0 10.8 "
                 "C -3 10.2 -6 9.8 -9.2 11.4 Z")
+        if self.beard_dx:   # foreshortened, or it would run past the jaw on the far side
+            hole = map_path(hole, lambda x, y: (x * 0.8, 9.6 + (y - 9.6) * 0.84), 0.8, 0.84)
         if self.skin in ("1f3fe", "1f3ff"):
             # hair-coloured beards sink into dark skin: start from the ramp's highlight at the moustache instead
             k = HAIR[self.hair]
@@ -722,7 +725,7 @@ class Actor:
             lift = 0.6 if self.hair == "dark" else 0.0   # the dark ramp's highlight alone reads as a grey beard
             hf = self.doc.linear(f"beard-{self.u}", x0, y0, x1, y1,
                                  [(0, mix(k["highlight"], k["mid"], lift)), (60, mix(k["highlight"], k["mid"], (1 + lift) / 2)), (100, k["mid"])])
-        self.parts["hair"].append(f'<path d="{self.h(outer + " " + hole)}" fill="{hf}" fill-rule="evenodd" />')
+        self.parts["hair"].append(f'<path d="{self.h(outer) + " " + self.h(hole, dx=self.beard_dx)}" fill="{hf}" fill-rule="evenodd" />')
 
     # ---- output
     def render(self):

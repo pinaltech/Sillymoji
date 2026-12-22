@@ -80,16 +80,18 @@ def _(g):
 
 @sym("1f431", "cat face: an orange round head with pointed ears with pink inners, a cream muzzle, a small pink nose, long whiskers and big glossy eyes")
 def _(g):
+    # ears and skull are one silhouette, the ear sides running straight into the cheeks and the brow
+    skull = Shape().fill(ell(64, 72, 48, 42))
     for s in (-1, 1):
-        ear_pt(g, 64 + s * 32, 42, 34, 36, s * 20, "orange", "pink")
-    head(g, "orange", rx=48)
+        skull.fill(rpoly([(64 + s * 47.86, 68.8), (64 + s * 43, 14), (64 + s * 8, 38), (64 + s * 10, 66)], [0.01, 6, 3, 3]))
+    P(g, skull, "orange", bbox=(16, 14, 112, 114), gloss=True, crown=0.7)
+    for s in (-1, 1):
+        P(g, rpoly([(64 + s * 40.5, 46), (64 + s * 38.5, 24), (64 + s * 20, 38)], [3, 4, 3]), "pink", sh=False, flat=True)
     P(g, ell(64, 88, 20, 14), "cream", sh=False, flat=False)
     eyes(g, 66, 18, 8)
     nose(g, 64, 82, 6, 4.4, "rose")
     I(g, "M 64 86 V 90 M 56 94 Q 64 100 64 90 Q 64 100 72 94", INKC, w=2.4)
     whiskers(g, 64, 88, 28, 7, 14)
-    for x in (46, 64, 82):
-        I(g, f"M {x} 34 V 44", "#C9164B", w=3, op=0.0)
 
 
 @sym("1f981", "lion: a ring of dark golden-brown mane around a sandy-gold face with round ears, a cream muzzle, a plum nose and glossy eyes")
@@ -100,12 +102,12 @@ def _(g):
         sh_.disc(64 + 40 * math.cos(a), 66 + 38 * math.sin(a), 20)
     P(g, sh_, "brown", bbox=(4, 6, 124, 126), gloss=True, crown=0.6)
     for s in (-1, 1):
-        ear_rd(g, 64 + s * 32, 30, 11, "gold", "orange")
+        ear_rd(g, 64 + s * 27, 41, 12.5, "gold", "orange")   # rooted behind the face, not loose in the mane
     head(g, "gold", cx=64, cy=68, rx=36, ry=36)
     muzzle(g, 64, 86, 20, 16, "cream")
     eyes(g, 64, 15, 6.4)
     nose(g, 64, 78, 8, 6)
-    I(g, "M 64 84 V 92 M 54 98 Q 64 106 74 98", INKC, w=3)
+    I(g, "M 64 84 V 90 M 54 91 Q 58.6 98 64 90 Q 69.4 98 74 91", INKC, w=2.8)
 
 
 @sym("1f42f", "tiger face: an orange round head with plum stripes on the forehead and cheeks, white cheeks and muzzle, round ears and glossy eyes")

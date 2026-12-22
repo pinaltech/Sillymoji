@@ -218,19 +218,21 @@ def _(g):
     # Draw dark burgundy mouth throat & pink tongue FIRST behind jaws so ZERO transparent gap cuts through!
     P(g, "M 19 36 L 54 36 L 54 58 L 19 54 Q 15 45 19 36 Z", "plum", sh=False, bbox=(14, 34, 54, 58), gloss=False)
     P(g, ell(32, 50, 12, 4.5), "rose", sh=False, bbox=(20, 45, 44, 55), gloss=False)
+    # the teeth go in before the jaws: each root is inside the gum line, so none floats
+    for k, ln in enumerate((7, 6.4, 7.4, 6.2, 6.8, 5.6)):
+        x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.05 + k * 0.145)
+        I(g, rpoly([(x - 2.7, y - 3), (x + 2.7, y - 3), (x + 0.2, y + ln)], 0.8), "#FFFFFF")
+    for x, y in ((18, 47.5), (25.5, 50.5), (33, 51.4)):
+        I(g, rpoly([(x - 2.2, y + 3), (x + 2.2, y + 3), (x, y - 4)], 0.7), "#FFFFFF")
     # Unified body + sweeping tail + neck + jaws
     trex_body = (
         Shape()
         .fill("M 74 50.7 C 84 60 108 70 119 95 C 120 98 117 97 114 95 C 100 90 88 89 72 91 Z")
         .fill("M 40 48 C 52 38 74 44 84 62 C 89 78 80 96 64 98 C 54 99 47 95 44 87 C 39 76 38 60 40 48 Z")
         .fill("M 8 26 C 8 14 26 8 43 10 C 57 12 62 23 59 36 C 58 42 56 46 52 48 C 40 48 25 44 13 39 C 9 37 8 32 8 26 Z")
-        .fill("M 16 46 C 26 50 40 54 54 52 C 53 62 34 65 21 58 C 14 54 9 48 11 45.5 C 12 44 14 45 16 46 Z")
+        .fill("M 16 46 C 26 51.4 40 53.4 51.5 47 L 56 47 C 54 62 34 65 21 58 C 14 54 9 48 11 45.5 C 12 44 14 45 16 46 Z")
     )
     P(g, trex_body, "green", sh=True, bbox=(8, 8, 120, 100), gloss=True, crown=0.68)
-    # Crisp triangular white teeth cleanly inside x=14..48 against dark burgundy throat
-    for x in range(14, 46, 7):
-        y_t = 37 + (x - 14) * 0.14
-        I(g, rpoly([(x, y_t), (x + 3.6, y_t + 0.5), (x + 1.8, y_t + 6.0)], 0.7), "#FFFFFF")
     # Smoothly blended foreground thigh/leg + rounded foot + warm-ivory claws
     fg_leg = (
         Shape()

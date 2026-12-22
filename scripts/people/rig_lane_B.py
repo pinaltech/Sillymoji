@@ -156,12 +156,17 @@ class Figure:
         self.items.append(("fn", fn, list(pts)))
 
     def place_head(self, cx, cy, tilt=0.0, look=0.0, mouth="smile", eyes="open", brows=None, s=None, hat=None, hide_hair=False,
-                   extra=None, hair=None, style=None, beard=None, shirt=None, top=0.0, second=False):
+                   extra=None, hair=None, style=None, beard=None, shirt=None, top=0.0, second=False, layer=None):
         self.items.append(("head", dict(cx=cx, cy=cy, tilt=tilt, look=look, mouth=mouth, eyes=eyes, brows=brows,
                                          s=s or self.head_s, hat=hat, hide_hair=hide_hair, extra=extra, hair=hair, style=style,
-                                         beard=beard, top=top, second=second), []))
+                                         beard=beard, top=top, second=second, layer=layer), []))
 
     # ------------------------------------------------------------ fitting
+    def place_bust_head(self, cx, cy, s=1.2, **kw):
+        """Head of a bust: returns a callable that adds everything but the back hair, which goes in now, behind the torso."""
+        self.place_head(cx, cy, s=s, layer="back", **kw)
+        return lambda: self.place_head(cx, cy, s=s, layer="front", **kw)
+
     def _all_parts(self):
         ps = []
         for kind, a, pts in self.items:
@@ -292,6 +297,8 @@ class Figure:
                     out.extend(a(doc, pl))
                 elif kind == "head":
                     out.append(self._head_xml(doc, pl, a))
+                    if a.get("layer") == "back":
+                        continue
                     hcx, hcy = pl(a["cx"], a["cy"])
                     hs = a["s"] * pl.sc
                     htilt = -a["tilt"] if pl.mirror else a["tilt"]
@@ -365,7 +372,9 @@ class Figure:
         # Boost dark-hair sheen when skin is medium-dark/dark (§15.2) without emitting a dummy torso rim
         is_dark = tn in ("fe", "ff")
         a.rim_light = False
-        a.add("face", face_xml(a, look, h["mouth"], h["eyes"], h["brows"]))
+        # goggle lenses are smaller than the eyes behind them: drawn eyes would show below the frame
+        eyes = "hidden" if getattr(h["hat"], "covers_eyes", False) else h["eyes"]
+        a.add("face", face_xml(a, look, h["mouth"], eyes, h["brows"]))
         if h.get("extra"):
             a.add("front", h["extra"](a, pl))
         if h["hat"]:
@@ -378,7 +387,7 @@ class Figure:
             a.parts["back"] = [a.path(self._hair_under_hat(style, look), a.hair_fill(reach=32), head=True)]
         elif not h["hide_hair"] and style in ("bob", "long"):
             hf = a.hair_fill(reach=36 if style == "long" else 32)
-            a.parts["back"] = [a.path(self._fullbody_back_hair(style, look), hf, head=True)]
+            a.parts["back"] = [a.path(C.HAIR_PATHS[f"back_{style}"] if h.get("layer") else self._fullbody_back_hair(style, look), hf, head=True)]
         # Spec 15.2: soft #A9B4FF rim light on dark-skin heads/hair, clipped to safe rect (5..123)
         if is_dark:
             import re as _re
@@ -400,7 +409,39 @@ class Figure:
                 a.parts["hair"].append(
                     f'<path d="{a.h("M -10.8 -17.2 C -6.2 -22.0 0.9 -23.4 7.5 -21.6")}" fill="none" stroke="{hk["sheen"]}" '
                     f'stroke-opacity="{f(op)}" stroke-width="{f(3.2 * a.s)}" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
+        if h.get("layer"):
+            for k in a.parts:
+                if (k == "back") != (h["layer"] == "back"):
+                    a.parts[k] = []
         return a.render()
+
+
+def open_mouth_xml(a, sh, kind):
+    """Open mouths at figure scale: 'grin' is a wide smile with an upper tooth band and a tongue, 'open' a smaller round one with
+    only the tongue, 'grit' two clenched rows of teeth."""
+    d = a.doc
+    hw, y, _, _ = a.g["smile"]
+    if kind == "grit":
+        w, t, b = hw * 1.12, y - 1.6, y + 5.0
+        c = (f"M {sh - w} {t + 2.2} C {sh - w} {t + 0.4} {sh - w + 1} {t} {sh - w + 2.4} {t} L {sh + w - 2.4} {t} C {sh + w - 1} {t} {sh + w} {t + 0.4} {sh + w} {t + 2.2} "
+             f"L {sh + w} {b - 2.2} C {sh + w} {b - 0.4} {sh + w - 1} {b} {sh + w - 2.4} {b} L {sh - w + 2.4} {b} C {sh - w + 1} {b} {sh - w} {b - 0.4} {sh - w} {b - 2.2} Z")
+        mid = (t + b) / 2
+        bars = f"M {sh - w} {mid} L {sh + w} {mid} " + " ".join(f"M {sh + x} {t} L {sh + x} {b}" for x in (-2.9, 0, 2.9))
+        clip = d.clip(f"clip-mouth-{a.u}", f'<path d="{a.h(c)}" />')
+        return (f'<path d="{a.h(c)}" fill="#FFFFFF" /><g clip-path="{clip}"><path d="{a.h(bars)}" fill="none" stroke="#A7B2DB" stroke-width="{f(0.7 * a.s)}" /></g>'
+                f'<path d="{a.h(c)}" fill="none" stroke="{C.PLUM}" stroke-width="{f(1.5 * a.s)}" />')
+    w, t, dep = (hw * 1.26, y - 2.2, 9.6) if kind == "grin" else (hw * 0.72, y - 1.2, 7.6)
+    top = f"C {sh - w * 0.4} {t + 0.9} {sh + w * 0.4} {t + 0.9}"
+    c = (f"M {sh - w + 0.9} {t} {top} {sh + w - 0.9} {t} C {sh + w + 0.3} {t - 0.1} {sh + w + 0.5} {t + 0.7} {sh + w + 0.3} {t + 1.6} "
+         f"C {sh + w - 0.4} {t + dep * 0.72} {sh + w * 0.52} {t + dep} {sh} {t + dep} C {sh - w * 0.52} {t + dep} {sh - w + 0.4} {t + dep * 0.72} {sh - w - 0.3} {t + 1.6} "
+         f"C {sh - w - 0.5} {t + 0.7} {sh - w - 0.3} {t - 0.1} {sh - w + 0.9} {t} Z")
+    clip = d.clip(f"clip-mouth-{a.u}", f'<path d="{a.h(c)}" />')
+    tg = d.linear("mouth-tongue", 0.5, 0, 0.5, 1, [(0, "#FF8DA8"), (100, "#F0446F")], user=False)
+    teeth = f"M {sh - w - 1} {t - 1} L {sh + w + 1} {t - 1} L {sh + w + 1} {t + 2.5} C {sh + w * 0.4} {t + 3.7} {sh - w * 0.4} {t + 3.7} {sh - w - 1} {t + 2.5} Z"
+    return (f'<path d="{a.h(c)}" fill="{C.INK["plumTop"]}" /><g clip-path="{clip}">' + a.ell(sh, t + dep + 0.3, w * 0.6, dep * 0.42, tg, head=True)
+            + (f'<path d="{a.h(teeth)}" fill="#FFFFFF" />' if kind == "grin" else "")
+            # the lip line goes over teeth and tongue, so both sit inside the mouth (rubric R10, spec 14.2)
+            + f'<path d="{a.h(c)}" fill="none" stroke="{C.PLUM}" stroke-width="{f(2.3 * a.s)}" stroke-linejoin="round" /></g>')
 
 
 def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
@@ -446,12 +487,8 @@ def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
         dd = f"M {-hw * 0.8 + sh} {y + 1.6} Q {sh + hw * 0.1} {y + dep} {hw * 1.0 + sh} {y - 0.8}"
     elif m == "pout":
         dd = f"M {-hw * 0.55 + sh} {y + 3.0} Q {sh} {y - 0.8} {hw * 0.55 + sh} {y + 3.0}"
-    elif m in ("open", "grin"):
-        wd = hw * (0.55 if m == "open" else 1.0)
-        dn = dep * (2.0 if m == "open" else 1.5)
-        cav = (f"M {-wd + sh} {y - 0.4} Q {sh} {y + dep * 0.4} {wd + sh} {y - 0.4} Q {wd * 0.7 + sh} {y + dn + 1.6} {sh} {y + dn + 1.7} "
-               f"Q {-wd * 0.7 + sh} {y + dn + 1.6} {-wd + sh} {y - 0.4} Z")
-        out.append(f'<path d="{a.h(cav)}" fill="{C.INK["plumTop"]}" />')
+    elif m in ("open", "grin", "grit"):
+        out.append(open_mouth_xml(a, sh, m))
         return "".join(out)
     else:
         dd = f"M {-hw + sh} {y} Q {sh} {y + dep} {hw + sh} {y}"

@@ -278,14 +278,19 @@ def _(g):
     glow(g, 64, 62, 56, "#FFE03D", 0.12)
 
 
-@sym("1f6ce", "bellhop bell: a polished gold dome bell with a round knob on top, a gold plate base and a tiny call button")
+@sym("1f6ce", "bellhop bell: a reception desk bell: a polished gold dome with a push button on top, standing on a dark round base with a wide steel foot, two ring marks beside it")
 def _(g):
-    P(g, rr(58, 22, 12, 22, 3), "gold", sh=False)
-    P(g, circ(64, 20, 8), "gold", sh=True)
-    P(g, rr(20, 98, 88, 17, 6), "wood", sh=True)
-    P(g, "M 18 94 C 18 52 38 38 64 38 C 90 38 110 52 110 94 Z", "gold", bbox=(18, 38, 110, 94), gloss=True, crown=0.7)
-    P(g, rr(8, 90, 112, 14, 7), "gold", sh=True)
-    HL(g, "M 34 80 C 34 62 42 52 54 48", 5, 0.7)
+    # foot and base, each a short cylinder seen from slightly above, wider than the dome so it reads as a desk bell
+    P(g, "M 8 100 C 8 92 32 88 64 88 C 96 88 120 92 120 100 L 120 106 C 120 114 96 120 64 120 C 32 120 8 114 8 106 Z", "slate", bbox=(8, 88, 120, 120), gloss=False, crown=0.6)
+    P(g, ell(64, 100, 56, 12), "slate", sh=False, bbox=(8, 88, 120, 112), gloss=False, crown=0.9)
+    P(g, "M 20 92 C 20 86 40 82 64 82 C 88 82 108 86 108 92 L 108 97 C 108 103 88 107 64 107 C 40 107 20 103 20 97 Z", "steel", bbox=(20, 82, 108, 107), gloss=False, crown=0.7)
+    P(g, rr(58, 26, 12, 16, 3), "steel", sh=False)
+    P(g, rr(50, 17, 28, 11, 5.5), "gold", bbox=(50, 17, 78, 28), gloss=True)
+    dome = "M 22 90 C 20 56 38 37 64 37 C 90 37 108 56 106 90 C 106 95 88 99 64 99 C 40 99 22 95 22 90 Z"
+    P(g, dome, "gold", bbox=(22, 37, 106, 99), gloss=False, crown=0.9)
+    I(g, "M 23 87 C 32 93 48 95 64 95 C 80 95 96 93 105 87", "#A64E29", w=2.4, op=0.55, clip=dome)
+    HL(g, "M 33 78 C 34 62 41 52 53 47", 6, 0.85)
+    I(g, "M 16 50 C 18 42 22 35 28 30 M 112 50 C 110 42 106 35 100 30", "#FF9F1C", w=4.4)
 
 
 @sym("1f9f3", "luggage: a brown suitcase with gold corner caps and latches, two wooden-tan straps, a dark carry handle and small wheels")

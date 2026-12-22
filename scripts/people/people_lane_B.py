@@ -56,134 +56,155 @@ def pose_stand(F, arms=((-6, -3), (6, 3)), mouth="smile", brows=None, tilt=0.0, 
         F.seg("skin", hand_part(p[2]))
 
 
+# Gestures are busts (spec 15.4): the figure is cropped at the waist, so the face and hands that carry the meaning are large.
+BUST_NECK, BUST_BASE = 67.0, 118.0
+
+
+def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8.0):
+    """Shoulders to waist with a flat, round-cornered base (same contour as core.Actor.torso_d), sampled densely for blob()."""
+    pts = []
+
+    def bez(*p, n=9):
+        for k in range(n):
+            t = k / n
+            u = 1 - t
+            pts.append(tuple(u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * d for a, b, c, d in zip(*p)))
+    k = r * 0.45
+    bez((cx - hw, top + drop), (cx - hw, top + drop * 0.6), (cx - hw * 0.62, top), (cx, top))
+    bez((cx, top), (cx + hw * 0.62, top), (cx + hw, top + drop * 0.6), (cx + hw, top + drop))
+    bez((cx + hw, top + drop), (cx + hw, top + drop + 6), (cx + hw, bottom - r - 6), (cx + hw, bottom - r), n=4)
+    bez((cx + hw, bottom - r), (cx + hw, bottom - k), (cx + hw - k, bottom), (cx + hw - r, bottom), n=5)
+    bez((cx + hw - r, bottom), (cx + hw - r - 12, bottom), (cx - hw + r + 12, bottom), (cx - hw + r, bottom), n=8)
+    bez((cx - hw + r, bottom), (cx - hw + k, bottom), (cx - hw, bottom - k), (cx - hw, bottom - r), n=5)
+    bez((cx - hw, bottom - r), (cx - hw, bottom - r - 6), (cx - hw, top + drop + 6), (cx - hw, top + drop), n=4)
+    return blob(pts)
+
+
+def bust(F, cy=42.0, hw=30.0, s=1.2, cx=64.0, **head):
+    """Back hair, torso and neck; returns the callable that adds the head, so a pose can put arms behind or in front of it."""
+    hw *= {"man": 1.0, "woman": 0.9, "person": 0.95}[F.gender]
+    add_head = F.place_bust_head(cx, cy, s=s, **head)
+    F.seg("shirt", bust_torso(hw, top=cy + 25))
+    F.seg("skin", ell(cx, cy + 25.5, 8.2, 5.6))
+    return add_head
+
+
+def bust_hand(x, y, rot, mirror=False, sc=0.27, spread=2.0, back=False, thumb=True):
+    """A real hand (hands.open_hand) at bust scale. (x, y) is the wrist and the fingers point along rot (0 = up)."""
+    import hands as H
+    parts, _ = H.open_hand(spread=spread, thumb=thumb) if spread > 3 else H.open_hand(tips=(46, 53, 49, 40), angs=[-1, 0, 1, 2], together=1.0,
+                                                                                     splay_thumb=-6, palm_wide=32.0, xoff=(2.4, 0.8, -0.8, -2.4), thumb=thumb)
+    off = Place(0, 0, rot, mirror, sc)(2, 50)
+    pl = Place(x - off[0], y - off[1], rot, mirror, sc)
+    out = [xf_part(p, pl) for p in H.Group(parts).parts]
+    for p in out:
+        p.hand = True
+    return out
+
+
+def sleeve(F, *pts, r=(9.4, 8.6, 7.2)):
+    """Shoulder, elbow, wrist: the arm of a bust, its shoulder melted into the torso (spec 15.7)."""
+    n = 16   # at bust scale a bent elbow shows facets with fewer steps
+    c = chain(smooth([(x, y, q) for (x, y), q in zip(pts, r)], n), cast=True)
+    n = round(n * 0.7)
+    root = chain(c.pts[:n + 1], cast=False, sheen=False)
+    root.melted_root = True
+    F.seg("shirt", chain(c.pts[n:], cast=True), root)
+
+
 def pose_frown(F):
-    pose_stand(F, mouth="frown", brows="worried", arms=((-4, -2), (4, 2)), tilt=-4)
+    bust(F, mouth="frown", brows="worried", tilt=-5)()
 
 
 def pose_pout(F):
-    pose_stand(F, mouth="pout", brows="angry", arms=((-14, -4), (14, 4)))
+    bust(F, mouth="pout", brows="angry")()
 
 
 def pose_no(F):
-    """1f645: forearms crossed in a big X in front of the chest (elbows low and wide, hands up at the opposite
-    shoulders) so the refusal reads at 24px."""
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="flat")
-    sl, sr = shoulders(NECK, 11, 6)
-    a1 = chain([(sl[0], sl[1], 5.8), (40, 74, 5.4), (82, 47, 5.0)], cast=True, sheen=True)
-    a2 = chain([(sr[0], sr[1], 5.8), (88, 74, 5.4), (46, 47, 5.0)], cast=True, sheen=True)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part((83.5, 46), 5.2))
-    F.seg("shirt", a2)
-    F.seg("skin", hand_part((44.5, 46), 5.2))
+    """1f645: the forearms cross in a big X in front of the chest, open hands up beside the face."""
+    head = bust(F, cy=40, mouth="flat")
+    head()
+    # both upper arms first: each shoulder is behind the other arm's forearm
+    arms = [(k, smooth([(64 - k * 24, 88, 9.6), (64 - k * 31, 109, 9.0), (64 + k * 31, 72, 7.4)], 16)) for k in (1, -1)]
+    for k, p in arms:
+        upper = chain(p[:14], cast=False, sheen=False)
+        upper.melted_root = True
+        F.seg("shirt", upper)
+    for k, p in arms:
+        F.seg("skin", *bust_hand(64 + k * 33, 69, k * 34, k < 0, 0.27))
+        F.seg("shirt", chain(p[13:], cast=True))
 
 
 def pose_ok(F):
-    """1f646: arms arch wide and clearly OVER the top of the head so the hands meet cleanly above the hair crown."""
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1] + 5.0, mouth="smile")
-    sl, sr = shoulders(NECK, 11, 5.5)
-    # wrists stop short of the centre so the two hands (which grow out of the sleeves, spec 15.7) meet visibly overhead
-    a1 = chain([(sl[0], sl[1], 5.6)] + smooth([(34.5, 45, 5.2), (34, 31, 5.0), (39.5, 18.5, 4.8), (53.5, 10.5, 4.6)]), cast=True, sheen=True)
-    a2 = chain([(sr[0], sr[1], 5.6)] + smooth([(93.5, 45, 5.2), (94, 31, 5.0), (88.5, 18.5, 4.8), (74.5, 10.5, 4.6)]), cast=True, sheen=True)
-    F.seg("shirt", a1, a2)
-    F.seg("skin", hand_part((53.5, 10.5), 4.3), hand_part((74.5, 10.5), 4.3))
+    """1f646: the arms make a big O and the fingertips meet above the hair."""
+    head = bust(F, cy=54, s=1.05, hw=27, mouth="smile")
+    for k in (-1, 1):
+        x = lambda v: 64 + k * (v - 64)
+        F.seg("skin", *bust_hand(x(88), 17.5, -k * 74, k > 0, 0.25, thumb=False))
+        c = chain(smooth([(x(82), 92, 8.8), (x(101), 77, 8.6), (x(109), 52, 8.0), (x(103), 30, 7.2), (x(89), 18, 6.4)], 16), cast=True)
+        root = chain(c.pts[:17], cast=False, sheen=False)
+        root.melted_root = True
+        arm = chain(c.pts[16:], cast=True)
+        arm.lit_side = -1   # the right forearm ends pointing at the light, where the lit side would flip
+        F.seg("shirt", arm, root)
+    head()
 
 
 def pose_tip(F):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="smile", tilt=4)
-    sl, sr = shoulders(NECK)
-    a1 = chain([(sl[0], sl[1], 5.8), (42, 68, 5.3), (53, 77, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part((53, 77)))
-    # Tipping hand drawn BEFORE melted sleeve so hand emerges seamlessly from under the cuff & shoulder melts into torso (§15.7)
-    F.seg("skin", chain([(102, 50.5, 4.5), (114, 46, 4.8)], cast=True, sheen=False))
-    a2 = chain([(sr[0], sr[1], 5.8), (92, 64, 5.3), (103, 50, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", *melt_limb(a2))
+    """1f481: one hand held out flat, palm up, beside the shoulder."""
+    bust(F, cx=56, mouth="smile", tilt=5)()
+    F.seg("skin", *bust_hand(99, 76, 58, True, 0.29))
+    sleeve(F, (76, 92), (88, 109), (98, 79), r=(9.6, 8.8, 7.2))
 
 
 def pose_raise(F):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="smile")
-    sl, sr = shoulders(NECK)
-    a1, p1 = arm_chain(sl, -6, -2)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part(p1[2]))
-    a2 = chain([(sr[0], sr[1], 5.8), (84, 36, 5.3), (82, 12, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", a2)
-    F.seg("skin", hand_part((82, 10), 5.4))
+    """1f64b: one arm straight up, open hand above the head."""
+    head = bust(F, cx=54, cy=50, s=1.12, mouth="grin")
+    F.seg("skin", *bust_hand(97, 38, 8, False, 0.31, spread=7))
+    sleeve(F, (72, 92), (92, 82), (96, 41), r=(9.6, 9.2, 7.4))
+    head()
 
 
 def pose_deaf(F):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="smile", tilt=-3)
-    sl, sr = shoulders(NECK)
-    a1, p1 = arm_chain(sl, -6, -2)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part(p1[2]))
-    a2 = chain([(sr[0], sr[1], 5.8), (94, 63, 5.3), (89, 43, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", a2)
-    F.seg("skin",
-          chain([(87.5, 40, 3.2), (82.0, 32.0, 2.8)], cast=False, sheen=False),
-          hand_part((89, 42.5), 5.1))
+    """1f9cf: the index finger points at the ear, the other fingers curled."""
+    bust(F, cx=58, mouth="smile", tilt=-4)()
+    fist = [chain([(92, 47, 4.0), (82.5, 43.5, 3.6)], cast=True), blob([(89, 42), (97, 41), (103, 47), (103, 57), (98, 63), (91, 61), (87, 52)], cast=True)]
+    fist += [chain([(97, y, 3.5), (90, y + 0.6, 3.3)], cast=True) for y in (60.5, 56, 51.5)]
+    F.seg("skin", *fist)
+    sleeve(F, (78, 92), (103, 104), (99, 65), r=(9.6, 9.0, 7.0))
 
 
 def pose_bow(F):
-    hip = (70, 80)
-    neck = (50, 60)
-    head = (36, 63)
-    la, lp = leg_chain((hip[0] + 1, hip[1] + 3), 2, 0)
-    F.seg("pants", ell(hip[0], hip[1] + 2, 11, 9, 0, cast=True), la)
-    F.seg("shoe", shoe(lp[2], -1))
-    F.seg("skin", chain([(neck[0] - 2, neck[1] + 4, 6.6), (head[0] + 8, head[1] + 4, 5.2)], sheen=False))
-    F.seg("shirt", as_body(chain([(neck[0] + 1, neck[1] + 3, 14.5), (60, 70, 13.5), (hip[0], hip[1], 12.6)], cast=True, sheen=False)))
-    F.place_head(head[0] + 5, head[1] + 3, tilt=-48, look=-1.0, mouth="smile", eyes="closed")   # back of the head on the shoulders
-    ar, p = arm_chain((54, 66), -22, -6)
-    F.seg("shirt", ar)
-    F.seg("skin", hand_part(p[2]))
+    """1f647: bowing deeply toward the viewer, the crown of the head forward and both hands flat on the floor, turned in toward it.
+    The back rounds off behind the head and arms, so no cut edge of the body shows between them."""
+    F.seg("shirt", blob([(42, 96), (29, 92), (23, 82), (29, 68), (45, 60), (64, 57), (83, 60), (99, 68), (105, 82), (99, 92), (86, 96), (64, 98)]))
+    for k in (-1, 1):
+        x = lambda v: 64 + k * (v - 64)
+        F.seg("skin", *bust_hand(x(97), 98, k * 208, k > 0, 0.29))
+        sleeve(F, (x(85), 71), (x(105), 80), (x(98), 97), r=(10.0, 9.6, 8.0))
+    F.place_head(64, 80, s=1.2, mouth="flat", eyes="down", extra=bowed_crown, layer="front")
+
+
+def bowed_crown(a, pl):
+    """The hair of a head bent forward: it covers the upper half of the face."""
+    d = a.h("M -18.4 5 C -21 -14 -13 -29 0 -29 C 13 -29 21 -14 18.4 5 C 16 0 13 -3.5 9 -4.5 C 3 -6 -3 -6 -9 -4.5 C -13 -3.5 -16 0 -18.4 5 Z")
+    return f'<path d="{d}" fill="{a.hair_fill(34)}" />' + a._sheen("M -10 -20 C -5 -25 3 -26 9 -23", 3.0)
 
 
 def pose_facepalm(F):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1], mouth="frown", tilt=7, eyes="hidden")
-    sl, sr = shoulders(NECK)
-    a1, p1 = arm_chain(sl, -6, -2)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part(p1[2]))
-    # the hand grows out of the sleeve (drawn first so the cuff covers the wrist, spec 15.7): a palm on the brow and four
-    # fingers held together running up-left over the forehead, thumb along the temple; slightly higher so the frown and
-    # chin read cleanly, with a crisp contact shadow separating hand from face.
-    w, d = (73.5, 31.0), (-0.78, -0.62)
-    n = (-d[1], d[0])
-    P = lambda t, o=0.0: (w[0] + d[0] * t + n[0] * o, w[1] + d[1] * t + n[1] * o)
-    fingers = [chain([(*P(8.5, o), 2.7), (*P(8.5 + L, o * 1.08), 2.5)], cast=True, sheen=False)
-               for o, L in ((-4.1, 8.2), (-1.4, 9.6), (1.4, 9.2), (4.1, 6.8))]
-    palm = blob([P(-1, 4.2), P(5, 6.0), P(10.0, 5.8), P(12.0, 0), P(10.0, -5.8), P(5, -6.0), P(-1, -4.2)], cast=True)
-    thumb = chain([(*P(3.5, -4.8), 3.1), (*P(7.5, -8.8), 2.8), (*P(11.2, -10.4), 2.5)], cast=True, sheen=False)
-    F.seg("skin", *fingers, palm, thumb)
-    a2 = chain([(sr[0], sr[1], 5.8), (91, 52, 5.2), (w[0], w[1], 4.8)], cast=True, sheen=True)
-    F.seg("shirt", *melt_limb(a2))
+    """1f926: palm on the brow, fingers across the forehead, the eyes behind the hand."""
+    bust(F, cx=58, mouth="frown", tilt=6, eyes="hidden")()
+    F.seg("skin", *bust_hand(83, 44, -66, False, 0.33, spread=5, thumb=False))
+    sleeve(F, (78, 92), (102, 94), (85, 47), r=(9.6, 9.0, 7.4))
 
 
 def pose_shrug(F):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0], HEAD[1] + 1.5, mouth="smirk", tilt=7, eyes="open", brows="raised")
-    sl, sr = shoulders(NECK, 11.5, 5.5)
-    # Upturned open palms drawn BEFORE melted sleeves so cuffs cover wrists and shoulders melt cleanly into torso (§15.7)
-    F.seg("skin",
-          chain([(25, 52, 4.4), (17.5, 47.5, 4.8)], cast=True, sheen=False),
-          chain([(103, 52, 4.4), (110.5, 47.5, 4.8)], cast=True, sheen=False))
-    a1 = chain([(sl[0], sl[1], 5.8), (36, 67, 5.3), (25, 52, 4.9)], cast=True, sheen=True)
-    a2 = chain([(sr[0], sr[1], 5.8), (92, 67, 5.3), (103, 52, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", *melt_limb(a1), *melt_limb(a2))
+    """1f937: raised shoulders, both palms turned up at the sides."""
+    bust(F, cy=43, hw=27, s=1.12, mouth="smirk", tilt=6, brows="raised")()
+    for k in (-1, 1):
+        x = lambda v: 64 + k * (v - 64)
+        F.seg("skin", *bust_hand(x(101.5), 77, k * 48, k > 0, 0.27))
+        sleeve(F, (x(80), 90), (x(93), 107), (x(101), 80), r=(9.2, 8.4, 6.8))
 
 
 GESTURES = {
@@ -381,9 +402,9 @@ def pose_dance_man(F):
     F.seg("shirt", torso_chain((hip[0] - 1, hip[1]), neck, (14, 13.2, 12.6)))
     F.place_head(head[0], head[1], tilt=-6, mouth="grin")
     ar1 = chain([(neck[0] + 11, neck[1] + 6, 5.8), (84, 34, 5.3), (96, 14, 4.9)], cast=True, sheen=True)
-    ar2 = chain([(neck[0] - 11, neck[1] + 6, 5.8), (40, 70, 5.3), (53, 80, 4.9)], cast=True, sheen=True)
+    ar2 = chain([(neck[0] - 11, neck[1] + 6, 5.8), (33, 66, 5.3), (45.5, 76, 4.9)], cast=True, sheen=True)
     F.seg("shirt", ar1, ar2)
-    F.seg("skin", hand_part((97, 12), 5.0), hand_part((54, 80), 4.8))
+    F.seg("skin", hand_part((97, 12), 5.0), hand_part((46.5, 76), 4.8))
 
 
 def fedora(a, pl):
@@ -451,34 +472,34 @@ def bust_blob(cx, top, bottom, hw):
     return blob([(cx - hw, bottom), (cx - hw, top + 18), (cx - hw * 0.72, top + 5), (cx, top), (cx + hw * 0.72, top + 5), (cx + hw, top + 18), (cx + hw, bottom)], cast=True, tension=0.9)
 
 
+def limb(*pts, r=(5.4, 5.0, 4.6)):
+    return chain([(x, y, q) for (x, y), q in zip(pts, r)], cast=True, sheen=True)
+
+
 def pose_bunny(F):
-    """People with bunny ears (1f46f and the 1f430 pairs): two slim full-body figures (the standard standing figure, not
-    busts) side by side, heads tilted toward each other, inner hands clasped between them and outer hands on the hip."""
+    """People with bunny ears (1f46f and the 1f430 pairs): two slim full-body dancers in mirrored poses: weight on the inner leg,
+    the outer leg kicked out, the outer arm thrown up and the inner hands joined between them."""
     F.mat("pants2", ramp_pal("brown" if F.gender == "man" else "slate"))
-    for i, cx in enumerate((42, 86)):
-        sg = -1 if i == 0 else 1          # outer side
+    joined = []
+    for i, cx in enumerate((43, 85)):
+        o = -1 if i == 0 else 1          # outer side
         sk, sf, pf = ("skin", "shirt", "pants") if i == 0 else ("skin2", "shirt2", "pants2")
-        hip, neck, head = (cx, 80), (cx, 52), (cx + (-1.5 if i == 0 else 1.5), 31)
-        la, lp = leg_chain((hip[0] - 5.5, hip[1] + 3), -3, -1, r=(7.2, 6.4, 5.6))
-        ra, rp = leg_chain((hip[0] + 5.5, hip[1] + 3), 3, 1, r=(7.2, 6.4, 5.6))
-        F.seg(pf, chain([(hip[0] - 5.5, hip[1] + 3, 8.0), (hip[0] + 5.5, hip[1] + 3, 8.0)], cast=True, sheen=False), la, ra)
-        F.seg("shoe", shoe(lp[2], 0), shoe(rp[2], 0))
+        X = lambda v: cx + o * v
+        hip, neck, head = (X(3), 80), (X(-0.5), 53), (X(-1.5), 32)
+        F.seg(pf, limb((X(-1), 84), (X(-3), 100), (X(1), 115), r=(7.4, 6.4, 5.4)))
+        F.seg("shoe", shoe((X(1), 115), o, ln=5))
+        F.seg(pf, chain([(X(-1.5), 83, 7.6), (X(7), 83, 7.6)], cast=True, sheen=False), limb((X(7), 84), (X(18), 93), (X(23), 107), r=(7.4, 6.4, 5.2)))
+        F.seg("shoe", chain([(X(23.5), 109, 4.9), (X(31), 105.5, 4.2)], cast=True, sheen=False))
         F.seg(sk, neck_part(neck, head))
-        F.seg(sf, torso_chain(hip, neck, (12.6, 11.6, 11.0)))
-        sh_out = (neck[0] + sg * 10, neck[1] + 5.5)
-        sh_in = (neck[0] - sg * 10, neck[1] + 5.5)
-        # outer arm: hand on the hip (elbow out)
-        ao = chain([(sh_out[0], sh_out[1], 5.4), (cx + sg * 19, 70, 4.9), (cx + sg * 11, 80, 4.6)], cast=True, sheen=True)
-        F.seg(sf, ao)
-        F.seg(sk, hand_part((cx + sg * 10.5, 80.5), 4.4))
-        F.place_head(head[0], head[1], s=0.8, mouth="smile", hat=bunny_ears, top=36,
-                     hair=("dark" if i == 0 else "chestnut"),
-                     style=(F.style if F.gender != "person" else ("bob" if i == 0 else "short")), tilt=(-6 if i == 0 else 6), second=(i == 1))
-    # inner arms meet between them: each person's own sleeve and own skin tone, hands clasped
-    F.seg("shirt", chain([(52, 57.5, 5.4), (58, 72, 4.9), (62.5, 82, 4.6)], cast=True, sheen=True))
-    F.seg("skin", hand_part((63, 83), 4.4))
-    F.seg("shirt2", chain([(76, 57.5, 5.4), (70, 72, 4.9), (65.5, 82, 4.6)], cast=True, sheen=True))
-    F.seg("skin2", hand_part((65.5, 82), 4.4))
+        F.seg(sf, torso_chain(hip, neck, (12.6, 11.4, 11.0)))
+        F.seg(sf, limb((X(9.5), 58.5), (X(22), 57), (X(24.5), 40)))
+        F.seg(sk, hand_part((X(24.7), 38.5), 4.5))
+        F.place_head(head[0], head[1], s=0.8, mouth="grin", hat=bunny_ears, top=36, hair=("dark" if i == 0 else "chestnut"),
+                     style=(F.style if F.gender != "person" else ("bob" if i == 0 else "short")), tilt=o * 9, second=(i == 1))
+        joined.append((sf, sk, limb((X(-10.5), 58.5), (X(-15), 73), (64 + o * 2.6, 66)), (64 + o * 1.6, 65)))
+    for sf, sk, arm, h in joined:
+        F.seg(sf, arm)
+        F.seg(sk, hand_part(h, 4.3))
 
 
 def pose_hold_hands(F, genders=("person", "person")):
@@ -541,93 +562,94 @@ def pose_ballet(F):
     F.place_head(head[0], head[1], look=-1.0, tilt=-6, style="bun", hair="dark", top=11)
 
 
+TOWEL = [(0, "#FFFFFF"), (42, "#EEF1FB"), (78, "#C5CCE6"), (100, "#A7B2DB")]
+TOWEL_ROSE = [(0, "#FFF1F6"), (42, "#FFC4DC"), (78, "#F08DB8"), (100, "#CF6399")]
+
+
+def towel_wrap(a, pl):
+    """Towel wound round the head, twisted into a knot over the brow."""
+    d = a.h("M -19.5 -3 C -22 -14 -19 -26 -9 -31 C -3 -34 7 -34 12 -30 C 21 -25 22 -13 19.5 -3 C 12 -9.5 -12 -9.5 -19.5 -3 Z")
+    c = a.hp(0, -18)
+    R = 21 * a.s
+    rose = a.gender == "woman"
+    st = dict(stops=TOWEL_ROSE if rose else TOWEL, bounce_c="#E87DFF" if rose else "#9CA8FF", shadow_c="#6E7CB2", shadow=False)
+    o = solid(a.doc, "wrap", d, (c[0] - R, c[1] - R, c[0] + R, c[1] + R), None, **st)
+    fold = lambda q: f'<path d="{a.h(q)}" fill="none" stroke="{"#C65A92" if rose else "#8E9DCE"}" stroke-opacity="0.6" stroke-width="{f(1.7 * a.s)}" stroke-linecap="round" />'
+    o += [fold("M -17.5 -11 C -10 -19 -5 -24 1 -26"), fold("M -13 -23 C -8 -27 -4 -28.5 0 -29"), fold("M 17.5 -11 C 13 -18 9 -22 5 -25"), fold("M 15.5 -21 C 12 -25 9 -27 6 -28")]
+    k = a.h("M -4.5 -27 C -5 -33.5 1 -37.5 6 -35.5 C 11.5 -33.5 11 -26.5 6.5 -23.5 C 2 -21 -4 -22 -4.5 -27 Z")
+    kc = a.hp(3, -29)
+    o += solid(a.doc, "wrapknot", k, (kc[0] - 8 * a.s, kc[1] - 8 * a.s, kc[0] + 8 * a.s, kc[1] + 8 * a.s), None, **st)
+    return "".join(o)
+
+
+
+def steam_cloud(tag, circles, op=1):
+    """Low bank of steam: one soft pearl body with a periwinkle lower edge, so it holds on white and on dark."""
+    def fn(doc, pl):
+        cs = [(pl(x, y), pl.r(r)) for x, y, r in circles]
+        y0, y1 = min(c[1] - r for c, r in cs), max(c[1] + r for c, r in cs)
+        g = doc.lin(f"steam-{tag}", f'gradientUnits="userSpaceOnUse" x1="0" y1="{f(y0)}" x2="0" y2="{f(y1)}"', [(0, "#FFFFFF"), (45, "#EDF0FC"), (100, "#B4C0EA")])
+        return [f'<g opacity="{op}" fill="{g}">' + "".join(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(r)}" />' for c, r in cs) + "</g>"]
+    return fn
+
+
 def pose_steam(F):
-    cx = 64
-    F.prop(prop_capsule("bench", (20, 98), (108, 98), 5.0, "brown"), [(20, 98), (108, 98)])
-    # Bare legs and bare skin feet resting below the wooden sauna bench (no dark shoes!)
-    F.seg("skin",
-          chain([(cx - 13, 98, 6.6), (cx - 14, 113, 5.6)], cast=True),
-          chain([(cx + 13, 98, 6.6), (cx + 14, 113, 5.6)], cast=True),
-          chain([(cx - 14, 116, 4.6), (cx - 21, 117, 3.7)], cast=False, sheen=False),
-          chain([(cx + 14, 116, 4.6), (cx + 21, 117, 3.7)], cast=False, sheen=False))
-    # Bare neck + unified bare shoulders & upper arms (drawn in one skin run behind towel so zero pasted-on shoulder caps, §15.7)
-    F.seg("skin",
-          chain([(cx, 60, 6.4), (cx, 67, 6.8)], sheen=False),
-          chain([(cx - 17, 70, 5.6), (cx - 27, 84, 5.1), (cx - 22, 96, 4.6)], cast=False, sheen=False),
-          chain([(cx + 17, 70, 5.6), (cx + 27, 84, 5.1), (cx + 22, 96, 4.6)], cast=False, sheen=False),
-          bust_blob(cx, 64, 98, 21))
-    # Sauna towel wrapped directly across the chest (woman/person) or waist (man), with crisp periwinkle-white shading
-    towel_pal = custom_pal([(0, "#FAF9FF"), (35, "#E4E9F8"), (75, "#BAC5E6"), (100, "#8E9DCE")], "#9CA8FF", "#6E7CB2")
-    F.mat("towel", towel_pal)
-    ty = 82 if F.gender == "man" else 74
-    towel_blob = blob([(cx - 21, ty + 1), (cx, ty - 1), (cx + 21, ty + 1), (cx + 23, 94), (cx + 18, 102),
-                       (cx, 103), (cx - 18, 102), (cx - 23, 94)], cast=True, tension=0.65)
-    F.seg("towel", towel_blob)
-    # Soft towel fold edge line across top of wrap so it reads as wrapped terry cloth on light & dark UI
-    F.prop(prop_line("tfold", [(cx - 19, ty + 2.5), (cx, ty + 1.0), (cx + 19, ty + 2.5)], 2.2, "#8E9DCE", 0.55, smooth=True, shadow=False), [])
-    # Hands resting gently on the wooden bench at the sides of the towel
-    F.seg("skin",
-          chain([(cx - 26, 86, 4.8), (cx - 22, 96, 4.5)], cast=False, sheen=False),
-          chain([(cx + 26, 86, 4.8), (cx + 22, 96, 4.5)], cast=False, sheen=False))
-    F.place_head(cx, 47, s=0.8, mouth="smile", eyes="closed", tilt=2)   # head sits on the shoulders (was floating on a long neck)
-    steam = [[(24, 66), (29, 54), (22, 42), (28, 30)], [(104, 66), (99, 54), (106, 42), (100, 30)], [(14, 90), (18, 80), (12, 70)]]
-    for i, ln in enumerate(steam):
-        F.prop(prop_line(f"st{i}", ln, 4.0, "#9CA8FF", 0.7, smooth=True, shadow=False), ln)
+    """1f9d6: waist-up in a sauna: bare shoulders, a white towel round the body (or the neck) and one round wet hair, eyes closed, and
+    steam rolling in front and curling up at the sides."""
+    for i, ln in enumerate(([(17, 74), (23, 62), (14, 50), (20, 36), (15, 26)], [(111, 74), (105, 62), (114, 50), (108, 36), (113, 26)])):
+        F.prop(prop_line(f"st{i}", ln, 5.0, "#A9B6F5", 0.85, smooth=True), ln)
+    man = F.gender == "man"
+    head = F.place_bust_head(64, 46, s=1.14, mouth="smile", eyes="closed", hat=None if man else towel_wrap, hide_hair=not man, top=0 if man else 11)
+    F.seg("skin", bust_torso(27 if man else 28, top=69, bottom=111), ell(64, 70, 11 if man else 8, 6.5 if man else 6))
+    rose = F.gender == "woman"
+    F.mat("towel", custom_pal(TOWEL_ROSE if rose else TOWEL, "#E87DFF" if rose else "#9CA8FF", "#6E7CB2"))
+    crease = "#C65A92" if rose else "#8E9DCE"
+    if man:
+        F.seg("towel", chain(smooth([(51, 68, 5.0), (43, 78, 6.4), (43, 96, 6.8), (44, 112, 6.8)]), cast=True), chain(smooth([(77, 68, 5.0), (85, 78, 6.4), (85, 96, 6.8), (84, 112, 6.8)]), cast=True))
+    else:
+        F.seg("towel", blob([(35, 90), (50, 93), (64, 93.5), (78, 93), (93, 90), (94, 101), (91, 110), (64, 112), (37, 110), (34, 101)], cast=True, tension=0.8))
+        fold = [(37, 95), (50, 97.6), (64, 98), (78, 97.6), (91, 95)]
+        F.prop(prop_line("tfold", fold, 1.8, crease, 0.6, smooth=True), [])
+        F.prop(prop_line("ttuck", [(76, 98), (72.5, 104), (72.5, 109)], 1.8, crease, 0.6, smooth=True), [])
+    head()
+    bank = [(18, 108, 9), (30, 104, 10), (43, 110, 9), (57, 112, 7.5), (71, 111, 8), (84, 107, 10), (98, 104, 10), (110, 109, 8.5), (24, 113, 7.5), (104, 113, 7.5), (64, 114, 6), (92, 113, 7), (36, 114, 6.5), (50, 114.5, 6), (78, 114, 6.5)]
+    F.prop(steam_cloud("bank", bank), [(10, 118), (118, 118)])
 
 
 def pose_climb(F):
+    """1f9d7: spread against the rock face, which fills the glyph: both hands and both feet sit on coloured holds, and the rope runs
+    up from the harness."""
+    holds = [((30, 20), 8.6, "red"), ((99, 35), 8.6, "green"), ((32, 107), 8.4, "orange"), ((90.5, 112.5), 7.6, "gold"),
+             ((104, 80), 4.6, "purple"), ((22, 62), 4.6, "teal"), ((84, 17), 4.2, "pink")]
+
     def wall(doc, pl):
-        out = []
-        # Sculpted organic rock cliff face (no flat vertical/horizontal slab cuts)
-        pts = [
-            (13, 18), (20, 10), (32, 10), (41, 18),
-            (44, 34), (40, 50), (45, 66), (41, 84), (44, 102), (38, 114),
-            (26, 118), (14, 114), (9, 98), (11, 78), (9, 56), (11, 36),
-        ]
-        pw = [pl(*p) for p in pts]
-        d = cr_d(pw, True, 0.72)
-        xs, ys = [p[0] for p in pw], [p[1] for p in pw]
-        out += solid(doc, "wall", d, (min(xs), min(ys), max(xs), max(ys)), None,
-                     stops=[(0, "#F2BE8A"), (35, "#BA7342"), (75, "#854434"), (100, "#54222D")],
-                     bounce_c="#B85E6B", shadow_c="#54222D", shadow=False)
-        # Subtle rocky facet highlight lines clipped inside the crag
-        wcl = doc.clip("clip-wall-rock", f'<path d="{d}" />')
-        facets = "".join(
-            f'<path d="{cr_d([pl(*p) for p in ln], False)}" fill="none" stroke="{col}" stroke-opacity="{op}" stroke-width="{f(pl.r(2.0))}" stroke-linecap="round" />'
-            for ln, col, op in (
-                # diagonal cracks, off-centre (level arcs between two holds read as brows / a mouth)
-                ([(12, 40), (22, 52), (26, 60)], "#54222D", 0.28),
-                ([(40, 72), (32, 80), (30, 94)], "#54222D", 0.28),
-                ([(18, 22), (24, 18), (33, 20)], "#FFE3C7", 0.32),
-            )
-        )
-        out.append(f'<g clip-path="{wcl}">{facets}</g>')
-        for i, (c, r, ramp) in enumerate([((32, 26), 5.2, "red"), ((34, 48), 4.8, "teal"), ((20, 67), 5.0, "orange"), ((33, 87), 5.4, "green"), ((22, 105), 4.8, "purple")]):
-            out += prop_circle(f"hold{i}", c, r, ramp, shadow=False)(doc, pl)
+        W = [pl(*p) for p in ((12, 22), (24, 9), (48, 12), (70, 6), (96, 10), (113, 22), (117, 46), (112, 70), (118, 96), (109, 118), (84, 123), (58, 120), (32, 123), (13, 112), (9, 86), (14, 60), (8, 40))]
+        d = cr_d(W, True, 0.6)
+        xs, ys = [p[0] for p in W], [p[1] for p in W]
+        out = solid(doc, "wall", d, (min(xs), min(ys), max(xs), max(ys)), None, stops=[(0, "#D3D8F0"), (38, "#A5AFD6"), (76, "#7682B4"), (100, "#535E92")],
+                    bounce_c="#9CA8FF", shadow_c="#3F4972", shadow=False)
+        clip = doc.clip("clip-wall-rock", f'<path d="{d}" />')
+        ln = lambda pts, col, op, w: f'<path d="{poly_d([pl(*p) for p in pts])}" fill="none" stroke="{col}" stroke-opacity="{op}" stroke-width="{f(pl.r(w))}" stroke-linecap="round" stroke-linejoin="round" />'
+        cracks = [[(8, 78), (24, 74), (32, 84), (28, 94)], [(118, 58), (106, 62), (98, 56)], [(52, 122), (56, 112), (50, 106)], [(60, 4), (54, 16), (44, 20)], [(118, 100), (106, 98)]]
+        out.append(f'<g clip-path="{clip}">' + "".join(ln(c, "#434E80", 0.45, 2.2) + ln([(x + 1.4, y + 1.6) for x, y in c], "#FFFFFF", 0.3, 1.4) for c in cracks) + "</g>")
+        for i, (c, r, ramp) in enumerate(holds):
+            x, y = pl(*c)
+            out.append(f'<g clip-path="{clip}"><ellipse cx="{f(x + 1)}" cy="{f(y + 2.4)}" rx="{f(pl.r(r))}" ry="{f(pl.r(r * 0.85))}" fill="#2D3260" fill-opacity="0.4" filter="{doc.filt(1.2)}" /></g>')
+            out += prop_circle(f"hold{i}", c, r, ramp)(doc, pl)
         return out
-    F.prop(wall, [(9, 10), (45, 118)])
-    # Rope runs cleanly along the cliff gap left of the climber's head down to the waist harness
-    rope = [(50, 8), (52, 34), (57, 62), (68, 84)]
-    F.prop(prop_line("rope", rope, 2.6, "#E8502A", smooth=True, shadow=False), rope)
-    hip = (74, 86)
-    neck = (hip[0] - 1, hip[1] - 28)
-    head = (neck[0] - 3, neck[1] - 20)
-    fl, flp = leg_chain((hip[0] - 3, hip[1] + 3), -66, 40)
-    bl, blp = leg_chain((hip[0] + 2, hip[1] + 3), 8, -10)
-    F.seg("pants", bl)
-    F.seg("shoe", shoe(blp[2], -1))
-    # Far arm reaches clearly UP-LEFT onto the red rock hold (sleeve & hand well clear of face & gripping the hold)
-    a2 = chain([(neck[0] - 1, neck[1] + 5, 5.8), (54, 45, 5.2), (39, 30, 4.8)], cast=True, sheen=True)
-    F.seg("shirt", a2)
-    F.seg("skin", hand_part((38, 29), 4.8))
-    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), fl)
-    F.seg("shoe", shoe(flp[2], -1))
+    F.prop(wall, [(9, 6), (118, 123)])
+    F.prop(prop_line("rope", [(70, 7), (72, 30), (69, 56), (66, 82)], 2.8, "#E8502A", smooth=True), [])
+    hip, neck, head = (64, 80), (63, 54), (61, 34)
+    for hand_, elbow, sh in (((32, 25), (37, 47), (53, 60)), ((97, 41), (92, 61), (74, 60))):
+        F.seg("shirt", limb(sh, elbow, (hand_[0], hand_[1] + 4), r=(5.9, 5.4, 4.9)))
+        F.seg("skin", hand_part((hand_[0], hand_[1] + 3), 5.0))
+    F.seg("pants", pelvis_front(hip), limb((58, 84), (39, 85), (35, 98), r=(7.6, 6.8, 5.8)), limb((70, 84), (84, 94), (87, 106), r=(7.6, 6.8, 5.8)))
+    F.seg("shoe", chain([(36.5, 101, 4.9), (30, 102.5, 4.2)], cast=True, sheen=False), chain([(86, 109, 4.9), (92.5, 110.5, 4.2)], cast=True, sheen=False))
     F.seg("skin", neck_part(neck, head))
-    F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.6)))
-    a1, p1 = arm_chain((neck[0] - 1, neck[1] + 7), -92, -122)
-    F.seg("shirt", a1)
-    F.seg("skin", hand_part(p1[2]))
-    F.place_head(head[0], head[1], look=-1.0, tilt=-6, mouth="smile")
+    F.seg("shirt", torso_chain(hip, neck, (14, 13, 12.4)))
+    F.prop(prop_line("harness", [(52.5, 84), (64, 86.5), (75.5, 84)], 4.0, "#3B2A4E", smooth=True), [])
+    F.prop(prop_circle("carabiner", (65, 86), 2.6, "gold", bounce=False), [])
+    F.place_head(head[0], head[1], look=-0.6, tilt=-6, mouth="smile")
 
 
 def pose_massage(F):

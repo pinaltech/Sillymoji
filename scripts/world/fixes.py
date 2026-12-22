@@ -2,7 +2,7 @@
 import math
 from objlib import *
 from reg import sym
-from animals.kit import ground, eye_s
+from animals.kit import ground, eye_s, blush
 
 PAGE = "#A7B2DB"
 
@@ -24,21 +24,25 @@ def _(g):
     HL(g, "M 22 98 C 24 72 38 48 60 36", 4, 0.5)
 
 
-def trail(g, a, b, w, ramps):
-    """Layered tapering streak from head b back to tail a."""
-    (x0, y0), (x1, y1) = a, b
-    dx, dy = x1 - x0, y1 - y0
-    for k, (ramp, sc, op) in enumerate(ramps):
-        P(g, taper_d((x1, y1), (x1 - dx * 0.35, y1 - dy * 0.35), (x1 - dx * 0.7, y1 - dy * 0.7), (x0, y0), w * sc, 2), ramp, sh=(k == 0), flat=True, op=op, bbox=(min(x0, x1) - w, min(y0, y1) - w, max(x0, x1) + w, max(y0, y1) + w))
-
-
-@sym("1f320", "shooting star: a bright yellow star with a halo at the upper right trailing three layered tapering fire streaks of red, orange and yellow that fade into thin tails toward the lower left, with sparkles")
+@sym("1f320", "shooting star: a bright yellow star with a halo at the upper right, pulling one curved comet tail that glows cream beside the star, deepens through gold and orange and tapers to a pink tip at the lower left, with sparkles")
 def _(g):
-    trail(g, (12, 116), (88, 40), 30, (("flame", 1.0, 0.85), ("orange", 0.66, 0.9), ("yellow", 0.34, 1.0)))
-    trail(g, (40, 118), (92, 52), 8, (("pink", 1.0, 0.8),))
+    # one swept tail in nested layers that all leave from behind the star and follow the same curve
+    tail = ((92, 38), (74, 72), (44, 100), (9, 117))
+    for ramp, w, end, op in (("pink", 38, 1.0, 0.95), ("orange", 29, 0.86, 1), ("yellow", 19, 0.68, 1), ("cream", 9, 0.48, 0.95)):
+        q = [bez(*tail, t) for t in [end * k / 16 for k in range(17)]]
+        L_, R_ = [], []
+        for k, (x, y) in enumerate(q):
+            (x0, y0), (x1, y1) = q[max(0, k - 1)], q[min(16, k + 1)]
+            ln = math.hypot(x1 - x0, y1 - y0)
+            h = w / 2 * (1 - k / 16) ** 0.8 * min(1, 0.5 + 0.17 * k) + 0.6
+            L_.append((x - (y1 - y0) / ln * h, y + (x1 - x0) / ln * h))
+            R_.append((x + (y1 - y0) / ln * h, y - (x1 - x0) / ln * h))
+        P(g, catmull(L_ + R_[::-1], closed=True), ramp, sh=(ramp == "pink"), bbox=(9, 30, 104, 118), crown=0.3, op=op)
+    for x0, y0, x1, y1 in ((60, 42, 40, 66), (88, 84, 66, 104)):
+        I(g, f"M {x0} {y0} L {x1} {y1}", "#FFB326", w=3.4, op=0.9)
     glow(g, 90, 38, 38, "#FFE03D", 0.45)
-    P(g, star_d(92, 36, 26, 0.5, 5, 5), "yellow", bbox=(64, 10, 120, 64), gloss=True, crown=0.8)
-    for x, y, r_ in ((24, 40, 8), (58, 16, 6), (112, 90, 8)):
+    P(g, star_d(91, 37, 28, 0.5, 5, 6), "yellow", bbox=(62, 9, 120, 66), gloss=True, crown=0.8)
+    for x, y, r_ in ((24, 34, 9), (50, 14, 6), (113, 92, 8)):
         P(g, spark_d(x, y, r_ * 1.3, 1), "yellow", sh=False, flat=True)
 
 
@@ -125,23 +129,39 @@ def _(g):
 
 
 # ----------------------------------------------------------------- places
-@sym("1f3da", "derelict house: a tilted weathered house with a large caved-in brown roof showing a dark hole and broken rafters, a sagging leaning chimney, boarded door, one broken window and fallen tiles and planks on the ground")
+@sym("1f3da", "derelict house: a leaning house falling apart: the roof has collapsed into a dark hole with bare snapped rafters, the upper right corner of the wall is gone, the door hangs off its hinge behind a crossed board, both windows are smashed, cracks run up the wall and planks and bricks lie on the ground")
 def _(g):
-    for x, y, a in ((14, 112, 20), (104, 112, -16), (116, 108, 30)):
-        P(g, Shape().fill(rr(x - 8, y - 3, 16, 6, 2)).tf(R(a, x, y)), "wood", sh=True, flat=False)
-    for x, y in ((92, 114), (30, 114)):
-        P(g, rpoly([(x - 6, y), (x + 6, y), (x, y - 8)], 1.5), "brown", sh=True)
-    g.xf = R(-5, 64, 114)
-    P(g, rr(88, 24, 14, 32, 3), "brown", sh=True)
-    P(g, rr(22, 56, 84, 58, 4), "sand", bbox=(22, 56, 106, 114))
-    P(g, "M 6 66 L 46 26 L 58 36 L 66 22 L 80 38 L 92 30 L 122 66 Z", "wood", gloss=True, bbox=(6, 22, 122, 66))
-    P(g, "M 46 26 L 58 36 L 66 22 L 80 38 L 66 54 L 52 52 Z", "plum", sh=False, flat=True)
-    L(g, "M 52 52 L 62 30 M 72 54 L 80 34", 3, "wood", sh=False)
-    P(g, "M 52 114 V 84 H 78 V 114 Z", "plum", sh=False, flat=True)
-    I(g, "M 52 92 L 78 106 M 52 104 L 78 90", "#D9A062", w=4.4)
-    windows(g, [(28, 72, 16, 16), (86, 72, 16, 16)], "navy", r=3)
-    I(g, "M 31 74 L 41 86 M 41 74 L 36 80 M 92 74 L 96 82", "#FFFFFF", w=1.8, op=0.8)
-    I(g, "M 102 60 L 96 74 L 104 86", "#6E3A26", w=2.2, op=0.7)
+    for x, y, a, w in ((15, 114, 14, 22), (110, 113, -12, 20), (98, 117, 6, 18), (31, 117, -20, 16)):
+        P(g, Shape().fill(rr(x - w / 2, y - 3, w, 6, 1.5)).tf(R(a, x, y)), "wood", sh=True, flat=False)
+    for x, y in ((92, 111), (116, 105), (23, 108)):
+        P(g, Shape().fill(rr(x - 5, y - 3.4, 10, 6.8, 1.5)).tf(R(x, x, y)), "brick", sh=True)
+    g.xf = R(-6, 64, 114)
+    # chimney with its top broken off
+    P(g, "M 88 60 L 88 26 L 92 30 L 95 22 L 99 28 L 103 24 L 103 60 Z", "brick", sh=True)
+    I(g, "M 88 38 H 103 M 88 47 H 103 M 95 30 V 38 M 92 47 V 56", "#7A1E2E", w=1.4, op=0.5)
+    # dark interior first; the wall in front of it has lost its corner
+    P(g, "M 24 58 L 104 50 L 104 114 L 24 114 Z", "plum", sh=False, flat=True)
+    L(g, "M 90 56 V 92 M 101 60 V 96", 3.4, "wood", sh=False)
+    wall = "M 22 60 L 82 58 L 79 66 L 87 70 L 83 78 L 92 82 L 90 90 L 99 94 L 97 100 L 106 104 L 106 114 L 22 114 Z"
+    P(g, wall, "sand", bbox=(22, 56, 106, 114), crown=0.4)
+    for x, y in ((78, 92), (68, 100), (28, 104)):
+        I(g, rr(x, y, 9, 4.6, 1), "#C1563A", op=0.8)
+        I(g, rr(x + 5, y + 6, 9, 4.6, 1), "#C1563A", op=0.65)
+    I(g, "M 84 78 L 76 84 L 79 90 L 73 97 M 24 70 L 31 77 L 28 84", "#6E3A26", w=2, op=0.75, clip=wall)
+    # roof: the two ends still stand, the middle has caved in
+    P(g, "M 38 56 L 48 34 L 84 40 L 96 58 Z", "plum", sh=False, flat=True)
+    L(g, "M 50 58 L 56 28 M 64 60 L 64 38 M 78 60 L 71 34 M 47 46 L 74 52", 3.4, "wood", sh=False)
+    P(g, "M 4 68 L 42 24 L 46 31 L 52 28 L 50 40 L 56 46 L 48 50 L 51 59 L 40 57 L 34 66 Z", "brown", gloss=False, bbox=(4, 22, 124, 70))
+    P(g, "M 124 70 L 104 44 L 98 47 L 95 41 L 88 45 L 91 53 L 84 56 L 90 63 L 100 61 Z", "brown", gloss=False, bbox=(4, 22, 124, 70))
+    I(g, "M 14 63 L 34 58 M 22 53 L 42 48 M 31 43 L 46 39 M 98 53 L 110 56 M 100 60 L 118 65", "#6E3A26", w=1.8, op=0.45)
+    # door off its top hinge, a board nailed across the opening
+    P(g, "M 48 114 V 82 H 70 V 114 Z", "plum", sh=False, flat=True)
+    P(g, Shape().fill(rr(49, 83, 17, 32, 1.5)).tf(R(13, 50, 114)), "brown", sh=True, bbox=(48, 82, 74, 116))
+    for a, y in ((-16, 95), (12, 103)):
+        P(g, Shape().fill(rr(43, y - 2.6, 33, 5.2, 1.2)).tf(R(a, 59, y)), "wood", sh=True)
+    P(g, rr(27, 72, 16, 17, 1.5), "navy", sh=False)
+    I(g, "M 28 74 L 34 80 L 30 87 M 42 73 L 37 79 L 42 85", "#E6EAF8", w=2, op=0.9)
+    P(g, Shape().fill(rr(24, 78, 22, 4.6, 1)).tf(R(-14, 35, 80)), "wood", sh=True)
     g.xf = None
 
 
@@ -544,27 +564,23 @@ def _(g):
     I(g, "M 22 54 C 36 66 48 82 54 104 M 106 54 C 92 66 80 82 74 104", "#FF9A8A", w=1.6, op=0.55)
 
 
-@sym("1f32c", "wind face: a pearl face in three-quarter view with puffed cheeks, closed eyes and pursed lips blowing three curling streams of sky-blue wind with small leaves")
+@sym("1f32c", "wind face: a round pale-blue face with a swirl of cloud-white hair swept back, knitted brows, closed eyes, a bulging cheek and puckered lips at the right that blow three long curling streams of wind")
 def _(g):
-    P(g, circ(46, 66, 38), "pearl", hem=True, bbox=(8, 28, 84, 104), gloss=True)
-    for cx_e in (36, 62):
-        I(g, f"M {cx_e - 7} 56 Q {cx_e} 50 {cx_e + 7} 56", INKC, w=3.6)
-    soft(g, ell(30, 76, 7, 4.5), "#FF6BA6", 0.5, 1.8)
-    soft(g, ell(66, 76, 7, 4.5), "#FF6BA6", 0.5, 1.8)
-    I(g, ell(71, 74, 5.5, 4.8), INKC)
-    I(g, ell(71, 74, 2.8, 2.4), "#E53650")
-    for d, c, w in (
-        ("M 78 69 C 94 64 106 48 100 32 C 96 22 84 26 88 36", "glass", 7),
-        ("M 77 74 H 104 C 118 74 118 54 104 56", "glass", 8.5),
-        ("M 78 80 H 106 C 120 80 120 102 104 100 H 94", "glass", 8.5),
-    ):
-        L(g, d, w, c, sh=True, flat=False)
-    for x, y in ((110, 22), (96, 110)):
-        P(g, Shape().fill(leaf_pt(x, y, 13)), "leaf", sh=True, flat=False)
-
-
-def leaf_pt(x, y, ln):
-    return f"M {x - ln / 2} {y} Q {x} {y - ln * 0.45} {x + ln / 2} {y} Q {x} {y + ln * 0.45} {x - ln / 2} {y} Z"
+    # hair: one cloud behind the head, trailing away from the blow and ending in a curl
+    L(g, "M 26 88 C 14 88 8 98 13 106 C 18 112 27 107 24 100", 8, "pearl", hem="#8E9CD6", sh=False, bbox=(4, 14, 90, 114))
+    P(g, Shape().disc(44, 30, 14).disc(29, 32, 15).disc(17, 45, 13).disc(12, 62, 11).disc(18, 78, 12), "pearl", hem="#8E9CD6", sh=False, bbox=(1, 10, 90, 114))
+    head_ = "M 48 20 C 66 18 78 30 81 46 C 83 54 85 57 90 60 C 95 63 95 69 90 72 C 94 76 92 82 87 83 C 84 98 70 108 52 108 C 30 108 16 90 16 66 C 16 40 28 22 48 20 Z"
+    P(g, head_, "glass", bbox=(14, 14, 100, 118), gloss=False, crown=1.0)
+    P(g, Shape().disc(33, 33, 13).disc(50, 26, 14).disc(67, 30, 11), "pearl", hem="#8E9CD6", bbox=(20, 10, 82, 48), gloss=False)
+    soft(g, circ(68, 80, 12), "#FFFFFF", 0.4, 3, clip=head_)
+    blush(g, 66, 81, 9, 7, op=0.55)
+    I(g, "M 33 64 Q 40 70 47 64 M 60 61 Q 67 67 74 61", INKC, w=3.8)
+    I(g, "M 31 51 L 46 54.5 M 76 48.5 L 62 53", INKC, w=3.6)
+    # lips pushed forward round the opening
+    P(g, Shape().fill(ell(90.5, 67.4, 5.6, 5)).fill(ell(89.5, 77, 5, 4.6)).fill(ell(87, 72, 4, 6)), "rose", bbox=(82, 62, 98, 82), gloss=False)
+    I(g, ell(92.6, 72.2, 3.2, 2.7), INKC)
+    for d, w in (("M 101 65 C 108 60 118 50 115 38 C 112 29 101 32 104 40", 6.5), ("M 102 73 H 122", 6.5), ("M 101 81 C 110 84 120 92 117 104 C 114 113 102 110 105 102", 6.5)):
+        L(g, d, w, "teal", sh=False, bbox=(96, 26, 124, 114))
 
 
 @sym("1f9ff", "nazar amulet: a teardrop-shaped glass talisman with a gold loop on top and concentric rings of deep blue, white, light blue and a black pupil with a bright highlight, with a glossy rim light")

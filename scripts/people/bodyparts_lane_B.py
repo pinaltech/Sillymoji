@@ -402,25 +402,28 @@ def doc_mouth(d):
 
 
 def doc_bitelip(d):
-    # Plump lips with a sleek curved upper-tooth bar gently biting the indented lower lip (no vertical divider, spec 5.4)
-    bb = (12, 34, 116, 102)
-    up = "M 13 62 C 29 37 49 33 64 44 C 79 33 99 37 115 62 C 98 63 82 58.5 68 58.5 C 52 58.5 32 64 13 62 Z"
-    # Lower lip noticeably pinched/indented on the right-of-center where the upper teeth bite down
-    lo = "M 13 62 C 32 65 48 67 60 69 C 72 73 85 73 96 67 C 104 65 110 63 115 62 C 104 92 86 102 64 102 C 41 102 23 92 13 62 Z"
-    cav = "M 22 61 C 42 63 58 60 72 60 C 86 60 98 62 108 61 C 101 74 86 77 67 76 C 46 75 30 72 22 61 Z"
-    # Smooth, continuous curved upper tooth bar tucked cleanly under the upper lip edge (zero vertical divider lines)
-    teeth = "M 51 58 Q 71 56 91 60 L 89 68.5 Q 71 73 53 68.5 Z"
-    tg = d.lin("teeth", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (65, "#F2F4FB"), (100, "#CED6EE")])
+    """The lower lip is pulled in under the upper front teeth: it dips and narrows below the bite and swells on both sides of it."""
+    bb = (12, 30, 116, 104)
+    up = "M 12 58 C 28 34 48 29 63 41 C 79 29 100 34 116 57 C 102 61 92 62 80 61 C 66 59.5 48 60 38 62 C 28 63 19 61 12 58 Z"
+    lo = ("M 12 58 C 22 59.5 34 60.5 43 60 C 46 69 52 74 62 75.2 C 72 76 82 73.5 87 60 C 96 60 106 59 116 57 "
+          "C 111 78 100 92 86 95.5 C 78 97.5 72 93.5 64 93.5 C 56 93.5 50 98.5 41 96 C 27 92 17 78 12 58 Z")
+    cav = "M 38 58 C 50 56 80 56 92 58 C 92 70 86 82 65 82 C 44 82 38 70 38 58 Z"
+    tooth = lambda x0, x1, y: f"M {x0} 54 L {x1} 54 L {x1 - 0.6} {y - 5} Q {x1 - 1} {y} {x1 - 5} {y} L {x0 + 5} {y} Q {x0 + 1} {y} {x0 + 0.6} {y - 5} Z"
+    front = [tooth(49.5, 65.2, 76.5), tooth(64.8, 80.5, 76.2)]
+    side = [tooth(36, 51, 69), tooth(79, 94, 68.5)]
+    tg = d.lin("teeth", 'gradientUnits="userSpaceOnUse" x1="64" y1="56" x2="64" y2="80"', [(0, "#CED6EE"), (30, "#F2F4FB"), (70, "#FFFFFF"), (100, "#E3E8F6")])
     lo_clip = d.clip("clip-bitelip-lo", f'<path d="{lo}" />')
-    o = solid(d, "lower", lo, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
-    o.append(f'<path d="{cav}" fill="#451732" />')
-    # Soft contact shadow cast by biting teeth onto the indented lower lip
-    o.append(f'<g clip-path="{lo_clip}"><path d="{teeth}" transform="translate(0 2.2)" fill="#5C0E34" fill-opacity="0.34" filter="{d.filt(1.2)}" /></g>')
-    # Teeth drawn UNDER the upper lip so the upper lip frames them naturally
-    o.append(f'<path d="{teeth}" fill="{tg}" />')
-    # Upper lip sits cleanly over the top edge of the teeth
+    o = [f'<path d="{cav}" fill="#451732" />', "".join(f'<path d="{t}" fill="{tg}" />' for t in side)]
+    o += solid(d, "lower", lo, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
+    # the bite: a dent under the two teeth and creases where the lip folds up beside them
+    o.append(f'<g clip-path="{lo_clip}"><path d="M 44 62 C 48 80 56 86 65 86 C 75 86 83 80 86 62" fill="none" stroke="#7A0C3A" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round" filter="{d.filt(1.8)}" />'
+             f'<ellipse cx="65" cy="88.5" rx="9" ry="1.8" fill="#7A0C3A" fill-opacity="0.26" filter="{d.filt(1.6)}" /></g>')
+    o += [f'<path d="{t}" fill="{tg}" />' for t in front]
+    o.append('<path d="M 65 58 L 65 71" fill="none" stroke="#A7B2DB" stroke-width="1.3" stroke-linecap="round" />')
+    o.append(f'<path d="{up}" transform="translate(0 2)" fill="#5C0E34" fill-opacity="0.34" filter="{d.filt(1.1)}" clip-path="{d.clip("clip-bitelip-in", f"""<path d="{cav}" />""")}" />')
     o += solid(d, "upper", up, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
-    # Soft glossy highlights on plump lower lip and upper lip crest
-    o.append(f'<ellipse cx="44" cy="83" rx="11" ry="4.0" transform="rotate(8 44 83)" fill="#FFE0EC" fill-opacity="0.42" filter="{d.filt(1.1)}" />')
-    o.append(f'<ellipse cx="86" cy="83" rx="8.5" ry="3.2" transform="rotate(-12 86 83)" fill="#FFE0EC" fill-opacity="0.32" filter="{d.filt(1.1)}" />')
+    # the lips stay closed on both sides of the teeth
+    o.append('<path d="M 15 59 C 22 61.4 30 62.4 38 61.6 M 113 58 C 106 60.2 99 61.4 91 61.6" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />')
+    o.append(f'<ellipse cx="33" cy="75" rx="9" ry="3.8" transform="rotate(32 33 75)" fill="#FFE0EC" fill-opacity="0.5" filter="{d.filt(1.1)}" />')
+    o.append(f'<ellipse cx="97" cy="75" rx="7" ry="3" transform="rotate(-36 97 75)" fill="#FFE0EC" fill-opacity="0.36" filter="{d.filt(1.1)}" />')
     return o

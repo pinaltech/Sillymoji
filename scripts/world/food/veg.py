@@ -47,19 +47,20 @@ def _(g):
     spec(g, 55, 81, 5, 2.8, -40, 0.85)
 
 
-@sym("1f346", "eggplant: a glossy deep purple eggplant with a fat rounded body and a curved neck, tilted, capped with a green spiky calyx and a short green stem")
+@sym("1f346", "eggplant: a glossy deep purple eggplant with a long rounded body and a curved neck, tilted, capped with a green spiky calyx and a short green stem")
 def _(g):
-    g.xf = R(30, 64, 70)
-    # smooth curved teardrop: narrow neck at the top, fat round belly bending slightly left
+    tilt = mm(R(34, 64, 70), S(0.84, 1.16, 64, 70))
+    g.xf = tilt
+    # smooth curved teardrop: a long neck at the top, a round belly bending slightly left
     body = catmull([(64, 26), (73, 30), (78, 44), (84, 62), (92, 82), (92, 102), (80, 116), (60, 120), (42, 112),
                     (36, 94), (42, 74), (50, 56), (54, 40), (57, 30)], closed=True)
     P(g, body, "aubergine", bbox=(36, 26, 92, 120), gloss=True, crown=0.7)
     I(g, "M 50 74 C 46 84 46 94 50 102", "#FFFFFF", w=4, op=0.65)
     # calyx: five sepals drooping over the shoulders around a centred cap, then a slim curved stem
     for a_, ln in ((-70, 22), (-36, 26), (0, 24), (36, 26), (70, 22)):
-        g.xf = mm(R(30, 64, 70), R(a_, 65, 30))
+        g.xf = mm(tilt, R(a_, 65, 30))
         P(g, leaf_d(65, 28, 65, 28 + ln, 6.5), "leaf", sh=False, bbox=(57, 26, 73, 28 + ln), gloss=False, flat=True)
-    g.xf = R(30, 64, 70)
+    g.xf = tilt
     P(g, ell(65, 29, 11, 6), "leafd", sh=False, flat=True, bbox=(54, 23, 76, 35))
     stalk(g, "M 65 28 C 65 22 66 16 70 12", 6, "leafd")
     g.xf = None
@@ -110,7 +111,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f33d", "ear of corn: a yellow corn cob packed with rows of plump kernels, wrapped at the base in two green husk leaves, tilted")
+@sym("1f33d", "ear of corn: a yellow corn cob packed with rows of plump kernels, wrapped in three long green husk leaves that reach most of the way up the cob, tilted")
 def _(g):
     g.xf = R(30, 64, 66)
     cob = "M 64 6 C 88 6 94 40 92 70 C 90 96 76 108 64 108 C 52 108 38 96 36 70 C 34 40 40 6 64 6 Z"
@@ -133,52 +134,24 @@ def _(g):
                 sp.disc(x - w * 0.18, y - 1.8, 1.0)
     P(g, ks, "corn", sh=False, bbox=(34, 6, 94, 108), gloss=True, crown=0.7, clip=cob)
     I(g, sp, "#FFFFFF", op=0.7, clip=cob)
-    P(g, leaf_d(64, 120, 28, 52, 16), "leaf", sh=True, bbox=(14, 52, 78, 124), gloss=True)
-    P(g, leaf_d(64, 120, 100, 52, 16), "leafd", sh=True, bbox=(52, 52, 112, 124), gloss=True)
-    P(g, leaf_d(64, 122, 64, 70, 11), "leaf", sh=True, bbox=(50, 70, 78, 124), gloss=True)
     I(g, "M 46 22 C 44 40 44 56 46 72", "#FFFFFF", w=3.2, op=0.65)
+    P(g, leaf_d(64, 122, 24, 24, 17), "leaf", sh=True, bbox=(10, 24, 78, 124), gloss=True)
+    P(g, leaf_d(64, 122, 104, 24, 17), "leafd", sh=True, bbox=(52, 24, 116, 124), gloss=True)
+    P(g, leaf_d(64, 123, 64, 52, 14), "leaf", sh=True, bbox=(48, 52, 80, 124), gloss=True)
     g.xf = None
 
 
-@sym("1f336", "hot pepper: a glossy red chili pepper curving from a green cap at the upper left down to a pointed tip at the lower right, with a curled green stem")
+@sym("1f336", "hot pepper: a plump glossy red chili with broad shoulders, its body sweeping down and curling up into a pointed tip at the right, capped by a scalloped green calyx with a thick curved stem")
 def _(g):
-    # slender chili: outline offset from a curving centreline (cubic) with a tapering width
-    c = [(34, 44), (78, 44), (104, 70), (100, 116)]
-
-    def bz(t):
-        u = 1 - t
-        x = u ** 3 * c[0][0] + 3 * u * u * t * c[1][0] + 3 * u * t * t * c[2][0] + t ** 3 * c[3][0]
-        y = u ** 3 * c[0][1] + 3 * u * u * t * c[1][1] + 3 * u * t * t * c[2][1] + t ** 3 * c[3][1]
-        return x, y
-    L_, R_ = [], []
-    for k in range(13):
-        t = k / 12
-        (x0, y0), (x1, y1) = bz(max(0, t - 0.01)), bz(min(1, t + 0.01))
-        nx, ny = -(y1 - y0), (x1 - x0)
-        nl = math.hypot(nx, ny) or 1
-        w = 15 * (1 - t) ** 0.75 * (0.85 + 0.15 * math.sin(math.pi * min(1, t * 2))) + 0.8
-        x, y = bz(t)
-        L_.append((x + nx / nl * w, y + ny / nl * w))
-        R_.append((x - nx / nl * w, y - ny / nl * w))
-    body = catmull(L_ + R_[::-1], closed=True)
-    P(g, body, "chili", bbox=(16, 26, 118, 118), gloss=True, crown=0.7)
-    hl = []
-    for k in range(2, 9):
-        t = k / 14
-        (x0, y0), (x1, y1) = bz(max(0, t - 0.01)), bz(min(1, t + 0.01))
-        nx, ny = -(y1 - y0), (x1 - x0)
-        nl = math.hypot(nx, ny) or 1
-        w = 15 * (1 - t) ** 0.75 * 0.5
-        x, y = bz(t)
-        hl.append((x - nx / nl * w, y - ny / nl * w))
-    I(g, catmull(hl), "#FFFFFF", w=3.2, op=0.6, clip=body)
-    # calyx cap with three sepals wrapping the shoulder, then a curled stem
-    P(g, ell(32, 44, 9, 15), "leaf", sh=True, bbox=(23, 29, 41, 59), gloss=False, flat=True)
-    for a_ in (-40, 0, 40):
-        g.xf = R(a_, 32, 44)
-        P(g, leaf_d(36, 44, 50, 44, 5), "leaf", sh=False, bbox=(36, 39, 50, 49), gloss=False, flat=True)
-    g.xf = None
-    L(g, "M 30 40 C 22 30 22 18 32 12", 6, "leafd", sh=True, flat=True)
+    body = ("M 23 42 C 28 26 48 22 60 32 C 70 41 72 56 80 67 C 88 78 100 82 111 77 C 116 74 121 77 119 83 "
+            "C 113 101 90 110 68 101 C 42 91 16 66 23 42 Z")
+    P(g, body, "chili", bbox=(18, 24, 122, 106), gloss=False, crown=0.8)
+    soft(g, Shape().stroke("M 34 74 C 50 94 76 104 104 92", 9), "#8A1040", 0.4, 4, clip=body)
+    I(g, "M 55 43 C 61 51 63 60 69 69 C 72 73 75 76 78 78", "#FFFFFF", w=5, op=0.75, clip=body)
+    I(g, Shape().disc(85, 83, 2.4), "#FFFFFF", op=0.7)
+    # calyx: one cap whose lobes grip the shoulders, then the stem growing out of it
+    L(g, "M 34 30 C 30 21 30 14 38 7", 8.5, "leafd", sh=False, bbox=(24, 4, 44, 32))
+    P(g, "M 17 43 C 15 29 28 20 41 21 C 55 21 66 29 64 40 C 62 44 57 43 54 38 C 53 46 45 48 42 40 C 40 49 31 50 30 42 C 27 50 18 50 17 43 Z", "leaf", bbox=(15, 20, 65, 50), gloss=True, crown=0.7)
 
 
 @sym("1fad1", "bell pepper: a glossy green bell pepper with three rounded lobes, soft vertical ridge lines and a thick pale green stem on top")

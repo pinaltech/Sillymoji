@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 from kit_lane_B import *
 import hands as H
 import bodyparts_lane_B as B
+import sasquatch_lane_B as SQ
 import troll_lane_B as T
 
 LANE = os.path.join(HERE, "lane_B.txt")
@@ -74,11 +75,11 @@ HAND_POSES = {
     "1faf2": (H.pose_leftwards, "a hand reaching to the left from a blue cuff"),
     "1faf3": (H.pose_palm_down, "a hand held out palm down with fingers pointing left"),
     "1faf4": (H.pose_palm_up, "a hand held out palm up with fingers pointing left"),
-    "1faf7": (H.pose_push_left, "an edge-on hand pushing to the left with three motion dashes"),
-    "1faf8": (H.pose_push_right, "an edge-on hand pushing to the right with three motion dashes"),
+    "1faf7": (H.pose_push_left, "a side-on hand with a blue cuff, palm facing left, pushing to the left with three motion dashes"),
+    "1faf8": (H.pose_push_right, "a side-on hand with a blue cuff, palm facing right, pushing to the right with three motion dashes"),
     "1f44c": (H.pose_ok, "a thumb and index finger joined in a ring with three fingers raised"),
     "1f90c": (H.pose_pinched, "all four fingertips gathered together with the thumb"),
-    "1f90f": (H.pose_pinching, "a thumb and index finger pinching a tiny gap with the other fingers curled"),
+    "1f90f": (H.pose_pinching, "an upright hand with the index finger arched down toward the raised thumb, a small gap between their tips, and the other fingers curled"),
     "270c": (H.pose_victory, "index and middle fingers raised in a V"),
     "1f91e": (H.pose_crossed, "index and middle fingers crossed"),
     "1faf0": (H.pose_cross_thumb, "index finger and thumb crossed over each other"),
@@ -100,7 +101,7 @@ HAND_POSES = {
     "1f44a": (H.pose_oncoming_fist, "an oncoming fist seen knuckles-first"),
     "1f91b": (H.pose_fist_left, "a fist pointing left from a blue cuff"),
     "1f91c": (H.pose_fist_right, "a fist pointing right from a blue cuff"),
-    "1f44f": (H.pose_clap, "two hands clapping with three rose impact rays"),
+    "1f44f": (H.pose_clap, "two hands clapping, the near one seen from the back, with four rose impact rays"),
     "1f64c": (H.pose_raising_hands, "two open hands raised in celebration"),
     "1faf6": (H.pose_heart_hands, "two hands joined into a heart"),
     "1f450": (H.pose_open_hands, "two open hands spread outward"),
@@ -131,7 +132,7 @@ BODY_SOLID = {
     "1f441": ("a single glossy blue eye", B.doc_eye),
     "1f445": ("a rosy tongue with a centre groove", B.doc_tongue),
     "1f444": ("closed rosy lips", B.doc_mouth),
-    "1fae6": ("lips with a front tooth biting the lower lip", B.doc_bitelip),
+    "1fae6": ("lips with the two upper front teeth biting into a tucked lower lip", B.doc_bitelip),
 }
 
 
@@ -154,7 +155,11 @@ def build_hand_or_body(stem, name):
         tt = tuple(tones) if tones else ("",)
         if len(tt) == 1:
             tt = (tt[0], tt[0])
-        return H.build_pose(stem, title, H.pose_handshake(), tt, make_desc(stem, name, tt, "two hands clasped in a handshake from blue and purple cuffs"))
+        return H.build_pose(stem, title, H.pose_handshake(), tt, make_desc(stem, name, tt, "two hands clasped in a handshake, rising from blue and purple cuffs"))
+    if base == "1fac8":
+        return H.build_pose(stem, title, SQ.pose_sasquatch(), SQ.TONES,
+                            "Lineless Sillymoji hairy creature emoji: a hulking sasquatch with a cone-shaped head set into broad shoulders, a bare tan face with a "
+                            "heavy brow ridge and flat nose, long arms, big bare feet and shaggy brown fur, lit from the upper left with a rosy bounce.")
     if base == "1f9cc":
         return H.build_pose(stem, title, T.pose_troll(), T.TONES,
                             "Lineless Sillymoji troll emoji: a stout green troll with shaggy plum hair, big pointed ears, a round nose, ivory underbite "
@@ -188,7 +193,7 @@ def in_group(sub, group):
 
 
 def builder_for(stem, name, sub):
-    if sub.startswith("hand-") or sub in ("hands", "body-parts") or stem == "1f9cc":
+    if sub.startswith("hand-") or sub in ("hands", "body-parts") or stem in ("1f9cc", "1fac8"):
         return build_hand_or_body(stem, name)
     try:
         import sports_lane_B as PL

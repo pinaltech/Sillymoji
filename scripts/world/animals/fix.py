@@ -183,9 +183,8 @@ def _(g):
         P(g, ribbon_d([(x, 72), (x + bend, 90), (x, 106)], 9, 6.6), "cream", sh=True)
         P(g, ell(x, 106, 7.8, 6.8), "white_fur", hem=True, sh=True, bbox=(x - 8, 99, x + 8, 113), gloss=True)
     # Fluffy poodle body + chest ruff
-    P(g, Shape().disc(74, 62, 22).disc(91, 65, 17).disc(58, 66, 16).fill(ell(76, 66, 31, 19)),
-      "white_fur", hem=True, sh=True, bbox=(42, 40, 109, 86), gloss=True, crown=0.6)
-    P(g, Shape().disc(46, 65, 14).disc(48, 52, 12), "white_fur", hem=True, sh=True, bbox=(32, 40, 62, 80), gloss=True)
+    P(g, Shape().disc(74, 62, 22).disc(91, 65, 17).disc(58, 66, 16).fill(ell(76, 66, 31, 19)).disc(46, 65, 14).disc(48, 52, 12),
+      "white_fur", hem=True, sh=True, bbox=(32, 40, 109, 86), gloss=True, crown=0.6)
     # Shaved head + snout
     P(g, "M 18 50 C 16 41 28 35 40 41 C 50 47 46 61 40 69 C 30 73 18 65 18 50 Z", "cream", sh=True, bbox=(16, 35, 50, 73), gloss=True)
     P(g, "M 8 61 C 8 55 14 53 22 55 C 26 59 24 65 18 67 C 12 67 8 65 8 61 Z", "cream", sh=True, bbox=(8, 53, 26, 67))

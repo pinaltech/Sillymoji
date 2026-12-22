@@ -16,6 +16,16 @@ def beak(g, x, y, ln=14, h=7, ramp="orange", hook=False, up=0):
     P(g, rpoly(pts, 2), ramp, sh=True, bbox=(x - ln, y - h, x, y + h), flat=False)
 
 
+def float_on(g, y):
+    """Water drawn over the lower body of a swimming bird: the surface at y hides the hull, with rings spreading from it."""
+    d = (f"M 8 {y + 6} Q 20 {y - 1} 32 {y + 3} Q 46 {y + 7} 60 {y + 2} Q 76 {y - 3} 92 {y + 2} Q 106 {y + 6} 117 {y + 2.8} C 120.6 {y + 1.8} 121.8 {y + 4} 121.4 {y + 7} "
+         f"C 119.8 {y + 18} 110 {y + 26} 92 {y + 28} C 74 {y + 30} 54 {y + 30} 36 {y + 28} C 16 {y + 26} 5 {y + 16} 8 {y + 6} Z")
+    P(g, d, "blue", sh=False, bbox=(6, y - 2, 122, y + 30), gloss=False, crown=0.5)
+    I(g, f"M 12 {y + 6} Q 21 {y + 1.5} 32 {y + 5} Q 46 {y + 9} 60 {y + 4} Q 76 {y - 1} 92 {y + 4} Q 105 {y + 7.5} 116 {y + 5}", "#E6FCFF", w=2.6, op=0.85, clip=d)
+    for x0, x1, dy in ((24, 58, 13), (72, 104, 12), (42, 84, 21)):
+        I(g, f"M {x0} {y + dy} Q {(x0 + x1) / 2} {y + dy + 4} {x1} {y + dy}", "#E6FCFF", w=2.2, op=0.6)
+
+
 def feet(g, x, y, ramp="orange", w=4.0, sep=14, h=14):
     """Two cleanly separated bird legs with angled 3-toe feet (no touching flat T-bars)."""
     for dx in (-sep / 2, sep / 2):
@@ -215,7 +225,7 @@ def _(g):
     I(g, "M 30 34.5 Q 37 35.5 44 37.5", "#3B1A2E", w=2.8, clip=head_d)
 
 
-@sym("1f986", "duck: a mallard in left-facing side view floating on a sleek wavy water ripple, with a glossy green head, curved white collar, yellow bill, brown chest and curled tail")
+@sym("1f986", "duck: a mallard in left-facing side view sitting in rippling water that covers the bottom of its body, with a glossy green head, curved white collar, yellow bill, brown chest and curled tail")
 def _(g):
     # Raised slightly for better vertical canvas balance
     body_d = ell(70, 74, 40, 23.5)
@@ -223,22 +233,16 @@ def _(g):
     # Curled dark tail with soft dark-mode rim highlight
     P(g, "M 103 68 C 115 60 117 50 109 46 C 111 56 105 60 99 64 Z", "fur_dark", sh=True, bbox=(99, 46, 117, 68))
     P(g, ell(52, 76, 24, 15), "brown", sh=False, clip=body_d, flat=True)
+    P(g, "M 32 48 C 32 60 29 66 31 74 L 56 74 C 60 70 62 66 64 64 C 56 60 51 56 50 48 Z", "brown", sh=False, flat=True, bbox=(28, 61, 76, 91))
     P(g, Shape().fill(ell(76, 70, 24, 12)).tf(R(-18, 76, 70)), "storm", sh=True, bbox=(52, 56, 100, 84), gloss=True)
     # Glossy emerald head + curved neck with clipped curved white collar band
-    neck_d = "M 32 48 C 32 60 35 68 42 70 C 49 70 52 62 50 48 Z"
+    neck_d = "M 31 46 C 31.6 51 31 55 30.4 58.4 Q 41 64 52 58.4 C 51.4 54 50.6 51 51 46 Z"
     P(g, Shape().fill(circ(40, 41, 15.5)).fill(neck_d), "green", sh=True, bbox=(24, 25, 56, 70), gloss=True, crown=0.7)
-    I(g, "M 30 55 Q 41 60 52 55", "#FAF9FF", w=4.4, clip=neck_d)
+    I(g, "M 28 57 Q 41 62.4 54 57", "#FAF9FF", w=4.6, clip=neck_d)
     P(g, ell(25, 45, 12.5, 5.2), "yellow", sh=True, bbox=(12, 39, 38, 51), gloss=True)
     eye_s(g, 38, 38, 3.1)
-    # Sleek wavy water ripple silhouette (well inside 12..116, no chunky pill bar!)
-    water_d = (
-        "M 14 96 Q 28 90 42 95 Q 56 100 70 94 Q 84 89 98 95 Q 108 98 114 95 "
-        "C 116 104 106 110 92 110 H 36 C 22 110 12 104 14 96 Z"
-    )
-    P(g, water_d, "blue", sh=False, bbox=(12, 90, 116, 110), gloss=False, crown=0.35)
-    for x in (26, 62, 92):
-        I(g, f"M {x} 102 q 6 -3.5 12 0", "#E6FCFF", w=2.0, op=0.75)
     rim_all(g, op=0.4, k=(2.2, 2.6), color="#C6CEFF")
+    float_on(g, 85)
 
 
 @sym("1f9a2", "swan: a graceful white swan in left-facing side view with a clean S-curved neck, black facial lore, orange bill, layered raised wings and wavy blue water")
@@ -269,15 +273,12 @@ def _(g):
         I(g, f"M {x} 103 q 6 -3.5 12 0", "#E6FCFF", w=2.0, op=0.75)
 
 
-@sym("1fabf", "goose: a white goose in left-facing side view with a unified curved neck, orange bill, tapered feathered slate wing and two separated webbed orange feet")
+@sym("1fabf", "goose: a white goose in left-facing side view with a unified curved neck, orange bill, and a tapered feathered slate wing, swimming in rippling water that covers the bottom of its body")
 def _(g):
-    # Two cleanly separated webbed orange goose feet
-    feet(g, 64, 96, "orange", w=4.6, sep=18, h=14)
     # Unified head + gracefully curved neck + plump torso + upturned tail in light-mode-safe white_fur + hem!
-    neck_d = _taper_curve([(50, 72), (41, 54), (36, 36), (34, 21)], 15.5, 11.0)
-    body_d = "M 37 80 C 38 62 72 53 104 62 C 119 67 118 82 105 92 C 90 102 54 103 42 92 C 38 88 37 84 37 80 Z"
-    tail_d = rpoly([(100, 64), (120, 56), (112, 82)], 4)
-    goose_sh = Shape().fill(body_d).fill(neck_d).fill(circ(34, 21, 11)).fill(tail_d)
+    goose_sh = Shape().fill("M 34 10 C 41 10 45.4 15 45 22 C 44.6 27 43.6 30 44.4 36 C 46 46 51 56.5 57 63.6 C 70 57.6 90 57.6 103 61.8 C 108 61.4 113 57 117.4 56.2 "
+                            "C 120.4 55.8 121.4 58.4 120.8 61 C 119.6 67.4 118.6 73 117 79 C 115.6 88.4 108 96 96 100 L 52 100 C 42 96.4 37 89.4 37 80 "
+                            "C 37 75.6 38.2 72 40.4 69 C 34.6 58.6 30 47.4 28.4 36 C 27.9 32.6 27.8 31 26.4 29 C 23.9 26.4 22.8 23.6 23 20.6 C 23.4 14.6 28 10 34 10 Z")
     P(g, goose_sh, "white_fur", hem=True, sh=True, bbox=(22, 10, 120, 102), gloss=True, crown=0.56)
     # Orange bill with goose knob
     P(g, rpoly([(25, 19), (10, 25), (25, 28)], 2), "orange", sh=True, bbox=(10, 18, 26, 29))
@@ -287,6 +288,7 @@ def _(g):
     wing_d = "M 52 78 C 56 62 82 58 102 68 C 106 72 102 79 94 82 C 82 86 64 88 52 78 Z"
     P(g, wing_d, "fur_gray", sh=True, bbox=(52, 58, 106, 88), gloss=True, crown=0.6)
     I(g, "M 68 72 Q 84 72 98 73 M 64 78 Q 78 78 92 78", "#5E6B94", w=1.6, op=0.45, clip=wing_d)
+    float_on(g, 90)
 
 
 @sym("1f9a9", "flamingo: a bright pink flamingo in left-facing side view standing on one webbed leg with a tucked bent leg, clean S-curved neck and pale-to-black bent bill")
@@ -566,3 +568,23 @@ def _(g):
     # Sharp golden beak & sparkling eye
     P(g, rpoly([(25, 50), (11, 54), (25, 59)], 1.6), "gold", sh=True, bbox=(11, 50, 26, 60))
     eye_s(g, 31, 49, 3.0)
+
+
+@sym("1f427", "penguin: a tall upright penguin with a dark slate back and head, a heart-topped white face running down into a long white belly, glossy eyes, an orange beak, rosy cheeks, two flippers at its sides and orange feet")
+def _(g):
+    for s in (-1, 1):
+        P(g, Shape().fill(ell(64 + s * 15, 116, 13, 5.4)), "orange", sh=False, bbox=(64 + s * 15 - 13, 110, 64 + s * 15 + 13, 122))
+    for s in (-1, 1):
+        flip = f"M {64 + s * 34} 50 C {64 + s * 46} 58 {64 + s * 50} 78 {64 + s * 46} 94 C {64 + s * 44} 99 {64 + s * 39} 97 {64 + s * 36} 92 L {64 + s * 28} 66 Z"
+        P(g, flip, "fur_dark", sh=True, bbox=(14, 6, 114, 116), gloss=False)
+    body = "M 64 5 C 84 5 96 20 99 42 C 102 62 104 84 98 102 C 94 113 82 116 64 116 C 46 116 34 113 30 102 C 24 84 26 62 29 42 C 32 20 44 5 64 5 Z"
+    P(g, body, "fur_dark", sh=True, bbox=(14, 6, 114, 116), gloss=True, crown=0.7)
+    front = "M 64 27 C 55 18 36 22 35.5 40 C 35 50 38 56 38 64 C 34 80 35 96 43 104 C 51 110 77 110 85 104 C 93 96 94 80 90 64 C 90 56 93 50 92.5 40 C 92 22 73 18 64 27 Z"
+    P(g, front, "white_fur", sh=False, bbox=(34, 18, 94, 110), crown=0.7)
+    for s in (-1, 1):
+        blush(g, 64 + s * 20, 54, 6.5, 4.4)
+    eyes(g, 41, 13.5, 6.8)
+    beak = "M 53 50 C 53 43.5 75 43.5 75 50 C 75 57 69 62.5 64 62.5 C 59 62.5 53 57 53 50 Z"
+    P(g, beak, "orange", sh=True, bbox=(53, 44, 75, 62), gloss=False, crown=0.8)
+    I(g, "M 55 51.6 Q 64 55.6 73 51.6", "#B82E42", w=1.9, op=0.6, clip=beak)
+    rim_all(g, op=0.4, k=(2.2, 2.6), color="#C6CEFF")

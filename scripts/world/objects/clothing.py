@@ -25,6 +25,9 @@ def lens_pair(g, ramp_frame="plum", glass="glass"):
 sym("1f453", "round glasses: two sky-glass lenses in dark plum round frames joined by a bridge, with short temple arms")(lambda g: lens_pair(g))
 
 
+RAMPS["tomato_d"] = dict(highlight="#C9304E", core="#A3183F", falloff="#7E1038", deep="#560A2C", bounce="#C9486E")   # inside of a red garment
+
+
 @sym("1f576", "sunglasses: two glossy dark indigo lenses with soft highlights in a plum frame joined by a bridge, with temple arms")
 def _(g):
     lens = pair("M 10 52 H 56 V 70 Q 56 92 33 92 Q 10 92 10 70 Z", 5)
@@ -60,13 +63,22 @@ def _(g):
     P(g, rr(79, 68, 4, 16, 2), "blue", sh=False, flat=True)
 
 
-@sym("1f9ba", "safety vest: a bright orange vest with two reflective silver stripes, a V neck and a front zipper")
+@sym("1f9ba", "safety vest: an open orange high-visibility vest with broad shoulders and cut-in armholes, a V neck showing the dark inside of the back, yellow-edged silver reflective bands round the waist and over both shoulders, and a front zip")
 def _(g):
-    body = "M 34 12 H 52 L 64 40 L 76 12 H 94 L 106 32 L 100 118 H 28 L 22 32 Z"
-    P(g, body, "orange", bbox=(22, 12, 106, 118), gloss=True)
-    for y in (66, 88):
-        P(g, rr(25, y, 78, 9, 2), "steel", sh=False, clip=body)
-    I(g, "M 64 40 V 116", "#B82E42", w=2.4, op=0.7)
+    P(g, "M 44 12 C 54 18 74 18 84 12 L 80 52 L 48 52 Z", "brick", sh=False, bbox=(44, 10, 84, 52), flat=True)
+    I(g, "M 46 15 C 56 21 72 21 82 15 L 81 22 C 72 27 56 27 47 22 Z", "#54222D", op=0.55)
+    for s in (-1, 1):
+        x = lambda v: 64 + s * v
+        half = (f"M {x(22)} 9 C {x(27)} 8 {x(33)} 10 {x(38)} 14 C {x(41)} 16 {x(41)} 19 {x(39)} 22 C {x(32)} 34 {x(33)} 50 {x(45)} 58 "
+                f"C {x(47)} 60 {x(48)} 62 {x(48)} 65 L {x(46)} 114 C {x(46)} 118 {x(43)} 120 {x(39)} 120 L {x(1)} 120 L {x(1)} 54 C {x(8)} 44 {x(16)} 26 {x(22)} 9 Z")
+        P(g, half, "orange", bbox=(16, 8, 112, 120), gloss=False, crown=0.8)
+        for d, w in ((f"M {x(30)} 4 C {x(22)} 26 {x(20)} 44 {x(20)} 76", 11), (f"M {x(-2)} 78 H {x(52)}", 12), (f"M {x(-2)} 99 H {x(52)}", 12)):
+            I(g, d, "#FFE03D", w=w + 4.4, clip=half)
+        for d, w in ((f"M {x(30)} 4 C {x(22)} 26 {x(20)} 44 {x(20)} 76", 11), (f"M {x(-2)} 78 H {x(52)}", 12), (f"M {x(-2)} 99 H {x(52)}", 12)):
+            P(g, Shape().stroke(d, w), "steel", sh=False, bbox=(16, 8, 112, 120), clip=half, crown=0.2)
+        I(g, f"M {x(39)} 22 C {x(32)} 34 {x(33)} 50 {x(45)} 58", "#A8321E", w=3, op=0.5, clip=half)
+    I(g, "M 64 55 V 120", "#8A2A2A", w=2.4, op=0.9)
+    P(g, rr(61.2, 56, 5.6, 10, 2.4), "steel", sh=True)
 
 
 @sym("1f454", "necktie: a blue-and-pearl striped tie with a knot, tucked inside a crisp white shirt collar")
@@ -101,16 +113,34 @@ def _(g):
     I(g, "M 28 110 H 56 M 72 110 H 100", "#FFE03D", w=1.4, op=0.7)
 
 
-@sym("1f9e3", "scarf: a red scarf wrapped around in a thick loop with two hanging tails striped in pearl, with fringe ends")
+@sym("1f9e3", "scarf: a red knitted scarf wound round the neck in a thick soft loop, crossed over at the front so that two striped ends hang down, each with a pearl fringe")
 def _(g):
-    for x, h in ((44, 96), (70, 108)):
-        P(g, rr(x, 44, 26, h - 44, 4), "red", bbox=(x, 44, x + 26, h), sh=True)
-        P(g, rr(x, 64, 26, 7, 0), "pearl", sh=False)
-        P(g, rr(x, 82, 26, 7, 0), "pearl", sh=False)
-        I(g, f"M {x + 3} {h} v 8 M {x + 9} {h} v 9 M {x + 15} {h} v 8 M {x + 21} {h} v 9", "#C9164B", w=2.4)
-    P(g, rr(12, 22, 104, 36, 18), "red", gloss=True)
-    for x in (30, 62, 94):
-        P(g, poly_d([(x - 4, 22), (x + 4, 22), (x + 12, 58), (x + 4, 58)]), "pearl", sh=False, clip=rr(12, 22, 104, 36, 18))
+    def tail(x, y, w, h, rot):
+        g.xf = R(rot, x + w / 2, y)
+        n = 6
+        for k in range(n):
+            xx = x + 3 + k * (w - 6) / (n - 1)
+            L(g, f"M {f(xx)} {y + h - 4} L {f(xx + (k % 2) * 1.2 - 0.6)} {y + h + 10}", 3.6, "pearl", hem=True, sh=False)
+        d = f"M {x + 3} {y} C {x} {y + h * 0.4} {x - 1} {y + h * 0.7} {x} {y + h} L {x + w} {y + h} C {x + w + 1} {y + h * 0.7} {x + w} {y + h * 0.4} {x + w - 3} {y} Z"
+        P(g, d, "red", bbox=(x, y, x + w, y + h), gloss=False, crown=0.5)
+        for k in (0.56, 0.78):
+            P(g, rr(x - 3, y + h * k, w + 6, 7, 0), "pearl", sh=False, clip=d, flat=True)
+        for xx in (x + w * 0.27, x + w * 0.5, x + w * 0.73):
+            I(g, f"M {f(xx)} {y + 6} V {y + h - 2}", "#8F1245", w=1.5, op=0.3, clip=d)
+        g.xf = None
+    # inside of the loop behind the neck, the far end, the front roll, then the near end coming over it
+    P(g, "M 14 34 C 14 21 40 17 64 17 C 88 17 114 21 114 34 C 112 44 90 48 64 48 C 38 48 16 44 14 34 Z", "tomato_d", sh=False, bbox=(14, 8, 114, 48), gloss=False, crown=0.2)
+    tail(61, 50, 29, 51, -15)
+    roll = "M 9 32 C 6 54 30 70 64 70 C 98 70 122 54 119 32 C 118 24 110 24 106 30 C 100 40 84 44 64 44 C 44 44 28 40 22 30 C 18 24 10 24 9 32 Z"
+    P(g, roll, "red", bbox=(8, 24, 120, 70), gloss=True, crown=0.8)
+    for x0, x1, x2 in ((17, 14, 22), (32, 30, 37), (90, 93, 85), (107, 111, 101)):
+        P(g, Shape().stroke(f"M {x0} 26 Q {x1} 48 {x2} 74", 7), "pearl", sh=False, clip=roll, flat=True)
+    I(g, "M 14 44 C 24 56 44 60 64 60 C 84 60 104 56 114 44", "#8F1245", w=2, op=0.35, clip=roll)
+    tail(42, 42, 31, 64, 9)
+    knot = "M 38 46 C 38 38 48 36 60 37 C 72 38 80 44 78 56 C 77 68 68 73 56 72 C 44 71 38 58 38 46 Z"
+    P(g, knot, "red", bbox=(38, 36, 80, 73), gloss=True, crown=0.8)
+    for d in ("M 47 42 C 46 52 49 62 55 69", "M 58 40 C 58 50 61 60 66 67"):
+        I(g, d, "#8F1245", w=1.8, op=0.35, clip=knot)
 
 
 @sym("1f9e4", "gloves: a pair of blue knitted gloves with rounded fingers, thumbs and pearl ribbed cuffs, tilted toward each other")

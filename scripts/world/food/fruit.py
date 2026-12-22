@@ -199,17 +199,23 @@ def _(g):
     spec(g, 66, 70, 5, 2.4, -40, 0.85)
 
 
-@sym("1f34c", "banana: a single curved yellow banana with a darker brown stem at the top, ridged sides and a dark tip at the bottom, with a glossy highlight")
+@sym("1f34c", "banana: a thick curved banana peeled part of the way down, the pale fruit showing at the top and three strips of yellow peel folding outward over the lower part")
 def _(g):
-    # body, neck and stem are one silhouette; the stem only turns green, so no seam shows at the neck
-    body = "M 40 15 C 40 24 39 28 37 34 C 25 68 46 108 104 102 C 112 101 118 95 115 89 C 80 93 55 72 50 34 C 49 28 48 22 48 15 C 47.5 12 40.5 12 40 15 Z"
-    P(g, body, "banana", bbox=(26, 32, 118, 104), gloss=True, crown=0.7)
-    soft(g, rr(30, 4, 28, 24, 2), "#7FA83A", 0.9, 4, clip=body)
-    I(g, Shape().fill(ell(44, 14.2, 4.2, 2.2)), "#6A3A2C")
-    # ridge along the length and the dark blossom tip on the rounded end
-    I(g, "M 43 38 C 40 70 64 98 108 97", "#E8A02A", w=2.2, op=0.5)
-    P(g, ell(114.5, 92, 3.4, 4.2), "brown", sh=False, flat=True)
-    I(g, "M 38 44 C 38 64 50 82 70 92", "#FFFFFF", w=3, op=0.7)
+    g.xf = R(14, 64, 64)
+    fruit = "M 47 26 C 47 12 56 5 65 6 C 75 7 81 15 81 27 C 81 40 82 52 82 66 L 44 66 C 45 52 47 40 47 26 Z"
+    for d, bb in (("M 48 56 C 34 44 18 46 8 60 C 6 64 9 67 13 65 C 24 61 36 68 46 82 Z", (6, 44, 50, 82)), ("M 80 56 C 94 46 110 50 119 64 C 121 68 118 71 114 69 C 103 64 91 70 82 84 Z", (78, 46, 121, 84))):
+        P(g, d, "flesh", sh=False, bbox=bb, gloss=False)
+    P(g, fruit, "flesh", bbox=(44, 6, 82, 66), gloss=False, crown=0.8)
+    I(g, "M 57 18 C 56 34 55 46 54 58 M 71 16 C 72 32 72 46 72 58", "#E8A030", w=1.8, op=0.4)
+    peel = "M 43 60 C 41 84 44 104 58 118 C 62 122 70 122 72 117 C 82 104 86 84 84 60 C 76 70 52 70 43 60 Z"
+    P(g, peel, "banana", bbox=(40, 58, 88, 122), gloss=False, crown=0.6)
+    I(g, "M 55 78 C 54 94 57 106 63 115 M 74 78 C 74 92 72 104 67 114", "#D88A1E", w=2, op=0.5)
+    # outer strips fold over and hang; their pale lining shows along the upper edge
+    P(g, "M 45 58 C 32 52 18 54 9 63 C 6 68 9 71 14 70 C 26 68 38 76 46 90 L 54 78 Z", "banana", bbox=(6, 52, 46, 94), gloss=True, crown=0.7)
+    P(g, "M 83 58 C 96 54 110 57 118 67 C 121 72 118 75 113 74 C 101 71 90 78 82 91 L 74 78 Z", "banana", bbox=(83, 54, 121, 96), gloss=False, crown=0.5)
+    P(g, "M 51 62 C 58 66 70 66 77 62 C 78 78 74 92 65 101 C 55 92 50 78 51 62 Z", "banana", bbox=(50, 60, 78, 101), gloss=True, crown=0.8)
+    P(g, ell(65, 119, 5, 3.2), "brown", sh=False, flat=True)
+    g.xf = None
 
 
 @sym("1f34d", "pineapple: an oval golden pineapple with a diamond lattice of ridged scales and brown eyes, topped by a crown of spiky green leaves")
