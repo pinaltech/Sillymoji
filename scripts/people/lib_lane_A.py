@@ -106,7 +106,7 @@ def brows(a, tilt=0.0, color=None, w=1.9, dy=-6.2):
 def hat_shadow(a, d):
     """Soft warm shadow cast on the forehead by headwear (clipped to head)."""
     clip = a.doc.clip(f"clip-head-{a.u}", a.ell(0, 0, 17, 21, None, head=True))
-    sc = "#CC5229" if a.skin == "yellow" else SKIN[a.skin]["edge"]
+    sc = INK["contactShadowWarm"] if a.skin == "yellow" else SKIN[a.skin]["edge"]
     return (f'<g clip-path="{clip}"><path d="{a.h(d, dy=2.6)}" fill="{sc}" fill-opacity="0.2" filter="{a.doc.blur(0.9)}" /></g>')
 
 

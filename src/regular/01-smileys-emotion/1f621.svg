@@ -4,48 +4,48 @@
 
   <defs>
     <clipPath id="s1f621-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
-    <radialGradient id="s1f621-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+    <radialGradient id="s1f621-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#FFB58A" />
       <stop offset="26%" stop-color="#FF6258" />
       <stop offset="56%" stop-color="#EE3148" />
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f621-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    <radialGradient id="s1f621-face-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f621-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+    <radialGradient id="s1f621-face-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFD8BC" stop-opacity="0.55" />
       <stop offset="55%" stop-color="#FF9C86" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="s1f621-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
     </linearGradient>
     <linearGradient id="s1f621-eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF2EE" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.76" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="42%" stop-color="#FFF6D8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.76" />
     </linearGradient>
     <linearGradient id="s1f621-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="52%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
     <radialGradient id="s1f621-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.48" />
-      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f621-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
-      <stop offset="0%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="76%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.36" />
+      <stop offset="0%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="76%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.36" />
     </radialGradient>
     <linearGradient id="s1f621-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
@@ -62,19 +62,19 @@
     <clipPath id="s1f621-clip-brow-l"><path d="M 25.04 33.37 Q 38.29 37.15 52.71 49.64 A 3.5 3.5 0 0 0 57.29 44.36 Q 41.71 30.85 26.96 26.63 A 3.5 3.5 0 0 0 25.04 33.37 Z" /></clipPath>
     <clipPath id="s1f621-clip-brow-r"><path d="M 101.04 26.63 Q 86.29 30.85 70.71 44.36 A 3.5 3.5 0 0 0 75.29 49.64 Q 89.71 37.15 102.96 33.37 A 3.5 3.5 0 0 0 101.04 26.63 Z" /></clipPath>
     <linearGradient id="s1f621-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#26101E" />
-      <stop offset="55%" stop-color="#451732" />
-      <stop offset="100%" stop-color="#6B2046" />
+      <stop offset="0%" stop-color="#35131F" />
+      <stop offset="55%" stop-color="#5C1D2C" />
+      <stop offset="100%" stop-color="#8A2C38" />
     </linearGradient>
     <linearGradient id="s1f621-teeth" x1="50%" y1="0%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="70%" stop-color="#F6F7FC" />
-      <stop offset="100%" stop-color="#DDE3F3" />
+      <stop offset="68%" stop-color="#FFFBF4" />
+      <stop offset="100%" stop-color="#F3E2D6" />
     </linearGradient>
     <radialGradient id="s1f621-tongue" cx="42%" cy="18%" r="82%" fx="34%" fy="10%">
-      <stop offset="0%" stop-color="#FF8DA8" />
-      <stop offset="55%" stop-color="#FF5480" />
-      <stop offset="100%" stop-color="#D1285C" />
+      <stop offset="0%" stop-color="#FFA595" />
+      <stop offset="55%" stop-color="#FF7A72" />
+      <stop offset="100%" stop-color="#DB4A55" />
     </radialGradient>
     <clipPath id="s1f621-clip-mouth"><path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" /></clipPath>
   </defs>
@@ -82,8 +82,8 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f621-face-base)" />
     <g clip-path="url(#s1f621-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="40" fill="url(#s1f621-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f621-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f621-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f621-face-crown)" />
 
     </g>
   </g>
@@ -91,7 +91,7 @@
   <g id="layer-eyes">
     <g id="eye-l">
       <g clip-path="url(#s1f621-clip-halo-l)">
-        <ellipse cx="44" cy="56.8" rx="8.6" ry="11.6" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f621-blur-shadow)" />
+        <ellipse cx="44" cy="56.8" rx="8.6" ry="11.6" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f621-blur-shadow)" />
         <ellipse cx="44" cy="56.3" rx="8.6" ry="11.6" fill="url(#s1f621-eye-halo)" />
       </g>
       <ellipse cx="44" cy="55" rx="8.6" ry="11.6" fill="url(#s1f621-eye-base)" />
@@ -103,7 +103,7 @@
     </g>
     <g id="eye-r">
       <g clip-path="url(#s1f621-clip-halo-r)">
-        <ellipse cx="84" cy="56.8" rx="8.6" ry="11.6" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f621-blur-shadow)" />
+        <ellipse cx="84" cy="56.8" rx="8.6" ry="11.6" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f621-blur-shadow)" />
         <ellipse cx="84" cy="56.3" rx="8.6" ry="11.6" fill="url(#s1f621-eye-halo)" />
       </g>
       <ellipse cx="84" cy="55" rx="8.6" ry="11.6" fill="url(#s1f621-eye-base)" />
@@ -117,14 +117,14 @@
 
   <g id="layer-eyebrows">
     <g id="brow-left">
-    <path d="M 26 31.7 Q 40 35.7 55 48.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f621-blur-shadow)" />
+    <path d="M 26 31.7 Q 40 35.7 55 48.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f621-blur-shadow)" />
     <g clip-path="url(#s1f621-clip-brow-l)">
       <path d="M 25.04 33.37 Q 38.29 37.15 52.71 49.64 A 3.5 3.5 0 0 0 57.29 44.36 Q 41.71 30.85 26.96 26.63 A 3.5 3.5 0 0 0 25.04 33.37 Z" fill="#3B1A2E" />
       <path d="M 26.96 28.37 Q 40.96 32.37 55.96 45.37" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f621-blur-ridge)" />
     </g>
   </g>
     <g id="brow-right">
-    <path d="M 102 31.7 Q 88 35.7 73 48.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f621-blur-shadow)" />
+    <path d="M 102 31.7 Q 88 35.7 73 48.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f621-blur-shadow)" />
     <g clip-path="url(#s1f621-clip-brow-r)">
       <path d="M 101.04 26.63 Q 86.29 30.85 70.71 44.36 A 3.5 3.5 0 0 0 75.29 49.64 Q 89.71 37.15 102.96 33.37 A 3.5 3.5 0 0 0 101.04 26.63 Z" fill="#3B1A2E" />
       <path d="M 101.04 28.37 Q 87.04 32.37 72.04 45.37" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f621-blur-ridge)" />
@@ -133,13 +133,13 @@
   </g>
 
   <g id="layer-mouth">
-    <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#s1f621-blur-shadow)" />
+    <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f621-blur-shadow)" />
     <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" fill="url(#s1f621-mouth-cavity)" />
     <g clip-path="url(#s1f621-clip-mouth)">
-      <path d="M 43 91 C 54 87 74 87 85 91 L 85 94 C 74 90 54 90 43 94 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#s1f621-blur-soft)" />
+      <path d="M 43 91 C 54 87 74 87 85 91 L 85 94 C 74 90 54 90 43 94 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f621-blur-soft)" />
       <path d="M 42 86 C 48 80 80 80 86 86 L 85 91 C 76 87 52 87 43 91 Z" fill="url(#s1f621-teeth)" />
       <ellipse cx="64" cy="99" rx="14" ry="7.6" fill="url(#s1f621-tongue)" />
-      <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" fill="none" stroke="#331528" stroke-width="2.6" />
+      <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>
 </svg>

@@ -7,8 +7,8 @@
 <p align="center"><strong>Geometric vector emoji set for Unicode 18.0.</strong></p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f25782" alt="License: MIT"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-ff832b" alt="Version: 0.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fa8536" alt="License: MIT"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-ffbc30" alt="Version: 0.1.0"></a>
   <a href="docs/SILLYMOJI_DESIGN_SPEC_V1.md"><img src="https://img.shields.io/badge/Unicode-18.0-3b1a2e" alt="Unicode 18.0"></a>
 </p>
 
@@ -19,7 +19,7 @@
   <img src="assets/showcase-light.png" alt="Sillymoji showcase across smileys, people, animals, food, travel, activities, objects, symbols, and flags">
 </picture>
 
-Sillymoji is a cross-platform emoji set named for Silly Mountain in Pinal County, Arizona. Every glyph is generated deterministically as a lineless `128x128` SVG with `315°` upper-left key lighting, desert-sunset hue shifts (lemon to gold, tangerine, coral, and rosy bottom bounce), and warm plum ink (`#3B1A2E`, zero pure black) so glyphs hold up at `16px` inline text and `128px` hero sizes on both light and dark surfaces.
+Sillymoji is a cross-platform emoji set named for Silly Mountain in Pinal County, Arizona. Every glyph is generated deterministically as a lineless `128x128` SVG with `315°` upper-left key lighting, warm desert hue shifts (lemon to honey gold, with amber at the lower-right rim), and warm plum ink (`#3B1A2E`, zero pure black) so glyphs hold up at `16px` inline text and `128px` hero sizes on both light and dark surfaces.
 
 ## Catalog
 

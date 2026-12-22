@@ -23,6 +23,10 @@ import math
 import os
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import tokens as _tok  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_BASE = os.path.join(ROOT, "src", "regular", "02-people-body")
@@ -78,10 +82,10 @@ PLUM = INK["plumBase"]
 
 
 def skin_stops(skin):
-    """Six-stop sunset ramp (spec 4.1 for yellow, 4.5 tone ramps otherwise)."""
+    """Six-stop ramp (spec 4.1 for yellow, 4.5 tone ramps otherwise)."""
     k = SKIN[skin]
     if skin == "yellow":
-        return [(0, "#FFF587"), (28, "#FFE03D"), (58, "#FFB326"), (82, "#FF832B"), (94, "#F7645C"), (100, "#F25782")]
+        return _tok.FACE["base"]
     o = {"1f3fe": (0, 36, 62, 86, 96, 100), "1f3ff": (0, 44, 68, 90, 97, 100)}.get(skin, (0, 30, 58, 82, 94, 100))
     return [(o[0], k["highlight"]), (o[1], k["core"]), (o[2], mix(k["core"], k["falloff"], 0.5)), (o[3], k["falloff"]),
             (o[4], mix(k["falloff"], k["edge"], 0.5)), (o[5], k["edge"])]
@@ -451,7 +455,7 @@ class Actor:
     def _ear_fill(self):
         k = SKIN[self.skin]
         if self.skin == "yellow":
-            stops = [(0, "#FFCC38"), (65, "#FF8C2B"), (100, "#F2605E")]
+            stops = [(0, "#FFCF3C"), (65, "#FFA42F"), (100, "#F5803A")]
         else:
             stops = [(0, mix(k["core"], k["falloff"], 0.25)), (65, k["falloff"]), (100, k["edge"])]
         return self.doc.radial(f"ear-{self.skin}", 0.42, 0.35, 0.65, stops, user=False)
@@ -592,19 +596,19 @@ class Actor:
         bounce = d.radial(f"bounce-{self.skin}", 0.5, 1.0, 0.6,
                           [(0, k["rimBounce"], 0.60), (52, mix(k["rimBounce"], k["falloff"], 0.4), 0.24), (100, k["falloff"], 0)], user=False)
         blush = d.radial(f"blush-{self.skin}", 0.5, 0.5, 0.5,
-                         [(0, "#FF5E8A" if self.skin == "yellow" else mix(k["rimBounce"], k["edge"], 0.3), 0.38 if self.skin == "yellow" else 0.30),
-                          (56, "#FF6B8A" if self.skin == "yellow" else k["rimBounce"], 0.16), (100, k["falloff"], 0)], user=False)
+                         [(0, _tok.BLUSH if self.skin == "yellow" else mix(k["rimBounce"], k["edge"], 0.3), 0.38 if self.skin == "yellow" else 0.30),
+                          (56, _tok.BLUSH_MID if self.skin == "yellow" else k["rimBounce"], 0.16), (100, k["falloff"], 0)], user=False)
         crown = d.radial(f"crown-{self.skin}", 0.5, 0.5, 0.5,
-                         [(0, "#FFFCE0" if self.skin == "yellow" else mix(k["highlight"], "#FFFFFF", 0.3),
+                         [(0, _tok.FACE["crown"][0][1] if self.skin == "yellow" else mix(k["highlight"], "#FFFFFF", 0.3),
                            0.46 if self.skin == "yellow" else {"1f3fe": 0.50, "1f3ff": 0.56}.get(self.skin, 0.42)),
-                          (55, "#FFF49E" if self.skin == "yellow" else k["highlight"], 0.16), (100, k["core"], 0)], user=False)
+                          (55, _tok.FACE["crown"][1][1] if self.skin == "yellow" else k["highlight"], 0.16), (100, k["core"], 0)], user=False)
         inner = [self.ell(-3.2, -11.5, 12.5, 8.6, crown, head=True), self.ell(0, 19.5, 16, 8, bounce, head=True)]
         if self.blush:
             inner += [self.ell(-11, 7.3, 5.2, 3.6, blush, head=True), self.ell(11, 7.3, 5.2, 3.6, blush, head=True)]
         # forehead shadow (hair cap shifted down), clipped to head
         cap = self._cap_for_shadow()
         if cap:
-            sc = "#CC5229" if self.skin == "yellow" else k["edge"]
+            sc = _tok.SHADOW_BROW if self.skin == "yellow" else k["edge"]
             inner.append(f'<path d="{self.h(cap, dy=2.2)}" fill="{sc}" fill-opacity="0.16" filter="{d.blur(0.9)}" />')
         self.parts["head"].append(f'<g clip-path="{clip}">\n      ' + "\n      ".join(inner) + "\n    </g>")
         # features
@@ -649,7 +653,7 @@ class Actor:
                     fd = f"M {fx - 1.5} {y + 0.6} L {fx + 1.5} {y + 0.6} L {fx} {y + 4.3} Z"
                     out += f'<path d="{self.h(fd)}" fill="#FFFFFF" />'
             elif m == "grin":
-                tg = self.doc.radial(f"tongue-{self.u}", 0.5, 0.9, 0.7, [(0, "#FF8DA8"), (60, "#FF5480"), (100, "#D1285C")], user=False)
+                tg = self.doc.radial(f"tongue-{self.u}", 0.5, 0.9, 0.7, _tok.tongue(60), user=False)
                 out += self.ell(0, y + dn + 0.6, wd * 0.52, dn * 0.35, tg, head=True)
             return out
         else:

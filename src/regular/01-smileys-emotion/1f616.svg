@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f616 desc-1f616">
   <title id="title-1f616">Confounded Face (U+1F616)</title>
-  <desc id="desc-1f616">Sillymoji confounded face on a lineless circular sunset-shaded sphere with squeezed chevron eyes and a wobbly wavy mouth.</desc>
+  <desc id="desc-1f616">Sillymoji confounded face on a lineless circular honey-gold sphere with squeezed chevron eyes and a wobbly wavy mouth.</desc>
 
   <defs>
     <clipPath id="s1f616-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
-    <radialGradient id="s1f616-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    <radialGradient id="s1f616-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
-    <radialGradient id="s1f616-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    <radialGradient id="s1f616-face-bounce" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f616-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    <radialGradient id="s1f616-face-crown" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
     <filter id="s1f616-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s1f616-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
@@ -34,22 +34,22 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f616-face-base)" />
     <g clip-path="url(#s1f616-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f616-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f616-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f616-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f616-face-crown)" />
 
     </g>
   </g>
 
   <g id="layer-eyes">
     <g id="eye-left">
-    <path d="M 32 44 L 50 55 L 32 66" transform="translate(0 1.7)" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
+    <path d="M 32 44 L 50 55 L 32 66" transform="translate(0 1.7)" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
     <g mask="url(#s1f616-clip-eye-l)">
       <path d="M 32 44 L 50 55 L 32 66" fill="none" stroke="#3B1A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M 32 44 L 50 55 L 32 66" transform="translate(-1.5 -0.6)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.66" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-ridge)" />
     </g>
   </g>
     <g id="eye-right">
-    <path d="M 96 44 L 78 55 L 96 66" transform="translate(0 1.7)" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
+    <path d="M 96 44 L 78 55 L 96 66" transform="translate(0 1.7)" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
     <g mask="url(#s1f616-clip-eye-r)">
       <path d="M 96 44 L 78 55 L 96 66" fill="none" stroke="#3B1A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M 96 44 L 78 55 L 96 66" transform="translate(1.5 -0.6)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.66" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-ridge)" />
@@ -58,7 +58,7 @@
   </g>
 
   <g id="layer-mouth">
-    <path d="M 38 96 C 45 86 53 86 60 93 S 76 101 90 90" transform="translate(0 1.7)" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
+    <path d="M 38 96 C 45 86 53 86 60 93 S 76 101 90 90" transform="translate(0 1.7)" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-shadow)" />
     <g mask="url(#s1f616-clip-mouth)">
       <path d="M 38 96 C 45 86 53 86 60 93 S 76 101 90 90" fill="none" stroke="#3B1A2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M 38 96 C 45 86 53 86 60 93 S 76 101 90 90" transform="translate(-0.5 -2)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.66" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f616-blur-ridge)" />

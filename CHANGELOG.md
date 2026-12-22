@@ -7,7 +7,7 @@ All notable changes to Sillymoji are recorded here.
 First release.
 
 ### Emoji
-- **Unicode 18.0 RGI catalog (`src/regular/`, 3,972 SVGs):** every RGI emoji across the ten Unicode groups, drawn on a `128x128` grid with the locked desert-sunset tokens in `tokens/palette.json`.
+- **Unicode 18.0 RGI catalog (`src/regular/`, 3,972 SVGs):** every RGI emoji across the ten Unicode groups, drawn on a `128x128` grid with the locked honey-gold tokens in `tokens/palette.json`.
   - Every group is reviewed against `docs/QUALITY_RUBRIC.md` and drawn to stay readable at `16px` on light and dark backgrounds.
   - Flags wave without distorting their emblems: discs, stars, crests, and lettering keep their true shape. Canada's maple leaf, the maps of Cyprus and Kosovo, and the Arabic lettering on Iraq and Saudi Arabia use real outlines.
   - Globes and the map of Japan use real coastlines.

@@ -125,8 +125,8 @@ def chevron_eyes(doc, y=0, sw=7.0, dx=0):
     def pl(pts):
         return "M " + " L ".join(f"{f(x)} {f(y_)}" for x, y_ in pts)
     return G("layer-eyes",
-             G("eye-left", ink_path(doc, "eye-l", pl(L), sw, "#CC5229", (-1.5, -0.6))),
-             G("eye-right", ink_path(doc, "eye-r", pl(R), sw, "#CC5229", (1.5, -0.6))))
+             G("eye-left", ink_path(doc, "eye-l", pl(L), sw, "#C46A1E", (-1.5, -0.6))),
+             G("eye-right", ink_path(doc, "eye-r", pl(R), sw, "#C46A1E", (1.5, -0.6))))
 
 
 def closed_arcs(doc, y=0, down=False, w=6.2, xl=44, xr=84, span=13.5, rise=11):
@@ -141,7 +141,7 @@ def closed_arcs(doc, y=0, down=False, w=6.2, xl=44, xr=84, span=13.5, rise=11):
         else:
             b = 60 + y - 0.5 * (rise - rise2)
             p0, c, p1 = (cx - span2, b), (cx, b - rise2 * 2), (cx + span2, b)
-        out.append(G(f"eye-{'left' if nm == 'l' else 'right'}", ink_quad(doc, f"eye-{nm}", p0, c, p1, w, "#CC5229")))
+        out.append(G(f"eye-{'left' if nm == 'l' else 'right'}", ink_quad(doc, f"eye-{nm}", p0, c, p1, w, "#C46A1E")))
     return G("layer-eyes", *out)
 
 
@@ -168,7 +168,7 @@ def halflid_eyes(doc, y=54, w=6.0, lid=True):
                 f'        <ellipse cx="{f(cx - 2.2)}" cy="{f(y - 1.2)}" rx="2.5" ry="3.1" transform="rotate(-20 {f(cx - 2.2)} {f(y - 1.2)})" fill="url(#@catchlight)" />\n'
                 f'        <circle cx="{f(cx + 3.6)}" cy="{f(y + 5.6)}" r="1.5" fill="#FFFDF8" fill-opacity="0.88" />\n'
                 f'      </g>')
-        lid_ink = ink_quad(doc, f"lid-{nm}", (a[0] - 1, a[1] - 0.5 + (0 if side < 0 else 0)), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.8), (b[0] + 1, b[1]), w, "#CC5229")
+        lid_ink = ink_quad(doc, f"lid-{nm}", (a[0] - 1, a[1] - 0.5 + (0 if side < 0 else 0)), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.8), (b[0] + 1, b[1]), w, "#C46A1E")
         out.append(G(f"eye-{'left' if nm == 'l' else 'right'}", lens, f'<g class="sm-lid">{lid_ink}</g>') if lid else G(f"eye-{'left' if nm == 'l' else 'right'}", lens))
     return G("layer-eyes", *out)
 
@@ -206,14 +206,14 @@ def tongue_in_mouth(mouth, cx, w, h, inset=4.2, rot_fill="url(#@tongue)"):
     path = (f"M {f(xl)} {f(yl)} C {f(xl)} {f(yl - top)} {f(xr)} {f(yr - top)} {f(xr)} {f(yr)} "
             f"Q {f(cx)} {f(ctrl)} {f(xl)} {f(yl)} Z")
     mid = f(cx) 
-    crease = f'<path d="M {f(cx)} {f(ym - h * 0.85)} Q {f(cx + 0.4)} {f(ym - h * 0.5)} {f(cx)} {f(ym - 1.2)}" fill="none" stroke="#D1285C" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />'
+    crease = f'<path d="M {f(cx)} {f(ym - h * 0.85)} Q {f(cx + 0.4)} {f(ym - h * 0.5)} {f(cx)} {f(ym - 1.2)}" fill="none" stroke="#DB4A55" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />'
     return f'      <path d="{path}" fill="{rot_fill}" />\n      {crease}'
 
 
 # ============================================================================= FACE CONCERNED
 @emoji("1f615", "concerned")
 def e_1f615():
-    d = new("1f615", "confused face on a lineless circular sunset-shaded sphere with one raised arch eyebrow and one worried scoop brow over glossy plum eyes and a small slanted uncertain mouth.")
+    d = new("1f615", "confused face on a lineless circular honey-gold sphere with one raised arch eyebrow and one worried scoop brow over glossy plum eyes and a small slanted uncertain mouth.")
     face(d)
     d.add(std_eyes(d, 53))
     d.add(G("layer-eyebrows",
@@ -225,7 +225,7 @@ def e_1f615():
 
 @emoji("1fae4", "concerned")
 def e_1fae4():
-    d = new("1fae4", "face with diagonal mouth on a lineless circular sunset-shaded sphere with glossy plum eyes, and a long slanted skeptical mouth capsule.")
+    d = new("1fae4", "face with diagonal mouth on a lineless circular honey-gold sphere with glossy plum eyes, and a long slanted skeptical mouth capsule.")
     face(d)
     d.add(std_eyes(d, 52))
     d.add(G("layer-mouth", mouth_q(d, "mouth", (42, 96), (62, 90), (86, 79), 7.2)))
@@ -234,7 +234,7 @@ def e_1fae4():
 
 @emoji("1f61f", "concerned")
 def e_1f61f():
-    d = new("1f61f", "worried face on a lineless circular sunset-shaded sphere with glossy plum eyes under concave-up worried brows and a small sculpted frown.")
+    d = new("1f61f", "worried face on a lineless circular honey-gold sphere with glossy plum eyes under concave-up worried brows and a small sculpted frown.")
     face(d)
     d.add(std_eyes(d, 54))
     d.add(brow_pair(d, "worry", y=1))
@@ -244,7 +244,7 @@ def e_1f61f():
 
 @emoji("1f641", "concerned")
 def e_1f641():
-    d = new("1f641", "slightly frowning face on a lineless circular sunset-shaded sphere with glossy plum eyes and a small downturned sculpted mouth.")
+    d = new("1f641", "slightly frowning face on a lineless circular honey-gold sphere with glossy plum eyes and a small downturned sculpted mouth.")
     face(d)
     d.add(std_eyes(d, 52))
     d.add(frown(d, "tiny", 2))
@@ -253,7 +253,7 @@ def e_1f641():
 
 @emoji("2639", "concerned")
 def e_2639():
-    d = new("2639", "frowning face on a lineless circular sunset-shaded sphere with glossy plum eyes and a wide sculpted frown.")
+    d = new("2639", "frowning face on a lineless circular honey-gold sphere with glossy plum eyes and a wide sculpted frown.")
     face(d)
     d.add(std_eyes(d, 52))
     d.add(frown(d, "wide", 0))
@@ -262,7 +262,7 @@ def e_2639():
 
 @emoji("1f62e", "concerned")
 def e_1f62e():
-    d = new("1f62e", "face with open mouth on a lineless circular sunset-shaded sphere with glossy plum eyes, raised surprise arch brows, and a rounded open mouth with a rosy tongue.")
+    d = new("1f62e", "face with open mouth on a lineless circular honey-gold sphere with glossy plum eyes, raised surprise arch brows, and a rounded open mouth with a coral tongue.")
     face(d)
     d.add(std_eyes(d, 56))
     d.add(brow_pair(d, "arch", y=1))
@@ -272,7 +272,7 @@ def e_1f62e():
 
 @emoji("1f62f", "concerned")
 def e_1f62f():
-    d = new("1f62f", "hushed face on a lineless circular sunset-shaded sphere with glossy plum eyes, gentle worried brows, and a small round open mouth.")
+    d = new("1f62f", "hushed face on a lineless circular honey-gold sphere with glossy plum eyes, gentle worried brows, and a small round open mouth.")
     face(d)
     d.add(std_eyes(d, 54))
     d.add(brow_pair(d, "worry", y=1))
@@ -282,7 +282,7 @@ def e_1f62f():
 
 @emoji("1f632", "concerned")
 def e_1f632():
-    d = new("1f632", "astonished face on a lineless circular sunset-shaded sphere with oversized wide glossy eyes, high arched brows, rosy cheeks, and a big round open mouth.")
+    d = new("1f632", "astonished face on a lineless circular honey-gold sphere with oversized wide glossy eyes, high arched brows, rosy cheeks, and a big round open mouth.")
     face(d, blush_y=82, blush_strength=0.3)
     d.add(G("layer-eyes", eye(d, "l", 41, 55, 12.5, 15.2, -1), eye(d, "r", 87, 55, 12.5, 15.2, 1)))
     d.add(brow_pair(d, "arch-high", y=-1, dx=-3))
@@ -292,7 +292,7 @@ def e_1f632():
 
 @emoji("1f633", "concerned")
 def e_1f633():
-    d = new("1f633", "flushed face on a lineless circular sunset-shaded sphere with wide round white eyes with small glossy irises, high brows, strong rosy cheek blush, and a flat mouth.")
+    d = new("1f633", "flushed face on a lineless circular honey-gold sphere with wide round white eyes with small glossy irises, high brows, strong rosy cheek blush, and a flat mouth.")
     face(d, blush_y=79, blush_strength=0.7, rx=17, ry=12, xs=(23, 105))
     d.add(G("layer-eyes", eye_wide(d, "l", 43, 54, 14.5, 6.6), eye_wide(d, "r", 85, 54, 14.5, 6.6)))
     d.add(brow_pair(d, "arch-high", y=-3, dx=-2))
@@ -345,7 +345,7 @@ def eye_fisheye(d, name, ball, pupil, k):
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>''')
     return f'''<g id="eye-{name}">
-      <g clip-path="url(#@clip-face)"><path d="{sclera}" transform="translate(0.8 2.4)" fill="#D95E32" fill-opacity="0.4" filter="url(#@blur-shadow)" /></g>
+      <g clip-path="url(#@clip-face)"><path d="{sclera}" transform="translate(0.8 2.4)" fill="#C8741C" fill-opacity="0.4" filter="url(#@blur-shadow)" /></g>
       <path d="{sclera}" fill="url(#@sclera-{name})" />
       <g clip-path="url(#@clip-{name})">
         <path d="{lens}" fill="url(#@eye-base)" />
@@ -360,27 +360,27 @@ def puffed_cheek(d, name, cx, cy, rx, ry, side, light=1.0):
     """Air-filled cheek: a swell lit from the upper left, a blush core, and a compression shadow on the edge facing the mouth."""
     blur_filters(d)
     d.d(f"puff-{name}", f'''<radialGradient id="@puff-{name}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{rx}" fx="{f(cx - rx * 0.32)}" fy="{f(cy - ry * 0.45)}">
-      <stop offset="0%" stop-color="#FFF587" stop-opacity="{f(0.95 * light)}" />
-      <stop offset="38%" stop-color="#FFC93A" stop-opacity="{f(0.8 * light)}" />
-      <stop offset="72%" stop-color="#FF8A4A" stop-opacity="0.56" />
-      <stop offset="100%" stop-color="#FF6B7A" stop-opacity="0.04" />
+      <stop offset="0%" stop-color="#FFF29A" stop-opacity="{f(0.95 * light)}" />
+      <stop offset="38%" stop-color="#FFDB48" stop-opacity="{f(0.8 * light)}" />
+      <stop offset="72%" stop-color="#FFA83C" stop-opacity="0.56" />
+      <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0.04" />
     </radialGradient>''')
     at = lambda a: (cx - side * rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a)))
     crescent = smooth_path([at(a) for a in range(-32, 101, 12)], closed=False)
-    return (f'<path d="{crescent}" fill="none" stroke="#C43C32" stroke-opacity="0.62" stroke-width="5" stroke-linecap="round" filter="url(#@blur-shadow)" />\n'
+    return (f'<path d="{crescent}" fill="none" stroke="#C2661F" stroke-opacity="0.62" stroke-width="5" stroke-linecap="round" filter="url(#@blur-shadow)" />\n'
             f'      <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#@puff-{name})" />\n      '
             + blush(d, cx + 1, cy + 3, rx * 0.68, ry * 0.6, 0.4))
 
 
 @emoji("1faea", "concerned")
 def e_1faea():
-    d = new("1faea", "distorted face pressed up against a fisheye lens: a lopsided pressurized sunset-shaded head swelling into a pear at the cheeks, one giant white eye bursting past the outline and one small one, pupils of different sizes drifting apart, a stretched brow and a kinked brow, and a small tilted wavy mouth squashed off-center between uneven puffed cheeks.")
+    d = new("1faea", "distorted face pressed up against a fisheye lens: a lopsided pressurized honey-gold head swelling into a pear at the cheeks, one giant white eye bursting past the outline and one small one, pupils of different sizes drifting apart, a stretched brow and a kinked brow, and a small tilted wavy mouth squashed off-center between uneven puffed cheeks.")
     head = smooth_path([(62, 8.4), (84, 11.4), (102.5, 21.5), (113.6, 36), (117.6, 52), (119, 67), (121.8, 81), (119, 96), (108, 109.4), (88, 117.8),
                         (65, 120), (42, 118), (22, 110.4), (9.6, 98.6), (6.2, 85), (8.4, 72), (9.6, 58), (12, 41), (22, 24), (40, 12)])
     d.d("rim", '''<radialGradient id="@rim" gradientUnits="userSpaceOnUse" cx="60" cy="60" r="70">
-      <stop offset="0%" stop-color="#F7645C" stop-opacity="0" />
-      <stop offset="74%" stop-color="#F7645C" stop-opacity="0" />
-      <stop offset="100%" stop-color="#F25782" stop-opacity="0.5" />
+      <stop offset="0%" stop-color="#FF9F2E" stop-opacity="0" />
+      <stop offset="74%" stop-color="#FF9F2E" stop-opacity="0" />
+      <stop offset="100%" stop-color="#F0761E" stop-opacity="0.5" />
     </radialGradient>''')
     # bry covers the whole bounce gradient: the stock ellipse cuts it off mid-fade and leaves a line above the mouth
     d.add(G("layer-face-inflated", volume(d, "face", [f'<path d="{head}" />'], dict(YELLOW, bry=46), (6, 9, 116, 111)), f'<path d="{head}" fill="url(#@rim)" />'))
@@ -399,13 +399,13 @@ def e_1faea():
     d.add(G("layer-eyebrows",
             brow(d, "brow-l", (31, 21.4), (42, 12.6), (56, 15.4), 4.6),
             brow(d, "brow-r", (77.5, 33), (82, 21), (104.5, 30.5), 5.2)))
-    d.add(G("layer-mouth", ink_path(d, "mouth", "M 52.6 97.4 C 53.4 91.4 57 90.6 59 94 C 61.4 98.2 67.4 98 70.6 91.8", 5.6, "#C9483B")))
+    d.add(G("layer-mouth", ink_path(d, "mouth", "M 52.6 97.4 C 53.4 91.4 57 90.6 59 94 C 61.4 98.2 67.4 98 70.6 91.8", 5.6, "#C2661F")))
     return d
 
 
 @emoji("1f626", "concerned")
 def e_1f626():
-    d = new("1f626", "frowning face with open mouth on a lineless circular sunset-shaded sphere with glossy plum eyes and an arched open frowning mouth with a rosy tongue.")
+    d = new("1f626", "frowning face with open mouth on a lineless circular honey-gold sphere with glossy plum eyes and an arched open frowning mouth with a coral tongue.")
     face(d)
     d.add(std_eyes(d, 52))
     mouth = "M 45 99 C 45 85 53 78 64 78 C 75 78 83 85 83 99 C 75 95.5 53 95.5 45 99 Z"
@@ -415,7 +415,7 @@ def e_1f626():
 
 @emoji("1f627", "concerned")
 def e_1f627():
-    d = new("1f627", "anguished face on a lineless circular sunset-shaded sphere with glossy plum eyes under steep worried brows and a wide open frowning mouth with an upper tooth bar and rosy tongue.")
+    d = new("1f627", "anguished face on a lineless circular honey-gold sphere with glossy plum eyes under steep worried brows and a wide open frowning mouth with an upper tooth bar and coral tongue.")
     face(d)
     d.add(std_eyes(d, 54))
     d.add(brow_pair(d, "worry-steep", y=1))
@@ -428,7 +428,7 @@ def e_1f627():
 
 @emoji("1f628", "concerned")
 def e_1f628():
-    d = new("1f628", "fearful face on a lineless circular sunset-shaded sphere with oversized glossy plum eyes, steep worried brows, and an open trembling frown showing a lower rosy tongue.")
+    d = new("1f628", "fearful face on a lineless circular honey-gold sphere with oversized glossy plum eyes, steep worried brows, and an open trembling frown showing a lower coral tongue.")
     face(d)
     d.add(G("layer-eyes", eye(d, "l", 41, 55, 12.5, 14.8, -1), eye(d, "r", 87, 55, 12.5, 14.8, 1)))
     d.add(brow_pair(d, "worry-steep", y=-1, dx=-1))
@@ -439,7 +439,7 @@ def e_1f628():
 
 @emoji("1f630", "concerned")
 def e_1f630():
-    d = new("1f630", "anxious face with sweat on a lineless circular sunset-shaded sphere with glossy plum eyes, worried brows, a small open frowning mouth, and a glossy blue sweat stream running down the temple.")
+    d = new("1f630", "anxious face with sweat on a lineless circular honey-gold sphere with glossy plum eyes, worried brows, a small open frowning mouth, and a glossy blue sweat stream running down the temple.")
     face(d)
     # cold sweat beads at the hairline and runs down the temple as one wet stream hugging the face contour
     d.add(G("layer-sweat", liquid_stream(d, (106, 30), (117, 42), (112.5, 58), 1.4, 5.4, side=1)))
@@ -452,7 +452,7 @@ def e_1f630():
 
 @emoji("1f625", "concerned")
 def e_1f625():
-    d = new("1f625", "sad but relieved face on a lineless circular sunset-shaded sphere with glossy plum eyes, worried brows, a small sculpted frown, and a glossy blue sweat drop sliding down from the brow.")
+    d = new("1f625", "sad but relieved face on a lineless circular honey-gold sphere with glossy plum eyes, worried brows, a small sculpted frown, and a glossy blue sweat drop sliding down from the brow.")
     face(d)
     d.add(std_eyes(d, 55))
     d.add(brow_pair(d, "worry", y=2))
@@ -464,7 +464,7 @@ def e_1f625():
 
 @emoji("1f622", "concerned")
 def e_1f622():
-    d = new("1f622", "crying face on a lineless circular sunset-shaded sphere with glossy plum eyes, sad worried brows, a small frown, and one big glossy tear rolling down the cheek.")
+    d = new("1f622", "crying face on a lineless circular honey-gold sphere with glossy plum eyes, sad worried brows, a small frown, and one big glossy tear rolling down the cheek.")
     face(d)
     # one tear slips out from under the lid and rolls down the cheek into a bead
     d.add(G("layer-tears", liquid_stream(d, (40, 62), (31, 68), (29, 87), 1.5, 5.6, side=-1)))
@@ -476,16 +476,16 @@ def e_1f622():
 
 @emoji("1f616", "concerned")
 def e_1f616():
-    d = new("1f616", "confounded face on a lineless circular sunset-shaded sphere with squeezed chevron eyes and a wobbly wavy mouth.")
+    d = new("1f616", "confounded face on a lineless circular honey-gold sphere with squeezed chevron eyes and a wobbly wavy mouth.")
     face(d)
     d.add(chevron_eyes(d, y=-2))
-    d.add(G("layer-mouth", ink_path(d, "mouth", "M 38 96 C 45 86 53 86 60 93 S 76 101 90 90", 7.0, "#C9483B")))
+    d.add(G("layer-mouth", ink_path(d, "mouth", "M 38 96 C 45 86 53 86 60 93 S 76 101 90 90", 7.0, "#C2661F")))
     return d
 
 
 @emoji("1f623", "concerned")
 def e_1f623():
-    d = new("1f623", "persevering face on a lineless circular sunset-shaded sphere with squeezed chevron eyes and a wide strained frown.")
+    d = new("1f623", "persevering face on a lineless circular honey-gold sphere with squeezed chevron eyes and a wide strained frown.")
     face(d)
     d.add(chevron_eyes(d, y=-2))
     d.add(G("layer-mouth", mouth_q(d, "mouth", (44, 100), (64, 80), (84, 100), 7.4)))
@@ -494,7 +494,7 @@ def e_1f623():
 
 @emoji("1f61e", "concerned")
 def e_1f61e():
-    d = new("1f61e", "disappointed face on a lineless circular sunset-shaded sphere with downturned closed eyes and a small sculpted frown.")
+    d = new("1f61e", "disappointed face on a lineless circular honey-gold sphere with downturned closed eyes and a small sculpted frown.")
     face(d)
     # no brows: closed arcs under brows read as two stacked bars per eye (spec 5.2, 14.2)
     d.add(closed_arcs(d, y=4, down=True, w=6.2))
@@ -504,7 +504,7 @@ def e_1f61e():
 
 @emoji("1f613", "concerned")
 def e_1f613():
-    d = new("1f613", "downcast face with sweat on a lineless circular sunset-shaded sphere with heavy-lidded glossy eyes, worried brows, a small frown, and a blue sweat drop.")
+    d = new("1f613", "downcast face with sweat on a lineless circular honey-gold sphere with heavy-lidded glossy eyes, worried brows, a small frown, and a blue sweat drop.")
     face(d)
     d.add(halflid_eyes(d, 58, lid=False))  # brows act as the lids; a lid stroke would read as a second brow
     d.add(brow_pair(d, "worry", y=3))
@@ -515,7 +515,7 @@ def e_1f613():
 
 @emoji("1f629", "concerned")
 def e_1f629():
-    d = new("1f629", "weary face on a lineless circular sunset-shaded sphere with heavy, drooping half-lidded glossy eyes under slanted worried brows and a wide wailing open mouth with a rosy tongue.")
+    d = new("1f629", "weary face on a lineless circular honey-gold sphere with heavy, drooping half-lidded glossy eyes under slanted worried brows and a wide wailing open mouth with a coral tongue.")
     face(d)
     # half-lidded (brows act as the lids, no lid stroke) so it no longer reads as a copy of the wide-eyed fearful face
     d.add(halflid_eyes(d, 57, lid=False))
@@ -527,7 +527,7 @@ def e_1f629():
 
 @emoji("1f62b", "concerned")
 def e_1f62b():
-    d = new("1f62b", "tired face on a lineless circular sunset-shaded sphere with squeezed chevron eyes and a wide strained grimace baring two clenched rows of teeth with a dark bite line between them, framed by a plum lip rim.")
+    d = new("1f62b", "tired face on a lineless circular honey-gold sphere with squeezed chevron eyes and a wide strained grimace baring two clenched rows of teeth with a dark bite line between them, framed by a plum lip rim.")
     face(d)
     d.add(chevron_eyes(d, y=-4))
     mouth = "M 33 99 Q 64 68 95 99 Q 64 112 33 99 Z"
@@ -547,7 +547,7 @@ def e_1f62b():
     divs = ('<g fill="none" stroke="#C9B6D6" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round">' + "".join(segs) + '</g>')
     inner = ('      <path d="M 33 99 Q 64 68 95 99 Q 64 112 33 99 Z" fill="url(#@teeth)" />\n'
              f'      {divs}\n'
-             '      <path d="M 33 99.5 Q 64 91 95 99.5" fill="none" stroke="#451732" stroke-width="3.4" stroke-linecap="round" />')
+             '      <path d="M 33 99.5 Q 64 91 95 99.5" fill="none" stroke="#5C1D2C" stroke-width="3.4" stroke-linecap="round" />')
     d.add(G("layer-mouth", cavity(d, "mouth", mouth, inner, seam_w=5.4)))
     return d
 
@@ -572,14 +572,14 @@ def cbox(cs):
     return (x0, y0, x1 - x0, y1 - y0)
 
 
-def cloud(doc, name, cs, ramp=WHITE, shadow="#CC5229", shadow_op=0.18):
+def cloud(doc, name, cs, ramp=WHITE, shadow="#C46A1E", shadow_op=0.18):
     blur_filters(doc)
     sh = "".join(circles_shapes(cs))
     out = f'<g transform="translate(1.2 1.8)" fill="{shadow}" fill-opacity="{f(shadow_op)}" filter="url(#@blur-shadow)">{sh}</g>\n    '
     return out + volume(doc, name, circles_shapes(cs), ramp, cbox(cs))
 
 
-def shadow_path(doc, d, dx=1.2, dy=1.8, color="#CC5229", op=0.2, blur="blur-shadow"):
+def shadow_path(doc, d, dx=1.2, dy=1.8, color="#C46A1E", op=0.2, blur="blur-shadow"):
     blur_filters(doc)
     return f'<path d="{d}" transform="translate({f(dx)} {f(dy)})" fill="{color}" fill-opacity="{f(op)}" filter="url(#@{blur})" />'
 
@@ -598,7 +598,7 @@ def pbox(pts, pad=0):
 # ============================================================================= FACE NEGATIVE
 @emoji("1f624", "negative")
 def e_1f624():
-    d = new("1f624", "face with steam from nose on a lineless circular sunset-shaded sphere with glossy plum eyes under determined inward-slanting brows, a firm small frown, and two white jets of steam that shoot out of the nostrils and swell into clouds over the cheeks.")
+    d = new("1f624", "face with steam from nose on a lineless circular honey-gold sphere with glossy plum eyes under determined inward-slanting brows, a firm small frown, and two white jets of steam that shoot out of the nostrils and swell into clouds over the cheeks.")
     face(d)
     d.add(std_eyes(d, 54))
     d.add(brow_pair(d, "angry", y=1))
@@ -612,7 +612,7 @@ def e_1f624():
         shapes = [f'<path d="{path}" />'] + circles_shapes(puffs)
         side = "r" if k > 0 else "l"
         x0 = 66 if k > 0 else 7
-        return (f'<g clip-path="url(#@clip-face)"><g transform="translate(1 1.8)" fill="#CC5229" fill-opacity="0.24" filter="url(#@blur-shadow)">{"".join(shapes)}</g></g>\n    '
+        return (f'<g clip-path="url(#@clip-face)"><g transform="translate(1 1.8)" fill="#C46A1E" fill-opacity="0.24" filter="url(#@blur-shadow)">{"".join(shapes)}</g></g>\n    '
                 + volume(d, f"steam-{side}", shapes, WHITE, (x0, 70, 55, 34)))
     blur_filters(d)
     d.add(G("layer-steam", jet(-1), jet(1)))
@@ -645,9 +645,9 @@ def e_1f620():
 def symbol_bar(doc):
     bar = round_poly([(32, 81.5), (96, 81.5), (96, 104.5), (32, 104.5)], 10)
     doc.d("bar-grad", """<linearGradient id="@bar-grad" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
+      <stop offset="0%" stop-color="#2E1420" />
       <stop offset="60%" stop-color="#3B1A2E" />
-      <stop offset="100%" stop-color="#582344" />
+      <stop offset="100%" stop-color="#6E3434" />
     </linearGradient>""")
     doc.d("clip-bar", f'<clipPath id="@clip-bar"><path d="{bar}" /></clipPath>')
     blur_filters(doc)
@@ -661,7 +661,7 @@ def symbol_bar(doc):
            '<circle cx="70.6" cy="98.2" r="1.45" />'
            '<circle cx="82" cy="98.2" r="1.45" />'
            '</g>')
-    return f'''<path d="{bar}" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.2" filter="url(#@blur-shadow)" />
+    return f'''<path d="{bar}" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.2" filter="url(#@blur-shadow)" />
     <path d="{bar}" fill="url(#@bar-grad)" />
     <g clip-path="url(#@clip-bar)">
       <path d="M 38 84 L 90 84" stroke="#8C5978" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" filter="url(#@blur-ridge)" />
@@ -696,7 +696,7 @@ def devil_horns(doc):
 
 @emoji("1f608", "negative")
 def e_1f608():
-    d = new("1f608", "smiling face with horns on a lineless circular violet-ramp sphere with two curved violet horns, glossy plum eyes under mischievous slanted brows, and a wide open grin with a tooth bar and rosy tongue.")
+    d = new("1f608", "smiling face with horns on a lineless circular violet-ramp sphere with two curved violet horns, glossy plum eyes under mischievous slanted brows, and a wide open grin with a tooth bar and coral tongue.")
     start = len(d.layers)
     d.add(devil_horns(d))
     face(d, PURPLE_FACE)
@@ -790,7 +790,7 @@ def sheen(doc, d_path, w=3.0, color="#E8AA7C", op=0.44):
 
 @emoji("1f4a9", "costume")
 def e_1f4a9():
-    d = new("1f4a9", "pile of poo: a plump lineless three-tier cinnamon-brown swirl with a curled tip, soft scalloped tier shadows, glossy plum eyes with dual catchlights, and a cheerful open smile with a rosy tongue.")
+    d = new("1f4a9", "pile of poo: a plump lineless three-tier cinnamon-brown swirl with a curled tip, soft scalloped tier shadows, glossy plum eyes with dual catchlights, and a cheerful open smile with a coral tongue.")
     blur_filters(d)
     t1, t2, t3 = (64, 96, 50, 21), (64, 70, 39, 19), (64, 46, 27, 16)
     tip = "M 50 38 C 44 26 56 12 74 8 C 70 15 80 22 80 34 C 80 44 54 46 50 38 Z"
@@ -1012,9 +1012,9 @@ def e_1f916():
     </linearGradient>''')
     d.d("orb", '''<radialGradient id="@orb" gradientUnits="userSpaceOnUse" cx="61" cy="12" r="11" fx="60" fy="10">
       <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="34%" stop-color="#FF8DA8" />
+      <stop offset="34%" stop-color="#FFA595" />
       <stop offset="72%" stop-color="#FF4F86" />
-      <stop offset="100%" stop-color="#D1285C" />
+      <stop offset="100%" stop-color="#DB4A55" />
     </radialGradient>''')
     d.d("bezel", '''<linearGradient id="@bezel" x1="30%" y1="0%" x2="70%" y2="100%">
       <stop offset="0%" stop-color="#82759E" />
@@ -1059,7 +1059,7 @@ EAR_IN_D = "M 16.5 38 C 20.5 26 14.5 18.5 20 8.5 Q 22.5 4.5 26.5 7 C 34 11.5 42 
 
 
 def cat_head(doc, ramp=YELLOW, blush_y=None, blush_strength=0.34, whiskers=None):
-    """Scalloped-ear cat head: same sunset sphere as every hero face, plus ears, whiskers and a rosy nose (local r=56 frame)."""
+    """Scalloped-ear cat head: same honey sphere as every hero face, plus ears, whiskers and a rosy nose (local r=56 frame)."""
     ex = cheek_blush(doc, blush_y, blush_strength, rx=15, ry=10.5, xs=(26, 102)) if blush_y else ""
     sph = face_sphere(doc, ramp, ex)
     earL = EAR_D
@@ -1074,7 +1074,7 @@ def cat_head(doc, ramp=YELLOW, blush_y=None, blush_strength=0.34, whiskers=None)
     doc.d("nose", """<linearGradient id="@nose" x1="30%" y1="0%" x2="60%" y2="100%">
       <stop offset="0%" stop-color="#FFB3C9" />
       <stop offset="50%" stop-color="#FF6EA6" />
-      <stop offset="100%" stop-color="#D1285C" />
+      <stop offset="100%" stop-color="#DB4A55" />
     </linearGradient>""")
     blur_filters(doc)
     doc.add(G("layer-ears",
@@ -1090,7 +1090,7 @@ def cat_head(doc, ramp=YELLOW, blush_y=None, blush_strength=0.34, whiskers=None)
     nose = round_poly([(55.5, 64.5), (72.5, 64.5), (64, 76)], 3.6)
     doc.add(G("layer-whiskers", wh))
     doc.add(G("layer-nose",
-              f'<path d="{nose}" transform="translate(0.6 1.6)" fill="#C9483B" fill-opacity="0.24" filter="url(#@blur-shadow)" />',
+              f'<path d="{nose}" transform="translate(0.6 1.6)" fill="#C2661F" fill-opacity="0.24" filter="url(#@blur-shadow)" />',
               f'<path d="{nose}" fill="url(#@nose)" />',
               '<ellipse cx="60.4" cy="67.4" rx="2.6" ry="1.4" transform="rotate(-18 60.4 67.4)" fill="#FFFFFF" fill-opacity="0.8" />'))
 
@@ -1112,12 +1112,12 @@ def cat_grin(doc, tongue=True):
 
 
 def cat_frown(doc, w=5.6):
-    return G("layer-mouth", ink_path(doc, "mouth", "M 46 94 C 47 85 50.5 80.5 55.5 80.5 C 60 80.5 62.4 82.6 64 86 C 65.6 82.6 68 80.5 72.5 80.5 C 77.5 80.5 81 85 82 94", w, "#C9483B"))
+    return G("layer-mouth", ink_path(doc, "mouth", "M 46 94 C 47 85 50.5 80.5 55.5 80.5 C 60 80.5 62.4 82.6 64 86 C 65.6 82.6 68 80.5 72.5 80.5 C 77.5 80.5 81 85 82 94", w, "#C2661F"))
 
 
 @emoji("1f63a", "cat")
 def e_1f63a():
-    d = new("1f63a", "grinning cat: a lineless circular sunset-shaded cat face with pink-lined pointed ears, glossy plum eyes with dual catchlights, a rosy nose with whiskers, and a wide open grin with a rosy tongue.")
+    d = new("1f63a", "grinning cat: a lineless circular honey-gold cat face with pink-lined pointed ears, glossy plum eyes with dual catchlights, a rosy nose with whiskers, and a wide open grin with a coral tongue.")
     s0 = len(d.layers)
     cat_head(d)
     d.add(cat_eyes(d))
@@ -1128,7 +1128,7 @@ def e_1f63a():
 
 @emoji("1f638", "cat")
 def e_1f638():
-    d = new("1f638", "grinning cat with smiling eyes: a lineless circular sunset-shaded cat face with pink-lined ears, upward-arched smiling eyes, rosy nose and whiskers, and a wide open grin with a rosy tongue.")
+    d = new("1f638", "grinning cat with smiling eyes: a lineless circular honey-gold cat face with pink-lined ears, upward-arched smiling eyes, rosy nose and whiskers, and a wide open grin with a coral tongue.")
     s0 = len(d.layers)
     cat_head(d)
     d.add(closed_arcs(d, y=-2, w=6.0, xl=40, xr=88, span=12.5, rise=9))
@@ -1139,7 +1139,7 @@ def e_1f638():
 
 @emoji("1f639", "cat")
 def e_1f639():
-    d = new("1f639", "cat with tears of joy: a lineless circular sunset-shaded cat face with pink-lined ears, squeezed chevron laughing eyes, rosy nose and whiskers, a wide open laughing mouth, and glossy blue tears streaming from under both eyes down the cheeks.")
+    d = new("1f639", "cat with tears of joy: a lineless circular honey-gold cat face with pink-lined ears, squeezed chevron laughing eyes, rosy nose and whiskers, a wide open laughing mouth, and glossy blue tears streaming from under both eyes down the cheeks.")
     s0 = len(d.layers)
     # nudge whiskers lower (+5..6px Y) so cheek-hugging tears clear the upper whiskers cleanly with zero overlap
     wh = ('<path d="M 16 80 Q 26.5 80.5 37 83" /><path d="M 19 90.5 Q 28.5 89 38 90" />'
@@ -1156,7 +1156,7 @@ def e_1f639():
 
 @emoji("1f63b", "cat")
 def e_1f63b():
-    d = new("1f63b", "smiling cat with heart-eyes: a lineless circular sunset-shaded cat face with pink-lined ears, two plump glossy red hearts for eyes, rosy cheeks and nose, whiskers, and a wide open smile with a rosy tongue.")
+    d = new("1f63b", "smiling cat with heart-eyes: a lineless circular honey-gold cat face with pink-lined ears, two plump glossy red hearts for eyes, rosy cheeks and nose, whiskers, and a wide open smile with a coral tongue.")
     s0 = len(d.layers)
     cat_head(d, blush_y=82)
     hl, hxml = heart(d, "hl", "red", Place(0.33, 42 - 64, 52 - 65))
@@ -1169,7 +1169,7 @@ def e_1f63b():
 
 @emoji("1f63c", "cat")
 def e_1f63c():
-    d = new("1f63c", "cat with wry smile: a lineless circular sunset-shaded cat face with pink-lined ears, glossy plum eyes, one raised brow over a low flat brow, rosy nose and whiskers, and a lopsided smirking mouth.")
+    d = new("1f63c", "cat with wry smile: a lineless circular honey-gold cat face with pink-lined ears, glossy plum eyes, one raised brow over a low flat brow, rosy nose and whiskers, and a lopsided smirking mouth.")
     s0 = len(d.layers)
     cat_head(d)
     d.add(cat_eyes(d, y=52))
@@ -1183,7 +1183,7 @@ def e_1f63c():
 
 @emoji("1f63d", "cat")
 def e_1f63d():
-    d = new("1f63d", "kissing cat: a lineless circular sunset-shaded cat face with pink-lined ears, peaceful closed arched eyes, rosy cheeks, nose and whiskers, and a small puckered kissing mouth.")
+    d = new("1f63d", "kissing cat: a lineless circular honey-gold cat face with pink-lined ears, peaceful closed arched eyes, rosy cheeks, nose and whiskers, and a small puckered kissing mouth.")
     s0 = len(d.layers)
     cat_head(d, blush_y=82)
     d.add(closed_arcs(d, y=-2, w=6.0, xl=40, xr=88, span=12.5, rise=9))
@@ -1194,7 +1194,7 @@ def e_1f63d():
 
 @emoji("1f640", "cat")
 def e_1f640():
-    d = new("1f640", "weary cat: a lineless circular sunset-shaded cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a wide open screaming mouth.")
+    d = new("1f640", "weary cat: a lineless circular honey-gold cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a wide open screaming mouth.")
     s0 = len(d.layers)
     cat_head(d)
     d.add(G("layer-eyes", eye_wide(d, "l", 38, 48, 14.5, 6, look=(1, 1)), eye_wide(d, "r", 90, 48, 14.5, 6, look=(-1, 1))))
@@ -1206,7 +1206,7 @@ def e_1f640():
 
 @emoji("1f63f", "cat")
 def e_1f63f():
-    d = new("1f63f", "crying cat: a lineless circular sunset-shaded cat face with pink-lined ears, glossy plum eyes under sad worried brows, rosy nose and whiskers, a small downturned mouth, and a big glossy blue tear rolling down the cheek.")
+    d = new("1f63f", "crying cat: a lineless circular honey-gold cat face with pink-lined ears, glossy plum eyes under sad worried brows, rosy nose and whiskers, a small downturned mouth, and a big glossy blue tear rolling down the cheek.")
     s0 = len(d.layers)
     # trim whisker inner tips outward symmetrically so the tear falls steeply down the inner cheek with zero overlap
     wh = ('<path d="M 12 74 Q 20 74.5 27.5 76.5" /><path d="M 14 85 Q 21 84 27 84.5" />'
@@ -1904,8 +1904,8 @@ def e_1f573():
     d = new("1f573", "hole: a dark plum pit sunk into a plump lineless caramel-brown ground disc, with a sunlit lower lip, soft inner wall shading, and a deep glowing-berry void.")
     blur_filters(d)
     d.d("pit", '''<radialGradient id="@pit" gradientUnits="userSpaceOnUse" cx="64" cy="84" r="44" fx="64" fy="88">
-      <stop offset="0%" stop-color="#1D0B17" />
-      <stop offset="55%" stop-color="#26111F" />
+      <stop offset="0%" stop-color="#2A0E18" />
+      <stop offset="55%" stop-color="#2E1420" />
       <stop offset="100%" stop-color="#6A3030" />
     </radialGradient>''')
     d.d("clip-rim", '<clipPath id="@clip-rim"><ellipse cx="64" cy="70" rx="54" ry="33" /></clipPath>')
@@ -1913,7 +1913,7 @@ def e_1f573():
     d.add(G("layer-pit",
             '<ellipse cx="64" cy="72" rx="42" ry="22" fill="#54222D" fill-opacity="0.45" filter="url(#@blur-shadow)" />',
             '<ellipse cx="64" cy="72" rx="40" ry="21" fill="url(#@pit)" />',
-            '<ellipse cx="64" cy="86" rx="22" ry="5" fill="#BD5B8D" fill-opacity="0.28" filter="url(#@blur-shadow)" />',
+            '<ellipse cx="64" cy="86" rx="22" ry="5" fill="#E08A55" fill-opacity="0.28" filter="url(#@blur-shadow)" />',
             '<g clip-path="url(#@clip-rim)"><path d="M 22 82 A 44 26 0 0 0 106 82" fill="none" stroke="#FFD9A6" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" filter="url(#@blur-ridge)" /></g>'))
     return d
 

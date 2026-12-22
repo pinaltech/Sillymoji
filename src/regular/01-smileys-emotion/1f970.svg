@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f970 desc-1f970">
   <title id="title-1f970">Smiling Face with Hearts (U+1F970)</title>
-  <desc id="desc-1f970">Sillymoji smiling face with hearts on a lineless circular sunset-shaded sphere with upward closed-eye arcs, soft rosy cheek blush and a warm smile, surrounded by three floating glossy red hearts.</desc>
+  <desc id="desc-1f970">Sillymoji smiling face with hearts on a lineless circular honey-gold sphere with upward closed-eye arcs, soft rosy cheek blush and a warm smile, surrounded by three floating glossy red hearts.</desc>
 
   <defs>
-    <radialGradient id="s1f970-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    <radialGradient id="s1f970-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
 
-    <radialGradient id="s1f970-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    <radialGradient id="s1f970-face-bounce" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f970-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    <radialGradient id="s1f970-face-crown" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f970-clip-face">
@@ -31,7 +31,7 @@
     <radialGradient id="s1f970-blush" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.46" />
       <stop offset="54%" stop-color="#FF6B8A" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#FF832B" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f970-clip-ink-1">
@@ -101,8 +101,8 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f970-face-base)" />
     <g clip-path="url(#s1f970-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f970-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f970-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f970-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f970-face-crown)" />
     </g>
   </g>
 
@@ -113,17 +113,17 @@
 
   <g id="layer-eyes">
     <g id="eye-left">
-    <path d="M 32.87 63.43 Q 42 51.02 51.13 63.43" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="5.96" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
+    <path d="M 32.87 63.43 Q 42 51.02 51.13 63.43" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.96" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
     <g clip-path="url(#s1f970-clip-ink-1)"><path d="M 30.55 60.02 Q 42 44.47 53.45 60.02 A 2.88 2.88 0 0 1 48.81 63.43 Q 42 54.18 35.19 63.43 A 2.88 2.88 0 0 1 30.55 60.02 Z" fill="#3B1A2E" /><path d="M 31.71 60.87 Q 42 46.9 52.29 60.87" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.42" stroke-linecap="round" filter="url(#s1f970-blur-ridge)" /></g>
     </g>
     <g id="eye-right">
-    <path d="M 76.87 63.43 Q 86 51.02 95.13 63.43" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="5.96" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
+    <path d="M 76.87 63.43 Q 86 51.02 95.13 63.43" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.96" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
     <g clip-path="url(#s1f970-clip-ink-2)"><path d="M 74.55 60.02 Q 86 44.47 97.45 60.02 A 2.88 2.88 0 0 1 92.81 63.43 Q 86 54.18 79.19 63.43 A 2.88 2.88 0 0 1 74.55 60.02 Z" fill="#3B1A2E" /><path d="M 75.71 60.87 Q 86 46.9 96.29 60.87" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.42" stroke-linecap="round" filter="url(#s1f970-blur-ridge)" /></g>
     </g>
   </g>
 
   <g id="layer-mouth">
-    <path d="M 45 82.2 Q 64 101.2 83 82.2" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
+    <path d="M 45 82.2 Q 64 101.2 83 82.2" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f970-blur-shadow)" />
     <g clip-path="url(#s1f970-clip-ink-3)"><path d="M 47.55 77.95 Q 64 94.41 80.45 77.95 A 3.6 3.6 0 0 1 85.55 83.05 Q 64 104.59 42.45 83.05 A 3.6 3.6 0 0 1 47.55 77.95 Z" fill="#3B1A2E" /><path d="M 46.27 79.23 Q 64 96.95 81.73 79.23" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.02" stroke-linecap="round" filter="url(#s1f970-blur-ridge)" /></g>
   </g>
 

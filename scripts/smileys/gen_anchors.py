@@ -9,6 +9,9 @@ import math
 import os
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import tokens as T  # noqa: E402
+
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 REG = {}
 
@@ -73,31 +76,30 @@ VERT = 'x1="50%" y1="0%" x2="50%" y2="100%"'
 
 
 def face_grads():
-    return (rad("face-base", f'{USER} cx="58" cy="46" r="76" fx="46" fy="24"',
-                (0, "#FFF587"), (28, "#FFE03D"), (58, "#FFB326"), (82, "#FF832B"), (94, "#F7645C"), (100, "#F25782")),
-            rad("face-bounce", f'{USER} cx="64" cy="122" r="44"', (0, "#FF6BA6", 0.72), (46, "#FF668E", 0.34), (100, "#FF7D54", 0)),
-            rad("face-crown", f'{USER} cx="56" cy="24" r="34"', (0, "#FFFCE0", 0.52), (55, "#FFF49E", 0.18), (100, "#FFE03D", 0)))
+    return (rad("face-base", T.SPHERE, *T.FACE["base"]),
+            rad("face-bounce", T.GLOW_BOX, *T.FACE["bounce"]),
+            rad("face-crown", T.GLOW_BOX, *T.FACE["crown"]))
 
 
 def eye_base(mid, low):
-    return lin("eye-base", 'x1="46%" y1="0%" x2="54%" y2="100%"', (0, "#26111F"), (mid, "#36182B"), (low, "#582344"), (100, "#873865"))
+    return lin("eye-base", 'x1="46%" y1="0%" x2="54%" y2="100%"', *T.lens(mid, low))
 
 
 CATCHLIGHT = lin("catchlight", 'x1="20%" y1="0%" x2="80%" y2="100%"', (0, "#FFFFFF", 0.96), (100, "#FFF4EA", 0.86))
 
 
 def eye_grads():
-    return join(lin("eye-halo", 'x1="50%" y1="45%" x2="50%" y2="100%"', (0, "#FFF2EE", 0), (52, "#FFF2EE", 0.28), (100, "#FFF9F7", 0.62)),
+    return join(lin("eye-halo", 'x1="50%" y1="45%" x2="50%" y2="100%"', *T.halo()),
                 eye_base(52, 82),
-                rad("eye-berry", 'cx="50%" cy="58%" r="50%"', (0, "#BD5B8D", 0.46), (60, "#8F3A68", 0.18), (100, "#36182B", 0)),
+                rad("eye-berry", 'cx="50%" cy="58%" r="50%"', *T.glow()),
                 CATCHLIGHT)
 
 
 def big_eye_grads():
-    halo = lin("socket-halo", 'x1="50%" y1="36%" x2="50%" y2="100%"', (0, "#FFF2EE", 0), (42, "#FFF2EE", 0.34), (100, "#FFF9F7", 0.76))
+    halo = lin("socket-halo", 'x1="50%" y1="36%" x2="50%" y2="100%"', *T.halo(42, 0.34, 0.76))
     return halo, join(eye_base(50, 80),
-                      rad("eye-berry", 'cx="50%" cy="56%" r="50%" fx="50%" fy="58%"', (0, "#BD5B8D", 0.54), (58, "#8F3A68", 0.22), (100, "#36182B", 0)),
-                      rad("eye-rim", 'cx="50%" cy="48%" r="54%" fx="50%" fy="48%"', (0, "#26111F", 0), (76, "#26111F", 0), (100, "#1D0B17", 0.36)),
+                      rad("eye-berry", 'cx="50%" cy="56%" r="50%" fx="50%" fy="58%"', *T.glow(0.54, 58, 0.22)),
+                      rad("eye-rim", 'cx="50%" cy="48%" r="54%" fx="50%" fy="48%"', *T.eye_rim()),
                       CATCHLIGHT)
 
 
@@ -108,8 +110,8 @@ def ell(cx, cy, rx, ry, attrs):
 
 def sphere(extra=(), outline=None):
     shape = f'<path d="{outline}" fill="url(#@face-base)" />' if outline else '<circle cx="64" cy="64" r="56" fill="url(#@face-base)" />'
-    rows = [ell(64, 121, 50, 22, 'fill="url(#@face-bounce)"'),
-            ell(56, 24, 34, 18, 'transform="rotate(-10 56 24)" fill="url(#@face-crown)"'), *extra]
+    rows = [f'<ellipse {T.BOUNCE_ELL} fill="url(#@face-bounce)" />',
+            f'<ellipse {T.CROWN_ELL} fill="url(#@face-crown)" />', *extra]
     return (f'  <g id="layer-face-sphere">\n    {shape}\n    <g clip-path="url(#@clip-face)">\n'
             + "".join(f"      {r}\n" for r in rows) + "    </g>\n  </g>")
 
@@ -122,7 +124,7 @@ SIDES = (("left", "l", -1), ("right", "r", 1))
 
 
 def eyes(xs, cy, rx, ry, berry_rx, catch_dx, dot_dy):
-    halo = "".join("    " + ell(n1(x + s * 0.3), n1(cy + 1.6), n1(rx + 0.8), n1(ry + 0.8), 'fill="#D95E32" fill-opacity="0.14" filter="url(#@blur-shadow)"') + "\n"
+    halo = "".join("    " + ell(n1(x + s * 0.3), n1(cy + 1.6), n1(rx + 0.8), n1(ry + 0.8), 'fill="#C8741C" fill-opacity="0.14" filter="url(#@blur-shadow)"') + "\n"
                    for x, s in zip(xs, (-1, 1)))
     halo += "".join("    " + ell(n1(x + s * 0.2), n1(cy + 0.8), n1(rx + 0.8), n1(ry + 0.7), 'fill="url(#@eye-halo)"') + "\n" for x, s in zip(xs, (-1, 1)))
     out = []
@@ -141,7 +143,7 @@ def big_eyes(cy, dot_dy, dot_r):
     """Oversized pleading eyes (rx 15, ry 16.5): halo layer + eye layer."""
     xs = (42, 86)
     halo = "\n".join("    " + ell(n1(x + s * dx), n1(cy + dy), 16.4, 17.8, look)
-                     for dx, dy, look in ((0.8, 3.1, 'fill="#D95E32" fill-opacity="0.16" filter="url(#@blur-shadow)"'), (0.6, 1.7, 'fill="url(#@socket-halo)"'))
+                     for dx, dy, look in ((0.8, 3.1, 'fill="#C8741C" fill-opacity="0.16" filter="url(#@blur-shadow)"'), (0.6, 1.7, 'fill="url(#@socket-halo)"'))
                      for x, s in zip(xs, (-1, 1)))
     out = []
     for (side, k, _), x in zip(SIDES, xs):
@@ -194,7 +196,7 @@ def flip(pts):
 
 class Ink:
     """Shader 4 tube: contact shadow, plum capsule, feathered ridge (its line is hand-placed, not a plain offset)."""
-    def __init__(self, name, pts, r, ridge, ridge_w, shadow_w, shadow="#CC5229", dy=1.7):
+    def __init__(self, name, pts, r, ridge, ridge_w, shadow_w, shadow="#C46A1E", dy=1.7):
         self.name, self.pts, self.r, self.ridge, self.ridge_w, self.shadow_w, self.shadow, self.dy = name, pts, r, ridge, ridge_w, shadow_w, shadow, dy
         self.outline = capsule(*pts, r)
 
@@ -237,22 +239,22 @@ def g_1f600():
     teeth = "M 36.8 72.2 Q 64.0 75.5 91.2 72.2 L 91.0 77.0 C 90.8 78.6 89.4 79.6 87.4 79.9 Q 64.0 82.6 40.6 79.9 C 38.6 79.6 37.2 78.6 37.0 77.0 Z"
     defs = [clips(FACE_CLIP, *eye_clips(xs, cy, rx, ry), ("mouth", f'<path d="{mouth}" />')),
             blurs(SHADOW, SOFT), join(*face_grads()), eye_grads(),
-            join(lin("mouth-cavity", VERT, (0, "#26101E"), (55, "#451732"), (100, "#6B2046")),
-                 lin("teeth", VERT, (0, "#FFFFFF"), (70, "#F6F7FC"), (100, "#DDE3F3")),
-                 rad("tongue", f'{USER} cx="64" cy="96.5" r="20" fx="60" fy="93"', (0, "#FF8DA8"), (55, "#FF5480"), (100, "#D1285C")))]
+            join(lin("mouth-cavity", VERT, *T.CAVITY),
+                 lin("teeth", VERT, *T.TEETH),
+                 rad("tongue", f'{USER} cx="64" cy="96.5" r="20" fx="60" fy="93"', *T.tongue()))]
     grin = f'''  <g id="layer-mouth">
-    <path d="{mouth}" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.16" filter="url(#@blur-shadow)" />
+    <path d="{mouth}" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#@blur-shadow)" />
 
     <path d="{mouth}" fill="url(#@mouth-cavity)" />
 
     <g clip-path="url(#@clip-mouth)">
-      <path d="M 35.0 78.8 Q 64.0 82.0 93.0 78.8 L 93.0 81.8 Q 64.0 85.0 35.0 81.8 Z" fill="#1D0B17" fill-opacity="0.32" filter="url(#@blur-soft)" />
+      <path d="M 35.0 78.8 Q 64.0 82.0 93.0 78.8 L 93.0 81.8 Q 64.0 85.0 35.0 81.8 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#@blur-soft)" />
       <path d="{teeth}" fill="url(#@teeth)" />
       <ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" fill="url(#@tongue)" />
-      <path d="{mouth}" fill="none" stroke="#331528" stroke-width="2.6" />
+      <path d="{mouth}" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>'''
-    return svg("1f600", "Grinning Face (U+1F600)", "Sillymoji grinning face emoji on a lineless circular sunset-shaded sphere with glossy warm-plum vertical-oval eyes, dual specular catchlights, and a joyful open grin featuring a tucked upper tooth bar framed by a clean plum lip seam and a smooth rosy tongue.",
+    return svg("1f600", "Grinning Face (U+1F600)", "Sillymoji grinning face emoji on a lineless circular honey-gold sphere with glossy warm-plum vertical-oval eyes, dual specular catchlights, and a joyful open grin featuring a tucked upper tooth bar framed by a clean plum lip seam and a smooth coral tongue.",
                defs, [sphere(), eyes(xs, cy, rx, ry, 6.8, 2.9, 5.2), grin])
 
 
@@ -260,10 +262,10 @@ def g_1f600():
 def g_1f60a():
     left = Ink("eye-l", [(31, 62.5), (42, 47), (53, 62.5)], 3.6, [(30.8, 60.2), (42, 44.8), (53.2, 60.2)], 3.0, 7.4)
     right = left.moved("eye-r", lambda p: shift(p, 44))
-    smile = Ink("mouth", [(44.5, 80.5), (64, 99.5), (83.5, 80.5)], 3.6, [(44.8, 78.3), (64, 97), (83.2, 78.3)], 3.0, 7.4, "#C9483B")
+    smile = Ink("mouth", [(44.5, 80.5), (64, 99.5), (83.5, 80.5)], 3.6, [(44.8, 78.3), (64, 97), (83.2, 78.3)], 3.0, 7.4, "#C2661F")
     defs = [clips(FACE_CLIP, left.clip(), right.clip(), smile.clip()), blurs(SHADOW, RIDGE), join(*face_grads()),
-            rad("blush", 'cx="50%" cy="50%" r="50%"', (0, "#FF5E8A", 0.46), (54, "#FF6B8A", 0.22), (100, "#FF832B", 0))]
-    return svg("1f60a", "Smiling Face with Smiling Eyes (U+1F60A)", "Sillymoji smiling face with smiling eyes on a lineless circular sunset-shaded sphere with sculpted warm-plum open-ended upward eye arcs, soft rose-coral cheek blush blooms, and a warm curved smile.",
+            rad("blush", 'cx="50%" cy="50%" r="50%"', *T.blush(0.46))]
+    return svg("1f60a", "Smiling Face with Smiling Eyes (U+1F60A)", "Sillymoji smiling face with smiling eyes on a lineless circular honey-gold sphere with sculpted warm-plum open-ended upward eye arcs, soft rose-coral cheek blush blooms, and a warm curved smile.",
                defs, [sphere(blush((29, 99), 76, 16.5, 12.5)), ink_pair("layer-eyes", "eye", left, right, (0.83, 0.8, 58.6)), ink_mouth(smile)])
 
 
@@ -289,8 +291,8 @@ def g_1f62d():
                  lin("pool-rim-bounce", f'{USER} x1="64" y1="117" x2="64" y2="124"', (0, "#7080FF", 0), (65, "#7D88FF", 0.34), (100, "#9CA8FF", 0.52)),
                  lin("tear-sheen", VERT, (0, "#FFFFFF", 0.86), (60, "#C4FFFF", 0.38), (100, "#A3F0FF", 0)),
                  lin("pool-glint", 'x1="0%" y1="50%" x2="100%" y2="50%"', (0, "#FFFFFF", 0), (22, "#FFFFFF", 0.86), (50, "#F0FDFF", 0.92), (78, "#FFFFFF", 0.82), (100, "#FFFFFF", 0))),
-            join(lin("mouth-cavity", VERT, (0, "#26111F"), (56, "#451933"), (100, "#6E2046")),
-                 rad("tongue", f'{USER} cx="64" cy="97.8" r="14" fx="61" fy="94.5"', (0, "#FF8DA8"), (52, "#FF5480"), (100, "#C92458")))]
+            join(lin("mouth-cavity", VERT, *T.CAVITY),
+                 rad("tongue", f'{USER} cx="64" cy="97.8" r="14" fx="61" fy="94.5"', *T.tongue(52)))]
     water = f'''  <g id="layer-tears">
     <g clip-path="url(#@clip-face)">
       <path d="{tears}" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="url(#@blur-shadow)" />
@@ -314,13 +316,13 @@ def g_1f62d():
     </g>
   </g>'''
     wail = f'''  <g id="layer-mouth">
-    <path d="{mouth}" transform="translate(0 1.3)" fill="#C9483B" fill-opacity="0.16" filter="url(#@blur-shadow)" />
+    <path d="{mouth}" transform="translate(0 1.3)" fill="#C2661F" fill-opacity="0.16" filter="url(#@blur-shadow)" />
     <path d="{mouth}" fill="url(#@mouth-cavity)" />
     <g clip-path="url(#@clip-mouth)">
       <ellipse cx="64" cy="101.6" rx="11.5" ry="7.6" fill="url(#@tongue)" />
     </g>
   </g>'''
-    return svg("1f62d", "Loudly Crying Face (U+1F62D)", "Sillymoji loudly crying face on a lineless circular sunset-shaded sphere with clean upward-arching open-ended sculpted closed eyes, glossy blue tear waterfalls pouring into a shimmering bottom tear pool, uniform round-capped concave-up eyebrows, and an open wailing mouth.",
+    return svg("1f62d", "Loudly Crying Face (U+1F62D)", "Sillymoji loudly crying face on a lineless circular honey-gold sphere with clean upward-arching open-ended sculpted closed eyes, glossy blue tear waterfalls pouring into a shimmering bottom tear pool, uniform round-capped concave-up eyebrows, and an open wailing mouth.",
                defs, [sphere(), water, ink_pair("layer-eyes", "eye", eye_l, eye_r, (0.86, 0.8, 57.25)), ink_pair("layer-eyebrows", "brow", brow_l, brow_r), wail])
 
 
@@ -328,12 +330,12 @@ def g_1f62d():
 def g_1f979():
     brow_l = Ink("brow-l", [(26.5, 44), (38.5, 41.8), (46.2, 32.8)], 3.4, [(26.5, 41.9), (38, 39.7), (45.2, 31)], 2.8, 7.0)
     brow_r = brow_l.moved("brow-r", flip)
-    smile = Ink("mouth", [(53.5, 95.5), (64, 104.5), (74.5, 95.5)], 3.5, [(53.8, 93.7), (64, 102.5), (74.2, 93.7)], 2.8, 7.2, "#C9483B")
+    smile = Ink("mouth", [(53.5, 95.5), (64, 104.5), (74.5, 95.5)], 3.5, [(53.8, 93.7), (64, 102.5), (74.2, 93.7)], 2.8, 7.2, "#C2661F")
     tear_l = "M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.6 51.8 85.4 41.8 85.8 C 31.8 86.2 26.8 78.6 27.6 72.4 Z"
     tear_r = "M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.6 76.2 85.4 86.2 85.8 C 96.2 86.2 101.2 78.6 100.4 72.4 Z"
     halo, lens = big_eye_grads()
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 66.5, 15, 16.5), brow_l.clip(), brow_r.clip(), smile.clip()), blurs(SHADOW, RIDGE),
-            join(*face_grads(), rad("blush", 'cx="50%" cy="50%" r="50%"', (0, "#FF5E8A", 0.32), (56, "#FF6B8A", 0.14), (100, "#FF832B", 0))),
+            join(*face_grads(), rad("blush", 'cx="50%" cy="50%" r="50%"', *T.blush(0.32, 56, 0.14))),
             halo, lens,
             lin("tear-brim", 'x1="35%" y1="0%" x2="65%" y2="100%"', (0, "#C8F8FF", "0.92"), (48, "#52C5FF", "0.88"), (100, "#2B74F0", "0.90"))]
     shadows = "\n".join(f'    <path d="{t}" transform="translate({dx} 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#@blur-shadow)" />' for t, dx in ((tear_l, 0.4), (tear_r, -0.4)))
@@ -342,7 +344,7 @@ def g_1f979():
       <path d="{glint}" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2.2" stroke-linecap="round" />
       <circle cx="{x}" cy="{y}" r="1.4" fill="#FFFDF8" fill-opacity="0.86" />
     </g>''' for side, t, glint, x, y in (("left", tear_l, "M 32.2 79.4 Q 38.5 83.2 46.2 81.8", 50.4, 79.2), ("right", tear_r, "M 78.0 81.8 Q 85.5 83.2 91.8 79.4", 95.4, 77.4)))
-    return svg("1f979", "Face Holding Back Tears (U+1F979)", "Sillymoji face holding back tears emoji on a lineless circular sunset-shaded sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, soft rosy cheek blush, and a small tender closed smile.",
+    return svg("1f979", "Face Holding Back Tears (U+1F979)", "Sillymoji face holding back tears emoji on a lineless circular honey-gold sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, soft rosy cheek blush, and a small tender closed smile.",
                defs, [sphere(blush((25.5, 102.5), 82, 14, 10.5)), *big_eyes(66.5, 6.7, 2.4), f'  <g id="layer-tears">\n{shadows}\n\n{pools}\n  </g>',
                       ink_pair("layer-eyebrows", "brow", brow_l, brow_r), ink_mouth(smile)])
 
@@ -351,9 +353,9 @@ def g_1f979():
 def g_1f97a():
     brow_l = Ink("brow-l", [(27, 46.5), (39.2, 44.2), (46.8, 34.8)], 3.6, [(27, 44.3), (38.6, 42), (45.8, 33)], 3.0, 7.4)
     brow_r = brow_l.moved("brow-r", flip)
-    pout = Ink("mouth", [(55, 100.2), (64, 90.8), (73, 100.2)], 3.6, [(54.6, 97.9), (64, 88.6), (73.4, 97.9)], 2.9, 7.4, "#C9483B")
+    pout = Ink("mouth", [(55, 100.2), (64, 90.8), (73, 100.2)], 3.6, [(54.6, 97.9), (64, 88.6), (73.4, 97.9)], 2.9, 7.4, "#C2661F")
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 68.5, 15, 16.5), brow_l.clip(), brow_r.clip(), pout.clip()), blurs(SHADOW, RIDGE), join(*face_grads()), *big_eye_grads()]
-    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor", "Lineless circular yellow pleading face emoji with silky multi-hue sunset shading from pale lemon crown through golden yellow and tangerine sides to a luminous rosy-pink bottom bounce, oversized glossy dark plum eyes seated on soft translucent cream-pink lower rims with berry-magenta lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
+    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor", "Lineless circular yellow pleading face emoji with silky honey shading from a pale lemon crown through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
                defs, [sphere(), *big_eyes(68.5, 7.5, 2.6), ink_pair("layer-eyebrows", "brow", brow_l, brow_r), ink_mouth(pout)])
 
 
@@ -391,7 +393,7 @@ def crack(pts, w):
 @anchor("1faeb")
 def g_1faeb():
     xs, cy, rx, ry = (43.5, 84.5), 58.5, 8.8, 11.5
-    smile = Ink("mouth", [(47, 84.5), (64, 95.5), (81, 84.5)], 3.4, [(47.4, 82.4), (64, 93.2), (80.6, 82.4)], 2.8, 7.0, "#C9483B")
+    smile = Ink("mouth", [(47, 84.5), (64, 95.5), (81, 84.5)], 3.4, [(47.4, 82.4), (64, 93.2), (80.6, 82.4)], 2.8, 7.0, "#C2661F")
     defs = [clips(("face", f'<path d="{CHIPPED}" />'), *eye_clips(xs, cy, rx, ry), smile.clip()), blurs(SHADOW, RIDGE), join(*face_grads()),
             eye_grads()]
     # flat plum ink with softened corners, like the eyes and mouth: no lit lips and no shell thickness
@@ -401,7 +403,7 @@ def g_1faeb():
     shard = f'''  <g id="layer-shard" transform="{SHARD_TF}">
     <path d="{SHARD}" fill="url(#@face-base)" stroke="url(#@face-base)" stroke-width="1.6" stroke-linejoin="round" />
   </g>'''
-    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular sunset-shaded sphere with glossy warm-plum eyes and a composed closed smile, splitting along three long tapered cracks from the top and both sides, with one shard broken loose from the upper right edge.",
+    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular honey-gold sphere with glossy warm-plum eyes and a composed closed smile, splitting along three long tapered cracks from the top and both sides, with one shard broken loose from the upper right edge.",
                defs, [sphere(outline=CHIPPED), cracks, shard, eyes(xs, cy, rx, ry, "7.0", 3.0, 5.3), ink_mouth(smile)])
 
 
@@ -440,10 +442,10 @@ def g_1f480():
                        rad("bounce", f'{USER} cx="64" cy="122" r="44"', (0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)),
                        rad("crown", f'{USER} cx="56" cy="24" r="34"', (0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)),
                        rad("cheek", f'{USER} cx="0" cy="0" r="1" gradientTransform="translate(26 84) scale(14 10)"', (0, "#FFC9DA", 0.34), (100, "#FFC9DA", 0)),
-                       lin("socket", 'x1="46%" y1="0%" x2="54%" y2="100%"', (0, "#26111F"), (46, "#36182B"), (82, "#582344"), (100, "#873865")),
-                       rad("caustic-l", f'{USER} cx="44" cy="70" r="10"', (0, "#BD5B8D", 0.5), (100, "#BD5B8D", 0)),
-                       rad("caustic-r", f'{USER} cx="84" cy="70" r="10"', (0, "#BD5B8D", 0.5), (100, "#BD5B8D", 0)),
-                       rad("vignette", f'{USER} cx="64" cy="60" r="46"', (0, "#1D0B17", 0), (100, "#1D0B17", 0.3))])]
+                       lin("socket", 'x1="46%" y1="0%" x2="54%" y2="100%"', *T.lens(46)),
+                       rad("caustic-l", f'{USER} cx="44" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
+                       rad("caustic-r", f'{USER} cx="84" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
+                       rad("vignette", f'{USER} cx="64" cy="60" r="46"', (0, "#2A0E18", 0), (100, "#2A0E18", 0.3))])]
     body = f'''  <g id="layer-skull">
     <path d="{skull}" fill="url(#@base)" />
     <g clip-path="url(#@clip-skull)">
@@ -459,7 +461,7 @@ def g_1f480():
         <path d="M 65 78 C 62 78 57 88 59 92 C 60 94 63 93 65 91 C 67 93 70 94 71 92 C 73 88 68 78 65 78 Z" />
       </g>
 
-      <!-- eye sockets: deep plum lens with berry caustic -->
+      <!-- eye sockets: deep cocoa lens with amber caustic -->
       <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" fill="url(#@socket)" />
       <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" fill="url(#@socket)" />
       <g clip-path="url(#@clip-eye-l)">
@@ -487,7 +489,7 @@ def g_1f480():
       </g>
     </g>
   </g>'''
-    return svg("1f480", "Skull (U+1F480)", "Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep plum eye sockets with a berry caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.", defs, [body], gap="", end="\n")
+    return svg("1f480", "Skull (U+1F480)", "Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.", defs, [body], gap="", end="\n")
 
 
 def render(stem):

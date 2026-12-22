@@ -83,22 +83,22 @@
       <stop offset="100%" stop-color="#FFC9DA" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="s2620-sk-socket" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="46%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="46%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
     <radialGradient id="s2620-sk-caustic-l" gradientUnits="userSpaceOnUse" cx="44" cy="70" r="10">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s2620-sk-caustic-r" gradientUnits="userSpaceOnUse" cx="84" cy="70" r="10">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s2620-sk-vignette" gradientUnits="userSpaceOnUse" cx="64" cy="60" r="46">
-      <stop offset="0%" stop-color="#1D0B17" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.3" />
+      <stop offset="0%" stop-color="#2A0E18" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.3" />
     </radialGradient>
   </defs>
 
@@ -133,7 +133,7 @@
         <path d="M 65 78 C 62 78 57 88 59 92 C 60 94 63 93 65 91 C 67 93 70 94 71 92 C 73 88 68 78 65 78 Z" />
       </g>
 
-      <!-- eye sockets: deep plum lens with berry caustic -->
+      <!-- eye sockets: deep cocoa lens with amber caustic -->
       <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" fill="url(#s2620-sk-socket)" />
       <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" fill="url(#s2620-sk-socket)" />
       <g clip-path="url(#s2620-sk-clip-eye-l)">

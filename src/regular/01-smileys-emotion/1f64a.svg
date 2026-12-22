@@ -117,30 +117,30 @@
     </radialGradient>
     <mask id="s1f64a-clip-patch" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><ellipse cx="46" cy="60" rx="20" ry="20" /><ellipse cx="82" cy="60" rx="20" ry="20" /><ellipse cx="64" cy="86" rx="27" ry="23" /></g></mask>
     <linearGradient id="s1f64a-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
     </linearGradient>
     <linearGradient id="s1f64a-eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF2EE" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.76" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="42%" stop-color="#FFF6D8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.76" />
     </linearGradient>
     <linearGradient id="s1f64a-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="52%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
     <radialGradient id="s1f64a-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.48" />
-      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f64a-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
-      <stop offset="0%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="76%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.36" />
+      <stop offset="0%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="76%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.36" />
     </radialGradient>
     <linearGradient id="s1f64a-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />

@@ -8,8 +8,8 @@
     <filter id="s1f573-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f573-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1f573-pit" gradientUnits="userSpaceOnUse" cx="64" cy="84" r="44" fx="64" fy="88">
-      <stop offset="0%" stop-color="#1D0B17" />
-      <stop offset="55%" stop-color="#26111F" />
+      <stop offset="0%" stop-color="#2A0E18" />
+      <stop offset="55%" stop-color="#2E1420" />
       <stop offset="100%" stop-color="#6A3030" />
     </radialGradient>
     <clipPath id="s1f573-clip-rim"><ellipse cx="64" cy="70" rx="54" ry="33" /></clipPath>
@@ -44,7 +44,7 @@
   <g id="layer-pit">
     <ellipse cx="64" cy="72" rx="42" ry="22" fill="#54222D" fill-opacity="0.45" filter="url(#s1f573-blur-shadow)" />
     <ellipse cx="64" cy="72" rx="40" ry="21" fill="url(#s1f573-pit)" />
-    <ellipse cx="64" cy="86" rx="22" ry="5" fill="#BD5B8D" fill-opacity="0.28" filter="url(#s1f573-blur-shadow)" />
+    <ellipse cx="64" cy="86" rx="22" ry="5" fill="#E08A55" fill-opacity="0.28" filter="url(#s1f573-blur-shadow)" />
     <g clip-path="url(#s1f573-clip-rim)"><path d="M 22 82 A 44 26 0 0 0 106 82" fill="none" stroke="#FFD9A6" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" filter="url(#s1f573-blur-ridge)" /></g>
   </g>
 </svg>

@@ -4,7 +4,10 @@ Every primitive is a parametrised copy of the constructs in the approved specime
 (1f97a, 1f600, 1f60a, 1f62d, 1f979, 1faeb, 1f923): same sphere gradients, Shader 2 eyes,
 Shader 4 tubular ink, Shader 3 liquids and mouth cavity/teeth/tongue stacks.
 """
-import math, os, re
+import math, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import tokens as T  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "src", "regular", "01-smileys-emotion")
@@ -100,10 +103,7 @@ def orient_to_light(p0, c, p1):
 # ---------------------------------------------------------------- palettes
 RAMPS = {
     "yellow": dict(
-        base=[(0, "#FFF587"), (28, "#FFE03D"), (58, "#FFB326"), (82, "#FF832B"), (94, "#F7645C"), (100, "#F25782")],
-        bounce=[(0, "#FF6BA6", .72), (46, "#FF668E", .34), (100, "#FF7D54", 0)],
-        crown=[(0, "#FFFCE0", .52), (55, "#FFF49E", .18), (100, "#FFE03D", 0)],
-        brow_shadow="#CC5229", mouth_shadow="#C9483B", halo_shadow="#D95E32", blush="#FF5E8A"),
+        **T.FACE, brow_shadow=T.SHADOW_BROW, mouth_shadow=T.SHADOW_MOUTH, halo_shadow=T.SHADOW_EYE, blush=T.BLUSH),
     "hot": dict(
         base=[(0, "#FFE9A8"), (26, "#FFB84A"), (56, "#FF6A3D"), (82, "#EE3F3A"), (94, "#D42A4A"), (100, "#B81F4C")],
         bounce=[(0, "#FF78A8", .72), (46, "#FF5C8D", .34), (100, "#E8402F", 0)],
@@ -149,9 +149,9 @@ def grad_xml(kind, id_, attrs, stops, opacity=False):
 
 
 STOPS = {
-    "eye-base": [(0, "#26111F"), (52, "#36182B"), (82, "#582344"), (100, "#873865")],
-    "teeth": [(0, "#FFFFFF"), (70, "#F6F7FC"), (100, "#DDE3F3")],
-    "cavity": [(0, "#26101E"), (55, "#451732"), (100, "#6B2046")],
+    "eye-base": T.lens(),
+    "teeth": T.TEETH,
+    "cavity": T.CAVITY,
 }
 
 
@@ -213,9 +213,9 @@ class Doc:
     # -- sphere
     def sphere(self, clip_d=None, extra_clip=None):
         r = self.ramp
-        base = self.rad("face-base", 'gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24"', r["base"])
-        bounce = self.rad("face-bounce", 'gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44"', r["bounce"], True)
-        crown = self.rad("face-crown", 'gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34"', r["crown"], True)
+        base = self.rad("face-base", T.SPHERE, r["base"])
+        bounce = self.rad("face-bounce", T.GLOW_BOX, r["bounce"], True)
+        crown = self.rad("face-crown", T.GLOW_BOX, r["crown"], True)
         if clip_d:
             clip = self.clip("clip-face", f'<path d="{clip_d}" />')
             shape = f'<path d="{clip_d}" fill="{base}" />'
@@ -223,8 +223,8 @@ class Doc:
             clip = self.clip("clip-face", '<circle cx="64" cy="64" r="56" />')
             shape = f'<circle cx="64" cy="64" r="56" fill="{base}" />'
         return (f'  <g id="layer-face-sphere">\n    {shape}\n    <g clip-path="{clip}">\n'
-                f'      <ellipse cx="64" cy="121" rx="50" ry="22" fill="{bounce}" />\n'
-                f'      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="{crown}" />\n'
+                f'      <ellipse {T.BOUNCE_ELL} fill="{bounce}" />\n'
+                f'      <ellipse {T.CROWN_ELL} fill="{crown}" />\n'
                 f'    </g>\n  </g>')
 
     # -- eyes
@@ -240,11 +240,11 @@ class Doc:
             hcl = self.clip(self.uid("clip-halo-"), f'<rect x="{f(cx - rx)}" y="{f(cy)}" width="{f(2 * rx)}" height="{f(ry + 6)}" />')
             if big:
                 hid = self.lin("socket-halo", 'x1="50%" y1="36%" x2="50%" y2="100%"',
-                               [(0, "#FFF2EE", 0), (42, "#FFF2EE", .34), (100, "#FFF9F7", .76)], True)
+                               T.halo(42, .34, .76), True)
                 dy = 1.9
             else:
                 hid = self.lin("eye-halo", 'x1="50%" y1="45%" x2="50%" y2="100%"',
-                               [(0, "#FFF2EE", 0), (52, "#FFF2EE", .28), (100, "#FFF9F7", .62)], True)
+                               T.halo(), True)
                 dy = 1.6
             o.append(f'<g clip-path="{hcl}"><ellipse cx="{f(cx)}" cy="{f(cy + dy + 1.2)}" rx="{f(rx)}" ry="{f(ry)}" fill="{self.ramp["halo_shadow"]}" fill-opacity="{0.16 if big else 0.14}" filter="{sh}" />'
                      f'<ellipse cx="{f(cx)}" cy="{f(cy + dy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{hid}" /></g>')
@@ -260,14 +260,14 @@ class Doc:
         if berry:
             if big:
                 br = self.rad("eye-berry-xl", 'cx="50%" cy="56%" r="50%" fx="50%" fy="58%"',
-                              [(0, "#BD5B8D", .54), (58, "#8F3A68", .22), (100, "#36182B", 0)], True)
+                              T.glow(.54, 58, .22), True)
                 rim = self.rad("eye-rim", 'cx="50%" cy="48%" r="54%" fx="50%" fy="48%"',
-                               [(0, "#26111F", 0), (76, "#26111F", 0), (100, "#1D0B17", .36)], True)
+                               T.eye_rim(), True)
                 o.append(f'<g clip-path="{cl}"><ellipse cx="{f(cx)}" cy="{f(cy + ry * 0.62)}" rx="{f(rx * 0.787)}" ry="{f(ry * 0.485)}" fill="{br}" />'
                          f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{rim}" /></g>')
             else:
                 br = self.rad("eye-berry", 'cx="50%" cy="58%" r="50%"',
-                              [(0, "#BD5B8D", .46), (60, "#8F3A68", .18), (100, "#36182B", 0)], True)
+                              T.glow(), True)
                 o.append(f'<g clip-path="{cl}"><ellipse cx="{f(cx)}" cy="{f(cy + ry * 0.6)}" rx="{f(rx * 0.79)}" ry="{f(ry * 0.474)}" fill="{br}" /></g>')
         if catch:
             ch = self.catchlight()
@@ -387,7 +387,7 @@ class Doc:
         return self.ink_poly(out, r=r, kind=kind, T=False)
 
     def blush(self, cx, cy, rx=16.5, ry=12.5):
-        g = self.rad("blush", 'cx="50%" cy="50%" r="50%"', [(0, self.ramp["blush"], .46), (54, "#FF6B8A", .22), (100, "#FF832B", 0)], True)
+        g = self.rad("blush", 'cx="50%" cy="50%" r="50%"', [(0, self.ramp["blush"], .46), (54, T.BLUSH_MID, .22), (100, T.BLUSH_END, 0)], True)
         cx, cy = self.T((cx, cy))
         return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{g}" />'
 
@@ -396,7 +396,7 @@ class Doc:
         k = ry / 10.4
         name = f"tongue-{f(cx)}-{f(cy)}-{f(rx)}-{f(ry)}".replace(".", "_")
         return self.rad(name, f'gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy - 6.3 * k)}" r="{f(max(rx, ry) * 1.03)}" fx="{f(cx - 4)}" fy="{f(cy - 9.8 * k)}"',
-                        [(0, "#FF8DA8"), (55, "#FF5480"), (100, "#D1285C")])
+                        T.tongue())
 
     def open_mouth(self, d, teeth=None, shadow=None, tongue=None, seam=True, extra=""):
         """Framed open mouth: cavity + under-teeth shadow + teeth + seam + tongue (clipped)."""
@@ -408,7 +408,7 @@ class Doc:
         inner = []
         if shadow:
             soft = self.filt("blur-soft")
-            inner.append(f'<path d="{shadow}" fill="#1D0B17" fill-opacity="0.32" filter="{soft}" />')
+            inner.append(f'<path d="{shadow}" fill="#2A0E18" fill-opacity="0.32" filter="{soft}" />')
         if teeth:
             tg = self.lin("teeth", 'x1="50%" y1="0%" x2="50%" y2="100%"', STOPS["teeth"])
             for td in ([teeth] if isinstance(teeth, str) else teeth):
@@ -419,7 +419,7 @@ class Doc:
             tg = self.tongue_grad(cx, cy, ry, rx)
             inner.append(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{tg}" />')
         if seam:
-            inner.append(f'<path d="{d}" fill="none" stroke="#331528" stroke-width="2.6" />')
+            inner.append(f'<path d="{d}" fill="none" stroke="#3F1824" stroke-width="2.6" />')
         o.append(f'<g clip-path="{mcl}">\n        ' + "\n        ".join(x for x in inner if x) + "\n      </g>")
         return "\n      ".join(o)
 
@@ -528,22 +528,22 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
 # ---------------------------------------------------------------- hands (Shader 1 skin-family ramp)
 def skin_solid(doc, shapes, bbox, creases=(), shadow=True, uid=None):
     """Lineless plump hand/prop made from union of shapes sharing ONE userSpaceOnUse gradient.
-    Tangerine-shifted edge ramp, strong two-layer contact shadow onto the face, and 1.2px seam grooves.
+    Amber-shifted edge ramp, strong two-layer contact shadow onto the face, and 1.2px seam grooves.
     shapes: list of svg element strings with a {F} fill placeholder."""
     x0, y0, x1, y1 = bbox
     w, h = x1 - x0, y1 - y0
     gid = doc.rad(uid or doc.uid("hand-"),
                   f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.5)}" cy="{f(y0 + h * 0.42)}" r="{f(max(w, h) * 0.74)}" fx="{f(x0 + w * 0.3)}" fy="{f(y0 + h * 0.12)}"',
-                  [(0, "#FFF58E"), (24, "#FFDE3F"), (54, "#FFA824"), (80, "#FF7426"), (100, "#EE4A44")])
+                  [(0, "#FFF29A"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FF9F2E"), (100, "#F0802E")])
     sh = doc.filt("blur-shadow")
     fine = doc.filt("blur-fine")
     o = []
     if shadow:
-        o.append(f'<g fill="#C9483B" fill-opacity="0.38" filter="{sh}" transform="translate(1.6 2.6)">' + "".join(s.replace("{F}", "#C9483B") for s in shapes) + "</g>")
+        o.append(f'<g fill="#C2661F" fill-opacity="0.38" filter="{sh}" transform="translate(1.6 2.6)">' + "".join(s.replace("{F}", "#C2661F") for s in shapes) + "</g>")
         o.append(f'<g fill="#A64E29" fill-opacity="0.3" filter="{fine}" transform="translate(0.8 1.3)">' + "".join(s.replace("{F}", "#A64E29") for s in shapes) + "</g>")
     o.append("<g>" + "".join(s.replace("{F}", gid) for s in shapes) + "</g>")
     for a, b in creases:
-        o.append(f'<path d="M {pt(a)} L {pt(b)}" stroke="#B8442A" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" filter="{fine}" />')
+        o.append(f'<path d="M {pt(a)} L {pt(b)}" stroke="#B0581C" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" filter="{fine}" />')
         o.append(f'<path d="M {pt((a[0] + 1, a[1] + 0.8))} L {pt((b[0] + 1, b[1] + 0.8))}" stroke="#FFF0B0" stroke-opacity="0.5" stroke-width="0.9" stroke-linecap="round" />')
     return "\n    ".join(o)
 
@@ -744,21 +744,21 @@ def blob_part(pts, warm=0.35, cast=True, sdir=(0.8, 1.8), sop=0.26, sheen=None, 
     return dict(d=d, bbox=bb, warm=warm, cast=cast, sdir=sdir, sop=sop, sheen=sheen)
 
 
-HAND_EDGE = "#9E2F1A"
-TONGUE_EDGE = "#A3164C"
+HAND_EDGE = "#9A4312"
+TONGUE_EDGE = T.TONGUE_EDGE
 
 
 def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=0.30, shared=True):
     """Render a §14.2/§15.3 anatomical hand on a yellow smiley.
-    - Warm tangerine-red edge shading for crisp separation against the yellow sphere.
+    - Warm amber edge shading for crisp separation against the yellow sphere.
     - Progressive per-digit warmth so stacked/staggered fingers read as distinct 3D cylinders.
     - Soft chromatic contact shadows clipped strictly to underlying hand parts (zero straight seam lines).
     - Face contact shadow clipped to clip-face (zero floating exterior drop halo)."""
     sh_blur = doc.filt("blur-shadow")
     fine = doc.filt("blur-fine")
     ridge = doc.filt("blur-ridge")
-    ramp_cool = [(0, "#FFF694"), (24, "#FFE042"), (54, "#FFA422"), (80, "#F76928"), (100, "#E64344")]
-    ramp_warm = [(0, "#FFE266"), (26, "#FFBC2A"), (56, "#F87E24"), (82, "#E44A3B"), (100, "#CF3552")]
+    ramp_cool = [(0, "#FFF29A"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FB9A2C"), (100, "#EE7C2C")]
+    ramp_warm = [(0, "#FFE56E"), (26, "#FFC93A"), (56, "#FBA02C"), (82, "#EC7A2C"), (100, "#D8602C")]
 
     out = []
     # one gradient box for the whole hand (shared=True). Per-part boxes put a lit top on the palm right next to the
@@ -770,7 +770,7 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
                 max(p["bbox"][2] for p in parts), max(p["bbox"][3] for p in parts))
     # 1. Contact shadow cast onto the face sphere (clipped strictly to clip-face per §12.2 / §12.8)
     all_paths = "".join(f'<path d="{p["d"]}" />' for p in parts)
-    sh_inner = f'<g transform="translate({f(shadow_dx)} {f(shadow_dy)})" fill="#C23E2B" fill-opacity="{f(shadow_op)}" filter="{sh_blur}">{all_paths}</g>'
+    sh_inner = f'<g transform="translate({f(shadow_dx)} {f(shadow_dy)})" fill="#B8561C" fill-opacity="{f(shadow_op)}" filter="{sh_blur}">{all_paths}</g>'
     if face_clip and "clip-face" in doc.names:
         out.append(f'<g clip-path="{doc.ref("clip-face")}">{sh_inner}</g>')
     else:
@@ -795,7 +795,7 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
         if drawn and p.get("cast", True):
             sdx, sdy = p.get("sdir", (0.7, 1.8))
             sop = p.get("sop", 0.28)
-            s_el = f'<path d="{d_path}" transform="translate({f(sdx)} {f(sdy)})" fill="#A63022" fill-opacity="{f(sop)}" filter="{ridge}" />'
+            s_el = f'<path d="{d_path}" transform="translate({f(sdx)} {f(sdy)})" fill="#A04A18" fill-opacity="{f(sop)}" filter="{ridge}" />'
             if len(drawn) == 1:
                 cl = doc.clip(doc.uid("clip-hu-"), f'<path d="{drawn[0]}" />')
                 out.append(f'<g clip-path="{cl}">{s_el}</g>')

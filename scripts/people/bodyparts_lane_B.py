@@ -1,6 +1,7 @@
 """Lane B body parts (flexed biceps, limbs, ears, nose, organs, eyes, mouth ...)."""
 import math
 from kit_lane_B import *
+from kit_lane_B import _tok
 from hands import Group, Pose, build_pose, motion_lines, compose, chain, blob, ell, FW, ext, smooth
 
 
@@ -233,7 +234,7 @@ def pose_nose():
 PINK_BRAIN = [(0, "#FFD9E8"), (35, "#FF8FB5"), (75, "#E8527F"), (100, "#A8325F")]
 LUNG = [(0, "#FFD0C4"), (35, "#FF8A92"), (75, "#E04A70"), (100, "#A8294F")]
 IVORY = [(0, "#FFFEF5"), (30, "#FFF3D6"), (62, "#F3DDB8"), (88, "#D9B98F"), (100, "#B98F70")]
-TONGUE = [(0, "#FF8DA8"), (50, "#FF5480"), (100, "#D1285C")]
+TONGUE = _tok.tongue(50)
 LIPS = [(0, "#FF9AA8"), (35, "#FF4D6A"), (75, "#D41F5C"), (100, "#8E1048")]
 
 
@@ -337,8 +338,8 @@ def eye_ball(d, cx, cy, rx, ry, look, tag):
     wh = d.rad(f"sclera-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(cx + 2)}" cy="{f(cy + 2)}" r="{f(ry * 1.18)}" fx="{f(cx - rx * 0.4)}" fy="{f(cy - ry * 0.5)}"', RAMPS["white"])
     sclip = d.clip(f"clip-sclera-{tag}", f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" />')
     ix, iy, ir = cx + look[0], cy + look[1], rx * 0.62
-    base = d.lin("lens", 'x1="46%" y1="0%" x2="54%" y2="100%"', [(0, "#26111F"), (52, "#36182B"), (82, "#582344"), (100, "#873865")])
-    berry = d.rad(f"berry-{tag}", 'cx="50%" cy="56%" r="50%"', [(0, "#BD5B8D", 0.54), (58, "#8F3A68", 0.22), (100, "#36182B", 0)])
+    base = d.lin("lens", 'x1="46%" y1="0%" x2="54%" y2="100%"', _tok.lens())
+    berry = d.rad(f"berry-{tag}", 'cx="50%" cy="56%" r="50%"', _tok.glow(0.54, 58, 0.22))
     clip = d.clip(f"clip-lens-{tag}", f'<circle cx="{f(ix)}" cy="{f(iy)}" r="{f(ir)}" />')
     cat = d.lin("catch", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", 0.96), (100, "#FFF4EA", 0.86)])
     return [f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{wh}" />',
@@ -358,7 +359,7 @@ def doc_eye(d):
     wh = d.rad("sclera", 'gradientUnits="userSpaceOnUse" cx="66" cy="68" r="56" fx="40" fy="44"', RAMPS["white"])
     clip = d.clip("clip-almond", f'<path d="{almond}" />')
     iris = d.rad("iris", 'gradientUnits="userSpaceOnUse" cx="64" cy="62" r="30" fx="54" fy="50"', [(0, "#8CE6FF"), (45, "#2EA6FF"), (80, "#2B62F0"), (100, "#2D32A6")])
-    pup = d.lin("pupil", 'x1="46%" y1="0%" x2="54%" y2="100%"', [(0, "#26111F"), (60, "#36182B"), (100, "#582344")])
+    pup = d.lin("pupil", 'x1="46%" y1="0%" x2="54%" y2="100%"', [(0, _tok.LENS[0]), (60, _tok.LENS[1]), (100, _tok.LENS[2])])
     cat = d.lin("catch", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", 0.96), (100, "#FFF4EA", 0.86)])
     lid = d.lin("lid", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#7A2E4E", 0.34), (100, "#7A2E4E", 0)])
     return [f'<path d="{almond}" fill="{wh}" />',
@@ -413,7 +414,7 @@ def doc_bitelip(d):
     side = [tooth(36, 51, 69), tooth(79, 94, 68.5)]
     tg = d.lin("teeth", 'gradientUnits="userSpaceOnUse" x1="64" y1="56" x2="64" y2="80"', [(0, "#CED6EE"), (30, "#F2F4FB"), (70, "#FFFFFF"), (100, "#E3E8F6")])
     lo_clip = d.clip("clip-bitelip-lo", f'<path d="{lo}" />')
-    o = [f'<path d="{cav}" fill="#451732" />', "".join(f'<path d="{t}" fill="{tg}" />' for t in side)]
+    o = [f'<path d="{cav}" fill="{_tok.CAVITY[1][1]}" />', "".join(f'<path d="{t}" fill="{tg}" />' for t in side)]
     o += solid(d, "lower", lo, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
     # the bite: a dent under the two teeth and creases where the lip folds up beside them
     o.append(f'<g clip-path="{lo_clip}"><path d="M 44 62 C 48 80 56 86 65 86 C 75 86 83 80 86 62" fill="none" stroke="#7A0C3A" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round" filter="{d.filt(1.8)}" />'

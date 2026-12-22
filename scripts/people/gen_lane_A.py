@@ -59,7 +59,7 @@ def reg(*keys):
 
 def desc_person(stem, extra=""):
     name = LANE[stem][0]
-    return (f"Sillymoji {name} emoji: lineless oval-headed person with warm sunset skin shading, minimal Tier-4 plum eyes, a delicate "
+    return (f"Sillymoji {name} emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate "
             f"smile, soft ears and neck and sculpted hair with a forehead shadow{extra}.")
 
 

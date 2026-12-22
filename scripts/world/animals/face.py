@@ -1,5 +1,6 @@
 """Mammal faces (27)."""
 from animals.kit import *
+from animals.kit import _tok
 from reg import sym
 
 
@@ -30,8 +31,8 @@ def _(g):
     I(g, mouth, INKC)
     tongue = "M 57.6 99 C 57.6 95.6 60.6 94.8 64 94.8 C 67.4 94.8 70.4 95.6 70.4 99 L 70.8 102.6 C 70.8 106.8 68 109 64 109 C 60 109 57.2 106.8 57.2 102.6 Z"
     P(g, tongue, "tongue", sh=True, bbox=(57, 95, 71, 109), crown=0.4)
-    I(g, ell(64, 94.6, 8, 3.2), "#5A1233", op=0.55, clip=tongue)
-    I(g, "M 64 99 V 104", "#A3164C", w=1.6, op=0.55)
+    I(g, ell(64, 94.6, 8, 3.2), _tok.THROAT, op=0.55, clip=tongue)
+    I(g, "M 64 99 V 104", _tok.TONGUE_EDGE, w=1.6, op=0.55)
     I(g, "M 64 85 V 91 M 50 90 Q 57 97 64 91 Q 71 97 78 90", INKC, w=3.0)
 
 

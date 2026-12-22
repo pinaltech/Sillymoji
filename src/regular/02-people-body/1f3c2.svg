@@ -241,23 +241,23 @@
     <mask id="s1f3c2-under-8" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 85.34 40.04 L 89.31 35.89 A 4.4 4.4 0 1 0 82.23 30.83 L 79.59 35.93 A 3.57 3.57 0 0 0 85.34 40.04 Z" fill="#FFFFFF" /><path d="M 69.2 56.29 L 75.73 53.5 A 4.15 4.15 0 0 0 72.63 45.81 L 65.99 48.32 A 4.3 4.3 0 1 0 69.2 56.29 Z" fill="#FFFFFF" /><path d="M 77.53 52.02 L 85.55 40.22 A 3.82 3.82 0 0 0 79.35 35.79 L 70.78 47.2 A 4.15 4.15 0 1 0 77.53 52.02 Z" fill="#FFFFFF" /><path d="M 61.22 59.7 L 69.2 56.29 A 4.3 4.3 0 0 0 65.99 48.32 L 57.87 51.39 A 4.48 4.48 0 1 0 61.22 59.7 Z" fill="#FFFFFF" /><path d="M 71.01 76.97 L 87.63 73.92 A 5.81 5.81 0 0 0 86.09 62.43 L 69.25 63.83 A 6.64 6.64 0 1 0 71.01 76.97 Z" fill="#FFFFFF" /><path d="M 80.81 67.56 L 79.53 78.97 A 4.81 4.81 0 0 0 88.93 80.86 L 92.15 69.84 A 5.81 5.81 0 1 0 80.81 67.56 Z" fill="#FFFFFF" /><path d="M 85.62 78.58 L 79.31 81.78 A 3.48 3.48 0 0 0 82.17 88.13 L 88.75 85.53 A 3.82 3.82 0 1 0 85.62 78.58 Z" fill="#FFFFFF" /><path d="M 58.56 67.44 L 44.88 75.61 A 5.81 5.81 0 0 0 50.3 85.86 L 64.75 79.15 A 6.64 6.64 0 1 0 58.56 67.44 Z" fill="#FFFFFF" /><path d="M 42.56 82.97 L 46.96 92.77 A 4.81 4.81 0 0 0 56.02 89.66 L 53.5 79.23 A 5.81 5.81 0 1 0 42.56 82.97 Z" fill="#FFFFFF" /><path d="M 52.65 89.86 L 46.35 93.07 A 3.48 3.48 0 0 0 49.21 99.41 L 55.79 96.81 A 3.82 3.82 0 1 0 52.65 89.86 Z" fill="#FFFFFF" /><path d="M 64.79 78.83 L 71.85 76.41 A 7.13 7.13 0 0 0 67.23 62.91 L 60.17 65.33 A 7.13 7.13 0 1 0 64.79 78.83 Z" fill="#FFFFFF" />
     </mask>
-    <radialGradient id="s1f3c2-skin-r8" gradientUnits="userSpaceOnUse" cx="49" cy="50.64" r="17.52" fx="44.64" fy="43.41">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    <radialGradient id="s1f3c2-skin-r8" gradientUnits="userSpaceOnUse" cx="49" cy="50.64" r="14.09" fx="44.64" fy="43.41">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
     <radialGradient id="s1f3c2-bounce-r8" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(48.64 61.31) scale(11.99 5.71)">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FA6398" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#F7645C" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.36" />
+      <stop offset="46%" stop-color="#FDB242" stop-opacity="0.17" />
+      <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f3c2-crown-r8" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(46.1 44.93) rotate(-10) scale(7.63 4.19)">
-      <stop offset="0%" stop-color="#FFF9B8" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFF9B8" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFF8C0" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FFF8C0" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FFE75E" stop-opacity="0" />
     </radialGradient>
     <mask id="s1f3c2-union-r8" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="#FFFFFF" />
@@ -345,8 +345,8 @@
       <path d="M 35.98 44.84 C 38.03 44.94 41.34 44.12 43.1 43.06 C 43.85 42.81 44.11 43.29 44.13 43.9 C 44.53 47.43 43.23 49.59 41.08 50.13 C 38.93 50.67 36.77 49.37 35.46 46.06 C 35.19 45.51 35.19 44.96 35.98 44.84 Z" />
     </clipPath>
     <linearGradient id="s1f3c2-mouth-tongue" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#FF8DA8" />
-      <stop offset="100%" stop-color="#F0446F" />
+      <stop offset="0%" stop-color="#FFA595" />
+      <stop offset="100%" stop-color="#EE6058" />
     </linearGradient>
     <radialGradient id="s1f3c2-fill-beanie" gradientUnits="userSpaceOnUse" cx="39.73" cy="28.43" r="22.56" fx="32.57" fy="17.81">
       <stop offset="0%" stop-color="#C4FFFF" />
@@ -393,35 +393,35 @@
       <stop offset="100%" stop-color="#2D32A6" />
     </radialGradient>
     <radialGradient id="s1f3c2-ear-yellow" cx="0.42" cy="0.35" r="0.65">
-      <stop offset="0%" stop-color="#FFCC38" />
-      <stop offset="65%" stop-color="#FF8C2B" />
-      <stop offset="100%" stop-color="#F2605E" />
+      <stop offset="0%" stop-color="#FFCF3C" />
+      <stop offset="65%" stop-color="#FFA42F" />
+      <stop offset="100%" stop-color="#F5803A" />
     </radialGradient>
     <radialGradient id="s1f3c2-skin-a1" gradientUnits="userSpaceOnUse" cx="38.56" cy="34.55" r="17.92" fx="34.14" fy="29.15">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
     <clipPath id="s1f3c2-clip-head-a1">
       <ellipse cx="40.81" cy="38.09" rx="11.28" ry="13.94" transform="rotate(-14 40.81 38.09)" />
     </clipPath>
     <radialGradient id="s1f3c2-bounce-yellow" cx="0.5" cy="1" r="0.6">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.6" />
-      <stop offset="52%" stop-color="#FF7575" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#FF832B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.6" />
+      <stop offset="52%" stop-color="#FFC840" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFBC30" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f3c2-blush-yellow" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.38" />
       <stop offset="56%" stop-color="#FF6B8A" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#FF832B" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FFBC30" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f3c2-crown-yellow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.46" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.46" />
+      <stop offset="55%" stop-color="#FFFBD0" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE75E" stop-opacity="0" />
     </radialGradient>
   </defs>
 
@@ -460,7 +460,7 @@
 <g mask="url(#s1f3c2-under-7)"><g filter="url(#s1f3c2-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 64.79 78.83 L 71.85 76.41 A 7.13 7.13 0 0 0 67.23 62.91 L 60.17 65.33 A 7.13 7.13 0 1 0 64.79 78.83 Z" fill="#2E1E3D" /></g><g filter="url(#s1f3c2-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 64.79 78.83 L 71.85 76.41 A 7.13 7.13 0 0 0 67.23 62.91 L 60.17 65.33 A 7.13 7.13 0 1 0 64.79 78.83 Z" fill="#2E1E3D" /></g></g>
 <path d="M 64.79 78.83 L 71.85 76.41 A 7.13 7.13 0 0 0 67.23 62.91 L 60.17 65.33 A 7.13 7.13 0 1 0 64.79 78.83 Z" fill="url(#s1f3c2-skin-r7)" />
 <g mask="url(#s1f3c2-union-r7)"><rect x="33.99" y="86.31" width="66.45" height="19.92" fill="url(#s1f3c2-bounce-r7)" /><rect x="32.69" y="40.23" width="54.97" height="54.97" fill="url(#s1f3c2-crown-r7)" /></g>
-<g mask="url(#s1f3c2-under-8)"><g filter="url(#s1f3c2-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="#C9483B" /></g><g filter="url(#s1f3c2-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="#A64E29" /></g></g>
+<g mask="url(#s1f3c2-under-8)"><g filter="url(#s1f3c2-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="#C2661F" /></g><g filter="url(#s1f3c2-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="#A64E29" /></g></g>
 <path d="M 55.78 51.02 L 46.42 42.9 A 4.15 4.15 0 0 0 40.32 48.43 L 47.48 58.54 A 5.64 5.64 0 1 0 55.78 51.02 Z" fill="url(#s1f3c2-skin-r8)" />
 <g mask="url(#s1f3c2-union-r8)"><rect x="36.65" y="55.59" width="23.98" height="11.42" fill="url(#s1f3c2-bounce-r8)" /><rect x="36.18" y="35.01" width="19.84" height="19.84" fill="url(#s1f3c2-crown-r8)" /></g>
 <g mask="url(#s1f3c2-under-9)"><g filter="url(#s1f3c2-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 45.56 64.07 L 52.83 69.23 A 10.62 10.62 0 0 0 66.33 52.91 L 59.9 46.73 A 11.28 11.28 0 1 0 45.56 64.07 Z" fill="#B82E42" /><path d="M 51.1 67.69 L 58.48 75.85 A 9.95 9.95 0 0 0 73.99 63.42 L 67.64 54.44 A 10.62 10.62 0 1 0 51.1 67.69 Z" fill="#B82E42" /></g><g filter="url(#s1f3c2-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 45.56 64.07 L 52.83 69.23 A 10.62 10.62 0 0 0 66.33 52.91 L 59.9 46.73 A 11.28 11.28 0 1 0 45.56 64.07 Z" fill="#812840" /><path d="M 51.1 67.69 L 58.48 75.85 A 9.95 9.95 0 0 0 73.99 63.42 L 67.64 54.44 A 10.62 10.62 0 1 0 51.1 67.69 Z" fill="#812840" /></g></g>

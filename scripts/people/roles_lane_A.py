@@ -555,7 +555,7 @@ def spec_headscarf():
         face = "M 0 -18.6 C 9.4 -18.6 14.8 -10 14.8 0 C 14.8 11.4 8.6 20.4 0 20.4 C -8.6 20.4 -14.8 11.4 -14.8 0 C -14.8 -10 -9.4 -18.6 0 -18.6 Z"
         a.add("outfit", E(a, 0, 21, 12, 6, a._neck_fill()))
         head = a.doc.clip(f"clip-head-{a.u}", a.ell(0, 0, 17, 21, None, head=True))
-        sc = "#CC5229" if a.skin == "yellow" else SKIN[a.skin]["edge"]
+        sc = INK["contactShadowWarm"] if a.skin == "yellow" else SKIN[a.skin]["edge"]
         a.add("hat", clip_group(a, head, S(a, face, sc, 4.6, 0.32, extra=f' filter="{a.doc.blur(1.4)}"')))
         a.add("hat", f'<path d="{a.p(outer + " " + face)}" fill="{g}" fill-rule="evenodd" />')
         a.add("hat", sheen_line(a, "M -15 -17 C -11 -23.6 -5 -26 1 -26", "#FFFFFF", 2.2, 0.5))

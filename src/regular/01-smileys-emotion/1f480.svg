@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f480 desc-1f480">
   <title id="title-1f480">Skull (U+1F480)</title>
-  <desc id="desc-1f480">Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep plum eye sockets with a berry caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.</desc>
+  <desc id="desc-1f480">Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.</desc>
 
   <defs>
     <clipPath id="s1f480-clip-skull">
@@ -45,22 +45,22 @@
       <stop offset="100%" stop-color="#FFC9DA" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="s1f480-socket" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="46%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="46%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
     <radialGradient id="s1f480-caustic-l" gradientUnits="userSpaceOnUse" cx="44" cy="70" r="10">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f480-caustic-r" gradientUnits="userSpaceOnUse" cx="84" cy="70" r="10">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#BD5B8D" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1f480-vignette" gradientUnits="userSpaceOnUse" cx="64" cy="60" r="46">
-      <stop offset="0%" stop-color="#1D0B17" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.3" />
+      <stop offset="0%" stop-color="#2A0E18" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.3" />
     </radialGradient>
   </defs>
 
@@ -79,7 +79,7 @@
         <path d="M 65 78 C 62 78 57 88 59 92 C 60 94 63 93 65 91 C 67 93 70 94 71 92 C 73 88 68 78 65 78 Z" />
       </g>
 
-      <!-- eye sockets: deep plum lens with berry caustic -->
+      <!-- eye sockets: deep cocoa lens with amber caustic -->
       <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" fill="url(#s1f480-socket)" />
       <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" fill="url(#s1f480-socket)" />
       <g clip-path="url(#s1f480-clip-eye-l)">

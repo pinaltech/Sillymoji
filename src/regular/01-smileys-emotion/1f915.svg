@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f915 desc-1f915">
   <title id="title-1f915">Face with Head-Bandage (U+1F915)</title>
-  <desc id="desc-1f915">Sillymoji face with head bandage on a lineless circular sunset-shaded sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with a cream gauze patch.</desc>
+  <desc id="desc-1f915">Sillymoji face with head bandage on a lineless circular honey-gold sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with a cream gauze patch.</desc>
 
   <defs>
-    <radialGradient id="s1f915-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    <radialGradient id="s1f915-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
 
-    <radialGradient id="s1f915-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    <radialGradient id="s1f915-face-bounce" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f915-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    <radialGradient id="s1f915-face-crown" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f915-clip-face">
@@ -37,16 +37,16 @@
     </clipPath>
 
     <linearGradient id="s1f915-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
     </linearGradient>
 
     <linearGradient id="s1f915-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="52%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
 
     <clipPath id="s1f915-clip-eye-2">
@@ -54,9 +54,9 @@
     </clipPath>
 
     <radialGradient id="s1f915-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.46" />
-      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.46" />
+      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
 
     <linearGradient id="s1f915-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
@@ -118,21 +118,21 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f915-face-base)" />
     <g clip-path="url(#s1f915-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f915-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f915-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f915-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f915-face-crown)" />
     </g>
   </g>
 
   <g id="layer-eyes">
     <g id="eye-left">
-      <g clip-path="url(#s1f915-clip-halo-1)"><ellipse cx="44" cy="68.8" rx="8.6" ry="11.4" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f915-blur-shadow)" /><ellipse cx="44" cy="67.6" rx="8.6" ry="11.4" fill="url(#s1f915-eye-halo)" /></g>
+      <g clip-path="url(#s1f915-clip-halo-1)"><ellipse cx="44" cy="68.8" rx="8.6" ry="11.4" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f915-blur-shadow)" /><ellipse cx="44" cy="67.6" rx="8.6" ry="11.4" fill="url(#s1f915-eye-halo)" /></g>
       <ellipse cx="44" cy="66" rx="8.6" ry="11.4" fill="url(#s1f915-eye-base)" />
       <g clip-path="url(#s1f915-clip-eye-2)"><ellipse cx="44" cy="72.84" rx="6.79" ry="5.4" fill="url(#s1f915-eye-berry)" /></g>
       <ellipse cx="41.1" cy="60.98" rx="2.9" ry="3.64" transform="rotate(-20 41.1 60.98)" fill="url(#s1f915-catchlight)" />
       <circle cx="47.5" cy="71.11" r="1.57" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
     <g id="eye-right">
-      <g clip-path="url(#s1f915-clip-halo-3)"><ellipse cx="84" cy="68.8" rx="8.6" ry="11.4" fill="#D95E32" fill-opacity="0.14" filter="url(#s1f915-blur-shadow)" /><ellipse cx="84" cy="67.6" rx="8.6" ry="11.4" fill="url(#s1f915-eye-halo)" /></g>
+      <g clip-path="url(#s1f915-clip-halo-3)"><ellipse cx="84" cy="68.8" rx="8.6" ry="11.4" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f915-blur-shadow)" /><ellipse cx="84" cy="67.6" rx="8.6" ry="11.4" fill="url(#s1f915-eye-halo)" /></g>
       <ellipse cx="84" cy="66" rx="8.6" ry="11.4" fill="url(#s1f915-eye-base)" />
       <g clip-path="url(#s1f915-clip-eye-4)"><ellipse cx="84" cy="72.84" rx="6.79" ry="5.4" fill="url(#s1f915-eye-berry)" /></g>
       <ellipse cx="81.1" cy="60.98" rx="2.9" ry="3.64" transform="rotate(-20 81.1 60.98)" fill="url(#s1f915-catchlight)" />
@@ -141,12 +141,12 @@
   </g>
 
   <g id="layer-mouth">
-    <path d="M 50 99.7 Q 64 92.7 78 99.7" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f915-blur-shadow)" />
+    <path d="M 50 99.7 Q 64 92.7 78 99.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f915-blur-shadow)" />
     <g clip-path="url(#s1f915-clip-ink-5)"><path d="M 48.43 94.87 Q 64 87.09 79.57 94.87 A 3.5 3.5 0 0 1 76.43 101.13 Q 64 94.91 51.57 101.13 A 3.5 3.5 0 0 1 48.43 94.87 Z" fill="#3B1A2E" /><path d="M 49.22 96.43 Q 64 89.04 78.78 96.43" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f915-blur-ridge)" /></g>
   </g>
 
   <g id="layer-bandage">
-    <g transform="rotate(-8.0 64 64)"><g clip-path="url(#s1f915-clip-face-bandage)"><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" transform="translate(0.8 3)" fill="#CC5229" fill-opacity="0.26" filter="url(#s1f915-blur-shadow)" /><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><path d="M 19.76 29.67 L 19.27 30.46 L 19.02 31.25 L 19.01 32.05 L 19.24 32.84 L 19.71 33.63 L 20.42 34.41 L 21.37 35.17 L 22.54 35.92 L 23.93 36.64 L 25.53 37.34 L 27.35 38 L 29.36 38.63 L 31.55 39.23 L 33.92 39.78 L 36.45 40.29 L 39.13 40.76 L 41.94 41.17 L 44.86 41.54 L 47.89 41.85 L 51.01 42.11 L 54.2 42.31 L 57.43 42.45 L 60.71 42.54 L 64 42.57 L 67.29 42.54 L 70.57 42.45 L 73.8 42.31 L 76.99 42.11 L 80.11 41.85 L 83.14 41.54 L 86.06 41.17 L 88.87 40.76 L 91.55 40.29 L 94.08 39.78 L 96.45 39.23 L 98.64 38.63 L 100.65 38 L 102.47 37.34 L 104.07 36.64 L 105.46 35.92 L 106.63 35.17 L 107.58 34.41 L 108.29 33.63 L 108.76 32.84 L 108.99 32.05 L 108.98 31.25 L 108.73 30.46 L 108.24 29.67" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" /><path d="M 26.81 22.14 L 26.14 22.83 L 25.7 23.54 L 25.48 24.25 L 25.48 24.96 L 25.71 25.67 L 26.17 26.38 L 26.85 27.07 L 27.74 27.75 L 28.85 28.41 L 30.16 29.05 L 31.67 29.66 L 33.37 30.25 L 35.25 30.8 L 37.3 31.31 L 39.5 31.79 L 41.85 32.22 L 44.32 32.6 L 46.92 32.95 L 49.61 33.24 L 52.38 33.48 L 55.23 33.67 L 58.12 33.8 L 61.05 33.88 L 64 33.91 L 66.95 33.88 L 69.88 33.8 L 72.77 33.67 L 75.62 33.48 L 78.39 33.24 L 81.08 32.95 L 83.68 32.6 L 86.15 32.22 L 88.5 31.79 L 90.7 31.31 L 92.75 30.8 L 94.63 30.25 L 96.33 29.66 L 97.84 29.05 L 99.15 28.41 L 100.26 27.75 L 101.15 27.07 L 101.83 26.38 L 102.29 25.67 L 102.52 24.96 L 102.52 24.25 L 102.3 23.54 L 101.86 22.83 L 101.19 22.14" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" /><path d="M 31.15 18.64 L 30.39 19.28 L 29.84 19.93 L 29.5 20.58 L 29.37 21.24 L 29.46 21.9 L 29.76 22.56 L 30.28 23.21 L 31.01 23.84 L 31.94 24.47 L 33.07 25.07 L 34.39 25.64 L 35.9 26.2 L 37.58 26.72 L 39.43 27.2 L 41.43 27.65 L 43.57 28.06 L 45.83 28.43 L 48.21 28.76 L 50.69 29.03 L 53.25 29.26 L 55.88 29.44 L 58.56 29.57 L 61.27 29.65 L 64 29.68 L 66.73 29.65 L 69.44 29.57 L 72.12 29.44 L 74.75 29.26 L 77.31 29.03 L 79.79 28.76 L 82.17 28.43 L 84.43 28.06 L 86.57 27.65 L 88.57 27.2 L 90.42 26.72 L 92.1 26.2 L 93.61 25.64 L 94.93 25.07 L 96.06 24.47 L 96.99 23.84 L 97.72 23.21 L 98.24 22.56 L 98.54 21.9 L 98.63 21.24 L 98.5 20.58 L 98.16 19.93 L 97.61 19.28 L 96.85 18.64" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" /></g><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" fill="url(#s1f915-bandage-wrapshade)" /></g></g>
-    <g transform="rotate(-8.0 64 64)"><g transform="rotate(-6 79.71 37.4) translate(79.71 37.4) scale(1.1 0.84) translate(-79.71 -37.4)"><rect x="63.71" y="24.4" width="32" height="26" rx="6" transform="translate(0.6 1.8)" fill="#CC5229" fill-opacity="0.22" filter="url(#s1f915-blur-shadow)" /><rect x="63.71" y="24.4" width="32" height="26" rx="6" fill="url(#s1f915-gauze-body)" /><path d="M 68.71 37.4 L 90.71 37.4 M 79.71 28.9 L 79.71 45.9" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3.4" stroke-linecap="round" /><rect x="63.71" y="24.4" width="32" height="26" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.4" /></g></g>
+    <g transform="rotate(-8.0 64 64)"><g clip-path="url(#s1f915-clip-face-bandage)"><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.26" filter="url(#s1f915-blur-shadow)" /><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><path d="M 19.76 29.67 L 19.27 30.46 L 19.02 31.25 L 19.01 32.05 L 19.24 32.84 L 19.71 33.63 L 20.42 34.41 L 21.37 35.17 L 22.54 35.92 L 23.93 36.64 L 25.53 37.34 L 27.35 38 L 29.36 38.63 L 31.55 39.23 L 33.92 39.78 L 36.45 40.29 L 39.13 40.76 L 41.94 41.17 L 44.86 41.54 L 47.89 41.85 L 51.01 42.11 L 54.2 42.31 L 57.43 42.45 L 60.71 42.54 L 64 42.57 L 67.29 42.54 L 70.57 42.45 L 73.8 42.31 L 76.99 42.11 L 80.11 41.85 L 83.14 41.54 L 86.06 41.17 L 88.87 40.76 L 91.55 40.29 L 94.08 39.78 L 96.45 39.23 L 98.64 38.63 L 100.65 38 L 102.47 37.34 L 104.07 36.64 L 105.46 35.92 L 106.63 35.17 L 107.58 34.41 L 108.29 33.63 L 108.76 32.84 L 108.99 32.05 L 108.98 31.25 L 108.73 30.46 L 108.24 29.67" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" /><path d="M 26.81 22.14 L 26.14 22.83 L 25.7 23.54 L 25.48 24.25 L 25.48 24.96 L 25.71 25.67 L 26.17 26.38 L 26.85 27.07 L 27.74 27.75 L 28.85 28.41 L 30.16 29.05 L 31.67 29.66 L 33.37 30.25 L 35.25 30.8 L 37.3 31.31 L 39.5 31.79 L 41.85 32.22 L 44.32 32.6 L 46.92 32.95 L 49.61 33.24 L 52.38 33.48 L 55.23 33.67 L 58.12 33.8 L 61.05 33.88 L 64 33.91 L 66.95 33.88 L 69.88 33.8 L 72.77 33.67 L 75.62 33.48 L 78.39 33.24 L 81.08 32.95 L 83.68 32.6 L 86.15 32.22 L 88.5 31.79 L 90.7 31.31 L 92.75 30.8 L 94.63 30.25 L 96.33 29.66 L 97.84 29.05 L 99.15 28.41 L 100.26 27.75 L 101.15 27.07 L 101.83 26.38 L 102.29 25.67 L 102.52 24.96 L 102.52 24.25 L 102.3 23.54 L 101.86 22.83 L 101.19 22.14" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" /><path d="M 31.15 18.64 L 30.39 19.28 L 29.84 19.93 L 29.5 20.58 L 29.37 21.24 L 29.46 21.9 L 29.76 22.56 L 30.28 23.21 L 31.01 23.84 L 31.94 24.47 L 33.07 25.07 L 34.39 25.64 L 35.9 26.2 L 37.58 26.72 L 39.43 27.2 L 41.43 27.65 L 43.57 28.06 L 45.83 28.43 L 48.21 28.76 L 50.69 29.03 L 53.25 29.26 L 55.88 29.44 L 58.56 29.57 L 61.27 29.65 L 64 29.68 L 66.73 29.65 L 69.44 29.57 L 72.12 29.44 L 74.75 29.26 L 77.31 29.03 L 79.79 28.76 L 82.17 28.43 L 84.43 28.06 L 86.57 27.65 L 88.57 27.2 L 90.42 26.72 L 92.1 26.2 L 93.61 25.64 L 94.93 25.07 L 96.06 24.47 L 96.99 23.84 L 97.72 23.21 L 98.24 22.56 L 98.54 21.9 L 98.63 21.24 L 98.5 20.58 L 98.16 19.93 L 97.61 19.28 L 96.85 18.64" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" /></g><path d="M 33.08 17.31 L 32.28 17.91 L 31.68 18.54 L 31.28 19.17 L 31.1 19.8 L 31.13 20.44 L 31.36 21.07 L 31.81 21.7 L 32.46 22.32 L 33.31 22.92 L 34.36 23.51 L 35.6 24.07 L 37.03 24.6 L 38.62 25.11 L 40.38 25.59 L 42.29 26.03 L 44.33 26.43 L 46.51 26.79 L 48.79 27.1 L 51.18 27.37 L 53.64 27.6 L 56.17 27.78 L 58.75 27.9 L 61.37 27.98 L 64 28 L 66.63 27.98 L 69.25 27.9 L 71.83 27.78 L 74.36 27.6 L 76.82 27.37 L 79.21 27.1 L 81.49 26.79 L 83.67 26.43 L 85.71 26.03 L 87.62 25.59 L 89.38 25.11 L 90.97 24.6 L 92.4 24.07 L 93.64 23.51 L 94.69 22.92 L 95.54 22.32 L 96.19 21.7 L 96.64 21.07 L 96.87 20.44 L 96.9 19.8 L 96.72 19.17 L 96.32 18.54 L 95.72 17.91 L 94.92 17.31 L 97.1 18.83 L 99.2 20.44 L 101.19 22.14 L 103.1 23.91 L 104.91 25.76 L 106.62 27.68 L 108.24 29.67 L 109.76 31.73 L 111.19 33.84 L 112.51 36.02 L 112.87 36.86 L 112.98 37.7 L 112.84 38.55 L 112.46 39.38 L 111.82 40.21 L 110.95 41.03 L 109.84 41.83 L 108.5 42.61 L 106.93 43.36 L 105.14 44.09 L 103.14 44.78 L 100.95 45.44 L 98.57 46.05 L 96.01 46.63 L 93.29 47.15 L 90.42 47.63 L 87.42 48.06 L 84.3 48.44 L 81.08 48.76 L 77.77 49.03 L 74.39 49.24 L 70.95 49.39 L 67.49 49.48 L 64 49.51 L 60.51 49.48 L 57.05 49.39 L 53.61 49.24 L 50.23 49.03 L 46.92 48.76 L 43.7 48.44 L 40.58 48.06 L 37.58 47.63 L 34.71 47.15 L 31.99 46.63 L 29.43 46.05 L 27.05 45.44 L 24.86 44.78 L 22.86 44.09 L 21.07 43.36 L 19.5 42.61 L 18.16 41.83 L 17.05 41.03 L 16.18 40.21 L 15.54 39.38 L 15.16 38.55 L 15.02 37.7 L 15.13 36.86 L 15.49 36.02 L 16.81 33.84 L 18.24 31.73 L 19.76 29.67 L 21.38 27.68 L 23.09 25.76 L 24.9 23.91 L 26.81 22.14 L 28.8 20.44 L 30.9 18.83 Z" fill="url(#s1f915-bandage-wrapshade)" /></g></g>
+    <g transform="rotate(-8.0 64 64)"><g transform="rotate(-6 79.71 37.4) translate(79.71 37.4) scale(1.1 0.84) translate(-79.71 -37.4)"><rect x="63.71" y="24.4" width="32" height="26" rx="6" transform="translate(0.6 1.8)" fill="#C46A1E" fill-opacity="0.22" filter="url(#s1f915-blur-shadow)" /><rect x="63.71" y="24.4" width="32" height="26" rx="6" fill="url(#s1f915-gauze-body)" /><path d="M 68.71 37.4 L 90.71 37.4 M 79.71 28.9 L 79.71 45.9" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3.4" stroke-linecap="round" /><rect x="63.71" y="24.4" width="32" height="26" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.4" /></g></g>
   </g>
 </svg>

@@ -97,7 +97,7 @@ def chevrons(d, y=52, r=3.5, dx=0):
 # ============================================================ face-smiling
 @reg("1f603")
 def g_1f603():
-    d = make("1f603", "Sillymoji grinning face with big eyes on a lineless circular sunset-shaded sphere with tall glossy warm-plum eyes with dual catchlights and a wide open grin with a tucked tooth bar, plum lip seam and rosy tongue.")
+    d = make("1f603", "Sillymoji grinning face with big eyes on a lineless circular honey-gold sphere with tall glossy warm-plum eyes with dual catchlights and a wide open grin with a tucked tooth bar, plum lip seam and coral tongue.")
     d.add(d.sphere())
     # "big eyes": visibly taller and wider than 1f600's Tier-2 eyes so the two grins are told apart at 16px
     d.add(layer("layer-eyes", *eyepair(d, y=48, rx=10.6, ry=15.2, xl=43, xr=85)))
@@ -107,7 +107,7 @@ def g_1f603():
 
 @reg("1f604")
 def g_1f604():
-    d = make("1f604", "Sillymoji grinning face with smiling eyes on a lineless circular sunset-shaded sphere with open-ended upward closed-eye arcs and a wide open grin showing a tucked tooth bar and a smooth rosy tongue.")
+    d = make("1f604", "Sillymoji grinning face with smiling eyes on a lineless circular honey-gold sphere with open-ended upward closed-eye arcs and a wide open grin showing a tucked tooth bar and a smooth coral tongue.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
     d.add(layer("layer-mouth", grin(d, ty=1.0)))
@@ -142,14 +142,14 @@ def clenched_teeth(d, mouth, gap_d, gap_w=3.2, rim_w=5.0, ticks=(), tick_color="
     ticks: list of (x, y0, y1). Returns (teeth_path_list, extra_svg) for open_mouth(teeth=..., extra=...)."""
     tick_svg = ('<g fill="none" stroke="%s" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round">' % tick_color
                 + "".join(f'<path d="M {f(x)} {f(y0)} L {f(x)} {f(y1)}" />' for x, y0, y1 in ticks) + '</g>')
-    extra = (tick_svg + f'<path d="{gap_d}" fill="none" stroke="#451732" stroke-width="{gap_w}" stroke-linecap="round" />'
-             + f'<path d="{mouth}" fill="none" stroke="#331528" stroke-width="{rim_w}" />')
+    extra = (tick_svg + f'<path d="{gap_d}" fill="none" stroke="#5C1D2C" stroke-width="{gap_w}" stroke-linecap="round" />'
+             + f'<path d="{mouth}" fill="none" stroke="#3F1824" stroke-width="{rim_w}" />')
     return [mouth], extra
 
 
 @reg("1f601")
 def g_1f601():
-    d = make("1f601", "Sillymoji beaming face with smiling eyes on a lineless circular sunset-shaded sphere with happy upward closed-eye arcs and a broad clenched grin showing an upper and lower row of white teeth.")
+    d = make("1f601", "Sillymoji beaming face with smiling eyes on a lineless circular honey-gold sphere with happy upward closed-eye arcs and a broad clenched grin showing an upper and lower row of white teeth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=50)))
     mouth = "M 31.5 71 C 31.3 68.4 33.4 67.2 36 67.8 Q 64.0 74.6 92 67.8 C 94.6 67.2 96.7 68.4 96.5 71 C 95.2 85 82 94.5 64 94.5 C 46 94.5 32.8 85 31.5 71 Z"
@@ -171,7 +171,7 @@ def g_1f601():
 
 @reg("1f606")
 def g_1f606():
-    d = make("1f606", "Sillymoji grinning squinting face on a lineless circular sunset-shaded sphere with squeezed plum chevron eyes and a wide open laughing grin with tucked teeth and a rosy tongue.")
+    d = make("1f606", "Sillymoji grinning squinting face on a lineless circular honey-gold sphere with squeezed plum chevron eyes and a wide open laughing grin with tucked teeth and a coral tongue.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *chevrons(d, y=48)))
     d.add(layer("layer-mouth", grin(d, sy=0.94, ty=2.6)))
@@ -180,7 +180,7 @@ def g_1f606():
 
 @reg("1f605")
 def g_1f605():
-    d = make("1f605", "Sillymoji grinning face with sweat on a lineless circular sunset-shaded sphere with glossy eyes under gentle worried brows, a relieved open grin with teeth and tongue, and a glossy blue sweat stream running down the right temple into a bead.")
+    d = make("1f605", "Sillymoji grinning face with sweat on a lineless circular honey-gold sphere with glossy eyes under gentle worried brows, a relieved open grin with teeth and tongue, and a glossy blue sweat stream running down the right temple into a bead.")
     d.add(d.sphere())
     # sweat sits ON the skin (spec 5.4b): shifted up-right onto upper temple with crisp yellow gap from right brow
     st, c = cheek_stream((106.5, 31), (117, 42), (113.5, 57), 1.3, 4.9)
@@ -228,7 +228,7 @@ def cheek_stream(p0, p1, p2, w0, r, n=28):
 
 @reg("1f602")
 def g_1f602():
-    d = make("1f602", "Sillymoji face with tears of joy on a lineless circular sunset-shaded sphere with squeezed upward closed-eye arcs, a wide open laughing grin with teeth and tongue, and glossy blue tears flying from both eyes.")
+    d = make("1f602", "Sillymoji face with tears of joy on a lineless circular honey-gold sphere with squeezed upward closed-eye arcs, a wide open laughing grin with teeth and tongue, and glossy blue tears flying from both eyes.")
     d.add(d.sphere())
     # tears run out from under the lid and trail down the cheek as one wet stream ending in a bead
     sa, ca = cheek_stream((34, 55), (23.5, 59.5), (20.5, 76), 1.5, 5.4)
@@ -242,7 +242,7 @@ def g_1f602():
 
 @reg("1f642")
 def g_1f642():
-    d = make("1f642", "Sillymoji slightly smiling face on a lineless circular sunset-shaded sphere with glossy plum eyes and a calm sculpted closed smile.")
+    d = make("1f642", "Sillymoji slightly smiling face on a lineless circular honey-gold sphere with glossy plum eyes and a calm sculpted closed smile.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=58.5, rx=8.8, ry=11.5, xl=43.5, xr=84.5)))
     d.add(layer("layer-mouth", d.ink((47, 84.5), (64, 95.5), (81, 84.5), r=3.4, kind="mouth")))
@@ -251,7 +251,7 @@ def g_1f642():
 
 @reg("1f643")
 def g_1f643():
-    d = make("1f643", "Sillymoji upside-down face on a lineless circular sunset-shaded sphere with every feature rotated half a turn: glossy plum eyes sit low and a calm closed smile arches across the forehead, while the studio lighting stays locked to the upper-left key.")
+    d = make("1f643", "Sillymoji upside-down face on a lineless circular honey-gold sphere with every feature rotated half a turn: glossy plum eyes sit low and a calm closed smile arches across the forehead, while the studio lighting stays locked to the upper-left key.")
     d.T = lambda p: rot(p, 180)
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=58.5, rx=8.8, ry=11.5, xl=43.5, xr=84.5)))
@@ -266,7 +266,7 @@ MELT = [(64, 9), (86, 13), (102, 27), (110, 47), (112, 66), (110, 82), (113, 93)
 
 @reg("1fae0")
 def g_1fae0():
-    d = make("1fae0", "Sillymoji melting face: a lineless sunset-shaded head whose lower half liquefies downward, sagging and widening into a glossy puddle at the bottom, with full glossy eyes sliding down at mismatched heights and a slightly distorted, sagging smile.")
+    d = make("1fae0", "Sillymoji melting face: a lineless honey-gold head whose lower half liquefies downward, sagging and widening into a glossy puddle at the bottom, with full glossy eyes sliding down at mismatched heights and a slightly distorted, sagging smile.")
     melt_d = cr_path(MELT, closed=True)
     d.add(d.sphere(clip_d=melt_d))
     # where the head slumps into the puddle: soft contact shadow + a thin sunlit puddle surface, both clipped to the silhouette
@@ -274,7 +274,7 @@ def g_1fae0():
     clip = d.ref("clip-face")
     d.add(layer("layer-puddle",
                 f'<g clip-path="{clip}">'
-                f'<ellipse cx="64" cy="99" rx="40" ry="5.5" fill="#C9483B" fill-opacity="0.2" filter="{sh}" />'
+                f'<ellipse cx="64" cy="99" rx="40" ry="5.5" fill="#C2661F" fill-opacity="0.2" filter="{sh}" />'
                 f'<ellipse cx="64" cy="112" rx="46" ry="6.6" fill="#FFFCE0" fill-opacity="0.26" filter="{sh}" />'
                 f'</g>',
                 '<ellipse cx="38" cy="112.5" rx="9" ry="1.7" fill="#FFFCE0" fill-opacity="0.55" />',
@@ -290,7 +290,7 @@ def g_1fae0():
 
 @reg("1f609")
 def g_1f609():
-    d = make("1f609", "Sillymoji winking face on a lineless circular sunset-shaded sphere with one glossy open plum eye, one upward closed winking arc, and a cheeky sculpted smile.")
+    d = make("1f609", "Sillymoji winking face on a lineless circular honey-gold sphere with one glossy open plum eye, one upward closed winking arc, and a cheeky sculpted smile.")
     d.add(d.sphere())
     l = d.eye(44, 53, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
     r = wink_eye(d, 86, 53)
@@ -301,7 +301,7 @@ def g_1f609():
 
 @reg("1f607")
 def g_1f607():
-    d = make("1f607", "Sillymoji smiling face with halo on a lineless circular sunset-shaded sphere with gentle upward closed-eye arcs, soft rosy cheek blush, a serene smile, and a glossy golden halo floating above the head.")
+    d = make("1f607", "Sillymoji smiling face with halo on a lineless circular honey-gold sphere with gentle upward closed-eye arcs, soft rosy cheek blush, a serene smile, and a glossy golden halo floating above the head.")
     tf = "translate(64 71.5) scale(0.92) translate(-64 -64)"
     d.add(f'  <g id="layer-head" transform="{tf}">')
     d.add(d.sphere())
@@ -336,7 +336,7 @@ def pucker(d, cx, cy, s=1.18):
 
 @reg("1f970")
 def g_1f970():
-    d = make("1f970", "Sillymoji smiling face with hearts on a lineless circular sunset-shaded sphere with upward closed-eye arcs, soft rosy cheek blush and a warm smile, surrounded by three floating glossy red hearts.")
+    d = make("1f970", "Sillymoji smiling face with hearts on a lineless circular honey-gold sphere with upward closed-eye arcs, soft rosy cheek blush and a warm smile, surrounded by three floating glossy red hearts.")
     d.add('  <g id="layer-head" transform="translate(64 68) scale(0.9) translate(-64 -64)">')
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(29, 76), d.blush(99, 76)))
@@ -350,7 +350,7 @@ def g_1f970():
 
 @reg("1f60d")
 def g_1f60d():
-    d = make("1f60d", "Sillymoji smiling face with heart-eyes on a lineless circular sunset-shaded sphere with two plump glossy red hearts for eyes and a wide open grin with tucked teeth and a rosy tongue.")
+    d = make("1f60d", "Sillymoji smiling face with heart-eyes on a lineless circular honey-gold sphere with two plump glossy red hearts for eyes and a wide open grin with tucked teeth and a coral tongue.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{heart_group(d, 40.5, 49, 35, -6)}</g>', f'<g id="eye-right">{heart_group(d, 87.5, 49, 35, 6)}</g>'))
     d.add(layer("layer-mouth", grin(d, sx=0.94, sy=0.9, ty=6)))
@@ -359,7 +359,7 @@ def g_1f60d():
 
 @reg("1f929")
 def g_1f929():
-    d = make("1f929", "Sillymoji star-struck face on a lineless circular sunset-shaded sphere with two glossy golden stars for eyes and a wide open amazed grin with tucked teeth and a rosy tongue.")
+    d = make("1f929", "Sillymoji star-struck face on a lineless circular honey-gold sphere with two glossy golden stars for eyes and a wide open amazed grin with tucked teeth and a coral tongue.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{gold_star(d, 41, 49, 19, 9, -8)}</g>', f'<g id="eye-right">{gold_star(d, 87, 49, 19, 9, 8)}</g>'))
     d.add(layer("layer-mouth", grin(d, sx=0.94, sy=0.9, ty=6)))
@@ -368,7 +368,7 @@ def g_1f929():
 
 @reg("1f618")
 def g_1f618():
-    d = make("1f618", "Sillymoji face blowing a kiss on a lineless circular sunset-shaded sphere with one glossy open eye, one winking upward arc, a small puckered kiss mouth, soft cheek blush and a glossy red heart floating away.")
+    d = make("1f618", "Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small puckered kiss mouth, soft cheek blush and a glossy red heart floating away.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 74, 14, 10.5), d.blush(100, 74, 14, 10.5)))
     l = d.eye(42, 53, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
@@ -381,7 +381,7 @@ def g_1f618():
 
 @reg("1f617")
 def g_1f617():
-    d = make("1f617", "Sillymoji kissing face on a lineless circular sunset-shaded sphere with glossy plum eyes and a small plump puckered kiss mouth.")
+    d = make("1f617", "Sillymoji kissing face on a lineless circular honey-gold sphere with glossy plum eyes and a small plump puckered kiss mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=52)))
     d.add(layer("layer-mouth", pucker(d, 64, 88)))
@@ -390,7 +390,7 @@ def g_1f617():
 
 @reg("263a")
 def g_263a():
-    d = make("263a", "Sillymoji smiling face on a lineless circular sunset-shaded sphere with softly closed downward eye arcs, warm rosy cheek blush blooms and a broad gentle smile.")
+    d = make("263a", "Sillymoji smiling face on a lineless circular honey-gold sphere with softly closed downward eye arcs, warm rosy cheek blush blooms and a broad gentle smile.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 75), d.blush(101, 75)))
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42, 54)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86, 54)}</g>'))
@@ -406,7 +406,7 @@ def closed_down_eye(d, cx, cy=53, w=22, h=13, r=3.4):
 
 @reg("1f61a")
 def g_1f61a():
-    d = make("1f61a", "Sillymoji kissing face with closed eyes on a lineless circular sunset-shaded sphere with relaxed downward closed-eye arcs, rosy cheek blush and a small puckered kiss mouth.")
+    d = make("1f61a", "Sillymoji kissing face with closed eyes on a lineless circular honey-gold sphere with relaxed downward closed-eye arcs, rosy cheek blush and a small puckered kiss mouth.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 76, 15, 11), d.blush(101, 76, 15, 11)))
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86)}</g>'))
@@ -416,7 +416,7 @@ def g_1f61a():
 
 @reg("1f619")
 def g_1f619():
-    d = make("1f619", "Sillymoji kissing face with smiling eyes on a lineless circular sunset-shaded sphere with upward smiling eye arcs and a small puckered kiss mouth.")
+    d = make("1f619", "Sillymoji kissing face with smiling eyes on a lineless circular honey-gold sphere with upward smiling eye arcs and a small puckered kiss mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=54.75)))
     d.add(layer("layer-mouth", pucker(d, 64, 88)))
@@ -425,7 +425,7 @@ def g_1f619():
 
 @reg("1f972")
 def g_1f972():
-    d = make("1f972", "Sillymoji smiling face with tear on a lineless circular sunset-shaded sphere with glossy plum eyes under gently raised brows, a soft smile and a single glossy blue tear rolling down one cheek.")
+    d = make("1f972", "Sillymoji smiling face with tear on a lineless circular honey-gold sphere with glossy plum eyes under gently raised brows, a soft smile and a single glossy blue tear rolling down one cheek.")
     d.add(d.sphere())
     sa, ca = cheek_stream((39, 64), (32, 70), (30, 90), 1.5, 5.4)
     d.add(layer("layer-tears", liquid(d, [sa], [(ca[0] + 1.6, ca[1] - 1.8, 1.9, 1.15, 40)])))
@@ -442,7 +442,7 @@ def throat_shade(d, key, shape, tf, unrot, mouth_d, top, lip):
     """Darkens the part of a shape still inside the mouth. The fade reaches zero before the lip at y=lip:
     ending on the lip leaves a hard line that makes the shape look transparent."""
     shade = d.lin(f"throat-{key}", f'gradientUnits="userSpaceOnUse" x1="0" y1="{f(top)}" x2="0" y2="{f(top + (lip - top) * 0.86)}"',
-                  [(0, "#451732", .92), (45, "#5A1233", .5), (100, "#5A1233", 0)], True)
+                  [(0, "#5C1D2C", .92), (45, T.THROAT, .5), (100, T.THROAT, 0)], True)
     mcl = d.clip(d.uid("clip-mouth-tongue-"), f'<path d="{mouth_d}" />')
     return f'<g clip-path="{mcl}" transform="{unrot}"><g transform="{tf}"><path d="{shape}" fill="{shade}" /></g></g>'
 
@@ -534,12 +534,12 @@ def tongue_out(d, mouth_d, root, bend, tip, w, flare=1.2, cast=None):
     n = d.uid("tongue-")
     gx, gy = lx + dx * out_len * 0.22 - 2, ly + dy * out_len * 0.22 - 1
     skin = d.rad(n, f'gradientUnits="userSpaceOnUse" cx="{f(gx)}" cy="{f(gy)}" r="{f(out_len * 0.95 + 2)}"',
-                 [(0, "#FF8DA8"), (52, "#FF5480"), (100, "#D1285C")])
+                 T.tongue(52))
     # the shade must reach zero before the outer part starts, or its cut line shows
     end = max(2.0, min(exit_u(1), exit_u(-1), arc[lip]) - 2.4)
     (sx, sy), _ = at(end)
     throat = d.lin(f"throat-{n}", f'gradientUnits="userSpaceOnUse" x1="{f(root[0])}" y1="{f(root[1])}" x2="{f(sx)}" y2="{f(sy)}"',
-                   [(0, "#3B1230", .95), (50, "#5A1233", .55), (100, "#5A1233", 0)], True)
+                   [(0, "#3F1420", .95), (50, T.THROAT, .55), (100, T.THROAT, 0)], True)
     body = cr_path(full)
     inner = f'<path d="{body}" fill="{skin}" /><path d="{body}" fill="{throat}" />'
 
@@ -566,7 +566,7 @@ def tongue_out(d, mouth_d, root, bend, tip, w, flare=1.2, cast=None):
              f'<path d="{cr_path(groove, closed=False)}" fill="none" stroke="{TONGUE_EDGE}" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" filter="{fine}" />')
     if cast:
         cl = d.clip(d.uid("clip-tongue-"), f'<path d="{hang}" />')
-        outer += (f'<g clip-path="{cl}"><path d="{cast}" fill="none" stroke="#5A1233" stroke-opacity="0.8" stroke-width="5" '
+        outer += (f'<g clip-path="{cl}"><path d="{cast}" fill="none" stroke="#6B1A2C" stroke-opacity="0.8" stroke-width="5" '
                   f'filter="{d.filt("blur-soft")}" /></g>')
     return inner, outer
 
@@ -584,7 +584,7 @@ def tongue_smile(d, y=82, w=22):
 
 @reg("1f60b")
 def g_1f60b():
-    d = make("1f60b", "Sillymoji face savoring food on a lineless circular sunset-shaded sphere with happy upward closed-eye arcs, a contented closed smile and a glossy rosy tongue poking out between the lips to one side.")
+    d = make("1f60b", "Sillymoji face savoring food on a lineless circular honey-gold sphere with happy upward closed-eye arcs, a contented closed smile and a glossy coral tongue poking out between the lips to one side.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
     # closed smile: the lips part along the middle of the ink line, so the tongue starts there and laps over the lower half
@@ -599,7 +599,7 @@ def g_1f60b():
 
 @reg("1f61b")
 def g_1f61b():
-    d = make("1f61b", "Sillymoji face with tongue on a lineless circular sunset-shaded sphere with glossy plum eyes, a playful open smile and a smooth rosy tongue sticking out over the lower lip.")
+    d = make("1f61b", "Sillymoji face with tongue on a lineless circular honey-gold sphere with glossy plum eyes, a playful open smile and a smooth coral tongue sticking out over the lower lip.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=50)))
     grin_tongue(d, 0.76, 0.68, 1.5, root=(64, 82.5), bend=(64, 96), tip=(64, 113), w=23)
@@ -608,7 +608,7 @@ def g_1f61b():
 
 @reg("1f61c")
 def g_1f61c():
-    d = make("1f61c", "Sillymoji winking face with tongue on a lineless circular sunset-shaded sphere with one glossy open eye, one winking closed arc, a mischievous smile and a smooth rosy tongue sticking out.")
+    d = make("1f61c", "Sillymoji winking face with tongue on a lineless circular honey-gold sphere with one glossy open eye, one winking closed arc, a mischievous smile and a smooth coral tongue sticking out.")
     d.add(d.sphere())
     l = d.eye(43, 51, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
     r = wink_eye(d, 85, 51)
@@ -619,7 +619,7 @@ def g_1f61c():
 
 @reg("1f92a")
 def g_1f92a():
-    d = make("1f92a", "Sillymoji zany face on a lineless circular sunset-shaded sphere with mismatched googly white eyes, one huge with its pupil rolled up and left and one small with its pupil dropped down and right, cocked brows, and a crooked open grin sliding up one cheek with a long rosy tongue flopping out.")
+    d = make("1f92a", "Sillymoji zany face on a lineless circular honey-gold sphere with mismatched googly white eyes, one huge with its pupil rolled up and left and one small with its pupil dropped down and right, cocked brows, and a crooked open grin sliding up one cheek with a long coral tongue flopping out.")
     d.add(d.sphere())
     big = d.eye_sclera(39, 56, 17, 18, -5.4, -6.2, 9.2, side=-1).replace("<g>", '<g id="eye-left">', 1)
     small = d.eye_sclera(86, 41, 11.5, 12, 3.4, 4.0, 6.4, side=1).replace("<g>", '<g id="eye-right">', 1)
@@ -635,7 +635,7 @@ def g_1f92a():
 
 @reg("1f61d")
 def g_1f61d():
-    d = make("1f61d", "Sillymoji squinting face with tongue on a lineless circular sunset-shaded sphere with squeezed plum chevron eyes, a goofy smile and a big rosy tongue sticking out.")
+    d = make("1f61d", "Sillymoji squinting face with tongue on a lineless circular honey-gold sphere with squeezed plum chevron eyes, a goofy smile and a big coral tongue sticking out.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *chevrons(d, y=48)))
     grin_tongue(d, 0.88, 0.74, 0.0, root=(64, 82), bend=(64, 96), tip=(64, 113.5), w=27)
@@ -644,7 +644,7 @@ def g_1f61d():
 
 @reg("1f911")
 def g_1f911():
-    d = make("1f911", "Sillymoji money-mouth face on a lineless circular sunset-shaded sphere with glossy green dollar signs for eyes and a wide open grin with a green banknote hanging out of the mouth like a tongue.")
+    d = make("1f911", "Sillymoji money-mouth face on a lineless circular honey-gold sphere with glossy green dollar signs for eyes and a wide open grin with a green banknote hanging out of the mouth like a tongue.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{dollar_sign(d, 42, 50, 0.95)}</g>', f'<g id="eye-right">{dollar_sign(d, 86, 50, 0.95)}</g>'))
     bill = d.lin("bill-body", 'x1="10%" y1="0%" x2="80%" y2="100%"', [(0, "#C8FA75"), (36, "#3BD466"), (78, "#12A67C"), (100, "#0D696B")])
@@ -668,7 +668,7 @@ def g_1f911():
 # ============================================================ face-hand
 @reg("1f917")
 def g_1f917():
-    d = make("1f917", "Sillymoji smiling face with open hands on a lineless circular sunset-shaded sphere with happy upward closed-eye arcs and a warm open grin, with two plump yellow hands raised open at the lower cheeks as if offering a hug.")
+    d = make("1f917", "Sillymoji smiling face with open hands on a lineless circular honey-gold sphere with happy upward closed-eye arcs and a warm open grin, with two plump yellow hands raised open at the lower cheeks as if offering a hug.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=50)))
     d.add(layer("layer-mouth", grin(d, sx=0.64, sy=0.66, ty=-2.0)))
@@ -731,7 +731,7 @@ def hand_over_mouth(d, cx=66, cy=93):
 
 @reg("1f92d")
 def g_1f92d():
-    d = make("1f92d", "Sillymoji face with hand over mouth on a lineless circular sunset-shaded sphere with giggling upward closed-eye arcs, soft cheek blush and a plump yellow flat hand, fingers together, held over the mouth.")
+    d = make("1f92d", "Sillymoji face with hand over mouth on a lineless circular honey-gold sphere with giggling upward closed-eye arcs, soft cheek blush and a plump yellow flat hand, fingers together, held over the mouth.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(29, 74), d.blush(99, 74)))
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
@@ -742,7 +742,7 @@ def g_1f92d():
 
 @reg("1fae2")
 def g_1fae2():
-    d = make("1fae2", "Sillymoji face with open eyes and hand over mouth on a lineless circular sunset-shaded sphere with oversized wide glossy eyes under high raised brows and a plump yellow flat hand, fingers together, pressed over a gasping mouth.")
+    d = make("1fae2", "Sillymoji face with open eyes and hand over mouth on a lineless circular honey-gold sphere with oversized wide glossy eyes under high raised brows and a plump yellow flat hand, fingers together, pressed over a gasping mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=54, rx=13.4, ry=15.0, xl=42, xr=86)))
     d.add(layer("layer-eyebrows", d.ink((26, 32), (39, 20), (55, 28), r=3.5), d.ink((73, 28), (89, 20), (102, 32), r=3.5)))
@@ -752,7 +752,7 @@ def g_1fae2():
 
 @reg("1fae3")
 def g_1fae3():
-    d = make("1fae3", "Sillymoji face with peeking eye on a lineless circular sunset-shaded sphere with one glossy eye and a raised brow on each side (the left riding just above the fingertips) and a plump yellow hand held over the left side of the face, its fingertips parted in a V so a single eye peeks through the gap.")
+    d = make("1fae3", "Sillymoji face with peeking eye on a lineless circular honey-gold sphere with one glossy eye and a raised brow on each side (the left riding just above the fingertips) and a plump yellow hand held over the left side of the face, its fingertips parted in a V so a single eye peeks through the gap.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-peek">{d.eye(42.5, 53.5, 8.4, 11.2, side=-1)}</g>', f'<g id="eye-right">{d.eye(89, 54, 9.0, 12.0, side=1)}</g>'))
     d.add(layer("layer-eyebrows", d.ink((30, 25.5), (43, 18), (56, 24), r=3.5), d.ink((74, 33), (89, 22), (103, 33), r=3.5)))
@@ -765,7 +765,7 @@ def g_1fae3():
 
 @reg("1f92b")
 def g_1f92b():
-    d = make("1f92b", "Sillymoji shushing face on a lineless circular sunset-shaded sphere with wide glossy eyes under raised brows and a plump yellow hand with a single index finger pressed to the lips.")
+    d = make("1f92b", "Sillymoji shushing face on a lineless circular honey-gold sphere with wide glossy eyes under raised brows and a plump yellow hand with a single index finger pressed to the lips.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=49, rx=9.2, ry=12.2)))
     d.add(layer("layer-eyebrows", d.ink((28, 32), (42, 21), (56, 29), r=3.5), d.ink((72, 29), (86, 21), (100, 32), r=3.5)))
@@ -776,7 +776,7 @@ def g_1f92b():
 
 @reg("1f914")
 def g_1f914():
-    d = make("1f914", "Sillymoji thinking face on a lineless circular sunset-shaded sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump yellow hand with the index finger resting against the chin.")
+    d = make("1f914", "Sillymoji thinking face on a lineless circular honey-gold sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump yellow hand with the index finger resting against the chin.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=52)))
     d.add(layer("layer-eyebrows", d.ink((27, 36), (40, 23), (55, 31), r=3.5), d.ink((73, 37), (86, 33), (99, 37.5), r=3.4)))
@@ -788,7 +788,7 @@ def g_1f914():
 
 @reg("1fae1")
 def g_1fae1():
-    d = make("1fae1", "Sillymoji saluting face on a lineless circular sunset-shaded sphere with glossy plum eyes, a respectful small smile and a plump yellow flat hand raised in a salute at the brow.")
+    d = make("1fae1", "Sillymoji saluting face on a lineless circular honey-gold sphere with glossy plum eyes, a respectful small smile and a plump yellow flat hand raised in a salute at the brow.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=58, rx=8.5, ry=11.4)))
     d.add(layer("layer-mouth", d.ink((50, 87), (64, 94.5), (78, 87), r=3.5, kind="mouth")))
@@ -799,7 +799,7 @@ def g_1fae1():
 
 @reg("1f971")
 def g_1f971():
-    d = make("1f971", "Sillymoji yawning face on a lineless circular sunset-shaded sphere with relaxed downward-arched closed eyes, a big tall open yawning mouth with a rosy tongue, and a plump yellow hand raised in front of the mouth.")
+    d = make("1f971", "Sillymoji yawning face on a lineless circular honey-gold sphere with relaxed downward-arched closed eyes, a big tall open yawning mouth with a coral tongue, and a plump yellow hand raised in front of the mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 43, 47)}</g>', f'<g id="eye-right">{closed_down_eye(d, 85, 47)}</g>'))
     mouth = "M 62 64 C 49 64 43 74 43 86 C 43 99 51 107 62 107 C 73 107 81 99 81 86 C 81 74 75 64 62 64 Z"
@@ -815,7 +815,7 @@ def flat_mouth(d, x0=50, x1=78, y=88, r=3.5, tilt=0.0):
 
 @reg("1f910")
 def g_1f910():
-    d = make("1f910", "Sillymoji zipper-mouth face on a lineless circular sunset-shaded sphere with glossy plum eyes and a brushed silver zipper sealing a dark plum mouth line, with interlocking teeth, a metallic slider riding on the track, and a hinged rounded pull tab.")
+    d = make("1f910", "Sillymoji zipper-mouth face on a lineless circular honey-gold sphere with glossy plum eyes and a brushed silver zipper sealing a dark plum mouth line, with interlocking teeth, a metallic slider riding on the track, and a hinged rounded pull tab.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=50)))
     sh = d.filt("blur-shadow")
@@ -866,7 +866,7 @@ def g_1f910():
 
 @reg("1f928")
 def g_1f928():
-    d = make("1f928", "Sillymoji face with raised eyebrow on a lineless circular sunset-shaded sphere with glossy plum eyes, one brow arched high in suspicion, one brow held low, and a flat skeptical mouth.")
+    d = make("1f928", "Sillymoji face with raised eyebrow on a lineless circular honey-gold sphere with glossy plum eyes, one brow arched high in suspicion, one brow held low, and a flat skeptical mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=57)))
     d.add(layer("layer-eyebrows", d.ink((28, 40), (42, 34), (57, 40), r=3.5), d.ink((70, 33), (86, 14), (101, 31), r=3.5)))
@@ -876,7 +876,7 @@ def g_1f928():
 
 @reg("1f610")
 def g_1f610():
-    d = make("1f610", "Sillymoji neutral face on a lineless circular sunset-shaded sphere with glossy plum eyes and a calm flat sculpted mouth.")
+    d = make("1f610", "Sillymoji neutral face on a lineless circular honey-gold sphere with glossy plum eyes and a calm flat sculpted mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=53)))
     d.add(layer("layer-mouth", flat_mouth(d, 46, 82, 88)))
@@ -885,7 +885,7 @@ def g_1f610():
 
 @reg("1f611")
 def g_1f611():
-    d = make("1f611", "Sillymoji expressionless face on a lineless circular sunset-shaded sphere with flat closed plum eyelid bars and a flat unimpressed mouth.")
+    d = make("1f611", "Sillymoji expressionless face on a lineless circular honey-gold sphere with flat closed plum eyelid bars and a flat unimpressed mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{d.line((32.5, 56), (55.5, 56), r=3.5)}</g>', f'<g id="eye-right">{d.line((72.5, 56), (95.5, 56), r=3.5)}</g>'))
     d.add(layer("layer-mouth", flat_mouth(d, 46, 82, 89)))
@@ -894,7 +894,7 @@ def g_1f611():
 
 @reg("1f636")
 def g_1f636():
-    d = make("1f636", "Sillymoji face without mouth on a lineless circular sunset-shaded sphere with two wide glossy plum eyes and a smooth blank lower face.")
+    d = make("1f636", "Sillymoji face without mouth on a lineless circular honey-gold sphere with two wide glossy plum eyes and a smooth blank lower face.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=62, rx=9.2, ry=12.4)))
     return d
@@ -902,7 +902,7 @@ def g_1f636():
 
 @reg("1fae5")
 def g_1fae5():
-    d = make("1fae5", "Sillymoji dotted line face built from a ring of sunset-shaded dots over a faint pearl ghost disc, with dotted plum oval eyes and a dotted mouth on pearl-periwinkle underlays so it reads on light and dark backgrounds.")
+    d = make("1fae5", "Sillymoji dotted line face built from a ring of honey-gold dots over a faint pearl ghost disc, with dotted plum oval eyes and a dotted mouth on pearl-periwinkle underlays so it reads on light and dark backgrounds.")
     base = d.rad("face-base", 'gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24"', d.ramp["base"])
     pearl = d.rad("pearl-disc", 'cx="40%" cy="32%" r="80%"', [(0, "#FFFFFF", .82), (60, "#FAF9FF", .7), (100, "#D3D9EE", .6)], True)
     ring = 2 * math.pi * 52.6
@@ -928,7 +928,7 @@ def g_1fae5():
 
 @reg("1f636-200d-1f32b")
 def g_cloud_face():
-    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular sunset-shaded sphere with dazed half-lidded plum eyes peeking through lush, billowing pearl-white periwinkle-tinted cloud banks that completely cover the mouth and lower face and drift asymmetrically across part of the forehead.")
+    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular honey-gold sphere with dazed half-lidded plum eyes peeking through lush, billowing pearl-white periwinkle-tinted cloud banks that completely cover the mouth and lower face and drift asymmetrically across part of the forehead.")
     d.P = "s1f636-200d-1f32b"
     d.add(d.sphere())
     l = d.eye_lidded(44, 52, 8.6, 11.4, 49.5, 49.5, side=-1, lid_r=2.9)
@@ -955,7 +955,7 @@ def g_cloud_face():
         msk = mk_mask(f"msk-{tag}", f'<g fill="#FFFFFF">{circles}</g>')
         out = []
         if shadow_clip:
-            out.append(f'<g clip-path="{shadow_clip}"><g fill="#CC5229" fill-opacity="0.18" filter="{sh}" transform="translate(0.8 2.2)">{circles}</g></g>')
+            out.append(f'<g clip-path="{shadow_clip}"><g fill="#C46A1E" fill-opacity="0.18" filter="{sh}" transform="translate(0.8 2.2)">{circles}</g></g>')
         p_hi = d.rad(f"clh-{tag}", 'cx="38%" cy="28%" r="72%"', [(0, "#FFFFFF", 0.58), (62, "#FAF9FF", 0.14), (100, "#E9EBF6", 0)], opacity=True)
         hi_els = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r * 0.94)}" fill="{p_hi}" />' for x, y, r in puffs)
         bank = (f'<g mask="{msk}" opacity="{f(op)}">'
@@ -1016,7 +1016,7 @@ def g_cloud_face():
 
 @reg("1f60f")
 def g_1f60f():
-    d = make("1f60f", "Sillymoji smirking face on a lineless circular sunset-shaded sphere with heavy-lidded glossy plum eyes and a lopsided sculpted smirk.")
+    d = make("1f60f", "Sillymoji smirking face on a lineless circular honey-gold sphere with heavy-lidded glossy plum eyes and a lopsided sculpted smirk.")
     d.add(d.sphere())
     l = d.eye_lidded(44, 55, 8.8, 11.8, 52, 50.5, side=-1, lid=False)
     r = d.eye_lidded(84, 55, 8.8, 11.8, 50.5, 52, side=1, lid=False)
@@ -1028,7 +1028,7 @@ def g_1f60f():
 
 @reg("1f612")
 def g_1f612():
-    d = make("1f612", "Sillymoji unamused face on a lineless circular sunset-shaded sphere with flat-lidded sideways-glancing glossy plum eyes, flat brows pressed low and a small downturned mouth.")
+    d = make("1f612", "Sillymoji unamused face on a lineless circular honey-gold sphere with flat-lidded sideways-glancing glossy plum eyes, flat brows pressed low and a small downturned mouth.")
     d.add(d.sphere())
     l = d.eye_lidded(44, 58, 8.8, 11.8, 54.5, 54.5, side=-1, lid=False)
     r = d.eye_lidded(84, 58, 8.8, 11.8, 54.5, 54.5, side=1, lid=False)
@@ -1040,7 +1040,7 @@ def g_1f612():
 
 @reg("1f644")
 def g_1f644():
-    d = make("1f644", "Sillymoji face with rolling eyes on a lineless circular sunset-shaded sphere with white eyes whose glossy plum pupils roll upward, raised brows and a flat mouth.")
+    d = make("1f644", "Sillymoji face with rolling eyes on a lineless circular honey-gold sphere with white eyes whose glossy plum pupils roll upward, raised brows and a flat mouth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", d.eye_sclera(43, 52, 11.6, 14, 1.0, -6.6, 6.9, side=-1).replace("<g>", '<g id="eye-left">', 1),
                 d.eye_sclera(85, 52, 11.6, 14, 1.0, -6.6, 6.9, side=1).replace("<g>", '<g id="eye-right">', 1)))
@@ -1051,7 +1051,7 @@ def g_1f644():
 
 @reg("1f631")
 def g_1f631():
-    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular sunset-shaded sphere with bulging white eyes with small glossy irises, very high arched brows, a tall open screaming mouth, and two plump yellow hands pressed flat against the cheeks.")
+    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with bulging white eyes with small glossy irises, very high arched brows, a tall open screaming mouth, and two plump yellow hands pressed flat against the cheeks.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", d.eye_sclera(42, 50, 12.6, 14.2, 0, 0, 5.6, side=-1).replace("<g>", '<g id="eye-left">', 1),
                 d.eye_sclera(86, 50, 12.6, 14.2, 0, 0, 5.6, side=1).replace("<g>", '<g id="eye-right">', 1)))
@@ -1067,7 +1067,7 @@ def g_1f631():
 
 @reg("1f62c")
 def g_1f62c():
-    d = make("1f62c", "Sillymoji grimacing face on a lineless circular sunset-shaded sphere with wide glossy plum eyes under tense worried brows and a rectangular clenched grimace of upper and lower teeth.")
+    d = make("1f62c", "Sillymoji grimacing face on a lineless circular honey-gold sphere with wide glossy plum eyes under tense worried brows and a rectangular clenched grimace of upper and lower teeth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=51, rx=9.2, ry=12.4)))
     d.add(layer("layer-eyebrows", d.ink((27, 35), (39, 29), (53, 29), r=3.5), d.ink((75, 29), (89, 29), (101, 35), r=3.5)))
@@ -1080,7 +1080,7 @@ def g_1f62c():
 
 @reg("1f62e-200d-1f4a8")
 def g_exhale():
-    d = make("1f62e-200d-1f4a8", "Sillymoji face exhaling on a lineless circular sunset-shaded sphere with relieved closed eyes, a small rounded blowing mouth and puffs of white wind drifting out to the side.")
+    d = make("1f62e-200d-1f4a8", "Sillymoji face exhaling on a lineless circular honey-gold sphere with relieved closed eyes, a small rounded blowing mouth and puffs of white wind drifting out to the side.")
     d.P = "s1f62e-200d-1f4a8"
     d.add(d.sphere())
     # no brows: closed down-arcs under brows read as two stacked bars per eye (spec 5.2 "one dark bar per eye")
@@ -1092,7 +1092,7 @@ def g_exhale():
 
 @reg("1f925")
 def g_1f925():
-    d = make("1f925", "Sillymoji lying face on a lineless circular sunset-shaded sphere with sly sideways-glancing glossy plum eyes, one cocked brow, a sheepish smirk and a long nose tapering out to the side.")
+    d = make("1f925", "Sillymoji lying face on a lineless circular honey-gold sphere with sly sideways-glancing glossy plum eyes, one cocked brow, a sheepish smirk and a long nose tapering out to the side.")
     d.add(d.sphere())
     l = d.eye_lidded(40, 50, 8.8, 11.8, 47, 45.5, side=-1, lid=False)
     r = d.eye_lidded(80, 50, 8.8, 11.8, 45.5, 47, side=1, lid=False)
@@ -1108,7 +1108,7 @@ def g_1f925():
 
 @reg("1fae8")
 def g_1fae8():
-    d = make("1fae8", "Sillymoji shaking face on a lineless circular sunset-shaded sphere vibrating sideways, with two faded echo spheres to each side, wide glossy plum eyes and a trembling wavy mouth.")
+    d = make("1fae8", "Sillymoji shaking face on a lineless circular honey-gold sphere vibrating sideways, with two faded echo spheres to each side, wide glossy plum eyes and a trembling wavy mouth.")
     for off, op in ((-12, 0.16), (12, 0.16), (-6.5, 0.34), (6.5, 0.34)):
         pass
     d.add('  <g id="layer-shake-echo" transform="translate(64 64) scale(0.84) translate(-64 -64)">')
@@ -1148,7 +1148,7 @@ def _shake_face(d):
 
 @reg("1f642-200d-2194")
 def g_shake_h():
-    d = make("1f642-200d-2194", "Sillymoji head shaking horizontally: a slightly smiling lineless sunset-shaded face with glossy plum eyes and a calm smile, flanked by pairs of curved rose motion arcs on the left and right.")
+    d = make("1f642-200d-2194", "Sillymoji head shaking horizontally: a slightly smiling lineless honey-gold face with glossy plum eyes and a calm smile, flanked by pairs of curved rose motion arcs on the left and right.")
     d.P = "s1f642-200d-2194"
     arcs = head_motion(d, "h", lambda: _shake_face(d))
     d.add(arcs)
@@ -1157,7 +1157,7 @@ def g_shake_h():
 
 @reg("1f642-200d-2195")
 def g_shake_v():
-    d = make("1f642-200d-2195", "Sillymoji head shaking vertically: a slightly smiling lineless sunset-shaded face with glossy plum eyes and a calm smile, with pairs of curved rose motion arcs above and below.")
+    d = make("1f642-200d-2195", "Sillymoji head shaking vertically: a slightly smiling lineless honey-gold face with glossy plum eyes and a calm smile, with pairs of curved rose motion arcs above and below.")
     d.P = "s1f642-200d-2195"
     arcs = head_motion(d, "v", lambda: _shake_face(d))
     d.add(arcs)
@@ -1179,7 +1179,7 @@ def bubble(d, cx, cy, r, root):
 
 @reg("1f60c")
 def g_1f60c():
-    d = make("1f60c", "Sillymoji relieved face on a lineless circular sunset-shaded sphere with calm downward closed-eye arcs, soft rosy cheek blush and a gentle content smile.")
+    d = make("1f60c", "Sillymoji relieved face on a lineless circular honey-gold sphere with calm downward closed-eye arcs, soft rosy cheek blush and a gentle content smile.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 77, 15, 11), d.blush(101, 77, 15, 11)))
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42, 54)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86, 54)}</g>'))
@@ -1189,7 +1189,7 @@ def g_1f60c():
 
 @reg("1f614")
 def g_1f614():
-    d = make("1f614", "Sillymoji pensive face on a lineless circular sunset-shaded sphere with downcast half-lidded glossy plum eyes, sad slanted brows and a small downturned mouth.")
+    d = make("1f614", "Sillymoji pensive face on a lineless circular honey-gold sphere with downcast half-lidded glossy plum eyes, sad slanted brows and a small downturned mouth.")
     d.add(d.sphere())
     l = d.eye_lidded(44, 60, 8.8, 11.6, 55, 52.5, side=-1, lid=False)
     r = d.eye_lidded(84, 60, 8.8, 11.6, 52.5, 55, side=1, lid=False)
@@ -1201,7 +1201,7 @@ def g_1f614():
 
 @reg("1f62a")
 def g_1f62a():
-    d = make("1f62a", "Sillymoji sleepy face on a lineless circular sunset-shaded sphere with drooping downward closed-eye arcs, a small down-turned mouth and a glossy blue snot bubble swelling from the nose.")
+    d = make("1f62a", "Sillymoji sleepy face on a lineless circular honey-gold sphere with drooping downward closed-eye arcs, a small down-turned mouth and a glossy blue snot bubble swelling from the nose.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42, 51)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86, 51)}</g>'))
     d.add(layer("layer-mouth", d.ink((44, 96), (55, 88), (66, 95), r=3.5, kind="mouth")))
@@ -1211,7 +1211,7 @@ def g_1f62a():
 
 @reg("1f924")
 def g_1f924():
-    d = make("1f924", "Sillymoji drooling face on a lineless circular sunset-shaded sphere with dreamy half-closed glossy plum eyes under soft relaxed brows, a happy open smile, and a glossy pool of drool along the lower lip that spills over and strings down the chin.")
+    d = make("1f924", "Sillymoji drooling face on a lineless circular honey-gold sphere with dreamy half-closed glossy plum eyes under soft relaxed brows, a happy open smile, and a glossy pool of drool along the lower lip that spills over and strings down the chin.")
     d.add(d.sphere())
     # dreamy half-closed eyes (no lid stroke: the brows sit above, see spec 5.2 lid-vs-brow rule)
     l = d.eye_lidded(44, 51, 8.6, 11.6, 46, 46, side=-1, lid=False).replace("<g>", '<g id="eye-left">', 1)
@@ -1228,7 +1228,7 @@ def g_1f924():
                 f'<path d="{stream}" transform="translate(1.2 1.8)" fill="#C94563" fill-opacity="0.22" filter="{d.filt("blur-shadow")}" />',
                 f'<g clip-path="{d.clip("clip-drool-mouth", f"""<path d="{mouth_d}" />""")}"><path d="{pool}" fill="{water}" />'
                 '<path d="M 52 87.4 Q 58 86.4 64 88.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" />'
-                f'<path d="{mouth_d}" fill="none" stroke="#331528" stroke-width="2.6" /></g>',
+                f'<path d="{mouth_d}" fill="none" stroke="#3F1824" stroke-width="2.6" /></g>',
                 f'<path d="{stream}" fill="{water}" />',
                 f'<ellipse cx="{f(bead[0] - 1.9)}" cy="{f(bead[1] - 1.9)}" rx="1.3" ry="2.1" transform="rotate(20 {f(bead[0] - 1.9)} {f(bead[1] - 1.9)})" fill="#FFFFFF" fill-opacity="0.9" />'))
     return d
@@ -1248,7 +1248,7 @@ def zed(d, cx, cy, s, rot=0.0):
 
 @reg("1f634")
 def g_1f634():
-    d = make("1f634", "Sillymoji sleeping face on a lineless circular sunset-shaded sphere with peaceful downward closed-eye arcs, a tiny open mouth and glossy blue letter Zs drifting up from the head.")
+    d = make("1f634", "Sillymoji sleeping face on a lineless circular honey-gold sphere with peaceful downward closed-eye arcs, a tiny open mouth and glossy blue letter Zs drifting up from the head.")
     d.add('  <g id="layer-head" transform="translate(61 68) scale(0.94) translate(-64 -64)">')
     d.add(d.sphere())
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42, 56, r=3.8)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86, 56, r=3.8)}</g>'))
@@ -1260,11 +1260,11 @@ def g_1f634():
 
 @reg("1fae9")
 def g_1fae9():
-    d = make("1fae9", "Sillymoji face with bags under eyes on a lineless circular sunset-shaded sphere with heavy-lidded glossy plum eyes under low, slightly drooping brows, soft mauve puffy bags beneath them and a flat tired mouth.")
+    d = make("1fae9", "Sillymoji face with bags under eyes on a lineless circular honey-gold sphere with heavy-lidded glossy plum eyes under low, slightly drooping brows, soft mauve puffy bags beneath them and a flat tired mouth.")
     d.add(d.sphere())
     fine = d.filt("blur-fine")
     bag = lambda cx: (f'<path d="M {f(cx - 11.5)} 69.5 Q {f(cx)} 82 {f(cx + 11.5)} 69.5 Q {f(cx)} 75.4 {f(cx - 11.5)} 69.5 Z" fill="#B8467F" fill-opacity="0.46" filter="{fine}" />'
-                      f'<path d="M {f(cx - 8)} 77.2 Q {f(cx)} 82.8 {f(cx + 8)} 77.2" fill="none" stroke="#FFF2EE" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round" filter="{fine}" />')
+                      f'<path d="M {f(cx - 8)} 77.2 Q {f(cx)} 82.8 {f(cx + 8)} 77.2" fill="none" stroke="#FFF6D8" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round" filter="{fine}" />')
     d.add(layer("layer-bags", bag(44), bag(84)))
     l = d.eye_lidded(44, 56, 8.8, 11.6, 54, 54, side=-1, lid=False)
     r = d.eye_lidded(84, 56, 8.8, 11.6, 54, 54, side=1, lid=False)
@@ -1277,7 +1277,7 @@ def g_1fae9():
 # ============================================================ face-unwell
 @reg("1f637")
 def g_1f637():
-    d = make("1f637", "Sillymoji face with medical mask on a lineless circular sunset-shaded sphere with worried glossy plum eyes and a pleated sky-blue surgical mask that wraps around the lower face to the head edge, with elastic ear straps that hook around behind the head, off the face.")
+    d = make("1f637", "Sillymoji face with medical mask on a lineless circular honey-gold sphere with worried glossy plum eyes and a pleated sky-blue surgical mask that wraps around the lower face to the head edge, with elastic ear straps that hook around behind the head, off the face.")
     fine = d.filt("blur-fine")
     sh = d.filt("blur-shadow")
     loop = d.lin("mask-loop", 'x1="0%" y1="0%" x2="100%" y2="100%"', [(0, "#BFEFFF"), (100, "#4FB8FF")])
@@ -1323,7 +1323,7 @@ def g_1f637():
 
 @reg("1f912")
 def g_1f912():
-    d = make("1f912", "Sillymoji face with thermometer on a lineless circular sunset-shaded sphere with sick half-lidded glossy plum eyes, feverish rosy cheeks, sad brows and a glass thermometer with a red mercury line that sticks out from the corner of the pressed-shut mouth.")
+    d = make("1f912", "Sillymoji face with thermometer on a lineless circular honey-gold sphere with sick half-lidded glossy plum eyes, feverish rosy cheeks, sad brows and a glass thermometer with a red mercury line that sticks out from the corner of the pressed-shut mouth.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(25, 74, 15, 11), d.blush(103, 74, 15, 11)))
     l = d.eye_lidded(44, 56, 8.8, 11.6, 53, 50, side=-1, lid=False)
@@ -1350,7 +1350,7 @@ def g_1f912():
 
 @reg("1f915")
 def g_1f915():
-    d = make("1f915", "Sillymoji face with head bandage on a lineless circular sunset-shaded sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with a cream gauze patch.")
+    d = make("1f915", "Sillymoji face with head bandage on a lineless circular honey-gold sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with a cream gauze patch.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=66, rx=8.6, ry=11.4)))
     d.add(layer("layer-mouth", d.ink((50, 98), (64, 91), (78, 98), r=3.5, kind="mouth")))
@@ -1390,14 +1390,14 @@ def g_1f915():
     sq = math.cos(math.radians(LAM)) * 0.5 + 0.5
     d.add(layer("layer-bandage",
                 f'<g transform="rotate({ROLL} 64 64)">'
-                f'<g clip-path="{face}"><path d="{bd}" transform="translate(0.8 3)" fill="#CC5229" fill-opacity="0.26" filter="{sh}" />'
+                f'<g clip-path="{face}"><path d="{bd}" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.26" filter="{sh}" />'
                 f'<path d="{bd}" fill="{band}" />'
                 f'<g clip-path="{on_band}"><path d="{seam(PH_BOT + (PH_TOP - PH_BOT) * 0.3)}" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" />'
                 f'<path d="{seam(PH_BOT + (PH_TOP - PH_BOT) * 0.7)}" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" />'
                 f'<path d="{seam(PH_TOP - 2.2)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" /></g>'
                 f'<path d="{bd}" fill="{side_shade}" /></g></g>',
                 f'<g transform="rotate({ROLL} 64 64)"><g transform="rotate({f(ang)} {f(mx)} {f(my)}) translate({f(mx)} {f(my)}) scale({f((sq + 0.35) * 0.84)} 0.84) translate({f(-mx)} {f(-my)})">'
-                f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" transform="translate(0.6 1.8)" fill="#CC5229" fill-opacity="0.22" filter="{sh}" />'
+                f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" transform="translate(0.6 1.8)" fill="#C46A1E" fill-opacity="0.22" filter="{sh}" />'
                 f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" fill="{gauze}" />'
                 f'<path d="M {f(mx - 11)} {f(my)} L {f(mx + 11)} {f(my)} M {f(mx)} {f(my - 8.5)} L {f(mx)} {f(my + 8.5)}" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3.4" stroke-linecap="round" />'
                 f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.4" /></g></g>'))
@@ -1406,7 +1406,7 @@ def g_1f915():
 
 @reg("1f922")
 def g_1f922():
-    d = make("1f922", "Sillymoji nauseated face on a lineless circular green sunset-shaded sphere with queasy half-lidded glossy plum eyes, sick slanted brows and a wavy sickly mouth.", ramp="green")
+    d = make("1f922", "Sillymoji nauseated face on a lineless circular green honey-gold sphere with queasy half-lidded glossy plum eyes, sick slanted brows and a wavy sickly mouth.", ramp="green")
     d.add(d.sphere())
     l = d.eye_lidded(44, 55, 8.8, 11.6, 52, 50, side=-1, lid=False)
     r = d.eye_lidded(84, 55, 8.8, 11.6, 50, 52, side=1, lid=False)
@@ -1418,7 +1418,7 @@ def g_1f922():
 
 @reg("1f92e")
 def g_1f92e():
-    d = make("1f92e", "Sillymoji face vomiting on a lineless circular green sunset-shaded sphere with squeezed chevron eyes, a wide open gagging mouth and a glossy chartreuse stream of sick pouring down into a puddle at the bottom.", ramp="green")
+    d = make("1f92e", "Sillymoji face vomiting on a lineless circular green honey-gold sphere with squeezed chevron eyes, a wide open gagging mouth and a glossy chartreuse stream of sick pouring down into a puddle at the bottom.", ramp="green")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *chevrons(d, y=44, r=3.4)))
     mouth = "M 47 77 C 47 66 54 62 64 62 C 74 62 81 66 81 77 C 81 89 74 97 64 97 C 54 97 47 89 47 77 Z"
@@ -1428,7 +1428,7 @@ def g_1f92e():
     sick = ("M 52.5 84 C 52.5 77 57 74 64 74 C 71 74 75.5 77 75.5 84 L 76.5 102 C 76.8 107 80 109 86 109.6 C 97 110.6 106 112.8 106 116.6 "
             "C 106 121.2 90 123.4 64 123.4 C 38 123.4 22 121.2 22 116.6 C 22 112.8 31 110.6 42 109.6 C 48 109 51.2 107 51.5 102 Z")
     body = d.lin("vomit-body", 'gradientUnits="userSpaceOnUse" x1="52" y1="74" x2="76" y2="124"', [(0, "#F1FBA0"), (40, "#CBE94F"), (78, "#8DC03A"), (100, "#5E9A34")])
-    throat = d.lin("vomit-throat", 'gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="92"', [(0, "#26101E", .9), (40, "#3D4A1E", .5), (100, "#5E9A34", 0)], True)
+    throat = d.lin("vomit-throat", 'gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="92"', [(0, "#35131F", .9), (40, "#3D4A1E", .5), (100, "#5E9A34", 0)], True)
     glint = 'fill="none" stroke="#FFFFFF" stroke-linecap="round"'
     d.add(layer("layer-vomit",
                 f'<g clip-path="{d.ref("clip-face")}"><path d="{sick}" transform="translate(1.2 1.8)" fill="#0D696B" fill-opacity="0.3" filter="{sh}" /></g>',
@@ -1444,7 +1444,7 @@ def g_1f92e():
 
 @reg("1f635")
 def g_1f635():
-    d = make("1f635", "Sillymoji face with crossed-out eyes on a lineless circular sunset-shaded sphere with two plump plum X eyes and a slack open mouth with a rosy tongue.")
+    d = make("1f635", "Sillymoji face with crossed-out eyes on a lineless circular honey-gold sphere with two plump plum X eyes and a slack open mouth with a coral tongue.")
     d.add(d.sphere())
     cross = lambda cx: d.line((cx - 11.5, 40.5), (cx + 11.5, 63.5)) + "\n    " + d.line((cx - 11.5, 63.5), (cx + 11.5, 40.5))
     d.add(layer("layer-eyes", f'<g id="eye-left">{cross(42)}</g>', f'<g id="eye-right">{cross(86)}</g>'))
@@ -1455,7 +1455,7 @@ def g_1f635():
 
 @reg("1f635-200d-1f4ab")
 def g_spiral_eyes():
-    d = make("1f635-200d-1f4ab", "Sillymoji face with spiral eyes on a lineless circular sunset-shaded sphere with two plum hypnotic spiral eyes and a wobbly wavy mouth.")
+    d = make("1f635-200d-1f4ab", "Sillymoji face with spiral eyes on a lineless circular honey-gold sphere with two plum hypnotic spiral eyes and a wobbly wavy mouth.")
     d.add(d.sphere())
 
     def spiral(cx, cy=52.0, r0=2.2, r1=12.6, turns=1.3, n=60):
@@ -1471,7 +1471,7 @@ def g_spiral_eyes():
 
 @reg("1f92f")
 def g_1f92f():
-    d = make("1f92f", "Sillymoji exploding head on a lineless circular sunset-shaded sphere with wide glossy plum eyes, raised brows and a gaping amazed mouth. The whole top of the head is blown off along a jagged edge, and a glowing white-yellow-orange-red blast bursts out of the opening with flying shards.")
+    d = make("1f92f", "Sillymoji exploding head on a lineless circular honey-gold sphere with wide glossy plum eyes, raised brows and a gaping amazed mouth. The whole top of the head is blown off along a jagged edge, and a glowing white-yellow-orange-red blast bursts out of the opening with flying shards.")
     head = 'transform="translate(64 71) scale(0.92) translate(-64 -64)"'
     rim = [(14.5, 38), (22, 45), (30, 37), (39, 46.5), (49, 39), (58, 47.5), (67, 40), (76, 47.5), (86, 38.5), (95, 46), (103, 37.5), (108, 44), (113.5, 38)]
     skull = "M " + " L ".join(pt(p) for p in rim) + " A 56 56 0 1 1 14.5 38 Z"
@@ -1491,7 +1491,7 @@ def g_1f92f():
     d.add(layer("layer-eyebrows", d.ink((29, 58), (41, 50), (55, 55.5), r=3.1), d.ink((73, 55.5), (87, 50), (99, 58), r=3.1)))
     d.add(layer("layer-mouth", d.open_mouth("M 50 98 C 50 91 56 87.5 64 87.5 C 72 87.5 78 91 78 98 C 78 107 72 112.5 64 112.5 C 56 112.5 50 107 50 98 Z", tongue=(64, 111, 11, 7.4))))
     d.add("  </g>")
-    shard = d.lin("shard", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFF06A"), (55, "#FFB326"), (100, "#FF7A2E")])
+    shard = d.lin("shard", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFF29A"), (55, "#FFC433"), (100, "#FF9F2E")])
     shards = ("M 17 26 L 26 22 L 25 33 Z", "M 102 21 L 112 26 L 103 32 Z", "M 24 9 L 32 7 L 29 15 Z", "M 98 6 L 106 10 L 99 14 Z", "M 10 41 L 16 39 L 15 46 Z", "M 112 40 L 118 42 L 113 47 Z")
     d.add(layer("layer-shards", f'<g fill="{shard}" stroke="{shard}" stroke-width="2.4" stroke-linejoin="round">' + "".join(f'<path d="{x}" />' for x in shards) + "</g>"))
     return d
@@ -1499,7 +1499,7 @@ def g_1f92f():
 
 @reg("1f927")
 def g_1f927():
-    d = make("1f927", "Sillymoji sneezing face on a lineless circular sunset-shaded sphere with squeezed chevron eyes, a soft white tissue pinched over the nose and mouth with folds fanning down to a loose wavy hem, and three blue sneeze droplets spraying out.")
+    d = make("1f927", "Sillymoji sneezing face on a lineless circular honey-gold sphere with squeezed chevron eyes, a soft white tissue pinched over the nose and mouth with folds fanning down to a loose wavy hem, and three blue sneeze droplets spraying out.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *chevrons(d, y=44, r=3.4)))
     sh = d.filt("blur-shadow")
@@ -1512,7 +1512,7 @@ def g_1f927():
     # folds fan out from the pinch at the nose into the hem's valleys; each is a dark valley with a lit crest to its right
     folds = ["M 53 76 Q 49 90 41 103", "M 60 76 Q 58 92 54 106", "M 67.5 76 Q 69 92 70.5 105", "M 74.5 75 Q 79 90 87 102"]
     d.add(layer("layer-tissue",
-                f'<path d="{body}" transform="translate(1 2.4)" fill="#C9483B" fill-opacity="0.34" filter="{sh}" />',
+                f'<path d="{body}" transform="translate(1 2.4)" fill="#C2661F" fill-opacity="0.34" filter="{sh}" />',
                 f'<path d="{body}" fill="{tg}" />',
                 f'<g clip-path="{cl}">'
                 f'<path d="{body}" fill="none" stroke="#C5CCE6" stroke-opacity="0.9" stroke-width="3" filter="{fine}" />'
@@ -1529,7 +1529,7 @@ def g_1f927():
 
 @reg("1f975")
 def g_1f975():
-    d = make("1f975", "Sillymoji hot face on a lineless circular red-tangerine sunset-shaded sphere with sagging half-lidded glossy plum eyes, a panting open mouth with a long rosy tongue, and five glossy blue sweat drops: three beads on the forehead and two streams running down the temples.", ramp="hot")
+    d = make("1f975", "Sillymoji hot face on a lineless circular red-tangerine honey-gold sphere with sagging half-lidded glossy plum eyes, a panting open mouth with a long coral tongue, and five glossy blue sweat drops: three beads on the forehead and two streams running down the temples.", ramp="hot")
     d.add(d.sphere())
     # sweat sits on the skin: three beads on the forehead + one stream down each temple (drawn under the features)
     st1, c1 = cheek_stream((25, 33), (16.5, 45), (17, 66), 1.4, 4.8)
@@ -1551,7 +1551,7 @@ def g_1f975():
 
 @reg("1f976")
 def g_1f976():
-    d = make("1f976", "Sillymoji cold face on a lineless circular blue sunset-shaded sphere with wide shivering glossy plum eyes, worried brows, a chattering grimace of white teeth and white frost with hanging icicles across the top of the head.", ramp="cold")
+    d = make("1f976", "Sillymoji cold face on a lineless circular blue honey-gold sphere with wide shivering glossy plum eyes, worried brows, a chattering grimace of white teeth and white frost with hanging icicles across the top of the head.", ramp="cold")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=59, rx=9.2, ry=12.4)))
     d.add(layer("layer-eyebrows", d.ink((28, 46), (40, 41), (54, 42), r=3.4), d.ink((74, 42), (88, 41), (100, 46), r=3.4)))
@@ -1582,7 +1582,7 @@ def g_1f976():
 
 @reg("1f974")
 def g_1f974():
-    d = make("1f974", "Sillymoji woozy face on a lineless circular sunset-shaded sphere, head lolling to one side, with one big wide glossy plum eye and one smaller full round eye set lower, a high arched brow over a low sagging brow, rosy tipsy cheek blush, and a deep wobbly wavy mouth.")
+    d = make("1f974", "Sillymoji woozy face on a lineless circular honey-gold sphere, head lolling to one side, with one big wide glossy plum eye and one smaller full round eye set lower, a high arched brow over a low sagging brow, rosy tipsy cheek blush, and a deep wobbly wavy mouth.")
     d.T = lambda p: rot(p, -12)
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 76, 15, 11), d.blush(101, 70, 15, 11)))
@@ -1605,7 +1605,7 @@ def brown_grad(d, name, attrs):
 
 @reg("1f920")
 def g_1f920():
-    d = make("1f920", "Sillymoji cowboy hat face on a lineless circular sunset-shaded sphere with glossy plum eyes and a wide confident smile, wearing a honey-tan creased cowboy hat with a deep cinnamon band and upturned brim.")
+    d = make("1f920", "Sillymoji cowboy hat face on a lineless circular honey-gold sphere with glossy plum eyes and a wide confident smile, wearing a honey-tan creased cowboy hat with a deep cinnamon band and upturned brim.")
     head_tf(d, 73, 0.88)
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=56)))
@@ -1642,7 +1642,7 @@ def confetti(d, items):
 
 @reg("1f973")
 def g_1f973():
-    d = make("1f973", "Sillymoji partying face on a lineless circular sunset-shaded sphere with joyful upward closed-eye arcs and a wide open grin, wearing a tilted magenta party hat with polka dots and a golden pom-pom, with colorful confetti around and in front of the face.")
+    d = make("1f973", "Sillymoji partying face on a lineless circular honey-gold sphere with joyful upward closed-eye arcs and a wide open grin, wearing a tilted magenta party hat with polka dots and a golden pom-pom, with colorful confetti around and in front of the face.")
     head_tf(d, 73, 0.88)
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=56)))
@@ -1689,7 +1689,7 @@ def g_1f973():
 
 @reg("1f978")
 def g_1f978():
-    d = make("1f978", "Sillymoji disguised face on a lineless circular sunset-shaded sphere wearing round dark-framed glasses over glossy plum eyes, bold disguise eyebrows cleanly above the rims, a big rosy bulbous fake nose and a bushy brown mustache.")
+    d = make("1f978", "Sillymoji disguised face on a lineless circular honey-gold sphere wearing round dark-framed glasses over glossy plum eyes, bold disguise eyebrows cleanly above the rims, a big rosy bulbous fake nose and a bushy brown mustache.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=52, rx=8.6, ry=11.2, xl=43, xr=85)))
     sh = d.filt("blur-shadow")
@@ -1718,7 +1718,7 @@ def g_1f978():
 
 @reg("1f60e")
 def g_1f60e():
-    d = make("1f60e", "Sillymoji smiling face with sunglasses on a lineless circular sunset-shaded sphere with glossy dark plum-navy sunglass lenses carrying sunset glints and a cool confident sculpted smile.")
+    d = make("1f60e", "Sillymoji smiling face with sunglasses on a lineless circular honey-gold sphere with glossy dark plum-navy sunglass lenses carrying sunset glints and a cool confident sculpted smile.")
     d.add(d.sphere())
     sh = d.filt("blur-shadow")
     fine = d.filt("blur-fine")
@@ -1745,7 +1745,7 @@ def g_1f60e():
 
 @reg("1f913")
 def g_1f913():
-    d = make("1f913", "Sillymoji nerd face on a lineless circular sunset-shaded sphere with oversized round dark-framed glasses over glossy plum eyes, raised studious brows and a wide smile with two prominent white buck teeth.")
+    d = make("1f913", "Sillymoji nerd face on a lineless circular honey-gold sphere with oversized round dark-framed glasses over glossy plum eyes, raised studious brows and a wide smile with two prominent white buck teeth.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=56, rx=7.8, ry=10.4, xl=43, xr=85)))
     sh = d.filt("blur-shadow")
@@ -1757,10 +1757,10 @@ def g_1f913():
                        f'<path d="M {cx - 13.5} 46.5 Q {cx - 8.5} 40.5 {cx - 1} 39" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round" />')
     d.add(layer("layer-glasses", f'<path d="M 60.5 54 Q 64 49.5 67.5 54" fill="none" stroke="{frame}" stroke-width="4.8" stroke-linecap="round" />', ring(43), ring(85)))
     d.add(layer("layer-eyebrows", d.ink((28.5, 28.5), (43, 19.5), (58, 27), r=3.2), d.ink((70, 27), (85, 19.5), (99.5, 28.5), r=3.2)))
-    tg = d.lin("tooth-body", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (70, "#F6F7FC"), (100, "#DDE3F3")])
+    tg = d.lin("tooth-body", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (70, "#FFFBF4"), (100, "#F3E2D6")])
     tooth = "M 56.5 91 L 71.5 91 L 71.5 100.5 Q 71.5 104 68 104 L 60 104 Q 56.5 104 56.5 100.5 Z"
     d.add(layer("layer-mouth",
-                f'<path d="{tooth}" transform="translate(0 1.4)" fill="#C9483B" fill-opacity="0.22" filter="{sh}" />',
+                f'<path d="{tooth}" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.22" filter="{sh}" />',
                 f'<path d="{tooth}" fill="{tg}" />',
                 '<path d="M 64 92 L 64 103" stroke="#C5CCE6" stroke-width="1.5" stroke-linecap="round" />',
                 d.ink((40, 83), (64, 100), (88, 83), r=3.6, kind="mouth")))
@@ -1769,7 +1769,7 @@ def g_1f913():
 
 @reg("1f9d0")
 def g_1f9d0():
-    d = make("1f9d0", "Sillymoji face with monocle on a lineless circular sunset-shaded sphere with one glossy plum eye behind a shiny golden monocle with a dark plum outline on a chain, one brow arched high in scrutiny and a flat inquisitive mouth.")
+    d = make("1f9d0", "Sillymoji face with monocle on a lineless circular honey-gold sphere with one glossy plum eye behind a shiny golden monocle with a dark plum outline on a chain, one brow arched high in scrutiny and a flat inquisitive mouth.")
     d.add(d.sphere())
     l = d.eye(42, 56, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
     r = d.eye(85, 55, 9.4, 12.4, side=1).replace("<g>", '<g id="eye-right">', 1)

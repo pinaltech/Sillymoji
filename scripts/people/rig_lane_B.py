@@ -436,7 +436,7 @@ def open_mouth_xml(a, sh, kind):
          f"C {sh + w - 0.4} {t + dep * 0.72} {sh + w * 0.52} {t + dep} {sh} {t + dep} C {sh - w * 0.52} {t + dep} {sh - w + 0.4} {t + dep * 0.72} {sh - w - 0.3} {t + 1.6} "
          f"C {sh - w - 0.5} {t + 0.7} {sh - w - 0.3} {t - 0.1} {sh - w + 0.9} {t} Z")
     clip = d.clip(f"clip-mouth-{a.u}", f'<path d="{a.h(c)}" />')
-    tg = d.linear("mouth-tongue", 0.5, 0, 0.5, 1, [(0, "#FF8DA8"), (100, "#F0446F")], user=False)
+    tg = d.linear("mouth-tongue", 0.5, 0, 0.5, 1, [(0, "#FFA595"), (100, "#EE6058")], user=False)
     teeth = f"M {sh - w - 1} {t - 1} L {sh + w + 1} {t - 1} L {sh + w + 1} {t + 2.5} C {sh + w * 0.4} {t + 3.7} {sh - w * 0.4} {t + 3.7} {sh - w - 1} {t + 2.5} Z"
     return (f'<path d="{a.h(c)}" fill="{C.INK["plumTop"]}" /><g clip-path="{clip}">' + a.ell(sh, t + dep + 0.3, w * 0.6, dep * 0.42, tg, head=True)
             + (f'<path d="{a.h(teeth)}" fill="#FFFFFF" />' if kind == "grin" else "")

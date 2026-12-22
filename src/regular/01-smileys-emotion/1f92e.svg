@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f92e desc-1f92e">
   <title id="title-1f92e">Face Vomiting (U+1F92E)</title>
-  <desc id="desc-1f92e">Sillymoji face vomiting on a lineless circular green sunset-shaded sphere with squeezed chevron eyes, a wide open gagging mouth and a glossy chartreuse stream of sick pouring down into a puddle at the bottom.</desc>
+  <desc id="desc-1f92e">Sillymoji face vomiting on a lineless circular green honey-gold sphere with squeezed chevron eyes, a wide open gagging mouth and a glossy chartreuse stream of sick pouring down into a puddle at the bottom.</desc>
 
   <defs>
-    <radialGradient id="s1f92e-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+    <radialGradient id="s1f92e-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#F3FF9A" />
       <stop offset="28%" stop-color="#CDEE52" />
       <stop offset="58%" stop-color="#7FD25C" />
@@ -12,13 +12,13 @@
       <stop offset="100%" stop-color="#12807A" />
     </radialGradient>
 
-    <radialGradient id="s1f92e-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    <radialGradient id="s1f92e-face-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#4DDCC4" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#3BD4A8" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f92e-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+    <radialGradient id="s1f92e-face-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FCFFD6" stop-opacity="0.5" />
       <stop offset="55%" stop-color="#E4F89A" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#CDEE52" stop-opacity="0" />
@@ -45,9 +45,9 @@
     </mask>
 
     <linearGradient id="s1f92e-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#26101E" />
-      <stop offset="55%" stop-color="#451732" />
-      <stop offset="100%" stop-color="#6B2046" />
+      <stop offset="0%" stop-color="#35131F" />
+      <stop offset="55%" stop-color="#5C1D2C" />
+      <stop offset="100%" stop-color="#8A2C38" />
     </linearGradient>
 
     <clipPath id="s1f92e-clip-mouth-3">
@@ -62,7 +62,7 @@
     </linearGradient>
 
     <linearGradient id="s1f92e-vomit-throat" gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="92">
-      <stop offset="0%" stop-color="#26101E" stop-opacity="0.9" />
+      <stop offset="0%" stop-color="#35131F" stop-opacity="0.9" />
       <stop offset="40%" stop-color="#3D4A1E" stop-opacity="0.5" />
       <stop offset="100%" stop-color="#5E9A34" stop-opacity="0" />
     </linearGradient>
@@ -71,8 +71,8 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f92e-face-base)" />
     <g clip-path="url(#s1f92e-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f92e-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f92e-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f92e-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f92e-face-crown)" />
     </g>
   </g>
 
@@ -91,7 +91,7 @@
     <path d="M 47 77 C 47 66 54 62 64 62 C 74 62 81 66 81 77 C 81 89 74 97 64 97 C 54 97 47 89 47 77 Z" transform="translate(0 1.4)" fill="#0D696B" fill-opacity="0.16" filter="url(#s1f92e-blur-shadow)" />
       <path d="M 47 77 C 47 66 54 62 64 62 C 74 62 81 66 81 77 C 81 89 74 97 64 97 C 54 97 47 89 47 77 Z" fill="url(#s1f92e-mouth-cavity)" />
       <g clip-path="url(#s1f92e-clip-mouth-3)">
-        <path d="M 47 77 C 47 66 54 62 64 62 C 74 62 81 66 81 77 C 81 89 74 97 64 97 C 54 97 47 89 47 77 Z" fill="none" stroke="#331528" stroke-width="2.6" />
+        <path d="M 47 77 C 47 66 54 62 64 62 C 74 62 81 66 81 77 C 81 89 74 97 64 97 C 54 97 47 89 47 77 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
       </g>
   </g>
 

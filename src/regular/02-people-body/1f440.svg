@@ -14,15 +14,15 @@
       <ellipse cx="38" cy="62" rx="21" ry="30" />
     </clipPath>
     <linearGradient id="s1f440-lens" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="52%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
     <radialGradient id="s1f440-berry-l" cx="50%" cy="56%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.54" />
-      <stop offset="58%" stop-color="#8F3A68" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#A85A42" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f440-clip-lens-l">
       <circle cx="32" cy="66" r="13.02" />
@@ -42,9 +42,9 @@
       <ellipse cx="90" cy="62" rx="21" ry="30" />
     </clipPath>
     <radialGradient id="s1f440-berry-r" cx="50%" cy="56%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.54" />
-      <stop offset="58%" stop-color="#8F3A68" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#A85A42" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f440-clip-lens-r">
       <circle cx="84" cy="66" r="13.02" />

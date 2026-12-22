@@ -50,7 +50,7 @@ def cp_label(stem):
     return " ".join("U+" + t.upper() for t in stem.split("-"))
 
 
-TONE_PHRASE = {"": "default sunset-yellow", "fb": "light Fitzpatrick", "fc": "medium-light Fitzpatrick",
+TONE_PHRASE = {"": "default honey-yellow", "fb": "light Fitzpatrick", "fc": "medium-light Fitzpatrick",
                "fd": "medium Fitzpatrick", "fe": "medium-dark Fitzpatrick", "ff": "dark Fitzpatrick"}
 
 

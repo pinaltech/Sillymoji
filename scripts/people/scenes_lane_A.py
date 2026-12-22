@@ -117,7 +117,7 @@ def bath(doc, skin):
         a.add("front", aell(x, y, r, r, doc.radial(f"b{int(x)}", x - r * 0.2, y - r * 0.3, r * 1.4, [(0, "#FFFFFF"), (60, "#E6FBFF"), (100, "#B0F3FF")])))
         a.add("front", aell(x - r * 0.3, y - r * 0.35, r * 0.28, r * 0.2, "#FFFFFF", ' fill-opacity="0.95"'))
     # rubber duck
-    duck = doc.radial("duck", 99, 76, 22, [(0, "#FFF587"), (50, "#FFE03D"), (100, "#FF832B")])
+    duck = doc.radial("duck", 99, 76, 22, [(0, "#FFF29A"), (50, "#FFE03D"), (100, "#FF9F2E")])
     a.add("front", aell(98, 84.6, 11, 7.6, duck))
     a.add("front", aell(104, 72.2, 6.4, 6.4, duck))
     a.add("front", apath("M 109.6 72 C 114 70.6 116 72 116 73.6 C 114 75.4 111 75.2 109.6 74.4 Z", "#FF6EA6"))

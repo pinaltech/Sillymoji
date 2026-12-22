@@ -6,6 +6,10 @@ Ids written as "@name" are namespaced to "s<stem>-name" when the document render
 """
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import tokens as T  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 
@@ -87,11 +91,7 @@ def blur_filters(doc):
 
 
 # --------------------------------------------------------------------------- ramps
-YELLOW = dict(
-    base=[(0, "#FFF587"), (28, "#FFE03D"), (58, "#FFB326"), (82, "#FF832B"), (94, "#F7645C"), (100, "#F25782")],
-    bounce=[(0, "#FF6BA6", 0.72), (46, "#FF668E", 0.34), (100, "#FF7D54", 0)],
-    crown=[(0, "#FFFCE0", 0.52), (55, "#FFF49E", 0.18), (100, "#FFE03D", 0)],
-)
+YELLOW = dict(T.FACE)
 # warm "angry" sunset: same family, pushed toward tangerine-vermilion
 ANGRY = dict(
     base=[(0, "#FFE56B"), (24, "#FFB32E"), (54, "#FF7A2B"), (80, "#F2483F"), (94, "#E0345A"), (100, "#C92A63")],
@@ -221,20 +221,20 @@ def volume(doc, name, shapes, ramp, box, blur_ok=True):
 def face_sphere(doc, ramp=YELLOW, extra_clipped="", name="face"):
     """The anchor sphere, verbatim geometry of 1f97a (id 'face' => @face-base etc.)."""
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><circle cx="64" cy="64" r="56" /></clipPath>')
-    doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+    doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" {T.SPHERE}>
 {stops(ramp["base"])}
     </radialGradient>''')
-    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" {T.GLOW_BOX}>
 {stops(ramp["bounce"])}
     </radialGradient>''')
-    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" {T.GLOW_BOX}>
 {stops(ramp["crown"])}
     </radialGradient>''')
     return f'''<g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#@{name}-base)" />
     <g clip-path="url(#@clip-{name})">
-      <ellipse cx="64" cy="{ramp.get("bcy", 121)}" rx="50" ry="{ramp.get("bry", 22)}" fill="url(#@{name}-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#@{name}-crown)" />
+      <ellipse {T.BOUNCE_ELL} fill="url(#@{name}-bounce)" />
+      <ellipse {T.CROWN_ELL} fill="url(#@{name}-crown)" />
 {extra_clipped}
     </g>
   </g>'''
@@ -242,9 +242,7 @@ def face_sphere(doc, ramp=YELLOW, extra_clipped="", name="face"):
 
 def blush(doc, cx, cy, rx=14, ry=10.5, strength=0.32):
     doc.d("blush", f'''<radialGradient id="@blush" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF5E8A" stop-opacity="{f(strength)}" />
-      <stop offset="56%" stop-color="#FF6B8A" stop-opacity="{f(strength * 0.44)}" />
-      <stop offset="100%" stop-color="#FF832B" stop-opacity="0" />
+{stops(T.blush(strength, 56, strength * 0.44))}
     </radialGradient>''')
     return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="url(#@blush)" />'
 
@@ -407,7 +405,7 @@ def _up_normal(p0, c, p1):
     return n
 
 
-def ink_quad(doc, name, p0, c, p1, w=7.0, shadow="#CC5229", ridge=True, shadow_op=0.22):
+def ink_quad(doc, name, p0, c, p1, w=7.0, shadow="#C46A1E", ridge=True, shadow_op=0.22):
     """Closed rounded capsule along a single quadratic Bezier, clipped feathered ridge, soft contact shadow."""
     blur_filters(doc)
     cap = quad_capsule(p0, c, p1, w)
@@ -424,7 +422,7 @@ def ink_quad(doc, name, p0, c, p1, w=7.0, shadow="#CC5229", ridge=True, shadow_o
     return out
 
 
-def ink_path(doc, name, d, w=7.0, shadow="#CC5229", ridge_shift=(-0.5, -2.0), shadow_op=0.22):
+def ink_path(doc, name, d, w=7.0, shadow="#C46A1E", ridge_shift=(-0.5, -2.0), shadow_op=0.22):
     """Same shader for arbitrary stroked paths (polylines, cubics): the round-capped stroke is its own mask."""
     blur_filters(doc)
     doc.d(f"clip-{name}", f'<mask id="@clip-{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round" /></mask>')
@@ -435,40 +433,29 @@ def ink_path(doc, name, d, w=7.0, shadow="#CC5229", ridge_shift=(-0.5, -2.0), sh
 
 
 def brow(doc, name, p0, c, p1, w=7.0):
-    return ink_quad(doc, name, p0, c, p1, w, "#CC5229")
+    return ink_quad(doc, name, p0, c, p1, w, "#C46A1E")
 
 
 def mouth_q(doc, name, p0, c, p1, w=7.0):
-    return ink_quad(doc, name, p0, c, p1, w, "#C9483B")
+    return ink_quad(doc, name, p0, c, p1, w, "#C2661F")
 
 
 # --------------------------------------------------------------------------- Shader 2: glossy eyes
 def eye_defs(doc, big=False):
-    doc.d("eye-halo", '''<linearGradient id="@eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+    doc.d("eye-halo", f'''<linearGradient id="@eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
+{stops(T.halo())}
     </linearGradient>''')
-    doc.d("eye-halo-big", '''<linearGradient id="@eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF2EE" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.76" />
+    doc.d("eye-halo-big", f'''<linearGradient id="@eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
+{stops(T.halo(42, 0.34, 0.76))}
     </linearGradient>''')
-    doc.d("eye-base", '''<linearGradient id="@eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+    doc.d("eye-base", f'''<linearGradient id="@eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
+{stops(T.lens())}
     </linearGradient>''')
-    doc.d("eye-berry", '''<radialGradient id="@eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.48" />
-      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+    doc.d("eye-berry", f'''<radialGradient id="@eye-berry" cx="50%" cy="58%" r="50%">
+{stops(T.glow(0.48, 60, 0.2))}
     </radialGradient>''')
-    doc.d("eye-rim", '''<radialGradient id="@eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
-      <stop offset="0%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="76%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.36" />
+    doc.d("eye-rim", f'''<radialGradient id="@eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
+{stops(T.eye_rim())}
     </radialGradient>''')
     doc.d("catchlight", '''<linearGradient id="@catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
@@ -499,7 +486,7 @@ def eye(doc, name, cx, cy, rx=8.6, ry=11.6, side=-1, halo=True, shadow=True, cl=
         off_s = 3.1 * s_ if big else 1.8
         doc.d(f"clip-halo-{name}", f'<clipPath id="@clip-halo-{name}"><rect x="{f(cx - rx)}" y="{f(cy)}" width="{f(2 * rx)}" height="{f(ry + 6)}" /></clipPath>')
         hid = "eye-halo-big" if big else "eye-halo"
-        out += (f'<g clip-path="url(#@clip-halo-{name})">\n        <ellipse cx="{f(cx)}" cy="{f(cy + off_s)}" rx="{f(rx)}" ry="{f(ry)}" fill="#D95E32" fill-opacity="{0.16 if big else 0.14}" filter="url(#@blur-shadow)" />\n'
+        out += (f'<g clip-path="url(#@clip-halo-{name})">\n        <ellipse cx="{f(cx)}" cy="{f(cy + off_s)}" rx="{f(rx)}" ry="{f(ry)}" fill="#C8741C" fill-opacity="{0.16 if big else 0.14}" filter="url(#@blur-shadow)" />\n'
                 f'        <ellipse cx="{f(cx)}" cy="{f(cy + off_h)}" rx="{f(rx)}" ry="{f(ry)}" fill="url(#@{hid})" />\n      </g>\n      ')
     out += f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"{tr} fill="url(#@eye-base)" />\n      '
     out += f'<g clip-path="url(#@clip-{name})">\n        <ellipse cx="{f(cx)}" cy="{f(cy + ry * 0.62)}" rx="{f(rx * 0.79)}" ry="{f(ry * 0.47)}"{tr} fill="url(#@eye-berry)" />\n'
@@ -530,7 +517,7 @@ def eye_wide(doc, name, cx, cy, r=15, pr=8.5, look=(0, 0), side=-1):
     k = pr / 8.6
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" /></clipPath>')
     doc.d(f"clip-iris-{name}", f'<clipPath id="@clip-iris-{name}"><ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(pr)}" ry="{f(pr * 1.1)}" /></clipPath>')
-    out = f'<circle cx="{f(cx)}" cy="{f(cy + 1.4)}" r="{f(r + 0.6)}" fill="#D95E32" fill-opacity="0.16" filter="url(#@blur-shadow)" />\n      '
+    out = f'<circle cx="{f(cx)}" cy="{f(cy + 1.4)}" r="{f(r + 0.6)}" fill="#C8741C" fill-opacity="0.16" filter="url(#@blur-shadow)" />\n      '
     out += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="url(#@sclera-{name})" />\n      '
     out += f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(pr)}" ry="{f(pr * 1.1)}" fill="url(#@eye-base)" />\n      '
     out += f'<g clip-path="url(#@clip-iris-{name})"><ellipse cx="{f(px)}" cy="{f(py + pr * 0.68)}" rx="{f(pr * 0.8)}" ry="{f(pr * 0.52)}" fill="url(#@eye-berry)" /></g>\n      '
@@ -540,20 +527,14 @@ def eye_wide(doc, name, cx, cy, r=15, pr=8.5, look=(0, 0), side=-1):
 
 # --------------------------------------------------------------------------- mouths
 def mouth_defs(doc):
-    doc.d("mouth-cavity", '''<linearGradient id="@mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#26101E" />
-      <stop offset="55%" stop-color="#451732" />
-      <stop offset="100%" stop-color="#6B2046" />
+    doc.d("mouth-cavity", f'''<linearGradient id="@mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
+{stops(T.CAVITY)}
     </linearGradient>''')
-    doc.d("teeth", '''<linearGradient id="@teeth" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="70%" stop-color="#F6F7FC" />
-      <stop offset="100%" stop-color="#DDE3F3" />
+    doc.d("teeth", f'''<linearGradient id="@teeth" x1="50%" y1="0%" x2="50%" y2="100%">
+{stops(T.TEETH)}
     </linearGradient>''')
-    doc.d("tongue", '''<radialGradient id="@tongue" cx="42%" cy="18%" r="82%" fx="34%" fy="10%">
-      <stop offset="0%" stop-color="#FF8DA8" />
-      <stop offset="55%" stop-color="#FF5480" />
-      <stop offset="100%" stop-color="#D1285C" />
+    doc.d("tongue", f'''<radialGradient id="@tongue" cx="42%" cy="18%" r="82%" fx="34%" fy="10%">
+{stops(T.tongue())}
     </radialGradient>''')
     blur_filters(doc)
 
@@ -564,11 +545,11 @@ def cavity(doc, name, d, inner="", seam=True, seam_w=2.6, shadow=True, dy=1.4):
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><path d="{d}" /></clipPath>')
     out = ""
     if shadow:
-        out += f'<path d="{d}" transform="translate(0 {f(dy)})" fill="#C9483B" fill-opacity="0.16" filter="url(#@blur-shadow)" />\n    '
+        out += f'<path d="{d}" transform="translate(0 {f(dy)})" fill="#C2661F" fill-opacity="0.16" filter="url(#@blur-shadow)" />\n    '
     out += f'<path d="{d}" fill="url(#@mouth-cavity)" />\n    '
     out += f'<g clip-path="url(#@clip-{name})">\n{inner}\n'
     if seam:
-        out += f'      <path d="{d}" fill="none" stroke="#331528" stroke-width="{f(seam_w)}" />\n'
+        out += f'      <path d="{d}" fill="none" stroke="#3F1824" stroke-width="{f(seam_w)}" />\n'
     out += "    </g>"
     return out
 
@@ -581,7 +562,7 @@ def tongue_ellipse(cx, cy, rx, ry, rot=0):
 def teeth_bar(d_top, d_shadow=None):
     out = ""
     if d_shadow:
-        out += f'      <path d="{d_shadow}" fill="#1D0B17" fill-opacity="0.32" filter="url(#@blur-soft)" />\n'
+        out += f'      <path d="{d_shadow}" fill="#2A0E18" fill-opacity="0.32" filter="url(#@blur-soft)" />\n'
     return out + f'      <path d="{d_top}" fill="url(#@teeth)" />'
 
 

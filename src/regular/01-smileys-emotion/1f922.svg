@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f922 desc-1f922">
   <title id="title-1f922">Nauseated Face (U+1F922)</title>
-  <desc id="desc-1f922">Sillymoji nauseated face on a lineless circular green sunset-shaded sphere with queasy half-lidded glossy plum eyes, sick slanted brows and a wavy sickly mouth.</desc>
+  <desc id="desc-1f922">Sillymoji nauseated face on a lineless circular green honey-gold sphere with queasy half-lidded glossy plum eyes, sick slanted brows and a wavy sickly mouth.</desc>
 
   <defs>
-    <radialGradient id="s1f922-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
+    <radialGradient id="s1f922-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#F3FF9A" />
       <stop offset="28%" stop-color="#CDEE52" />
       <stop offset="58%" stop-color="#7FD25C" />
@@ -12,13 +12,13 @@
       <stop offset="100%" stop-color="#12807A" />
     </radialGradient>
 
-    <radialGradient id="s1f922-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    <radialGradient id="s1f922-face-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#4DDCC4" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#3BD4A8" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f922-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
+    <radialGradient id="s1f922-face-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FCFFD6" stop-opacity="0.5" />
       <stop offset="55%" stop-color="#E4F89A" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#CDEE52" stop-opacity="0" />
@@ -37,16 +37,16 @@
     </clipPath>
 
     <linearGradient id="s1f922-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF2EE" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
     </linearGradient>
 
     <linearGradient id="s1f922-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="52%" stop-color="#36182B" />
-      <stop offset="82%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="52%" stop-color="#43202B" />
+      <stop offset="82%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
 
     <clipPath id="s1f922-clip-eye-2">
@@ -54,9 +54,9 @@
     </clipPath>
 
     <radialGradient id="s1f922-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.46" />
-      <stop offset="60%" stop-color="#8F3A68" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.46" />
+      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
 
     <linearGradient id="s1f922-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
@@ -92,8 +92,8 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f922-face-base)" />
     <g clip-path="url(#s1f922-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f922-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f922-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f922-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f922-face-crown)" />
     </g>
   </g>
 

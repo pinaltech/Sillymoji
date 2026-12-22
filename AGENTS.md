@@ -18,7 +18,7 @@ Sillymoji: geometric vector emoji set for Unicode 18.0 by Pinal Technologies. De
   - `§27` preview & extended sets (`src/preview/`, `src/extended/`, `src/extended-preview/`)
   - `§29` font build (`COLRv1` pre-processor, `sbix`, `CBDT`, parity gate)
 - **Quality rubric:** `docs/QUALITY_RUBRIC.md` lists the review rules (`R1`–`R20`) that make a finished glyph look wrong: soft organic corners, eye size, attached parts, wrapping props, and so on. Use it for every critique and for group-wide audits.
-- **Color tokens:** `tokens/palette.json` holds the locked skin, hair, wardrobe, and ink hex ramps. Generators read it; do not hard-code token hexes.
+- **Color tokens:** `tokens/palette.json` holds the locked face, eye, mouth, skin, hair, wardrobe, and ink hex ramps. Generators read it; do not hard-code token hexes.
 
 ## Layout
 
@@ -34,7 +34,7 @@ sillymoji/
 │   └── extended-preview/     # unreleased/draft extended-set candidates
 ├── scripts/
 │   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
-│   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine)
+│   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json)
 │   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, fast_*.py, uvs.py, parity.py, requirements.txt
 │   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, lib_lane_A/B.py
 │   ├── people/               # gen.py, core.py, hands.py, lane A/B builders

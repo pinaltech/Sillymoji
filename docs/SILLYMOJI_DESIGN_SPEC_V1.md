@@ -4,7 +4,7 @@
 **System Title:** **Sillymoji** *(Temporary Working Title — Named for Silly Mountain, Pinal County, Arizona)*  
 **Organization:** Pinal Technologies *(Sibling Product Architecture to Picacho)*  
 **Target Standard:** Unicode Standard 18.0 / UTS #51 (`3,972` RGI Sequences & Components in `src/regular/`) + Unreleased RGI Staging (`src/preview/`) + Opt-In Extended Sets (`src/extended/`, `src/extended-preview/`)  
-**Canonical Anchor Specimen:** `U+1F979` — Face Holding Back Tears (`1f979.svg`); the shared sunset-sphere code below is quoted from `1f97a.svg`, whose sphere and `<defs>` are identical  
+**Canonical Anchor Specimen:** `U+1F979` — Face Holding Back Tears (`1f979.svg`); the shared honey-sphere code below is quoted from `1f97a.svg`, whose sphere and `<defs>` are identical  
 **Master Authoring Canvas:** `128 × 128` Scalable Vector Grid (`viewBox="0 0 128 128"`)  
 **Production Targets:** Master SVG Source, OpenType `COLRv1` Vector Color Fonts (`Sillymoji-COLRv1.ttf`, `Sillymoji-Extended-COLRv1.ttf`), `sbix` / `CBDT` Bitmap Fallbacks (`32px`, `64px`, `128px`, `256px`), Optimized Web/UI Bundles
 
@@ -14,14 +14,14 @@
 
 Digital communication lives inside fast, dense interfaces—chat bubbles, reaction pills, notification badges, and inline prose—yet the emotions people reach for are warm, tactile, and deeply human. Most emoji systems force an uncomfortable trade-off: flat vector sets remain legible at `16px` but feel sterile and emotionally thin at `48px`; hyper-rendered 3D clay sets feel charming at hero sizes but turn rubbery, noisy, or detached from sharp UI typography in small inline text.
 
-**Sillymoji** is Pinal Technologies' original, cross-platform emoji language designed to bridge that divide. Rooted in the sunlit desert-sunset warmth of Pinal County—where light shifts cleanly across golden hour into tangerine, coral, and rose rather than collapsing into gray—Sillymoji combines **pure geometric vector discipline** with **silky, non-aggressive multi-hue lighting**.
+**Sillymoji** is Pinal Technologies' original, cross-platform emoji language designed to bridge that divide. Rooted in the sunlit desert warmth of Pinal County—where light shifts cleanly across golden hour from lemon through honey into amber rather than collapsing into gray—Sillymoji combines **pure geometric vector discipline** with **silky, non-aggressive multi-hue lighting**.
 
 ### The Six Foundational Pillars
 
 1. **Pure Geometric Discipline Over Organic Wobble:** Every hero face is built on an exact mathematical circle (`cx="64" cy="64" r="56"`). Every closed stroke is a precision rounded capsule; every container badge is a controlled superellipse; every secondary human head is a clean vertical oval (`rx/ry ≈ 0.81–0.83`). Form comes strictly from light, color temperature, and clean proportion—never from hand-drawn contour distortion.
-2. **Silky, Non-Aggressive Multi-Hue Volume:** We never darken a hue toward black or muddy gray, and we never suffocate shapes with harsh dark rim shading. A yellow face glides effortlessly from sunlit pale lemon (`#FFF587`) through radiant emoji gold (`#FFE03D`), marigold (`#FFB326`), and warm tangerine (`#FF832B`), finishing with a velvety coral-to-rosy-pink bottom ambient bounce (`#FF6BA6`). This exact temperature-shifted logic governs every color family in the catalog.
-3. **Lineless Silhouettes with Whisper-Soft Internal Grounding:** Outer contour outlines and floating whole-emoji drop shadows are banned across all `3,972` glyphs (see §12.7–12.8). Shapes separate from both `#FFFFFF` light-mode and `#121212` dark-mode surfaces through calibrated perimeter color shifts (warm coral-rose on yellow faces, cool periwinkle-lavender gradient hems on white objects). Internal features sit physically on their parent volumes via soft, warm chromatic contact shadows (`stdDeviation="1.6"` at `16%–22%` opacity, clipped to the receiving surface)—never hard jagged ledges or neutral gray drop shadows.
-4. **Warm Plum-Aubergine Ink (Zero Pure Black):** `#000000` is forbidden across the entire library. Every eyebrow, eye lens, mouth cavity, and dark graphic accent is rooted in deep warm plum (`#3B1A2E` / `#26111F`). Hero curved lines (eyebrows, closed eyes, closed mouths) are constructed as closed rounded capsules with a **clipped, softly feathered dusty-plum upper-ridge sheen** (`#8C5978`, `stdDeviation="1.15"`), making every stroke read like smooth sculpted ceramic rather than a flat wire.
+2. **Silky, Non-Aggressive Multi-Hue Volume:** We never darken a hue toward black or muddy gray, and we never suffocate shapes with harsh dark rim shading. A yellow face glides effortlessly from sunlit pale lemon (`#FFF29A`) through clear yellow (`#FFE75E`), honey gold (`#FFD53A`), and marigold (`#FFBC30`), reaching amber (`#FF9F2E` → `#FA8536`) only at the lower-right rim, with a soft gold bottom bounce (`#FFD04A`). This exact temperature-shifted logic governs every color family in the catalog.
+3. **Lineless Silhouettes with Whisper-Soft Internal Grounding:** Outer contour outlines and floating whole-emoji drop shadows are banned across all `3,972` glyphs (see §12.7–12.8). Shapes separate from both `#FFFFFF` light-mode and `#121212` dark-mode surfaces through calibrated perimeter color shifts (warm amber on yellow faces, cool periwinkle-lavender gradient hems on white objects). Internal features sit physically on their parent volumes via soft, warm chromatic contact shadows (`stdDeviation="1.6"` at `16%–22%` opacity, clipped to the receiving surface)—never hard jagged ledges or neutral gray drop shadows.
+4. **Warm Plum-Aubergine Ink (Zero Pure Black):** `#000000` is forbidden across the entire library. Eyebrows, closed eyes, closed mouths, and dark graphic accents are rooted in deep warm plum (`#3B1A2E` / `#26111F`); hero eye lenses and mouth cavities use the warmer cocoa-plum and wine ramps in §4.2. Hero curved lines (eyebrows, closed eyes, closed mouths) are constructed as closed rounded capsules with a **clipped, softly feathered dusty-plum upper-ridge sheen** (`#8C5978`, `stdDeviation="1.15"`), making every stroke read like smooth sculpted ceramic rather than a flat wire.
 5. **Context-Aware Detail Scaling (Hero Faces vs. Secondary Subjects):** Detail density must match focal role. When a face *is* the emoji (Smileys & Emotion), it earns full glossy eye lenses, translucent lower-crescent halos, dual specular catchlights, and plump sculpted mouths. When a face is *not* the main subject (Family, People, Professions, Scenes), the geometry deliberately simplifies: heads become more oval, eyes shed halos and catchlights to become clean minimal plum ovals, and mouths thin into refined strokes so multi-figure scenes stay serene and readable at `16px`.
 6. **Graphic Clarity Under Extreme Compression:** Every single glyph is engineered to communicate its emotional polarity or object identity inside `200ms` at `16px`, while rewarding close inspection at `48px–128px` with smooth caustics, subtle specular rims, and crisp negative-space choreography.
 
@@ -30,8 +30,8 @@ Digital communication lives inside fast, dense interfaces—chat bubbles, reacti
 | Design Axis | Sillymoji v0.1.0 (Pinal Tech) | Microsoft Fluent UI (3D) | Apple Color Emoji | Google Noto Color Emoji |
 | --- | --- | --- | --- | --- |
 | **Rendering Medium** | Pure vector SVG / `COLRv1` with wide `userSpaceOnUse` gradients and strictly budgeted feathering | Pre-rendered 3D soft-clay meshes with subsurface scatter | High-detail skeuomorphic raster renders | Flat / lightly shaded bold graphic vectors |
-| **Shading Temperament** | Silky, non-aggressive sunset hue shifts; warm luminous cores; rosy/tinted ground bounce | Soft matte-plastic 3D shading with heavier ambient occlusion | Single-hue value darkening with airbrushed dark edges | Minimal two-tone fills; occasional hard shadow planes |
-| **Feature Ink & Eyes** | Warm plum (`#3B1A2E`) with clipped feathered top-ridge sheen; tiered eye detail (oversized glossy berry-caustic ovals with lower-crescent rims on hero faces → minimal clean ovals on People) | Dark brown/black 3D orbs; stark opaque white sclera rings; single glossy gray-white highlight | Near-black features; photorealistic textures and dense micro-details | Flat dark brown (`#422B0D`) shapes; minimal gloss depth |
+| **Shading Temperament** | Silky, non-aggressive warm hue shifts; warm luminous cores; tinted ground bounce | Soft matte-plastic 3D shading with heavier ambient occlusion | Single-hue value darkening with airbrushed dark edges | Minimal two-tone fills; occasional hard shadow planes |
+| **Feature Ink & Eyes** | Warm plum (`#3B1A2E`) with clipped feathered top-ridge sheen; tiered eye detail (oversized glossy amber-caustic ovals with lower-crescent rims on hero faces → minimal clean ovals on People) | Dark brown/black 3D orbs; stark opaque white sclera rings; single glossy gray-white highlight | Near-black features; photorealistic textures and dense micro-details | Flat dark brown (`#422B0D`) shapes; minimal gloss depth |
 | **Open-Mouth & Expressive Craft** | Clean inner-framed plum lip seam, slim inset tooth bar, smooth single-arch tongue; open-ended upward closed eyes; unified bottom tear pools | Plump clay mouths; occasional exaggerated brow hooks | Detailed teeth/tongues that can read busy at small sizes | Graphic flat cavities; instant readability |
 | **Small-Size Legibility (`16px`)** | Crisp vector silhouette, clean inter-feature gaps, context-scaled detail on People | Soft clay edges can haze slightly in dense inline text | Micro-textures muddy below `20px` | Strong `16px` clarity, lower tactile warmth at `48px+` |
 
@@ -75,8 +75,8 @@ To prevent conflicting spatial languages inside one keyboard picker, every Silly
 | Render Size | Scale Factor | Primary Stroke Floor (`128px` Master) | Minimum Landmark Gap | Acceptance Standard |
 | --- | --- | --- | --- | --- |
 | **`16px`** *(Inline Chat / Reactions)* | `0.125×` | `5.8px–7.2px` hero strokes (`0.73–0.90px` rendered); `2.0px–2.2px` secondary smiles | `12px` between major hero landmarks; `5.4px` minimum brow/eye separation | Instant silhouette and emotion recognition without dark features fusing |
-| **`24px`** *(Messaging / Picker)* | `0.1875×` | `3.5px–4.5px` secondary structural elements (`0.66–0.84px` rendered) | `6px` between sub-elements | Sunset multi-hue transition, bottom rosy bounce, dual catchlights, and pool glints read cleanly |
-| **`48px–128px`** *(Jumbo / Hero UI)* | `0.375×–1.0×` | `1.2px–2.5px` specular bevels, fracture lips, and meniscus ripples | Full multi-layer craft | Feathered ridge sheens, translucent socket halos, berry eye caustics, and warm contact shadows feel silky and tactile |
+| **`24px`** *(Messaging / Picker)* | `0.1875×` | `3.5px–4.5px` secondary structural elements (`0.66–0.84px` rendered) | `6px` between sub-elements | Honey-to-amber transition, soft bottom bounce, dual catchlights, and pool glints read cleanly |
+| **`48px–128px`** *(Jumbo / Hero UI)* | `0.375×–1.0×` | `1.2px–2.5px` specular bevels, fracture lips, and meniscus ripples | Full multi-layer craft | Feathered ridge sheens, translucent socket halos, amber eye caustics, and warm contact shadows feel silky and tactile |
 
 ---
 
@@ -86,9 +86,9 @@ Every glyph in Sillymoji sits inside one shared desert-studio cyclorama. Light d
 
 ### The Unified Three-Point Lighting Rig
 
-1. **Primary Key Light (`315°` Upper-Left, `35°` Frontal Elevation):** Sets the focal center of every primary radial gradient (`fx="46" fy="24"` on `128×128`), anchors the upper-left crown bloom (`cx="56" cy="24"`, `-10°`), drives the large upper-left oval catchlight on every hero eye and glossy drop, and pushes all grounding contact shadows subtly down-right (`+0px–1.2px` X, `+1.3px–1.8px` Y).
+1. **Primary Key Light (`315°` Upper-Left, `35°` Frontal Elevation):** Sets the focal center of every primary radial gradient (`fx="44" fy="28"` on `128×128`), anchors the upper-left crown bloom (`cx="46" cy="27"`, `-24°`), drives the large upper-left oval catchlight on every hero eye and glossy drop, and pushes all grounding contact shadows subtly down-right (`+0px–1.2px` X, `+1.3px–1.8px` Y).
 2. **Broad Frontal Warm Fill (`270°` Overhead):** Keeps the central expression zone bright, cheerful, and saturated—eliminating heavy mid-face terminator bands or aggressive dark shading rings.
-3. **Chromatic Ground Bounce (`180°` Bottom Rim / `135°` Secondary Specular):** A luminous floor reflection wrapping the bottom `16%–22%` contour of every volume (rosy pink `#FF6BA6` on yellow faces, hot rose `#FF78A8` on red hearts, periwinkle `#9CA8FF` on blue water, mint-aqua `#5CEAD4` on foliage) and generating the smaller lower-right circular bounce catchlight inside glossy eyes.
+3. **Chromatic Ground Bounce (`180°` Bottom Rim / `135°` Secondary Specular):** A luminous floor reflection wrapping the bottom `16%–22%` contour of every volume (soft gold `#FFD04A` on yellow faces, hot rose `#FF78A8` on red hearts, periwinkle `#9CA8FF` on blue water, mint-aqua `#5CEAD4` on foliage) and generating the smaller lower-right circular bounce catchlight inside glossy eyes.
 
 ### The 9 Canonical Material Shaders
 
@@ -96,15 +96,15 @@ Every glyph in Sillymoji sits inside one shared desert-studio cyclorama. Light d
 
 Built as a **3-pass pure-gradient clipped stack** (zero blur filters on the body silhouette):
 
-* **Pass A — Wide Directional Base Volume:** Single `gradientUnits="userSpaceOnUse"` radial gradient (`cx="58" cy="46" r="76" fx="46" fy="24"` on a `r=56` circle) transitioning smoothly through 6 calibrated multi-hue stops with zero aggressive dark outer wrap.
-* **Pass B — Velvety Bottom Bounce:** Clipped radial ellipse anchored just beyond the bottom perimeter (`cx="64" cy="121" rx="50" ry="22"`, gradient `cx="64" cy="122" r="44"`) peaking at `65%–72%` opacity in the family's bounce hue and fading cleanly to `0%` before colliding with lower facial features.
-* **Pass C — Soft Upper-Left Crown Bloom:** Clipped radial ellipse (`cx="56" cy="24" rx="34" ry="18" rotate(-10)`, gradient `cx="56" cy="24" r="34"`) peaking at `48%–55%` opacity in pale sunlit cream and rolling smoothly to `0%`—zero hard sticker edges.
+* **Pass A — Wide Directional Base Volume:** Single `gradientUnits="userSpaceOnUse"` radial gradient (`cx="52" cy="42" r="84" fx="44" fy="28"` on a `r=56` circle) transitioning smoothly through 6 calibrated multi-hue stops with zero aggressive dark outer wrap.
+* **Pass B — Velvety Bottom Bounce:** Clipped radial ellipse at the bottom perimeter (`cx="66" cy="116" rx="46" ry="20"`) with a bounding-box gradient (`50% 50% r=50%`), peaking at `55%` on yellow and `65%–72%` in the other families' bounce hues, and fading cleanly to `0%` before colliding with lower facial features.
+* **Pass C — Soft Upper-Left Crown Bloom:** Clipped radial ellipse (`cx="46" cy="27" rx="30" ry="17" rotate(-24)`) with a bounding-box gradient, peaking at `70%` opacity on yellow in pale sunlit cream. Both glows must use bounding-box units: a user-space circle wider than its ellipse is cut off mid-fade and leaves a visible edge.
 
 #### Shader 2: Wet Glossy Lens *(Hero Expressive & Friendly Eyes, Gems, Glass Orbs)*
 
-* **Pass A — Deep Plum-to-Berry Base:** Vertical linear gradient (`46% 0%` → `54% 100%`) from deep espresso-plum (`#26111F`) through `#36182B` and `#582344` into muted berry (`#873865`).
-* **Pass B — Clipped Lower-Third Caustic:** Inset radial ellipse (`cy = eye_cy + 10.3px` on oversized eyes; `+7.0px` on standard eyes) glowing in luminous berry-magenta (`#BD5B8D` at `46%–54%` → `0%`).
-* **Pass C — Fresnel Edge Vignette:** Clipped radial rim (`0%` through `76%` → `#1D0B17` at `36%` at `100%`) trapping the internal caustic inside a crisp dark glassy edge (used on oversized eyes).
+* **Pass A — Cocoa-Plum Base:** Vertical linear gradient (`46% 0%` → `54% 100%`) from espresso (`#2E1420`) through `#43202B` and `#6E3434` into chestnut (`#A2573F`). Animal eyes use the same four stops (`RAMPS["eye"]` in `scripts/world/animals/kit.py`), and animal tongues use the §4.2 coral ramp.
+* **Pass B — Clipped Lower-Third Caustic:** Inset radial ellipse (`cy = eye_cy + 10.3px` on oversized eyes; `+7.0px` on standard eyes) glowing in amber (`#E08A55` at `46%–54%` → `0%`).
+* **Pass C — Fresnel Edge Vignette:** Clipped radial rim (`0%` through `76%` → `#2A0E18` at `36%` at `100%`) trapping the internal caustic inside a crisp dark glassy edge (used on oversized eyes).
 * **Pass D — Dual Unblurred Specular Catchlights:** Hard-edged upper-left tilted oval (`-20°` to `-22°`, `#FFFFFF` `96%` → `#FFF4EA` `86%`) + smaller circular lower-right bounce dot (`#FFFDF8` at `86%–90%`). Never blur catchlights and never mirror them horizontally.
 
 #### Shader 3: Wet Glossy Liquid & Pools *(Tear Waterfalls, Tear Pools, Sweat, Rain, Waves)*
@@ -117,14 +117,14 @@ Built as a **3-pass pure-gradient clipped stack** (zero blur filters on the body
 
 Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wire highlight lines, and jagged unblurred shadow ledges:
 
-* **Pass A — Soft Grounding Shadow:** Centerline stroke shifted `+1.6px–1.7px` Y underneath in warm chromatic shadow (`#CC5229` on yellow skin, `#1E4B9E` over blue tears, `#C9483B` near lower coral cheek) at `22%` opacity with `feGaussianBlur stdDeviation="1.6"`.
+* **Pass A — Soft Grounding Shadow:** Centerline stroke shifted `+1.6px–1.7px` Y underneath in warm chromatic shadow (`#C46A1E` on yellow skin, `#1E4B9E` over blue tears, `#C2661F` near the lower cheek) at `22%` opacity with `feGaussianBlur stdDeviation="1.6"`.
 * **Pass B — Closed Capsule Geometry:** Construct the rounded-cap arc as a true closed `<path>` capsule (two parallel offset quadratic Beziers joined by exact semicircle `<A>` endcaps) filled solid `#3B1A2E`, and register the identical path as a `<clipPath>`.
 * **Pass C — Clipped Feathered Upper-Ridge Sheen:** Inside the capsule `<clipPath>`, stroke an offset upper-edge curve (`-1.8px` to `-2.2px` upward along the normal) in lighter dusty plum (`#8C5978` at `58%` opacity, width `~40%` of capsule diameter) feathered with `feGaussianBlur stdDeviation="1.15"`. Clipping traps the feather cleanly inside the silhouette so rounded caps and diagonal curves shade uniformly with zero bleed.
 
 #### Shader 5: Translucent Socket Halo *(Under Oversized & Friendly Hero Eyes)*
 
-* Offset an ellipse slightly down behind each eye (`+1.7px` Y on oversized eyes; `+0.8px` Y on standard eyes), cushioned behind by a `14%–16%` warm grounding ellipse (`#D95E32`, `blur 1.6`).
-* Fill with a vertical linear gradient (`0%` opacity through `36%–45%` → `#FFF2EE` at `28%–34%` → `#FFF9F7` at `62%–76%`). Creates soft puppy-dog separation without copying stark opaque white sclera stickers.
+* Offset an ellipse slightly down behind each eye (`+1.7px` Y on oversized eyes; `+0.8px` Y on standard eyes), cushioned behind by a `14%–16%` warm grounding ellipse (`#C8741C`, `blur 1.6`).
+* Fill with a vertical linear gradient (`0%` opacity through `36%–45%` → `#FFF6D8` at `28%–34%` → `#FFFBEC` at `62%–76%`). Creates soft puppy-dog separation without copying stark opaque white sclera stickers.
 * **Normative:** The halo is a **thin lower crescent only** — zero outward X offset, same width as the lens, clipped below the lens' horizontal midline, and never extending past the lens' left/right extremes. A halo visible on the *sides* of the eye reads as white overlapping the eye. See §14.1.
 
 #### Shader 6: Carved Porcelain & Ceramic Fractures *(Cracking Face, Broken Egg, Cracked Bowls)*
@@ -152,47 +152,55 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 
 Every color stop across all `3,972` emojis derives from these locked token tables. Pure black (`#000000`) and desaturated mid-grays (`S < 8%`, `L < 85%`) are strictly prohibited.
 
-### 4.1 Primary Yellow Sunset Sphere Ramp (Canonical Hero Face)
+### 4.1 Primary Yellow Honey Sphere Ramp (Canonical Hero Face)
+
+Source: `face` in `tokens/palette.json`, read through `scripts/lib/tokens.py`. The same six base stops shade yellow hands and People skin.
 
 | Token | Hex | Stop / Opacity | Structural Role |
 | --- | --- | --- | --- |
-| `--face-crown` | `#FFFCE0` | `0%` (`0.52` opacity) | Soft upper-left crown bloom peak |
-| `--face-crown-mid` | `#FFF49E` | `55%` (`0.18` opacity) | Crown bloom feathered falloff |
-| `--face-lemon` | `#FFF587` | `0%` (base sphere) | Sunlit pale lemon upper-left focal dome |
-| `--face-gold` | `#FFE03D` | `28%` (base sphere) | Classic sunny Sillymoji yellow core |
-| `--face-marigold` | `#FFB326` | `58%` (base sphere) | Warm marigold mid-curvature turn |
-| `--face-tangerine` | `#FF832B` | `82%` (base sphere) | Cheek & side warm tangerine falloff |
-| `--face-coral` | `#F7645C` | `94%` (base sphere) | Lower-side coral perimeter transition |
-| `--face-rose-edge` | `#F25782` | `100%` (base sphere) | Velvety coral-rose outer lower edge |
-| `--face-bounce-pink` | `#FF6BA6` | `0%` (`0.72` opacity) | Luminous rosy-pink bottom ambient bounce |
-| `--face-bounce-mid` | `#FF668E` | `46%` (`0.34` opacity) | Mid bounce transition into lower cheek |
-| `--face-shadow-warm` | `#CC5229` | `16%–22%` (`blur 1.6`) | Grounding contact shadow for brows/eyes/hair |
-| `--face-shadow-lower` | `#C9483B` | `16%–22%` (`blur 1.6`) | Grounding contact shadow for mouths & lower tears |
+| `--face-crown` | `#FFFEF0` | `0%` (`0.70` opacity) | Soft upper-left crown bloom peak |
+| `--face-crown-mid` | `#FFFBD0` | `45%` (`0.34` opacity) | Crown bloom feathered falloff (ends in `#FFF3A0` at `0`) |
+| `--face-lemon` | `#FFF29A` | `0%` (base sphere) | Sunlit pale lemon upper-left focal dome |
+| `--face-yellow` | `#FFE75E` | `26%` (base sphere) | Clear yellow core |
+| `--face-honey` | `#FFD53A` | `54%` (base sphere) | Honey-gold mid-curvature turn |
+| `--face-marigold` | `#FFBC30` | `76%` (base sphere) | Cheek & side marigold falloff |
+| `--face-amber` | `#FF9F2E` | `91%` (base sphere) | Lower-right amber transition |
+| `--face-amber-edge` | `#FA8536` | `100%` (base sphere) | Outer lower-right edge |
+| `--face-bounce` | `#FFD04A` | `0%` (`0.55` opacity) | Soft gold bottom ambient bounce |
+| `--face-bounce-mid` | `#FFC440` | `50%` (`0.26` opacity) | Bounce falloff (ends in `#FFB733` at `0`) |
+| `--face-shadow-warm` | `#C46A1E` | `16%–22%` (`blur 1.6`) | Grounding contact shadow for brows/closed eyes/hair |
+| `--face-shadow-lower` | `#C2661F` | `16%–22%` (`blur 1.6`) | Grounding contact shadow for mouths & lower tears |
+| `--face-shadow-eye` | `#C8741C` | `14%–16%` (`blur 1.6`) | Grounding ellipse behind open eyes |
 | `--face-blush` | `#FF5E8A` | `0%` (`0.38–0.46` opacity) | Soft radial cheek blush bloom |
 
 ### 4.2 Feature Ink, Eyes, Mouths, Halos & Tears Ramp
 
 | Token | Hex | Role | Usage |
 | --- | --- | --- | --- |
-| `--ink-plum-core` | `#1D0B17` | Deepest Fresnel / shadow | Outer eye vignette (`36%`); under-teeth cast shadow (`32%`) |
-| `--ink-plum-top` | `#26111F` | Deep espresso-plum | Top `0%` stop of hero glossy eyes and open mouth cavities |
-| `--ink-lip-seam` | `#331528` | Crisp inner lip frame | `2.6px` clipped framing stroke around open grinning mouths |
+| `--eye-rim` | `#2A0E18` | Deepest Fresnel / shadow | Outer eye vignette (`36%`); under-teeth cast shadow (`32%`) |
+| `--eye-espresso` | `#2E1420` | Espresso | Top `0%` stop of hero glossy eyes |
+| `--eye-cocoa` | `#43202B` | Cocoa-plum | `50%–52%` stop in glossy hero eyes |
+| `--ink-plum-top` | `#26111F` | Deep espresso-plum | Secondary open mouths, small graphic accents, and animal markings |
+| `--ink-lip-seam` | `#3F1824` | Crisp inner lip frame | `2.6px` clipped framing stroke around open grinning mouths |
 | `--ink-plum-base` | `#3B1A2E` | Master feature ink | Primary fill for brows, closed eyes, closed mouths, secondary smiles |
 | `--ink-eye-simple-top` | `#2D1324` | Secondary eye top | Minimal eye top stop for People/Family busts |
 | `--ink-eye-simple-bot` | `#451F38` | Secondary eye bottom | Minimal eye bottom stop for People/Family busts |
-| `--ink-wine-mid` | `#582344` | Transitional wine | `80%–82%` stop in glossy hero eyes |
-| `--ink-berry-deep` | `#873865` | Muted berry base | `100%` lower stop in glossy hero eyes |
-| `--ink-berry-caustic` | `#BD5B8D` | Luminous berry bloom | Inset lower-third eye caustic (`46%–54%` opacity) |
+| `--eye-russet` | `#6E3434` | Transitional russet | `80%–82%` stop in glossy hero eyes |
+| `--eye-chestnut` | `#A2573F` | Chestnut base | `100%` lower stop in glossy hero eyes |
+| `--eye-amber-glow` | `#E08A55` | Amber bloom | Inset lower-third eye caustic (`46%–54%` opacity, through `#A85A42`) |
 | `--ink-ridge-sheen` | `#8C5978` | Dusty-plum ridge | Clipped feathered upper-ridge sheen on hero capsules (`58%`, `blur 1.15`) |
-| `--halo-cream-soft` | `#FFF2EE` | Soft socket rim | Mid-stop (`28%–34%`) of lower hero eye halo |
-| `--halo-cream-peak` | `#FFF9F7` | Bright socket lip | Bottom stop (`62%–76%`) of lower hero eye halo |
+| `--halo-cream-soft` | `#FFF6D8` | Soft socket rim | Mid-stop (`28%–34%`) of lower hero eye halo |
+| `--halo-cream-peak` | `#FFFBEC` | Bright socket lip | Bottom stop (`62%–76%`) of lower hero eye halo |
 | `--catchlight-pure` | `#FFFFFF` | Primary specular peak | Upper-left eye catchlight (`96%`) & pool glints (`86%–92%`) |
 | `--catchlight-warm` | `#FFF4EA` | Warm specular tail | Lower edge of primary catchlight (`86%`) & lower-right dot (`88%–90%`) |
-| `--mouth-cavity-mid` | `#451732` | Open cavity mid | Mid-stop of open grins & wailing mouths |
-| `--mouth-cavity-bot` | `#6B2046` | Open cavity floor | Deep warm wine lower mouth cavity |
-| `--tongue-lit` | `#FF8DA8` | Tongue highlight | Upper-left sunlit tongue highlight |
-| `--tongue-core` | `#FF5480` | Tongue body | Core rosy tongue tone |
-| `--tongue-deep` | `#D1285C` | Tongue edge | Deepened tongue lower perimeter |
+| `--mouth-cavity-top` | `#35131F` | Open cavity top | Top stop of open grins & wailing mouths |
+| `--mouth-cavity-mid` | `#5C1D2C` | Open cavity mid | Mid-stop of open grins & wailing mouths |
+| `--mouth-cavity-bot` | `#8A2C38` | Open cavity floor | Warm wine lower mouth cavity |
+| `--teeth-mid` | `#FFFBF4` | Ivory tooth body | `68%` stop of the tooth bar (from `#FFFFFF`) |
+| `--teeth-low` | `#F3E2D6` | Ivory tooth shade | `100%` stop of the tooth bar |
+| `--tongue-lit` | `#FFA595` | Tongue highlight | Upper-left sunlit tongue highlight |
+| `--tongue-core` | `#FF7A72` | Tongue body | Core coral tongue tone |
+| `--tongue-deep` | `#DB4A55` | Tongue edge | Deepened tongue lower perimeter |
 | `--tear-ice` | `#B0F3FF` | Liquid highlight | Top stop of tear waterfalls & pool surface swell (`#B8F6FF`) |
 | `--tear-sky` | `#3DBBFF` | Liquid body | Mid-upper glossy tear blue |
 | `--tear-cobalt` | `#2B6AF0` | Liquid depth | Deep saturated waterfall & pool body |
@@ -203,13 +211,13 @@ Every color stop across all `3,972` emojis derives from these locked token table
 
 ### 4.3 Light-Mode-Safe White & Neutral Object Ramp
 
-White shapes (clouds, ghosts, teeth, eyeballs, snowmen, rice, paper, doves) separate crisply on `#FFFFFF` UI without black or opaque outer outlines via cool periwinkle-lavender gradient hems:
+White shapes (clouds, ghosts, standalone teeth, eyeballs, snowmen, rice, paper, doves) separate crisply on `#FFFFFF` UI without black or opaque outer outlines via cool periwinkle-lavender gradient hems:
 
 | Token | Hex | Role | Usage |
 | --- | --- | --- | --- |
 | `--white-spec` | `#FFFFFF` | Pure highlight | Specular crowns, upper teeth top, ceramic glints |
 | `--white-lit` | `#FAF9FF` | Warm pearl lit face | Primary `0%` lit volume on white objects |
-| `--white-mid` | `#E9EBF6` | Soft alabaster body | Mid-tone (`52%` stop) & lower teeth (`#DDE3F3`) |
+| `--white-mid` | `#E9EBF6` | Soft alabaster body | Mid-tone (`52%` stop) |
 | `--white-hem` | `#C5CCE6` | Periwinkle shadow hem | Side/lower curvature (`86%` stop) guaranteeing white-on-white contrast |
 | `--white-rim` | `#A7B2DB` | Lavender-slate edge | Outer perimeter (`100%` stop) & subtle inset hems (`≤ 1.5px` at `24%–35%` opacity; see §12.7) |
 | `--white-contact` | `#7E88B5` | Cool contact shadow | Grounding shadows cast onto white surfaces (`20%–28%`) |
@@ -234,7 +242,7 @@ White shapes (clouds, ghosts, teeth, eyeballs, snowmen, rice, paper, doves) sepa
 
 | Skin Modifier | Highlight (`0%`) | Core (`35%`) | Falloff (`80%`) | Edge (`100%`) | Rim Bounce |
 | --- | --- | --- | --- | --- | --- |
-| **Default Yellow** | `#FFF587` | `#FFE03D` | `#FF832B` | `#F25782` | `#FF6BA6` |
+| **Default Yellow** | `#FFF29A` | `#FFE75E` | `#FFBC30` | `#FA8536` | `#FFD04A` |
 | **`U+1F3FB` Light** | `#FFF1E6` | `#FFD6BA` | `#F0A38B` | `#D97E7B` | `#FFA3BA` |
 | **`U+1F3FC` Medium-Light** | `#FFE3C7` | `#EDB58E` | `#CC8264` | `#B0615B` | `#EB8F9B` |
 | **`U+1F3FD` Medium** | `#F2C499` | `#CF8F60` | `#A65E44` | `#874142` | `#D67682` |
@@ -260,15 +268,15 @@ Sillymoji's expressive consistency relies on strict structural separation betwee
 | Feature | Hero Face (`😀 🥺 😭 😊 🫫`) | Secondary / Non-Hero Face (`👨‍👩‍👧‍👦 🧑 🧑‍🚀 👩‍⚕️`) |
 | --- | --- | --- |
 | **Head Silhouette** | Pure mathematical circle (`cx="64" cy="64" r="56"`, ratio `1.00`) | Elongated natural vertical oval (`rx/ry ≈ 0.81–0.83`; e.g., `17 × 21` adults, `15 × 18` children in group scenes) |
-| **Eye Detail** | Full glossy lenses (berry caustics, lower-crescent halos, dual catchlights) or sculpted open-ended closed arcs | **Minimal clean ovals:** simple 2-stop warm plum (`#2D1324` → `#451F38`), **zero halos, zero caustics, zero catchlights** |
+| **Eye Detail** | Full glossy lenses (amber caustics, lower-crescent halos, dual catchlights) or sculpted open-ended closed arcs | **Minimal clean ovals:** simple 2-stop warm plum (`#2D1324` → `#451F38`), **zero halos, zero caustics, zero catchlights** |
 | **Mouth Weight** | Plump `6.8px–7.4px` clipped beveled capsules (closed) or richly framed D-cavities (open) | **Thinner, delicate smiles:** `2.0px–2.2px` round-capped solid `#3B1A2E` strokes in multi-person scenes (`2.8px–3.4px` on solo busts) |
 | **Eyebrows** | Expressive `6.6px–7.2px` clipped beveled capsules whenever emotion calls for them | Omitted on neutral multi-person/family portraits to keep micro-scale readability spotless |
 | **Ears & Neck** | Always omitted (clean floating sphere) | Included as soft lineless tinted ovals (`sfam-skin-ear`) and subtle curved collar shadows |
 
 ### 5.2 The Four-Tier Eye System
 
-1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFF9F7` at `76%`, §14.1), shaded plum-to-berry with `#BD5B8D` (`54%`) caustic + `#1D0B17` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights.
-2. **Tier 2 — Standard Friendly Hero Eyes (`😀 🙂 🫫`):** Compact vertical ovals (`rx="8.6–8.8" ry="11.5–11.6"`, `cy="52–58.5"`). Subtle lower-crescent halo (`62%`), plum-to-berry base, berry lower glow (`46%`), and scaled dual catchlights (`rx="2.9" ry="3.7"` oval + `r="1.6"` dot).
+1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFFBEC` at `76%`, §14.1), shaded cocoa-plum with `#E08A55` (`54%`) caustic + `#2A0E18` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights.
+2. **Tier 2 — Standard Friendly Hero Eyes (`😀 🙂 🫫`):** Compact vertical ovals (`rx="8.6–8.8" ry="11.5–11.6"`, `cy="52–58.5"`). Subtle lower-crescent halo (`62%`), cocoa-plum base, amber lower glow (`46%`), and scaled dual catchlights (`rx="2.9" ry="3.7"` oval + `r="1.6"` dot).
 3. **Tier 3 — Open-Ended Tubular Closed Hero Eyes (`😭 😊 😌`):** Built using the **Clipped Feathered Tubular Ink** recipe—clean, open-ended rounded-cap capsule arcs (never pinched into sharp almond tips, and never curling closed at the ends).
 * *Differentiating Closed Eyes from Eyebrows:* When both appear together (as in `😭`), closed eyes remain unmistakably distinct from eyebrows through three simultaneous cues: (a) **sleeker stroke thickness** (`~4.7px` after the §14.2 closed-eye scale, vs. `6.6px–7.2px` brows), (b) **symmetric upward arch (`⌒`)** spanning `~24px` over the eye socket vs. the angled, one-sided brows (`~23–25px`), and (c) **horizontal alignment** directly above the cheek/tear origin with `>= 10px` vertical breathing room below the brows.
 
@@ -298,10 +306,10 @@ Every eyebrow in Sillymoji is a single continuous quadratic Bezier (`Q`) convert
 
 Open mouths are the #1 source of uncanny-valley artifacts in vector emoji design. Sillymoji enforces four hard rules for open grins (`😀 😃 😄 😁`):
 
-1. **Clean D-Shape Cavity with Plum Lip Framing:** The mouth silhouette uses a gentle, happy downward-dipping upper curve (`Q 64.0 75.2` from `y=71.9` corners) sweeping into a deep friendly U-curve bottom (`y=103.8`). Always stroke the mouth path *inside* its own `<clipPath>` with `#331528` (`stroke-width="2.6"`) so the upper lip cleanly frames the teeth and prevents a pasted-denture look. Never put a pale white rim outside the mouth.
+1. **Clean D-Shape Cavity with Plum Lip Framing:** The mouth silhouette uses a gentle, happy downward-dipping upper curve (`Q 64.0 75.2` from `y=71.9` corners) sweeping into a deep friendly U-curve bottom (`y=103.8`). Always stroke the mouth path *inside* its own `<clipPath>` with `#3F1824` (`stroke-width="2.6"`) so the upper lip cleanly frames the teeth and prevents a pasted-denture look. Never put a pale white rim outside the mouth.
 2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height.
-3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`) shaded in warm coral-pink (`#FF8DA8` → `#FF5480` → `#D1285C`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
-4. **Wailing Open Mouth (`😭`):** Rounded vertical teardrop cavity (`25 × 25.5`, `x: 51.5..76.5`, `y: 76.4..102.0`) with a single smooth lower rosy tongue dome (`rx="11.5" ry="7.6"`), leaving `~9px` chin clearance above bottom tear pools.
+3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`) shaded in warm coral (`#FFA595` → `#FF7A72` → `#DB4A55`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
+4. **Wailing Open Mouth (`😭`):** Rounded vertical teardrop cavity (`25 × 25.5`, `x: 51.5..76.5`, `y: 76.4..102.0`) with a single smooth lower coral tongue dome (`rx="11.5" ry="7.6"`), leaving `~9px` chin clearance above bottom tear pools.
 
 ### 5.4b Cheek-Hugging Tears & Sweat (`😂 🤣 😹 😢 😿 🥲`; sweat `😅 😥 😓 😰 🥵`)
 
@@ -333,7 +341,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 
 ### Group-by-Group Production Directives
 
-1. **Smileys & Emotion (`172`):** Anchor every face on the shared sunset sphere of the reference faces (`1f979`, `1f600`, `1f60a`, `1f62d`, `1faeb`). Swap base ramps for non-yellow states (`🥶` Blue, `🥵` Red-Tangerine, `🤢` Green, `😈` Purple).
+1. **Smileys & Emotion (`172`):** Anchor every face on the shared honey sphere of the reference faces (`1f979`, `1f600`, `1f60a`, `1f62d`, `1faeb`). Swap base ramps for non-yellow states (`🥶` Blue, `🥵` Red-Tangerine, `🤢` Green, `😈` Purple).
 * *Distorted Face (`🫪`, `1faea`, Emoji 17.0):* A bloated face pressed against a fisheye lens, and an exception to the `r=56` circle: a lopsided pear outline swollen at the cheeks, inside `4..124`. Everything is mismatched. The left eye is giant (about `25 × 28` radii, `-12°`) and bursts past the outline to `x ≈ 6`; the right is small (`16 × 19`, `+14°`) and lower. Large and small pupils drift apart, catchlights upper-left on both. Uneven puffed cheeks (`puffed_cheek()`, the right one larger with a 20% dimmer highlight) push the lower eye rims up and squash a tilted wavy mouth off-center. One thin stretched brow sits high, one kinked brow lower. Never a symmetrical upward stare (reads as `🙄`) or level matching eyes over a flat mouth (reads as `😳`).
 * *Cracking Face (`U+1FAEB`, Emoji 18.0):* Composed `🙂` expression (`Tier 2` eyes + closed smile capsule) beneath balanced branching porcelain fractures across three perimeter zones shaded via **Shader 6**.
 * *Heart Family (`❤️` + 11 colorways):* Unified plump master silhouette (`107 × 97`, soft rounded apex at `y=113.5`), swapping only the `<defs>` ramp per color.
@@ -376,30 +384,31 @@ Eleven finalized production SVGs are the **original reference emojis**. They anc
 
 | Reference File | Unicode | Role in System | Verified Bounds |
 | --- | --- | --- | --- |
-| **`1f979.svg`** | `U+1F979` | **Primary Anchor:** Face Holding Back Tears. Sunset sphere, Tier-1 oversized glossy eyes with the lower-crescent halo and brimming tear rims, concave-up pleading brows, small sculpted smile | `8..120` (Zero bleed) |
+| **`1f979.svg`** | `U+1F979` | **Primary Anchor:** Face Holding Back Tears. Honey sphere, Tier-1 oversized glossy eyes with the lower-crescent halo and brimming tear rims, concave-up pleading brows, small sculpted smile | `8..120` (Zero bleed) |
 | **`1f600.svg`** | `U+1F600` | **Open Grin Anchor:** Tier-2 friendly eyes + anti-uncanny D-mouth (`2.6px` plum lip seam, slim inset tooth bar, smooth single-arch tongue) | `8..120` (Zero bleed) |
 | **`1f60a.svg`** | `U+1F60A` | **Blush & Arc Anchor:** Soft radial cheek blush blooms + sculpted smiling arcs | `8..120` (Zero bleed) |
 | **`1f62d.svg`** | `U+1F62D` | **Liquid & Closed-Eye Anchor:** Tier-3 upward open-ended closed eyes (`~4.7px`, §14.2 scale), clean under-lid waterfalls, unified shimmering bottom tear pool | `8..119 × 8..123` (Zero bleed) |
 | **`1faeb.svg`** | `U+1FAEB` | **Fracture Anchor:** Emoji 18.0 Cracking Face with three long tapered cracks (`crack()`) in flat plum ink like the eyes and mouth, no lit lips or shell thickness, and one loose shard at the upper right | `8..120` (Zero bleed) |
 | **`2764.svg`** | `U+2764` | **Accent Ramp Anchor:** Plump master heart silhouette proving the multi-hue Red Ramp | `10.5..117.5 × 16.5..113.5` |
 | **`1f468-200d-1f469-200d-1f467-200d-1f466.svg`** | Family ZWJ | **Secondary-Face Anchor:** Oval heads (`0.81–0.83`), Tier-4 minimal eyes, thin `2.0–2.2px` smiles, 4 wardrobe ramps, clipped row depth | `11..116 × 10..119` (Zero bleed) |
-| **`1fae0.svg`** | `U+1FAE0` | **Deformation Anchor:** Melting Face. Sunset-sphere crown liquefying into a glossy bottom puddle, mismatched sliding Tier-1 eyes, sagging smile | `6..122 × 9..120` (Puddle inside `6..122` clamp) |
+| **`1fae0.svg`** | `U+1FAE0` | **Deformation Anchor:** Melting Face. Honey-sphere crown liquefying into a glossy bottom puddle, mismatched sliding Tier-1 eyes, sagging smile | `6..122 × 9..120` (Puddle inside `6..122` clamp) |
 | **`1f35d.svg`** | `U+1F35D` | **Food Anchor:** Spaghetti. Tilted white plate with periwinkle hem, twirled golden strand nest, tomato sauce, meatball, basil, silver fork (§25, §26) | `8..119 × 24..117` (Zero bleed) |
 | **`1f3b8.svg`** | `U+1F3B8` | **Object Anchor:** Guitar. Diagonal figure-eight orange body, plum sound hole and rosette, fretted wood neck, steel pegs and strings (§20) | `15..111 × 10..116` (Zero bleed) |
 | **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), satin wave pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
 
-The first seven anchors are frozen masters. Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
+The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
 
-### Shared Sunset-Sphere Implementation (quoted from `1f97a.svg`; identical in `1f979.svg` and every yellow face)
+### Shared Honey-Sphere Implementation (quoted from `1f97a.svg`; identical in `1f979.svg` and every yellow face)
 
 Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and `#layer-face-sphere` verbatim from this reference file:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f97a desc-1f97a">
   <title id="title-1f97a">Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor</title>
-  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky multi-hue sunset shading from pale lemon crown through golden yellow and tangerine sides to a luminous rosy-pink bottom bounce, oversized glossy dark plum eyes seated on soft translucent cream-pink lower rims with berry-magenta lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
+  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky honey shading from a pale lemon crown through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
 
   <defs>
+    
     <clipPath id="s1f97a-clip-face">
       <circle cx="64" cy="64" r="56" />
     </clipPath>
@@ -419,6 +428,7 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
       <path d="M 52.40 97.71 Q 64.00 86.09 75.60 97.71 A 3.60 3.60 0 0 1 70.40 102.69 Q 64.00 95.51 57.60 102.69 A 3.60 3.60 0 0 1 52.40 97.71 Z" />
     </clipPath>
 
+    
     <filter id="s1f97a-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.6" />
     </filter>
@@ -426,50 +436,53 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
       <feGaussianBlur stdDeviation="1.15" />
     </filter>
 
-    <radialGradient id="s1f97a-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    
+    <radialGradient id="s1f97a-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
 
-    <radialGradient id="s1f97a-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    <radialGradient id="s1f97a-face-bounce" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f97a-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    <radialGradient id="s1f97a-face-crown" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
+    
     <linearGradient id="s1f97a-socket-halo" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF2EE" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF9F7" stop-opacity="0.76" />
+      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
+      <stop offset="42%" stop-color="#FFF6D8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.76" />
     </linearGradient>
 
+    
     <linearGradient id="s1f97a-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
-      <stop offset="0%" stop-color="#26111F" />
-      <stop offset="50%" stop-color="#36182B" />
-      <stop offset="80%" stop-color="#582344" />
-      <stop offset="100%" stop-color="#873865" />
+      <stop offset="0%" stop-color="#2E1420" />
+      <stop offset="50%" stop-color="#43202B" />
+      <stop offset="80%" stop-color="#6E3434" />
+      <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
 
     <radialGradient id="s1f97a-eye-berry" cx="50%" cy="56%" r="50%" fx="50%" fy="58%">
-      <stop offset="0%" stop-color="#BD5B8D" stop-opacity="0.54" />
-      <stop offset="58%" stop-color="#8F3A68" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#36182B" stop-opacity="0" />
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#A85A42" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
 
     <radialGradient id="s1f97a-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
-      <stop offset="0%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="76%" stop-color="#26111F" stop-opacity="0" />
-      <stop offset="100%" stop-color="#1D0B17" stop-opacity="0.36" />
+      <stop offset="0%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="76%" stop-color="#2E1420" stop-opacity="0" />
+      <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.36" />
     </radialGradient>
 
     <linearGradient id="s1f97a-catchlight" x1="20%" y1="0%" x2="80%" y2="100%">
@@ -478,21 +491,24 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
     </linearGradient>
   </defs>
 
+  
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f97a-face-base)" />
     <g clip-path="url(#s1f97a-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f97a-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f97a-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f97a-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f97a-face-crown)" />
     </g>
   </g>
 
+  
   <g id="layer-eye-halos">
-    <ellipse cx="41.2" cy="71.6" rx="16.4" ry="17.8" fill="#D95E32" fill-opacity="0.16" filter="url(#s1f97a-blur-shadow)" />
-    <ellipse cx="86.8" cy="71.6" rx="16.4" ry="17.8" fill="#D95E32" fill-opacity="0.16" filter="url(#s1f97a-blur-shadow)" />
+    <ellipse cx="41.2" cy="71.6" rx="16.4" ry="17.8" fill="#C8741C" fill-opacity="0.16" filter="url(#s1f97a-blur-shadow)" />
+    <ellipse cx="86.8" cy="71.6" rx="16.4" ry="17.8" fill="#C8741C" fill-opacity="0.16" filter="url(#s1f97a-blur-shadow)" />
     <ellipse cx="41.4" cy="70.2" rx="16.4" ry="17.8" fill="url(#s1f97a-socket-halo)" />
     <ellipse cx="86.6" cy="70.2" rx="16.4" ry="17.8" fill="url(#s1f97a-socket-halo)" />
   </g>
 
+  
   <g id="layer-eyes">
     <g id="eye-left">
       <ellipse cx="42" cy="68.5" rx="15" ry="16.5" fill="url(#s1f97a-eye-base)" />
@@ -515,9 +531,10 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
     </g>
   </g>
 
+  
   <g id="layer-eyebrows">
     <g id="brow-left">
-      <path d="M 27.0 48.2 Q 39.2 45.9 46.8 36.5" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
+      <path d="M 27.0 48.2 Q 39.2 45.9 46.8 36.5" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
       <g clip-path="url(#s1f97a-clip-brow-l)">
         <path d="M 26.33 42.96 Q 37.27 40.90 44.00 32.54 A 3.60 3.60 0 0 1 49.60 37.06 Q 41.13 47.50 27.67 50.04 A 3.60 3.60 0 0 1 26.33 42.96 Z" fill="#3B1A2E" />
         <path d="M 27.0 44.3 Q 38.6 42.0 45.8 33.0" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.0" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
@@ -525,7 +542,7 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
     </g>
 
     <g id="brow-right">
-      <path d="M 81.2 36.5 Q 88.8 45.9 101.0 48.2" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
+      <path d="M 81.2 36.5 Q 88.8 45.9 101.0 48.2" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
       <g clip-path="url(#s1f97a-clip-brow-r)">
         <path d="M 84.00 32.54 Q 90.73 40.90 101.67 42.96 A 3.60 3.60 0 0 1 100.33 50.04 Q 86.87 47.50 78.40 37.06 A 3.60 3.60 0 0 1 84.00 32.54 Z" fill="#3B1A2E" />
         <path d="M 82.2 33.0 Q 89.4 42.0 101.0 44.3" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.0" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
@@ -533,8 +550,9 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
     </g>
   </g>
 
+  
   <g id="layer-mouth">
-    <path d="M 55.0 101.9 Q 64.0 92.5 73.0 101.9" fill="none" stroke="#C9483B" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
+    <path d="M 55.0 101.9 Q 64.0 92.5 73.0 101.9" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
     <g clip-path="url(#s1f97a-clip-mouth)">
       <path d="M 52.40 97.71 Q 64.00 86.09 75.60 97.71 A 3.60 3.60 0 0 1 70.40 102.69 Q 64.00 95.51 57.60 102.69 A 3.60 3.60 0 0 1 52.40 97.71 Z" fill="#3B1A2E" />
       <path d="M 54.6 97.9 Q 64.0 88.6 73.4 97.9" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.9" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
@@ -588,7 +606,7 @@ Every failure mode below was uncovered and resolved during v0.1.0 prototyping an
 | Anti-Pattern (REJECT) | Why It Fails Visually | Sillymoji v0.1.0 Standard (PASS) |
 | --- | --- | --- |
 | **Hard linear-gradient crown ellipse** | Cuts a visible geometric sticker seam across the forehead | Soft `userSpaceOnUse` **radial** crown bloom (`52%` → `0%`) with zero visible edge |
-| **Over-aggressive dark orange/red perimeter wrap** | Makes yellow smileys look sunburned, murky, or harsh | Silky single directional sunset base (`#FFF587` → `#FFE03D` → `#FF832B` → `#F25782`) + restrained `72%` rosy bottom bounce |
+| **Over-aggressive dark orange/red perimeter wrap** | Makes yellow smileys look sunburned, murky, or harsh | Single directional honey base (`#FFF29A` → `#FFD53A` → `#FFBC30` → `#FA8536`) with amber held to the lower-right rim + `55%` soft gold bottom bounce |
 | **Stroke gradients or floating wire highlights on diagonal curves** | Bounding-box gradients fade one tip pale and the other dark; unclipped thin lines look like pasted wires | Closed capsule `<path>` + **clipped feathered upper-ridge sheen** (`#8C5978`, `blur 1.15`) |
 | **Unblurred `+1px` colored shadow strokes** | Produces a jagged, dirty bottom ledge along brows and mouths | Soft `feGaussianBlur stdDeviation="1.6"` warm chromatic contact shadow (`16%–22%` opacity) |
 | **Pinched almond tips or curling ends on closed eyes** | Looks harsh or overly stylized compared to our plump rounded brows | Open-ended upward tubular arcs (`~4.7–5.8px` thick, `⌒`) differentiated by sleeker weight and wider symmetric span |
@@ -602,7 +620,7 @@ Every failure mode below was uncovered and resolved during v0.1.0 prototyping an
 | **Turban as a flat badge with straight diagonal bands** | The cloth looks pasted on, not wrapped round the head | Lower edge dips over the forehead; folds follow the same wrap curve with contact shadows; the sides roll into shade (§15.6) |
 | **Lid-line stroke plus eyebrows on the same eye (`😒 😏 😔 😓`)** | Two plum capsules stacked over one eye read as double eyebrows or a unibrow stack | One dark bar per eye: lidded eyes on faces with brows use a plain lens cut (no lid stroke); only brow-less faces may draw a lid stroke (§5.2) |
 | **Eye-level tear bulges on `😭`** | Clutters the eye socket and fights the closed-eye silhouette | Clean straight waterfalls originating behind the upward eyes and merging into a **bottom tear pool** |
-| **Uncanny open-grin mouths** *(outer white rim, thick teeth slab, cleft tongue)* | Reads like floating dentures or weird lipstick | Clipped `2.6px` dark plum inner lip seam (`#331528`), slim inset curved tooth bar (`~6.5px`), soft under-teeth shadow, single smooth rosy tongue ellipse |
+| **Uncanny open-grin mouths** *(outer white rim, thick teeth slab, cleft tongue)* | Reads like floating dentures or weird lipstick | Clipped `2.6px` dark plum inner lip seam (`#3F1824`), slim inset curved tooth bar (`~6.5px`), soft under-teeth shadow, single smooth coral tongue ellipse |
 | **Circular faces, glossy eyes, or thick mouths on People/Family** | Turns multi-person scenes into crowded miniature smiley balls | Vertical oval heads (`0.81–0.83`), **Tier-4 minimal eyes** (no halos/catchlights), thin `2.0–2.2px` smiles |
 | **Horizontally mirrored eye catchlights** | Breaks the global `315°` studio rig and makes faces look cross-eyed | Identical upper-left oval + lower-right dot orientation in **both** eyes |
 | **Flat `#FFFFFF` white objects or `#000000` ink** | White disappears on light UI; pure black kills warmth | Cool periwinkle-lavender shadow hems (`#C5CCE6` / `#A7B2DB`) on white; `#3B1A2E` / `#26111F` warm plum ink |
@@ -827,7 +845,7 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 * **Squeezed chevron eyes** (`🤣 😆 😝`): a single `>`/`<` stroke `≈7px` with round caps and joins, masked sheen (§12.1), `+1.7px` soft shadow.
 * **Brow omission is deliberate** on faces whose meaning is carried by the mouth or eyes alone. `🫤` (face with diagonal mouth) has **no eyebrows**: the lopsided mouth is the entire expression, and a lone raised brow made it read as `🤨`.
 * **Kiss mouths** (`😗 😘 😙 😚`): a small pursed ring — rosy lip ring, plum cavity, white lip highlight — never a plain pill.
-* **Hands on faces** (`🤭 🫢 🫣 🤫 🤔 🫡 🤗`): hands use the yellow skin ramp shaded to a **tangerine-red edge** so they separate from the yellow face, cast a soft contact shadow onto the face, follow §15.3 staggered-finger anatomy, and must **not** cover features the emoji is meant to show (`🤗` hands sit outward and low so the open smile stays visible).
+* **Hands on faces** (`🤭 🫢 🫣 🤫 🤔 🫡 🤗`): hands use the yellow skin ramp shaded to a **deeper amber edge** so they separate from the yellow face, cast a soft contact shadow onto the face, follow §15.3 staggered-finger anatomy, and must **not** cover features the emoji is meant to show (`🤗` hands sit outward and low so the open smile stays visible).
 * **Hand shapes on faces:** every hand on a smiley is built from one of two helpers in `scripts/smileys/gen_lane_A.py`. Stacked horizontal finger bars are banned here too (§15.5 C.12).
   * `face_flat_hand()`: the back of a flat hand with the four fingers held together side by side, the palm drawn last over their roots, and the thumb along the index side. Used for `🫡 🤭 🫢 😱 🥱`.
   * `face_point_fist()`: a palm-view fist with the index raised. The curled fingers are staggered knuckle stubs side by side, and the thumb folds across them. Used for `🤔 🤫`.
@@ -898,7 +916,7 @@ Review of generated `1f44d` (Thumbs Up) revealed four recurring defects in `hand
 
 * **Unified Palm & Thumb Silhouette:** Author the palm and extended thumb as **one continuous Bezier contour** flowing smoothly out of the wrist/palm—never two disconnected capsules joined at an abrupt kink.
 * **Naturally Staggered Curled Fingers:** In fists and thumbs-up/down poses, curled fingers sit on the **curled side of the fist** (not spanning the full width of the palm) with realistic anatomical stagger: **middle finger longest**, index slightly shorter meeting the thumb base, ring tucked inward, and **pinky shortest and tucked lowest** (`~72%` of middle-finger reach).
-* **Per-Finger Cylindrical Shading & Soft Overlap Shadows:** Give each curled finger its own vertical cylindrical gradient (progressively warmer/deeper from index down to pinky so lower digits pick up the bottom rosy bounce) plus a soft chromatic contact shadow (`#CC5229`, `22%–24%`, `blur 1.6`, offset `translate(-0.8 2.0)`) cast onto the digit below. **Ban ruler-straight horizontal seam lines** (`L`) and matching hairline highlight bars across flat union fills.
+* **Per-Finger Cylindrical Shading & Soft Overlap Shadows:** Give each curled finger its own vertical cylindrical gradient (progressively warmer/deeper from index down to pinky so lower digits pick up the bottom bounce) plus a soft chromatic contact shadow (`#CC5229`, `22%–24%`, `blur 1.6`, offset `translate(-0.8 2.0)`) cast onto the digit below. **Ban ruler-straight horizontal seam lines** (`L`) and matching hairline highlight bars across flat union fills.
 * **Thenar (Thumb-Pad) Volume:** The thumb-pad is part of the **palm contour itself** (the palm blob bulges on the thumb side). Never add a separate thenar disc/ellipse on top of the palm—it reads as a stuck-on circle or a bulb (see §15.5).
 * **No Global Fist Drop Shadow:** Remove whole-hand exterior drop shadows (§12.8); keep shadows strictly internal between digits and palm.
 * **Finger Proportions & Nails:** Finger width `15.5–18px` (`rx = 7.75–8.7`), lineless, zero fingernails except `💅`.
@@ -1046,7 +1064,7 @@ sillymoji/
 ├── tokens/palette.json                # locked skin / hair / wardrobe / ink ramps
 ├── scripts/
 │   ├── tools/                         # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
-│   ├── lib/                           # refit.py (shared 4px bleed-guard refit helper)
+│   ├── lib/                           # refit.py (shared 4px bleed-guard refit helper), tokens.py (hero-face values from palette.json)
 │   ├── font/                          # setup.sh, prep_colr.py, uvs.py, parity.py, requirements.txt
 │   ├── flags/                         # gen.py, flaglib.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, ref/
 │   ├── smileys/                       # gen.py, gen_anchors.py, lib_lane_A/B.py, gen_lane_A/B.py, gen_1f923.py

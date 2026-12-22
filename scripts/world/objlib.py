@@ -16,6 +16,9 @@ from symlib import *  # noqa: F401,F403
 from pics import catmull, center, circ_arrow, star5, drop_d  # noqa: F401
 import symlib
 
+sys.path.insert(0, os.path.join(HERE, "..", "lib"))
+import tokens as _tok  # noqa: E402
+
 ROOT = symlib.ROOT
 
 RAMPS["glass"] = dict(highlight="#E6FCFF", core="#9BEBFF", falloff="#4BB6FF", deep="#2B62F0", bounce="#9CA8FF")
@@ -26,7 +29,7 @@ RAMPS["rock"] = dict(highlight="#C4BDE0", core="#948CB8", falloff="#615886", dee
 RAMPS["storm"] = dict(highlight="#FFFFFF", core="#DDE3F3", falloff="#9CA8D6", deep="#5C678F", bounce="#9CA8FF")
 RAMPS["steel"] = dict(highlight="#FFFFFF", core="#D4DDF2", falloff="#92A0C4", deep="#5C678F", bounce="#B8C8F5")
 RAMPS["rose"] = dict(highlight="#FFE3EE", core="#FFA3C4", falloff="#F2639C", deep="#B02E6E", bounce="#E87DFF")
-RAMPS["tongue"] = dict(highlight="#FF8DA8", core="#FF5480", falloff="#E53E6E", deep="#D1285C", bounce="#FF8DA8")
+RAMPS["tongue"] = dict(highlight=_tok.TONGUE[0], core=_tok.TONGUE[1], falloff="#EE6263", deep=_tok.TONGUE[2], bounce=_tok.TONGUE[0])
 RAMPS["navy"] = dict(highlight="#6B7BE8", core="#3A3FB5", falloff="#262A82", deep="#14164F", bounce="#5C4AD0")
 RAMPS["brick"] = dict(highlight="#FFB58A", core="#E8693F", falloff="#C13B2E", deep="#7A1E2E", bounce="#FF7388")
 RAMPS["fire"] = dict(highlight="#FFFCE0", core="#FFE03D", falloff="#FF832B", deep="#FF4545", bounce="#FF6BA6")

@@ -4,7 +4,10 @@ Everything is built in world coordinates (128x128) so every gradient is userSpac
 315 deg key light never rotates with a posed hand/figure.  Overlapping shapes that must be unioned
 for clipping are expressed through <mask> (resvg XORs overlapping children of one <clipPath>).
 """
-import math, os, re
+import math, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import tokens as _tok  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_BASE = os.path.join(ROOT, "src", "regular", "02-people-body")
@@ -45,7 +48,7 @@ def mix(a, b, t):
 
 # ------------------------------------------------------------------ tokens (spec 4.1 / 4.5)
 SKIN = {
-    "":   dict(hl="#FFF587", core="#FFE03D", mid="#FFB326", fall="#FF832B", rim="#F7645C", edge="#F25782", bounce="#FF6BA6"),
+    "":   dict(zip(("hl", "core", "mid", "fall", "rim", "edge"), (c for _, c in _tok.FACE["base"])), bounce=_tok.FACE["bounce"][0][1]),
     "fb": dict(hl="#FFF1E6", core="#FFD6BA", fall="#F0A38B", edge="#D97E7B", bounce="#FFA3BA"),
     "fc": dict(hl="#FFE3C7", core="#EDB58E", fall="#CC8264", edge="#B0615B", bounce="#EB8F9B"),
     "fd": dict(hl="#F2C499", core="#CF8F60", fall="#A65E44", edge="#874142", bounce="#D67682"),
@@ -57,11 +60,15 @@ for _k, _s in SKIN.items():
         _s["mid"] = mix(_s["core"], _s["fall"], 0.5)
         _s["rim"] = mix(_s["fall"], _s["edge"], 0.55)
     _s["crown"] = mix(_s["hl"], "#FFFCE0", 0.55 if _k in ("", "fb", "fc") else 0.42)
-    _s["shadow"] = "#C9483B" if _k == "" else mix(_s["edge"], "#7A2E3A", 0.22)
+    _s["shadow"] = _tok.SHADOW_MOUTH if _k == "" else mix(_s["edge"], "#7A2E3A", 0.22)
     _s["shadow2"] = "#A64E29" if _k == "" else mix(_s["edge"], "#4A1A2E", 0.3)
-    _s["seam"] = "#B8442A" if _k == "" else mix(_s["edge"], _s["fall"], 0.25)
+    _s["seam"] = "#B0581C" if _k == "" else mix(_s["edge"], _s["fall"], 0.25)
     _s["lip"] = "#FFF0B0" if _k == "" else mix(_s["hl"], "#FFFCE0", 0.35)
     _s["palm"] = mix(_s["fall"], _s["edge"], 0.3)  # warm palm/crease tint
+
+# the honey ramp keeps its amber in the last quarter, which the stock 0.92 radius pushes outside a hand
+SKIN[""].update(reach=0.74, bounce_k=0.5)
+
 
 def palette(stops, bounce, shadow, shadow2, seam, lip, crown):
     """Non-skin material palette usable by render_skin (metal, bone, ...)."""
@@ -107,7 +114,7 @@ RAMP_SHADOW = {"red": "#9C1143", "orange": "#B82E42", "green": "#0D696B", "teal"
 def _tone_stops(tone):
     s = SKIN[tone]
     if tone == "":
-        return [(0, s["hl"]), (28, s["core"]), (58, s["mid"]), (82, s["fall"]), (94, s["rim"]), (100, s["edge"])]
+        return _tok.FACE["base"]
     return [(0, s["hl"]), (35, s["core"]), (58, s["mid"]), (80, s["fall"]), (92, s["rim"]), (100, s["edge"])]
 
 
@@ -393,7 +400,8 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     x0, y0, x1, y1 = bbox or shape.bbox
     w, h = x1 - x0, y1 - y0
     m = max(w, h)
-    base = doc.rad(f"skin-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.52)}" cy="{f(y0 + h * 0.46)}" r="{f(m * 0.92)}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.08)}"',
+    bounce_k *= S.get("bounce_k", 1.0)
+    base = doc.rad(f"skin-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.52)}" cy="{f(y0 + h * 0.46)}" r="{f(m * S.get("reach", 0.92))}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.08)}"',
                    skin_stops(tone))
     bcx, bcy, brx, bry = x0 + w * 0.5, y1 + h * 0.02, w * 0.66, h * 0.3
     bnc = doc.rad(f"bounce-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(bcx)} {f(bcy)}) scale({f(brx)} {f(bry)})"',

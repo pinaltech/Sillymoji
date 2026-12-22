@@ -1,8 +1,9 @@
 """Animals & Nature kit: shared eyes, noses, ears, legs and fur ramps (front faces and left-facing bodies)."""
 import math
 from objlib import *
+from objlib import _tok
 
-RAMPS["eye"] = dict(highlight="#873865", core="#582344", falloff="#36182B", deep="#26111F", bounce="#BD5B8D")
+RAMPS["eye"] = dict(zip(("deep", "falloff", "core", "highlight"), _tok.LENS), bounce=_tok.GLOW[0])
 RAMPS["fur_tan"] = dict(highlight="#FFE3B0", core="#E8B26E", falloff="#C07A3E", deep="#7A3E26", bounce="#FF9E7A")
 RAMPS["fur_gray"] = dict(highlight="#E6EAF8", core="#B8C2E0", falloff="#8B96BD", deep="#4A3B61", bounce="#9CA8FF")
 RAMPS["fur_dark"] = dict(highlight="#8C7AA8", core="#5C4A7A", falloff="#3A2A55", deep="#1E1129", bounce="#7A4E94")

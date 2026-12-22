@@ -217,7 +217,7 @@ def _(g):
     # Unified tail + torso + neck + lower jaw + upper head silhouette (with filled burgundy mouth cavity!)
     # Draw dark burgundy mouth throat & pink tongue FIRST behind jaws so ZERO transparent gap cuts through!
     P(g, "M 19 36 L 54 36 L 54 58 L 19 54 Q 15 45 19 36 Z", "plum", sh=False, bbox=(14, 34, 54, 58), gloss=False)
-    P(g, ell(32, 50, 12, 4.5), "rose", sh=False, bbox=(20, 45, 44, 55), gloss=False)
+    P(g, ell(32, 50, 12, 4.5), "tongue", sh=False, bbox=(20, 45, 44, 55), gloss=False)
     # the teeth go in before the jaws: each root is inside the gum line, so none floats
     for k, ln in enumerate((7, 6.4, 7.4, 6.2, 6.8, 5.6)):
         x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.05 + k * 0.145)

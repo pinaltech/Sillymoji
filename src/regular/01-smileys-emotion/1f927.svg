@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f927 desc-1f927">
   <title id="title-1f927">Sneezing Face (U+1F927)</title>
-  <desc id="desc-1f927">Sillymoji sneezing face on a lineless circular sunset-shaded sphere with squeezed chevron eyes, a soft white tissue pinched over the nose and mouth with folds fanning down to a loose wavy hem, and three blue sneeze droplets spraying out.</desc>
+  <desc id="desc-1f927">Sillymoji sneezing face on a lineless circular honey-gold sphere with squeezed chevron eyes, a soft white tissue pinched over the nose and mouth with folds fanning down to a loose wavy hem, and three blue sneeze droplets spraying out.</desc>
 
   <defs>
-    <radialGradient id="s1f927-face-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24">
-      <stop offset="0%" stop-color="#FFF587" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="58%" stop-color="#FFB326" />
-      <stop offset="82%" stop-color="#FF832B" />
-      <stop offset="94%" stop-color="#F7645C" />
-      <stop offset="100%" stop-color="#F25782" />
+    <radialGradient id="s1f927-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
+      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="26%" stop-color="#FFE75E" />
+      <stop offset="54%" stop-color="#FFD53A" />
+      <stop offset="76%" stop-color="#FFBC30" />
+      <stop offset="91%" stop-color="#FF9F2E" />
+      <stop offset="100%" stop-color="#FA8536" />
     </radialGradient>
 
-    <radialGradient id="s1f927-face-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
-      <stop offset="0%" stop-color="#FF6BA6" stop-opacity="0.72" />
-      <stop offset="46%" stop-color="#FF668E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FF7D54" stop-opacity="0" />
+    <radialGradient id="s1f927-face-bounce" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="s1f927-face-crown" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="34">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    <radialGradient id="s1f927-face-crown" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
+      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f927-clip-face">
@@ -88,24 +88,24 @@
   <g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#s1f927-face-base)" />
     <g clip-path="url(#s1f927-clip-face)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f927-face-bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#s1f927-face-crown)" />
+      <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f927-face-bounce)" />
+      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f927-face-crown)" />
     </g>
   </g>
 
   <g id="layer-eyes">
     <g id="eye-left">
-    <path d="M 33 34.7 L 50 45.7 L 33 56.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-shadow)" />
+    <path d="M 33 34.7 L 50 45.7 L 33 56.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-shadow)" />
     <g mask="url(#s1f927-mask-ink-1)"><path d="M 33 33 L 50 44 L 33 55" fill="none" stroke="#3B1A2E" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 31.6 32.1 L 48.6 43.1 L 31.6 54.1" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-ridge)" /></g>
     </g>
     <g id="eye-right">
-    <path d="M 95 34.7 L 78 45.7 L 95 56.7" fill="none" stroke="#CC5229" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-shadow)" />
+    <path d="M 95 34.7 L 78 45.7 L 95 56.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-shadow)" />
     <g mask="url(#s1f927-mask-ink-2)"><path d="M 95 33 L 78 44 L 95 55" fill="none" stroke="#3B1A2E" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 93.6 32.1 L 76.6 43.1 L 93.6 54.1" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f927-blur-ridge)" /></g>
     </g>
   </g>
 
   <g id="layer-tissue">
-    <path d="M 46 70 Q 55 75 63 72.5 Q 72 75 80 70 Q 83.5 68.5 84.5 72 Q 87 84 95 95 Q 97.5 99 93 99.8 Q 86 100.5 81.5 105.5 Q 78.5 108.5 75 105.8 Q 69.5 101.5 65.5 107.5 Q 63 111 59.8 107.8 Q 54.5 102 48.5 106 Q 45 108.2 42.5 104.5 Q 38.5 99.8 32.5 99.8 Q 28 99 30.5 95 Q 38.5 84 41.5 72 Q 42.5 68.5 46 70 Z" transform="translate(1 2.4)" fill="#C9483B" fill-opacity="0.34" filter="url(#s1f927-blur-shadow)" />
+    <path d="M 46 70 Q 55 75 63 72.5 Q 72 75 80 70 Q 83.5 68.5 84.5 72 Q 87 84 95 95 Q 97.5 99 93 99.8 Q 86 100.5 81.5 105.5 Q 78.5 108.5 75 105.8 Q 69.5 101.5 65.5 107.5 Q 63 111 59.8 107.8 Q 54.5 102 48.5 106 Q 45 108.2 42.5 104.5 Q 38.5 99.8 32.5 99.8 Q 28 99 30.5 95 Q 38.5 84 41.5 72 Q 42.5 68.5 46 70 Z" transform="translate(1 2.4)" fill="#C2661F" fill-opacity="0.34" filter="url(#s1f927-blur-shadow)" />
     <path d="M 46 70 Q 55 75 63 72.5 Q 72 75 80 70 Q 83.5 68.5 84.5 72 Q 87 84 95 95 Q 97.5 99 93 99.8 Q 86 100.5 81.5 105.5 Q 78.5 108.5 75 105.8 Q 69.5 101.5 65.5 107.5 Q 63 111 59.8 107.8 Q 54.5 102 48.5 106 Q 45 108.2 42.5 104.5 Q 38.5 99.8 32.5 99.8 Q 28 99 30.5 95 Q 38.5 84 41.5 72 Q 42.5 68.5 46 70 Z" fill="url(#s1f927-tissue-body)" />
     <g clip-path="url(#s1f927-clip-tissue)"><path d="M 46 70 Q 55 75 63 72.5 Q 72 75 80 70 Q 83.5 68.5 84.5 72 Q 87 84 95 95 Q 97.5 99 93 99.8 Q 86 100.5 81.5 105.5 Q 78.5 108.5 75 105.8 Q 69.5 101.5 65.5 107.5 Q 63 111 59.8 107.8 Q 54.5 102 48.5 106 Q 45 108.2 42.5 104.5 Q 38.5 99.8 32.5 99.8 Q 28 99 30.5 95 Q 38.5 84 41.5 72 Q 42.5 68.5 46 70 Z" fill="none" stroke="#C5CCE6" stroke-opacity="0.9" stroke-width="3" filter="url(#s1f927-blur-fine)" /><path d="M 53 76 Q 49 90 41 103" fill="none" stroke="#7E88B5" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" filter="url(#s1f927-blur-soft)" /><path d="M 53 76 Q 49 90 41 103" transform="translate(2.6 0)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" filter="url(#s1f927-blur-fine)" /><path d="M 60 76 Q 58 92 54 106" fill="none" stroke="#7E88B5" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" filter="url(#s1f927-blur-soft)" /><path d="M 60 76 Q 58 92 54 106" transform="translate(2.6 0)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" filter="url(#s1f927-blur-fine)" /><path d="M 67.5 76 Q 69 92 70.5 105" fill="none" stroke="#7E88B5" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" filter="url(#s1f927-blur-soft)" /><path d="M 67.5 76 Q 69 92 70.5 105" transform="translate(2.6 0)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" filter="url(#s1f927-blur-fine)" /><path d="M 74.5 75 Q 79 90 87 102" fill="none" stroke="#7E88B5" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" filter="url(#s1f927-blur-soft)" /><path d="M 74.5 75 Q 79 90 87 102" transform="translate(2.6 0)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" filter="url(#s1f927-blur-fine)" /></g>
   </g>
