@@ -553,7 +553,7 @@ def stub(x, y0, depth, r=FW, tilt=0.0):
 
 
 def seam_between(a, b, t0=0.35, t1=1.0, stop=None, gap=2.5):
-    """Finger-separation groove (spec 15.5 D.15, v1.3.8) between two touching, roughly parallel digits a and b (chains):
+    """Finger-separation groove (spec 15.5 D.15) between two touching, roughly parallel digits a and b (chains):
     it runs down the valley between them from just below the knuckle dip (t0 of a radius past the top centres) to the
     lower centres (t1), and stops at y=stop (above a folded thumb).  Returns None when the digits do not touch."""
     (ax0, ay0, ar0), (ax1, ay1, ar1) = a.pts[0], a.pts[-1]
@@ -838,7 +838,7 @@ def point_hand(up="index", view="palm", wrist=False):
             humps[k].over_ok = True   # drawn knuckle-first: its round start is the knuckle itself, not a root
             parts.insert(0, humps[k])
         # short grooves from the valleys between the knuckles down the back of the hand: the folded fingers read as four
-        # fingers, not as a bumpy mitten (v1.3.8)
+        # fingers, not as a bumpy mitten
         order = [humps.get(k) or chain([(X[k], tops[k] + 2.5, 9.2), (X[k], tops[k] + 12, 9.2)]) for k in ("index", "middle", "ring", "pinky")]
         seams += stub_seams(order, t0=0.1, t1=1.9)
         # thumb tucked BEHIND the side of the hand (ext, drawn under the back of the hand): only its outer curve shows past
@@ -909,7 +909,7 @@ def pose_thumb_sign_right():
 
 
 def pose_thumb_sign_left():
-    """Leftwards thumb sign (1faf9, v1.3.8): an upright fist seen from the palm side (wrist at the bottom), the four
+    """Leftwards thumb sign (1faf9): an upright fist seen from the palm side (wrist at the bottom), the four
     curled fingers side by side along the top with grooves between them, and the thumb held straight out to the left
     from the thenar side of the palm, its root hidden under the palm (ext).  Not the thumbs-up fist turned on its side
     (that put the thumb pad across the top like a lid)."""

@@ -140,7 +140,7 @@ def build_hand_or_body(stem, name):
     base = toks[0]
     if base == "1faf1" and "1faf2" in toks:
         base = "1f91d"  # two-tone handshake sequence
-    title = f"{pretty(name)} ({cp_label(stem)}) — Sillymoji v1.0"
+    title = f"{pretty(name)} ({cp_label(stem)}) — Sillymoji v0.1.0"
     if base in HAND_POSES:
         fn, what = HAND_POSES[base]
         pose = fn()

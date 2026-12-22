@@ -493,7 +493,7 @@ def _(g):
     g.xf = R(-30, 64, 68)
     P(g, rr(59, 60, 10, 62, 5), "wood", sh=True)
     P(g, rpoly([(52, 66), (76, 66), (70, 54), (58, 54)], 3), "steel", sh=False)
-    # shield head (v1.3.12): wide scoop at the top narrowing to the throat on the shaft, strung with a diamond mesh;
+    # shield head: wide scoop at the top narrowing to the throat on the shaft, strung with a diamond mesh;
     # the old oval with lines through one centre read as a spoked wheel
     head = "M 64 62 C 52 56 42 42 42 24 C 42 10 52 4 64 4 C 76 4 86 10 86 24 C 86 42 76 56 64 62 Z"
     P(g, head, "pearl", sh=False, flat=True, op=0.35)

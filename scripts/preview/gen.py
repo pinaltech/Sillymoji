@@ -32,7 +32,7 @@ def outdir(stem):
 
 def eyes_right():
     name = reg.WORK[EYES]["name"]
-    title = f"{name.title()} ({reg.cp_label(EYES)}) — Sillymoji v1.0"
+    title = f"{name.title()} ({reg.cp_label(EYES)}) — Sillymoji v0.1.0"
     d = Doc(
         EYES,
         title,

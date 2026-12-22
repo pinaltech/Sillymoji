@@ -136,7 +136,7 @@ def glow(g, cx, cy, r, color, op=0.5):
     g.layer(f"glow{g.k}", f'<g clip-path="url(#{guard})"><rect x="0" y="0" width="128" height="128" fill="url(#{gid})" /></g>')
 
 
-# v1.3.13: stems whose dark body vanishes on #1E1F22 get dark_rim() on their whole surface silhouette (the union of
+# stems whose dark body vanishes on #1E1F22 get dark_rim() on their whole surface silhouette (the union of
 # every sh=True part) in finish(); value = rim opacity.  Chosen by the edge-contrast audit (>= 25% of the outer edge
 # below 1.9:1 against #1E1F22) and confirmed on the svg-loop plates.  Objects with only one dark part (2712, 1f576,
 # 1f45e, 1f9e4 ...) call dark_rim() on that part instead, so the rim never tints the light parts.
@@ -168,7 +168,7 @@ def finish(g, shadow_op=0.2):
 
 
 def dark_rim(g, d, op=0.55, k=(3.0, 3.4), color="#B3BCFF"):
-    """Lower-right inner rim for near-black objects (v1.3.12, the 15.2 separation rule applied to objects): the band of
+    """Lower-right inner rim for near-black objects (the 15.2 separation rule applied to objects): the band of
     the silhouette NOT covered by a copy of itself shifted up-left (k), feathered and filled periwinkle.  It lies inside
     the object, so there is no halo on white UI, and it sits on the edge facing away from the 315 deg key light."""
     shape = sh_of(d, 0) if not isinstance(d, Shape) else d

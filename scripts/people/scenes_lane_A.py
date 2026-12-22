@@ -282,7 +282,7 @@ def feeding(doc, T, gender, bottle):
             a.add("front", abar(px - 3.0, py + 2.6, px + 4.0, py - 3.3, 3.2, hb))
             a.add("front", tube_abs(doc, px + 4.0, py - 3.3, px - 3.0, py + 2.6, 3.2, ("skin", skin)))
     # breast-feeding: no shirt "drape" over the baby's face (it read as an arm across the face); the baby is held
-    # high against the chest instead (cx/cy below) and the cradling arm runs under the blanket (v1.3.7)
+    # high against the chest instead (cx/cy below) and the cradling arm runs under the blanket
     return a
 
 

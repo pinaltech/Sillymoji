@@ -686,7 +686,7 @@ def cloud_puffs(doc, puffs, shadow_clip=None):
                           f'<g fill="#C5CCE6">{hem}</g>', f'<g fill="{gid}">{body}</g>'])
 
 
-# ---------------------------------------------------------------- v1.2 anatomical smiley hands (§14.2, §15.3)
+# ---------------------------------------------------------------- anatomical smiley hands (§14.2, §15.3)
 def _mix_hex(a, b, t):
     t = max(0.0, min(1.0, t))
     ra, ga, ba = int(a[1:3], 16), int(a[3:5], 16), int(a[5:7], 16)
@@ -757,7 +757,7 @@ def blob_part(pts, warm=0.35, cast=True, sdir=(0.8, 1.8), sop=0.26, sheen=None, 
 
 
 def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=0.30, shared=True):
-    """Render a v1.2 §14.2/§15.3 anatomical hand on a yellow smiley.
+    """Render a §14.2/§15.3 anatomical hand on a yellow smiley.
     - Warm tangerine-red edge shading for crisp separation against the yellow sphere.
     - Progressive per-digit warmth so stacked/staggered fingers read as distinct 3D cylinders.
     - Soft chromatic contact shadows clipped strictly to underlying hand parts (zero straight seam lines).
@@ -769,7 +769,7 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
     ramp_warm = [(0, "#FFE266"), (26, "#FFBC2A"), (56, "#F87E24"), (82, "#E44A3B"), (100, "#CF3552")]
 
     out = []
-    # v1.3.4: one gradient box for the whole hand (shared=True). Per-part boxes put a lit top on the palm right next to the
+    # one gradient box for the whole hand (shared=True). Per-part boxes put a lit top on the palm right next to the
     # shaded roots of the fingers, so wherever one part covers another the colour jumped and the palm read as a paddle laid
     # over the fingers.  With a shared box only the small per-digit "warm" shift separates digits.
     ubox = None

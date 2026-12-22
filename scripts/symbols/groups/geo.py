@@ -11,7 +11,7 @@ for _stem, _c in (("1f534", "red"), ("1f7e0", "orange"), ("1f7e1", "yellow"), ("
     def _mk(c):
         def fn(g):
             r = 55 if c in ("white", "black") else 56
-            sphere(g, COL[c], r=r, hem=("#7E8BC4" if c == "white" else ("#9C8CC4" if c == "black" else False)))   # v1.3.14
+            sphere(g, COL[c], r=r, hem=("#7E8BC4" if c == "white" else ("#9C8CC4" if c == "black" else False)))
             edge_band(g, c, Shape().disc(64, 64, r))
         return fn
     sym(_stem, f"glossy satin {_c} sphere filling the full circle keyline with a soft bottom bounce and upper-left bloom")(_mk(_c))
@@ -19,7 +19,7 @@ for _stem, _c in (("1f534", "red"), ("1f7e0", "orange"), ("1f7e1", "yellow"), ("
 
 def sq(g, c, size):
     x = 64 - size / 2
-    # v1.3.14: black squares take the black sphere's lilac hem (they vanished on #1E1F22) and white squares a deeper
+    # black squares take the black sphere's lilac hem (they vanished on #1E1F22) and white squares a deeper
     # periwinkle hem (the default #A7B2DB at 38% vanished on #FFFFFF at 16-24px); one hem per colour across the family
     tile(g, COL[c], x=x, y=x, w=size, h=size, rx=round(size * 0.225, 1),
          hem={"white": "#7E8BC4", "black": "#9C8CC4"}.get(c, False))
@@ -28,7 +28,7 @@ def sq(g, c, size):
 
 def edge_band(g, c, shape):
     """Black and white shapes merge with one UI theme each; a lower-right inner band (dark_rim construction, spec 21.1)
-    separates them: periwinkle on black (for #1E1F22), deeper periwinkle on white (for #FFFFFF).  v1.3.14."""
+    separates them: periwinkle on black (for #1E1F22), deeper periwinkle on white (for #FFFFFF)."""
     if c == "black":
         dark_rim(g, shape)
     elif c == "white":

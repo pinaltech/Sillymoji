@@ -368,7 +368,7 @@ def _norm(v):
 
 
 def tubular(p):
-    """Spec 15.5 D.14 (v1.3.10): every limb and digit chain gets tubular shading, whatever its legacy sheen flag says.
+    """Spec 15.5 D.14: every limb and digit chain gets tubular shading, whatever its legacy sheen flag says.
     Exempt: melted roots (drawn only to dissolve into the body they grow from) and parts marked tube=False / built with
     as_body() (torsos, pelvises, shoes, necks, hair and manes), which are not tubes."""
     if p.kind != "chain" or len(p.pts) < 2:
@@ -408,7 +408,7 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     soft = doc.filt(1.3)
     msk = doc.mask(f"union-{tag}", shape.all_els("#FFFFFF"))
     o = []
-    if shadow:  # shadow_mask (v1.2, spec 12.8): the shadow may only land on layers already drawn beneath this one
+    if shadow:  # shadow_mask (spec 12.8): the shadow may only land on layers already drawn beneath this one
         ss = shadow_shape or shape
         sw = (f'<g filter="{sh1}" opacity="{f(0.38 * shadow_k)}" transform="translate(1.4 2.4)">{ss.all_els(S["shadow"])}</g>'
               f'<g filter="{sh2}" opacity="{f(0.3 * shadow_k)}" transform="translate(0.7 1.2)">{ss.all_els(S["shadow2"])}</g>')
@@ -423,7 +423,7 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     ov.append(f'<rect x="{f(ccx - crx * 1.3)}" y="{f(ccy - crx * 1.3)}" width="{f(crx * 2.6)}" height="{f(crx * 2.6)}" fill="{crown}" />')
     # Tubular sheen/shade strokes belong to ONE digit and may only show where that digit is visible.  A digit drawn
     # before the palm (ext) or under a later digit is covered by them; without this clip its highlight would paint
-    # straight through the palm and the digit would read as lying on top of the hand (v1.3.4).
+    # straight through the palm and the digit would read as lying on top of the hand.
     lights, shades = [], []
     groups_ls = []
     for idx, (kind, data, p) in enumerate(shape.items):
@@ -439,7 +439,7 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         else:
             vis = None
         groups_ls.append((vis, lights, shades))
-        # Tubular shading (spec 15.5 D.14, v1.3.10): ONE continuous highlight and ONE continuous shade stroke per chain,
+        # Tubular shading (spec 15.5 D.14): ONE continuous highlight and ONE continuous shade stroke per chain,
         # offset along the chain's local normal toward / away from the 315 deg light.  A single path never stacks at the
         # joints of a subdivided (curved) chain, so every limb and digit gets the same tube shading.
         cs = [c for c, r in data]

@@ -15,6 +15,15 @@ sys.path.insert(0, str(HERE))
 from glyphs import CACHE, STRIKES, cached, font_config, init_worker, run_task
 
 KEEP_DAYS = 14
+RELEASE = json.loads((HERE.parents[1] / "package.json").read_text())["version"]
+
+
+def font_version():
+    """OpenType only has major.minor with three decimals, so 0.1.0 becomes 0.100 and 0.1.2 becomes 0.102."""
+    major, minor, patch = map(int, RELEASE.split("."))
+    if minor > 9 or patch > 99:
+        raise SystemExit(f"package.json version {RELEASE} does not fit the font revision (minor <= 9, patch <= 99)")
+    return {"version_major": major, "version_minor": minor * 100 + patch}
 
 
 def digest(*parts):
@@ -91,7 +100,7 @@ def assemble(job, keys):
     with tempfile.TemporaryDirectory() as tmp:
         fea = Path(tmp, "features.fea")
         fea.write_text(features.generate_fea(sorted({g.codepoints for g in inputs if len(g.codepoints) > 1})))
-        _, font = write_font._generate_color_font(font_config(fmt, output_file=out.name, fea_file=str(fea)), inputs)
+        _, font = write_font._generate_color_font(font_config(fmt, output_file=out.name, fea_file=str(fea), **font_version()), inputs)
         built = Path(tmp, "font.ttf")
         font.save(built)
         if job.get("uvs"):
@@ -118,7 +127,7 @@ def main():
         # uvs.py binds by the stems present in its directories
         uvs = sorted(p.name for d in job.get("uvs", []) for p in Path(d).rglob("*.svg"))
         stamp = CACHE / "fonts" / Path(job["out"]).name
-        key = digest(FONT_TOOLS, job["format"], job.get("pack", False), json.dumps(keys), json.dumps(uvs), os.environ.get("SOURCE_DATE_EPOCH", ""))
+        key = digest(FONT_TOOLS, RELEASE, job["format"], job.get("pack", False), json.dumps(keys), json.dumps(uvs), os.environ.get("SOURCE_DATE_EPOCH", ""))
         out = Path(job["out"])
         if out.exists() and stamp.exists() and stamp.read_text() == f"{key} {digest(out.read_bytes())}":
             print(f"font: {out} (unchanged)")

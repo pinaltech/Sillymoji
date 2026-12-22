@@ -74,7 +74,7 @@ function checkBleed(svg: string): string | null {
 function lintSvg(file: string, raw: string): LintIssue[] {
   const issues: LintIssue[] = [];
   const codepoint = basename(file, ".svg");
-  // v1.2 (Spec 11.3): every stem, ZWJ and subdivision sequences included, namespaces its ids with the ENTIRE stem
+  // Spec 11.3: every stem, ZWJ and subdivision sequences included, namespaces its ids with the ENTIRE stem
   const expectedPrefix = `s${codepoint}-`;
 
   if (!raw.includes('viewBox="0 0 128 128"')) {
@@ -207,7 +207,7 @@ function lintSvg(file: string, raw: string): LintIssue[] {
     issues.push({ file, rule: "lid-with-brows", detail: "lidded eye draws a lid stroke under brows (spec 5.2); use lid=False" });
   }
 
-  // named / functional black slips past the hex scan above (v1.3.5)
+  // named / functional black slips past the hex scan above
   for (const match of raw.matchAll(/\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*[=:]\s*"?\s*(black|rgba?\(\s*0\s*,\s*0\s*,\s*0\b[^)]*\))/gi)) {
     issues.push({ file, rule: "no-pure-black", detail: `forbidden pure black ${match[1]}=${match[2]}` });
   }

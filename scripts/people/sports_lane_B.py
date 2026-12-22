@@ -13,7 +13,7 @@ def water_prop(y, tag="water", x0=6, x1=122, depth=122, op=0.9):
     def fn(doc, pl):
         top = wave(y, 2.8, 0.0, x0 + 5, x1 - 5)
         # lens-shaped body: the ends sweep down and inward and the underside is a shallow convex arc, so the water
-        # reads as a patch of open sea, never a straight-sided tank (v1.3.7)
+        # reads as a patch of open sea, never a straight-sided tank
         h = depth - y
         W_ = x1 - x0
         bot = [(x0 + W_ * t, depth - 2.0 - h * 0.55 * (2 * t - 1) ** 4 + 1.2 * math.sin(t * 9 + 0.8)) for t in
@@ -678,7 +678,7 @@ ASSIST = {"1f9af": ("cane", None), "1f9bc": ("wheel", True), "1f9bd": ("wheel", 
 
 def _title(name, stem):
     from gen_lane_B import pretty, cp_label
-    return f"{pretty(name)} ({cp_label(stem)}) — Sillymoji v1.0"
+    return f"{pretty(name)} ({cp_label(stem)}) — Sillymoji v0.1.0"
 
 
 def build_person(stem, name, sub):

@@ -1,4 +1,4 @@
-"""Generates the anchor glyphs: the hand-tuned originals that lib_lane_A/B were derived from (spec v1.0 anchors).
+"""Generates the anchor glyphs: the hand-tuned originals that lib_lane_A/B were derived from (spec anchors).
 
 usage: python3 scripts/smileys/gen_anchors.py [STEM...]
 
@@ -353,7 +353,7 @@ def g_1f97a():
     brow_r = brow_l.moved("brow-r", flip)
     pout = Ink("mouth", [(55, 100.2), (64, 90.8), (73, 100.2)], 3.6, [(54.6, 97.9), (64, 88.6), (73.4, 97.9)], 2.9, 7.4, "#C9483B")
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 68.5, 15, 16.5), brow_l.clip(), brow_r.clip(), pout.clip()), blurs(SHADOW, RIDGE), join(*face_grads()), *big_eye_grads()]
-    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v1.0 Anchor", "Lineless circular yellow pleading face emoji with silky multi-hue sunset shading from pale lemon crown through golden yellow and tangerine sides to a luminous rosy-pink bottom bounce, oversized glossy dark plum eyes seated on soft translucent cream-pink lower rims with berry-magenta lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
+    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor", "Lineless circular yellow pleading face emoji with silky multi-hue sunset shading from pale lemon crown through golden yellow and tangerine sides to a luminous rosy-pink bottom bounce, oversized glossy dark plum eyes seated on soft translucent cream-pink lower rims with berry-magenta lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
                defs, [sphere(), *big_eyes(68.5, 7.5, 2.6), ink_pair("layer-eyebrows", "brow", brow_l, brow_r), ink_mouth(pout)])
 
 

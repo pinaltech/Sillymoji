@@ -152,4 +152,4 @@ bun run inspect <touched.svg>  # visual check on light/dark at 128/48/24/16px
 
 ## Commits & Changelog
 
-Conventional Commits in plain voice: `fix(hands): keep folded thumb inside palm contour on 1f44a`. User-facing changes go under `## [Unreleased]` in `CHANGELOG.md`: **bold one-line summary**, then what changed.
+Conventional Commits in plain voice: `fix(hands): keep folded thumb inside palm contour on 1f44a`. Until v0.1.0 ships, `CHANGELOG.md` describes what the first release contains (under `## [0.1.0]`), not changes between commits. After that, user-facing changes go under `## [Unreleased]`: **bold one-line summary**, then what changed.

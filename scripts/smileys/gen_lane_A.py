@@ -463,7 +463,7 @@ def tongue_pill(d, mouth_d, cx, top, w, h, lip, rot=0.0):
 
 
 def tongue_out(d, sx, sy, ty, cx=64.0, w=21.0, h=27.0, rot=0.0, depth=0.45, teeth=True):
-    """Open grin with the tongue sticking out (spec 5.4 / v1.3.3): one rounded pill that starts INSIDE the cavity (its
+    """Open grin with the tongue sticking out (spec 5.4): one rounded pill that starts INSIDE the cavity (its
     hidden part is shaded dark so it emerges from the throat) and runs out over the lower lip, hanging below the mouth.
     Never a flat tab pasted under a closed smile line.  Returns (mouth_xml, tongue_xml)."""
     mouth_d = map_path(MOUTH_D, affine(sx, sy, 0, ty, 64, 71.9))
@@ -610,7 +610,7 @@ def face_point_fist(d, pl, index_len=30):
 
 
 def hand_over_mouth(d, cx=66, cy=93):
-    """v1.2 §14.2/§15.3 cupped hand over mouth: unified palm+thumb + 4 staggered curved fingers."""
+    """§14.2/§15.3 cupped hand over mouth: unified palm+thumb + 4 staggered curved fingers."""
     pl = Place(cx, cy, -9)
     palm_pts = [pl(x, y) for x, y in [(-2, -10), (7, -14), (16, -11), (21, -2), (21, 8), (15, 16), (6, 17), (-2, 14)]]
     parts = [
@@ -1020,7 +1020,7 @@ def head_motion(d, mode, face_fn):
         arcs = [((y, x), (c, 64), (y, 128 - x)) for x, y, c in marks]
     else:
         arcs = [((x, y), (64, c), (128 - x, y)) for x, y, c in marks]
-    # motion marks sit on the UI background, not on the face: mid-value rose so they read on light AND dark (spec 14.2, v1.3.9)
+    # motion marks sit on the UI background, not on the face: mid-value rose so they read on light AND dark (spec 14.2)
     return layer("layer-motion-arcs", *[d.ink(a, c, b, r=2.4, kind="brow", shadow=False, fill="#F25782", ridge_col="#FFC2D3") for a, c, b in arcs])
 
 

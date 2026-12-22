@@ -548,7 +548,7 @@ class Actor:
         def tint(xml, col):
             return re.sub(r'fill="url\(#[^)]*\)"', f'fill="{col}" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"', xml, count=1)
         out = []
-        # v1.3.10: no warm rim round the shirt.  The shirt is the same in every tone, so a torso rim only gave the dark-tone
+        # no warm rim round the shirt.  The shirt is the same in every tone, so a torso rim only gave the dark-tone
         # busts an orange outline (and a 6px bigger silhouette) their lighter siblings lack; the rim is for dark skin/hair.
         for key, n, col in (("back", None, "#A9B4FF"), ("head", 1, "#A9B4FF"), ("hair", None, "#A9B4FF"), ("hat", None, "#A9B4FF")):
             for x in (self.parts[key] if n is None else self.parts[key][:n]):

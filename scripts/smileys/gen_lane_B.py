@@ -1553,23 +1553,6 @@ def e_2763():
     return d
 
 
-def flame_path(cx, top, bot, w, lean=0):
-    h = bot - top
-    return (f"M {f(cx + lean)} {f(top)} C {f(cx + w * 0.1 + lean)} {f(top + h * 0.2)} {f(cx + w * 0.55)} {f(top + h * 0.3)} {f(cx + w * 0.5)} {f(top + h * 0.62)} "
-            f"C {f(cx + w * 0.48)} {f(bot - h * 0.1)} {f(cx + w * 0.2)} {f(bot)} {f(cx)} {f(bot)} "
-            f"C {f(cx - w * 0.2)} {f(bot)} {f(cx - w * 0.48)} {f(bot - h * 0.1)} {f(cx - w * 0.5)} {f(top + h * 0.62)} "
-            f"C {f(cx - w * 0.52)} {f(top + h * 0.4)} {f(cx - w * 0.3)} {f(top + h * 0.34)} {f(cx - w * 0.22)} {f(top + h * 0.2)} "
-            f"C {f(cx - w * 0.1)} {f(top + h * 0.3)} {f(cx - w * 0.06)} {f(top + h * 0.3)} {f(cx - w * 0.02)} {f(top + h * 0.2)} C {f(cx + lean * 0.5)} {f(top + h * 0.1)} {f(cx + lean)} {f(top + h * 0.05)} {f(cx + lean)} {f(top)} Z")
-
-
-FIRE = dict(
-    base=[(0, "#FFFCE0"), (30, "#FFE03D"), (62, "#FF832B"), (88, "#FF4545"), (100, "#F0345A")],
-    bounce=[(0, "#FF6BA6", 0.5), (50, "#FF6BA6", 0.2), (100, "#FF6BA6", 0)],
-    crown=[(0, "#FFFFFF", 0.0), (100, "#FFFFFF", 0)],
-    bry=22,
-)
-
-
 def fire_gradient(d, name, cx, cy, r):
     d.d(name, f'''<radialGradient id="@{name}" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fx="{f(cx)}" fy="{f(cy + r * 0.25)}">
       <stop offset="0%" stop-color="#FFFCE0" />
@@ -1582,18 +1565,39 @@ def fire_gradient(d, name, cx, cy, r):
 
 @emoji("2764-200d-1f525", "heart")
 def e_heart_fire():
-    d = new("2764-200d-1f525", "heart on fire: a plump lineless red heart crowned by three self-lit flame tongues rising behind its lobes and a glowing yellow-orange flame burning across its face.")
+    d = new("2764-200d-1f525", "heart on fire: a plump lineless red heart sitting in a blaze of swaying flame tongues, orange-red outside and glowing yellow inside, with the yellow flames licking up over the front of the heart.")
     blur_filters(d)
-    g1 = fire_gradient(d, "fire-back", 64, 54, 56)
-    tongues = [flame_path(34, 12, 52, 30, -4), flame_path(64, 8, 50, 32, 0), flame_path(95, 14, 54, 28, 5)]
-    d.add(G("layer-flames-back", *[f'<path d="{t}" fill="{g1}" />' for t in tongues]))
-    _, xml = heart(d, "heart", "red", Place(0.86, 0, 9))
-    d.add(G("layer-heart", xml))
-    g2 = fire_gradient(d, "fire-front", 64, 98, 44)
-    big = flame_path(64, 54, 108, 46, 2)
-    small = flame_path(64, 72, 106, 24, 1)
-    d.add(G("layer-flame-front", f'<path d="{big}" fill="{g2}" />',
-            f'<path d="{small}" fill="#FFFCE0" fill-opacity="0.85" />'))
+
+    def blaze(*curves):
+        def t(pt):
+            x, y = map(float, pt.split())
+            return f"{f(64 + (x - 64) * 0.92)} {f(118 + (y - 121) * 0.92)}"
+        return f"M {t(curves[-1][-1])} " + " ".join("C " + " ".join(map(t, c)) for c in curves) + " Z"
+
+    outer_d = blaze(("46 121", "13 98", "12 72"), ("12 58", "23 50", "21 32"), ("29 36", "35 42", "37 50"), ("35 30", "47 20", "55 6"),
+                    ("58 22", "77 28", "80 47"), ("87 41", "91 32", "89 19"), ("103 33", "116 50", "116 72"), ("115 98", "82 121", "64 121"))
+    # its tips and valleys sit inside the outer tongues; a scaled copy pushes the right tip through the orange edge
+    inner_d = blaze(("50 115", "22 96", "20 74"), ("20 63", "28 58", "27 47"), ("33 50", "38 55", "41 62"), ("41 46", "51 38", "56 25"),
+                    ("60 38", "73 42", "78 60"), ("88 55", "94 47", "94 38"), ("102 49", "108 60", "108 74"), ("106 96", "78 115", "64 115"))
+
+    # Shares the inner fire's gradient, so it merges with the yellow beside the heart and only shows where it crosses the red.
+    # It stays on the lower third: licks along the sides hide the heart's V and look like dripping.
+    front_d = ("M 64 112 C 53 112 41 102 34 88 C 40 90 45 86 44 77 C 51 83 52 92 56 100 C 62 94 65 86 62 74 "
+               "C 72 80 72 92 75 101 C 80 96 85 89 84 80 C 87 85 90 88 94 88 C 87 102 75 112 64 112 Z")
+
+    def ramp(name, y0, y1, stops):
+        d.d(name, f'<linearGradient id="@{name}" gradientUnits="userSpaceOnUse" x1="58" y1="{y0}" x2="68" y2="{y1}">'
+            + "".join(f'<stop offset="{o}%" stop-color="{c}" />' for o, c in stops) + "</linearGradient>")
+        return f"url(#@{name})"
+
+    outer = ramp("fire-outer", 12, 118, [(0, "#FF4545"), (45, "#FF832B"), (100, "#FF4545")])
+    inner = ramp("fire-inner", 30, 114, [(0, "#FFB02E"), (40, "#FFE03D"), (100, "#FFB02E")])
+    d.add(G("layer-fire", f'<path d="{outer_d}" fill="{outer}" />', f'<path d="{inner_d}" fill="{inner}" />'))
+    pl = Place(0.74, 0, 10)
+    _, xml = heart(d, "heart", "red", pl)
+    d.d("clip-heart-lit", f'<clipPath id="@clip-heart-lit"><path d="{pl.d(HEART_D)}" /></clipPath>')
+    d.add(G("layer-heart", xml, f'<g clip-path="url(#@clip-heart-lit)"><path d="{front_d}" fill="#FF832B" stroke="#FF832B" stroke-width="3.6" stroke-linejoin="round" filter="url(#@blur-soft)" /></g>'))
+    d.add(G("layer-flame-front", f'<path d="{front_d}" fill="{inner}" />'))
     return d
 
 

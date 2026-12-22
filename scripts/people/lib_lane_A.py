@@ -353,7 +353,7 @@ def tube_cols(mat):
 
 
 def tube_abs(doc, x1, y1, x2, y2, w, mat, light=(-0.7071, -0.7071)):
-    """Tubular shading (spec 15.5 D.14, v1.3.10) for a capsule limb/digit from root (x1,y1) to tip (x2,y2), width w, in
+    """Tubular shading (spec 15.5 D.14) for a capsule limb/digit from root (x1,y1) to tip (x2,y2), width w, in
     absolute coordinates: one highlight stroke 0.4 r toward the 315 deg light (width 0.42 r, opacity .34, blur .9) and
     one shade stroke 0.62 r away (width 0.7 r, opacity .3, blur 1.3), trimmed 18% from the root and 8% from the tip and
     clipped to the capsule.  The same numbers as lane B, so busts, scenes and full-body figures shade alike."""

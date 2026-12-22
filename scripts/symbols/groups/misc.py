@@ -93,7 +93,7 @@ def _(g):
 
 @sym("2755", "free-standing pearl-white exclamation mark with a periwinkle hem")
 def _(g):
-    lit(g, "mark", bang(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # v1.3.14: deeper hem, held on #FFFFFF at 16px
+    lit(g, "mark", bang(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
 
 
 @sym("2753", "free-standing glossy red question mark with a round hook and dot")
@@ -103,7 +103,7 @@ def _(g):
 
 @sym("2754", "free-standing pearl-white question mark with a periwinkle hem")
 def _(g):
-    lit(g, "mark", quest(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # v1.3.14: deeper hem, held on #FFFFFF at 16px
+    lit(g, "mark", quest(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
 
 
 @sym("203c", "two free-standing glossy red exclamation marks side by side")
@@ -223,7 +223,7 @@ def _(g):
 def _(g):
     ck = Shape().stroke(check_d(64, 66, 2.0), 17)
     lit(g, "check", ck, "plum", shadow=None, hem="#B7A9D9")
-    dark_rim(g, ck)   # v1.3.14: the plum check vanished on #1E1F22 at 24/16px
+    dark_rim(g, ck)   # the plum check vanished on #1E1F22 at 24/16px
 
 
 @sym("274c", "free-standing glossy red cross mark")

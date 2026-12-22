@@ -120,7 +120,7 @@ def _(g):
 
 @sym("1f4f9", "video camera: a slate body with a big glass lens at the left, a flared viewfinder wedge on the right, a red recording dot and a steel grip")
 def _(g):
-    # wedge first, its narrow end tucked under the body's right side (it floated 2px clear of the body, v1.3.13)
+    # wedge first, its narrow end tucked under the body's right side (it floated 2px clear of the body)
     P(g, rpoly([(80, 54), (120, 38), (120, 92), (80, 78)], 5), "slate", sh=True, bbox=(80, 38, 120, 92))
     P(g, rr(8, 34, 80, 62, 12), "slate", gloss=True)
     P(g, circ(32, 66, 18), "steel", sh=True)

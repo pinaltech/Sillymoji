@@ -441,7 +441,7 @@ def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=Fals
 
 
 def dark_rim(g, shape, op=0.55, k=(3.0, 3.4), color="#B3BCFF", name="drim"):
-    """Lower-right inner rim for near-black symbols (v1.3.14; same construction as objlib.dark_rim, spec 21.1): the part
+    """Lower-right inner rim for near-black symbols (same construction as objlib.dark_rim, spec 21.1): the part
     of the silhouette not covered by a copy of itself shifted up-left, feathered and filled periwinkle.  It sits inside
     the shape on the edge facing away from the 315 deg key, so it separates from #1E1F22 without a halo on white."""
     mid, b = g.i(f"{name}-m"), g.blur(1.1)

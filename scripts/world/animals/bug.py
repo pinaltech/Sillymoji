@@ -472,16 +472,19 @@ def _(g):
     I(g, "M 22 46 Q 28 50 34 45", INKC, w=2.2)
 
 
-@sym("1f9a0", "microbe: a green round germ with a glossy body, two big eyes and a wavy mouth, covered in short stalks with rounded tips and with a few inner dots and two long curly flagella")
+@sym("1f9a0", "microbe: a glossy green virus particle covered in evenly spaced lime spikes with round tips, some around the edge and some pointing at the viewer")
 def _(g):
-    for i in range(16):
-        a = math.radians(i * 22.5)
-        x0, y0 = 64 + 34 * math.cos(a), 64 + 34 * math.sin(a)
-        x1, y1 = 64 + 48 * math.cos(a), 64 + 48 * math.sin(a)
-        L(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", 4, "lime", sh=False, flat=True)
-        P(g, circ(x1, y1, 4.6), "lime", sh=False, flat=True)
-    P(g, circ(64, 64, 38), "green", bbox=(26, 26, 102, 102), gloss=True, crown=0.7)
-    for x, y, r_ in ((44, 82, 5), (84, 84, 4), (50, 48, 3), (86, 50, 3.6)):
-        I(g, Shape().disc(x, y, r_), "#0D696B", op=0.45)
-    eyes(g, 58, 13, 7)
-    I(g, "M 46 80 Q 54 74 64 80 Q 74 86 82 78", INKC, w=3)
+    body = circ(64, 64, 37)
+    for i in range(12):
+        a = math.radians(i * 30 + 15)
+        ca, sa = math.cos(a), math.sin(a)
+        L(g, f"M {f(64 + 33 * ca)} {f(64 + 33 * sa)} L {f(64 + 48 * ca)} {f(64 + 48 * sa)}", 5, "lime", sh=False, flat=True)
+        P(g, circ(64 + 48 * ca, 64 + 48 * sa, 6.4), "lime", sh=False, flat=True)
+    P(g, body, "green", bbox=(27, 27, 101, 101), gloss=False, crown=0.4)
+    # spikes facing the viewer: the stalk foreshortens to nothing at the centre and leans outward toward the edge
+    for r_, n, rot, size in ((23, 6, -15, 6.2), (0, 1, 0, 7)):
+        for i in range(n):
+            a = math.radians(i * 360 / n + rot)
+            x, y = 64 + r_ * math.cos(a), 64 + r_ * math.sin(a)
+            soft(g, circ(x + 1.6, y + 2.4, size), "#0D696B", 0.55, 1.4, clip=body)
+            P(g, circ(x, y, size), "lime", sh=False, flat=True)
