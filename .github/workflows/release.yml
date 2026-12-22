@@ -16,7 +16,7 @@ jobs:
   release:
     name: Build and publish release
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
@@ -38,6 +38,12 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint src
       - run: bun run setup:fonts
+      # tag runs can read the cache that the Fonts workflow saved on main
+      - uses: actions/cache/restore@v5
+        with:
+          path: .build/cache
+          key: font-glyphs-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: font-glyphs-
       - run: bun run build:fonts
       - run: bun run qa:parity
 

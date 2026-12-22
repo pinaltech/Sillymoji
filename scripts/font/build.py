@@ -5,7 +5,7 @@ and drives nanoemoji as a library: the ninja front end starts 2-3 Python process
 uses, and shares nothing between fonts. Per-glyph results live in .build/cache keyed on SVG content + toolchain, so only edited glyphs
 are recompiled, and a font whose inputs are unchanged is skipped.
 """
-import hashlib, json, multiprocessing as mp, os, pickle, shutil, subprocess, sys, tempfile, time, zlib
+import hashlib, json, multiprocessing as mp, os, pickle, shutil, subprocess, sys, tempfile, threading, time, zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from importlib.metadata import version
 from pathlib import Path
@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE))
 from glyphs import CACHE, STRIKES, cached, font_config, init_worker, run_task
 
 KEEP_DAYS = 14
+FONT_MEMORY = 6 << 30  # the extended font peaks near 5 GiB while nanoemoji writes it
 RELEASE = json.loads((HERE.parents[1] / "package.json").read_text())["version"]
 
 
@@ -144,9 +145,8 @@ def main():
     CACHE.joinpath("fonts").mkdir(parents=True, exist_ok=True)
     print(f"{len(tasks)} glyph renditions to compile, {len({k for _, ks, _, _ in todo for v in ks.values() for k in v.values()}) - len(tasks)} cached", flush=True)
     workers = min(os.cpu_count() or 1, max(1, len(tasks)))
-    ctx = mp.get_context("fork")
-    with ProcessPoolExecutor(len(todo), mp_context=ctx) as fonts, ProcessPoolExecutor(workers, mp_context=ctx, initializer=init_worker) as glyphs:
-        fonts.submit(int).result()  # a fork pool starts its processes on first use; do it before the glyph pool adds threads
+    slots = threading.Semaphore(max(1, os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") // FONT_MEMORY))
+    with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork"), initializer=init_worker) as glyphs:
         done = {k: glyphs.submit(run_task, t) for k, t in tasks.items()}
 
         def finish(item):
@@ -154,7 +154,9 @@ def main():
             errors = [e for ks in keys.values() for k in ks.values() if k in done and (e := done[k].exception())]
             if errors:
                 raise SystemExit("\n".join(map(str, errors)))
-            fonts.submit(assemble, job, keys).result()
+            # one process per font returns its memory before the next one starts; spawn, because forking with threads running can deadlock
+            with slots, ProcessPoolExecutor(1, mp_context=mp.get_context("spawn")) as font:
+                font.submit(assemble, job, keys).result()
             out = Path(job["out"])
             stamp.write_text(f"{key} {digest(out.read_bytes())}")
             print(f"font: {out} ({out.stat().st_size / 1e6:.1f} MB, {time.time() - start:.0f}s)", flush=True)

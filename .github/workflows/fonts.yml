@@ -21,7 +21,7 @@ jobs:
   build:
     name: Build fonts and web bundle
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350 # a cold glyph cache means hours of PNG compression on two cores
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -32,13 +32,19 @@ jobs:
           cache-dependency-path: scripts/font/requirements.txt
       - run: bun install --frozen-lockfile
       - run: bun run setup:fonts
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
         with:
           path: .build/cache
-          key: font-glyphs-${{ github.run_id }}
+          key: font-glyphs-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: font-glyphs-
       - name: Build all targets
         run: bun run build:fonts
+      # also after a failure or timeout, so the next run continues from the glyphs already compiled
+      - uses: actions/cache/save@v5
+        if: always()
+        with:
+          path: .build/cache
+          key: font-glyphs-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Gate 7 COLRv1 parity
         run: bun run qa:parity
       - uses: actions/upload-artifact@v7
