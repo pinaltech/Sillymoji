@@ -360,20 +360,51 @@ def g_1f97a():
 
 
 # ---------------------------------------------------------------- cracking face
-# The face has split along a few long cracks and one shard has come loose from the upper right edge.
-CHIPPED = "M 110.25 32.0 A 56 56 0 1 1 82.0 11.0 L 79.5 25.0 L 88.0 31.0 L 93.5 41.0 Z"
-SHARD = "M 82.0 11.0 A 56 56 0 0 1 110.25 32.0 L 93.5 41.0 L 88.0 31.0 L 79.5 25.0 Z"
-SHARD_TF = "translate(4.6 -3.6) rotate(7 95 27)"
-# (centreline from the wide end to the tip, width at the wide end)
-CRACK_LINES = [
-    ([(79.5, 25), (69, 29), (73, 39), (62.5, 45), (66, 55), (61, 62), (63.5, 70)], 5.2),
-    ([(69, 29), (58, 25), (50, 30.5), (41, 28)], 3.4),
-    ([(93.5, 41), (101, 47), (107, 45), (112, 51)], 3.8),
-    ([(7.6, 66), (17, 70), (21, 79), (31.5, 80), (36, 89)], 5.0),
-    ([(21, 79), (16.5, 87), (22, 94)], 3.0),
-    ([(114.5, 88), (104, 86.5), (99, 95), (88.5, 97)], 4.8),
-    ([(99, 95), (101.5, 103.5), (96, 109)], 3.0),
+# Big slabs have broken off the rim, mostly along the diagonals, where the canvas has room outside the sphere. Each slab split
+# again and lost parts of itself, so the loose pieces could never fill the holes.
+# hole: (rim angles where the break starts and ends, inner fracture points from end to start)
+# pieces left of it: the same for each piece, then its drift and turn
+CHUNKS = [
+    ((205, 243, [(40, 27), (32, 33), (28, 43)]),
+     [((214, 240, [(37.5, 25), (30, 26), (27, 35)]), (-4.5, -5), -8)]),
+    ((-84, -6, [(105, 54), (99, 43), (87, 39), (82, 30), (73, 25)]),
+     [((-72, -40, [(100, 27), (101, 36), (91, 34), (84, 25)]), (4.6, -3.4), 7)]),
+    ((28, 62, [(86, 100), (95, 93), (100, 83)]),
+     [((28, 47, [(97, 99), (97, 92), (102, 86.5)]), (5, 5), 8)]),
+    ((98, 176, [(21, 69), (31, 80), (35, 94), (49, 103)]),
+     [((110, 143, [(27, 97), (30, 90), (37, 101), (44, 107)]), (-4.4, 3.2), -5)]),
 ]
+# (centreline from the wide end to the tip, width at the wide end); roots start inside a break so the clip trims them to its edge
+CRACK_LINES = [
+    ([(80, 25), (68.5, 31), (72, 40), (62.5, 46), (66, 56), (61, 63), (63.5, 71)], 5.2),
+    ([(68.5, 31), (58, 26), (51, 31), (45, 28)], 3.4),
+    ([(104, 49), (101.5, 60), (107.5, 66), (102, 75)], 4.2),
+    ([(26, 38), (20, 50), (25, 57), (19, 65)], 4.0),
+    ([(89.5, 101), (78, 104), (73, 112)], 4.0),
+]
+
+
+def rim(deg):
+    return 64 + 56 * math.cos(math.radians(deg)), 64 + 56 * math.sin(math.radians(deg))
+
+
+def chipped():
+    """Sphere outline with every chunk taken out of it."""
+    d = ""
+    for k, ((start, end, inner), *_) in enumerate(CHUNKS):
+        x, y = rim(start)
+        d += f"M {x:.2f} {y:.2f}" if k == 0 else f" A 56 56 0 0 1 {x:.2f} {y:.2f}"
+        d += "".join(f" L {px} {py}" for px, py in [*inner[::-1], tuple(round(v, 2) for v in rim(end))])
+    x, y = rim(CHUNKS[0][0][0])
+    return d + f" A 56 56 0 0 1 {x:.2f} {y:.2f} Z"
+
+
+def chunk(left, drift, turn):
+    start, end, inner = left
+    (x0, y0), (x1, y1) = rim(start), rim(end)
+    cx, cy = rim((start + end) / 2)
+    d = f"M {x0:.2f} {y0:.2f} A 56 56 0 0 1 {x1:.2f} {y1:.2f}" + "".join(f" L {x} {y}" for x, y in inner) + " Z"
+    return (f'<path d="{d}" transform="translate({drift[0]} {drift[1]}) rotate({turn} {cx:.1f} {cy:.1f})" />')
 
 
 def crack(pts, w):
@@ -394,17 +425,16 @@ def crack(pts, w):
 def g_1faeb():
     xs, cy, rx, ry = (43.5, 84.5), 58.5, 8.8, 11.5
     smile = Ink("mouth", [(47, 84.5), (64, 95.5), (81, 84.5)], 3.4, [(47.4, 82.4), (64, 93.2), (80.6, 82.4)], 2.8, 7.0, "#C2661F")
-    defs = [clips(("face", f'<path d="{CHIPPED}" />'), *eye_clips(xs, cy, rx, ry), smile.clip()), blurs(SHADOW, RIDGE), join(*face_grads()),
+    defs = [clips(("face", f'<path d="{chipped()}" />'), *eye_clips(xs, cy, rx, ry), smile.clip()), blurs(SHADOW, RIDGE), join(*face_grads()),
             eye_grads()]
     # flat plum ink with softened corners, like the eyes and mouth: no lit lips and no shell thickness
     gaps = "".join(f'<path d="{crack(p, w)}" />' for p, w in CRACK_LINES)
     cracks = ('''  <g id="layer-cracks" clip-path="url(#@clip-face)">
     <g fill="#3B1A2E" stroke="#3B1A2E" stroke-width="1.1" stroke-linejoin="round">''' + gaps + "</g>\n  </g>")
-    shard = f'''  <g id="layer-shard" transform="{SHARD_TF}">
-    <path d="{SHARD}" fill="url(#@face-base)" stroke="url(#@face-base)" stroke-width="1.6" stroke-linejoin="round" />
-  </g>'''
-    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular honey-gold sphere with glossy warm-plum eyes and a composed closed smile, splitting along three long tapered cracks from the top and both sides, with one shard broken loose from the upper right edge.",
-               defs, [sphere(outline=CHIPPED), cracks, shard, eyes(xs, cy, rx, ry, "7.0", 3.0, 5.3), ink_mouth(smile)])
+    shards = ('  <g id="layer-shards" fill="url(#@face-base)" stroke="url(#@face-base)" stroke-width="1.6" stroke-linejoin="round">\n'
+              + "".join(f"    {chunk(*piece)}\n" for _, pieces in CHUNKS for piece in pieces) + "  </g>")
+    return svg("1faeb", "Cracking Face (U+1FAEB)", "Sillymoji cracking face emoji on a lineless circular honey-gold sphere with glossy warm-plum eyes and a composed closed smile, splitting along long tapered cracks, with huge holes broken out of the rim and only a few jagged pieces of the missing slabs left, drifting outward.",
+               defs, [sphere(outline=chipped()), cracks, shards, eyes(xs, cy, rx, ry, "7.0", 3.0, 5.3), ink_mouth(smile)])
 
 
 # ---------------------------------------------------------------- objects

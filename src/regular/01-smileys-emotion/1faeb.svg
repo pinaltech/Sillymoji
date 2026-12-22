@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1faeb desc-1faeb">
   <title id="title-1faeb">Cracking Face (U+1FAEB)</title>
-  <desc id="desc-1faeb">Sillymoji cracking face emoji on a lineless circular honey-gold sphere with glossy warm-plum eyes and a composed closed smile, splitting along three long tapered cracks from the top and both sides, with one shard broken loose from the upper right edge.</desc>
+  <desc id="desc-1faeb">Sillymoji cracking face emoji on a lineless circular honey-gold sphere with glossy warm-plum eyes and a composed closed smile, splitting along long tapered cracks, with huge holes broken out of the rim and only a few jagged pieces of the missing slabs left, drifting outward.</desc>
 
   <defs>
     
     <clipPath id="s1faeb-clip-face">
-      <path d="M 110.25 32.0 A 56 56 0 1 1 82.0 11.0 L 79.5 25.0 L 88.0 31.0 L 93.5 41.0 Z" />
+      <path d="M 13.25 40.33 L 28 43 L 32 33 L 40 27 L 38.58 14.1 A 56 56 0 0 1 69.85 8.31 L 73 25 L 82 30 L 87 39 L 99 43 L 105 54 L 119.69 58.15 A 56 56 0 0 1 113.45 90.29 L 100 83 L 95 93 L 86 100 L 90.29 113.45 A 56 56 0 0 1 56.21 119.46 L 49 103 L 35 94 L 31 80 L 21 69 L 8.14 67.91 A 56 56 0 0 1 13.25 40.33 Z" />
     </clipPath>
     <clipPath id="s1faeb-clip-eye-l">
       <ellipse cx="43.5" cy="58.5" rx="8.8" ry="11.5" />
@@ -75,7 +75,7 @@
 
   
   <g id="layer-face-sphere">
-    <path d="M 110.25 32.0 A 56 56 0 1 1 82.0 11.0 L 79.5 25.0 L 88.0 31.0 L 93.5 41.0 Z" fill="url(#s1faeb-face-base)" />
+    <path d="M 13.25 40.33 L 28 43 L 32 33 L 40 27 L 38.58 14.1 A 56 56 0 0 1 69.85 8.31 L 73 25 L 82 30 L 87 39 L 99 43 L 105 54 L 119.69 58.15 A 56 56 0 0 1 113.45 90.29 L 100 83 L 95 93 L 86 100 L 90.29 113.45 A 56 56 0 0 1 56.21 119.46 L 49 103 L 35 94 L 31 80 L 21 69 L 8.14 67.91 A 56 56 0 0 1 13.25 40.33 Z" fill="url(#s1faeb-face-base)" />
     <g clip-path="url(#s1faeb-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1faeb-face-bounce)" />
       <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1faeb-face-crown)" />
@@ -84,12 +84,15 @@
 
   
   <g id="layer-cracks" clip-path="url(#s1faeb-clip-face)">
-    <g fill="#3B1A2E" stroke="#3B1A2E" stroke-width="1.1" stroke-linejoin="round"><path d="M 78.57 22.57 L 66.94 28.05 L 71.22 38.28 L 61.08 44.38 L 64.86 54.90 L 60.33 61.89 L 63.50 70.00 L 63.50 70.00 L 61.67 62.11 L 67.14 55.10 L 63.92 45.62 L 74.78 39.72 L 71.06 29.95 L 80.43 27.43 Z" /><path d="M 69.58 27.40 L 57.90 23.75 L 49.87 29.77 L 41.00 28.00 L 41.00 28.00 L 50.13 31.23 L 58.10 26.25 L 68.42 30.60 Z" /><path d="M 92.31 42.48 L 100.60 48.34 L 106.72 45.78 L 112.00 51.00 L 112.00 51.00 L 107.28 44.22 L 101.40 45.66 L 94.69 39.52 Z" /><path d="M 6.62 68.30 L 15.60 71.45 L 20.16 80.22 L 31.01 80.74 L 36.00 89.00 L 36.00 89.00 L 31.99 79.26 L 21.84 77.78 L 18.40 68.55 L 8.58 63.70 Z" /><path d="M 19.69 78.26 L 15.61 87.06 L 22.00 94.00 L 22.00 94.00 L 17.39 86.94 L 22.31 79.74 Z" /><path d="M 114.84 85.62 L 103.27 84.89 L 98.41 94.13 L 88.50 97.00 L 88.50 97.00 L 99.59 95.87 L 104.73 88.11 L 114.16 90.38 Z" /><path d="M 97.56 95.42 L 100.63 103.31 L 96.00 109.00 L 96.00 109.00 L 102.37 103.69 L 100.44 94.58 Z" /></g>
+    <g fill="#3B1A2E" stroke="#3B1A2E" stroke-width="1.1" stroke-linejoin="round"><path d="M 78.80 22.69 L 66.50 29.93 L 70.22 39.29 L 61.05 45.46 L 64.86 55.90 L 60.33 62.89 L 63.50 71.00 L 63.50 71.00 L 61.67 63.11 L 67.14 56.10 L 63.95 46.54 L 73.78 40.71 L 70.50 32.07 L 81.20 27.31 Z" /><path d="M 69.23 29.47 L 58.00 24.75 L 50.89 30.26 L 45.00 28.00 L 45.00 28.00 L 51.11 31.74 L 58.00 27.25 L 67.77 32.53 Z" /><path d="M 101.95 48.53 L 99.98 60.31 L 106.58 66.03 L 102.00 75.00 L 102.00 75.00 L 108.42 65.97 L 103.02 59.69 L 106.05 49.47 Z" /><path d="M 24.21 37.11 L 18.53 49.92 L 24.12 56.94 L 19.00 65.00 L 19.00 65.00 L 25.88 57.06 L 21.47 50.08 L 27.79 38.89 Z" /><path d="M 89.00 99.06 L 77.34 103.01 L 73.00 112.00 L 73.00 112.00 L 78.66 104.99 L 90.00 102.94 Z" /></g>
   </g>
 
   
-  <g id="layer-shard" transform="translate(4.6 -3.6) rotate(7 95 27)">
-    <path d="M 82.0 11.0 A 56 56 0 0 1 110.25 32.0 L 93.5 41.0 L 88.0 31.0 L 79.5 25.0 Z" fill="url(#s1faeb-face-base)" stroke="url(#s1faeb-face-base)" stroke-width="1.6" stroke-linejoin="round" />
+  <g id="layer-shards" fill="url(#s1faeb-face-base)" stroke="url(#s1faeb-face-base)" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M 17.57 32.69 A 56 56 0 0 1 36.00 15.50 L 37.5 25 L 30 26 L 27 35 Z" transform="translate(-4.5 -5) rotate(-8 25.8 23.0)" />
+    <path d="M 81.30 10.74 A 56 56 0 0 1 106.90 28.00 L 100 27 L 101 36 L 91 34 L 84 25 Z" transform="translate(4.6 -3.4) rotate(7 95.3 17.6)" />
+    <path d="M 113.45 90.29 A 56 56 0 0 1 102.19 104.96 L 97 99 L 97 92 L 102 86.5 Z" transform="translate(5 5) rotate(8 108.4 98.1)" />
+    <path d="M 44.85 116.62 A 56 56 0 0 1 19.28 97.70 L 27 97 L 30 90 L 37 101 L 44 107 Z" transform="translate(-4.4 3.2) rotate(-5 30.7 109.0)" />
   </g>
 
   
