@@ -14,13 +14,14 @@ def _(g):
     I(g, arc(64, 86, 14, 25, 155), INKC, w=3)
 
 
-@sym("1f436", "dog face: a tan round head with floppy brown ears hanging at both sides, a cream muzzle with a big plum nose, happy curved smile and tongue, and glossy eyes")
+@sym("1f436", "dog face: a tan round head with floppy brown ears folding down from the crown over both sides, a cream muzzle with a big plum nose, happy curved smile and tongue, and glossy eyes")
 def _(g):
-    for s in (-1, 1):
-        ear_d = Shape().fill("M 26 30 C 8 34 6 76 20 88 C 30 94 38 82 36 58 C 36 42 32 31 26 30 Z").tf(S(-1, 1, 64, 0) if s > 0 else IDENT)
-        bb = (6, 30, 38, 94) if s < 0 else (90, 30, 122, 94)
-        P(g, ear_d, "brown", sh=True, bbox=bb, gloss=True)
     head(g, "fur_tan", rx=44)
+    # the ears root on the crown line and fold down over the head, so no free ear top stands off the skull
+    for s in (-1, 1):
+        ear_d = Shape().fill("M 47 31.5 C 37 30 23 32 16 44 C 8 57 4 76 10 87 C 14 95 25 94 28 85 C 31 76 29 67 33 57 C 36 49 44 44 48 38 C 50 34.5 49.5 32 47 31.5 Z").tf(S(-1, 1, 64, 0) if s > 0 else IDENT)
+        bb = (7, 31, 49, 93) if s < 0 else (79, 31, 121, 93)
+        P(g, ear_d, "brown", sh=True, bbox=bb, gloss=True)
     muzzle(g, 64, 86, 24, 18)
     eyes(g, 62, 18, 7)
     nose(g, 64, 78, 10, 7)
