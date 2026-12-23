@@ -8,6 +8,7 @@ RAMP_GOLD_HORN = dict(highlight="#FFF0A6", core="#F0B240", falloff="#C47B1A", de
 RAMP_CLAW = dict(highlight="#FFF6DC", core="#E6CFA0", falloff="#B89968", deep="#6E5535", bounce="#F2DFB8")
 RAMP_ICE_BELLY = dict(highlight="#EEF6FF", core="#CFE5FF", falloff="#9BC2F2", deep="#6B98D8", bounce="#C0DCFF")
 RAMP_ORCA = dict(highlight="#5B658A", core="#2C3048", falloff="#181A2B", deep="#0F101C", bounce="#4A5478")
+RAMP_SEAL_FAR = dict(highlight="#A3AED6", core="#838FC0", falloff="#6C78AA", deep="#4F5A88", bounce="#98A4D0")
 RAMP_SHARK = dict(highlight="#B0C4E0", core="#748EB8", falloff="#4B6691", deep="#2B3E61", bounce="#96AED4")
 RAMP_SHELL_WARM = dict(highlight="#FFF0D8", core="#F0C79C", falloff="#CF9568", deep="#945B3C", bounce="#F7D8B6")
 RAMP_APERTURE = dict(highlight="#FF9AC2", core="#D64982", falloff="#8F1E50", deep="#520D2E", bounce="#E872A4")
@@ -347,25 +348,26 @@ def _(g):
     rim_all(g, op=0.52, k=(2.4, 2.8), color="#B8C8FF")
 
 
-@sym("1f9ad", "seal: a streamlined curved grey seal in left-facing view with a unified smooth neck, paired rear tail flippers, side flipper, plump muzzle pads and subtle whiskers")
+@sym("1f9ad", "seal: a streamlined curved grey seal in left-facing view with a unified smooth neck, a tapered rear lifting into two small hind flippers, short swept-back front flippers, plump muzzle pads and subtle whiskers")
 def _(g):
-    # Far rear tail flipper tucked slightly behind near tail flipper
-    P(g, "M 92 88 C 104 82 114 82 118 88 C 112 94 102 96 92 94 Z", "storm", sh=False, bbox=(92, 82, 118, 96), gloss=False)
-    # Classic curved J-shaped streamlined seal silhouette filling y=24..108 (ZERO white dinner plate, ZERO circular head seam!)
     seal_d = (
         "M 24 44 C 24 28 42 22 52 30 C 58 36 60 48 66 56 "
-        "C 76 68 88 78 100 88 C 108 92 116 96 118 104 "
-        "C 108 106 98 104 88 98 C 66 106 36 104 24 88 "
-        "C 18 76 22 58 24 44 Z"
+        "C 73 67 82 79 95 80 L 99 90 "
+        "C 93 100 86 106 68 106 C 50 106 34 104 24 88 C 18 76 22 58 24 44 Z"
     )
-    P(g, seal_d, "fur_gray", sh=True, bbox=(18, 22, 118, 106), gloss=True, crown=0.68)
-    # Soft integrated pale belly gradient clipped cleanly inside seal_d
-    P(g, "M 14 70 C 30 92 64 95 96 102 L 96 110 H 14 Z", "white_fur", sh=False, clip=seal_d, bbox=(18, 72, 92, 106), gloss=False, crown=0.45)
-    # Subtle seal coat spots
-    for x, y in ((56, 60), (66, 70), (77, 80), (59, 75)):
+    P(g, "M 32 90 C 27 94 23 98 20.5 101.5 C 18.5 105 21 107 25 106.8 C 33 106.4 40 104 46 100 Z", RAMP_SEAL_FAR, sh=True, bbox=(18, 88, 46, 108))
+    # Hind flippers and body are one silhouette so no seam shows at the ankle
+    paddle = "M 90 80 C 100 80 105 76 113 76 C 121 76 125 81 123 86 C 120 92 106 91 90 90 Z"
+    hind = Shape().fill(paddle).tf(R(-58, 96, 85)) + Shape().fill(paddle).tf(R(-8, 96, 85))
+    P(g, Shape().fill(seal_d) + hind, "fur_gray", sh=True, bbox=(18, 22, 134, 122), gloss=True, crown=0.68)
+    P(g, "M 14 72 C 26 90 54 99 92 97 C 88 110 74 112 60 112 H 14 Z", "white_fur", sh=False, clip=seal_d, bbox=(18, 72, 100, 112), gloss=False, crown=0.45)
+    for x, y in ((58, 60), (68, 71), (81, 84), (62, 81)):
         I(g, ell(x, y, 3.2, 2.4), "#5C678F", op=0.52, clip=seal_d)
-    # Clear curved front flipper resting gracefully at the side
-    P(g, "M 42 82 C 48 94 62 104 72 102 C 68 92 58 84 48 78 Z", "storm", sh=True, bbox=(42, 78, 72, 104), gloss=True)
+    # The root fades into the coat: a closed outline at the shoulder reads as an arm
+    fin_d = "M 42 87 C 49 85 55 89 59.5 95 C 63 99.5 67 102 70.5 104.5 C 73 107 71.5 109 68 109 C 57 109.4 47 106 43 98 C 41 94 40.5 90 42 87 Z"
+    fid = g.i("fin")
+    g.defs.append(f'<linearGradient id="{fid}" gradientUnits="userSpaceOnUse" x1="47" y1="85" x2="64" y2="109"><stop offset="0%" stop-color="#A3AED6" stop-opacity="0" /><stop offset="38%" stop-color="#94A0CC" /><stop offset="100%" stop-color="#707CAE" /></linearGradient>')
+    g.layer("fin", f'<path d="{fin_d}" fill="url(#{fid})" />')
     # Cute plump seal muzzle pads, glossy nose, big eyes & fine subtle whiskers
     P(g, ell(29.5, 48, 9, 6.4), "white_fur", sh=False, bbox=(20, 41, 39, 55), gloss=False)
     P(g, ell(24, 44.6, 3.9, 2.9), "fur_dark", sh=False, bbox=(20, 41, 28, 48))
