@@ -7,8 +7,8 @@ drawn by hand from the charts.  All Leibniz marks use the satin blue strokes of 
 import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape
-from waves.wave2_board_astro import Z, ln, strk
-from food.kit import ball
+from waves.wave2_board_astro import Z, ln, pol, strk
+from waves.wave18_currency_scripts import coin
 from objlib import *  # noqa: F401,F403
 from reg import sym
 from data import wave12_table as T
@@ -89,17 +89,42 @@ for _cp, _ex, _what in ((0x1DB0D, [_HOOK_TL], "its top bar curling up at the lef
         lambda g, ex=_ex: Z(g, fit(snap(T.STROKES[0x1DB0C]), ex)[0], INK, bbox=BOX, gloss=False))
 
 
-# ------------------------------------------------------------------------------ arched ambiguous signs
+# ------------------------------------------------------------------------------ ambiguous signs, drawn on the 16px grid
+CELL = 8
+
+
+def cells(hbars, stems):
+    sh = Shape()
+    for x0, x1, y in hbars:
+        sh = sh + ln(x0 * CELL + 4, y * CELL + 4, x1 * CELL - 4, y * CELL + 4, CELL)
+    for x, y0, y1 in stems:
+        sh = sh + ln(x * CELL + 4, y0 * CELL + 4, x * CELL + 4, y1 * CELL - 4, CELL)
+    return sh
+
+
+def ladder(steps):
+    top, bottom, first = {2: (2, 14, 6), 3: (1, 14, 4), 4: (1, 15, 3)}[len(steps)]
+    span = {"f": (4, 13), "l": (4, 8.5), "r": (8.5, 13)}
+    return cells([(*span[s], first + 3 * i) for i, s in enumerate(steps) if s != "."], [(8, top, bottom)])
+
+
+def ambiguous(g, sh):
+    # larger than the sign: feet and tails in the lower right corner would sink into the indigo falloff on dark
+    Z(g, sh, INK, bbox=(0, 0, 140, 140), gloss=False)
+
+
+for _cp in (*T.LADDERS, *T.FORKS):
+    sym(f"{_cp:x}", f"{T.name(_cp)}: satin blue round-capped strokes")(
+        lambda g, cp=_cp: ambiguous(g, ladder(T.LADDERS[cp]) if cp in T.LADDERS else cells(*T.FORKS[cp])))
+
+
 def arch_sign(g, split):
-    sh = strk("M 38 108 L 38 46 " + arc(64, 46, 26, 180, 360, move=False) + " L 90 108", W)
+    sh = strk("M 36 116 L 36 40 " + arc(64, 40, 28, 180, 360, move=False) + " L 92 116", CELL)
     if split:
-        for y in (46, 64, 82):
-            sh = sh + ln(18, y, 55, y, W)
-        for y in (46, 64):
-            sh = sh + ln(73, y, 110, y, W)
+        sh = sh + cells([(1, 7, y) for y in (5, 8, 11)] + [(9, 15, y) for y in (5, 8)], [])
     else:
-        sh = sh + ln(17, 46, 111, 46, W) + ln(17, 65, 111, 65, W)
-    Z(g, sh, INK, bbox=BOX, gloss=False)
+        sh = sh + cells([(1, 15, 5), (1, 15, 8)], [])
+    ambiguous(g, sh)
 
 
 sym("1dc06", f"{T.name(0x1DC06)}: a satin blue arch crossed by two long bars")(lambda g: arch_sign(g, False))
@@ -197,16 +222,17 @@ CURVED = {
 }
 
 # ------------------------------------------------------------------------------ Unicode 19.0 letterlike and miscellaneous symbols
-def ripple(y, amp=19, x0=12, x1=116, n=3):
-    """n upright crests and troughs; starts rising from mid height and ends rising, like the chart glyph."""
-    h = (x1 - x0) / (2 * n)
-    d = f"M {x0} {y + 8} C {x0} {y - 8} {x0 + h * 0.15:.2f} {y - amp} {x0 + h / 2:.2f} {y - amp}"
-    for i in range(2 * n - 1):
-        a, b = x0 + h * (i + 0.5), x0 + h * (i + 1.5)
-        ya, yb = (y - amp, y + amp) if i % 2 == 0 else (y + amp, y - amp)
-        d += f" C {a + h * 0.55:.2f} {ya} {b - h * 0.55:.2f} {yb} {b:.2f} {yb}"
-    d += f" C {x1 - h * 0.15:.2f} {y + amp} {x1} {y + 8} {x1} {y - 8}"
-    return strk(d, 8)
+def ripple(y, amp=20, x0=12, half=16, n=3):
+    """n upright crests and troughs; starts and ends rising, like the chart glyph.  The 16px half-wave puts every leg on one
+    pixel column at 16px, which keeps the gaps open.  Crests are rounder than a sine so their counters do not pinch."""
+    leg, lean = amp - 9, 1.2
+    d = f"M {x0 - lean * 0.7:.2f} {y + 8}"
+    for i in range(2 * n):
+        a, s = x0 + i * half, -1 if i % 2 == 0 else 1
+        m, e = a + half / 2, a + half
+        d += (f" L {a + lean:.2f} {y + s * leg} C {a + lean * 1.5:.2f} {y + s * (leg + 5.5)} {m - 3.8:.2f} {y + s * amp} {m} {y + s * amp}"
+              f" C {m + 3.8:.2f} {y + s * amp} {e - lean * 1.5:.2f} {y + s * (leg + 5.5)} {e - lean:.2f} {y + s * leg}")
+    return strk(f"{d} L {x0 + 2 * n * half + lean * 0.7:.2f} {y - 8}", 8)
 
 
 def spiral(cx, cy, r0, r1, a0, turns, step=30):
@@ -235,21 +261,21 @@ CURVED.update({
               lambda: strk("M 42 24 C 34 16 26 22 27 32 C 29 46 50 47 64 54 C 82 62 94 70 94 84 C 94 100 80 110 63.5 110 C 46 110 33 100 33 84 C 33 68 48 60 64 54 "
                            "C 82 47 100 42 101 30 C 101.5 22 96 17 88 17", W)),
     0x1DB1F: ("two sigmas joined into one stroke, the first curling inwards and the second ending in a flag",
-              lambda: strk("M 44 65 C 56 66 56 90 36 90 C 22 90 14 80 14 67 C 14 52 26 43 40 43 L 56 43 C 65 43 67 48 67 57 L 67 72 C 67 83 74 90 85 90 C 97 90 106 82 106 69 "
-                           "C 106 58 99 50 86 45 L 102 45 C 109 45 113 42 114 35", 8)),
+              lambda: strk("M 42 66 C 49 66 52 72 52 78 C 52 87 44 92 35 92 C 21 92 12 82 12 69 C 12 54 24 44 39 44 L 57 44 C 65 44 68 49 68 57 L 68 74 C 68 85 76 92 87 92 C 100 92 108 83 108 70 "
+                           "C 108 59 100 50 87 44 L 103 44 C 111 44 115 41 116 33", 8)),
     0x1DB20: ("a D and an F sharing one stem, with a long top bar and a crossing middle bar",
-              lambda: ln(14, 26, 114, 26, 8) + ln(114, 26, 114, 41, 8) + ln(46, 26, 46, 102, 8) + strk("M 46 26 L 60 26 C 108 26 108 102 60 102 L 34 102", 8)
-              + ln(24, 64, 74, 64, 8) + ln(74, 55, 74, 73, 8)),
+              lambda: ln(12, 28, 116, 28, 8) + ln(116, 28, 116, 44, 8) + ln(44, 28, 44, 100, 8) + strk("M 44 28 L 60 28 C 113.3 28 113.3 100 60 100 L 32 100", 8)
+              + ln(20, 60, 76, 60, 8) + ln(76, 52, 76, 68, 8)),
     0x1DB21: ("two interlaced Xs forming a lattice", lambda: ln(50, 15, 107, 99, 8) + ln(21, 29, 78, 113, 8) + ln(78, 15, 21, 99, 8) + ln(107, 29, 50, 113, 8)),
     0x1DB22: ("an x whose upper right arm runs into a small cup", lambda: ln(15, 34, 75, 94, W) + ln(15, 94, 75, 34, W) + strk(arc(94, 34, 19, 180, 0), W)),
-    0x1DB24: ("a wide bar with one short stroke hanging from its middle", lambda: ln(14, 47, 114, 47, W) + ln(64, 47, 64, 81, W)),
-    0x1DB25: ("a wide bar with two short strokes hanging from it", lambda: ln(14, 47, 114, 47, W) + ln(50.5, 47, 50.5, 81, W) + ln(77.5, 47, 77.5, 81, W)),
+    0x1DB24: ("a wide bar with one short stroke hanging from its middle", lambda: ln(12, 44, 108, 44, 8) + ln(60, 44, 60, 84, 8)),
+    0x1DB25: ("a wide bar with two short strokes hanging from it", lambda: ln(16, 44, 112, 44, 8) + ln(52, 44, 52, 84, 8) + ln(76, 44, 76, 84, 8)),
     0x1DB26: ("an infinity loop with a dot above and below",
               lambda: strk("M 64 64 C 74 50 82 44 92 44 C 104 44 113 53 113 64 C 113 75 104 84 92 84 C 82 84 74 78 64 64 C 54 50 46 44 36 44 C 24 44 15 53 15 64 "
-                           "C 15 75 24 84 36 84 C 46 84 54 78 64 64 Z", W) + Shape().disc(64, 30, 7) + Shape().disc(64, 98, 7)),
-    0x1DB27: ("a round spiral winding inwards from the lower left", lambda: strk(spiral(67, 60, 57, 10, 145, 2.0), W)),
+                           "C 15 75 24 84 36 84 C 46 84 54 78 64 64 Z", W) + Shape().disc(64, 24, 8.5) + Shape().disc(64, 104, 8.5)),
+    0x1DB27: ("a round spiral winding inwards from the lower left", lambda: strk(spiral(63, 58, 62, 9, 145, 2.2), W)),
     0x1DB2A: ("three upright waves", lambda: ripple(64)),
-    0x1DB2B: ("three upright waves under a straight bar", lambda: ripple(77) + ln(14, 35, 114, 35, 8)),
+    0x1DB2B: ("three upright waves under a straight bar", lambda: ripple(72) + ln(12, 28, 108, 28, 8)),
 })
 
 
@@ -263,36 +289,42 @@ def lunate_one(g):
 
 
 def encircled_v(g, box):
-    k = 0.72 if box else 1
-    sh = strk("M 36 23 C 22 32 15 47 15 64 C 15 92 36 112 63 112 C 92 112 112 90 112 62 C 112 34 96 15 75 15 C 56 15 46 30 46 46 C 46 62 56 76 64 90 "
-              "C 72 80 85 70 85 56 C 85 46 78 42 71 45", 7 / k if box else W).tf((k, 0, 0, k, 64 * (1 - k), 64 * (1 - k)))
+    k = 0.77 if box else 1
+    sh = strk("M 34 24 C 21 34 15 48 15 64 C 15 92 36 112 63 112 C 92 112 112 90 112 62 C 112 34 96 15 75 15 C 56 15 46 30 46 46 C 46 62 56 76 64 90 "
+              "C 73 80 86 70 86 56 C 86 48 81 43.6 73 43.6", 7 / k if box else 8)
+    # the chart's broad left stem and ball terminal: they keep the v apart from its ring
+    sh = sh + Shape().fill("M 73 11 C 53 11 38.5 27 38.5 46 C 38.5 64 51 77 61 92.5 L 67 82 C 58 69 52.5 59 52.5 46 C 52.5 32 60 19 72 19 Z") + Shape().disc(73, 47, 7.5)
+    sh = sh.tf((k, 0, 0, k, 64 * (1 - k), 64 * (1 - k)))
     if box:
-        sh = sh + strk(rr(14, 14, 100, 100, 6), 8)
+        sh = sh + strk(rr(12, 12, 104, 104, 5), 8)
     Z(g, sh, INK, bbox=BOX, gloss=False)
 
 
 sym("1db23", f"{T.name(0x1DB23)}: a satin blue ring with a crescent along its left inner edge around the digit 1")(lunate_one)
-sym("1db28", f"{T.name(0x1DB28)}: a satin blue v whose left arm sweeps round into an enclosing ring")(lambda g: encircled_v(g, False))
-sym("1db29", f"{T.name(0x1DB29)}: a satin blue v whose left arm sweeps round into an enclosing ring, inside a square")(lambda g: encircled_v(g, True))
+sym("1db28", f"{T.name(0x1DB28)}: a satin blue v with a broad left stem and a ball terminal, whose left arm sweeps round into an enclosing ring")(lambda g: encircled_v(g, False))
+sym("1db29", f"{T.name(0x1DB29)}: a satin blue v with a broad left stem and a ball terminal, whose left arm sweeps round into an enclosing ring, inside a square")(lambda g: encircled_v(g, True))
 
 
 # ------------------------------------------------------------------------------ ruble, calx-2, retort-2
 @sym("20c5", "belarusian ruble sign: a glossy green coin with a pearl Cyrillic Be whose bowl is crossed by a second bar reaching left past the stem")
 def _(g):
-    ball(g, 64, 64, 56, "green", sh=False, crown=0.6)
-    Z(g, Shape().ring(64, 64, 48, 3.2), "pearl", bbox=(14, 14, 114, 114), op=0.5)
-    # National Bank construction grid (L2/26-089): 9 units high, strokes 1 unit, second bar centred in the 5.25-unit bowl
-    u = 7
+    # National Bank construction grid (L2/26-089): 9 units high, second bar centred in the 5.25-unit bowl.  Its 1-unit strokes are
+    # thickened to the weight of the other coins.
+    u = 7.1
 
     def q(x, y):
-        return f"{64 + (x - 2.4) * u:.2f} {64 + (y - 4.5) * u:.2f}"
-    be = strk(f"M {q(4.6, 0.5)} L {q(0.5, 0.5)} L {q(0.5, 8.5)} L {q(3.4, 8.5)} C {q(6.2, 8.5)} {q(6.2, 4.25)} {q(3.4, 4.25)} L {q(0.5, 4.25)}", u)
-    be = be + strk(f"M {q(-0.8, 6.375)} L {q(2.8, 6.375)}", u)
-    P(g, be, "pearl", sh=False, bbox=(30, 26, 98, 102), gloss=False, flat=True)
+        return f"{64 + (x - 2.35) * u:.2f} {64 + (y - 4.5) * u:.2f}"
+
+    def block(x0, y0, x1, y1):
+        return pol([tuple(map(float, q(x, y).split())) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], 1.4)
+    bowl = (f"M {q(0.7, 3.75)} L {q(3.4, 3.75)} C {q(7, 3.75)} {q(7, 9)} {q(3.4, 9)} L {q(0.7, 9)} Z "
+            f"M {q(1.4, 4.95)} L {q(1.4, 7.8)} L {q(3.3, 7.8)} C {q(5.1, 7.8)} {q(5.1, 4.95)} {q(3.3, 4.95)} Z")
+    be = block(0, 0, 5, 1.3) + block(0, 0, 1.4, 9) + Shape().fill(bowl, eo=True) + block(-1.5, 5.85, 3.1, 6.9)
+    coin(g, "green", be)
 
 
 sym("1ced1", "alchemical symbol for calx-2: a satin brick half-round cup with a stem rising from its base to the rim")(
     lambda g: Z(g, strk(arc(64, 42, 44, 0, 180), 10) + ln(64, 86, 64, 42, 10), "brick", bbox=(20, 40, 108, 100)))
-sym("1ced5", "alchemical symbol for retort-2: a satin teal round flask whose neck sweeps over to the right and is crossed by a short upright stroke")(
-    lambda g: Z(g, strk("M 114 37 C 102 43 88 40 76 40 C 40 40 15 56 15 80 C 15 96 27 105 42 105 C 58 105 69 95 69 81 C 69 67 58 58 45 58 C 31 58 19 66 15.2 79", 9)
-                + ln(94, 23, 94, 58, 9), "teal", bbox=(16, 24, 116, 108), gloss=False))
+sym("1ced5", "alchemical symbol for retort-2: a satin teal round flask open at its top left, whose neck sweeps over to the right and is crossed by a short upright stroke")(
+    lambda g: Z(g, strk("M 115 33 C 107 45 95 43 84 42.5 C 77 42 70 41.5 63 41.5 C 34 41.5 15 58 15 79 C 15 95 26 105 40.5 105 C 55 105 66 95 66 80.5 C 66 67 56 58.5 41 60", 10)
+                + ln(94, 24, 94, 61, 9), "teal", bbox=(16, 24, 116, 108), gloss=False))
