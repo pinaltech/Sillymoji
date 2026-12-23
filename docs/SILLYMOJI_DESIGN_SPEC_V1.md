@@ -147,7 +147,7 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 
 #### Shader 7: Matte Hardware & Molded Polymer *(Electronics, Cameras, Tools, Furniture, Vehicles)*
 
-* Clean `135°` linear face gradients with hue-shifted deep crevices (`#2E1E3D` or `#5A658A`) along lower-right undersides. Screens always glow with soft sky or sunset gradients—never flat black.
+* Clean `135°` linear face gradients with hue-shifted deep crevices (`#2E1E3D` or `#5A658A`) along lower-right undersides. Screens always glow with soft sky or sunset gradients—never flat black. On a wide flat pane the bounce is a band along the bottom edge, never an isolated warm spot inside the pane, which reads as a stain (`📺 🖥`).
 
 #### Shader 8: Brushed & Specular Metal *(Medals, Trophies, Keys, Swords, Coins, Utensils)*
 
@@ -316,7 +316,7 @@ Every eyebrow in Sillymoji is a single continuous quadratic Bezier (`Q`) convert
 Open mouths are the #1 source of uncanny-valley artifacts in vector emoji design. Sillymoji enforces four hard rules for open grins (`😀 😃 😄 😁`):
 
 1. **Clean D-Shape Cavity with Plum Lip Framing:** The mouth silhouette uses a gentle, happy downward-dipping upper curve (`Q 64.0 75.2` from `y=71.9` corners) sweeping into a deep friendly U-curve bottom (`y=103.8`). Always stroke the mouth path *inside* its own `<clipPath>` with `#3F1824` (`stroke-width="2.6"`) so the upper lip cleanly frames the teeth and prevents a pasted-denture look. Never put a pale white rim outside the mouth.
-2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height.
+2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height. Clenched mouths (two tooth rows with a bite line: `😁 😫 😬`) are the exception: they may carry short tooth ticks that touch neither the lip nor the bite line.
 3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`) shaded in warm coral (`#FFA595` → `#FF7A72` → `#DB4A55`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
 4. **Wailing Open Mouth (`😭`):** Rounded vertical teardrop cavity (`25 × 25.5`, `x: 51.5..76.5`, `y: 76.4..102.0`) with a single smooth lower coral tongue dome (`rx="11.5" ry="7.6"`), leaving `~9px` chin clearance above bottom tear pools.
 
@@ -755,6 +755,7 @@ Review of generated world/food SVGs (`1f35d` plate and fork) revealed `hem=True`
 Review of `1f35d` (`layer-shadow` in `#4A2A66`) and `1f44d` (two stacked `#C9483B` + `#A64E29` shadows behind the entire fist) showed whole-emoji drop shadows creating a muddy halo in light-mode chat bubbles and reaction pills.
 
 * **Rule:** Isolated emojis float natively in UI—**do not emit a global drop shadow behind the entire outer silhouette** of objects, food plates, or hands. (Waving flags in §13.1 are the sole narrow exception, using a whisper-soft `22%` `#7E88B5` shadow to sell cloth elevation.)
+* **Rule:** This covers the emotion symbols, bubbles, liquid drops and creature glyphs of the smileys builders too (`shadow_path()` / `sshadow()` behind a whole silhouette).
 * **Rule:** Cast contact shadows **exclusively between overlapping internal layers** (e.g., pasta onto plate well, sauce onto pasta, meatballs onto sauce, curled fingers onto palm, front-row children onto parents' torsos) and always clip them to the receiving surface.
 * **Implemented:** `objlib.P(sh=True)` emits a per-part shadow `<g mask="…cs-mask">` in the casting ramp's `deep` hue (cinnamon on bread, not purple); `finish()` defines ONE mask (union of all surface parts), so a shadow that lands on a part drawn later is simply painted over. Single-surface glyphs therefore carry no shadow at all. In `hands.py` every skin group after the first casts a shadow masked to the groups beneath it (`build_pose`, `render_skin(shadow_mask=…)`); the first group never casts.
 
@@ -783,7 +784,7 @@ All `270` flags use one mesh so the picker reads as a single material.
 | Polygon density | Straight edges are densified to ≤ `2.0px` segments before warping | Warping a long straight segment would otherwise stay straight. |
 | Wave shading | Horizontal gradient `x: 6 → 122`: `#2B1840` `0 %` (64 %) → `16 %` (86 %) → `8 %` (100 %) | Right valley shade; cloth has no catch-light. |
 | Bounce | Radial at `(64, 110)`, `r = 52`: periwinkle `#858FFF` `45 %` → `#9CA8FF` `18 %` → `0 %` | Chromatic ground bounce. |
-| Inner hem | `1.5px` stroke, `#A7B2DB` at `24 %`, inset `0.75px` | Keeps white fields from vanishing on white UI. |
+| Inner hem | `1.5px` stroke, `#A7B2DB` at `24 %`, inset `0.75px` | Keeps white fields from vanishing on white UI. A cloth that is plum ink edge to edge (`🏴 🏴‍☠️`) uses a periwinkle hem at about `55 %` so its outline reads on `#1E1F22`. |
 | Contact shadow | Cloth silhouette, `translate(1.2 1.8)`, `#7E88B5` `22 %`, `stdDeviation 1.6`, **clipped to `4..124`** | Cool-lavender shadow (never neutral grey), bleed-safe (§12.2). |
 | Base fill | Pearl ramp radial `#FFFFFF → #FAF9FF → #E9EBF6 → #C5CCE6 → #A7B2DB` | White fields are *lit cloth*, not paper. |
 
@@ -806,7 +807,7 @@ All `270` flags use one mesh so the picker reads as a single material.
 
 1. **Faithful geometry first:** stripe counts, proportions, canton size, emblem position and colours are official. Only *detail* is reduced.
 2. **Hairline floor:** no stroke thinner than `1.2px` at `128px` (`0.15px` at `16px` would vanish).
-3. **Star rule:** five-pointed and multi-pointed stars get a same-colour round-join stroke (`0.4–1.6px`) so tips do not alias into needles. Counts may be reduced when the official number would exceed legibility (the **United States** uses `13` stars, not `50`).
+3. **Star rule:** five-pointed and multi-pointed stars get a same-colour round-join stroke (`0.4–1.6px`) so tips do not alias into needles. Counts may be reduced when the official number would exceed legibility (the **United States** uses `13` stars, not `50`). **Stars set in a ring or arc keep the orientation of the official flag:** upright on the EU, Cape Verde, Dominica, Kosovo and Tajikistan flags; turned along the arc on the Cook Islands and Venezuela flags. Never rotate a star by its position angle unless the real flag does.
 4. **Coat-of-arms rule:** reduce a coat of arms to its **2–4 most recognisable silhouettes** in the national colours (shield, bird, sun, crescent, cross, tree). Never render micro-detail, inscriptions, banners or text.
 5. **Inscription rule:** Arabic/Kufic edge text (Iran), national mottoes and similar are **omitted**; the white band stays clean. Where the script *is* the emblem (Iraq, Saudi Arabia) it is real lettering, outlined from OFL Noto fonts by `extract_arabic.py`, never a squiggle.
 6. **Union Flag canton** (UK, Australia, New Zealand and the Blue Ensign territories): one `ujack()` helper builds it parametrically — white diagonal strips `0.10·h`, counter-changed red strips `0.033·h` offset by `0.033·h`, white cross `0.30·h`, red cross `0.17·h`.
@@ -924,7 +925,7 @@ Review of generated `1f44d` (Thumbs Up) revealed four recurring defects in `hand
 * **Finger Proportions & Nails:** Finger width `15.5–18px` (`rx = 7.75–8.7`), lineless, zero fingernails except `💅`.
 * **Pinching hand (`🤏`):** finger tips close but not touching (`~3px` gap), remaining fingers curled away to a knuckle row (see §15.6).
 * **Pointing at viewer (`🫵`):** the arm comes in from the upper right out of a blue cuff and the index runs down-left toward the viewer. It widens from the knuckle into a domed pad (pad radius **≤ 1.5×** the knuckle radius) that is the nearest and largest element and breaks the outline of the hand. The thumb stands up to the side and the other three fingers are curled rolls, so the pose never reads as a plain fist at `16px`. The pad gets a weak bottom bounce and no highlight. Never draw the finger hanging straight down (R17).
-* **Side hands (`🫱 🫲 🫳 🫴`)** are a flat open hand with the four fingers held together, rotated into place, with a cuff at the wrist: `🫱 🫲` palm side with the thumb on top, `🫳` back of the hand (no palm creases) drooping slightly, `🫴` palm up and slightly raised/cupped. Never an edge-on "mitten" lump with stacked lines. **Pushing hands (`🫷 🫸`)** are turned side-on: the forearm comes in from a cuff, the wrist bends up, the palm faces the direction of the push, and the other fingers step out behind the index.
+* **Side hands (`🫱 🫲 🫳 🫴`)** are a flat open hand with the four fingers held together, rotated into place, with a cuff at the wrist: `🫱 🫲` palm side with the thumb on top, `🫳` back of the hand (no palm creases) drooping slightly, `🫴` palm up and slightly raised/cupped. Palms stay plain (`🫴 🤲`): a shaded hollow reads as a dent. The four must be told apart at `24px` by more than a small rotation. Never an edge-on "mitten" lump with stacked lines. **Pushing hands (`🫷 🫸`)** are turned side-on: the forearm comes in from a cuff, the wrist bends up, the palm faces the direction of the push, and the other fingers step out behind the index.
 * **Two-tone handshakes:** both hands share scale and contrast; dark tones receive the rim light.
 
 ### 15.5 Hand Construction Rules (Mandatory, from the hands review)
@@ -1022,6 +1023,7 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 * **Hairy creature (`🫈`, `sasquatch_lane_B.py`)** is a sasquatch: cone-shaped head set into the shoulders, heavy brow, bare tan face, long arms, big feet, matted fur (`shag()`). Never a human face with hair around it.
 * **Boards and skis:** each foot stands on its own ski or flat across the board, and `ride()` turns rider and board together. `⛷ 🏂` go down a snow slope. `🏄` is barefoot with both feet planted. `🧗` is on the rock face, hands and feet on holds. `👯` dances. `🧖` is a towel-wrapped bust behind a bank of steam.
 * **Open mouths at figure scale** use `open_mouth_xml()`: a wide smile with an upper tooth band and a tongue, or clenched teeth (`🏋️`). As on the smileys, the plum lip line is drawn over teeth and tongue so both sit inside the mouth. Never a plain dark wedge.
+* **Kiss (`💏` and its sequences):** the two heads lean toward each other and the faces meet, with puckered lips at the point of contact. Closed eyes and a heart alone are not a kiss: `💏` must differ from `💑` at `24px`.
 * **Holding hands (`👫 👬 👭`, `🧑‍🤝‍🧑` and every gendered/toned `…‍🤝‍…` stem)** use the same full-body rig as `👯` (`pose_hold_hands()` in `people_lane_B.py`, built by lane B). Each figure takes its own gender styling, clothes and skin tone. In same-gender pairs the second figure changes shirt and hair colour so the two stay distinct. The inner arms hang down and the two hands clasp between the hips. The outer arms hang relaxed at the sides.
 * **`👯` and the `1f430` pairs** are two slim full-body standing figures, like every other activity figure, never two wide busts. Each person's arm uses their own sleeve and **their own skin tone**, and the inner hands clasp between them.
 * **Wrapped headwear (turbans):** the silhouette is wider than the skull. Its lower edge dips over the forehead, the near side sitting lower, the way a ring around a sphere looks from eye level. The fabric folds follow that same curve, each with a soft contact shadow under it and a lit ridge on top, and the sides roll into shade. A flat badge with straight diagonal bands is a reject.
@@ -1165,7 +1167,7 @@ All `224` Symbols are generated by `scripts/symbols/gen.py` (`python3 scripts/sy
 | Family | Construction |
 | --- | --- |
 | Badges and keycaps | One `98 × 98` / `rx 22` satin tile (Shader 1 volume, deepened lower lip) carrying a **bold rounded white pictogram** (`8–14px` strokes, shadow in the tile's *deep* hue, bounce tinted by the tile's bounce hue). |
-| Spheres (`🔴`–`⚪`, `⛔`, `☢️ ☣️`, prohibition discs) | `r = 56` three-pass sphere (`112 × 112` keyline). Prohibition signs place the plum ink pictogram (with white halo) **above** the red ring and slash (§23). |
+| Spheres (`🔴`–`⚪`, `⛔`, `☢️ ☣️`, prohibition discs) | `r = 56` three-pass sphere (`112 × 112` keyline). Prohibition signs draw the red ring and slash **in front of** the plum ink pictogram (rubric `R10`); arrange the pictogram so its identifying parts stay clear of the slash. |
 | Geometric tiles | Same tile at `98 / 76 / 56 / 38px` (`rx = 22.5%` of side); diamonds `110 / 66px` with `rx 11 / 8`; triangles `112` wide with `rx 12`. |
 | Free-standing marks (`❗ ❓ ⭕ ❌ ✔ ⚜ 🔱 ➰ ➿ 🫟`) | Same satin pour with no tile; white marks carry a subtle periwinkle hem; dark marks (`✔`, `⚫`) carry a lilac rim for dark UIs. |
 
@@ -1223,6 +1225,9 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 * **Cut-outs are real cut-outs** (`🧩`): jigsaw dents are bites out of the contour, never outline strokes laid on a square.
 * **Tabletop tilt for pools and basins** (`♨️`): an elliptical water surface inside a rock basin with a front wall, not a flat pill.
 * **Cloud bands overlap what they sit on** (`🗻`): one scalloped bank across the foot, never floating pills.
+* **Wheels touch what they stand on** (`🚃 🚄 🚅 🚈 🚊 🚋`): every wheel meets its rail or ground line with no gap.
+* **Road vehicles show which end is the front** (`🚌 🚎 🚐`): a windscreen or sloped nose at the left end. Doors are framed panels inside the body, never a bright pill across the stripe.
+* **Water has a shaped surface** (`🚢 🛥 🛳 🛶 ⛴ ⛵ 🛟 🏝`): wave crests along the top edge or an elliptical plane, with the hull still readable. A straight rounded-rectangle slab reads as a tray.
 * **Flags without posts (`🚩 🎌`, §13.4):** `🚩` is a waving pennant cloth with no pole; `🎌` is two tilted cloths whose hoist edges cross in an X so they fan out in a V. `pole_svg()` in `scripts/flags/gen_lane_B.py` is kept but no flag uses it.
 * **More implied faces removed:** `🥥`'s pores are a small cluster off-centre, `🥫`'s label shows a big tomato on a cream band, `🧣`'s loop stripes run diagonally.
 * **Recognisable silhouettes:** `💺` has a backrest, a seat plane and armrests on a rail; `🛩`'s propeller sits on the spinner; `🪃` is a true V; `🧤` is a pair; `🥌`'s handle stands on the stone; `🥎` is optic yellow so it differs from `🎾`; `👝`'s strap loops clear of the bag.
@@ -1284,6 +1289,7 @@ All `161` Animals & Nature glyphs come from `scripts/world/animals/`. Five ZWJ s
 * **Straps and harnesses are clipped to the torso with `sh=False`**, because a clipped part's contact shadow is not clipped with it.
 * **Four-legged animals stand on jointed legs** (`front_leg()`, `hind_leg()`): front legs drop straight from the shoulder; hind legs have a thigh, a tucked knee and a hock that bends backwards. Near legs are part of the torso silhouette, far legs are darker and drawn behind. Never four identical posts.
 * **Full-body cats hold the head in three-quarter view facing left** (`🐈 🐈‍⬛ 🐅 🐆`, `cat_head()`): short muzzle and face shifted left, a narrower far eye, both ears rooted in the skull with the far one behind it. Never a front-on head on a left-facing body, and never a long-snouted profile, which reads as a seal or bear.
+* **A cool rim is for dark coats only** (plum, black, slate). On warm mid and light coats (`🐂 🐎`) a lavender rim reads as a smudged second outline.
 * **No sticker badges on animals** (`🐻‍❄️`): the white coat alone separates the polar bear from `🐻`.
 
 ## 23. Weak-Glyph Pass 1 (Resolved)
@@ -1292,7 +1298,7 @@ Second-pass redraws live in `scripts/symbols/g_fix.py` and `scripts/world/n_fix.
 
 | Glyph(s) | Class fix |
 | --- | --- |
-| `🚫`-family prohibition signs (`🚳 🚭 🚯 🚱 🚷 📵 🔞`) | **Pictogram sits above the red ring and slash**, outlined by a white hem, so the slash never hides it. |
+| `🚫`-family prohibition signs (`🚳 🚭 🚯 🚱 🚷 📵 🔞`) | Superseded by rubric `R10`: the ring and slash sit in front of the pictogram, whose identifying parts stay clear of the slash (§19.1). |
 | `☣️` `🛂` `➿` `〽️` | Tapering biohazard claws; globe on passport; open double loop; bold hand-drawn zigzag for part-alternation mark. |
 | `🦍 🦧 🦄` | Gorilla crest & brow shelf; orangutan cheek flanges & beard; left-profile unicorn with spiral horn & streaming mane. |
 | `🐘 🦣` | Tapering ridged trunks (`taper_d`) and tapered ivory tusks. |
