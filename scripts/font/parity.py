@@ -93,7 +93,11 @@ def main():
     over = [s for s, d in ok if d >= 2.5]
     print(f"{len(over)} glyphs with dE >= 2.5")
     if a.out:
-        json.dump(dict(mean=mean, over=over, unshaped=bad, worst=worst), open(a.out, "w"), indent=1)
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        with open(a.out, "w") as f:
+            json.dump(dict(mean=mean, over=over, unshaped=bad, worst=worst), f, indent=1)
+    if over or bad:
+        sys.exit(1)
 
 
 main()
