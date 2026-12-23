@@ -6,12 +6,9 @@
     <clipPath id="s1f7e3-orb-mask"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f7e3-orb-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1f7e3-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f7e3-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s1f7e3-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
   </defs>
 
   <g id="layer-orb">
-    <g clip-path="url(#s1f7e3-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f7e3-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="56" fill="#401C8C" stroke="#401C8C" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s1f7e3-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7e3-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7e3-orb-bounce)" /></g>
   </g>
 </svg>

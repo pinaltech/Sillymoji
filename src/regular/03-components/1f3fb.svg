@@ -6,14 +6,11 @@
     <clipPath id="s1f3fb-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <radialGradient id="s1f3fb-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#FFD6BA" /><stop offset="26%" stop-color="#FFD6BA" /><stop offset="58%" stop-color="#F7BAA0" /><stop offset="86%" stop-color="#F0A38B" /><stop offset="100%" stop-color="#DE857E" /></radialGradient>
     <radialGradient id="s1f3fb-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#FFA3BA" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFA3BA" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFA3BA" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f3fb-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s1f3fb-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f3fb-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <linearGradient id="s1f3fb-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#D97E7B" stop-opacity="0" /><stop offset="100%" stop-color="#D97E7B" stop-opacity="0.42" /></linearGradient>
   </defs>
 
   <g id="layer-tile">
-    <g clip-path="url(#s1f3fb-clip-guard)"><g transform="translate(1 2)" filter="url(#s1f3fb-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#D97E7B" stroke="#D97E7B" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s1f3fb-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fb-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fb-tile-bounce)" /></g>
   </g>
   <g id="layer-tile-lip">

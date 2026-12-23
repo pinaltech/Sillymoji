@@ -6,17 +6,16 @@
     <clipPath id="s264f-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <radialGradient id="s264f-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s264f-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s264f-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s264f-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s264f-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <linearGradient id="s264f-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#401C8C" stop-opacity="0" /><stop offset="100%" stop-color="#401C8C" stop-opacity="0.42" /></linearGradient>
     <mask id="s264f-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 30 36 C 35 36 37 39 37 44 V 88" fill="none" stroke="#FFFFFF" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.9 0 0 0.9 7.48 5.23)" /><path d="M 37 45 C 38 33 53 33 53 45 V 88" fill="none" stroke="#FFFFFF" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.9 0 0 0.9 7.48 5.23)" /><path d="M 53 45 C 54 33 69 33 69 45 V 79 C 69 87 74 90 82 90 H 88" fill="none" stroke="#FFFFFF" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.9 0 0 0.9 7.48 5.23)" /><path d="M -3.5 0 L -12.5 -8.5 L -12.5 8.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" transform="matrix(0.9 0 0 0.9 97.48 86.23)" /></mask>
     <radialGradient id="s264f-pict-base" gradientUnits="userSpaceOnUse" cx="60.65" cy="53.43" r="49.55" fx="50.61" fy="38.9"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s264f-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="99.01" r="30.8"><stop offset="0%" stop-color="#EA9FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#EA9FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#EA9FFF" stop-opacity="0" /></radialGradient>
+    <filter id="s264f-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s264f-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
   </defs>
 
   <g id="layer-tile">
-    <g clip-path="url(#s264f-clip-guard)"><g transform="translate(1 2)" filter="url(#s264f-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#401C8C" stroke="#401C8C" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s264f-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s264f-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s264f-tile-bounce)" /></g>
   </g>
   <g id="layer-tile-lip">

@@ -6,17 +6,16 @@
     <clipPath id="s39-20e3-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <radialGradient id="s39-20e3-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s39-20e3-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s39-20e3-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s39-20e3-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s39-20e3-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <linearGradient id="s39-20e3-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#2D32A6" stop-opacity="0" /><stop offset="100%" stop-color="#2D32A6" stop-opacity="0.42" /></linearGradient>
     <mask id="s39-20e3-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M323 -617Q268 -617 236.5 -584Q205 -551 205 -493Q205 -424 236 -389Q267 -354 323 -354Q378 -354 409.5 -390Q441 -426 441 -493Q441 -549 408 -583Q375 -617 323 -617ZM288 -240Q169 -240 105.5 -304Q42 -368 42 -490Q42 -605 117.5 -672.5Q193 -740 323 -740Q458 -740 531.5 -659Q605 -578 605 -420Q605 10 278 10Q223 10 166 1Q142 -3 126.5 -22.5Q111 -42 111 -67V-85Q111 -106 128 -118.5Q145 -131 166 -126Q223 -113 272 -113Q348 -113 391.5 -156Q435 -199 439 -282Q439 -283 438 -283H437Q381 -240 288 -240Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="52.63" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 43.1 87.58)" /></mask>
     <radialGradient id="s39-20e3-pict-base" gradientUnits="userSpaceOnUse" cx="62.01" cy="55.7" r="38.37" fx="56.05" fy="44.3"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s39-20e3-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="91.48" r="23.85"><stop offset="0%" stop-color="#B0B6FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#B0B6FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#B0B6FF" stop-opacity="0" /></radialGradient>
+    <filter id="s39-20e3-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s39-20e3-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
   </defs>
 
   <g id="layer-tile">
-    <g clip-path="url(#s39-20e3-clip-guard)"><g transform="translate(1 2)" filter="url(#s39-20e3-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s39-20e3-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s39-20e3-tile-bounce)" /></g>
   </g>
   <g id="layer-tile-lip">

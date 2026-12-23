@@ -6,8 +6,6 @@
     <clipPath id="s25ab-tile-mask"><path d="M 45 53.6 C 45 48.78 48.78 45 53.6 45 L 74.4 45 C 79.22 45 83 48.78 83 53.6 L 83 74.4 C 83 79.22 79.22 83 74.4 83 L 53.6 83 C 48.78 83 45 79.22 45 74.4 Z" /></clipPath>
     <radialGradient id="s25ab-tile-base" gradientUnits="userSpaceOnUse" cx="62.1" cy="57.92" r="28.12" fx="56.4" fy="49.56"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s25ab-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="84.14" r="17.48"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <clipPath id="s25ab-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s25ab-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s25ab-tile-clip"><path d="M 45 53.6 C 45 48.78 48.78 45 53.6 45 L 74.4 45 C 79.22 45 83 48.78 83 53.6 L 83 74.4 C 83 79.22 79.22 83 74.4 83 L 53.6 83 C 48.78 83 45 79.22 45 74.4 Z" /></clipPath>
     <linearGradient id="s25ab-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="74.64" x2="0" y2="83"><stop offset="0%" stop-color="#CDD4EE" stop-opacity="0" /><stop offset="100%" stop-color="#CDD4EE" stop-opacity="0.42" /></linearGradient>
     <filter id="s25ab-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
@@ -15,7 +13,6 @@
   </defs>
 
   <g id="layer-tile">
-    <g clip-path="url(#s25ab-clip-guard)"><g transform="translate(1 2)" filter="url(#s25ab-blur-16)" opacity="0.26"><path d="M 45 53.6 C 45 48.78 48.78 45 53.6 45 L 74.4 45 C 79.22 45 83 48.78 83 53.6 L 83 74.4 C 83 79.22 79.22 83 74.4 83 L 53.6 83 C 48.78 83 45 79.22 45 74.4 Z" fill="#CDD4EE" stroke="#CDD4EE" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s25ab-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s25ab-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s25ab-tile-bounce)" /><path d="M 45 53.6 C 45 48.78 48.78 45 53.6 45 L 74.4 45 C 79.22 45 83 48.78 83 53.6 L 83 74.4 C 83 79.22 79.22 83 74.4 83 L 53.6 83 C 48.78 83 45 79.22 45 74.4 Z" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
   </g>
   <g id="layer-tile-lip">

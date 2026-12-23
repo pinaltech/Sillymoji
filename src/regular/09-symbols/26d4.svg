@@ -6,19 +6,17 @@
     <clipPath id="s26d4-orb-mask"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s26d4-orb-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s26d4-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <clipPath id="s26d4-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s26d4-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s26d4-bar-mask"><path d="M 28 63 C 28 57.96 31.96 54 37 54 L 91 54 C 96.04 54 100 57.96 100 63 L 100 65 C 100 70.04 96.04 74 91 74 L 37 74 C 31.96 74 28 70.04 28 65 Z" /></clipPath>
     <radialGradient id="s26d4-bar-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="60.8" r="53.28" fx="49.6" fy="56.4"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s26d4-bar-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="74.6" r="33.12"><stop offset="0%" stop-color="#FFA7C6" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFA7C6" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFA7C6" stop-opacity="0" /></radialGradient>
+    <filter id="s26d4-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
   </defs>
 
   <g id="layer-orb">
-    <g clip-path="url(#s26d4-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s26d4-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="56" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s26d4-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-orb-bounce)" /></g>
   </g>
   <g id="layer-bar">
-    <g clip-path="url(#s26d4-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s26d4-blur-16)" opacity="0.4"><path d="M 28 63 C 28 57.96 31.96 54 37 54 L 91 54 C 96.04 54 100 57.96 100 63 L 100 65 C 100 70.04 96.04 74 91 74 L 37 74 C 31.96 74 28 70.04 28 65 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s26d4-orb-mask)"><g transform="translate(0.9 1.7)" filter="url(#s26d4-blur-16)" opacity="0.4"><path d="M 28 63 C 28 57.96 31.96 54 37 54 L 91 54 C 96.04 54 100 57.96 100 63 L 100 65 C 100 70.04 96.04 74 91 74 L 37 74 C 31.96 74 28 70.04 28 65 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s26d4-bar-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-bar-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26d4-bar-bounce)" /></g>
   </g>
 </svg>

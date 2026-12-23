@@ -6,14 +6,11 @@
     <clipPath id="s1f7e7-tile-mask"><path d="M 15 37.1 C 15 24.72 24.72 15 37.1 15 L 90.9 15 C 103.28 15 113 24.72 113 37.1 L 113 90.9 C 113 103.28 103.28 113 90.9 113 L 37.1 113 C 24.72 113 15 103.28 15 90.9 Z" /></clipPath>
     <radialGradient id="s1f7e7-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#FF8C24" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
     <radialGradient id="s1f7e7-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f7e7-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s1f7e7-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f7e7-tile-clip"><path d="M 15 37.1 C 15 24.72 24.72 15 37.1 15 L 90.9 15 C 103.28 15 113 24.72 113 37.1 L 113 90.9 C 113 103.28 103.28 113 90.9 113 L 37.1 113 C 24.72 113 15 103.28 15 90.9 Z" /></clipPath>
     <linearGradient id="s1f7e7-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#B82E42" stop-opacity="0" /><stop offset="100%" stop-color="#B82E42" stop-opacity="0.42" /></linearGradient>
   </defs>
 
   <g id="layer-tile">
-    <g clip-path="url(#s1f7e7-clip-guard)"><g transform="translate(1 2)" filter="url(#s1f7e7-blur-16)" opacity="0.26"><path d="M 15 37.1 C 15 24.72 24.72 15 37.1 15 L 90.9 15 C 103.28 15 113 24.72 113 37.1 L 113 90.9 C 113 103.28 103.28 113 90.9 113 L 37.1 113 C 24.72 113 15 103.28 15 90.9 Z" fill="#B82E42" stroke="#B82E42" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s1f7e7-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7e7-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7e7-tile-bounce)" /></g>
   </g>
   <g id="layer-tile-lip">

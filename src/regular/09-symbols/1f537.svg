@@ -6,12 +6,9 @@
     <clipPath id="s1f537-gem-mask"><path d="M 56.22 16.78 C 60.58 12.42 67.42 12.42 71.78 16.78 L 111.22 56.22 C 115.58 60.58 115.58 67.42 111.22 71.78 L 71.78 111.22 C 67.42 115.58 60.58 115.58 56.22 111.22 L 16.78 71.78 C 12.42 67.42 12.42 60.58 16.78 56.22 Z" /></clipPath>
     <radialGradient id="s1f537-gem-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f537-gem-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f537-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s1f537-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
   </defs>
 
   <g id="layer-gem">
-    <g clip-path="url(#s1f537-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f537-blur-16)" opacity="0.26"><path d="M 56.22 16.78 C 60.58 12.42 67.42 12.42 71.78 16.78 L 111.22 56.22 C 115.58 60.58 115.58 67.42 111.22 71.78 L 71.78 111.22 C 67.42 115.58 60.58 115.58 56.22 111.22 L 16.78 71.78 C 12.42 67.42 12.42 60.58 16.78 56.22 Z" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s1f537-gem-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f537-gem-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f537-gem-bounce)" /></g>
   </g>
 </svg>

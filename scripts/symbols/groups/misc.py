@@ -95,7 +95,8 @@ def _(g):
 
 @sym("2755", "free-standing pearl-white exclamation mark with a periwinkle hem")
 def _(g):
-    lit(g, "mark", bang(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
+    lit(g, "mark", bang(), "pearl", hem="#7E8BC4")
+    dark_rim(g, bang(), op=0.8, k=(3.6, 4.0), color="#7E8BC4")   # wide lower-right band: the only thing that holds the mark on #FFFFFF at 16px
 
 
 @sym("2753", "free-standing red question mark with a round hook and dot")
@@ -105,7 +106,8 @@ def _(g):
 
 @sym("2754", "free-standing pearl-white question mark with a periwinkle hem")
 def _(g):
-    lit(g, "mark", quest(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
+    lit(g, "mark", quest(), "pearl", hem="#7E8BC4")
+    dark_rim(g, quest(), op=0.8, k=(3.6, 4.0), color="#7E8BC4")   # wide lower-right band: the only thing that holds the mark on #FFFFFF at 16px
 
 
 @sym("203c", "two free-standing red exclamation marks side by side")

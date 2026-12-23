@@ -6,14 +6,11 @@
     <clipPath id="s26ab-orb-mask"><circle cx="64" cy="64" r="55" /></clipPath>
     <radialGradient id="s26ab-orb-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#4A3B61" /><stop offset="26%" stop-color="#4A3B61" /><stop offset="58%" stop-color="#3B2B4D" /><stop offset="86%" stop-color="#2E1E3D" /><stop offset="100%" stop-color="#21142D" /></radialGradient>
     <radialGradient id="s26ab-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <clipPath id="s26ab-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s26ab-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s26ab-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s26ab-drim-m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="55" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s26ab-blur-11)"><circle cx="64" cy="64" r="55" fill="#0A0006" /></g></mask>
   </defs>
 
   <g id="layer-orb">
-    <g clip-path="url(#s26ab-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s26ab-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="55" fill="#1E1129" stroke="#1E1129" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g clip-path="url(#s26ab-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26ab-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26ab-orb-bounce)" /><circle cx="64" cy="64" r="55" fill="none" stroke="#9C8CC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
   </g>
   <g id="layer-drim">

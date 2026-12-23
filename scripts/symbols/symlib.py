@@ -5,7 +5,7 @@ Everything a symbol needs, built from a handful of primitives:
 * `Shape`   - a list of white-masked primitives (strokes / fills / glyph outlines) that can be
               re-rendered in any colour, optionally "grown" (used for periwinkle hems).
 * `lit()`   - Shader 1/9 satin volume (base radial + bottom bounce; crown bloom on glass and metal) poured through a
-              <mask> built from a Shape, plus a soft chromatic contact shadow (Spec 03, 12.1, 12.2).
+              <mask> built from a Shape, plus a soft chromatic contact shadow on the layers beneath it (Spec 03, 12.1, 12.8).
 * `tile()`  - the shared 98x98 / rx 22 satin badge with a deepened lower lip (Spec 06.9).
 * `pict()`  - bold rounded white pictograms standing on a tile (shadowed in the tile's deep hue).
 * `sphere()`- r=56 three-pass sphere for circles / emissives.
@@ -331,6 +331,7 @@ class G:
         # many descriptions insert a colour name after "a"
         self.stem, self.title, self.desc = stem, title, re.sub(r"\ba (?=orange\b)", "an ", desc)
         self.defs, self.layers, self._ids = [], [], set()
+        self.surf = []  # (shape, mask id, clip attribute, safe box) of every surface drawn so far; contact shadows land only on these
 
     def i(self, name):
         return f"s{self.stem}-{name}"
@@ -366,6 +367,35 @@ def esc(s):
 
 
 # ------------------------------------------------------------------------------ shading
+SHADOW_REACH = 5.1  # 3 sigma of the 1.6 blur plus the 0.3 grow
+
+
+def _shadow_box(bb, off):
+    return (bb[0] + off[0] - SHADOW_REACH, bb[1] + off[1] - SHADOW_REACH, bb[2] + off[0] + SHADOW_REACH, bb[3] + off[1] + SHADOW_REACH)
+
+
+def _receivers(g, bb, off):
+    """Surfaces already drawn that a shadow of `bb` can reach (spec 12.8: with none, there is no shadow)."""
+    a = _shadow_box(bb, off)
+    return [u for u in g.surf if a[0] < u[0].bbox()[2] and a[2] > u[0].bbox()[0] and a[1] < u[0].bbox()[3] and a[3] > u[0].bbox()[1]]
+
+
+def _inner_box(shape):
+    """Box that is certainly inside a disc (its inscribed square); None when unknown. tile() sets its own."""
+    if len(shape.prims) == 1 and len(shape.prims[0]) == 6 and shape.prims[0][0] == "fill" and shape.prims[0][4] == IDENT:
+        x0, y0, x1, y1 = shape.prims[0][2]
+        k = (x1 - x0) * 0.1465
+        return (x0 + k, y0 + k, x1 - k, y1 - k)
+    return None
+
+
+def _holds(box, bb, off):
+    if not box:
+        return False
+    a = _shadow_box(bb, off)
+    return box[0] <= a[0] and box[1] <= a[1] and box[2] >= a[2] and box[3] >= a[3]
+
+
 def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=False, bounce=None,
         gloss=True, shadow_off=(1.0, 1.6), crown=0.5, flat=False, shine=None):
     """Pour a satin volume through `shape` (see module doc). `crown` and `gloss` only apply where the surface shines:
@@ -407,11 +437,20 @@ def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=Fals
                       f'<stop offset="0%" stop-color="{mix(rp["highlight"], "#FFFFFF", .55)}" stop-opacity="{crown}" /><stop offset="100%" stop-color="{rp["highlight"]}" stop-opacity="0" /></radialGradient>')
     xml = ""
     shc = rp["deep"] if shadow == "auto" else shadow
-    if shc:
-        guard = g.guard()
+    under = _receivers(g, sbb, shadow_off) if shc else []
+    if under:
         bl = g.blur(1.6)
         shx = f'<g transform="translate({f(shadow_off[0])} {f(shadow_off[1])})" filter="url(#{bl})" opacity="{shadow_op}">{shape.render(shc, grow=0.6)}</g>'
-        xml += f'<g clip-path="url(#{guard})">{shx}</g>\n    '
+        if any(_holds(box, sbb, shadow_off) for *_, box in under):
+            attr = f'clip-path="url(#{g.guard()})"'
+        elif len(under) == 1:
+            attr = f'{under[0][2]}="url(#{under[0][1]})"'
+        else:
+            sid = g.i(f"{name}-on")
+            g.defs.append(f'<mask id="{sid}" maskUnits="userSpaceOnUse" {rb}>{"".join(u[0].render("#FFFFFF") for u in under)}</mask>')
+            attr = f'mask="url(#{sid})"'
+        xml += f'<g {attr}>{shx}</g>\n    '
+    g.surf.append((shape, mid, "clip-path" if single else "mask", _inner_box(shape)))
     xml += f'<g {"clip-path" if single else "mask"}="url(#{mid})"><rect {rb} fill="url(#{base})" />'
     xml += f'<rect {rb} fill="url(#{bnc})" />'
     if shine:
@@ -463,7 +502,9 @@ def tile(g, ramp, x=15, y=15, w=98, h=98, rx=22, name="tile", hem=False, gloss=T
     """The shared satin badge with a deepened lower lip."""
     rp = RAMPS[ramp] if isinstance(ramp, str) else ramp
     sh = shape_rrect(x, y, w, h, rx)
-    lit(g, name, sh, ramp, bbox=(x, y, x + w, y + h), shadow_op=0.26, shadow_off=(1.0, 2.0), hem=hem, gloss=gloss)
+    lit(g, name, sh, ramp, bbox=(x, y, x + w, y + h), hem=hem, gloss=gloss)
+    k = rx * 0.293  # inset at which the corners of the box still lie inside the rounded corners
+    g.surf[-1] = g.surf[-1][:3] + ((x + k, y + k, x + w - k, y + h - k),)
     cid = g.i(f"{name}-clip")
     g.defs.append(f'<clipPath id="{cid}"><path d="{rrect_d(x, y, w, h, rx)}" /></clipPath>')
     low = g.i(f"{name}-lip")
@@ -485,7 +526,7 @@ def ink(g, name, shape, bbox=None, ramp="plum", shadow=None):
 
 
 def sphere(g, ramp, cx=64, cy=64, r=56, name="orb", hem=False):
-    lit(g, name, Shape().disc(cx, cy, r), ramp, bbox=(cx - r, cy - r, cx + r, cy + r), shadow_op=0.24, hem=hem)
+    lit(g, name, Shape().disc(cx, cy, r), ramp, bbox=(cx - r, cy - r, cx + r, cy + r), hem=hem)
 
 
 def write(g):

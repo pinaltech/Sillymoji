@@ -6,12 +6,9 @@
     <mask id="s2757-mark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 57.23 20.21 C 57.1 18.41 58.42 17 60.22 17 L 67.78 17 C 69.58 17 70.9 18.41 70.77 20.21 L 66.68 77.51 C 66.58 78.9 65.4 80 64 80 L 64 80 C 62.6 80 61.42 78.9 61.32 77.51 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" /><circle cx="64" cy="110" r="11" fill="#FFFFFF" /></mask>
     <radialGradient id="s2757-mark-base" gradientUnits="userSpaceOnUse" cx="62.81" cy="49.06" r="80.66" fx="59.24" fy="25.08"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s2757-mark-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="124.27" r="50.14"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <clipPath id="s2757-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
-    <filter id="s2757-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
   </defs>
 
   <g id="layer-mark">
-    <g clip-path="url(#s2757-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2757-blur-16)" opacity="0.28"><path d="M 57.23 20.21 C 57.1 18.41 58.42 17 60.22 17 L 67.78 17 C 69.58 17 70.9 18.41 70.77 20.21 L 66.68 77.51 C 66.58 78.9 65.4 80 64 80 L 64 80 C 62.6 80 61.42 78.9 61.32 77.51 Z" fill="#9C1143" stroke="#9C1143" stroke-width="10.6" stroke-linejoin="round" /><circle cx="64" cy="110" r="11" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
     <g mask="url(#s2757-mark-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2757-mark-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2757-mark-bounce)" /></g>
   </g>
 </svg>
