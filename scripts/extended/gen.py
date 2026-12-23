@@ -30,6 +30,8 @@ WAVES = [
     "waves.wave14_hands",
     "waves.wave15_flowers",
     "waves.wave16_objects",
+    "waves.wave17_cats",
+    "waves.wave18_currency_scripts",
 ]
 for _w in WAVES:
     importlib.import_module(_w)

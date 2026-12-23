@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-131fa desc-131fa">
+  <title id="title-131fa">Egyptian hieroglyph crescent moon (U+131FA)</title>
+  <desc id="desc-131fa">Sillymoji egyptian hieroglyph crescent moon: egyptian hieroglyph crescent moon: a satin gold hieroglyph on a lapis-blue rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s131fa-p0-mask"><path d="M 12 38 C 12 23.44 23.44 12 38 12 L 90 12 C 104.56 12 116 23.44 116 38 L 116 90 C 116 104.56 104.56 116 90 116 L 38 116 C 23.44 116 12 104.56 12 90 Z" /></clipPath>
+    <radialGradient id="s131fa-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s131fa-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s131fa-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s131fa-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s131fa-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M49 -4Q49 -72 77 -142Q105 -212 158.5 -275Q212 -338 289.5 -387.5Q367 -437 465.5 -465.5Q564 -494 682 -494Q800 -494 899 -465.5Q998 -437 1075 -387.5Q1152 -338 1205.5 -275Q1259 -212 1287 -142Q1315 -72 1315 -4H1288Q1275 -31 1239.5 -73Q1204 -115 1148.5 -161.5Q1093 -208 1020 -248Q950 -196 863.5 -166Q777 -136 682 -136Q588 -136 501.5 -166Q415 -196 344 -248Q272 -208 216.5 -161.5Q161 -115 125.5 -73Q90 -31 76 -4ZM1295 -27Q1293 -90 1264.5 -154Q1236 -218 1184 -275.5Q1132 -333 1057.5 -377.5Q983 -422 889 -448Q795 -474 682 -474Q543 -474 431.5 -435Q320 -396 240.5 -331.5Q161 -267 117.5 -188.5Q74 -110 69 -32Q87 -61 124.5 -102.5Q162 -144 218 -188Q274 -232 345 -270.5Q416 -309 501 -333Q586 -357 682 -357Q780 -357 866 -332Q952 -307 1024 -267.5Q1096 -228 1151.5 -183Q1207 -138 1243.5 -96.5Q1280 -55 1295 -27ZM682 -156Q771 -156 852.5 -182.5Q934 -209 1001 -258Q933 -293 853 -315.5Q773 -338 682 -338Q592 -338 511.5 -315.5Q431 -293 363 -258Q431 -209 512 -182.5Q593 -156 682 -156Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="49.97" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 23.06 78.95)" /></mask>
+    <radialGradient id="s131fa-p1-base" gradientUnits="userSpaceOnUse" cx="60.2" cy="51.84" r="56.24" fx="48.8" fy="35.12"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s131fa-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.28" r="34.96"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s131fa-p1-crown" gradientUnits="userSpaceOnUse" cx="51.84" cy="38.92" r="24.32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s131fa-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131fa-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s131fa-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131fa-p1-crown)" /><ellipse cx="48.8" cy="41.2" rx="12.92" ry="5.38" transform="rotate(-24 48.8 41.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131fa-blur-11)" /></g>
+  </g>
+</svg>

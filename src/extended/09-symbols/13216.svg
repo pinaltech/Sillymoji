@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-13216 desc-13216">
+  <title id="title-13216">Egyptian hieroglyph water (U+13216)</title>
+  <desc id="desc-13216">Sillymoji egyptian hieroglyph water: egyptian hieroglyph water: a satin gold hieroglyph on a lapis-blue rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s13216-p0-mask"><path d="M 12 38 C 12 23.44 23.44 12 38 12 L 90 12 C 104.56 12 116 23.44 116 38 L 116 90 C 116 104.56 104.56 116 90 116 L 38 116 C 23.44 116 12 104.56 12 90 Z" /></clipPath>
+    <radialGradient id="s13216-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s13216-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s13216-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s13216-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s13216-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M278 81 206 -8 136 74H49L208 -114L277 -30L341 -115L407 -31L468 -115L536 -30L599 -115L662 -30L729 -115L790 -30L856 -115L920 -30L989 -114L1148 74H1062L991 -8L919 81L854 -7L790 81L727 -7L662 81L599 -7L536 81L471 -7L408 81L343 -7ZM90 55H127L207 -39L277 48L343 -40L408 47L471 -40L536 47L599 -40L662 47L727 -40L790 47L854 -40L920 48L990 -39L1070 55H1106L989 -83L919 1L856 -83L789 2L728 -83L662 2L599 -83L536 2L469 -82L408 2L341 -83L278 1L208 -83Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="43.38" stroke-linejoin="round" transform="matrix(0.07 0 0 0.07 22.61 65.18)" /></mask>
+    <radialGradient id="s13216-p1-base" gradientUnits="userSpaceOnUse" cx="60.2" cy="51.84" r="56.24" fx="48.8" fy="35.12"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s13216-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.28" r="34.96"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s13216-p1-crown" gradientUnits="userSpaceOnUse" cx="51.84" cy="38.92" r="24.32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s13216-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s13216-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s13216-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s13216-p1-crown)" /><ellipse cx="48.8" cy="41.2" rx="12.92" ry="5.38" transform="rotate(-24 48.8 41.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s13216-blur-11)" /></g>
+  </g>
+</svg>

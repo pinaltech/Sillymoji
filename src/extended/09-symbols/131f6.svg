@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-131f6 desc-131f6">
+  <title id="title-131f6">Egyptian hieroglyph sun with rays (U+131F6)</title>
+  <desc id="desc-131f6">Sillymoji egyptian hieroglyph sun with rays: egyptian hieroglyph sun with rays: a satin gold hieroglyph on a lapis-blue rounded tablet</desc>
+
+  <defs>
+    <clipPath id="s131f6-p0-mask"><path d="M 12 38 C 12 23.44 23.44 12 38 12 L 90 12 C 104.56 12 116 23.44 116 38 L 116 90 C 116 104.56 104.56 116 90 116 L 38 116 C 23.44 116 12 104.56 12 90 Z" /></clipPath>
+    <radialGradient id="s131f6-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s131f6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s131f6-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
+    <filter id="s131f6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s131f6-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M67 203 49 196 231 -321Q188 -353 162 -401.5Q136 -450 136 -507Q136 -571 167 -623Q198 -675 250.5 -706Q303 -737 366 -737Q429 -737 481 -706Q533 -675 564 -623Q595 -571 595 -507Q595 -450 569.5 -401.5Q544 -353 500 -321L683 196L664 203L482 -310Q435 -281 375 -278V199H356V-278Q296 -281 249 -310ZM366 -297Q424 -297 471.5 -325.5Q519 -354 547.5 -402Q576 -450 576 -507Q576 -565 547.5 -612.5Q519 -660 471.5 -688.5Q424 -717 366 -717Q308 -717 260.5 -688.5Q213 -660 184.5 -612.5Q156 -565 156 -507Q156 -450 184.5 -402Q213 -354 260.5 -325.5Q308 -297 366 -297ZM366 -459Q346 -459 332 -473.5Q318 -488 318 -507Q318 -527 332 -541Q346 -555 366 -555Q386 -555 400 -541Q414 -527 414 -507Q414 -488 400 -473.5Q386 -459 366 -459ZM366 -479Q377 -479 385.5 -487.5Q394 -496 394 -507Q394 -519 385.5 -527.5Q377 -536 366 -536Q354 -536 345.5 -527.5Q337 -519 337 -507Q337 -496 345.5 -487.5Q354 -479 366 -479Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="37.11" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 34.41 85.59)" /></mask>
+    <radialGradient id="s131f6-p1-base" gradientUnits="userSpaceOnUse" cx="60.2" cy="51.84" r="56.24" fx="48.8" fy="35.12"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s131f6-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.28" r="34.96"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s131f6-p1-crown" gradientUnits="userSpaceOnUse" cx="51.84" cy="38.92" r="24.32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s131f6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131f6-blur-11)" /></g>
+  </g>
+  <g id="layer-p1">
+    <g mask="url(#s131f6-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131f6-p1-crown)" /><ellipse cx="48.8" cy="41.2" rx="12.92" ry="5.38" transform="rotate(-24 48.8 41.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131f6-blur-11)" /></g>
+  </g>
+</svg>

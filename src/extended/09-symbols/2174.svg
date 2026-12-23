@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2174 desc-2174">
+  <title id="title-2174">Small roman numeral five (U+2174)</title>
+  <desc id="desc-2174">Sillymoji small roman numeral five: small roman numeral five: a satin blue Roman numeral</desc>
+
+  <defs>
+    <mask id="s2174-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M211 0 0 -553H199L293 -226Q295 -222 298.5 -204Q302 -186 302 -170H305Q305 -187 308.5 -202Q312 -217 314 -225L412 -553H611L400 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.11" stroke-linejoin="round" transform="matrix(0.16 0 0 0.16 14 109.25)" /></mask>
+    <radialGradient id="s2174-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2174-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2174-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2174-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2174-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2174-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2174-p0-crown)" /></g>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-217d desc-217d">
+  <title id="title-217d">Small roman numeral one hundred (U+217D)</title>
+  <desc id="desc-217d">Sillymoji small roman numeral one hundred: small roman numeral one hundred: a satin blue Roman numeral</desc>
+
+  <defs>
+    <mask id="s217d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M318 10Q192 10 117 -58Q42 -126 42 -274Q42 -375 80 -438.5Q118 -502 183.5 -532.5Q249 -563 333 -563Q384 -563 429.5 -552Q475 -541 514 -521L458 -380Q424 -395 394.5 -404Q365 -413 333 -413Q290 -413 263 -379Q236 -345 236 -275Q236 -203 263.5 -172.5Q291 -142 334 -142Q375 -142 416.5 -155Q458 -168 495 -191V-39Q461 -17 418 -3.5Q375 10 318 10Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.73" stroke-linejoin="round" transform="matrix(0.17 0 0 0.17 15.48 112.25)" /></mask>
+    <radialGradient id="s217d-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s217d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s217d-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s217d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s217d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s217d-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s217d-p0-crown)" /></g>
+  </g>
+</svg>

@@ -86,20 +86,28 @@ def _(g):
     I(g, "M 64 91 V 96 M 56 100 Q 64 106 72 100", INKC, w=2.6)
 
 
-@sym("1f431", "cat face: an orange round head with pointed ears with pink inners, a cream muzzle, a small pink nose, long whiskers and big glossy eyes")
-def _(g):
+def cat_skull():
     # ears and skull are one silhouette, the ear sides running straight into the cheeks and the brow
     skull = Shape().fill(ell(64, 72, 48, 42))
     for s in (-1, 1):
         skull.fill(rpoly([(64 + s * 47.86, 68.8), (64 + s * 43, 14), (64 + s * 8, 38), (64 + s * 10, 66)], [0.01, 6, 3, 3]))
-    P(g, skull, "orange", bbox=(16, 14, 112, 114), gloss=True, crown=0.7)
-    for s in (-1, 1):
-        P(g, rpoly([(64 + s * 40.5, 46), (64 + s * 38.5, 24), (64 + s * 20, 38)], [3, 4, 3]), "pink", sh=False, flat=True)
+    return skull
+
+
+def cat_features(g):
     P(g, ell(64, 88, 20, 14), "cream", sh=False, flat=False)
     eyes(g, 66, 18, 8)
     nose(g, 64, 82, 6, 4.4, "rose")
     I(g, "M 64 86 V 90 M 56 94 Q 64 100 64 90 Q 64 100 72 94", INKC, w=2.4)
     whiskers(g, 64, 88, 28, 7, 14)
+
+
+@sym("1f431", "cat face: an orange round head with pointed ears with pink inners, a cream muzzle, a small pink nose, long whiskers and big glossy eyes")
+def _(g):
+    P(g, cat_skull(), "orange", bbox=(16, 14, 112, 114), gloss=True, crown=0.7)
+    for s in (-1, 1):
+        P(g, rpoly([(64 + s * 40.5, 46), (64 + s * 38.5, 24), (64 + s * 20, 38)], [3, 4, 3]), "pink", sh=False, flat=True)
+    cat_features(g)
 
 
 @sym("1f981", "lion: a ring of dark golden-brown mane around a sandy-gold face with round ears, a cream muzzle, a plum nose and glossy eyes")

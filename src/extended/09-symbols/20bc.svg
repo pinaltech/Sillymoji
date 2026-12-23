@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-20bc desc-20bc">
+  <title id="title-20bc">Manat sign (U+20BC)</title>
+  <desc id="desc-20bc">Sillymoji manat sign: manat sign: a glossy teal coin with a pearl currency sign</desc>
+
+  <defs>
+    <clipPath id="s20bc-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <radialGradient id="s20bc-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s20bc-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s20bc-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+    <filter id="s20bc-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s20bc-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="47" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s20bc-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s20bc-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s20bc-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+    <mask id="s20bc-p2-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M55 -84Q55 -199 72 -278.5Q89 -358 126 -408.5Q163 -459 224 -486Q285 -513 372 -522V-714H558V-522Q645 -513 706 -488.5Q767 -464 804 -416.5Q841 -369 858 -291Q875 -213 875 -97V0H685V-95Q685 -172 677.5 -221.5Q670 -271 654.5 -300Q639 -329 615 -343Q591 -357 558 -363V-151H372V-363Q333 -355 304.5 -330Q276 -305 260.5 -250Q245 -195 245 -97V0H55Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="19.79" stroke-linejoin="round" transform="matrix(0.07 0 0 0.07 31.11 89.25)" /></mask>
+    <linearGradient id="s20bc-p2-base" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="98" y2="98"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s20bc-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="100.04" r="31.28"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s20bc-p2-crown" gradientUnits="userSpaceOnUse" cx="53.12" cy="41.56" r="21.76"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g clip-path="url(#s20bc-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s20bc-blur-11)" /></g>
+  </g>
+  <g id="layer-p1" opacity="0.5">
+    <g mask="url(#s20bc-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p1-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s20bc-blur-11)" /></g>
+  </g>
+  <g id="layer-p2">
+    <g mask="url(#s20bc-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s20bc-p2-crown)" /></g>
+  </g>
+</svg>

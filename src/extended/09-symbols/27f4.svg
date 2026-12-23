@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-27f4 desc-27f4">
+  <title id="title-27f4">Right arrow with circled plus (U+27F4)</title>
+  <desc id="desc-27f4">Sillymoji right arrow with circled plus: right arrow with circled plus: a satin blue arrow</desc>
+
+  <defs>
+    <mask id="s27f4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 -244V-315H195Q204 -390 246 -450Q288 -510 353 -545.5Q418 -581 495 -581Q572 -581 637 -546Q702 -511 744.5 -450.5Q787 -390 796 -315H931Q883 -368 835 -474H892Q945 -413 1000 -367.5Q1055 -322 1112 -293V-265Q1055 -236 1000 -191Q945 -146 892 -84H835Q884 -191 931 -244H796Q787 -169 745 -108.5Q703 -48 638 -12.5Q573 23 495 23Q417 23 352.5 -12.5Q288 -48 246 -108.5Q204 -169 195 -244ZM267 -315H460V-507Q411 -500 370 -473Q329 -446 302 -405.5Q275 -365 267 -315ZM531 -315H724Q716 -365 689 -405.5Q662 -446 621.5 -473Q581 -500 531 -507ZM267 -244Q274 -194 301 -153Q328 -112 369 -85Q410 -58 460 -51V-244ZM531 -244V-51Q581 -58 622 -85Q663 -112 690 -153Q717 -194 724 -244Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="39.53" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 8.1 90.82)" /></mask>
+    <radialGradient id="s27f4-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s27f4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s27f4-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s27f4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s27f4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s27f4-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s27f4-p0-crown)" /></g>
+  </g>
+</svg>

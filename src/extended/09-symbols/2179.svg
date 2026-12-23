@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2179 desc-2179">
+  <title id="title-2179">Small roman numeral ten (U+2179)</title>
+  <desc id="desc-2179">Sillymoji small roman numeral ten: small roman numeral ten: a satin blue Roman numeral</desc>
+
+  <defs>
+    <mask id="s2179-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M5 0 183 -282 14 -553H231L315 -398L401 -553H618L445 -282L625 0H408L315 -168L222 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.2" stroke-linejoin="round" transform="matrix(0.16 0 0 0.16 13.19 108.6)" /></mask>
+    <radialGradient id="s2179-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2179-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2179-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2179-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2179-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2179-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2179-p0-crown)" /></g>
+  </g>
+</svg>

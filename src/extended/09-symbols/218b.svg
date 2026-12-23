@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-218b desc-218b">
+  <title id="title-218b">Turned digit three (U+218B)</title>
+  <desc id="desc-218b">Sillymoji turned digit three: turned digit three: a satin teal digit</desc>
+
+  <defs>
+    <mask id="s218b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M299 43Q187 43 126 -12.5Q65 -68 65 -160Q65 -223 92 -267Q119 -311 166 -339Q46 -390 46 -523Q46 -589 76 -641.5Q106 -694 169.5 -724.5Q233 -755 335 -755Q388 -755 445 -744.5Q502 -734 557 -706L556 -547Q428 -611 332 -611Q271 -611 239 -585Q207 -559 207 -514Q207 -463 246.5 -443Q286 -423 356 -423H456L455 -276H355Q292 -276 259.5 -250Q227 -224 227 -178Q227 -140 250.5 -121Q274 -102 315 -102Q358 -102 399 -120.5Q440 -139 484 -169L563 -58Q515 -18 453 12.5Q391 43 299 43Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.31" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 27.37 106.83)" /></mask>
+    <radialGradient id="s218b-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s218b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s218b-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s218b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s218b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s218b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s218b-p0-crown)" /></g>
+  </g>
+</svg>

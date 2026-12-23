@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-27f8 desc-27f8">
+  <title id="title-27f8">Long leftwards double arrow (U+27F8)</title>
+  <desc id="desc-27f8">Sillymoji long leftwards double arrow: long leftwards double arrow: a satin blue arrow</desc>
+
+  <defs>
+    <mask id="s27f8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M335 33Q282 -29 212 -103.5Q142 -178 51 -266V-292Q142 -380 212 -455Q282 -530 335 -591H392Q347 -502 282 -408H1507V-337H230Q207 -306 183 -279Q207 -252 230 -221H1507V-150H282Q347 -56 392 33Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="54.24" stroke-linejoin="round" transform="matrix(0.07 0 0 0.07 9.43 83.55)" /></mask>
+    <radialGradient id="s27f8-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s27f8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s27f8-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s27f8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s27f8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s27f8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s27f8-p0-crown)" /></g>
+  </g>
+</svg>

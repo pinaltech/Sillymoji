@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2184 desc-2184">
+  <title id="title-2184">Latin small letter reversed c (U+2184)</title>
+  <desc id="desc-2184">Sillymoji latin small letter reversed c: latin small letter reversed c: a satin blue Roman numeral</desc>
+
+  <defs>
+    <mask id="s2184-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M225 -563Q306 -563 366 -534.5Q426 -506 459 -443.5Q492 -381 492 -279Q492 -130 418 -60Q344 10 220 10Q159 10 120.5 -1Q82 -12 44 -38V-202Q80 -175 116.5 -160.5Q153 -146 204 -146Q241 -146 268 -176.5Q295 -207 295 -279Q295 -347 268 -378Q241 -409 200 -409Q168 -409 140.5 -398.5Q113 -388 84 -372L29 -520Q62 -539 111 -551Q160 -563 225 -563Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.73" stroke-linejoin="round" transform="matrix(0.17 0 0 0.17 18.54 112.25)" /></mask>
+    <radialGradient id="s2184-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2184-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s2184-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <g id="layer-p0">
+    <g mask="url(#s2184-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2184-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2184-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2184-p0-crown)" /></g>
+  </g>
+</svg>
