@@ -475,21 +475,30 @@ def _(g):
     g.xf = None
 
 
-@sym("1fabd", "wing: a lush asymmetric outstretched pearl-white angel wing with three softly overlapping scalloped tiers of plump flight feathers")
+def feather_d(a, c, b, w):
+    """Feather blade along the quadratic a-c-b: narrow root, full belly past the middle, rounded nose at b."""
+    left, right = [], []
+    for t, k in ((0, 0.62), (0.3, 0.88), (0.6, 1.0), (0.82, 0.86), (0.95, 0.5)):
+        x, y = ((1 - t) ** 2 * a[i] + 2 * t * (1 - t) * c[i] + t * t * b[i] for i in (0, 1))
+        dx, dy = (2 * (1 - t) * (c[i] - a[i]) + 2 * t * (b[i] - c[i]) for i in (0, 1))
+        n = math.hypot(dx, dy)
+        left.append((x + dy / n * w * k / 2, y - dx / n * w * k / 2))
+        right.append((x - dy / n * w * k / 2, y + dx / n * w * k / 2))
+    return smooth_d(left + [b] + right[::-1], closed=True)
+
+
+@sym("1fabd", "wing: a raised pearl-white wing with a smooth curved leading edge, a short row of covert feathers and a long row of broad overlapping flight feathers, longest at the wing tip")
 def _(g):
-    for base, tip, w, ramp in (
-        ((66, 34), (115, 18), 15, "white_fur"), ((60, 40), (116, 38), 15.5, RAMP_WING_SHADOW),
-        ((52, 46), (110, 59), 16, "white_fur"), ((44, 52), (98, 78), 16, RAMP_WING_SHADOW),
-        ((34, 58), (81, 93), 16, "white_fur"), ((28, 64), (62, 104), 16, RAMP_WING_SHADOW),
-        ((22, 70), (41, 108), 15, "white_fur"),
-    ):
-        mid = ((base[0] + tip[0]) / 2 + 3, (base[1] + tip[1]) / 2 - 4)
-        P(g, ribbon_d([base, mid, tip], w * 1.45, w * 0.56), ramp, hem=True, sh=True, bbox=(14, 10, 124, 116), gloss=False)
-        I(g, smooth_d([mid, ((mid[0] + tip[0]) / 2 + 0.8, (mid[1] + tip[1]) / 2 - 0.8), (mid[0] * 0.2 + tip[0] * 0.8, mid[1] * 0.2 + tip[1] * 0.8)]), "#8596CC", w=1.8, op=0.6)
-    arm = ("M 14 82 C 8 52 24 20 56 14 C 80 9 104 9 116 13 C 123 16 120 25 112 25 C 100 27 92 34 84 36 "
-           "C 84 45 74 49 68 45 C 68 54 58 59 52 54 C 51 63 41 68 37 62 C 37 72 30 80 26 76 C 26 85 18 90 14 82 Z")
-    P(g, arm, "white_fur", hem=True, sh=True, bbox=(12, 9, 122, 90), gloss=True, crown=0.6)
-    I(g, "M 26 56 Q 42 30 76 22", "#94A4D6", w=2.4, op=0.55, clip=arm)
+    # neighbouring blades overlap for most of their length, so the row reads as one sheet with a scalloped edge, not as fingers
+    flight = (((20, 80), (22, 100), (34, 114), 20), ((22, 70), (32, 96), (54, 109), 22), ((26, 58), (46, 88), (75, 98), 23), ((32, 46), (62, 76), (94, 82), 23.5),
+              ((42, 36), (78, 60), (108, 63), 23), ((52, 27), (90, 43), (117, 42), 22), ((60, 19), (94, 26), (122, 19), 21))
+    for a, c, b, w in flight:
+        P(g, feather_d(a, c, b, w), RAMP_WING_SHADOW, hem=True, sh=True, bbox=(6, 6, 124, 124))
+    coverts = (((20, 68), (26, 80), (40, 88), 19), ((26, 54), (40, 72), (60, 77), 20), ((36, 42), (56, 58), (78, 60), 20), ((48, 30), (70, 42), (92, 41), 19))
+    for a, c, b, w in coverts:
+        P(g, feather_d(a, c, b, w), "white_fur", hem=True, sh=True, bbox=(4, 10, 112, 112))
+    arm = "M 20 95 C 11 93 7 78 9 64 C 13 34 38 13 70 9 C 82 7.5 94 8 103 10 C 108 11.5 108 16 103 17 C 86 20 72 26 61 35 C 47 46 37 60 32 78 C 30 87 27 97 20 95 Z"
+    P(g, arm, "white_fur", hem=True, sh=True, bbox=(8, 6, 112, 104))
 
 
 @sym("1f426-200d-1f525", "phoenix: a soaring fiery bird in left-facing side view with swept-back flame crest plumes, layered flame-tipped wings and flowing tail streamers")
