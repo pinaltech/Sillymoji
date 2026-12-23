@@ -1112,7 +1112,6 @@ Items still open for second-pass polish (items resolved in Passes 1–2, Food Pa
 | Cat/monkey/invader micro-features | Fine at `128px`, mushy at `16px` | Slightly larger whiskers/ears, fewer fine strokes | Crisp in the `16px` inline strip |
 | Hands, other poses (`✌️ 🤞 🤟 🤘 🤙 👌 🤌 🫰 🙌` …) | Still built from the original pill/finger helpers (straight seams remain on open hands); whole-hand shadow is gone, anatomy is not yet reworked | Extend the staggered-digit / per-finger-group pattern of `thumb_up_groups()` to open and gesture hands | Natural finger fan at `48px`; no ruler-straight seams |
 | Single-prim `lit()` for strokes | Stroked single paths (`L()`) still use a `<mask>`; fine for `COLRv1` (§29) but heavier than a clip | Outline strokes once at author time and reuse `<clipPath>` | `< 1.1` mask per glyph on average |
-| `🌌 💫` `COLRv1` fidelity | Large blur / gradient-fade mask approximated (ΔE `3.7` / `3.3`) | Author the fade as a gradient-filled shape instead of a gradient mask | ΔE `< 2.5` |
 
 ---
 
@@ -1544,13 +1543,12 @@ Sequences (ZWJ, skin tones, flags, keycaps, `FE0F`) come from the `GSUB` ligatur
 
 ### 29.4 Gate 7 — `COLRv1` Parity
 
-`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for the shipped `Sillymoji-COLRv1.ttf` after the hem/shadow/clip changes: **mean `0.38`, max `3.51`, `2` of `3,972` glyphs ≥ `2.5`** (`1f30c` Milky Way: large nebula blur; `1f4ab` Dizzy: gradient-faded swirl tail, whose gradient mask is approximated by its silhouette); `1f32b` Fog is the next at `2.5`. Per-glyph data: `dist/qa/colrv1-parity.json`. The extended font scores mean `0.30` over its own glyphs (`--src src/extended`); the worst drawn glyphs are `1f572` (`11.4`) and `1fa28` (`5.2`). The invisible musical controls `1d173`–`1d17a` read `11`–`16` because HarfBuzz hides them.
+`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for `Sillymoji-COLRv1.ttf`: **mean `0.34`, max `1.86` (`1f49e`), `0` of `3,972` glyphs ≥ `2.5`**. Fades and wide glows are drawn with gradient stops, because a gradient mask is reduced to its silhouette and a wide blur turns into visible bands. Per-glyph data: `dist/qa/colrv1-parity.json`. The extended font scores mean `0.30` over its own glyphs (`--src src/extended`); the worst drawn glyphs are `1f572` (`11.4`) and `1fa28` (`5.2`). The invisible musical controls `1d173`–`1d17a` read `11`–`16` because HarfBuzz hides them.
 
 ### 29.5 Known Limitations
 
 | Item | Problem | Recommended fix |
 | --- | --- | --- |
-| `🌌 💫` | Large blur / gradient-fade mask approximated | Author the fade as a gradient-filled shape |
 | `sbix` size | `~75 MB` (`4,024` glyphs × `4` strikes) | Ship only the `64` and `256` strikes for Apple targets |
 | Web SVG weight | `~70 MB` (blur and long paths dominate) | `svgo` path rounding, brotli on the CDN |
 | Browser support | Desktop Firefox does not render `CBDT` web fonts; `sbix` is Apple-only | `COLRv1` for the web, `sbix`/`CBDT` for native |

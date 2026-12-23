@@ -163,12 +163,25 @@ def _(g):
     sparkles(g, ((22, 26, 12), (104, 24, 9), (100, 100, 11)))
 
 
+def nebula(g, blobs):
+    """Elliptical gradient glows inside CARD; COLRv1 draws these exactly, while a wide blur turns into bands."""
+    cid = g.i("nebula-clip")
+    g.defs.append(f'<clipPath id="{cid}"><path d="{CARD}" /></clipPath>')
+    out = []
+    for n, (cx, cy, rx, ry, rot, color, op) in enumerate(blobs):
+        gid = g.i(f"nebula{n}")
+        stops = "".join(f'<stop offset="{o}%" stop-color="{color}" stop-opacity="{f(op * a)}" />' for o, a in ((0, 1), (25, 0.84), (50, 0.46), (75, 0.13), (100, 0)))
+        g.defs.append(f'<radialGradient id="{gid}">{stops}</radialGradient>')
+        out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({rot} {cx} {cy})" fill="url(#{gid})" />')
+    g.layer("nebula", f'<g clip-path="url(#{cid})">{"".join(out)}</g>')
+
+
 @sym("1f30c", "milky way: a deep indigo night-sky card with a glowing teal-and-pink galaxy band and white stars")
 def _(g):
     P(g, CARD, "navy", bbox=(10, 12, 118, 116), crown=0.2)
-    soft(g, "M 8 100 C 30 70 60 70 80 46 C 92 34 104 30 122 24 L 122 44 C 100 52 92 64 76 80 C 56 100 30 110 8 112 Z", "#DE6BFF", 0.55, 6, clip=CARD)
-    soft(g, "M 10 92 C 34 70 56 64 78 42 C 92 28 104 24 120 20", "#5CEAD4", 0.55, 4, clip=CARD)
-    soft(g, "M 20 100 C 44 78 66 72 92 48", "#FFFCE0", 0.5, 3, clip=CARD)
+    nebula(g, ((30, 96, 40, 22, -34, "#DE6BFF", 0.62), (62, 72, 44, 21, -40, "#DE6BFF", 0.62), (98, 44, 40, 19, -30, "#DE6BFF", 0.62),
+               (34, 75, 40, 11, -37, "#5CEAD4", 0.48), (66, 51, 42, 11, -38, "#5CEAD4", 0.48), (98, 28, 40, 11, -31, "#5CEAD4", 0.48),
+               (56, 75, 40, 7, -39, "#FFFCE0", 0.6)))
     for x, y, r_ in ((26, 32, 2.6), (50, 24, 2), (84, 28, 2.4), (100, 56, 2), (34, 62, 1.8), (70, 100, 2.2), (96, 98, 2.8), (18, 84, 1.8), (60, 50, 1.6), (108, 36, 1.8)):
         I(g, Shape().disc(x, y, r_), "#FFFCE0")
     HL(g, "M 22 20 Q 40 16 60 18", 3, 0.3)

@@ -1798,7 +1798,22 @@ def e_1f4ab():
       <stop offset="100%" stop-color="#FF832B" />
     </radialGradient>''')
     star = round_poly(star_pts(62, 68, 34, 16), 5)
-    d.add(G("layer-swirl", arc_stroke(d, "swirl", (64, 66), 52, 52, 150, 395, 0, 7.5, "yellow")))
+    # the tail fades through the stroke's own gradient: COLRv1 has no gradient masks
+    d.d("swirl-g", '''<linearGradient id="@swirl-g" gradientUnits="userSpaceOnUse" x1="14" y1="84" x2="112" y2="55">
+      <stop offset="0%" stop-color="#FFE03D" stop-opacity="0" />
+      <stop offset="14%" stop-color="#FFE03D" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#FFE650" stop-opacity="1" />
+      <stop offset="66%" stop-color="#FFD235" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFA81E" stop-opacity="1" />
+    </linearGradient>''')
+    d.d("swirl-end", '''<radialGradient id="@swirl-end" gradientUnits="userSpaceOnUse" cx="106" cy="98" r="42">
+      <stop offset="0%" stop-color="#E0711F" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E0711F" stop-opacity="0" />
+    </radialGradient>''')
+    a0, a1 = math.radians(150), math.radians(395)
+    p0, p1 = ((64 + 52 * math.cos(a), 66 + 52 * math.sin(a)) for a in (a0, a1))
+    swirl = f'd="M {pt(p0)} A 52 52 0 1 1 {pt(p1)}" fill="none" stroke-width="7.5" stroke-linecap="round"'
+    d.add(G("layer-swirl", f'<path {swirl} stroke="url(#@swirl-g)" />', f'<path {swirl} stroke="url(#@swirl-end)" />'))
     d.add(G("layer-star", f'<path d="{star}" fill="url(#@star-g)" />',
             '<ellipse cx="52" cy="58" rx="6" ry="3.2" transform="rotate(-35 52 58)" fill="#FFFFFF" fill-opacity="0.8" />'))
     d.add(G("layer-sparkles", sparkle(d, "sp1", 18, 100, 9), sparkle(d, "sp2", 112, 104, 8)))

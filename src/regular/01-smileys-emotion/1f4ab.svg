@@ -13,29 +13,17 @@
       <stop offset="80%" stop-color="#FFB326" />
       <stop offset="100%" stop-color="#FF832B" />
     </radialGradient>
-    <linearGradient id="s1f4ab-swirl-fade" gradientUnits="userSpaceOnUse" x1="18.97" y1="92" x2="106.6" y2="95.83">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    <linearGradient id="s1f4ab-swirl-g" gradientUnits="userSpaceOnUse" x1="14" y1="84" x2="112" y2="55">
+      <stop offset="0%" stop-color="#FFE03D" stop-opacity="0" />
+      <stop offset="14%" stop-color="#FFE03D" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#FFE650" stop-opacity="1" />
+      <stop offset="66%" stop-color="#FFD235" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFA81E" stop-opacity="1" />
     </linearGradient>
-    <radialGradient id="s1f4ab-swirl-base" gradientUnits="userSpaceOnUse" cx="58.43" cy="49.29" r="70.57" fx="47.29" fy="28.86">
-      <stop offset="0%" stop-color="#FFFAC0" />
-      <stop offset="26%" stop-color="#FFE03D" />
-      <stop offset="56%" stop-color="#FFC52E" />
-      <stop offset="84%" stop-color="#FFA81E" />
-      <stop offset="100%" stop-color="#E0711F" />
+    <radialGradient id="s1f4ab-swirl-end" gradientUnits="userSpaceOnUse" cx="106" cy="98" r="42">
+      <stop offset="0%" stop-color="#E0711F" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E0711F" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f4ab-swirl-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.86" r="40.86">
-      <stop offset="0%" stop-color="#FFB070" stop-opacity="0.72" />
-      <stop offset="48%" stop-color="#FFC15E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFA81E" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="s1f4ab-swirl-crown" gradientUnits="userSpaceOnUse" cx="56.57" cy="28.86" r="31.57">
-      <stop offset="0%" stop-color="#FFFCD6" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFED7E" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
-    </radialGradient>
-    <mask id="s1f4ab-clip-swirl" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 18.97 92 A 52 52 0 1 1 106.6 95.83" fill="none" stroke="url(#s1f4ab-swirl-fade)" stroke-width="7.5" stroke-linecap="round" /></mask>
     <radialGradient id="s1f4ab-sp1-g" gradientUnits="userSpaceOnUse" cx="18" cy="100" r="9">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="30%" stop-color="#FFFCE0" />
@@ -51,12 +39,8 @@
   </defs>
 
   <g id="layer-swirl">
-    <g mask="url(#s1f4ab-clip-swirl)">
-      <rect x="0" y="0" width="128" height="128" fill="url(#s1f4ab-swirl-base)" />
-      <ellipse cx="64" cy="118.93" rx="46.43" ry="37.14" fill="url(#s1f4ab-swirl-bounce)" />
-      <ellipse cx="56.57" cy="28.86" rx="31.57" ry="16.71" transform="rotate(-10 56.57 28.86)" fill="url(#s1f4ab-swirl-crown)" />
-
-    </g>
+    <path d="M 18.97 92 A 52 52 0 1 1 106.6 95.83" fill="none" stroke-width="7.5" stroke-linecap="round" stroke="url(#s1f4ab-swirl-g)" />
+    <path d="M 18.97 92 A 52 52 0 1 1 106.6 95.83" fill="none" stroke-width="7.5" stroke-linecap="round" stroke="url(#s1f4ab-swirl-end)" />
   </g>
 
   <g id="layer-star">
