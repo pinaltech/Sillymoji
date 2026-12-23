@@ -1203,13 +1203,11 @@ def g_1f62a():
 
 @reg("1f924")
 def g_1f924():
-    d = make("1f924", "Sillymoji drooling face on a lineless circular honey-gold sphere with dreamy half-closed glossy plum eyes under soft relaxed brows, a happy open smile, and a glossy pool of drool along the lower lip that spills over and strings down the chin.")
+    d = make("1f924", "Sillymoji drooling face on a lineless circular honey-gold sphere with blissful downward closed-eye arcs under soft raised brows, a happy open smile, and a glossy pool of drool along the lower lip that spills over and strings down the chin.")
     d.add(d.sphere())
-    # dreamy half-closed eyes (no lid stroke: the brows sit above, see spec 5.2 lid-vs-brow rule)
-    l = d.eye_lidded(44, 51, 8.6, 11.6, 46, 46, side=-1, lid=False).replace("<g>", '<g id="eye-left">', 1)
-    r = d.eye_lidded(84, 51, 8.6, 11.6, 46, 46, side=1, lid=False).replace("<g>", '<g id="eye-right">', 1)
-    d.add(layer("layer-eyes", l, r))
-    d.add(layer("layer-eyebrows", d.ink((28, 37), (41, 31.5), (54, 36), r=3.4), d.ink((100, 37), (87, 31.5), (74, 36), r=3.4)))
+    d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 43, 56)}</g>', f'<g id="eye-right">{closed_down_eye(d, 85, 56)}</g>'))
+    # spec 14.2 exception: raised brows keep >= 10px of skin above the lids so they do not read as double brows
+    d.add(layer("layer-eyebrows", d.ink((32, 33.5), (41, 26.5), (53, 30.5), r=3.3), d.ink((96, 33.5), (87, 26.5), (75, 30.5), r=3.3)))
     # drool wells up along the lower lip inside the mouth, spills over it and strings down the chin; pool and stream share one gradient
     mouth_d = map_path(MOUTH_D, affine(0.74, 0.64, 0, 1.5, 64, 71.9))
     pool = "M 38 86 Q 52 83.6 64 86.2 Q 75 88.4 90 81 L 90 98 L 38 98 Z"
