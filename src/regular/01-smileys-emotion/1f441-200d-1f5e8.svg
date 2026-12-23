@@ -61,7 +61,6 @@
   </defs>
 
   <g id="layer-bubble">
-    <path d="M 10 42 Q 10 16 36 16 L 92 16 Q 118 16 118 42 L 118 62 Q 118 88 92 88 L 64 88 Q 60 88 57.06 90.71 L 36.2 109.97 Q 34 112 34.25 109.01 L 35.75 90.99 Q 36 88 33 88 L 23 88 Q 10 88 10 75 Z" transform="translate(1.2 2)" fill="#2D32A6" fill-opacity="0.28" filter="url(#s1f441-200d-1f5e8-blur-shadow)" />
     <g fill="url(#s1f441-200d-1f5e8-bub-base)"><path d="M 10 42 Q 10 16 36 16 L 92 16 Q 118 16 118 42 L 118 62 Q 118 88 92 88 L 64 88 Q 60 88 57.06 90.71 L 36.2 109.97 Q 34 112 34.25 109.01 L 35.75 90.99 Q 36 88 33 88 L 23 88 Q 10 88 10 75 Z" /></g>
     <g clip-path="url(#s1f441-200d-1f5e8-clip-bub)">
       <ellipse cx="64" cy="112.86" rx="48.21" ry="34.29" fill="url(#s1f441-200d-1f5e8-bub-bounce)" />

@@ -44,9 +44,10 @@
     <linearGradient id="s1f6df-p12-base" gradientUnits="userSpaceOnUse" x1="76.75" y1="20.54" x2="101.46" y2="45.25"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#DDE3F3" /><stop offset="100%" stop-color="#9CA8D6" /></linearGradient>
     <radialGradient id="s1f6df-p12-bounce" gradientUnits="userSpaceOnUse" cx="89.1" cy="45.99" r="11.37"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
     <mask id="s1f6df-p12-hem0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect x="0" y="0" width="128" height="128" fill="#FFFFFF" /><path d="M 78.85 43.15 L 99.36 22.64" fill="none" stroke="#020005" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <clipPath id="s1f6df-p13-mask"><path d="M 6 105 C 6 100.52 9.52 97 14 97 L 114 97 C 118.48 97 122 100.52 122 105 L 122 108 C 122 112.48 118.48 116 114 116 L 14 116 C 9.52 116 6 112.48 6 108 Z" /></clipPath>
+    <clipPath id="s1f6df-p13-mask"><path d="M 6 101 Q 13.25 95 20.5 101 Q 27.75 106 35 101 Q 42.25 95 49.5 101 Q 56.75 106 64 101 Q 71.25 95 78.5 101 Q 85.75 106 93 101 Q 100.25 95 107.5 101 Q 114.75 106 122 101 C 122 112.2 98.8 116 64 116 C 29.2 116 6 112.2 6 101 Z" /></clipPath>
     <radialGradient id="s1f6df-p13-base" gradientUnits="userSpaceOnUse" cx="58.2" cy="103.46" r="85.84" fx="40.8" fy="99.28"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f6df-p13-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.57" r="53.36"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f6df-ic15"><path d="M 6 101 Q 13.25 95 20.5 101 Q 27.75 106 35 101 Q 42.25 95 49.5 101 Q 56.75 106 64 101 Q 71.25 95 78.5 101 Q 85.75 106 93 101 Q 100.25 95 107.5 101 Q 114.75 106 122 101 C 122 112.2 98.8 116 64 116 C 29.2 116 6 112.2 6 101 Z" /></clipPath>
     <mask id="s1f6df-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 97.94 24.06 C 116.69 42.8 116.69 73.2 97.94 91.94 L 79.56 73.56 C 88.15 64.96 88.15 51.04 79.56 42.44 Z" fill="#FFFFFF" /><path d="M 30.06 91.94 C 11.31 73.2 11.31 42.8 30.06 24.06 L 48.44 42.44 C 39.85 51.04 39.85 64.96 48.44 73.56 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -93,15 +94,15 @@
     <g clip-path="url(#s1f6df-p13-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6df-p13-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6df-p13-bounce)" /></g>
   </g>
   <g id="layer-i15">
-    <path d="M 18 103 q 7 -5 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    <g clip-path="url(#s1f6df-ic15)"><path d="M 6 101 Q 13.25 95 20.5 101 Q 27.75 106 35 101 Q 42.25 95 49.5 101 Q 56.75 106 64 101 Q 71.25 95 78.5 101 Q 85.75 106 93 101 Q 100.25 95 107.5 101 Q 114.75 106 122 101" fill="none" stroke="#E6FCFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
   </g>
   <g id="layer-i16">
-    <path d="M 44 103 q 7 -5 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    <path d="M 31.52 109.54 q 7 -4 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
   </g>
   <g id="layer-i17">
-    <path d="M 70 103 q 7 -5 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    <path d="M 57.04 109.54 q 7 -4 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
   </g>
   <g id="layer-i18">
-    <path d="M 96 103 q 7 -5 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    <path d="M 82.56 109.54 q 7 -4 14 0" fill="none" stroke="#E6FCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
   </g>
 </svg>

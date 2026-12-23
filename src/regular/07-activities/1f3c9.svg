@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3c9 desc-1f3c9">
   <title id="title-1f3c9">Rugby football (U+1F3C9)</title>
-  <desc id="desc-1f3c9">Sillymoji rugby football: rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a pearl lace seam</desc>
+  <desc id="desc-1f3c9">Sillymoji rugby football: rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a panel seam running from tip to tip</desc>
 
   <defs>
     <clipPath id="s1f3c9-p0-mask"><path d="M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
     <radialGradient id="s1f3c9-p0-base" gradientUnits="userSpaceOnUse" cx="57.27" cy="44.1" r="99.66" fx="37.06" fy="16.74"><stop offset="0%" stop-color="#FF9A2A" /><stop offset="26%" stop-color="#FF9A2A" /><stop offset="58%" stop-color="#F77A2A" /><stop offset="86%" stop-color="#F0602A" /><stop offset="100%" stop-color="#C3383D" /></radialGradient>
     <radialGradient id="s1f3c9-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="129.91" r="61.95"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f3c9-ic2"><path d="M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
+    <clipPath id="s1f3c9-ic3"><path d="M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s1f3c9-p0-mask)"><rect x="-8" y="-3" width="144" height="134" fill="url(#s1f3c9-p0-base)" /><rect x="-8" y="-3" width="144" height="134" fill="url(#s1f3c9-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
-    <g clip-path="url(#s1f3c9-ic2)"><path d="M 32 24 Q 22 64 32 104 M 47 24 Q 39 64 47 104 M 81 24 Q 89 64 81 104 M 96 24 Q 106 64 96 104" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.9" /></g>
+    <g clip-path="url(#s1f3c9-ic2)"><path d="M 7 64 Q 64 44 121 64" fill="none" stroke="#A8321E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.85" /></g>
   </g>
   <g id="layer-i3">
-    <path d="M 53 64 H 75" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+    <g clip-path="url(#s1f3c9-ic3)"><path d="M 32 24 Q 22 64 32 104 M 47 24 Q 39 64 47 104 M 81 24 Q 89 64 81 104 M 96 24 Q 106 64 96 104" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.9" /></g>
   </g>
 </svg>

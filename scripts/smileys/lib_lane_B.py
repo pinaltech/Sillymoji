@@ -314,8 +314,8 @@ def liquid_drop(doc, T, d, L, r, shadow_color="#C94563", glint=True):
     liquid_defs(doc)
     blur_filters(doc)
     p, C = drop_path(T, d, L, r)
-    out = f'<path d="{p}" transform="translate(1.2 1.8)" fill="{shadow_color}" fill-opacity="0.22" filter="url(#@blur-shadow)" />\n'
-    out += f'    <path d="{p}" fill="url(#@liquid)" />\n'
+    out = f'<path d="{p}" transform="translate(1.2 1.8)" fill="{shadow_color}" fill-opacity="0.22" filter="url(#@blur-shadow)" />\n    ' if shadow_color else ""
+    out += f'<path d="{p}" fill="url(#@liquid)" />\n'
     if glint:
         gx, gy = C[0] - r * 0.34, C[1] - r * 0.3
         out += f'    <ellipse cx="{f(gx)}" cy="{f(gy)}" rx="{f(r * 0.36)}" ry="{f(r * 0.24)}" transform="rotate(-32 {f(gx)} {f(gy)})" fill="#FFFFFF" fill-opacity="0.9" />\n'

@@ -3,6 +3,7 @@ from food.kit import *
 from reg import sym
 
 RAMPS["softserve"] = dict(highlight="#FFFFFF", core="#FFFCF4", falloff="#F2EADC", deep="#C8B8C8", bounce="#F0D8E0")
+RAMPS["softswirl"] = dict(highlight="#FFFFFF", core="#FFF8E6", falloff="#F4DFC2", deep="#A89CD0", bounce="#F0CCD0")
 RAMPS["snowice"] = dict(highlight="#FFFFFF", core="#F4FAFF", falloff="#D6E8F8", deep="#9CB4E0", bounce="#C8D8F8")
 RAMPS["sponge"] = dict(highlight="#FFFBEA", core="#FBE6B4", falloff="#F0C888", deep="#C88A50", bounce="#FFB88A")
 RAMPS["berryfill"] = dict(highlight="#FF8A9A", core="#D8203E", falloff="#A0123A", deep="#5E0A2E", bounce="#FF5E8A")
@@ -29,12 +30,13 @@ def cone(g, top=64, bot=122, hw=30):
 @sym("1f366", "soft ice cream: a tall swirl of creamy vanilla soft-serve in four stacked tapering curls with a curled tip, sitting in a golden waffle cone with a crosshatch pattern")
 def _(g):
     cone(g, 72, 124, 26)
-    # spiral soft-serve: tapering tiers, each tilted alternately so the swirl climbs diagonally
-    for cy, rx, ry, rot in ((62, 34, 12, -6), (46, 27, 11, 6), (32, 19, 10, -6)):
-        tier = Shape().fill(ell(64, cy, rx, ry)).tf(R(rot, 64, cy))
-        P(g, tier, "softserve", hem="#B8B4D8", sh=True, bbox=(64 - rx, cy - ry - 3, 64 + rx, cy + ry + 3), gloss=False, crown=0.9)
-        I(g, Shape().stroke(arc(64, cy + 2, rx * 0.86, 20, 160, ry=ry * 0.7), 1.8).tf(R(rot, 64, cy)), "#C8B8D8", op=0.6)
-    P(g, "M 54 26 C 52 14 64 6 78 12 C 72 12 66 16 70 24 Z", "softserve", hem="#B8B4D8", sh=True, bbox=(52, 6, 78, 26), gloss=False, crown=0.8)
+    swirl = ("M 30 66 C 27 58 33 52 42 51 C 35 45 38 36 49 34 C 44 28 47 22 56 20 C 64 18 68 14 66 9 C 65 5 70 3 74 6 "
+             "C 83 11 85 19 79 25 C 89 27 93 34 86 40 C 97 42 101 50 92 55 C 101 57 103 66 96 71 C 84 80 44 80 32 73 C 30 71 30 69 30 66 Z")
+    P(g, swirl, "softswirl", hem="#9C94CC", sh=True, bbox=(28, 4, 102, 80), gloss=False, crown=0.9)
+    # three grooves climbing from notch to notch turn the stack into one twisting ribbon
+    for d in ("M 93 55 C 82 66 60 70 40 63", "M 87 40 C 76 51 58 55 42 51", "M 79 25 C 72 33 61 36 49 34"):
+        soft(g, Shape().stroke(d, 4.5), "#9C8CC0", 0.5, 1.6, clip=swirl)
+        I(g, d, "#B4A4C8", w=1.8, op=0.9, clip=swirl)
 
 
 @sym("1f367", "shaved ice: a mound of white shaved ice in a glass dish on a short stem, drizzled with ribbons of pink, blue and yellow syrup, with a red spoon stuck in the side")
@@ -82,7 +84,9 @@ def _(g):
     scoop(62, 44, 26, "strawice")
     ball(g, 62, 18, 8, "tomato", crown=0.6)
     I(g, "M 64 11 C 66 6 70 4 74 5", "#2F7A55", w=2.4)
-    glass_wall(g, "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z", "glassw", 0.36, bbox=(12, 62, 116, 120))
+    cup = "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z"
+    glass_wall(g, cup, "glassw", 0.45, hem=False, bbox=(12, 62, 116, 120))
+    I(g, cup, "#7F93DE", w=2.2, op=0.75)
     I(g, "M 24 70 C 28 80 36 86 46 90", "#FFFFFF", w=3, op=0.85)
 
 
@@ -102,25 +106,26 @@ def _(g):
     sprinkles(g, [(34, 56), (46, 39), (62, 34), (80, 36), (94, 46), (98, 64), (88, 78), (66, 84), (42, 80), (30, 68), (82, 49), (46, 51)])
 
 
-@sym("1f36a", "cookie: a round golden-baked chocolate chip cookie at a tilt with a slightly bumpy edge, dark chocolate chunks and a big three-scalloped bite taken out of the upper right")
+@sym("1f36a", "cookie: a round golden-baked chocolate chip cookie at a tilt with a slightly bumpy edge, dark chocolate chunks and a big two-scalloped bite taken out of the upper right")
 def _(g):
     import random
     rnd = random.Random(36)
     # bite: two circles cut from BOTH the wall and the top.  Ray-cast from the centre, so the bite edge stays clean.
     def bitten(dy):
-        pts = []
+        radii = []
         for k in range(240):
             c, s = math.cos(math.radians(k * 1.5)), math.sin(math.radians(k * 1.5))
             r = 1 / math.hypot(c / 54, s / 38)
-            for bx, by, br in ((25, -41, 17), (44, -21, 20), (60, 3, 16)):
+            for bx, by, br in ((21, -37, 18), (46, -18, 21)):
                 b = bx * c + by * s
                 q = b * b - (bx * bx + by * by - br * br)
                 if q > 0 and b > 0:
                     r = min(r, b - math.sqrt(q))
-            pts.append((64 + r * c, 64 + dy + r * s))
-        return poly_d(pts)
+            radii.append(r)
+        smooth = [sum(radii[(k + j) % 240] for j in range(-1, 2)) / 3 for k in range(240)]
+        return poly_d([(64 + r * math.cos(math.radians(k * 1.5)), 64 + dy + r * math.sin(math.radians(k * 1.5))) for k, r in enumerate(smooth)])
     wall = Shape()
-    for dy in (12, 9, 6, 3):   # the wall is the top swept downward, so the bite cuts through the full thickness
+    for dy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1):   # the wall is the top swept downward, so the bite cuts through the full thickness
         wall.fill(bitten(dy))
     xm, ym = max((tuple(map(float, q.split())) for q in bitten(0)[2:-2].split(" L ")))
     wall.fill(poly_d([(xm, ym), (xm, ym + 12), (xm - 10, ym + 12), (xm - 10, ym)]))
@@ -140,9 +145,10 @@ def _(g):
     P(g, rr(30, 44, 68, 32, 11), "sponge", sh=True, bbox=(30, 44, 98, 76), gloss=True, crown=0.7)
     P(g, "M 30 56 C 30 46 38 44 44 44 L 84 44 C 92 44 98 46 98 56 C 98 64 92 64 90 60 C 86 68 76 68 74 60 C 70 68 58 68 56 60 C 52 68 42 68 40 60 C 36 64 30 62 30 56 Z", "choc", sh=True, bbox=(30, 44, 98, 68), gloss=True, crown=0.8)
     for x, rp in ((46, "teal"), (64, "yellow"), (82, "pink")):
-        P(g, rr(x - 3.5, 24, 7, 22, 2), rp, sh=True, bbox=(x - 3.5, 24, x + 3.5, 46), gloss=False)
+        I(g, f"M {x} 26 L {x} 18", "#6E2E2A", w=2.6)
+        P(g, rr(x - 3.5, 25, 7, 21, 2), rp, sh=True, bbox=(x - 3.5, 25, x + 3.5, 46), gloss=False)
         glow(g, x, 16, 11, "#FFB326", 0.5)
-        P(g, "M {} 22 C {} 14 {} 10 {} 4 C {} 10 {} 14 {} 22 Z".format(x, x - 5, x - 3, x, x + 3, x + 5, x), "fire", sh=False, flat=True)
+        P(g, "M {} 21 C {} 19 {} 12 {} 4 C {} 12 {} 19 {} 21 Z".format(x, x - 6, x - 4, x, x + 4, x + 6, x), "fire", sh=False, flat=True)
     sprinkles(g, [(24, 104), (44, 106), (66, 104), (88, 106), (104, 102), (40, 64), (88, 56), (62, 58)])
 
 
@@ -170,7 +176,7 @@ def _(g):
     topf = f"M {tip[0]} {tip[1]} L {bl[0]} {bl[1]} C {bl[0] + 20} {bl[1] - 2} {br[0] - 6} {br[1] - 10} {br[0]} {br[1]} Z"
     P(g, topf, "white", hem=True, sh=False, bbox=(10, 36, 118, 74), gloss=False, crown=0.9)
     # strawberry + cream dollop on top
-    P(g, Shape().disc(82, 46, 9).disc(76, 42, 6).disc(88, 42, 6), "white", hem=True, sh=True, bbox=(70, 34, 94, 55), gloss=False, crown=0.9)
+    P(g, "M 65 49 C 65 41 73 34 82 34 C 91 34 99 41 99 49 C 99 58 65 58 65 49 Z", "white", hem=True, sh=True, bbox=(65, 34, 99, 56), gloss=False, crown=0.9)
     ball(g, 82, 26, 13, "strawb", crown=0.7)
     for i in range(5):
         g.xf = R(-90 + i * 72, 82, 15)
@@ -293,7 +299,6 @@ def _(g):
     car = "M 34 50 L 94 50 L 97 62 C 96 70 92 70 91 64 C 89 76 83 78 82 66 C 79 72 75 72 73 66 C 70 78 60 78 58 66 C 54 72 48 72 46 66 C 43 80 35 80 34 68 C 32 70 31 66 31 62 Z"
     P(g, car, "caramel", sh=True, bbox=(31, 44, 97, 80), gloss=True, crown=0.8)
     P(g, ell(64, 50, 30, 7), "caramel", sh=False, bbox=(34, 43, 94, 57), gloss=False, crown=0.95)
-    I(g, "M 42 48 C 52 46 64 45 76 46", "#FFD27A", w=2.2, op=0.75)
     ball(g, 64, 40, 9, "tomato", crown=0.6)
     I(g, "M 64 33 C 66 28 70 26 76 27", "#2F7A55", w=2.4)
 
@@ -301,14 +306,14 @@ def _(g):
 @sym("1f36f", "honey pot: a round brown clay honey pot brim-full of golden honey that pours over the rim in long thick drips and pools at the foot, with a wooden dipper standing in it")
 def _(g):
     P(g, "M 14 112 C 12 104 28 100 46 102 C 60 98 78 99 88 102 C 106 100 118 105 115 113 C 112 121 92 120 78 119 C 58 122 38 121 28 120 C 20 120 15 118 14 112 Z", "honey", sh=False, bbox=(12, 98, 118, 122), gloss=False, crown=0.6)
-    g.xf = R(24, 78, 40)
-    L(g, "M 78 -4 L 78 46", 6, "wood", sh=False, flat=False)
-    g.xf = None
     pot = "M 26 40 C 8 52 6 90 26 110 C 32 116 40 117 50 117 L 78 117 C 88 117 96 116 102 110 C 122 90 120 52 102 40 Z"
     P(g, pot, "brown", bbox=(10, 40, 118, 117), gloss=False, crown=0.7)
     P(g, rr(20, 28, 88, 17, 8), "brown", bbox=(20, 28, 108, 45), gloss=False, crown=0.8)
-    I(g, "M 18 74 C 18 90 24 100 33 107", "#FFD2A0", w=4, op=0.55)
     flow = ("M 24 32 C 22 22 42 18 64 18 C 86 18 106 22 104 32 C 106 40 104 52 104 60 C 104 69 93 69 93 60 C 93 52 90 49 86 50 C 82 51 82 60 82 74 L 82 90 C 82 100 68 100 68 90 L 68 70 "
             "C 68 60 64 57 60 60 C 57 62 58 70 58 76 C 58 84 47 84 47 76 L 47 60 C 47 53 43 51 40 54 C 37 57 38 78 38 98 C 38 107 26 107 26 98 L 25 52 C 24 44 25 38 24 32 Z")
     P(g, flow, "honey", bbox=(22, 18, 106, 108), gloss=False, crown=0.9)
     P(g, ell(64, 27, 35, 6.4), "honey", sh=False, bbox=(29, 10, 99, 34), gloss=False, crown=0.9)
+    # the dipper goes in through the surface: dimple, stick cut off at the honey line
+    I(g, ell(71, 27.5, 10, 3.4), "#B85A14", op=0.7)
+    L(g, "M 92 6 L 71 28", 6.4, "wood", sh=False, flat=False, clip="M 0 0 L 128 0 L 128 27 Q 71 32 0 27 Z")
+    I(g, "M 63 28.5 Q 71 33 80 28.5", "#FFD878", w=2, op=0.9)

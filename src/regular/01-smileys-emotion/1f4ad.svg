@@ -49,7 +49,6 @@
   </defs>
 
   <g id="layer-cloud">
-    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="34" cy="50" r="20" /><circle cx="56" cy="32" r="23" /><circle cx="82" cy="32" r="22" /><circle cx="98" cy="50" r="19" /><circle cx="84" cy="65" r="21" /><circle cx="60" cy="67" r="21" /><circle cx="36" cy="65" r="17" /></g>
     <g fill="url(#s1f4ad-cloud-base)"><circle cx="34" cy="50" r="20" /><circle cx="56" cy="32" r="23" /><circle cx="82" cy="32" r="22" /><circle cx="98" cy="50" r="19" /><circle cx="84" cy="65" r="21" /><circle cx="60" cy="67" r="21" /><circle cx="36" cy="65" r="17" /></g>
     <g mask="url(#s1f4ad-clip-cloud)">
       <ellipse cx="65.5" cy="88.71" rx="45.98" ry="28.21" fill="url(#s1f4ad-cloud-bounce)" />
@@ -57,12 +56,10 @@
   </g>
 
   <g id="layer-trail">
-    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="28" cy="97" r="9" /></g>
     <g fill="url(#s1f4ad-t1-base)"><circle cx="28" cy="97" r="9" /></g>
     <g clip-path="url(#s1f4ad-clip-t1)">
       <ellipse cx="28" cy="106.16" rx="8.04" ry="6.43" fill="url(#s1f4ad-t1-bounce)" />
     </g>
-    <g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.3" filter="url(#s1f4ad-blur-shadow)"><circle cx="15" cy="111" r="5" /></g>
     <g fill="url(#s1f4ad-t2-base)"><circle cx="15" cy="111" r="5" /></g>
     <g clip-path="url(#s1f4ad-clip-t2)">
       <ellipse cx="15" cy="116.09" rx="4.46" ry="3.57" fill="url(#s1f4ad-t2-bounce)" />

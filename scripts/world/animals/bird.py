@@ -16,16 +16,6 @@ def beak(g, x, y, ln=14, h=7, ramp="orange", hook=False, up=0):
     P(g, rpoly(pts, 2), ramp, sh=True, bbox=(x - ln, y - h, x, y + h), flat=False)
 
 
-def float_on(g, y):
-    """Water drawn over the lower body of a swimming bird: the surface at y hides the hull, with rings spreading from it."""
-    d = (f"M 8 {y + 6} Q 20 {y - 1} 32 {y + 3} Q 46 {y + 7} 60 {y + 2} Q 76 {y - 3} 92 {y + 2} Q 106 {y + 6} 117 {y + 2.8} C 120.6 {y + 1.8} 121.8 {y + 4} 121.4 {y + 7} "
-         f"C 119.8 {y + 18} 110 {y + 26} 92 {y + 28} C 74 {y + 30} 54 {y + 30} 36 {y + 28} C 16 {y + 26} 5 {y + 16} 8 {y + 6} Z")
-    P(g, d, "blue", sh=False, bbox=(6, y - 2, 122, y + 30), gloss=False, crown=0.5)
-    I(g, f"M 12 {y + 6} Q 21 {y + 1.5} 32 {y + 5} Q 46 {y + 9} 60 {y + 4} Q 76 {y - 1} 92 {y + 4} Q 105 {y + 7.5} 116 {y + 5}", "#E6FCFF", w=2.6, op=0.85, clip=d)
-    for x0, x1, dy in ((24, 58, 13), (72, 104, 12), (42, 84, 21)):
-        I(g, f"M {x0} {y + dy} Q {(x0 + x1) / 2} {y + dy + 4} {x1} {y + dy}", "#E6FCFF", w=2.2, op=0.6)
-
-
 def feet(g, x, y, ramp="orange", w=4.0, sep=14, h=14):
     """Two cleanly separated bird legs with angled 3-toe feet (no touching flat T-bars)."""
     for dx in (-sep / 2, sep / 2):
@@ -39,7 +29,7 @@ def _taper_curve(pts, w0, w1):
     return ribbon_d(pts, w0, w1)
 
 
-def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=31, bry=25, hx=35, hy=52, feet_c="orange", tail_len=24, crest=None, hem=None, gloss_body=True):
+def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=31, bry=25, hx=35, hy=52, feet_c="orange", tail_len=24, crest=None, hem=None, gloss_body=True, outline=None):
     feet(g, bx, by + bry - 3, feet_c)
     hm = (body in ("pearl", "white_fur")) if hem is None else hem
     if tail and tail_len:
@@ -51,6 +41,8 @@ def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=
     torso = Shape().fill(ell(bx, by, brx, bry)).tf(R(-10, bx, by))
     neck_bridge = Shape().fill(rpoly([(hx - head_r * 0.65, hy + head_r * 0.4), (hx + head_r * 0.85, hy - 2), (bx - 2, by - bry * 0.6), (bx - brx * 0.72, by + bry * 0.55)], 6))
     unified = torso + neck_bridge + Shape().fill(circ(hx, hy, head_r))
+    if outline:
+        unified = Shape().fill(outline)
     P(g, unified, body, hem=hm, bbox=(hx - head_r, hy - head_r, bx + brx, by + bry), gloss=gloss_body, crown=0.68)
     if belly:
         # Clipped belly leaving a thin rim of the body silhouette visible underneath on #FFFFFF
@@ -59,18 +51,24 @@ def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=
         crest(g, hx, hy, head_r)
     beak(g, hx - head_r + 2, hy + 3, 13, 8, bk)
     eye_s(g, hx - 5, hy - 3, 3.4)
-    P(g, Shape().fill(ell(bx + 2, by - 2, 21, 12.5)).tf(R(-20, bx + 2, by - 2)), wing, sh=True, hem=(wing in ("pearl", "white_fur")), gloss=True, bbox=(bx - 21, by - 16, bx + 25, by + 14))
+    if wing:
+        P(g, Shape().fill(ell(bx + 2, by - 2, 21, 12.5)).tf(R(-20, bx + 2, by - 2)), wing, sh=True, hem=(wing in ("pearl", "white_fur")), gloss=True, bbox=(bx - 21, by - 16, bx + 25, by + 14))
+
+
+SONGBIRD_OUTLINE = ("M 35 35 C 46 35 52 41 57 48 C 66 52 86 50 93 65 C 99 80 88 99 66 101 "
+                    "C 46 103 29 91 23 74 C 20 67 18 61 18 52 C 18 43 25 35 35 35 Z")
 
 
 @sym("1f426", "bird: a small blue songbird in left-facing side view with a sky-shaded belly rimmed cleanly on light mode, a darker wing, an orange beak, a tapered tail and orange feet")
 def _(g):
-    sbird(g, "blue", RAMP_BELLY_SKY, "navy", "navy")
+    sbird(g, "blue", RAMP_BELLY_SKY, "navy", "navy", outline=SONGBIRD_OUTLINE)
 
 
 @sym("1f426-200d-2b1b", "black bird: a charcoal-indigo crow-like bird in left-facing side view with a slate beak, long tapered tail and dark-mode rim light")
 def _(g):
-    sbird(g, RAMP_CROW, None, "fur_dark", "fur_dark", bk=RAMP_BEAK_SLATE, feet_c=RAMP_BEAK_SLATE, tail_len=26)
+    sbird(g, RAMP_CROW, None, "fur_dark", "fur_dark", bk=RAMP_BEAK_SLATE, feet_c=RAMP_BEAK_SLATE, tail_len=26, outline=SONGBIRD_OUTLINE)
     rim_all(g, op=0.55, k=(2.4, 2.8), color="#B8C4FF")
+    dark_rim(g, Shape().fill(SONGBIRD_OUTLINE), op=0.5, k=(0.8, -2.6), color="#9AA6E0")
 
 
 @sym("1f99c", "parrot: a red macaw parrot in left-facing side view with a dark hooked beak, white cheek patch, layered blue-and-yellow wing, long sweeping macaw tail and perching claws")
@@ -110,9 +108,10 @@ def _(g):
 def _(g):
     def comb(g, hx, hy, r_):
         P(g, Shape().disc(hx - 6, hy - r_ + 2, 5).disc(hx + 2, hy - r_ - 1, 6).disc(hx + 10, hy - r_ + 3, 5), "red", sh=True)
-    # Upturned white hen tail tuft in light-mode-safe white_fur + hem
-    for p1, p2, p3, w in (((100, 62), (106, 48), (104, 40), 14), ((104, 70), (114, 58), (116, 50), 13), ((104, 78), (118, 72), (120, 64), 11)):
-        P(g, taper_d((88, 76), p1, p2, p3, 20, w * 0.8), "white_fur", hem=True, sh=True, bbox=(88, 40, 120, 80))
+    tuft = ("M 82 66 C 90 58 94 42 104 40 C 111 39 112 45 109 50 C 116 47 122 52 117 59 C 124 61 123 70 116 72 "
+            "C 110 82 96 86 84 86 Z")
+    P(g, tuft, "white_fur", hem=True, sh=True, bbox=(80, 38, 122, 88))
+    I(g, "M 94 68 Q 102 58 108 51 M 96 74 Q 107 68 115 60", "#94A4D6", w=2.2, op=0.6, clip=tuft)
     # Unified head+body silhouette in white_fur + hem (zero circular neck seam, crisp on #FFFFFF!)
     sbird(g, "white_fur", None, "fur_gray", None, bk="yellow", crest=comb, hy=54, hem=True)
     P(g, drop_d(25, 70, 4.6), "red", sh=False, flat=True)
@@ -120,17 +119,20 @@ def _(g):
 
 @sym("1f413", "rooster: a red-and-orange rooster in left-facing side view with a tall red comb, wattle, gold beak, arching sickle tail feathers and separated golden toes")
 def _(g):
-    # Lush arching sickle tail feathers (roots hidden cleanly behind body; zero stray tail-base lump!)
-    for (p1, p2, p3), ramp, w in (
-        (((98, 56), (100, 30), (112, 18)), "fur_dark", 15),
-        (((106, 60), (122, 40), (120, 30)), "green", 13),
-        (((106, 72), (124, 62), (122, 50)), "fur_dark", 11),
-        (((102, 82), (120, 84), (120, 72)), "green", 9),
+    for d, ramp in (
+        ("M 78 68 C 82 36 98 17 115 19 C 121 20 120 27 114 28 C 104 31 101 50 100 74 Z", "fur_dark"),
+        ("M 80 68 C 94 46 114 43 121 57 C 124 63 119 67 115 62 C 108 55 103 66 98 80 Z", "green"),
+        ("M 84 74 C 102 62 120 68 120 85 C 120 92 113 91 112 85 C 110 77 104 79 94 88 Z", "fur_dark"),
+        ("M 82 80 C 98 78 110 86 110 98 C 110 105 103 104 102 98 C 100 92 92 92 84 92 Z", "green"),
     ):
-        P(g, taper_d((86, 74), p1, p2, p3, w * 1.5, 4), ramp, sh=True, bbox=(86, 18, 124, 86), gloss=(ramp == "fur_dark"))
+        P(g, d, ramp, sh=True, bbox=(78, 16, 123, 104), gloss=(ramp == "fur_dark"))
     def comb(g, hx, hy, r_):
         P(g, Shape().disc(hx - 4, hy - r_ + 2, 5).disc(hx + 4, hy - r_ - 2, 6).disc(hx + 12, hy - r_ + 2, 5), "red", sh=True)
-    sbird(g, "orange", "gold", "red", None, bk="gold", crest=comb, feet_c="gold", tail_len=0)
+    sbird(g, "orange", "gold", None, None, bk="gold", crest=comb, feet_c="gold", tail_len=0, outline=SONGBIRD_OUTLINE)
+    wing_d = ("M 50 68 C 56 56 76 55 90 64 C 98 70 100 76 94 77 C 97 82 92 85 86 83 C 87 88 80 90 75 87 "
+              "C 63 90 50 82 50 68 Z")
+    P(g, wing_d, "red", sh=True, bbox=(50, 56, 100, 90), gloss=False)
+    I(g, "M 62 74 Q 76 76 92 74 M 64 81 Q 74 83 85 82", "#8C1A3C", w=2.2, op=0.6, clip=wing_d)
     P(g, drop_d(25, 70, 5), "red", sh=False, flat=True)
     rim_all(g, op=0.45, k=(2.2, 2.6), color="#C6CEFF")
 
@@ -177,15 +179,10 @@ def _(g):
         + Shape().fill(ell(101, 61, 9, 7)).tf(R(-42, 101, 61))
     )
     P(g, tuft, "sand", sh=True, bbox=(92, 52, 120, 86), gloss=False, crown=0.55)
-    # Unified sturdy curved neck + plump dodo torso
-    dodo_body = (
-        Shape()
-        .fill(ell(70, 78, 33, 28))
-        .fill(rpoly([(36, 48), (54, 44), (62, 74), (38, 78)], 10))
-    )
-    P(g, dodo_body, "fur_tan", sh=True, bbox=(34, 44, 104, 106), gloss=True, crown=0.65)
-    # Smoothly integrated slate-taupe head (no disconnected floating crest arc!)
-    P(g, ell(41, 46, 15.5, 14.5), "fur_gray", sh=True, bbox=(25, 31, 57, 61), gloss=True, crown=0.65)
+    dodo_body = ("M 40 30 C 52 30 59 38 59 47 C 59 55 63 55 72 52 C 90 49 104 62 103 79 C 102 96 89 106 70 106 "
+                 "C 50 106 37 95 37 80 C 37 72 42 68 40 62 C 30 61 25 54 25 46 C 25 37 31 30 40 30 Z")
+    P(g, dodo_body, "fur_tan", sh=True, bbox=(25, 30, 104, 106), gloss=True, crown=0.65)
+    P(g, "M 24 26 H 48 C 56 36 55 52 46 57 C 38 63 30 60 24 60 Z", "fur_gray", sh=False, bbox=(24, 28, 56, 60), clip=dodo_body, crown=0.65)
     # Signature elongated hooked dodo bill (pale yellow-cream ridge + darker hooked tip)
     bill_d = "M 32 41 C 18 40 9 47 9 58 C 10 64 15 65 18 60 C 19 56 22 54 27 55 C 31 56 33 55 34 52 Z"
     P(g, bill_d, RAMP_DODO_BILL, sh=True, bbox=(9, 40, 34, 65), gloss=True, crown=0.62)
@@ -224,9 +221,8 @@ def _(g):
 def _(g):
     # Raised slightly for better vertical canvas balance
     body_d = ell(70, 74, 40, 23.5)
+    P(g, "M 96 70 C 103 66 110 59 110.5 50 C 110.5 45 115 43.5 117 47 C 121 56 115 68 101 79 Z", "fur_dark", sh=True, bbox=(96, 44, 120, 79))
     P(g, body_d, "fur_gray", bbox=(30, 50, 110, 98), gloss=True)
-    # Curled dark tail with soft dark-mode rim highlight
-    P(g, "M 103 68 C 115 60 117 50 109 46 C 111 56 105 60 99 64 Z", "fur_dark", sh=True, bbox=(99, 46, 117, 68))
     P(g, ell(52, 76, 24, 15), "brown", sh=False, clip=body_d, flat=True)
     P(g, "M 32 48 C 32 60 29 66 31 74 L 56 74 C 60 70 62 66 64 64 C 56 60 51 56 50 48 Z", "brown", sh=False, flat=True, bbox=(28, 61, 76, 91))
     P(g, Shape().fill(ell(76, 70, 24, 12)).tf(R(-18, 76, 70)), "storm", sh=True, bbox=(52, 56, 100, 84), gloss=True)
@@ -242,18 +238,14 @@ def _(g):
 
 @sym("1f9a2", "swan: a graceful white swan in left-facing side view with a clean S-curved neck, black facial lore, orange bill, layered raised wings and wavy blue water")
 def _(g):
-    # Clean continuous S-curved neck flowing directly into base of head (42, 24) — ZERO dangling hook behind head!
-    neck_pts = [(48, 76), (38, 66), (33, 50), (35, 34), (43, 24)]
-    neck_d = _taper_curve(neck_pts, 15.5, 10.5)
-    body_d = "M 43 80 C 43 62 78 53 106 58 C 119 61 117 79 104 89 C 90 99 56 100 47 90 C 44 87 43 84 43 80 Z"
-    # Unified head + S-neck + body in light-mode-safe white_fur + hem (reads crisply on #FFFFFF!)
-    swan_sh = Shape().fill(body_d).fill(neck_d).fill(circ(42, 24, 10.5))
-    P(g, swan_sh, "white_fur", hem=True, sh=True, bbox=(28, 13, 118, 99), gloss=True, crown=0.58)
-    # Iconic black facial lore connecting eye to orange bill
-    P(g, rpoly([(35, 22), (20, 28), (35, 30)], 2), "orange", sh=True, bbox=(20, 21, 36, 31))
-    I(g, "M 39 24 L 32 25", "#26111F", w=3.2)
-    I(g, Shape().disc(39, 23.5, 2.2), "#26111F")
-    I(g, Shape().disc(38.4, 22.8, 0.8), "#FFFFFF")
+    swan_d = ("M 44 13 C 52 13 55 20 53 27 C 51 32 44 35 43 40 C 42 49 47 58 55 65 C 68 57 90 53 106 58 "
+              "C 119 61 117 79 104 89 C 90 99 56 100 47 90 C 43 86 41 79 43 73 C 36 65 28 53 28 40 C 28 32 33 29 33 23 "
+              "C 33 17 38 13 44 13 Z")
+    P(g, swan_d, "white_fur", hem=True, sh=True, bbox=(28, 13, 118, 99), gloss=True, crown=0.58)
+    P(g, rpoly([(36, 19), (18, 29), (36, 30)], 2), "orange", sh=True, bbox=(18, 19, 37, 31))
+    I(g, rpoly([(34, 20), (41, 22.5), (34, 26)], 1), "#26111F")
+    I(g, Shape().disc(41, 23, 2.6), "#26111F")
+    I(g, Shape().disc(40.3, 22.2, 0.9), "#FFFFFF")
     # Gracefully layered raised swan wing feathers (replacing flat bandage strip!)
     P(g, "M 64 76 C 68 44 92 38 108 54 C 98 58 88 66 78 78 Z", RAMP_WING_SHADOW, hem=True, sh=True, bbox=(64, 38, 108, 78), gloss=False)
     P(g, "M 58 80 C 66 52 88 48 104 62 C 94 68 82 76 66 84 Z", "white_fur", hem=True, sh=True, bbox=(58, 48, 104, 84), gloss=True, crown=0.55)
@@ -288,12 +280,10 @@ def _(g):
 
 @sym("1f9a9", "flamingo: a bright pink flamingo in left-facing side view standing on one webbed leg with a tucked bent leg, clean S-curved neck and pale-to-black bent bill")
 def _(g):
-    # Standing leg with webbed flamingo foot at bottom (y=116)
-    L(g, "M 75 84 V 115", 4.4, "rose", sh=False, flat=True)
-    P(g, rpoly([(75, 114), (66, 118), (82, 118)], 2), "rose", sh=False, bbox=(66, 114, 82, 118))
-    # Clearly articulated bent/tucked leg with visible knee joint & drooping webbed foot
-    L(g, "M 65 86 L 56 101 L 70 97", 4.0, "rose", sh=False, flat=True)
-    P(g, rpoly([(70, 97), (76, 94), (74, 102)], 1.6), "rose", sh=False, bbox=(69, 94, 77, 103))
+    L(g, "M 77 90 V 115", 6.0, "rose", sh=False, flat=True)
+    P(g, rpoly([(77, 112), (64, 119), (86, 119)], 2.4), "rose", sh=False, bbox=(64, 112, 86, 119))
+    L(g, "M 68 92 L 52 104 L 73 101", 5.4, "rose", sh=False, flat=True)
+    P(g, rpoly([(72, 100), (81, 98), (77, 108)], 2), "rose", sh=False, bbox=(71, 98, 81, 108))
     # Butter-smooth 15-point S-curved pink neck flowing cleanly into back/base of head (45, 20) — zero angular corners!
     def _cubic(p0, p1, p2, p3, steps=14):
         out = []
@@ -313,9 +303,11 @@ def _(g):
     P(g, "M 31 17 C 23 18 21 24 26 30 C 30 32 32 27 33 24 Z", "fur_dark", sh=False, bbox=(21, 17, 33, 32), gloss=False, clip=beak_d)
     I(g, Shape().disc(43, 18, 2.1), "#26111F")
     I(g, Shape().disc(42.4, 17.4, 0.7), "#FFFFFF")
-    # Layered rose wing & dark-mode-safe tail tip
-    P(g, Shape().fill(ell(80, 76, 24, 12)).tf(R(-14, 80, 76)), "rose", sh=True, bbox=(56, 62, 104, 90), gloss=True)
-    P(g, rpoly([(102, 68), (118, 63), (111, 80)], 3), "fur_dark", sh=False, bbox=(102, 63, 118, 80))
+    wing_d = ("M 56 74 C 66 60 92 62 118 66 C 116 72 110 73 106 73 C 108 78 101 82 95 81 C 95 86 88 89 82 87 "
+              "C 70 90 58 85 56 74 Z")
+    P(g, wing_d, "rose", sh=True, bbox=(56, 62, 118, 90), gloss=True)
+    P(g, "M 100 60 H 122 V 76 C 112 74 104 70 100 60 Z", "fur_dark", sh=False, bbox=(100, 62, 118, 76), clip=wing_d)
+    I(g, "M 70 76 Q 88 78 106 73 M 72 82 Q 82 84 95 81", "#B02E6E", w=2.0, op=0.6, clip=wing_d)
     rim_all(g, op=0.45, k=(2.2, 2.6), color="#D0C6FF")
 
 
@@ -440,28 +432,23 @@ def _(g):
 
 @sym("1f54a", "dove: a white dove in flight in left-facing view with crisp cool-shaded wings and unified body, orange beak, trailing orange legs and sharp green olive twig")
 def _(g):
-    # Sharp crisp green olive branch & leaves (no excessive blur!)
-    L(g, "M 29 63 Q 19 60 10 52", 2.8, "green", sh=False, flat=True)
-    for x0, y0, x1, y1 in ((22, 60, 14, 48), (19, 59, 10, 67), (14, 55, 8, 46)):
-        d_ = f"M {x0} {y0} Q {(x0 + x1) / 2 - 3} {(y0 + y1) / 2 - 3} {x1} {y1} Q {(x0 + x1) / 2 + 3} {(y0 + y1) / 2 + 3} {x0} {y0} Z"
-        P(g, d_, "leaf", sh=False, bbox=(8, 45, 24, 68), gloss=False)
-    # Legs trail back in flight; rooted inside the torso so the body hides their tops
-    for x0, y0, x1, y1 in ((74, 80, 90, 98), (55, 75, 73, 96)):
-        L(g, f"M {x0} {y0} L {x1} {y1}", 4.2, "orange", sh=True, flat=True)
-        L(g, f"M {x1} {y1} L {x1 - 0.5} {y1 + 7} M {x1} {y1} L {x1 + 5.5} {y1 + 5.5} M {x1} {y1} L {x1 + 7} {y1 + 0.5}", 3.4, "orange", sh=False, flat=True)
-    # Far wing in deeper cool shadow white_fur
-    P(g, "M 64 64 C 50 48 54 26 74 18 C 74 36 78 48 82 60 Z", RAMP_WING_SHADOW, hem=True, sh=True, bbox=(50, 18, 84, 64), gloss=False)
-    # Unified head + neck + chest + flying torso + fanned tail in white_fur + hem (ZERO neck seam, crisp on #FFFFFF!)
-    dove_body = (
-        Shape()
-        .fill(circ(42, 61, 12.5))
-        .fill("M 42 54 C 54 52 72 56 88 62 C 108 70 119 85 117 98 C 96 89 76 89 58 83 C 46 78 38 72 42 54 Z")
-    )
-    P(g, dove_body, "white_fur", hem=True, sh=True, bbox=(29, 48, 118, 99), gloss=True, crown=0.55)
-    # Raised front wing in crisp white_fur + hem
-    P(g, "M 66 64 C 60 36 74 14 108 12 C 102 30 96 46 84 62 Z", "white_fur", hem=True, sh=True, bbox=(60, 12, 108, 64), gloss=True, crown=0.58)
-    P(g, rpoly([(32, 61), (22, 59), (32, 67)], 1.5), "orange", sh=False, flat=True)
-    eye_s(g, 40, 58, 2.8)
+    far = ("M 58 68 C 42 56 32 36 36 16 C 37 9 45 9 47 16 C 52 13 58 18 56 25 C 62 22 69 28 65 35 "
+           "C 73 34 79 42 73 49 L 82 68 Z")
+    P(g, far, RAMP_WING_SHADOW, hem=True, sh=True, bbox=(32, 10, 82, 70), gloss=False)
+    dove = ("M 36 53 C 46 53 50 61 61 63 C 82 65 96 76 114 76 C 121 77 121 85 114 86 C 120 90 116 98 108 96 "
+            "C 92 93 82 100 66 99 C 46 98 34 86 29 78 C 23 74 22 69 23 65 C 23 58 29 53 36 53 Z")
+    for x in (64, 76):
+        L(g, f"M {x} 96 l 4 8 l 6 1", 3.6, "orange", sh=False, flat=True)
+    P(g, dove, "white_fur", hem=True, sh=True, bbox=(22, 53, 121, 100), gloss=True, crown=0.55)
+    near = ("M 52 76 C 50 46 70 20 108 10 C 116 9 118 18 110 21 C 116 24 113 33 104 32 C 110 37 105 46 96 44 "
+            "C 101 50 95 58 87 56 C 90 68 80 80 68 81 C 60 82 53 81 52 76 Z")
+    P(g, near, "white_fur", hem=True, sh=True, bbox=(50, 9, 118, 82), gloss=True, crown=0.58)
+    I(g, "M 66 66 Q 76 46 102 32 M 70 72 Q 80 56 95 44", "#94A4D6", w=2.2, op=0.65, clip=near)
+    P(g, rpoly([(26, 63), (14, 69), (26, 72)], 1.8), "orange", sh=True, bbox=(14, 63, 26, 72))
+    eye_s(g, 36, 64, 3.4)
+    L(g, "M 22 69 Q 14 82 14 100", 3.4, "green", sh=False, flat=True)
+    for x, y, a in ((11, 81, 55), (21, 86, -48), (10, 93, 68), (20, 98, -55), (14, 104, 90)):
+        P(g, Shape().fill(ell(x, y, 7.2, 3.8)).tf(R(a, x, y)), "leaf", sh=True, bbox=(x - 9, y - 9, x + 9, y + 9), gloss=False)
 
 
 @sym("1fab6", "feather: a sleek curved teal-blue feather tilted diagonally with crisp notched vane splits, strictly clipped barbs and a warm ivory quill shaft")
@@ -490,83 +477,47 @@ def _(g):
 
 @sym("1fabd", "wing: a lush asymmetric outstretched pearl-white angel wing with three softly overlapping scalloped tiers of plump flight feathers")
 def _(g):
-    # Cohesive overlapping angel wing — ZERO splayed gaps between feathers!
-    # Tier 1 (Back / longest overlapping primary flight feathers fanning gracefully from upper-left arch)
-    tier1 = Shape()
-    for rot, cx_, cy_, rx, ry in (
-        (-8, 76, 30, 38, 12.5),
-        (4, 78, 46, 36, 12.5),
-        (16, 74, 62, 34, 12.0),
-        (28, 66, 76, 31, 11.5),
-        (42, 56, 88, 27, 11.0),
-        (58, 44, 96, 22, 10.0),
+    for base, tip, w, ramp in (
+        ((66, 34), (115, 18), 15, "white_fur"), ((60, 40), (116, 38), 15.5, RAMP_WING_SHADOW),
+        ((52, 46), (110, 59), 16, "white_fur"), ((44, 52), (98, 78), 16, RAMP_WING_SHADOW),
+        ((34, 58), (81, 93), 16, "white_fur"), ((28, 64), (62, 104), 16, RAMP_WING_SHADOW),
+        ((22, 70), (41, 108), 15, "white_fur"),
     ):
-        tier1 = tier1 + Shape().fill(ell(cx_, cy_, rx, ry)).tf(R(rot, cx_, cy_))
-    tier1 = tier1 + Shape().fill("M 18 76 C 14 44 30 18 68 18 L 80 48 L 42 98 C 28 96 20 88 18 76 Z")
-    P(g, tier1, RAMP_WING_SHADOW, hem=True, sh=True, bbox=(14, 16, 118, 114), gloss=False, crown=0.55)
-    # Soft feather-separation lines between primary tips
-    for d in ("M 66 36 Q 86 36 106 38", "M 64 50 Q 84 54 102 58", "M 58 64 Q 76 70 90 78", "M 48 76 Q 62 84 74 94"):
-        I(g, d, "#8596CC", w=1.8, op=0.55)
-
-    # Tier 2 (Middle overlapping secondary flight feathers layered smoothly over primary roots)
-    tier2 = Shape()
-    for rot, cx_, cy_, rx, ry in (
-        (-6, 62, 34, 28, 11.5),
-        (8, 60, 48, 26, 11.5),
-        (22, 54, 62, 24, 11.0),
-        (38, 46, 74, 21, 10.5),
-        (54, 36, 82, 18, 9.5),
-    ):
-        tier2 = tier2 + Shape().fill(ell(cx_, cy_, rx, ry)).tf(R(rot, cx_, cy_))
-    tier2 = tier2 + Shape().fill("M 16 72 C 12 42 28 18 62 18 L 68 46 L 34 86 C 22 84 18 80 16 72 Z")
-    P(g, tier2, "white_fur", hem=True, sh=True, bbox=(12, 16, 94, 98), gloss=True, crown=0.56)
-    for d in ("M 48 40 Q 64 41 80 44", "M 44 54 Q 58 56 72 62", "M 38 66 Q 50 70 60 76"):
-        I(g, d, "#94A4D6", w=1.6, op=0.48)
-
-    # Tier 3 (Front plump curved wing shoulder & upper covert feathers)
-    tier3 = (
-        Shape()
-        .fill("M 15 66 C 12 38 28 18 58 18 C 68 18 76 23 78 30 C 66 35 54 44 42 58 C 32 68 20 74 15 66 Z")
-        .fill(ell(52, 34, 18, 9.5)).tf(R(-8, 52, 34))
-        + Shape().fill(ell(44, 46, 16, 9.0)).tf(R(10, 44, 46))
-        + Shape().fill(ell(34, 58, 14, 8.5)).tf(R(26, 34, 58))
-    )
-    P(g, tier3, "white_fur", hem=True, sh=True, bbox=(12, 16, 80, 76), gloss=True, crown=0.62)
+        mid = ((base[0] + tip[0]) / 2 + 3, (base[1] + tip[1]) / 2 - 4)
+        P(g, ribbon_d([base, mid, tip], w * 1.45, w * 0.56), ramp, hem=True, sh=True, bbox=(14, 10, 124, 116), gloss=False)
+        I(g, smooth_d([mid, ((mid[0] + tip[0]) / 2 + 0.8, (mid[1] + tip[1]) / 2 - 0.8), (mid[0] * 0.2 + tip[0] * 0.8, mid[1] * 0.2 + tip[1] * 0.8)]), "#8596CC", w=1.8, op=0.6)
+    arm = ("M 14 82 C 8 52 24 20 56 14 C 80 9 104 9 116 13 C 123 16 120 25 112 25 C 100 27 92 34 84 36 "
+           "C 84 45 74 49 68 45 C 68 54 58 59 52 54 C 51 63 41 68 37 62 C 37 72 30 80 26 76 C 26 85 18 90 14 82 Z")
+    P(g, arm, "white_fur", hem=True, sh=True, bbox=(12, 9, 122, 90), gloss=True, crown=0.6)
+    I(g, "M 26 56 Q 42 30 76 22", "#94A4D6", w=2.4, op=0.55, clip=arm)
 
 
 @sym("1f426-200d-1f525", "phoenix: a soaring fiery bird in left-facing side view with swept-back flame crest plumes, layered flame-tipped wings and flowing tail streamers")
 def _(g):
-    # Tighter warm glow inside safe zone
-    glow(g, 64, 64, 48, "#FF832B", 0.32)
-    # Graceful flowing flame tail streamers (strictly inside x<=118, y<=116!)
-    P(g, "M 64 82 C 84 96 102 104 116 112 C 98 112 80 104 60 92 Z", "flame", sh=False, bbox=(60, 82, 116, 112), gloss=False)
-    P(g, "M 66 76 C 88 80 104 88 116 78 C 108 94 92 100 62 90 Z", "fire", sh=False, bbox=(62, 76, 116, 100), gloss=False)
-    P(g, "M 68 86 C 86 92 98 102 102 114 C 86 108 74 98 60 92 Z", "yellow", sh=False, bbox=(60, 86, 102, 114), gloss=False)
-    # Far back flame wing with feathered flame tips
-    P(g, "M 52 60 C 44 38 56 20 76 14 C 74 24 72 30 80 26 C 78 38 74 50 66 64 Z", "fire", sh=True, bbox=(44, 14, 82, 64), gloss=False)
-    # Swept-back tapered flame crest plumes streaming up-right behind head (ZERO insect antennae!)
-    P(g, "M 32 44 C 38 30 50 22 60 18 C 54 28 50 36 42 48 Z", "flame", sh=False, bbox=(32, 18, 60, 48), gloss=False)
-    P(g, "M 36 46 C 44 34 56 30 66 28 C 58 36 52 42 44 50 Z", "yellow", sh=False, bbox=(36, 28, 66, 50), gloss=False)
-    # Streamlined soaring angled torso unified cleanly with neck & head
-    phoenix_body = (
-        Shape()
-        .fill(circ(35, 52, 13))
-        .fill("M 30 58 C 36 48 56 54 78 68 C 88 75 90 86 78 92 C 60 96 40 84 30 58 Z")
-    )
-    P(g, phoenix_body, "orange", sh=True, bbox=(22, 39, 90, 96), gloss=True, crown=0.68)
-    # Golden head/chest blaze
-    P(g, circ(35, 52, 11.5), "yellow", sh=False, bbox=(23, 40, 47, 64), gloss=True)
-    # Front soaring flame-scalloped wing with distinct primary flame feathers
-    wing_f = (
-        "M 52 66 C 52 34 78 14 110 14 "
-        "C 104 24 98 28 108 32 C 100 40 94 44 104 48 "
-        "C 94 56 84 64 70 74 C 60 76 52 72 52 66 Z"
-    )
-    P(g, wing_f, "flame", sh=True, bbox=(52, 14, 110, 76), gloss=True, crown=0.65)
-    P(g, "M 56 66 C 60 44 76 30 96 28 C 88 42 80 56 66 70 Z", "yellow", sh=False, bbox=(56, 28, 96, 70), gloss=False, clip=wing_f)
-    # Sharp golden beak & sparkling eye
-    P(g, rpoly([(25, 50), (11, 54), (25, 59)], 1.6), "gold", sh=True, bbox=(11, 50, 26, 60))
-    eye_s(g, 31, 49, 3.0)
+    glow(g, 64, 64, 48, "#FF832B", 0.28)
+    tail = ("M 54 82 C 52 98 38 98 28 110 C 40 109 46 111 48 108 C 48 114 54 120 64 123 C 62 116 66 114 70 112 "
+            "C 76 118 88 118 100 111 C 90 108 76 98 74 82 Z")
+    P(g, tail, "flame", sh=True, bbox=(28, 80, 100, 123), gloss=False)
+    P(g, "M 58 84 C 58 100 50 104 46 108 C 56 106 58 108 64 117 C 64 108 74 108 82 110 C 72 102 70 94 70 84 Z",
+      "yellow", sh=False, bbox=(46, 82, 82, 117), gloss=False)
+    wing = ("M 58 76 C 34 76 8 58 10 16 C 18 26 23 27 27 24 C 25 35 30 40 39 38 C 35 47 41 51 49 48 "
+            "C 46 55 52 59 62 54 Z")
+    inner = "M 57 70 C 40 68 24 56 19 38 C 28 48 40 57 58 58 Z"
+    for flip in (False, True):
+        shape = Shape().fill(wing)
+        core = Shape().fill(inner)
+        if flip:
+            shape, core = shape.tf(S(-1, 1, 64, 0)), core.tf(S(-1, 1, 64, 0))
+        P(g, shape, "flame", sh=True, bbox=(8, 14, 120, 78), gloss=False, crown=0.65)
+        P(g, core, "yellow", sh=False, bbox=(18, 36, 110, 72), gloss=False)
+    for d in ("M 50 27 C 50 16 58 9 70 9 C 64 15 64 21 62 28 Z", "M 57 30 C 62 22 72 20 80 23 C 72 26 70 32 62 36 Z"):
+        P(g, d, "fire", sh=False, bbox=(50, 9, 80, 36), gloss=False)
+    body = ("M 52 24 C 61 24 66 31 65 39 C 65 47 75 52 77 65 C 80 81 73 92 64 92 C 52 92 47 81 50 67 "
+            "C 52 58 54 52 51 49 C 43 49 38 43 38 37 C 38 29 44 24 52 24 Z")
+    P(g, body, "red", sh=True, bbox=(38, 24, 80, 92), gloss=True, crown=0.68)
+    P(g, "M 56 52 C 70 58 74 72 70 82 C 67 89 58 89 55 82 C 52 72 54 62 56 52 Z", "gold", sh=False, bbox=(52, 52, 74, 89), clip=body)
+    P(g, rpoly([(41, 33), (25, 40), (41, 44)], 1.8), "gold", sh=True, bbox=(25, 33, 42, 44))
+    eye_s(g, 48, 36, 3.6)
 
 
 @sym("1f427", "penguin: a tall upright penguin with a dark slate back and head, a heart-topped white face running down into a long white belly, glossy eyes, an orange beak, rosy cheeks, two flippers at its sides and orange feet")

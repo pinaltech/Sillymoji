@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f640 desc-1f640">
   <title id="title-1f640">Weary Cat (U+1F640)</title>
-  <desc id="desc-1f640">Sillymoji weary cat: a lineless circular honey-gold cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a wide open screaming mouth.</desc>
+  <desc id="desc-1f640">Sillymoji weary cat: a lineless circular honey-gold cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.</desc>
 
   <defs>
     <clipPath id="s1f640-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
@@ -96,7 +96,7 @@
       <stop offset="55%" stop-color="#FF7A72" />
       <stop offset="100%" stop-color="#DB4A55" />
     </radialGradient>
-    <clipPath id="s1f640-clip-mouth"><path d="M 46 82 C 46 80.6 47.4 80 49 80.2 Q 64 82.6 79 80.2 C 80.6 80 82 80.6 82 82 C 81 98 75 108 64 108 C 53 108 47 98 46 82 Z" /></clipPath>
+    <clipPath id="s1f640-clip-mouth"><path d="M 52.5 94 A 11.5 15 0 1 0 75.5 94 A 11.5 15 0 1 0 52.5 94 Z" /></clipPath>
   </defs>
 
   <g id="layer-fit" transform="translate(6.4 11.5) scale(0.9)">
@@ -159,11 +159,11 @@
   </g>
 
 <g id="layer-mouth">
-    <path d="M 46 82 C 46 80.6 47.4 80 49 80.2 Q 64 82.6 79 80.2 C 80.6 80 82 80.6 82 82 C 81 98 75 108 64 108 C 53 108 47 98 46 82 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f640-blur-shadow)" />
-    <path d="M 46 82 C 46 80.6 47.4 80 49 80.2 Q 64 82.6 79 80.2 C 80.6 80 82 80.6 82 82 C 81 98 75 108 64 108 C 53 108 47 98 46 82 Z" fill="url(#s1f640-mouth-cavity)" />
+    <path d="M 52.5 94 A 11.5 15 0 1 0 75.5 94 A 11.5 15 0 1 0 52.5 94 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f640-blur-shadow)" />
+    <path d="M 52.5 94 A 11.5 15 0 1 0 75.5 94 A 11.5 15 0 1 0 52.5 94 Z" fill="url(#s1f640-mouth-cavity)" />
     <g clip-path="url(#s1f640-clip-mouth)">
-      <ellipse cx="64" cy="106" rx="12" ry="8" fill="url(#s1f640-tongue)" />
-      <path d="M 46 82 C 46 80.6 47.4 80 49 80.2 Q 64 82.6 79 80.2 C 80.6 80 82 80.6 82 82 C 81 98 75 108 64 108 C 53 108 47 98 46 82 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
+      <ellipse cx="64" cy="108" rx="9" ry="6.6" fill="url(#s1f640-tongue)" />
+      <path d="M 52.5 94 A 11.5 15 0 1 0 75.5 94 A 11.5 15 0 1 0 52.5 94 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>
   </g>

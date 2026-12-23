@@ -18,6 +18,7 @@
     <mask id="s26cf-cs-mask" maskUnits="userSpaceOnUse" x="0" y="-11" width="139" height="139"><path d="M 58 29 C 58 26.2 60.2 24 63 24 L 65 24 C 67.8 24 70 26.2 70 29 L 70 113 C 70 115.8 67.8 118 65 118 L 63 118 C 60.2 118 58 115.8 58 113 Z" fill="#FFFFFF" transform="matrix(0.77 0.54 -0.54 0.77 49.23 -19.79)" /><path d="M 10 47 C 32 10 96 10 118 47 L 113 51 C 94 31 80 28.5 64 28.5 C 48 28.5 34 31 15 51 Z" fill="#FFFFFF" transform="matrix(0.77 0.54 -0.54 0.77 49.23 -19.79)" /><path d="M 56 21 C 56 18.76 57.76 17 60 17 L 68 17 C 70.24 17 72 18.76 72 21 L 72 25 C 72 27.24 70.24 29 68 29 L 60 29 C 57.76 29 56 27.24 56 25 Z" fill="#FFFFFF" transform="matrix(0.77 0.54 -0.54 0.77 49.23 -19.79)" /></mask>
   </defs>
 
+  <g id="place" transform="matrix(1.23 0 0 1.23 -25.79 -12.26)">
   <g id="layer-p0">
     <g clip-path="url(#s26cf-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26cf-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26cf-p0-bounce)" /></g>
   </g>
@@ -32,5 +33,6 @@
   </g>
   <g id="layer-p3">
     <g clip-path="url(#s26cf-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26cf-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26cf-p3-bounce)" /></g>
+  </g>
   </g>
 </svg>

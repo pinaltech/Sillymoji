@@ -4,7 +4,7 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji
 from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
-import objects.media  # noqa: F401  (registers the RGI phones, printers and disks reused by REG[stem])
+from objects.media import STEPPED_HANDSET, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
 from reg import REG, sym
 
 RAMPS["lips"] = dict(highlight="#FF9AA8", core="#FF4D6A", falloff="#D41F5C", deep="#8E1048", bounce="#FF8DA8")
@@ -83,7 +83,7 @@ def _(g):
         P(g, circ(x, 101, 5), c, sh=False, bbox=(x - 5, 96, x + 5, 106), gloss=False)
     P(g, rr(78, 98, 28, 6, 3), "plum", sh=False, flat=True)
     g.xf = mm(T(0, -31), S(0.82, 0.82, 64, 112))
-    REG["260e"][1](g)
+    desk_phone(g, *STEPPED_HANDSET)
     g.xf = None
 
 

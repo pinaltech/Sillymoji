@@ -3,32 +3,32 @@
   <desc id="desc-1f498">Sillymoji heart with arrow: a plump lineless red heart pierced diagonally by a gold satin-metal arrow that comes out of a small puncture wound: the pink-fletched tail enters behind the upper-right lobe and the shaft and rounded arrowhead come out of the front toward the lower left.</desc>
 
   <defs>
-    <radialGradient id="s1f498-fletch-b-base" gradientUnits="userSpaceOnUse" cx="96.75" cy="20.45" r="19.71" fx="92.92" fy="16.05">
+    <radialGradient id="s1f498-fletch-b-base" gradientUnits="userSpaceOnUse" cx="96.94" cy="19.98" r="23.97" fx="93.57" fy="12.28">
       <stop offset="0%" stop-color="#FF6EA6" />
       <stop offset="28%" stop-color="#FF6EA6" />
       <stop offset="60%" stop-color="#DE3885" />
       <stop offset="86%" stop-color="#B72870" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
-    <radialGradient id="s1f498-fletch-b-bounce" gradientUnits="userSpaceOnUse" cx="98.67" cy="35.62" r="11.41">
+    <radialGradient id="s1f498-fletch-b-bounce" gradientUnits="userSpaceOnUse" cx="98.63" cy="46.55" r="13.88">
       <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f498-clip-fletch-b"><path d="M 112.9 19.97 Q 114.53 18.5 112.39 17.99 L 101.29 15.37 Q 99.15 14.86 97.51 16.33 L 84.43 28.11 Q 82.8 29.58 84.94 30.09 L 96.04 32.71 Q 98.18 33.22 99.82 31.75 Z" /></clipPath>
-    <radialGradient id="s1f498-fletch-t-base" gradientUnits="userSpaceOnUse" cx="106.17" cy="28.17" r="19.26" fx="103.77" fy="21.41">
+    <clipPath id="s1f498-clip-fletch-b"><path d="M 86.37 42.51 Q 84.88 43.85 85.18 41.87 L 87.33 27.51 Q 88.15 22.07 92.23 18.39 L 98.18 13.04 Q 103.01 8.69 102.45 15.17 L 101.4 27.14 Q 101.23 29.13 99.74 30.47 Z" /></clipPath>
+    <radialGradient id="s1f498-fletch-t-base" gradientUnits="userSpaceOnUse" cx="102.46" cy="28.34" r="23.62" fx="98.08" fy="22.69">
       <stop offset="0%" stop-color="#FF6EA6" />
       <stop offset="28%" stop-color="#FF6EA6" />
       <stop offset="60%" stop-color="#DE3885" />
       <stop offset="86%" stop-color="#B72870" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
-    <radialGradient id="s1f498-fletch-t-bounce" gradientUnits="userSpaceOnUse" cx="107.36" cy="51.52" r="11.15">
+    <radialGradient id="s1f498-fletch-t-bounce" gradientUnits="userSpaceOnUse" cx="104.65" cy="47.85" r="13.68">
       <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f498-clip-fletch-t"><path d="M 112.9 19.97 Q 114.53 18.5 114.81 20.68 L 116.26 32 Q 116.54 34.18 114.91 35.65 L 101.83 47.43 Q 100.2 48.9 99.92 46.72 L 98.46 35.4 Q 98.18 33.22 99.82 31.75 Z" /></clipPath>
+    <clipPath id="s1f498-clip-fletch-t"><path d="M 87.71 44 Q 86.22 45.34 88.22 45.25 L 102.73 44.61 Q 108.22 44.37 112.31 40.69 L 118.25 35.33 Q 123.08 30.98 116.59 30.87 L 104.57 30.65 Q 102.57 30.62 101.08 31.96 Z" /></clipPath>
     <radialGradient id="s1f498-shaft-back-base" gradientUnits="userSpaceOnUse" cx="82.32" cy="35.58" r="39.53" fx="75.84" fy="24.56">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="30%" stop-color="#FFCF38" />
@@ -103,14 +103,15 @@
   </defs>
 
   <g id="layer-arrow-back">
-    <g fill="url(#s1f498-fletch-b-base)"><path d="M 112.9 19.97 Q 114.53 18.5 112.39 17.99 L 101.29 15.37 Q 99.15 14.86 97.51 16.33 L 84.43 28.11 Q 82.8 29.58 84.94 30.09 L 96.04 32.71 Q 98.18 33.22 99.82 31.75 Z" /></g>
+    <g fill="url(#s1f498-fletch-b-base)"><path d="M 86.37 42.51 Q 84.88 43.85 85.18 41.87 L 87.33 27.51 Q 88.15 22.07 92.23 18.39 L 98.18 13.04 Q 103.01 8.69 102.45 15.17 L 101.4 27.14 Q 101.23 29.13 99.74 30.47 Z" /></g>
     <g clip-path="url(#s1f498-clip-fletch-b)">
-      <ellipse cx="98.67" cy="35.42" rx="15.95" ry="7.99" fill="url(#s1f498-fletch-b-bounce)" />
+      <ellipse cx="98.63" cy="46.2" rx="14.06" ry="13.99" fill="url(#s1f498-fletch-b-bounce)" />
     </g>
-    <g fill="url(#s1f498-fletch-t-base)"><path d="M 112.9 19.97 Q 114.53 18.5 114.81 20.68 L 116.26 32 Q 116.54 34.18 114.91 35.65 L 101.83 47.43 Q 100.2 48.9 99.92 46.72 L 98.46 35.4 Q 98.18 33.22 99.82 31.75 Z" /></g>
+    <g fill="url(#s1f498-fletch-t-base)"><path d="M 87.71 44 Q 86.22 45.34 88.22 45.25 L 102.73 44.61 Q 108.22 44.37 112.31 40.69 L 118.25 35.33 Q 123.08 30.98 116.59 30.87 L 104.57 30.65 Q 102.57 30.62 101.08 31.96 Z" /></g>
     <g clip-path="url(#s1f498-clip-fletch-t)">
-      <ellipse cx="107.36" cy="51.21" rx="9.98" ry="12.29" fill="url(#s1f498-fletch-t-bounce)" />
+      <ellipse cx="104.65" cy="47.6" rx="18.24" ry="10.27" fill="url(#s1f498-fletch-t-bounce)" />
     </g>
+    <g fill="none" stroke="#9C1E63" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"><path d="M 96.4 40.21 L 107.37 40.43" /><path d="M 102.35 34.85 L 113.31 35.07" /><path d="M 91.05 34.26 L 91.98 23.34" /><path d="M 96.99 28.91 L 97.92 17.98" /></g>
     <g fill="url(#s1f498-shaft-back-base)"><path d="M 110.07 22.51 Q 112.62 25.34 109.79 27.88 L 66.39 66.96 Q 63.57 69.5 61.03 66.68 L 61.03 66.68 Q 58.48 63.85 61.31 61.31 L 104.71 22.23 Q 107.53 19.69 110.07 22.51 Z" /></g>
     <g clip-path="url(#s1f498-clip-shaft-back)">
       <ellipse cx="85.55" cy="73.15" rx="26.96" ry="20.04" fill="url(#s1f498-shaft-back-bounce)" />

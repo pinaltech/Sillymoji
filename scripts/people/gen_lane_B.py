@@ -65,6 +65,7 @@ def make_desc(stem, name, tones, what):
 
 
 # ------------------------------------------------------------------ catalogue: hands & body parts
+WEB = 12.5  # soft thumb-web fillet (hands.thumb_palm)
 HAND_POSES = {
     "1f44b": (H.pose_wave, "a waving open hand tilted to the right with two rose motion arcs"),
     "1f91a": (H.pose_back, "the back of a raised hand"),
@@ -74,10 +75,10 @@ HAND_POSES = {
     "1faf1": (H.pose_rightwards, "a hand reaching to the right from a blue cuff"),
     "1faf2": (H.pose_leftwards, "a hand reaching to the left from a blue cuff"),
     "1faf3": (H.pose_palm_down, "a hand held out palm down with fingers pointing left"),
-    "1faf4": (H.pose_palm_up, "a hand held out palm up with fingers pointing left"),
-    "1faf7": (H.pose_push_left, "a side-on hand with a blue cuff, palm facing left, pushing to the left with three motion dashes"),
-    "1faf8": (H.pose_push_right, "a side-on hand with a blue cuff, palm facing right, pushing to the right with three motion dashes"),
-    "1f44c": (H.pose_ok, "a thumb and index finger joined in a ring with three fingers raised"),
+    "1faf4": (lambda: H.pose_palm_up(cupped=True), "a hand held out palm up with fingers pointing left"),
+    "1faf7": (lambda: H.pose_push_left(tidy=True), "a side-on hand with a blue cuff, palm facing left, pushing to the left with three motion dashes"),
+    "1faf8": (lambda: H.pose_push_right(tidy=True), "a side-on hand with a blue cuff, palm facing right, pushing to the right with three motion dashes"),
+    "1f44c": (H.pose_ok_loop, "a thumb and index finger joined in a ring with three fingers raised"),
     "1f90c": (H.pose_pinched, "all four fingertips gathered together with the thumb"),
     "1f90f": (H.pose_pinching, "an upright hand with the index finger arched down toward the raised thumb, a small gap between their tips, and the other fingers curled"),
     "270c": (H.pose_victory, "index and middle fingers raised in a V"),
@@ -86,12 +87,12 @@ HAND_POSES = {
     "1f91f": (H.pose_lovesign, "thumb, index and pinky extended in the love-you sign"),
     "1f918": (H.pose_horns, "index and pinky raised in the sign of the horns"),
     "1f919": (H.pose_callme, "thumb and pinky extended in a tilted call-me hand"),
-    "1f448": (lambda: H.pose_backhand_up(True, -90), "the back of a hand with the index finger pointing left from a blue cuff"),
-    "1f449": (lambda: H.pose_backhand_up(False, 90), "the back of a hand with the index finger pointing right from a blue cuff"),
-    "1f446": (lambda: H.pose_backhand_up(False, 0), "the back of a hand with the index finger pointing up from a blue cuff"),
-    "1f595": (H.pose_middle, "a raised middle finger over a curled fist"),
-    "1f447": (lambda: H.pose_backhand_up(False, 180), "the back of a hand with the index finger pointing down from a blue cuff"),
-    "261d": (H.pose_point_up, "an index finger pointing up over a curled fist"),
+    "1f448": (lambda: H.pose_backhand_up(True, -90, True), "the back of a hand with the index finger pointing left from a blue cuff"),
+    "1f449": (lambda: H.pose_backhand_up(False, 90, True), "the back of a hand with the index finger pointing right from a blue cuff"),
+    "1f446": (lambda: H.pose_backhand_up(False, 0, True), "the back of a hand with the index finger pointing up from a blue cuff"),
+    "1f595": (lambda: H.pose_middle(crease=False), "a raised middle finger over a curled fist"),
+    "1f447": (lambda: H.pose_backhand_up(False, 180, True), "the back of a hand with the index finger pointing down from a blue cuff"),
+    "261d": (lambda: H.pose_point_up(crease=False), "an index finger pointing up over a curled fist"),
     "1faf5": (H.pose_point_viewer, "an index finger pointing straight at the viewer"),
     "1f44d": (H.pose_thumbs_up, "a thumbs-up fist"),
     "1f44e": (H.pose_thumbs_down, "a thumbs-down fist"),
@@ -104,11 +105,11 @@ HAND_POSES = {
     "1f44f": (H.pose_clap, "two hands clapping, the near one seen from the back, with four rose impact rays"),
     "1f64c": (H.pose_raising_hands, "two open hands raised in celebration"),
     "1faf6": (H.pose_heart_hands, "two hands joined into a heart"),
-    "1f450": (H.pose_open_hands, "two open hands spread outward"),
+    "1f450": (lambda: H.pose_open_hands(WEB, apart=44.5), "two open hands spread outward"),
     "1f932": (H.pose_palms_up, "two palms held up together side by side"),
     "1f64f": (H.pose_pray, "two hands pressed together in prayer"),
     "270d": (H.pose_writing, "a hand writing with a violet pen and a plum ink squiggle"),
-    "1f485": (H.pose_nail_polish, "a hand with pink painted nails"),
+    "1f485": (lambda: H.pose_nail_polish(matte=True), "a hand with pink painted nails"),
     "1f933": (H.pose_selfie, "a hand holding up a phone for a selfie"),
 }
 

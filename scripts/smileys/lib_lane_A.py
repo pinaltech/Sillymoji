@@ -608,8 +608,7 @@ def dollar_sign(doc, cx, cy, s=1.0):
     bar = f"M {pt((cx, cy - 17 * s))} L {pt((cx, cy + 17 * s))}"
     w = 5.4 * s
     return (f'<g><g transform="translate(0.8 1.8)" filter="{sh}" fill="none" stroke="#0D696B" stroke-opacity="0.3" stroke-linecap="round" stroke-width="{f(w)}"><path d="{S}" /><path d="{bar}" /></g>'
-            f'<g fill="none" stroke="{g}" stroke-linecap="round" stroke-width="{f(w)}"><path d="{S}" /><path d="{bar}" stroke-width="{f(w * 0.74)}" /></g>'
-            f'<path d="M {pt((cx - 5.2 * s, cy - 8.6 * s))} Q {pt((cx - 3.4 * s, cy - 11 * s))} {pt((cx + 1 * s, cy - 11 * s))}" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" /></g>')
+            f'<g fill="none" stroke="{g}" stroke-linecap="round" stroke-width="{f(w)}"><path d="{S}" /><path d="{bar}" stroke-width="{f(w * 0.74)}" /></g></g>')
 
 
 class Place:

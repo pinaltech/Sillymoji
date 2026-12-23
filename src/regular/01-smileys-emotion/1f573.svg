@@ -28,7 +28,6 @@
   </defs>
 
   <g id="layer-ground">
-    <path d="M 10 70 A 54 33 0 1 0 118 70 A 54 33 0 1 0 10 70 Z" transform="translate(0 2.4)" fill="#54222D" fill-opacity="0.26" filter="url(#s1f573-blur-shadow)" />
     <g fill="url(#s1f573-rim-base)"><ellipse cx="64" cy="70" rx="54" ry="33" /></g>
     <g clip-path="url(#s1f573-clip-rim)">
       <ellipse cx="64" cy="103.59" rx="48.21" ry="23.57" fill="url(#s1f573-rim-bounce)" />

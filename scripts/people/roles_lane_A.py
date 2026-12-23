@@ -40,22 +40,24 @@ def wrench(a, x=24.0, y=36.0, ang=-48.0):
 
 def flask(a, x=24.5, y=42.0, liquid="green"):
     body = f"M {x - 2.8} {y - 17} L {x + 2.8} {y - 17} L {x + 2.8} {y - 9} L {x + 9.6} {y + 4.8} C {x + 10.8} {y + 7.2} {x + 9.4} {y + 8.4} {x + 7.6} {y + 8.4} L {x - 7.6} {y + 8.4} C {x - 9.4} {y + 8.4} {x - 10.8} {y + 7.2} {x - 9.6} {y + 4.8} L {x - 2.8} {y - 9} Z"
-    glass = a.doc.linear(f"glass-{a.u}", a.X(x - 10), a.Y(y - 17), a.X(x + 10), a.Y(y + 8), [(0, "#FFFFFF", 0.92), (60, "#E9EBF6", 0.80), (100, "#C5CCE6", 0.86)])
-    a.add("front", shadow(a, body, op=0.22))
+    glass = a.doc.linear(f"glass-{a.u}", a.X(x - 10), a.Y(y - 17), a.X(x + 10), a.Y(y + 8), [(0, "#FFFFFF", 0.95), (60, "#E3E9FA", 0.92), (100, "#C5CCE6", 0.94)])
+    a.add("front", shadow(a, body, op=0.3))
     a.add("front", P(a, body, glass))
     clip = a.doc.clip(f"clip-flask-{a.u}", f'<path d="{a.p(body)}" />')
     liq = f"M {x - 8.6} {y + 1.2} C {x - 3} {y - 1} {x + 3} {y + 3} {x + 9} {y + 0.6} L {x + 12} {y + 9} L {x - 12} {y + 9} Z"
     a.add("front", clip_group(a, clip, P(a, liq, rg(a, "liq", liquid, x - 10, y - 1, x + 10, y + 8))))
+    a.add("front", S(a, body, "#7F8CC4", 1.5, 0.95))
+    a.add("front", S(a, f"M {x - 4.2} {y - 17} L {x + 4.2} {y - 17}", "#7F8CC4", 2.4))
     a.add("front", E(a, x - 2.4, y + 4, 1.1, 1.1, "#FFFFFF", ' fill-opacity="0.85"'))
     a.add("front", E(a, x + 2.6, y + 2.2, 0.8, 0.8, "#FFFFFF", ' fill-opacity="0.85"'))
-    a.add("front", sheen_line(a, f"M {x - 1.6} {y - 14.5} L {x - 1.6} {y - 8}", "#FFFFFF", 1.2, 0.9))
+    a.add("front", sheen_line(a, f"M {x - 1.0} {y - 14.5} L {x - 1.0} {y - 8}", "#FFFFFF", 1.2, 0.9))
 
 
 def microphone(a):
     """Hand-held mic raised to the mouth: grille beside the chin, handle angled down to the hand at the chest."""
     gx, gy, gr = 13.6, 17.6, 5.8
     a.add("front", bar(a, gx + 2.6, gy + 5, 24, 40, 3.8, rg(a, "mich", "slate", 14, 20, 27, 42)))
-    a.add("front", hand(a, 22.6, 36.6, 4.6))
+    grip(a, 22.6, 36.6, a.shirt, (31.0, 47.0), -0.9)
     mic_ramp = {"metal": True, "highlight": "#F4F6FC", "core": "#B8C4E3", "falloff": "#7D8BB8", "deep": "#4D5882"}
     a.add("front", P(a, f"M {gx - 4.6} {gy + 3.6} L {gx + 5.6} {gy + 5.6} L {gx + 4.2} {gy + 9.2} L {gx - 3.6} {gy + 7.6} Z", rg(a, "micr", "pink", gx - 5, gy + 3, gx + 6, gy + 10)))
     a.add("front", E(a, gx, gy, gr, gr, rg(a, "micb", mic_ramp, gx - gr, gy - gr, gx + gr, gy + gr)))
@@ -341,8 +343,9 @@ def spec_astronaut():
         glass = a.doc.radial(f"glass-{a.u}", a.X(-6), a.Y(-12), 30 * a.s, [(0, "#FFFFFF", 0.46), (45, "#BFE9FF", 0.20), (100, "#9CA8FF", 0.14)],
                              fx=a.X(-10), fy=a.Y(-18), shine=True)
         a.add("hat", E(a, 0, -1.0, 25.6, 29.0, glass))
-        a.add("hat", P(a, "M -24.6 6 C -24.4 -22 -10 -30 0 -30 C 10 -30 24.4 -22 24.6 6 L 21.6 6 C 21.8 -19 10 -26.8 0 -26.8 C -10 -26.8 -21.8 -19 -21.6 6 Z",
-                       lg(a, "rimb", "silver", -25, -30, 25, 6)))
+        helmet = lg(a, "rimb", "silver", -25, -30, 25, 26)
+        a.add("hat", S(a, "M -12 24.6 C -21 19 -25.4 9 -25.4 -1 C -25.4 -17 -14 -29.6 0 -29.6 C 14 -29.6 25.4 -17 25.4 -1 C 25.4 9 21 19 12 24.6", helmet, 3.4))
+        a.add("hat", S(a, "M -13.6 24 Q 0 30.6 13.6 24", helmet, 4.6))
         a.add("hat", P(a, "M -22 -13 C -19 -21 -12 -25 -4 -25.6 C -10 -23 -15 -18 -17 -10 Z", "#FFFFFF", ' fill-opacity="0.7"'))
         a.add("hat", E(a, 16, 12, 2.6, 4.6, "#FFFFFF", ' fill-opacity="0.35" transform="rotate(24 {} {})"'.format(f(a.X(16)), f(a.Y(12)))))
     return dict(top=32, pre=pre, post=post)
@@ -434,6 +437,7 @@ def spec_construction():
 def spec_ninja():
     def pre(a):
         a.shirt, a.collar, a.style = "slate", "none", "none"
+        a.hide_ears = True
 
     def post(a):
         hood = rg(a, "hood", "slate", -22, -25, 22, 24)
@@ -551,7 +555,12 @@ def spec_headscarf():
         sc = INK["contactShadowWarm"] if a.skin == "yellow" else SKIN[a.skin]["edge"]
         a.add("hat", clip_group(a, head, S(a, face, sc, 4.6, 0.32, extra=f' filter="{a.doc.blur(1.4)}"')))
         a.add("hat", f'<path d="{a.p(outer + " " + face)}" fill="{g}" fill-rule="evenodd" />')
-        a.add("hat", sheen_line(a, "M -20 22 C -22 28 -18 34 -10 36", ramp_of("teal")["deep"], 2.0, 0.4))
+        drape = a.doc.clip(f"clip-drape-{a.u}", f'<path d="{a.p(outer + " " + face)}" clip-rule="evenodd" />')
+        # a fold that leaves the left edge and follows the cloth down into the hem
+        fold = "M -25 17 C -21 26 -17 34 -8 43"
+        deep = ramp_of("teal")["deep"]
+        a.add("hat", clip_group(a, drape, S(a, fold, deep, 4.6, 0.34, extra=f' filter="{a.doc.blur(1.4)}"') +
+                                S(a, "M 24 19 C 22 27 17 34 9 43", deep, 3.6, 0.22, extra=f' filter="{a.doc.blur(1.4)}"')))
     return dict(top=30, pre=pre, post=post)
 
 
@@ -642,6 +651,9 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
     a = Actor(doc, cx=69, cy=37.5, s=1.07, skin=skin, gender=gender, hair=hair, style=style, beard=beard, shirt=shirt, collar="none",
               eyes=False, smile=False, bottom=118.0)
     a.hide_ears = True
+    if beard:   # face_xml ignores the beard's mouth drop, which left the moustache covering the smile
+        hw_, sy_, *tail_ = a.g["smile"]
+        a.g = {**a.g, "smile": (hw_, sy_ + a.smile_dy, *tail_)}
     # features turn with the head (they sit 5 units toward the front), and only the near ear shows
     a.beard_dx = -4.2
     if beard:   # the mouth is foreshortened with the opening of the beard, so skin shows all round it

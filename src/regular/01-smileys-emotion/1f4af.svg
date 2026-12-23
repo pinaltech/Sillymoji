@@ -23,7 +23,6 @@
   </defs>
 
   <g id="layer-100">
-    <g transform="translate(1.2 2)" filter="url(#s1f4af-blur-shadow)"><g transform="rotate(-8 64 64)" fill="none" stroke="#9C1143" stroke-opacity="0.24" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="12" d="M 17 36 L 31 26 L 31 74" /><path stroke-width="12" d="M 59 26 A 13 24 0 1 0 59 74 A 13 24 0 1 0 59 26 Z" /><path stroke-width="12" d="M 95 26 A 13 24 0 1 0 95 74 A 13 24 0 1 0 95 26 Z" /><path stroke-width="6.4" d="M 22 90 L 108 90" /><path stroke-width="6.4" d="M 36 103 L 96 103" /></g></g>
     <g mask="url(#s1f4af-clip-num)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f4af-num-base)" />
       <ellipse cx="64" cy="114.89" rx="51.79" ry="35.71" fill="url(#s1f4af-num-bounce)" />

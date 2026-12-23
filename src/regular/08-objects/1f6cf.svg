@@ -28,6 +28,7 @@
     <mask id="s1f6cf-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 39 C 8 36.2 10.2 34 13 34 L 17 34 C 19.8 34 22 36.2 22 39 L 22 107 C 22 109.8 19.8 112 17 112 L 13 112 C 10.2 112 8 109.8 8 107 Z" fill="#FFFFFF" /><path d="M 108 70 C 108 67.76 109.76 66 112 66 L 116 66 C 118.24 66 120 67.76 120 70 L 120 108 C 120 110.24 118.24 112 116 112 L 112 112 C 109.76 112 108 110.24 108 108 Z" fill="#FFFFFF" /><path d="M 14 77 C 14 74.2 16.2 72 19 72 L 113 72 C 115.8 72 118 74.2 118 77 L 118 85 C 118 87.8 115.8 90 113 90 L 19 90 C 16.2 90 14 87.8 14 85 Z" fill="#FFFFFF" /><path d="M 20 62 C 20 57.52 23.52 54 28 54 L 106 54 C 110.48 54 114 57.52 114 62 L 114 70 C 114 74.48 110.48 78 106 78 L 28 78 C 23.52 78 20 74.48 20 70 Z" fill="#FFFFFF" /><path d="M 44 56 H 112 Q 118 56 118 62 V 80 H 44 Z" fill="#FFFFFF" /><path d="M 22 54 C 22 49.52 25.52 46 30 46 L 42 46 C 46.48 46 50 49.52 50 54 L 50 56 C 50 60.48 46.48 64 42 64 L 30 64 C 25.52 64 22 60.48 22 56 Z" fill="#FFFFFF" /></mask>
   </defs>
 
+  <g id="place" transform="matrix(1 0 0 1 0 -9)">
   <g id="layer-p0">
     <g clip-path="url(#s1f6cf-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6cf-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6cf-p0-bounce)" /></g>
   </g>
@@ -63,5 +64,6 @@
   </g>
   <g id="layer-p11">
     <g clip-path="url(#s1f6cf-p11-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6cf-p11-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6cf-p11-bounce)" /></g>
+  </g>
   </g>
 </svg>

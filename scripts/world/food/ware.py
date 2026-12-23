@@ -18,14 +18,18 @@ def knife_d(cx, top, bot, w=20):
 
 @sym("1f962", "chopsticks: a pair of slim wooden chopsticks lying diagonally side by side, tapering to rounded tips at the lower left with red lacquered upper ends and gold bands")
 def _(g):
-    # two straight tapered sticks, slightly splayed (tips together lower-left, lacquered ends upper-right), lacquered top third with a gold band
-    for ang, cx in ((40, 58), (48, 70)):
-        g.xf = R(ang, cx, 64)
-        stick = f"M {cx - 1.8} 118 L {cx + 1.8} 118 L {cx + 5.2} 10 C {cx + 5.2} 7 {cx - 5.2} 7 {cx - 5.2} 10 Z"
-        P(g, stick, "wood", sh=True, bbox=(cx - 5.2, 7, cx + 5.2, 118), gloss=False, crown=0.6)
-        lac = f"M {cx - 4.4} 46 L {cx + 4.4} 46 L {cx + 5.2} 10 C {cx + 5.2} 7 {cx - 5.2} 7 {cx - 5.2} 10 Z"
-        P(g, lac, "lacchop", sh=False, bbox=(cx - 5.2, 7, cx + 5.2, 46), gloss=False, crown=0.8)
-        I(g, rr(cx - 4.6, 44, 9.2, 4, 1), "#FFCF38")
+    # two thick tapered sticks on the diagonal, tips drawn closer than the lacquered ends
+    for top, tip in ((52, 57.5), (76, 70.5)):
+        g.xf = R(45, 64, 64)
+        lean = lambda y, a=top, b=tip: a + (b - a) * (y + 2) / 132
+        half = lambda y: 7.4 - 4.6 * (y + 2) / 132
+
+        def seg(y0, y1):
+            return (f"M {f(lean(y0) - half(y0))} {y0} C {f(lean(y0) - half(y0))} {y0 - 6} {f(lean(y0) + half(y0))} {y0 - 6} {f(lean(y0) + half(y0))} {y0} "
+                    f"L {f(lean(y1) + half(y1))} {y1} C {f(lean(y1) + half(y1))} {y1 + 3.5} {f(lean(y1) - half(y1))} {y1 + 3.5} {f(lean(y1) - half(y1))} {y1} Z")
+        P(g, seg(2, 128), "wood", sh=True, bbox=(top - 8, -3, top + 8, 131), gloss=False, crown=0.6)
+        P(g, seg(2, 46), "lacchop", sh=False, bbox=(top - 8, -3, top + 8, 49), gloss=False, crown=0.8)
+        I(g, poly_d([(lean(y) + k * half(y), y) for y, k in ((44, -1), (44, 1), (50, 1), (50, -1))]), "#FFCF38")
         g.xf = None
 
 
@@ -43,13 +47,12 @@ def _(g):
 @sym("1f374", "fork and knife: a silver fork with four tines and a silver knife with a rounded blade standing upright side by side, with polished metal highlights")
 def _(g):
     P(g, fork_d(36, 6, 122, 30), "cutlery", hem="#7E88B5", sh=True, bbox=(20, 6, 52, 122), gloss=True, crown=0.9)
-    P(g, knife_d(92, 6, 122, 26), "cutlery", hem="#7E88B5", sh=True, bbox=(76, 4, 110, 124), gloss=True, crown=0.9)
+    # round-tipped table knife: one outline from blade into handle
+    knife = ("M 83 14 C 83 4 93 3 98 9 C 105 17 108 28 108 40 C 108 54 99 58 96.5 68 L 96.5 116 C 96.5 124 86.5 124 86.5 116 "
+             "L 86.5 68 C 86.5 61 83 59 83 52 Z")
+    P(g, knife, "cutlery", hem="#7E88B5", sh=True, bbox=(80, 4, 110, 124), gloss=True, crown=0.9)
     I(g, "M 23.2 12 L 23.2 38", "#FFFFFF", w=1.6, op=0.9)
-    I(g, "M 82 24 C 80 40 82 52 84 60", "#FFFFFF", w=3, op=0.9)
-    # cutting-edge bevel along the curved blade + bolster line where blade meets handle
-    kd = knife_d(92, 6, 122, 26)
-    I(g, "M 98 12 C 104 22 105 40 101 56", "#3E4A7C", w=1.6, op=0.45, clip=kd)
-    I(g, "M 86 64 L 98 64", "#3E4A7C", w=1.6, op=0.5, clip=kd)
+    I(g, "M 89 14 L 89 50", "#FFFFFF", w=3, op=0.9)
 
 
 @sym("1f944", "spoon: a large polished silver spoon lying diagonally with an oval bowl at the upper right and a gently tapering handle ending in a rounded tip at the lower left, with bright metal highlights")
@@ -132,6 +135,3 @@ def _(g):
         rays = rays + Shape().fill(rpoly([(x - 3.6, 110), (x, 90), (x + 3.6, 110)], 1))
     I(g, rays, "#3B1A2E", op=0.75, clip=body)
     I(g, rr(46, 108, 36, 3, 1.2), "#3B1A2E", op=0.85)
-    I(g, "M 40 44 C 34 47 30 51 28 56", "#FFE0C8", w=3, op=0.7, clip=body)
-    I(g, "M 26 80 C 29 87 32 91 36 95", "#FFC4A0", w=2.8, op=0.5, clip=body)
-    I(g, "M 52 18 C 53 24 52 30 50 33", "#FFE0C8", w=2.4, op=0.7, clip=body)

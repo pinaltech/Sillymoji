@@ -369,15 +369,15 @@ def pose_row(F):
 def pose_swim(F):
     F.mat("shirt", ramp_pal("blue"))
     F.mat("pants", ramp_pal("blue"))
-    arm_f = chain([(50, 74, 5.6), (34, 78, 5.0), (14, 74, 4.6)], cast=True, sheen=True)
+    arm_f = chain([(52, 77, 5.6), (34, 82, 5.0), (13, 77.5, 4.6)], cast=True, sheen=True)
     arm_b = chain([(56, 68, 5.8), (66, 46, 5.2), (82, 42, 4.8)], cast=True, sheen=True)
     F.seg("skin", chain([(72, 80, 7.6), (96, 84, 6.4), (114, 80, 5.4)], cast=True, sheen=True))
     F.seg("shirt", as_body(chain([(48, 78, 11.5), (62, 79, 10.8), (74, 80, 10.0)], cast=True, sheen=False)))
     F.seg("pants", chain([(76, 81, 8.6), (88, 83, 8.0)], cast=True, sheen=False))
-    F.seg("skin", chain([(40, 70, 5.6), (48, 74, 6.0)], sheen=False))
-    F.place_head(37, 63, tilt=-10, look=-0.8, mouth="smile", hat=beanie("red", pom=False, goggles=True), s=0.75)
+    F.seg("skin", chain([(40, 62, 5.6), (48, 73, 6.0)], sheen=False))
+    F.place_head(37, 55, tilt=-10, look=-0.8, mouth="smile", hat=beanie("red", pom=False, goggles=True), s=0.75)
     F.seg("skin", arm_b, arm_f)
-    F.seg("skin", hand_part((82, 42), 4.4), hand_part((14, 74), 4.4))
+    F.seg("skin", hand_part((82, 42), 4.4), hand_part((13, 77.5), 4.4))
     F.prop(water_prop(81, "wat", 0, 128, 113, 0.86), [(0, 77), (128, 113)])
 
 
@@ -456,6 +456,21 @@ def mountain_backdrop(doc, pl):
     return o
 
 
+def bike_helmet(ramp):
+    """Low vented shell fitted to the skull, its tail sweeping back, held by a chin strap."""
+    def fn(a, pl):
+        shell = a.h("M -19 -8 C -19 -20 -10 -27 2 -27 C 13 -27 21 -20 22.6 -11 C 23.4 -7 19 -5 15 -7.6 C 4 -12.6 -8 -11.6 -19 -8 Z")
+        c = a.hp(0, -16)
+        r = 23 * a.s
+        o = [f'<path d="{a.h("M 15.6 -9 Q 17.4 -3 16 2.6")}" fill="none" stroke="#3B1A2E" stroke-width="{f(1.3 * a.s)}" stroke-linecap="round" />']
+        o += solid(a.doc, "bhelm", shell, (c[0] - r, c[1] - 13 * a.s, c[0] + r, c[1] + 11 * a.s), ramp, shadow=False)
+        vents = "M -9 -17 C -6 -21 -2 -23 3 -23.4 M -2 -15 C 2 -19 7 -20.4 12 -20 M 8 -13 C 11 -15 14 -15.6 17 -15"
+        o.append(f'<path d="{a.h(vents)}" fill="none" stroke="#5A1030" stroke-opacity="0.55" stroke-width="{f(2.6 * a.s)}" stroke-linecap="round" />')
+        return "".join(o)
+    fn.covers_hair = True
+    return fn
+
+
 def pose_bike(F, mtb=False):
     F.mat("shirt", ramp_pal("green" if mtb else "blue"))
     F.mat("pants", ramp_pal("slate"))
@@ -477,8 +492,16 @@ def pose_bike(F, mtb=False):
     F.seg("shirt", torso_chain(hip, neck, (13, 12.4, 11.8)))
     na, nap = arm_chain((neck[0] + 2, neck[1] + 7), -60, -82)
     F.seg("shirt", na)
+    hx, hy = nap[2]
+
+    def bars(doc, pl):
+        out = prop_line("stem", [(42, 68), (hx + 6, hy + 2), (hx - 6, hy + 1)], 3.6, "#4A3B61")(doc, pl)
+        out += prop_line("grip", [(hx - 3, hy + 1.2), (hx - 9, hy + 0.8)], 5.2, "#2E1E3D")(doc, pl)
+        return out
+    F.prop(bars, [(hx - 10, hy)])
     F.seg("skin", hand_part(nap[2], 4.4))
-    F.place_head(head[0], head[1], tilt=-26, look=-1.0, mouth="smile", hat=helmet("red" if not mtb else "orange"))
+    F.place_head(head[0], head[1], tilt=-22, look=-1.0, mouth="smile", hat=bike_helmet("red" if not mtb else "orange"),
+                 hide_hair=F.gender != "woman")
 
 
 def pose_cartwheel(F):
@@ -641,99 +664,76 @@ def pose_fence(F):
     F.prop(bell_guard, [])
 
     def mask(a, pl):
-        c = a.hp(0, -3)
-        R = 19.5 * a.s
-        d = f"M {f(c[0]-R)} {f(c[1])} A {f(R)} {f(R*1.28)} 0 1 1 {f(c[0]+R)} {f(c[1])} A {f(R)} {f(R*1.2)} 0 1 1 {f(c[0]-R)} {f(c[1])} Z"
-        o = f'<path d="{d}" fill="#DCE3F6" fill-opacity="0.42" stroke="#7E8BB8" stroke-width="{f(2.0*a.s)}" />'
-        for k in (-8, -3, 2, 7):
-            y = a.hp(0, k)[1]
-            o += f'<path d="M {f(c[0]-R*0.9)} {f(y)} L {f(c[0]+R*0.9)} {f(y)}" stroke="#7E8BB8" stroke-opacity="0.78" stroke-width="{f(1.0*a.s)}" />'
-        return o
-    F.place_head(head[0], head[1], tilt=-4, look=-1.0, hat=mask)
+        shell = ("M -20.4 -5 C -20.4 -20 -12 -27.5 0 -27.5 C 12 -27.5 20.4 -20 20.4 -5 C 20.4 9 12 21 0 22 C -12 21 -20.4 9 -20.4 -5 Z")
+        bib = "M -13 15 C -6 21 6 21 13 15 L 15 27 C 6 33 -6 33 -15 27 Z"
+        o = solid(a.doc, "bib", a.h(bib), (*a.hp(-15, 15), *a.hp(15, 32)), None, stops=[(0, "#FAF9FF"), (45, "#DCE2F6"), (100, "#8594C8")],
+                  bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False)
+        o += solid(a.doc, "fmask", a.h(shell), (*a.hp(-19, -27), *a.hp(19, 22)), None,
+                   stops=[(0, "#B6C0E4"), (45, "#7380B2"), (100, "#3F4972")], bounce_c="#8A98CC", shadow_c="#3F4972", shadow=False)
+        cl = a.doc.clip(f"clip-mesh-{a.u}", f'<path d="{a.h(shell)}" />')
+        mesh = " ".join(f"M {x} -28 L {x} 23" for x in (-13.5, -7, -0.5, 6, 12.5)) + " " + " ".join(f"M -20 {y} L 20 {y}" for y in (-19, -12.5, -6, 0.5, 7, 13.5))
+        o.append(f'<g clip-path="{cl}"><path d="{a.h(mesh)}" fill="none" stroke="#2E3560" stroke-opacity="0.55" stroke-width="{f(1.0 * a.s)}" /></g>')
+        o.append(f'<path d="{a.h(shell)}" fill="none" stroke="#DCE2F6" stroke-width="{f(2.2 * a.s)}" />')
+        return "".join(o)
+    mask.covers_hair = True
+    mask.covers_eyes = True
+    F.place_head(head[0], head[1], tilt=-4, look=-1.0, hat=mask, hide_hair=True)
 
 
 def horse_parts(F):
     F.mat("horse", ramp_pal("brown"))
     F.mat("mane", ramp_pal("slate"))
     F.mat("hoof", ramp_pal("slate"))
-    # Flowing horse tail streaming behind hindquarters
-    F.seg("mane", as_body(chain(smooth([(100, 62, 5.0), (112, 62.5, 5.8), (119, 75, 5.2), (117, 92, 2.4)]), cast=True, sheen=False)))
-    # Far galloping legs (hind-right extended back, front-right extended forward) + dark hooves
-    F.seg("horse",
-          chain([(88, 76, 6.8), (102, 92, 4.8), (114, 102, 3.8)], cast=True, sheen=False),
-          chain([(48, 76, 6.4), (34, 92, 4.6), (22, 106, 3.6)], cast=True, sheen=False))
-    F.seg("hoof",
-          ell(115, 103, 4.0, 3.2, 32),
-          ell(20, 107, 4.0, 3.2, -32))
-    # Sculpted muscular horse torso (chest, saddle dip, hindquarters)
-    body = blob([
-        (38, 66), (44, 58), (58, 60), (74, 60), (92, 58), (104, 66),
-        (104, 78), (90, 84), (66, 84), (44, 80)
-    ], cast=True, tension=0.75)
-    # Graceful arched horse neck + sculpted left-facing horse head with tapering muzzle
-    neck_head = [
-        body,
-        chain([(46, 64, 11.2), (38, 48, 9.2), (32, 36, 7.6)], cast=True, sheen=False),
-        blob([(32, 29), (37, 36), (34, 44), (24, 49), (13, 51), (9, 46), (11, 41), (22, 35)], cast=True, tension=0.65),
-        # Two pricked pointed horse ears
-        chain([(31, 31, 3.4), (27, 21, 1.8)], cast=False, sheen=False),
-        chain([(35, 32, 3.2), (34, 22, 1.7)], cast=False, sheen=False),
-    ]
-    F.seg("horse", *neck_head)
-    # Flowing dark-plum mane along the neck crest
-    F.seg("mane", as_body(chain([(34, 31, 3.6), (41, 40, 3.8), (47, 50, 3.6), (51, 58, 3.2)], cast=False, sheen=False)))
-    # Near galloping legs (hind-left kicking up-back, front-left tucked/lunging forward) + dark hooves
-    F.seg("horse",
-          chain([(90, 74, 7.4), (105, 86, 5.0), (116, 82, 3.8)], cast=True, sheen=False),
-          chain([(50, 74, 7.0), (38, 88, 4.8), (28, 84, 3.8)], cast=True, sheen=False))
-    F.seg("hoof",
-          ell(118, 82, 4.0, 3.2, -16),
-          ell(26, 84, 4.0, 3.2, 20))
-    # Horse eye, nostril, bridle & saddle pad
-    def horse_details(doc, pl):
+    F.seg("mane", as_body(chain(smooth([(100, 66, 5.0), (112, 63, 6.4), (119, 72, 5.4), (120, 86, 2.4)]), cast=True, sheen=False)))
+
+    def leg(*pts, r=(8.4, 5.0, 3.4)):
+        return chain([(x, y, q) for (x, y), q in zip(pts, r)], cast=True, sheen=False)
+
+    def hoof(x, y, ang):
+        return ell(x, y, 5.0, 3.4, ang)
+    # far pair first, then body and neck, then the near pair
+    F.seg("horse", leg((92, 78), (103, 92), (116, 93)), leg((50, 80), (42, 95), (49, 105)))
+    F.seg("hoof", hoof(117.5, 93.5, 20), hoof(51.5, 107, 40))
+    body = blob([(42, 70), (50, 62), (62, 63), (78, 62), (94, 60), (105, 67), (105, 79), (96, 87), (80, 85), (64, 87), (50, 86), (41, 80)],
+                cast=True, tension=0.9)
+    neck = blob([(56, 66), (48, 56), (40, 44), (32, 36), (24, 33), (20, 40), (28, 48), (33, 62), (38, 76), (50, 80)], cast=True, tension=0.85)
+    head = blob([(27, 31), (33, 34), (33, 43), (26, 49), (18, 58), (11, 60), (8, 55), (12, 47), (18, 36)], cast=True, tension=0.8)
+    ears = [chain([(29, 34, 3.6), (30, 25.5, 2.0)], cast=True, sheen=False), chain([(24, 34, 3.2), (22.5, 26.5, 1.8)], cast=False, sheen=False)]
+    F.seg("horse", body, neck, *ears, head)
+    F.seg("mane", as_body(chain(smooth([(29, 31, 3.4), (39, 36, 4.4), (47, 47, 4.4), (54, 58, 3.4)]), cast=False, sheen=False)))
+    F.seg("horse", leg((97, 76), (100, 95), (114, 106), r=(9.6, 5.4, 3.6)), leg((48, 77), (32, 90), (17, 90), r=(8.6, 5.0, 3.4)))
+    F.seg("hoof", hoof(116, 107.5, 35), hoof(14.5, 90.5, 0))
+
+    def details(doc, pl):
         out = []
-        # Saddle blanket (white/gold) + dark saddle
-        pad = [pl(*p) for p in [(56, 58), (82, 58), (80, 70), (58, 70)]]
-        out += solid(doc, "spad", cr_d(pad, True, 0.35), (min(p[0] for p in pad), min(p[1] for p in pad), max(p[0] for p in pad), max(p[1] for p in pad)),
+        pad = [pl(*p) for p in ((62, 61), (86, 60), (84, 75), (65, 76))]
+        out += solid(doc, "spad", cr_d(pad, True, 0.4), (min(p[0] for p in pad), min(p[1] for p in pad), max(p[0] for p in pad), max(p[1] for p in pad)),
                      None, stops=[(0, "#FAF9FF"), (40, "#DCE2F6"), (100, "#9CA9D6")], bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False, bounce=False)
-        sad = [pl(*p) for p in [(58, 56), (78, 56), (76, 65), (60, 65)]]
-        out += solid(doc, "saddle", cr_d(sad, True, 0.45), (min(p[0] for p in sad), min(p[1] for p in sad), max(p[0] for p in sad), max(p[1] for p in sad)),
-                     "slate", shadow=False, bounce=False)
-        # Bridle straps + golden bit ring
-        out += prop_line("br1", [(15, 42), (18, 50)], 1.7, "#3B1A2E", shadow=False)(doc, pl)
-        out += prop_line("br2", [(16, 46), (31, 35)], 1.6, "#3B1A2E", shadow=False)(doc, pl)
-        bit = pl(18, 48)
-        out.append(f'<circle cx="{f(bit[0])}" cy="{f(bit[1])}" r="{f(pl.r(1.9))}" fill="#FFCF38" />')
-        # Crisp warm-plum horse eye + tiny catchlight + soft nostril
-        ec = pl(25.5, 38.5)
-        out.append(f'<ellipse cx="{f(ec[0])}" cy="{f(ec[1])}" rx="{f(pl.r(2.1))}" ry="{f(pl.r(2.5))}" fill="#26111F" />')
-        out.append(f'<circle cx="{f(ec[0] - pl.r(0.7))}" cy="{f(ec[1] - pl.r(0.8))}" r="{f(pl.r(0.75))}" fill="#FFFFFF" fill-opacity="0.9" />')
-        nc = pl(12.2, 46.2)
-        out.append(f'<ellipse cx="{f(nc[0])}" cy="{f(nc[1])}" rx="{f(pl.r(1.2))}" ry="{f(pl.r(1.0))}" fill="#3B1A2E" fill-opacity="0.75" />')
+        out += prop_line("br1", [(11, 51), (17, 57)], 1.6, "#3B1A2E")(doc, pl)
+        out += prop_line("br2", [(14, 53), (27, 36)], 1.6, "#3B1A2E")(doc, pl)
+        ec = pl(23.5, 40)
+        out.append(f'<ellipse cx="{f(ec[0])}" cy="{f(ec[1])}" rx="{f(pl.r(2.2))}" ry="{f(pl.r(2.6))}" fill="#26111F" />')
+        out.append(f'<circle cx="{f(ec[0] - pl.r(0.7))}" cy="{f(ec[1] - pl.r(0.8))}" r="{f(pl.r(0.8))}" fill="#FFFFFF" fill-opacity="0.9" />')
+        nc = pl(11.4, 55)
+        out.append(f'<ellipse cx="{f(nc[0])}" cy="{f(nc[1])}" rx="{f(pl.r(1.4))}" ry="{f(pl.r(1.1))}" fill="#3B1A2E" fill-opacity="0.75" />')
         return out
-    F.prop(horse_details, [(9, 20), (122, 108)])
+    F.prop(details, [(6, 22), (123, 112)])
 
 
 def pose_horse(F):
     F.mat("shirt", ramp_pal("red"))
     F.mat("pants", custom_pal([(0, "#FAF9FF"), (35, "#DCE2F6"), (75, "#B0BCE2"), (100, "#8695C9")], "#9CA8FF", "#6E7CB2"))
     horse_parts(F)
-    hip = (72, 53)
-    lean = -54.0
-    t = math.radians(lean)
-    neck = (hip[0] + 22 * math.sin(t), hip[1] - 22 * math.cos(t))
-    head = (neck[0] - 5, neck[1] - 16)
-    nl, nlp = leg_chain((hip[0] - 2, hip[1] + 2), -72, 62, th=15, sh=14)
-    F.seg("pants", ell(hip[0], hip[1] + 3, 9.6, 7.6, 0, cast=True), nl)
-    F.seg("shoe", shoe(nlp[2], -1, ln=7))
+    hip, neck, head = (84, 49), (66, 39), (57, 25)
+    reins = (47, 52)
+    F.prop(prop_line("reins", [(13, 56), (30, 58), reins], 1.6, "#3B1A2E", smooth=True), [])
+    F.seg("pants", ell(hip[0], hip[1] + 2, 9.4, 8.0, 0, cast=True), chain([(82, 52, 7.6), (68, 61, 5.8), (76, 71, 4.6)], cast=True, sheen=True))
+    F.seg("shoe", chain([(76.5, 72, 4.6), (69, 74.5, 3.8)], cast=True, sheen=False))
     F.seg("skin", neck_part(neck, head))
-    F.seg("shirt", torso_chain(hip, neck, (11.5, 11.0, 10.4)))
-    na, nap = arm_chain((neck[0] + 2, neck[1] + 6), -84, -92, ua=13, fa=12)
-    # Reins connecting bit cleanly to jockey's hand
-    F.prop(prop_line("reins", [(18, 48), (34, 48), nap[2]], 1.7, "#3B1A2E", smooth=True, shadow=False), [])
-    F.seg("shirt", na)
-    F.seg("skin", hand_part(nap[2], 4.0))
-    F.place_head(head[0], head[1], tilt=-18, look=-1.0, hat=helmet("red"), hide_hair=True, s=0.68)
+    F.seg("shirt", torso_chain(hip, neck, (10.6, 10.2, 9.6)))
+    F.seg("skin", hand_part(reins, 4.2))
+    F.seg("shirt", chain([(68, 43, 5.8), (62, 55, 4.8), (50, 52.5, 4.2)], cast=True, sheen=True))
+    F.place_head(head[0], head[1], tilt=-16, look=-1.0, hat=helmet("red"), hide_hair=True, s=0.72)
 
 
 SPORTS = {

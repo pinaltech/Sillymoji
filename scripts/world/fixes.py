@@ -8,19 +8,19 @@ PAGE = "#A7B2DB"
 
 
 # ----------------------------------------------------------------- sky
-@sym("1f30a", "water wave: a big blue curling wave whose crest overhangs in a hollow concave ocean barrel, a teal underlayer, a pearl foam lip along the crest and flying spray droplets")
+@sym("1f30a", "water wave: a big blue curling wave with a teal underlayer and a scalloped foam crest that thickens into fingers at the curl, with flying spray drops")
 def _(g):
-    body = ("M 8 118 C 8 64 34 18 78 18 C 106 18 122 36 118 60 "
-            "C 110 46 92 42 78 52 C 56 66 56 96 84 104 C 98 108 110 112 120 118 Z")
+    body = "M 8 118 C 8 64 34 18 78 18 C 106 18 122 36 118 60 C 110 46 92 42 78 52 C 56 66 56 96 84 104 C 98 108 110 112 120 118 Z"
     P(g, body, "blue", bbox=(8, 18, 120, 118), gloss=True, crown=0.6)
-    P(g, "M 8 118 C 14 82 36 50 68 42 C 54 62 52 94 82 104 C 98 108 110 112 120 118 Z", "teal", sh=False, clip=body, flat=False, bbox=(8, 42, 120, 118), op=0.8)
-    P(g, "M 8 102 C 30 92 52 106 76 102 C 96 98 108 106 120 114 V 118 H 8 Z", "glass", sh=False, clip=body, flat=False, bbox=(8, 92, 120, 118), op=0.85)
-    L(g, "M 14 84 C 18 46 42 22 78 20 C 102 20 116 34 114 54", 8.5, "pearl", hem=True, sh=False)
-    L(g, "M 84 48 C 96 44 108 48 114 58", 6.5, "pearl", hem=True, sh=False)
-    for x, y, r_ in ((106, 32, 5.8), (116, 54, 4.8), (94, 16, 4.4), (68, 14, 3.8), (20, 62, 4.2)):
-        P(g, circ(x, y, r_), "pearl", sh=False, hem=True)
-    for x, y in ((118, 28), (84, 9), (108, 10)):
-        P(g, drop_d(x, y + 4, 3.2), "glass", sh=False)
+    P(g, "M 8 118 C 14 82 36 50 68 42 C 54 62 52 94 82 104 C 98 108 110 112 120 118 Z", "teal", sh=False, clip=body, bbox=(8, 42, 120, 118), op=0.8)
+    P(g, "M 8 102 C 30 92 52 106 76 102 C 96 98 108 106 120 114 V 118 H 8 Z", "glass", sh=False, clip=body, bbox=(8, 92, 120, 118), op=0.85)
+    foam = ("M 12 90 C 14 48 42 12 80 12 C 108 12 125 33 122 60 Q 121 71 110 74 Q 117 64 108 56 Q 106 68 95 68 Q 103 58 94 48 "
+            "Q 89 57 79 55 Q 86 45 77 36 C 66 28 55 29 47 34 Q 46 43 37 43 Q 37 53 28 55 Q 28 67 20 69 Q 22 82 12 90 Z")
+    P(g, foam, dict(highlight="#FFFFFF", core="#F2F5FF", falloff="#BFC9EF", deep="#8F9FDC", bounce="#9CA8FF"), hem="#8494D6", sh=True, bbox=(12, 12, 123, 90))
+    for x, y, r_ in ((100, 89, 4.6), (114, 92, 3.2)):
+        P(g, drop_d(x, y, r_), "glass", sh=False)
+    for x, y, r_ in ((22, 36, 4.2), (36, 18, 3.4)):
+        P(g, circ(x, y, r_), "glass", sh=False)
 
 
 @sym("1f320", "shooting star: a bright yellow star with a halo at the upper right, pulling one curved comet tail that glows cream beside the star, deepens through gold and orange and tapers to a pink tip at the lower left, with sparkles")
@@ -87,114 +87,102 @@ def wrap_streak_d(cx, cy, r, tip, bulge=0.14):
     )
 
 
-@sym("2604", "comet: an icy cyan-white head wrapped inside a luminous teardrop coma and curved trailing glassy blue streaks tapering toward the upper left, with ice sparkles")
+@sym("2604", "comet: a glowing white-blue head with a soft halo, trailing one broad glassy blue tail toward the upper left, with ice sparkles")
 def _(g):
     cx, cy = 86, 86
-    glow(g, cx, cy, 34, "#8CE6FF", 0.34)
-    # Outer sky-cyan coma wrapping smoothly around the entire head + curved flanking ion streams
-    P(g, wrap_streak_d(cx, cy, 26.5, (10, 10), bulge=0.06), "teal", sh=False, flat=True, op=0.84, bbox=(10, 10, 113, 113))
-    P(g, wrap_streak_d(cx + 3, cy - 3, 17.5, (30, 8), bulge=-0.04), "teal", sh=False, flat=True, op=0.72, bbox=(28, 8, 108, 102))
-    P(g, wrap_streak_d(cx - 3, cy + 3, 17.5, (8, 30), bulge=-0.04), "teal", sh=False, flat=True, op=0.72, bbox=(8, 28, 102, 108))
-    P(g, wrap_streak_d(cx, cy, 22.5, (15, 15), bulge=0.03), "glass", sh=False, flat=True, op=0.92, bbox=(15, 15, 109, 109))
-    # Bright inner ion coma hugging the comet nucleus
-    P(g, wrap_streak_d(cx, cy, 19.5, (23, 23), bulge=0.0), "pearl", sh=False, flat=True, op=0.84, bbox=(23, 23, 106, 106))
-    # Icy comet head + glowing white nucleus
-    P(g, circ(cx, cy, 17.0), "glass", sh=False, bbox=(cx - 17, cy - 17, cx + 17, cy + 17), gloss=True, crown=0.85)
-    P(g, circ(cx, cy, 9.8), "pearl", sh=False, flat=True)
-    # Leading bow-shock glint curving around the front-bottom-right edge
-    I(g, "M 72 104 C 84 111 101 106 106 92 C 109 83 107 74 102 68", "#E6FCFF", w=2.6, op=0.78)
+    glow(g, cx, cy, 36, "#8CE6FF", 0.45)
+    tail = wrap_streak_d(cx, cy, 26.0, (9, 9), bulge=0.06)
+    P(g, Shape().fill(tail).fill(wrap_streak_d(cx + 3, cy - 3, 17.5, (32, 8), bulge=-0.04)).fill(wrap_streak_d(cx - 3, cy + 3, 17.5, (8, 32), bulge=-0.04)),
+      "teal", sh=False, flat=True, op=0.9, bbox=(8, 8, 113, 113))
+    P(g, wrap_streak_d(cx, cy, 22.5, (20, 20), bulge=0.03), "glass", sh=False, flat=True, bbox=(20, 20, 109, 109))
+    soft(g, wrap_streak_d(cx, cy, 17.0, (36, 36), bulge=0.0), "#E6FCFF", 0.9, 2.4)
+    P(g, circ(cx, cy, 18.0), "glass", sh=False, bbox=(cx - 18, cy - 18, cx + 18, cy + 18), crown=0.85)
+    soft(g, circ(cx - 2, cy - 2, 11), "#FFFFFF", 1.0, 3.2)
     for x, y in ((24, 68), (104, 28), (52, 102)):
-        P(g, spark_d(x, y, 7, 1), "glass", sh=False, flat=True)
+        P(g, spark_d(x, y, 8, 1), "glass", sh=False, flat=True)
 
 
-@sym("1fa8b", "meteor: a dark violet cratered rock core embedded inside a blazing sunset fireball whose layered red, orange and yellow flames wrap around the front and sweep toward the upper left, with flying embers")
+@sym("1fa8b", "meteor: a dark violet cratered rock embedded in a blazing fireball whose red, orange and yellow flames sweep toward the upper left, with flying embers")
 def _(g):
     cx, cy = 84, 84
     glow(g, cx, cy, 36, "#FF832B", 0.34)
-    # Multi-layered fireball wrapping around the leading nose and sides of the meteor
-    P(g, wrap_streak_d(cx, cy, 27.0, (9, 9), bulge=0.08), "flame", sh=False, flat=True, op=0.92, bbox=(9, 9, 112, 112))
-    P(g, wrap_streak_d(cx + 3, cy - 4, 19.5, (28, 7), bulge=-0.05), "flame", sh=False, flat=True, op=0.86, bbox=(26, 7, 107, 100))
-    P(g, wrap_streak_d(cx - 4, cy + 3, 19.5, (7, 28), bulge=-0.05), "flame", sh=False, flat=True, op=0.86, bbox=(7, 26, 100, 107))
-    P(g, wrap_streak_d(cx, cy, 23.0, (16, 16), bulge=0.04), "orange", sh=False, flat=True, op=0.95, bbox=(16, 16, 108, 108))
-    P(g, wrap_streak_d(cx, cy, 19.8, (27, 27), bulge=0.0), "fire", sh=False, flat=True, op=0.98, bbox=(27, 27, 104, 104))
-    # Cratered dark slate-violet meteor core embedded inside the fireball
-    P(g, circ(cx, cy, 16.5), "rock", sh=False, bbox=(cx - 17, cy - 17, cx + 17, cy + 17), gloss=True, crown=0.55)
+    flame = Shape().fill(wrap_streak_d(cx, cy, 27.0, (9, 9), bulge=0.08))
+    flame.fill(wrap_streak_d(cx + 3, cy - 4, 19.5, (32, 7), bulge=-0.05)).fill(wrap_streak_d(cx - 4, cy + 3, 19.5, (7, 32), bulge=-0.05))
+    P(g, flame, "flame", sh=False, flat=True, bbox=(7, 7, 112, 112))
+    P(g, wrap_streak_d(cx, cy, 23.0, (20, 20), bulge=0.04), "orange", sh=False, flat=True, bbox=(20, 20, 108, 108))
+    soft(g, wrap_streak_d(cx, cy, 20.0, (32, 32), bulge=0.0), "#FFE03D", 0.95, 2.2)
+    P(g, circ(cx, cy, 16.5), "rock", sh=False, bbox=(cx - 17, cy - 17, cx + 17, cy + 17), crown=0.55)
     for x, y, r_ in ((79, 80, 4.4), (91, 89, 3.2), (88, 76, 2.7)):
         I(g, ell(x, y, r_, r_ * 0.82), "#3C3258", op=0.52)
-    # Hot plasma bow-shock rim hugging the leading lower-right edge around the rock
-    I(g, "M 69 101 C 82 109 99 103 104 89 C 107 80 105 71 99 65", "#FFF09A", w=2.8, op=0.82)
     for x, y in ((22, 54), (56, 20), (106, 54)):
         P(g, circ(x, y, 3.5), "yellow", sh=False, flat=True)
 
 
 # ----------------------------------------------------------------- places
-@sym("1f3da", "derelict house: a leaning house falling apart: the roof has collapsed into a dark hole with bare snapped rafters, the upper right corner of the wall is gone, the door hangs off its hinge behind a crossed board, both windows are smashed, cracks run up the wall and planks and bricks lie on the ground")
+@sym("1f3da", "derelict house: an old house with a sagging, holed roof, a broken chimney, one boarded window, a crooked door and a large crack down the wall")
 def _(g):
-    for x, y, a, w in ((15, 114, 14, 22), (110, 113, -12, 20), (98, 117, 6, 18), (31, 117, -20, 16)):
-        P(g, Shape().fill(rr(x - w / 2, y - 3, w, 6, 1.5)).tf(R(a, x, y)), "wood", sh=True, flat=False)
-    for x, y in ((92, 111), (116, 105), (23, 108)):
-        P(g, Shape().fill(rr(x - 5, y - 3.4, 10, 6.8, 1.5)).tf(R(x, x, y)), "brick", sh=True)
-    g.xf = R(-6, 64, 114)
-    # chimney with its top broken off
-    P(g, "M 88 60 L 88 26 L 92 30 L 95 22 L 99 28 L 103 24 L 103 60 Z", "brick", sh=True)
-    I(g, "M 88 38 H 103 M 88 47 H 103 M 95 30 V 38 M 92 47 V 56", "#7A1E2E", w=1.4, op=0.5)
-    # dark interior first; the wall in front of it has lost its corner
-    P(g, "M 24 58 L 104 50 L 104 114 L 24 114 Z", "plum", sh=False, flat=True)
-    L(g, "M 90 56 V 92 M 101 60 V 96", 3.4, "wood", sh=False)
-    wall = "M 22 60 L 82 58 L 79 66 L 87 70 L 83 78 L 92 82 L 90 90 L 99 94 L 97 100 L 106 104 L 106 114 L 22 114 Z"
-    P(g, wall, "sand", bbox=(22, 56, 106, 114), crown=0.4)
-    for x, y in ((78, 92), (68, 100), (28, 104)):
-        I(g, rr(x, y, 9, 4.6, 1), "#C1563A", op=0.8)
-        I(g, rr(x + 5, y + 6, 9, 4.6, 1), "#C1563A", op=0.65)
-    I(g, "M 84 78 L 76 84 L 79 90 L 73 97 M 24 70 L 31 77 L 28 84", "#6E3A26", w=2, op=0.75, clip=wall)
-    # roof: the two ends still stand, the middle has caved in
-    P(g, "M 38 56 L 48 34 L 84 40 L 96 58 Z", "plum", sh=False, flat=True)
-    L(g, "M 50 58 L 56 28 M 64 60 L 64 38 M 78 60 L 71 34 M 47 46 L 74 52", 3.4, "wood", sh=False)
-    P(g, "M 4 68 L 42 24 L 46 31 L 52 28 L 50 40 L 56 46 L 48 50 L 51 59 L 40 57 L 34 66 Z", "brown", gloss=False, bbox=(4, 22, 124, 70))
-    P(g, "M 124 70 L 104 44 L 98 47 L 95 41 L 88 45 L 91 53 L 84 56 L 90 63 L 100 61 Z", "brown", gloss=False, bbox=(4, 22, 124, 70))
-    I(g, "M 14 63 L 34 58 M 22 53 L 42 48 M 31 43 L 46 39 M 98 53 L 110 56 M 100 60 L 118 65", "#6E3A26", w=1.8, op=0.45)
-    # door off its top hinge, a board nailed across the opening
-    P(g, "M 48 114 V 82 H 70 V 114 Z", "plum", sh=False, flat=True)
-    P(g, Shape().fill(rr(49, 83, 17, 32, 1.5)).tf(R(13, 50, 114)), "brown", sh=True, bbox=(48, 82, 74, 116))
-    for a, y in ((-16, 95), (12, 103)):
-        P(g, Shape().fill(rr(43, y - 2.6, 33, 5.2, 1.2)).tf(R(a, 59, y)), "wood", sh=True)
-    P(g, rr(27, 72, 16, 17, 1.5), "navy", sh=False)
-    I(g, "M 28 74 L 34 80 L 30 87 M 42 73 L 37 79 L 42 85", "#E6EAF8", w=2, op=0.9)
-    P(g, Shape().fill(rr(24, 78, 22, 4.6, 1)).tf(R(-14, 35, 80)), "wood", sh=True)
-    g.xf = None
+    wall_ramp = dict(highlight="#F0DDBE", core="#D2B48C", falloff="#AC8768", deep="#76544A", bounce="#C98A8A")
+    P(g, rr(8, 108, 112, 12, 6), "green", sh=False)
+    P(g, "M 84 44 V 16 L 89 21 L 92 13 L 97 20 L 101 16 V 52 Z", "brick", sh=True)
+    wall = "M 20 56 L 108 56 L 106 113 L 22 114 Z"
+    P(g, wall, wall_ramp, bbox=(20, 56, 108, 114))
+    for x, y in ((92, 100), (26, 101), (31, 108)):
+        I(g, rr(x, y, 10, 5, 1), "#8A4A3A", op=0.75)
+    roof = "M 7 64 Q 5 60 9 57 L 38 22 Q 41 19 45 21 Q 62 34 82 26 Q 87 24 90 28 L 119 58 Q 123 63 118 66 Q 64 55 10 67 Z"
+    P(g, roof, "brown", bbox=(6, 20, 122, 68), sh=True)
+    for y in (42, 52):
+        I(g, f"M 10 {y + 6} Q 64 {y - 2} 118 {y + 6}", "#6E3A26", w=2.4, op=0.45, clip=roof)
+    hole = "M 52 34 L 62 38 L 69 33 L 73 42 L 83 43 L 77 50 L 68 48 L 60 54 L 57 46 L 47 44 L 54 40 Z"
+    I(g, hole, "#3B1A2E", r=1.5)
+    L(g, "M 57 52 L 66 37", 3.6, "wood", sh=False, flat=True)
+    P(g, rr(29, 70, 25, 23, 2), "navy", sh=False, flat=True)
+    for a, y in ((-20, 77), (16, 86)):
+        P(g, Shape().fill(rr(24, y - 3.6, 35, 7.2, 1.5)).tf(R(a, 41.5, y)), "wood", sh=True)
+    P(g, rr(62, 74, 25, 40, 2), "plum", sh=False, flat=True)
+    P(g, Shape().fill(rr(62, 77, 21, 37, 2)).tf(R(9, 62, 114)), "brown", sh=True, bbox=(56, 74, 85, 116))
+    I(g, Shape().disc(75, 98, 2.4), "#FFE082")
+    I(g, "M 99 58 L 93 72 L 101 80 L 95 92 L 98 99 M 93 72 L 89 76", "#5A3830", w=3.4)
+    for x, s in ((17, 1.0), (108, 0.85)):
+        P(g, f"M {x - 10 * s} 114 Q {x - 7 * s} {106 - 4 * s} {x - 6 * s} {100} Q {x} 106 {x} 110 Q {x + 3} {102 - 4 * s} {x + 8 * s} {99} Q {x + 7 * s} 108 {x + 10 * s} 114 Z", "green", sh=False)
 
 
-@sym("1f6d8", "landslide: a rounded green hillside torn open by a wide brown soil scar with tumbling grey-violet boulders, loose flying rocks and a puffy pearl-lavender dust cloud at the foot")
+@sym("1f6d8", "landslide: a green hillside broken open by a brown earth scar, with a dense pile of tumbling rocks spilling to the foot in warm dust")
 def _(g):
-    hill = ("M 22 116 C 10 116 8 106 8 92 V 44 C 8 32 16 26 28 28 "
-            "C 56 32 84 58 112 88 C 118 94 118 102 116 108 C 114 114 106 116 96 116 Z")
-    P(g, hill, "green", bbox=(8, 26, 118, 116))
-    P(g, "M 28 38 C 54 46 80 68 104 92 L 90 106 C 66 88 42 72 22 60 Z", "wood", sh=False, bbox=(22, 38, 104, 106), flat=False, clip=hill)
-    for x, y, r_ in ((42, 52, 8.5), (58, 60, 11), (74, 74, 12.5), (88, 86, 9.5), (64, 88, 7.5), (48, 74, 6.5), (94, 96, 7.5), (78, 96, 6)):
-        P(g, rpoly([(x - r_, y + r_ * 0.4), (x - r_ * 0.5, y - r_), (x + r_ * 0.8, y - r_ * 0.7), (x + r_, y + r_ * 0.5), (x, y + r_)], r_ * 0.35), "rock", sh=True, gloss=True)
-    for x, y, r_ in ((36, 32, 4.5), (24, 48, 3.8), (106, 72, 4.5)):
-        P(g, circ(x, y, r_), "rock", sh=True)
-    dust = (Shape().disc(62, 108, 11).disc(78, 105, 13.5).disc(95, 104, 12.5)
-            .disc(107, 106, 9.5).disc(86, 96, 10))
-    P(g, dust, "storm", hem=True, sh=True, bbox=(50, 86, 117, 119), crown=0.6)
+    hill = "M 6 108 V 30 Q 6 14 22 14 C 42 14 52 24 64 40 C 80 60 100 74 116 86 Q 122 92 122 102 V 106 Q 122 118 110 118 H 18 Q 6 118 6 108 Z"
+    P(g, hill, "green", bbox=(6, 14, 122, 118))
+    scar = "M 30 14 L 42 24 L 44 34 L 58 40 L 66 54 L 82 62 L 92 76 L 110 82 L 126 100 V 120 H 40 L 46 98 L 34 88 L 40 72 L 26 60 L 34 46 L 24 34 Z"
+    P(g, scar, "brown", sh=False, bbox=(24, 14, 122, 118), clip=hill)
+    I(g, "M 32 18 L 44 34 L 58 40 L 66 54 L 82 62 L 92 76 L 110 82", "#6E3A26", w=4, op=0.55, clip=hill)
+    stone = dict(highlight="#C9B8C4", core="#9A8298", falloff="#715874", deep="#4A3452", bounce="#B0708A")
+
+    def boulder(x, y, r_, turn):
+        pts = [(x + r_ * k * math.cos(math.radians(turn + a)), y + r_ * k * math.sin(math.radians(turn + a)))
+               for a, k in ((0, 1.0), (62, 0.92), (128, 1.05), (196, 0.95), (275, 1.0))]
+        P(g, rpoly(pts, r_ * 0.3), stone, sh=True)
+
+    for x, y, r_, t in ((48, 34, 6, 10), (58, 54, 9, 40), (74, 68, 11, 5), (58, 76, 8, 55), (90, 86, 13, 25), (68, 92, 12, 60),
+                        (48, 98, 9, 15), (106, 105, 11, 45), (82, 108, 10, 0), (62, 111, 7.5, 30), (101, 62, 5, 20), (114, 74, 3.6, 50), (86, 46, 4, 0)):
+        boulder(x, y, r_, t)
+    bank = Shape().disc(20, 109, 8).disc(32, 103, 12).disc(45, 108, 10).disc(57, 112, 7).fill(rr(14, 106, 46, 13, 6.5))
+    P(g, bank, dict(highlight="#FFF0D4", core="#EFCF9C", falloff="#D5A674", deep="#A9764E", bounce="#FF9E7A"), hem="#B9875A", sh=True, bbox=(12, 91, 64, 119))
 
 
 # ----------------------------------------------------------------- objects
-@sym("1f9ec", "DNA: a thick double helix of a blue strand and a pink strand twisting round each other with five vivid colour-coded base-pair rungs between them, tilted diagonally")
+@sym("1f9ec", "DNA: a thick double helix of a blue strand and a pink strand passing alternately in front of each other with colour-coded base-pair rungs, tilted diagonally")
 def _(g):
     g.xf = R(32, 64, 64)
-    n = 40
+    n = 60
     pa = [(64 + 24 * math.sin(i / n * 3 * math.pi), 10 + i / n * 108) for i in range(n + 1)]
     pb = [(64 - 24 * math.sin(i / n * 3 * math.pi), 10 + i / n * 108) for i in range(n + 1)]
     rung_ramps = ("gold", "red", "teal", "lime", "orange")
-    for idx, i in enumerate((4, 12, 20, 28, 36)):
-        xa, ya = pa[i]
-        xb, yb = pb[i]
-        L(g, f"M {f(xa)} {f(ya)} L {f(xb)} {f(yb)}", 6.4, rung_ramps[idx], sh=False)
-    L(g, catmull(pb), 13.5, "pink", sh=True, flat=False, bbox=(30, 6, 98, 122))
-    L(g, catmull(pa), 13.5, "blue", sh=True, flat=False, bbox=(30, 6, 98, 122))
+    for idx, i in enumerate((6, 10, 14, 26, 30, 34, 46, 50, 54)):
+        L(g, f"M {f(pa[i][0])} {f(pa[i][1])} L {f(pb[i][0])} {f(pb[i][1])}", 5.4, rung_ramps[idx % 5], sh=False)
+    box = (30, 6, 98, 122)
+    L(g, catmull(pb), 13.5, "pink", sh=True, flat=False, bbox=box)
+    L(g, catmull(pa), 13.5, "blue", sh=True, flat=False, bbox=box)
+    # redraw the other strand over one crossing so the two take turns in front
+    L(g, catmull(pb[34:47]), 13.5, "pink", sh=False, flat=False, bbox=box)
     g.xf = None
-
 
 @sym("1fa8d", "net with handle: a honey-wood handle extending down-left from a silver ferrule to a coral hoop with a billowing mint-glass mesh bag of clipped white lattice curves")
 def _(g):
@@ -257,40 +245,39 @@ def shoe_sole(g, d, ramp="plum"):
     P(g, d, ramp, sh=True, flat=True)
 
 
-@sym("1f45e", "man's shoe: a brown leather oxford in left-facing side view with a toe cap seam, three pairs of laces over a tongue, a dark oval opening at the collar, a stitched welt, a dark sole and a heel block")
+@sym("1f45e", "man's shoe: a brown leather lace-up oxford in left-facing side view with a toe cap seam, three laces, a low collar, a pale welt line and a slim dark sole that runs into a low heel")
 def _(g):
-    P(g, rpoly([(82, 90), (111, 90), (109, 111), (84, 111)], 3), "plum", sh=True, flat=True)
-    P(g, "M 8 92 C 6 74 20 68 36 66 L 56 59 Q 63 56 66 49 C 70 40 78 36 88 36 H 99 C 105 36 107 39 107 44 C 106 57 112 66 110 80 V 92 Z", "brown", bbox=(6, 36, 110, 92), gloss=True, crown=0.7)
-    P(g, "M 81 38 C 88 35 101 34 106 41 C 102 47 88 46 81 38 Z", "plum", sh=False, flat=True)
-    I(g, "M 38 66 C 36 80 38 88 40 90", "#54222D", w=2.4)
-    I(g, "M 66 60 C 74 64 82 70 92 72", "#54222D", w=2.2, op=0.7)
-    for x, y in ((65, 53), (72, 47), (80, 44)):
-        I(g, f"M {x} {y} L {x + 8} {y + 8}", "#FFE3C7", w=3)
-    welt = rr(6, 88, 106, 9, 4)
-    P(g, welt, "plum", sh=True, flat=True)
-    dark_rim(g, Shape().fill(welt).fill(rpoly([(82, 90), (111, 90), (109, 111), (84, 111)], 3)), op=0.5)
-    I(g, "M 9 92 H 109", "#F2BE8A", w=1.4, op=0.6)
-
+    # the ball of the foot and the heel stand on one ground line (y=105), so the arch is the only gap
+    upper = ("M 10 95 C 6 80 15 72 31 70 C 47 67 55 63 63 55 L 72 46 Q 77 42 82 47 Q 96 58 110 49 Q 114 52 113 60 "
+             "C 115 71 115 82 113 93 C 96 93 84 95 72 97 C 54 101 28 101 10 95 Z")
+    P(g, upper, "brown", bbox=(8, 43, 115, 100), sh=True, gloss=True)
+    I(g, "M 82 47 Q 96 58 110 49 Q 94 50 82 47 Z", "#54222D")
+    I(g, "M 35 69.5 C 30 77 30 87 32 97", "#54222D", w=2.6)
+    I(g, "M 59 59 C 71 65 81 74 85 92", "#54222D", w=2.6)
+    for x, y in ((61, 57), (67.5, 51), (74, 45.5)):
+        I(g, f"M {x} {y} L {x + 9} {y + 9}", "#FFE3C7", w=3.4)
+    sole = ("M 8.5 92.5 C 28 98.5 54 98.5 70 94.5 C 84 91.5 98 90 113.5 90 Q 116 90 115.8 92.5 L 114.8 102 Q 114.5 105 111.5 105 "
+            "H 90 Q 87 105 86.5 102 L 86 99.5 C 75 99.5 66 105 50 105 H 26 C 14 105 7 100.5 6.5 94.5 Q 6.4 91.8 8.5 92.5 Z")
+    P(g, sole, "plum", sh=True, flat=True)
+    I(g, "M 11 95 C 29 100 54 100 70.5 96 C 84 93 98 91.8 112 91.8", "#F2BE8A", w=2, op=0.85)
+    g.place = T(3, -10)
 
 @sym("1f461", "woman's sandal: a sculpted tan wooden wedge sandal in side view with a dark sole, graceful pink toe and instep straps and a buckled ankle strap anchored into the heel and instep")
 def _(g):
-    # Back ankle collar strap behind foot
-    L(g, "M 92 48 H 108", 7, "rose", sh=False)
-    P(g, "M 102 44 H 112 V 66 H 102 Z", "rose", sh=False)
-    # Sculpted wooden wedge platform sole
     wedge = "M 10 86 C 18 82 40 82 60 78 C 80 74 96 66 112 58 L 114 104 Q 114 110 106 110 H 22 C 12 110 8 102 10 92 Z"
+    # straps are drawn first so the wedge covers their ends
+    L(g, "M 92 48 H 108", 7, "rose", sh=False)
+    P(g, "M 102 44 H 112 V 72 H 102 Z", "rose", sh=False)
+    P(g, "M 85 48 L 94 48 L 90 80 L 80 80 Z", "pink", sh=True, gloss=True)
+    L(g, "M 20 90 C 18 56 52 52 53 88", 9, "pink", sh=True, bbox=(14, 58, 58, 92))
+    L(g, "M 59 88 C 52 46 90 36 95 74", 9, "pink", sh=True, bbox=(54, 46, 100, 90))
     P(g, wedge, "wood", bbox=(8, 58, 114, 110), gloss=True)
+    I(g, "M 11 87 C 19 83 40 83 60 79 C 80 75 96 67 111 59.5", "#FFE3C7", w=3.2)
     P(g, "M 12 100 H 114 V 106 Q 114 110 106 110 H 20 C 14 110 11 106 12 100 Z", "plum", sh=False, flat=True)
-    # Clean arching toe strap and diagonal instep strap anchored into footbed
-    P(g, "M 22 86 C 24 64 44 62 52 82 L 42 84 C 38 72 30 72 28 86 Z", "pink", sh=True, gloss=True)
-    P(g, "M 54 80 C 60 58 80 54 90 70 L 80 74 C 74 64 64 66 62 79 Z", "pink", sh=True, gloss=True)
-    # Side vertical strap anchoring the front ankle strap cleanly down into the instep/heel
-    P(g, "M 86 48 L 94 48 L 90 72 L 81 70 Z", "pink", sh=True, gloss=True)
-    # Front ankle strap and crisp gold buckle
     P(g, rr(84, 44, 30, 9, 4), "pink", sh=True, gloss=True)
     P(g, rr(94, 42, 9, 13, 2.5), "gold", sh=True)
     I(g, rr(96.5, 45, 4, 7, 1), "#A64E29", op=0.6)
-
+    g.place = T(0, -12)
 
 @sym("1f97f", "flat shoe: a red ballet flat in left-facing side view with a recessed dark shoe opening inside the collar, a crisp pink toe bow and a slim dark sole")
 def _(g):
@@ -367,33 +354,46 @@ def _(g):
     P(g, rr(22, 8, 84, 15, 6), "wood", sh=True, gloss=True)
     P(g, rr(22, 105, 84, 15, 6), "wood", sh=True, gloss=True)
     I(g, ell(64, 15, 9, 3.2), "#6E3A26", op=0.8)
-    L(g, "M 92 80 C 110 80 116 88 112 97 C 109 105 118 108 115 118", 3.6, "red", sh=False, flat=True)
-    # Back loop of red thread entering the transformed needle eye at (56, 44.3)
-    L(g, "M 56 44.3 C 62 34 74 38 72 52", 2.8, "rose", sh=False, flat=True)
+    # one thread: out of the needle eye, across the winding, over the side and hanging free
     g.xf = R(-30, 72, 72)
-    L(g, "M 72 36 V 78", 4.4, "steel", hem=True, sh=True)
-    I(g, ell(72, 41, 1.6, 4), "#5C678F")
+    L(g, "M 72 36 V 82", 5, "steel", hem=True, sh=True)
+    I(g, ell(72, 42, 1.4, 4), "#5C678F")
     g.xf = None
-    # Front thread passes through the transformed needle eye (56, 44.3) and falls down the spool
-    L(g, "M 56 44.3 C 42 38 38 52 44 62 C 49 72 42 78 40 84", 2.8, "rose", sh=False, flat=True)
+    I(g, ell(78, 80, 4, 2), "#7A0E2E", op=0.7)
+    thread = "M 56 44.3 C 38 38 32 70 48 86 C 62 99 80 84 96 82 C 110 81 116 90 112 98 C 108 106 118 108 115 117"
+    I(g, "M 56 46.5 C 40 41 34 72 50 88 C 63 99 78 88 92 85", "#7A0E2E", w=4.6, op=0.6)
+    I(g, thread, "#FF6B68", w=3.8)
 
 
-@sym("1f391", "moon viewing: a large golden full moon with soft craters behind a pyramid of six pearl rice dumplings on a wooden stand, with tall sand-coloured pampas grass arching at the left")
+@sym("1f391", "moon viewing: a large golden full moon with soft craters behind a pyramid of six pearl rice dumplings on a wooden stand, with tall feathery tan pampas grass plumes drooping from arching stems at the left")
 def _(g):
     # Moon off-centre and golden: a cream moon centred over the dumplings read as a mushroom at 16px.
     glow(g, 76, 48, 56, "#FFE98A", 0.4)
     P(g, circ(76, 48, 42), dict(highlight="#FFFCE0", core="#FFE98A", falloff="#F9C349", deep="#D98A3A", bounce="#FFB07A"), bbox=(34, 6, 118, 90), gloss=True)
     for x, y, r_ in ((62, 28, 6), (90, 24, 5), (100, 46, 8), (104, 66, 4)):
         I(g, ell(x, y, r_, r_ * 0.9), "#D98A3A", op=0.3)
-    for x0, x1, x2, top in ((34, 34, 40, 34), (28, 24, 12, 16)):
-        L(g, f"M {x0} 118 Q {x1} 70 {x2} {top + 22}", 3.4, "wood", sh=False, flat=True)
-        lean = -1 if x2 < x0 else 1
-        for k in range(6):
-            side = 1 if k % 2 else -1
-            y = top + 34 - k * 5
-            g.xf = R(lean * 8 + side * (30 - k * 4), x2, y)
-            P(g, f"M {x2} {y + 4} C {x2 - 7} {y - 6} {x2 - 5} {y - 18} {x2} {y - 25} C {x2 + 5} {y - 18} {x2 + 7} {y - 6} {x2} {y + 4} Z", "sand", sh=True, flat=True)
-            g.xf = None
+    # susuki: arching stems, each ending in long tassels that all sweep left and droop, like a horse tail
+    def tassel(shape, c, w):
+        pts = [bez(*c, i / 24) for i in range(25)]
+        left, right = [], []
+        for i, (x, y) in enumerate(pts):
+            (x0, y0), (x1, y1) = pts[max(0, i - 1)], pts[min(24, i + 1)]
+            ln = math.hypot(x1 - x0, y1 - y0)
+            h = (1.6 + (w - 1.6) * math.sin(math.pi * (i / 24) ** 0.75)) / 2
+            left.append((x - (y1 - y0) / ln * h, y + (x1 - x0) / ln * h))
+            right.append((x + (y1 - y0) / ln * h, y - (x1 - x0) / ln * h))
+        shape.fill(poly_d(left + right[::-1]))
+
+    for stem, (tx, ty), k in ((((34, 119), (34, 80), (30, 42), (42, 22)), (42, 22), 1.0), (((24, 119), (24, 100), (18, 80), (28, 68)), (28, 68), 0.82)):
+        L(g, "M {} {} C {} {} {} {} {} {}".format(*(v for pt in stem for v in pt)), 3.8, "wood", sh=False, flat=True)
+        for tone, strands in ((0, (((-4, -18), (-26, -18), (-38, 2), 6.4), ((-4, -8), (-18, -6), (-26, 22), 6.4), ((-2, 0), (-8, 10), (-9, 36), 5.6))),
+                              (1, (((-6, -13), (-24, -12), (-34, 13), 6), ((-3, -4), (-13, 3), (-18, 32), 6), ((2, -12), (-8, -20), (-21, -17), 5)))):
+            plume = Shape()
+            for c1, c2, end, w in strands:
+                tassel(plume, [(tx + x * k, ty + y * k) for x, y in ((0, 1), c1, c2, end)], w)
+            ramp = (dict(highlight="#E9BC6C", core="#C98F42", falloff="#A8702E", deep="#80491F", bounce="#E8955A"),
+                    dict(highlight="#FFEBB8", core="#EBC478", falloff="#CF9A4C", deep="#A8702E", bounce="#FFB07A"))[tone]
+            P(g, plume, ramp, bbox=(tx - 38 * k, ty - 16 * k, tx + 2, ty + 38 * k), sh=False, flat=True)
     P(g, rpoly([(52, 104), (100, 104), (105, 121), (47, 121)], 3), "wood", sh=True)
     I(g, Shape().disc(76, 113, 4), "#6E3A26", op=0.8)
     P(g, rr(38, 98, 76, 9, 3), "wood", sh=True)
@@ -426,66 +426,114 @@ def _(g):
         g.xf = None
 
 
-@sym("1faa2", "knot: a thick twisted sand-coloured rope tied in an overhand trefoil knot whose strands visibly pass over and under each other, with diagonal twist ticks and two loose ends bound in red whipping at the lower corners")
+@sym("1faa2", "knot: a thick sand-coloured rope tied in a loose overhand knot whose strands pass over and under each other, with broad twist grooves and two ends bound in red whipping")
 def _(g):
-    def pt(t):
-        return (64 + 10.23 * (math.sin(t) + 2 * math.sin(2 * t)), 54 + 10.23 * (math.cos(t) - 2 * math.cos(2 * t)))
+    k, turn = 13.6, math.radians(-32)
 
-    def run(a, b, n):
-        return [pt(a + (b - a) * i / n) for i in range(n + 1)]
+    def place(x, y):
+        return (64 + x * math.cos(turn) - y * math.sin(turn), 66 + x * math.sin(turn) + y * math.cos(turn))
 
-    def rope(ps, core=None):
-        d = catmull(ps)
-        I(g, d, "#A8702E", w=19)
-        I(g, catmull(core or ps), "#F2C877", w=15.4)
-        I(g, catmull(core or ps), "#FFF3C9", w=5, op=0.65)
-        for (x0, y0), (x1, y1) in list(zip(core or ps, (core or ps)[1:]))[::2]:
-            a = math.atan2(y1 - y0, x1 - x0) + 0.75
-            I(g, f"M {f(x0 - 5.6 * math.cos(a))} {f(y0 - 5.6 * math.sin(a))} L {f(x0 + 5.6 * math.cos(a))} {f(y0 + 5.6 * math.sin(a))}", "#A8702E", w=1.9, op=0.5)
-    for s in (-1, 1):
-        end = [bez((64 + s * 53, 113), (64 + s * 43, 100), (64 + s * 34, 92), (64 + s * 22, 82), i / 10) for i in range(11)]
-        rope(end)
-        (x0, y0), (x1, y1) = end[1], end[2]
-        a = math.atan2(y1 - y0, x1 - x0) + math.pi / 2
-        I(g, f"M {f(x0 - 7.4 * math.cos(a))} {f(y0 - 7.4 * math.sin(a))} L {f(x0 + 7.4 * math.cos(a))} {f(y0 + 7.4 * math.sin(a))}", "#C13B2E", w=5)
-    tau = 2 * math.pi
-    rope(run(0, tau, 72))
-    # The loop is laid once, then only the "over" strand is repainted at each crossing. The core runs past the outline
-    # so the repaint has no visible end caps.
-    n = 180
-    P_ = [pt(tau * i / n) for i in range(n)]
+    def trefoil(t):
+        return (k * (math.sin(t) + 2 * math.sin(2 * t)), k * (math.cos(t) - 2 * math.cos(2 * t)))
+
+    # an overhand knot is a trefoil cut open at one lobe, with the two cut ends pulled apart
+    cut = 1.0
+    ts = [math.pi + cut + (2 * math.pi - 2 * cut) * i / 160 for i in range(161)]
+    loop = [trefoil(t) for t in ts]
+
+    def tail(t, way, end):
+        p0, q = trefoil(t), trefoil(t + 0.01)
+        dx, dy = (q[0] - p0[0]) / 0.01 * way, (q[1] - p0[1]) / 0.01 * way
+        ln = math.hypot(dx, dy)
+        c1 = (p0[0] + dx / ln * 20, p0[1] + dy / ln * 20)
+        c2 = (end[0] - math.copysign(20, end[0]), end[1] + 2)
+        return [bez(p0, c1, c2, end, i / 40) for i in range(1, 41)]
+
+    first = tail(math.pi + cut, -1, (58, -20))[::-1]
+    last = tail(math.pi - cut, 1, (-58, -20))
+    pts = [place(*p) for p in first + loop + last]
+    arc_len = [0]
+    for p, q in zip(pts, pts[1:]):
+        arc_len.append(arc_len[-1] + math.dist(p, q))
     hits = []
-    for i in range(n):
-        for j in range(i + 12, n):
-            if n - (j - i) > 12 and math.dist(P_[i], P_[j]) < 1.4 and all(math.dist(P_[i], h[2]) > 8 for h in hits):
-                hits.append((i, j, P_[i]))
-    for i, j, _p in hits:
-        t = max((tau * i / n, tau * j / n), key=lambda v: -math.sin(3 * v))
-        rope(run(t - 0.2, t + 0.2, 8), run(t - 0.36, t + 0.36, 12))
+    for i in range(len(pts)):
+        for j in range(i + 1, len(pts)):
+            if arc_len[j] - arc_len[i] > 24 and math.dist(pts[i], pts[j]) < 2.2 and all(math.dist(pts[i], h[2]) > 12 for h in hits):
+                hits.append((i, j, pts[i]))
+    visits = sorted(v for h in hits for v in h[:2])
+    over = visits[::2]
+    W_ = 17.0
+
+    def line(ps, dx=0, dy=0):
+        return "M " + " L ".join(f"{f(x + dx)} {f(y + dy)}" for x, y in ps)
+
+    def normal(i):
+        (x0, y0), (x1, y1) = pts[max(0, i - 2)], pts[min(len(pts) - 1, i + 2)]
+        ln = math.hypot(x1 - x0, y1 - y0)
+        return (x1 - x0) / ln, (y1 - y0) / ln
+
+    def rope(a, b, clip=None):
+        I(g, line(pts[a:b + 1]), "#A8672E", w=W_, clip=clip)
+        I(g, line(pts[a:b + 1], -0.8, -1.1), "#DDA455", w=W_ - 3.4, clip=clip)
+        I(g, line(pts[a:b + 1], -1.6, -2.3), "#FBDC9A", w=W_ * 0.34, clip=clip)
+        s = 9.0
+        while s < arc_len[-1] - 6:
+            i = next(n for n, v in enumerate(arc_len) if v >= s)
+            if a <= i <= b:
+                (x, y), (ux, uy) = pts[i], normal(i)
+                nx, ny = -uy, ux
+                h = W_ / 2 - 2.2
+                I(g, f"M {f(x - nx * h - ux * 3)} {f(y - ny * h - uy * 3)} Q {f(x + ux * 1.5)} {f(y + uy * 1.5)} {f(x + nx * h + ux * 3)} {f(y + ny * h + uy * 3)}",
+                  "#A8672E", w=2.4, op=0.6, clip=clip)
+            s += 12.5
+
+    def outline(a, b):
+        left, right = [], []
+        for n in range(a, b + 1):
+            (x, y), (ux, uy) = pts[n], normal(n)
+            h = W_ / 2 + 0.2
+            left.append((x - uy * h, y + ux * h))
+            right.append((x + uy * h, y - ux * h))
+        return poly_d(left + right[::-1])
+
+    def span(i, reach):
+        a = next(n for n, v in enumerate(arc_len) if v >= arc_len[i] - reach)
+        b = next((n for n, v in enumerate(arc_len) if v >= arc_len[i] + reach), len(pts) - 1)
+        return a, b
+
+    rope(0, len(pts) - 1)
+    for i in over:
+        under = next(h[0] + h[1] - i for h in hits if i in h[:2])
+        a, b = span(i, 11)
+        soft(g, Shape().stroke(line(pts[a:b + 1], 0.8, 1.2), W_ + 5), "#5A2E1E", 0.55, 1.6, clip=outline(*span(under, 15)))
+        # repaint the whole neighbourhood through the over strand's outline, so no stroke ends show
+        rope(*span(i, 24), clip=outline(a, b))
+    for i, way in ((0, 1), (len(pts) - 1, -1)):
+        n = next(n for n, v in enumerate(arc_len) if v >= abs((0 if way > 0 else arc_len[-1]) - 6))
+        (x, y), (ux, uy) = pts[n], normal(n)
+        h = W_ / 2 - 0.4
+        L(g, f"M {f(x + uy * h)} {f(y - ux * h)} L {f(x - uy * h)} {f(y + ux * h)}", 5.4, "red", sh=False, flat=True)
 
 
-def slipper(g, ox, oy, sc, ramp):
-    g.xf = mm(T(ox, oy), S(sc, sc, 64, 64))
-    # Graceful ankle ribbons arching up and looping
-    L(g, "M 74 68 C 82 46 94 34 108 38 C 118 42 114 56 102 58", 4.2, "rose", sh=False)
-    L(g, "M 86 64 C 98 52 110 56 116 70", 3.8, "pink", sh=False)
-    # Sleek satin pointe slipper silhouette
-    body = ("M 10 86 C 10 74 22 68 42 70 C 56 72 68 68 82 62 C 94 58 104 66 102 78 "
-            "C 100 94 86 98 66 98 H 24 C 14 98 10 92 10 86 Z")
-    P(g, body, ramp, bbox=(10, 60, 104, 98), gloss=True, crown=0.8)
-    # Recessed dark opening cleanly inside the upper edge
-    P(g, "M 48 72 C 62 72 74 68 86 64 C 92 66 92 74 82 78 C 68 80 56 78 48 72 Z", "plum", sh=False, flat=True, clip=body)
-    P(g, "M 54 73 C 66 73 76 70 84 67 C 88 70 86 74 80 76 C 68 78 58 76 54 73 Z", "rose", sh=False, flat=True, clip=body)
-    # Subtle sole line
-    I(g, "M 16 93 C 40 97 70 97 94 92", "#9C1E63", w=2.0, op=0.45)
+def pointe_shoe(g, cx, deg, ramp):
+    """Pointe slipper seen from above: rounded heel, narrow waist, flat squared toe box, ribbons from both sides."""
+    g.xf = R(deg, cx, 80)
+    x = lambda v: cx + v
+    body = (f"M {x(0)} 40 C {x(14)} 40 {x(19)} 52 {x(18)} 64 C {x(17)} 78 {x(15)} 92 {x(13)} 112 Q {x(12)} 118 {x(7)} 118 "
+            f"H {x(-7)} Q {x(-12)} 118 {x(-13)} 112 C {x(-15)} 92 {x(-17)} 78 {x(-18)} 64 C {x(-19)} 52 {x(-14)} 40 {x(0)} 40 Z")
+    P(g, body, ramp, bbox=(cx - 19, 40, cx + 19, 118), sh=True, gloss=True)
+    P(g, f"M {x(0)} 46 C {x(11)} 46 {x(13)} 56 {x(12)} 64 C {x(11)} 76 {x(6)} 88 {x(0)} 93 C {x(-6)} 88 {x(-11)} 76 {x(-12)} 64 C {x(-13)} 56 {x(-11)} 46 {x(0)} 46 Z",
+      "cream", sh=False, flat=True)
+    I(g, f"M {x(-10)} 105 Q {x(0)} 101 {x(10)} 105", "#9C1E63", w=2.2, op=0.6)
+    for s in (-1, 1):
+        L(g, f"M {x(s * 15)} 72 C {x(s * 6)} 56 {x(-s * 12)} 46 {x(-s * 15)} 24 C {x(-s * 16)} 14 {x(-s * 8)} 10 {x(-s * 4)} 16", 5, "rose", sh=True)
     g.xf = None
 
 
-@sym("1fa70", "ballet shoes: a pair of graceful pink satin ballet slippers with sleek toes, recessed openings and looping satin ankle ribbons")
+@sym("1fa70", "ballet shoes: a pair of pink satin pointe slippers with squared toe boxes, lined openings and crossed satin ribbons")
 def _(g):
-    slipper(g, -4, -22, 0.88, "rose")
-    slipper(g, 4, 14, 0.94, "pink")
-
+    pointe_shoe(g, 42, 16, "pink")
+    pointe_shoe(g, 86, -6, "pink")
 
 @sym("1f460", "high-heeled shoe: a red pump in left-facing side view whose sole slopes up from a pointed toe at the left to a raised heel seat at the right, with a dipped throat, a back counter, a slim stiletto post and a thin dark sole")
 def _(g):
@@ -496,14 +544,14 @@ def _(g):
              "C 84 86 50 102 16 110 C 12 111 8 109 8 104 Z")
     P(g, upper, "red", bbox=(6, 32, 116, 111), gloss=True, crown=0.7)
     P(g, "M 58 78 C 74 72 88 62 98 50 L 108 48 C 104 58 96 64 88 68 C 76 74 66 78 58 78 Z", "rose", sh=False, flat=True)
-    P(g, "M 12 108 C 46 100 82 86 110 66 L 111 72 C 84 92 48 106 14 113 Z", "plum", sh=True, flat=True)
+    P(g, "M 12 108 C 46 100 80 87 107 68 L 108 70 C 84 90 48 106 14 113 Z", "plum", sh=True, flat=True)
+    g.place = T(3, -19)
 
 
 @sym("1f94d", "lacrosse: a long wooden shaft ending in a red oval scoop head strung with a wide pearl mesh of thick crossing cords, and a lime rubber ball beside it, tilted diagonally")
 def _(g):
     g.xf = R(-30, 64, 68)
     P(g, rr(59, 60, 10, 62, 5), "wood", sh=True)
-    P(g, rpoly([(52, 66), (76, 66), (70, 54), (58, 54)], 3), "steel", sh=False)
     # shield head: wide scoop at the top narrowing to the throat on the shaft, strung with a diamond mesh;
     # the old oval with lines through one centre read as a spoked wheel
     head = "M 64 62 C 52 56 42 42 42 24 C 42 10 52 4 64 4 C 76 4 86 10 86 24 C 86 42 76 56 64 62 Z"
@@ -515,7 +563,8 @@ def _(g):
             d = f"M {x0 - sg * 40} -6 L {x0 + sg * 40} 74"
             I(g, d, "#92A0C4", w=3.6, op=0.9, clip=head)
             I(g, d, "#FFFFFF", w=1.8, clip=head)
-    L(g, head, 7.5, "red", sh=True, bbox=(38, 0, 90, 66))
+    socket = "M 54 56 Q 59 63 58 70 V 74 Q 58 78 62 78 H 66 Q 70 78 70 74 V 70 Q 69 63 74 56 Z"
+    P(g, Shape().stroke(head, 7.5).fill(socket), "red", sh=True, bbox=(38, 0, 90, 78))
     g.xf = None
     P(g, circ(90, 40, 13.5), "lime", bbox=(76.5, 26.5, 103.5, 53.5), gloss=True)
 

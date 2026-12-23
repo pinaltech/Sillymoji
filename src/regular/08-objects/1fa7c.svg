@@ -28,6 +28,7 @@
     <mask id="s1fa7c-cs-mask" maskUnits="userSpaceOnUse" x="0" y="-5" width="128" height="133"><path d="M 45 16 V 40 C 45 62 61 68 61 90" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /><path d="M 83 16 V 40 C 83 62 67 68 67 90" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /><path d="M 57 85 C 57 82.2 59.2 80 62 80 L 66 80 C 68.8 80 71 82.2 71 85 L 71 109 C 71 111.8 68.8 114 66 114 L 62 114 C 59.2 114 57 111.8 57 109 Z" fill="#FFFFFF" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /><path d="M 55 112 C 55 109.2 57.2 107 60 107 L 68 107 C 70.8 107 73 109.2 73 112 L 73 116 C 73 118.8 70.8 121 68 121 L 60 121 C 57.2 121 55 118.8 55 116 Z" fill="#FFFFFF" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /><path d="M 42 49 C 42 46.2 44.2 44 47 44 L 81 44 C 83.8 44 86 46.2 86 49 L 86 49 C 86 51.8 83.8 54 81 54 L 47 54 C 44.2 54 42 51.8 42 49 Z" fill="#FFFFFF" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /><path d="M 34 13.5 C 34 9.3 37.3 6 41.5 6 L 86.5 6 C 90.7 6 94 9.3 94 13.5 L 94 13.5 C 94 17.7 90.7 21 86.5 21 L 41.5 21 C 37.3 21 34 17.7 34 13.5 Z" fill="#FFFFFF" transform="matrix(0.95 0.31 -0.31 0.95 22.91 -16.64)" /></mask>
   </defs>
 
+  <g id="place" transform="matrix(1 0 0 1 -9 0)">
   <g id="fit" transform="matrix(0.97 0 0 0.97 1.87 5.03)">
   <g id="layer-p0">
     <g mask="url(#s1fa7c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fa7c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa7c-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fa7c-p0-crown)" /></g>
@@ -61,6 +62,7 @@
   </g>
   <g id="layer-p9">
     <g clip-path="url(#s1fa7c-p9-mask)"><rect x="0" y="-5" width="128" height="133" fill="url(#s1fa7c-p9-base)" /><rect x="0" y="-5" width="128" height="133" fill="url(#s1fa7c-p9-bounce)" /></g>
+  </g>
   </g>
   </g>
 </svg>

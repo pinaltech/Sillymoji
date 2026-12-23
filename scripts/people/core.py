@@ -703,10 +703,12 @@ class Actor:
             back.append(self.ell(0, -21.6, 5.4, 1.5, self.doc.radial(f"hairtie-{self.u}", 0.35, 0.3, 0.7,
                                                                       [(0, "#FFC299"), (50, "#FF5E7A"), (100, "#C42556")], user=False), head=True))
         elif st == "pigtails":
+            tie = self.doc.radial(f"hairtie-{self.u}", 0.35, 0.3, 0.7, [(0, "#FFC299"), (50, "#FF5E7A"), (100, "#C42556")], user=False)
             for sgn in (-1, 1):
-                back.append(self.circ(sgn * 20.6, 6.0, 6.6, hf, head=True))
-                back.append(self.circ(sgn * 14.2, 4.0, 3.0, self.doc.radial(f"hairtie-{self.u}", 0.35, 0.3, 0.7,
-                                                                           [(0, "#FFC299"), (50, "#FF5E7A"), (100, "#C42556")], user=False), head=True))
+                # a bunch that leaves the side of the hair, tied at its root, and hangs behind the ear
+                back.append(self.path(f"M {sgn * 10} -15 C {sgn * 17} -14 {sgn * 20} -10 {sgn * 20} -6 C {sgn * 27} -2 {sgn * 28.5} 9 {sgn * 24.5} 14.5 "
+                                      f"C {sgn * 21} 18 {sgn * 17} 14 {sgn * 17.5} 8 C {sgn * 17.6} 2 {sgn * 15} -2 {sgn * 11} -5 Z", hf, head=True))
+                back.append(self.path(f"M {sgn * 17} -10.5 C {sgn * 19} -12 {sgn * 23} -7 {sgn * 22} -4.6 C {sgn * 20} -3 {sgn * 16} -8 {sgn * 17} -10.5 Z", tie, head=True))
         if self.hide_hair:
             return
         cap = {"short": "cap_short", "bob": "cap_part", "long": "cap_part", "bun": "cap_part", "pigtails": "cap_part",

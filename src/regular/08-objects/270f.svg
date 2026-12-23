@@ -23,6 +23,7 @@
     <mask id="s270f-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 54 12 C 54 8.64 56.64 6 60 6 L 68 6 C 71.36 6 74 8.64 74 12 L 74 16 C 74 19.36 71.36 22 68 22 L 60 22 C 56.64 22 54 19.36 54 16 Z" fill="#FFFFFF" transform="matrix(0.65 0.65 -0.65 0.65 64 -19.27)" /><path d="M 52 22 C 52 20.88 52.88 20 54 20 L 74 20 C 75.12 20 76 20.88 76 22 L 76 30 C 76 31.12 75.12 32 74 32 L 54 32 C 52.88 32 52 31.12 52 30 Z" fill="#FFFFFF" transform="matrix(0.65 0.65 -0.65 0.65 64 -19.27)" /><path d="M 54 32 C 54 30.88 54.88 30 56 30 L 72 30 C 73.12 30 74 30.88 74 32 L 74 92 C 74 93.12 73.12 94 72 94 L 56 94 C 54.88 94 54 93.12 54 92 Z" fill="#FFFFFF" transform="matrix(0.65 0.65 -0.65 0.65 64 -19.27)" /><path d="M 54 94 L 74 94 L 64 122 Z" fill="#FFFFFF" transform="matrix(0.65 0.65 -0.65 0.65 64 -19.27)" /></mask>
   </defs>
 
+  <g id="place" transform="matrix(1.38 0 0 1.38 -27.08 -21.56)">
   <g id="layer-p0">
     <g clip-path="url(#s270f-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s270f-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s270f-p0-bounce)" /></g>
   </g>
@@ -52,5 +53,6 @@
   </g>
   <g id="layer-p9">
     <g clip-path="url(#s270f-p9-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s270f-p9-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s270f-p9-bounce)" /></g>
+  </g>
   </g>
 </svg>

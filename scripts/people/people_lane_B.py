@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rig_lane_B import *
 import rig_lane_B as R
+from kit_lane_B import mix
 from hands import smooth
 
 HIP = (64, 78)
@@ -186,8 +187,10 @@ def pose_ok(F):
 def pose_tip(F):
     """1f481: one hand held out flat, palm up, beside the shoulder."""
     bust(F, cx=56, mouth="smile", tilt=5)()
-    F.seg("skin", *bust_hand(99, 76, 58, True, 0.29))
-    sleeve(F, (76, 92), (88, 109), (98, 79), r=(9.6, 8.8, 7.2))
+    fingers = chain(smooth([(100, 75, 7.4), (111, 74, 6.2), (121, 69, 4.6)]), cast=True, sheen=False)
+    thumb = chain([(100, 72, 5.0), (105, 62, 3.6)], cast=True, sheen=False)
+    F.seg("skin", thumb, chain([(95, 84, 5.4), (100.5, 76, 6.8)], cast=True, sheen=False), fingers)
+    sleeve(F, (76, 92), (90, 109), (95.5, 84), r=(9.6, 8.8, 6.8))
 
 
 def pose_raise(F):
@@ -315,7 +318,34 @@ def pose_walk(F, stride=1.0, run=False, cane=False, wide=False):
 
 
 def pose_run(F, **kw):
-    pose_walk(F, run=True)
+    """Side-on sprint facing left: the torso leans into it, arms counter-swing, one leg reaches ahead and the other kicks up
+    behind, both feet off the ground."""
+    hip = (68, 76)
+    lean = -22.0
+    t = math.radians(lean)
+    neck = (hip[0] + 28 * math.sin(t), hip[1] - 28 * math.cos(t))
+    head = (neck[0] - 5, neck[1] - 19.5)
+    farm, fp = arm_chain((neck[0] + 1, neck[1] + 8), -74, -150)
+    narm, np_ = arm_chain((neck[0] + 4, neck[1] + 8), 74, 14)
+    fleg, flp = leg_chain((hip[0] + 2, hip[1] + 2), 34, 104, r=(8.0, 6.8, 5.4), th=20, sh=20)
+    nleg, nlp = leg_chain((hip[0] - 2, hip[1] + 2), -46, -14, r=(8.0, 6.8, 5.4), th=21, sh=21)
+    pants = F.mats["pants"]
+    deep = custom_pal([(o, mix(c, "#2E1E3D", 0.24)) for o, c in pants["stops"]], pants["bounce"], pants["shadow"])
+    F.mat("farpants", deep)
+    F.seg("shirt", farm)
+    F.seg("skin", hand_part(fp[2]))
+    F.seg("farpants", fleg)
+    ax, ay = flp[2]
+    back_foot = chain([(ax + 1.0, ay - 1.0, 4.8), (ax + 5.0, ay - 10.0, 3.8)], cast=True, sheen=False)
+    back_foot.tube = False
+    F.seg("shoe", back_foot)
+    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), nleg)
+    F.seg("shoe", shoe(nlp[2], -1, drop=1.2))
+    F.seg("skin", neck_part(neck, head))
+    F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.2)))
+    F.seg("shirt", narm)
+    F.seg("skin", hand_part(np_[2]))
+    F.place_head(head[0], head[1], tilt=-8, look=-1.0)
 
 
 def pose_stand_plain(F):
@@ -367,7 +397,61 @@ def wheelchair(F, hip, motor=False):
     return under, wheels
 
 
+def power_chair(F, hip, neck):
+    """Seat and back on a solid battery base with a drive wheel, a front caster, a footplate and a joystick on the armrest."""
+    hx, hy = hip
+    seat = hy + 11
+
+    def under(doc, pl):
+        out = []
+        out += prop_line("back", [(hx + 15, hy - 24), (hx + 14, seat - 2)], 8.0, "#4A3B61")(doc, pl)
+        out += prop_line("seat", [(hx - 16, seat), (hx + 12, seat)], 6.4, "#4A3B61")(doc, pl)
+        out += prop_line("fr", [(hx - 14, seat + 4), (hx - 22, seat + 21), (hx - 32, seat + 22)], 4.0, "#82759E")(doc, pl)
+        base = [pl(*p) for p in ((hx - 12, seat + 3), (hx + 18, seat + 3), (hx + 22, seat + 9), (hx + 20, seat + 19), (hx - 12, seat + 19))]
+        xs, ys = [p[0] for p in base], [p[1] for p in base]
+        out += solid(doc, "base", cr_d(base, True, 0.35), (min(xs), min(ys), max(xs), max(ys)), "purple", shadow=False)
+        return out
+
+    def wheels(doc, pl):
+        out = []
+        for tag, c, r in (("drive", (hx + 11, seat + 23), 12.0), ("caster", (hx - 17, seat + 28), 7.0)):
+            out += prop_circle(f"{tag}-tyre", c, r, "slate", shadow=False)(doc, pl)
+            out += prop_circle(f"{tag}-hub", c, r * 0.42, "silver", shadow=False)(doc, pl)
+        return out
+
+    def armrest(doc, pl):
+        out = prop_line("arm", [(hx + 14, hy + 5), (hx - 12, hy + 5)], 5.0, "#4A3B61")(doc, pl)
+        out += prop_line("stick", [(hx - 14, hy + 4), (hx - 15, hy - 4)], 2.8, "#82759E")(doc, pl)
+        return out
+
+    def knob(doc, pl):
+        return prop_circle("knob", (hx - 15.4, hy - 6.5), 3.8, "red", shadow=False)(doc, pl)
+    return under, wheels, armrest, knob
+
+
+def pose_power_chair(F):
+    hip = (70, 72)
+    neck = (hip[0] + 1, hip[1] - 27)
+    head = (neck[0] - 2, neck[1] - 20.5)
+    under, wheels, armrest, knob = power_chair(F, hip, neck)
+    F.prop(under, [(hip[0] - 35, hip[1] + 45), (hip[0] + 24, hip[1] - 28)])
+    th, tp = leg_chain((hip[0] - 4, hip[1] + 4), -88, 6)
+    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), th)
+    F.seg("shoe", shoe(tp[2], -1, ln=9, drop=1.6))
+    F.seg("skin", neck_part(neck, head))
+    F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.6)))
+    F.prop(wheels, [(hip[0] + 11, hip[1] + 46), (hip[0] + 23, hip[1] + 34), (hip[0] - 24, hip[1] + 39)])
+    F.prop(armrest, [])
+    ar, p = arm_chain((neck[0] + 2, neck[1] + 7), -4, -86)
+    F.prop(knob, [])
+    F.seg("shirt", ar)
+    F.seg("skin", hand_part(p[2]))
+    F.place_head(head[0], head[1], look=-1.0)
+
+
 def pose_wheelchair(F, motor=False):
+    if motor:
+        return pose_power_chair(F)
     hip = (70, 72)
     neck = (hip[0] + 1, hip[1] - 27)
     head = (neck[0] - 2, neck[1] - 20.5)
@@ -379,10 +463,7 @@ def pose_wheelchair(F, motor=False):
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.6)))
     F.prop(wheels, [(hip[0] + 6, hip[1] + 14 + 24), (hip[0] + 6 + 24, hip[1] + 14)])
-    if motor:
-        F.prop(prop_capsule("batt", (hip[0] - 6, hip[1] + 20), (hip[0] + 8, hip[1] + 20), 6.5, "slate"), [])
-        F.prop(prop_capsule("joy", (hip[0] - 18, hip[1] + 2), (hip[0] - 26, hip[1] - 4), 2.6, "slate"), [])
-    ar, p = arm_chain((neck[0] + 2, neck[1] + 7), -8, -66) if motor else arm_chain((neck[0] + 2, neck[1] + 7), 14, 66)
+    ar, p = arm_chain((neck[0] + 2, neck[1] + 7), 14, 66)
     F.seg("shirt", ar)
     F.seg("skin", hand_part(p[2]))
     F.place_head(head[0], head[1], look=-1.0)
@@ -408,8 +489,8 @@ def pose_dance_woman(F):
     head = (61, 28)
     la, lp = leg_chain((hip[0] - 5, hip[1] + 8), -10, -2)
     ra, rp = leg_chain((hip[0] + 5, hip[1] + 8), 38, 62)
-    F.seg("shoe", shoe(rp[2], 1), shoe(lp[2], 0))
     F.seg("skin", la, ra)
+    F.seg("shoe", shoe(rp[2], 1), shoe(lp[2], 0))
     # Both bare upper arms drawn behind the sleeveless bodice so neither shoulder cap overlaps the pink strap (§15.7)
     F.seg("skin",
           chain([(neck[0] + 8, neck[1] + 6, 5.2), (84, 36, 4.9), (92, 14, 4.6)], cast=True, sheen=True),

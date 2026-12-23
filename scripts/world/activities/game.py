@@ -68,10 +68,12 @@ def _(g):
     HL(g, arc(64, 56, 36, 200, 250), 5, 0.8)
 
 
-@sym("1fa84", "magic wand: a dark plum wand with white tips tilted diagonally, a glowing yellow star at the top right and little sparkles")
+@sym("1fa84", "magic wand: a plum wand with white tips tilted diagonally, a glowing yellow star at the top right and little sparkles")
 def _(g):
     g.xf = R(40, 64, 64)
-    P(g, rr(58, 28, 12, 92, 5), "plum", sh=True, gloss=True)
+    shaft = dict(highlight="#B98ACF", core="#85549C", falloff="#643C7A", deep="#43244F", bounce="#B65BD0")
+    P(g, rr(58, 28, 12, 92, 5), shaft, sh=True)
+    dark_rim(g, rr(58, 28, 12, 92, 5), op=0.6, k=(2.4, 2.8))
     P(g, rr(58, 28, 12, 10, 4), "pearl", sh=False)
     P(g, rr(58, 110, 12, 10, 4), "pearl", sh=False)
     g.xf = None
@@ -178,18 +180,49 @@ def _(g):
 @sym("1faa9", "mirror ball: a silver sphere covered in a grid of shiny square mirror tiles with bright white sparkle stars and a small gold cap on top")
 def _(g):
     L(g, circle_d(64, 9, 4), 2.8, "gold", sh=False, flat=True)
-    P(g, circ(64, 70, 49), "steel", bbox=(15, 21, 113, 119), gloss=True, crown=0.7)
-    cl = circle_d(64, 70, 49)
-    # Meridians and parallels of one tilted sphere, so tiles shrink toward the edge.
-    for a in (-66, -44, -22, 0, 22, 44, 66):
-        rx = 49 * math.sin(math.radians(a))
-        I(g, f"M 64 21 C {f(64 + rx * 1.33)} 26 {f(64 + rx * 1.33)} 114 64 119", "#5C678F", w=1.7, op=0.5, clip=cl)
-    for a in (-58, -36, -14, 8, 30, 52):
-        y, half = 70 + 49 * math.sin(math.radians(a)), 49 * math.cos(math.radians(a))
-        I(g, f"M {f(64 - half)} {f(y)} Q 64 {f(y + 10 * math.cos(math.radians(a)))} {f(64 + half)} {f(y)}", "#5C678F", w=1.7, op=0.5, clip=cl)
+    cx, cy, R_, tilt = 64, 70, 49, math.radians(18)
+
+    def project(lat, lon):
+        x, y, z = math.cos(lat) * math.sin(lon), -math.sin(lat), math.cos(lat) * math.cos(lon)
+        return x, y * math.cos(tilt) + z * math.sin(tilt), z * math.cos(tilt) - y * math.sin(tilt)
+
+    P(g, circ(cx, cy, R_), dict(highlight="#92A0C4", core="#6E7AA8", falloff="#5C678F", deep="#3F4670", bounce="#9CA8FF"), bbox=(15, 21, 113, 119), sh=False)
+    shades = ("#7B88B6", "#92A0C4", "#AAB6DA", "#C5CCE6", "#DCE2F8", "#F1F4FF")
+    cl = circle_d(cx, cy, R_ - 0.8)
+    step_lat, step_lon = 22.5, 22.5
+    for i in range(-4, 4):
+        lat0, lat1 = math.radians(i * step_lat), math.radians((i + 1) * step_lat)
+        for j in range(-6, 6):
+            lon0, lon1 = math.radians(j * step_lon + 8), math.radians((j + 1) * step_lon + 8)
+            mid = project((lat0 + lat1) / 2, (lon0 + lon1) / 2)
+            if mid[2] < 0.12:
+                continue
+            edge = []
+            for k in range(4):
+                edge.append((lat0, lon0 + (lon1 - lon0) * k / 4))
+            for k in range(4):
+                edge.append((lat0 + (lat1 - lat0) * k / 4, lon1))
+            for k in range(4):
+                edge.append((lat1, lon1 - (lon1 - lon0) * k / 4))
+            for k in range(4):
+                edge.append((lat1 - (lat1 - lat0) * k / 4, lon0))
+            pts = [project(*e) for e in edge]
+            mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            pts = [(cx + R_ * (mx + (p[0] - mx) * 0.88), cy + R_ * (my + (p[1] - my) * 0.88)) for p in pts]
+            light = -0.45 * mid[0] - 0.55 * mid[1] + 0.7 * mid[2]
+            level = int(max(0, min(1, light)) * 4.2) + (1 if (i + j) % 2 else -1)
+            color = shades[max(0, min(5, level))]
+            if (i, j) in ((1, -2), (-2, 0)):
+                color = "#FFFFFF"
+            elif (i, j) in ((-1, -3), (2, 0), (0, 1)):
+                color = "#9BEBFF"
+            elif (i, j) in ((1, 1), (-2, -2)):
+                color = "#FFA3C4"
+            I(g, poly_d(pts), color, clip=cl)
     P(g, rr(55, 13, 18, 13, 4), "gold", sh=True)
-    for x, y, r_ in ((40, 46, 12), (92, 80, 9), (86, 42, 8), (50, 98, 8)):
-        P(g, spark_d(x, y, r_, 1), "pearl", sh=False, flat=True)
+    I(g, spark_d(45, 52, 15, 1.2), "#FFFFFF")
+    for x, y, r_ in ((107, 27, 13), (17, 106, 10)):
+        P(g, spark_d(x, y, r_, 1), "yellow", sh=False, flat=True)
 
 
 @sym("1fa86", "nesting dolls: a large red matryoshka with a round scarfed head, a pearl face and a flowered apron beside a smaller blue one and a tiny yellow one")
@@ -218,9 +251,9 @@ def _(g):
 
 def suit(g, kind):
     if kind == "heart":
-        lit(g, "s", Shape().fill(heart_d(64, 62, 52)), "red", bbox=(12, 10, 116, 116), shadow_op=0.28, gloss=True)
+        lit(g, "s", Shape().fill(heart_d(64, 62, 52)), "red", bbox=(12, 10, 116, 116), shadow=None, gloss=True)
     elif kind == "diamond":
-        lit(g, "s", Shape().fill(rpoly([(64, 8), (112, 64), (64, 120), (16, 64)], 10)), "red", bbox=(16, 8, 112, 120), shadow_op=0.28, gloss=True)
+        lit(g, "s", Shape().fill(rpoly([(64, 8), (112, 64), (64, 120), (16, 64)], 10)), "red", bbox=(16, 8, 112, 120), shadow=None, gloss=True)
     elif kind == "spade":
         sh_ = Shape().fill(heart_d(64, 71, 45)).tf(S(1, -1, 64, 64)) + Shape().fill("M 64 72 C 64 98 58 108 44 118 H 84 C 70 108 64 98 64 72 Z")
         lit(g, "s", sh_, "plum", bbox=(16, 12, 112, 118), shadow=None, gloss=True, hem="#B7A9D9")

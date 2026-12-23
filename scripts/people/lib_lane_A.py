@@ -112,11 +112,11 @@ def hat_shadow(a, d):
 
 def hat_hardhat(a, ramp="gold"):
     x0, y0, x1, y1 = -21, -32, 21, -9
-    g = rg(a, "hat", ramp, x0, y0, x1, y1)
+    g = rg(a, "hat", ramp, x0, y0, x1, y1, shine=False)
     dome = "M -19.5 -11.5 C -19.5 -26 -11 -32.5 0 -32.5 C 11 -32.5 19.5 -26 19.5 -11.5 Z"
     brim = "M -23.5 -11.5 L 23.5 -11.5 C 25 -11.5 25.5 -9.2 23.5 -8.6 L -23.5 -8.6 C -25.5 -9.2 -25 -11.5 -23.5 -11.5 Z"
     a.add("hat", hat_shadow(a, "M -20 -10 L 20 -10 L 20 -20 L -20 -20 Z"))
-    a.add("hat", P(a, brim, rg(a, "hatbrim", ramp, -25, -12, 25, -8)))
+    a.add("hat", P(a, brim, rg(a, "hatbrim", ramp, -25, -12, 25, -8, shine=False)))
     a.add("hat", P(a, dome, g))
     a.add("hat", P(a, "M -3.4 -32 L 3.4 -32 L 3.8 -11.5 L -3.8 -11.5 Z", mix(ramp_of(ramp)["highlight"], "#FFFFFF", 0.2), ' fill-opacity="0.38"'))
     a.hide_hair_top = True
@@ -136,11 +136,14 @@ def hat_toque(a):
     # hair may only show below the band: the crown puffs do not cover the top of the head, so it showed between them
     a.hair_top = -13.0
     a.add("hat", hat_shadow(a, "M -17 -13 L 17 -13 L 17 -22 L -17 -22 Z"))
-    puffs = [(-10, -31, 8.6), (10, -31, 8.6), (0, -34.6, 9.4), (-15.5, -25.5, 6.8), (15.5, -25.5, 6.8)]
-    a.add("hat", P(a, "M -17 -26 L 17 -26 L 17 -20 L -17 -20 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
-    for (x, y, r) in puffs:
-        a.add("hat", E(a, x, y, r, r, rg(a, f"toque{int(x)}", "white", x - r, y - r, x + r, y + r)))
-    a.add("hat", P(a, "M -19.4 -24 C -8 -21.6 8 -21.6 19.4 -24 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
+    # one scalloped puff: every lobe feeds a single mask so the crown shares one gradient
+    lobes = [(-14.0, -26.5, 8.2), (-7.0, -33.0, 8.8), (4.5, -34.6, 9.4), (14.0, -27.5, 8.4)]
+    mask = a.doc.mask(f"toque-{a.u}", "".join(E(a, x, y, r, r, "#FFFFFF") for x, y, r in lobes) + P(a, "M -18 -27 L 18 -27 L 19 -19 L -19 -19 Z", "#FFFFFF"))
+    g = rg(a, "toquepuff", "white", -23, -45, 23, -17)
+    folds = "".join(S(a, d, "#8E9DCE", 1.6, 0.45) for d in ("M -9.6 -21 Q -11.6 -26 -10 -30", "M 0.6 -21 Q -0.6 -28 0.8 -33", "M 10.4 -21 Q 12 -26 10.6 -29"))
+    a.add("hat", f'<g mask="{mask}">' + P(a, "M -24 -45 L 24 -45 L 24 -18 L -24 -18 Z", g) + f'<g filter="{a.doc.blur(0.6)}">{folds}</g></g>')
+    a.add("hat", P(a, "M -19.4 -23 C -8 -20.6 8 -20.6 19.4 -23 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
+    a.add("hat", S(a, "M -19 -22.4 C -8 -20 8 -20 19 -22.4", "#A7B2DB", 1.2, 0.6))
 
 
 def hat_beret(a, ramp="red"):
@@ -148,7 +151,6 @@ def hat_beret(a, ramp="red"):
     a.add("hat", hat_shadow(a, "M -19 -12 L 19 -12 L 19 -20 L -19 -20 Z"))
     a.add("hat", P(a, "M -20 -13 C -26 -22 -14 -32 2 -31.4 C 16 -31 28 -26 24 -17 C 22 -13 12 -11 2 -12.2 C -8 -13.6 -14 -12.4 -20 -13 Z", g))
     a.add("hat", P(a, "M -1 -31.6 C 0.5 -35.4 4.6 -35.2 5 -31.4 Z", ramp_of(ramp)["deep"]))
-    a.add("hat", S(a, "M -14 -23 C -9 -28 -2 -29.2 5 -28.6", "#FFD4E6", 2, 0.6, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_straw(a):
@@ -179,7 +181,6 @@ def hat_helmet_fire(a):
     a.add("hat", P(a, "M -23 -10.4 C -12 -15.4 12 -15.4 23 -10.4 C 28 -7.6 27 -3.4 22 -3.8 C 12 -8.6 -12 -8.6 -22 -3.8 C -27 -3.4 -28 -7.6 -23 -10.4 Z",
                    rg(a, "fbrim", "red", -28, -15, 28, -3)))
     a.add("hat", P(a, "M -8 -24 L 8 -24 L 8 -17.6 C 8 -15 5 -13.8 0 -13 C -5 -13.8 -8 -15 -8 -17.6 Z", rg(a, "fshield", "gold", -8, -24, 8, -13)))
-    a.add("hat", S(a, "M -14 -25 C -11 -29 -6 -31 -2 -31.4", "#FFD4A3", 1.8, 0.55, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 # deeper than the gold ramp's cream highlight, which vanishes on white
@@ -392,33 +393,32 @@ def ellipse_path(cx, cy, rx, ry, deg=0.0):
 
 
 def wrapped_turban(a, ramp="purple", jewel=False):
-    """Turban that WRAPS the head (§15.6): a bulbous silhouette wider than the skull whose lower edge dips over the
-    forehead (nearer = lower, the way a ring around a sphere looks from eye level), and stacked fabric folds that
-    follow the same curvature round the head, each with a soft contact shadow under it and a lit ridge on top. The
-    sides roll away into shade so the cloth reads as volume, not a flat badge."""
+    """Turban that wraps the head (§15.6): wider than the skull, its lower edge dipping over the forehead, built from broad
+    crossing folds that each cast a soft contact shadow, with the sides rolling into shade."""
     r = ramp_of(ramp)
-    sil = ("M -21.5 -8.5 Q 0 -1.6 21.5 -8.5 C 25 -17 23.5 -30 12 -36 C 5 -39.5 -5 -39.5 -12 -36 "
-           "C -23.5 -30 -25 -17 -21.5 -8.5 Z")
-    a.add("hat", hat_shadow(a, "M -21 -9 Q 0 -2 21 -9 L 21 -16 L -21 -16 Z"))
-    a.add("hat", f'<path d="{a.h(sil)}" fill="{rg(a, "gturb", ramp, -25, -39, 25, -3)}" />')
+    sil = ("M -20 -7.5 C -27 -9 -28.6 -20 -25 -27.5 C -20 -37.5 -9 -41.5 0 -41.5 C 9 -41.5 20 -37.5 25 -27.5 "
+           "C 28.6 -20 27 -9 20 -7.5 C 13 -8.4 7 -11 0 -11 C -7 -11 -13 -8.4 -20 -7.5 Z")
+    a.add("hat", hat_shadow(a, "M -21 -8 Q 0 -13 21 -8 L 21 -18 L -21 -18 Z"))
+    g = rg(a, "gturb", ramp, -27, -42, 27, -7)
+    a.add("hat", f'<path d="{a.h(sil)}" fill="{g}" />')
     clip = a.doc.clip(f"clip-gturb-{a.u}", f'<path d="{a.h(sil)}" />')
+    light = a.doc.linear(f"wrap-{a.u}", a.X(-22), a.Y(-40), a.X(20), a.Y(-6), [(0, r["highlight"]), (45, r["core"]), (100, r["falloff"])])
+    # each wrap is a broad band; drawn back to front so the later one lies over the earlier
+    wraps = ["M -30 -30 C -16 -32 2 -38 12 -46 L 22 -40 C 12 -30 -8 -23 -28 -20 Z",
+             "M 30 -30 C 16 -32 0 -36 -12 -45 L -20 -38 C -8 -26 10 -19 28 -18 Z",
+             "M -30 -20 C -14 -18 4 -24 17 -38 L 27 -30 C 16 -16 -4 -8 -26 -7 Z",
+             "M 30 -19 C 20 -13 10 -13.4 0 -18.4 C -5 -14 -14 -9 -24 -6 L -20 -3 C -12 -6 -6 -9.4 0 -10 C 9 -9.6 18 -5 30 -7 Z"]
     inner = []
-    # side roll-off (right side deeper: key light from the upper left)
-    inner.append(f'<ellipse cx="{f(a.hp(23, -19)[0])}" cy="{f(a.hp(23, -19)[1])}" rx="{f(9 * a.s)}" ry="{f(20 * a.s)}" fill="{r["deep"]}" fill-opacity="0.45" filter="{a.doc.blur(2.6)}" />')
-    inner.append(f'<ellipse cx="{f(a.hp(-24, -19)[0])}" cy="{f(a.hp(-24, -19)[1])}" rx="{f(6 * a.s)}" ry="{f(18 * a.s)}" fill="{r["deep"]}" fill-opacity="0.22" filter="{a.doc.blur(2.4)}" />')
-    # fold boundaries: arcs lower at the centre, climbing toward the sides (wrapping round the head)
-    folds = [(-14.5, 6.0), (-21.5, 5.4), (-28.0, 4.6), (-33.5, 3.4)]
-    for k, (ys, dip) in enumerate(folds):
-        tilt = 1.6 * (1 if k % 2 else -1)            # alternate wraps lean slightly, like fabric crossing over
-        d = f"M -26 {f(ys + tilt)} Q 0 {f(ys + 2 * dip)} 26 {f(ys - tilt)}"
-        inner.append(S(a, d, r["deep"], 2.8, 0.42, extra=f' transform="translate(0 {f(1.4 * a.s)})" filter="{a.doc.blur(1.0)}"').replace(a.p(d), a.h(d)))
-        inner.append(S(a, d, r["highlight"], 1.6, 0.5, extra=f' filter="{a.doc.blur(0.6)}"').replace(a.p(d), a.h(d, dy=-1.6)))
-    # bottom roll: brighter lip just above the forehead edge
-    inner.append(S(a, "M -21 -10.5 Q 0 -3.4 21 -10.5", r["highlight"], 2.2, 0.38, extra=f' filter="{a.doc.blur(0.8)}"').replace(a.p("M -21 -10.5 Q 0 -3.4 21 -10.5"), a.h("M -21 -10.5 Q 0 -3.4 21 -10.5")))
+    for d in wraps:
+        inner.append(f'<path d="{a.h(d, dy=1.9)}" fill="{r["deep"]}" fill-opacity="0.55" filter="{a.doc.blur(1.0)}" />')
+        inner.append(f'<path d="{a.h(d)}" fill="{light}" />')
+    for x, op in ((26, 0.5), (-28, 0.22)):
+        c = a.hp(x, -20)
+        inner.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(8 * a.s)}" ry="{f(20 * a.s)}" fill="{r["deep"]}" fill-opacity="{op}" filter="{a.doc.blur(2.6)}" />')
     a.add("hat", clip_group(a, clip, "".join(inner)))
     if jewel:
-        a.add("hat", E(a, 0, -14.2, 2.7, 3.0, rg(a, "tgem", "red", -2.7, -17.2, 2.7, -11.2)))
-        a.add("hat", sparkle(a, -0.7, -15.1, 1.0, "#FFFFFF", 0.9))
+        a.add("hat", E(a, 0, -16.4, 3.2, 3.6, rg(a, "tgem", "red", -3.2, -20, 3.2, -13)))
+        a.add("hat", sparkle(a, -0.8, -17.6, 1.1, "#FFFFFF", 0.9))
 
 
 FLUFF = {"highlight": "#FFFFFF", "core": "#F3F5FC", "falloff": "#D3DAF0", "deep": "#A7B2DB"}
@@ -479,3 +479,47 @@ def fluff(a, name, circles):
         p = [(x + q * math.cos(t0 + k * 0.6), y + q * math.sin(t0 + k * 0.6)) for k in range(4)]
         curls += S(a, f"M {p[0][0]} {p[0][1]} C {p[1][0]} {p[1][1]} {p[2][0]} {p[2][1]} {p[3][0]} {p[3][1]}", "#8E9DCE", 1.1, 0.42)
     return (f'<g mask="{m}">' + rect(g) + f'<g filter="{a.doc.blur(0.6)}">{curls}</g></g>')
+
+
+def grip(a, x, y, sleeve_ramp, sleeve_from, lean=0.0):
+    """A small fist wrapped round a handle at (x, y), with a sleeve leading in from sleeve_from."""
+    sx, sy = sleeve_from
+    wx, wy = x + (sx - x) * 0.24, y + (sy - y) * 0.24
+    k = SKIN[a.skin]
+    ramp = ramp_of(sleeve_ramp)
+    sleeve = (S(a, f"M {sx} {sy} L {wx} {wy}", ramp["deep"], 11.4, 0.6, extra=f' transform="translate({f(-0.6 * a.s)} {f(-0.9 * a.s)})"') +
+              S(a, f"M {sx} {sy} L {wx} {wy}", ramp["core"], 9.6))
+    a.add("front", clip_group(a, a.torso_clip(), sleeve))
+    g = a.doc.radial(f"grip-{a.u}", a.X(x - 2), a.Y(y - 3), 10 * a.s, skin_stops(a.skin), fx=a.X(x - 3), fy=a.Y(y - 4))
+    a.add("front", E(a, x, y, 5.0, 5.6, g))
+    for i in (-1, 0, 1):
+        yy = y + i * 3.6
+        d = f"M {x - 4.6} {yy + lean} L {x + 3.0} {yy - lean}"
+        a.add("front", S(a, d, k["edge"], 4.4, 0.34, extra=f' transform="translate({f(0.4 * a.s)} {f(0.8 * a.s)})"'))
+        a.add("front", S(a, d, g, 3.6))
+
+
+def wand_arm(a, x, y, band):
+    """Sleeve in the garment's own gradient, bent from the shoulder to the wrist, with the hem band carried across it."""
+    d = f"M 27 25 Q 37 48 {x + 2.0} {y + 1.6}"
+    deep = ramp_of(a.shirt)["deep"]
+    soft = S(a, d, deep, 12.4, 0.62, extra=f' transform="translate({f(-1.0 * a.s)} {f(-1.0 * a.s)})" filter="{a.doc.blur(1.2)}"')
+    on = a.doc.mask(f"sleeve-{a.u}", S(a, d, "#FFFFFF", 10.0))
+    a.add("front", clip_group(a, a.torso_clip(), soft + S(a, d, a.shirt_fill(), 10.0) + f'<g mask="{on}">{band}</g>'))
+
+
+def wand_fist(a, x, y, lean=0.0):
+    k = SKIN[a.skin]
+    g = a.doc.radial(f"grip-{a.u}", a.X(x - 2), a.Y(y - 3), 10 * a.s, skin_stops(a.skin), fx=a.X(x - 3), fy=a.Y(y - 4))
+    rows = [f"M {x - 4.6} {y + i * 3.6 + lean} L {x + 3.0} {y + i * 3.6 - lean}" for i in (-1, 0, 1)]
+
+    def shape(fill):
+        return E(a, x, y, 5.0, 5.6, fill) + "".join(S(a, d, fill, 3.6) for d in rows)
+    cast = (f'<g opacity="0.36" transform="translate({f(0.9 * a.s)} {f(1.5 * a.s)})">'
+            f'<g filter="{a.doc.blur(1.6)}">{shape("#2D1236")}</g></g>')
+    a.add("front", clip_group(a, a.torso_clip(), cast))
+    a.add("front", E(a, x, y, 5.0, 5.6, g))
+    on = a.doc.mask(f"fist-{a.u}", shape("#FFFFFF"))
+    for d in rows:
+        edge = S(a, d, k["edge"], 4.4, 0.34, extra=f' transform="translate({f(0.4 * a.s)} {f(0.8 * a.s)})"')
+        a.add("front", f'<g mask="{on}">{edge}</g>' + S(a, d, g, 3.6))

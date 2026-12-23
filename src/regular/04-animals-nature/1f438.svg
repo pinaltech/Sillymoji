@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f438 desc-1f438">
   <title id="title-1f438">Frog (U+1F438)</title>
-  <desc id="desc-1f438">Sillymoji frog: frog: a bright green frog face with two bulging glossy eyes on top of the head, a wide smiling mouth, two nostrils, rosy cheeks and a paler chin</desc>
+  <desc id="desc-1f438">Sillymoji frog: frog: a bright green frog face with two bulging glossy eyes on top of the head, a wide smiling mouth, two nostrils and a paler chin</desc>
 
   <defs>
     <clipPath id="s1f438-p0-mask"><path d="M 38 14 C 49.05 14 58 22.95 58 34 C 58 45.05 49.05 54 38 54 C 26.95 54 18 45.05 18 34 C 18 22.95 26.95 14 38 14 Z" /></clipPath>
@@ -28,7 +28,6 @@
     <clipPath id="s1f438-p11-mask"><path d="M 90 25.2 C 94.06 25.2 97.36 29.14 97.36 34 C 97.36 38.86 94.06 42.8 90 42.8 C 85.94 42.8 82.64 38.86 82.64 34 C 82.64 29.14 85.94 25.2 90 25.2 Z" /></clipPath>
     <radialGradient id="s1f438-p11-base" gradientUnits="userSpaceOnUse" cx="89.2" cy="31.18" r="13.02" fx="86.8" fy="27.31"><stop offset="0%" stop-color="#6E3434" /><stop offset="26%" stop-color="#6E3434" /><stop offset="58%" stop-color="#56292F" /><stop offset="86%" stop-color="#43202B" /><stop offset="100%" stop-color="#321622" /></radialGradient>
     <radialGradient id="s1f438-p11-bounce" gradientUnits="userSpaceOnUse" cx="90" cy="43.33" r="8.1"><stop offset="0%" stop-color="#E08A55" stop-opacity="0.70" /><stop offset="50%" stop-color="#E08A55" stop-opacity="0.30" /><stop offset="100%" stop-color="#E08A55" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f438-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <mask id="s1f438-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 38 14 C 49.05 14 58 22.95 58 34 C 58 45.05 49.05 54 38 54 C 26.95 54 18 45.05 18 34 C 18 22.95 26.95 14 38 14 Z" fill="#FFFFFF" /><path d="M 90 14 C 101.05 14 110 22.95 110 34 C 110 45.05 101.05 54 90 54 C 78.95 54 70 45.05 70 34 C 70 22.95 78.95 14 90 14 Z" fill="#FFFFFF" /><path d="M 64 36 C 92.72 36 116 53.91 116 76 C 116 98.09 92.72 116 64 116 C 35.28 116 12 98.09 12 76 C 12 53.91 35.28 36 64 36 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -79,11 +78,5 @@
   </g>
   <g id="layer-i16">
     <path d="M 26 86 Q 64 112 102 86" fill="none" stroke="#3B1A2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-  </g>
-  <g id="layer-soft17">
-    <g clip-path="url(#s1f438-clip-guard)"><g filter="url(#s1f438-blur-16)" opacity="0.4"><path d="M 28 83.6 C 31.87 83.6 35 85.57 35 88 C 35 90.43 31.87 92.4 28 92.4 C 24.13 92.4 21 90.43 21 88 C 21 85.57 24.13 83.6 28 83.6 Z" fill="#FF6BA6" /></g></g>
-  </g>
-  <g id="layer-soft18">
-    <g clip-path="url(#s1f438-clip-guard)"><g filter="url(#s1f438-blur-16)" opacity="0.4"><path d="M 100 83.6 C 103.87 83.6 107 85.57 107 88 C 107 90.43 103.87 92.4 100 92.4 C 96.13 92.4 93 90.43 93 88 C 93 85.57 96.13 83.6 100 83.6 Z" fill="#FF6BA6" /></g></g>
   </g>
 </svg>

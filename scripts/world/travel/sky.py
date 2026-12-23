@@ -155,11 +155,11 @@ def sparkles(g, spots):
         P(g, spark_d(cx, cy, R_, R_ * 0.12), "yellow", sh=False, flat=True)
 
 
-@sym("1f31f", "glowing star: a yellow five-pointed star with a halo and three small four-point sparkles")
+@sym("1f31f", "glowing star: a large yellow five-pointed star with a halo and three four-point sparkles")
 def _(g):
-    glow(g, 62, 66, 66, "#FFE03D", 0.35)
-    P(g, star_d(62, 68, 44, 0.5, 5, 7), "yellow", bbox=(18, 24, 106, 107), crown=0.7, gloss=True)
-    sparkles(g, ((22, 26, 12), (104, 24, 9), (100, 100, 11)))
+    glow(g, 62, 68, 66, "#FFE03D", 0.35)
+    P(g, star_d(62, 70, 51, 0.52, 5, 8), "yellow", bbox=(13, 19, 111, 112), crown=0.7, gloss=True)
+    sparkles(g, ((22, 27, 14), (104, 27, 14), (107, 105, 13)))
 
 
 def nebula(g, blobs):
@@ -186,20 +186,60 @@ def _(g):
 
 
 # ----------------------------------------------------------------- weather
+DEEP_CLOUD = dict(highlight="#FFFFFF", core="#EDF0FC", falloff="#B4BEE8", deep="#808DC8", bounce="#9CA8FF")
+
+
+def cloud_deep(g, cx, cy, s=1.0, ramp=DEEP_CLOUD):
+    """Cloud with filleted lobe joins and a darker rim, for glyphs where the pale one fades on white."""
+    lobes = ((-22, 9, 17), (-2, -2, 25), (22, 8, 18))
+
+    def cross(a, b):
+        (x0, y0, r0), (x1, y1, r1) = a, b
+        dx, dy = x1 - x0, y1 - y0
+        q = math.hypot(dx, dy)
+        m = (r0 * r0 - r1 * r1 + q * q) / (2 * q)
+        h = math.sqrt(r0 * r0 - m * m)
+        return x0 + (m * dx + h * dy) / q, y0 + (m * dy - h * dx) / q
+
+    def ang(lobe, p):
+        return math.degrees(math.atan2(p[1] - lobe[1], p[0] - lobe[0])) % 360
+
+    def pt(lobe, a):
+        x, y = arc_pt(lobe[0], lobe[1], lobe[2], a)
+        return f"{f(cx + x * s)} {f(cy + y * s)}"
+
+    p0, p1 = cross(lobes[0], lobes[1]), cross(lobes[1], lobes[2])
+    spans = ((90, ang(lobes[0], p0) - 12), (ang(lobes[1], p0) + 9, ang(lobes[1], p1) - 9), (ang(lobes[2], p1) + 12, 450))
+    d = ""
+    for i, ((x, y, r), (a0, a1)) in enumerate(zip(lobes, spans)):
+        d += arc(cx + x * s, cy + y * s, r * s, a0, a1, move=(i == 0))
+        if i < 2:
+            px, py = (p0, p1)[i]
+            d += f" Q {f(cx + px * s)} {f(cy + py * s)} {pt(lobes[i + 1], spans[i + 1][0])} "
+    P(g, d + " Z", ramp, hem="#7F8CC8", bbox=(cx - 40 * s, cy - 27 * s, cx + 41 * s, cy + 26 * s), crown=0.6)
+
+
+def big_bolt(g, pts):
+    glow(g, 64, 94, 34, "#FFE03D", 0.45)
+    P(g, rpoly(pts, 2.5), "yellow", bbox=(42, 60, 90, 123), gloss=True)
+
+
 def drops(g, pts, r_=6.5):
     for x, y in pts:
         P(g, drop_d(x, y, r_), "glass", sh=False, flat=False)
 
 
-@sym("2601", "puffy pearl-white cloud with a periwinkle hem and a lavender bounce underside")
+@sym("2601", "puffy pearl-white cloud with a periwinkle rim and underside")
 def _(g):
-    cloud(g, 64, 64, 1.4)
+    cloud_deep(g, 64, 64, 1.4)
 
 
 @sym("26c5", "sun peeking from behind a cloud: a glowing sun upper left and a pearl cloud lower right")
 def _(g):
+    g.xf = T(0, 9)
     sun(g, 44, 44, 24, 10, 0.4)
-    cloud(g, 72, 76, 1.05)
+    cloud_deep(g, 72, 76, 1.05)
+    g.xf = None
 
 
 @sym("1f324", "sun behind a small cloud: a big glowing sun with a little pearl cloud at the lower right")
@@ -211,7 +251,7 @@ def _(g):
 @sym("1f325", "sun behind a large cloud: a small sun upper left almost covered by a wide pearl cloud")
 def _(g):
     sun(g, 42, 40, 22, 10, 0.36)
-    cloud(g, 70, 76, 1.15)
+    cloud_deep(g, 70, 76, 1.15)
 
 
 @sym("1f326", "sun behind a rain cloud: a glowing sun upper left, a blue-lavender rain cloud and three blue drops")
@@ -227,32 +267,30 @@ def _(g):
     drops(g, ((38, 94), (62, 92), (86, 94), (50, 114), (74, 112)), 6)
 
 
-@sym("1f328", "snow cloud: a blue-lavender cloud with icy sky-periwinkle snowflakes falling symmetrically below")
+@sym("1f328", "snow cloud: a blue-lavender cloud with three large deep-blue snowflakes falling below")
 def _(g):
-    cloud(g, 64, 44, 1.25, "storm")
-    snow_ramp = dict(highlight="#D8EEFF", core="#96C4FA", falloff="#7EA0E8", deep="#5478CC", bounce="#9CA8FF")
-    for x, y in ((34, 91), (64, 89), (94, 91), (49, 111), (79, 111)):
+    cloud(g, 64, 42, 1.25, "storm")
+    snow_ramp = dict(highlight="#8CC4FF", core="#4F92F2", falloff="#3A6FD8", deep="#2A4CAC", bounce="#9CA8FF")
+    for x, y in ((28, 94), (64, 106), (100, 94)):
         sh_ = Shape()
         for i in range(3):
             a = math.radians(i * 60 - 90)
-            dx, dy = 7.4 * math.cos(a), 7.4 * math.sin(a)
-            sh_.line(x - dx, y - dy, x + dx, y + dy, 3.0)
-        P(g, sh_, snow_ramp, hem=True, sh=False, bbox=(x - 9, y - 9, x + 9, y + 9))
+            dx, dy = 13 * math.cos(a), 13 * math.sin(a)
+            sh_.line(x - dx, y - dy, x + dx, y + dy, 5.2)
+        P(g, sh_, snow_ramp, sh=False, bbox=(x - 15, y - 15, x + 15, y + 15))
 
 
-@sym("1f329", "thunder cloud: a blue-lavender cloud with a glowing yellow lightning bolt")
+@sym("1f329", "thunder cloud: a blue-lavender cloud with a large glowing yellow lightning bolt")
 def _(g):
-    cloud(g, 64, 46, 1.3, "storm")
-    glow(g, 64, 92, 30, "#FFE03D", 0.4)
-    P(g, bolt_d(64, 92, 0.9), "yellow", bbox=(50, 64, 80, 120), gloss=True)
+    cloud(g, 64, 42, 1.3, "storm")
+    big_bolt(g, [(56, 60), (86, 60), (73, 82), (92, 82), (47, 123), (58, 94), (40, 94)])
 
 
-@sym("26c8", "storm cloud with a yellow lightning bolt and blue raindrops either side")
+@sym("26c8", "storm cloud with a large yellow lightning bolt and a big blue raindrop either side")
 def _(g):
-    cloud(g, 64, 44, 1.3, "storm")
-    glow(g, 64, 92, 28, "#FFE03D", 0.4)
-    drops(g, ((34, 96), (94, 96), (40, 114), (88, 114)), 5.5)
-    P(g, bolt_d(64, 92, 0.85), "yellow", bbox=(50, 66, 80, 118), gloss=True)
+    cloud(g, 64, 42, 1.3, "storm")
+    drops(g, ((26, 103), (102, 103)), 9)
+    big_bolt(g, [(56, 60), (84, 60), (72, 82), (90, 82), (48, 121), (58, 94), (42, 94)])
 
 
 @sym("1f32a", "tornado: one blue-lavender funnel with a dark open mouth, curved wind bands wrapping its sides and a bent tip")
@@ -265,11 +303,12 @@ def _(g):
         I(g, f"M {x0} {y0 + 4} Q {(x0 + x1) / 2} {y0 + 4 + 2 * dip} {x1} {y1 + 4}", "#5C678F", w=w * 0.6, op=0.28, clip=cone)
 
 
-@sym("1f32b", "fog: a pearl cloud above three soft horizontal haze bands")
+@sym("1f32b", "fog: a pearl cloud above three periwinkle haze bands")
 def _(g):
-    cloud(g, 64, 38, 1.1)
-    for y, x0, w in ((80, 20, 88), (96, 32, 72), (112, 14, 80)):
-        P(g, rr(x0, y - 5, w, 10, 5), "storm", hem=True, bbox=(x0, y - 5, x0 + w, y + 5), sh=False)
+    cloud_deep(g, 64, 36, 1.1)
+    haze = dict(highlight="#C3CCF2", core="#9FACE2", falloff="#8391D0", deep="#6674B4", bounce="#9CA8FF")
+    for y, x0, w in ((78, 18, 92), (96, 32, 76), (114, 14, 84)):
+        P(g, rr(x0, y - 6.5, w, 13, 6.5), haze, bbox=(x0, y - 6.5, x0 + w, y + 6.5), sh=False)
 
 
 @sym("1f300", "cyclone: a thick blue spiral winding inward to a small centre")
@@ -284,12 +323,14 @@ def _(g):
 
 @sym("1f308", "rainbow: six concentric bands red, orange, yellow, green, blue and purple rising from two small pearl clouds")
 def _(g):
+    g.xf = T(0, -13)
     cols = ("red", "orange", "yellow", "green", "blue", "purple")
     for i, c in enumerate(cols):
         r_ = 54 - i * 8.2
         L(g, arc(64, 96, r_, 180, 360), 8.4, c, sh=(i == 0), bbox=(10, 40, 118, 98), flat=True)
     cloud(g, 24, 102, 0.55)
     cloud(g, 104, 102, 0.55)
+    g.xf = None
 
 
 # ----------------------------------------------------------------- umbrellas
@@ -322,14 +363,18 @@ def _(g):
     drops(g, ((22, 42), (42, 26), (64, 18), (86, 26), (106, 42)), 5.8)
 
 
-@sym("1f302", "closed umbrella: a narrow purple canopy with ribs and a curved wooden handle, tilted")
+@sym("1f302", "closed umbrella: a furled purple canopy with a strap band, a steel ferrule tip and a wooden crook handle, on the diagonal")
 def _(g):
-    g.xf = R(22, 64, 64)
-    L(g, "M 64 84 V 106 C 64 120 46 120 46 108", 7, "wood")
-    d = "M 64 6 C 54 34 44 58 42 86 Q 53 78 64 86 Q 75 78 86 86 C 84 58 74 34 64 6 Z"
-    P(g, d, "purple", bbox=(42, 6, 86, 86), gloss=True)
-    for dx in (-8, 0, 8):
-        I(g, f"M 64 8 Q {64 + dx} 46 {64 + dx * 1.7} 82", "#401C8C", w=1.8, op=0.35)
+    g.xf = mm(T(4, -2), R(42, 64, 64))
+    L(g, "M 64 88 V 115 C 64 130 42 130 42 115", 9, "wood")
+    L(g, "M 64 -4 V 10", 6, "steel", sh=False)
+    d = "M 64 4 C 74 16 89 46 89 70 C 89 80 86 87 82 94 Q 76 87 70 92 Q 64 86 58 92 Q 52 87 46 94 C 42 87 39 80 39 70 C 39 46 54 16 64 4 Z"
+    P(g, d, "purple", bbox=(39, 4, 89, 94), gloss=True)
+    I(g, "M 64 6 C 56 30 50 56 58 90 M 64 6 C 72 30 78 56 70 90", "#401C8C", w=2.6, op=0.45, clip=d)
+    strap = "M 30 57 Q 64 73 98 57 V 68 Q 64 84 30 68 Z"
+    I(g, "M 30 59 Q 64 75 98 59 V 70 Q 64 86 30 70 Z", "#401C8C", op=0.35, clip=d)
+    P(g, strap, "navy", sh=False, clip=d)
+    P(g, circ(77, 69.5, 4.4), "gold", sh=False)
     g.xf = None
 
 

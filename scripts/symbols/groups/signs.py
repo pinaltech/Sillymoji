@@ -29,13 +29,15 @@ def _(g):
     blue_badge(g, sh)
 
 
-@sym("1f6ae", "blue badge with a white litter bin and a bold arrow dropping into it")
+@sym("1f6ae", "blue badge with a white person dropping a piece of litter into an open bin")
 def _(g):
-    sh = Shape()
-    sh.fill(rpoly([(42, 71), (86, 71), (80, 101), (48, 101)], 5))
-    sh.rrect(37, 61, 54, 7.5, 3.75)
-    sh.line(64, 28, 64, 41, 8.0)
-    sh = sh + head_at(64, 53.5, 90, hl=17.5, hw=15.5, r=7)
+    sh = Shape().disc(46, 34, 9.5)
+    sh.stroke("M 45.5 52 L 41 68", 15)
+    sh.stroke("M 40 70 L 32 98", 9.5).stroke("M 43 70 L 49 82 L 50 98", 9.5)
+    sh.stroke("M 41 52 L 30 70", 7.5)
+    sh.stroke("M 49 50 L 62 57 L 75 50", 7.5)
+    sh.fill(rpoly([(83, 53), (93, 57), (89, 67), (79, 63)], 2))
+    sh.fill(rpoly([(68, 75), (102, 75), (97, 101), (73, 101)], 4))
     blue_badge(g, sh)
 
 
@@ -193,10 +195,14 @@ def _(g):
 
 @sym("1f6b7", "no-pedestrians sign: plum walking person under a red ring and slash")
 def _(g):
-    sh = Shape()
-    sh.disc(66, 32, 7)
-    sh.stroke("M 64 44 L 62 66 M 64 48 L 50 58 M 64 48 L 78 60 M 62 66 L 52 92 M 62 66 L 74 78 L 76 94", 7)
-    prohibit(g, sh)
+    # the leaning torso runs across the slash, so chest and hips both stay visible
+    sh = Shape().disc(71, 31, 8.5)
+    sh.stroke("M 67 49 L 61 69", 15.5)
+    sh.stroke("M 69 48 L 78 60 L 88 66", 7.5)
+    sh.stroke("M 64 48 L 52 56 L 47 68", 7.5)
+    sh.stroke("M 63 70 L 70 82 L 73 98", 10)
+    sh.stroke("M 59 71 L 54 85 L 45 95", 10)
+    prohibit(g, sh, auto_center=False)
 
 
 @sym("1f4f5", "no-mobile-phones sign: plum phone under a red ring and slash")
@@ -299,7 +305,7 @@ def _(g):
 
 @sym("2626", "purple badge with a white Orthodox cross: short top bar, long crossbar and slanted foot bar")
 def _(g):
-    sh = Shape().line(64, 27.5, 64, 100.5, 8.0).line(52, 38.5, 76, 38.5, 6.5).line(43, 56, 85, 56, 8.0).line(52, 86, 76, 77, 7.0)
+    sh = Shape().line(64, 27.5, 64, 100.5, 8.0).line(52, 38.5, 76, 38.5, 6.5).line(43, 56, 85, 56, 8.0).line(52, 77, 76, 86, 7.0)
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
@@ -326,12 +332,13 @@ def _(g):
 
 @sym("1f54e", "blue badge with a white nine-branch menorah: four nested arms either side of a taller central stem and a flame on each tip")
 def _(g):
-    sh = Shape().line(64, 41, 64, 96, 5.5).line(42, 96, 86, 96, 6.5)
-    for rx, ry in ((9.5, 8), (19.0, 15), (28.5, 22), (38.0, 29)):
-        sh.stroke(f"M {f(64 - rx)} 49 V 57 " + arc(64, 57, rx, 180, 0, move=False, ry=ry) + " V 49", 4.0)
-    for dx in (-38.0, -28.5, -19.0, -9.5, 0, 9.5, 19.0, 28.5, 38.0):
-        sh.dot(64 + dx, 39.5 if dx else 32.0, 5.2 if dx else 5.8)
-    tile(g, "blue"); pict(g, "pict", sh, "blue")
+    sh = Shape().line(64, 40, 64, 101, 6.6).line(43, 101.5, 85, 101.5, 7)
+    for k in range(1, 5):
+        rx, ry = 10.1 * k, 8.8 * k
+        sh.stroke(f"M {f(64 - rx)} 53 V 59 " + arc(64, 59, rx, 180, 0, move=False, ry=ry) + " V 53", 5.4)
+    for k in range(-4, 5):
+        sh.fill(drop_d(64 + 10.1 * k, 44.5, 3.7) if k else drop_d(64, 29, 4.6))
+    tile(g, "blue"); pict(g, "pict", sh.tf(T(0, 1.2)), "blue")
 
 
 @sym("1f52f", "purple badge with a white six-pointed star with plain pointed tips and a dot in the middle")
@@ -375,8 +382,26 @@ def aquarius():
     return sh
 
 
-# the font outlines of these three clog when thickened
-ZODIAC_DRAWN = {"♌": leo, "♍": virgo, "♒": aquarius}
+def scorpio():
+    sh = Shape().stroke("M 30 36 C 35 36 37 39 37 44 V 88", 8.8)
+    sh.stroke("M 37 45 C 38 33 53 33 53 45 V 88", 8.8)
+    sh.stroke("M 53 45 C 54 33 69 33 69 45 V 79 C 69 87 74 90 82 90 H 88", 8.8)
+    return center(sh + head_at(100, 90, 0, hl=16, hw=12, r=7), sc=0.9)
+
+
+def sagittarius():
+    sh = Shape().stroke("M 38 90 L 88 40", 11).stroke("M 61 38 H 90 V 67", 11)
+    return center(sh.stroke("M 41 62 L 66 87", 11))
+
+
+def capricorn():
+    sh = Shape().stroke("M 31 37 C 39 35 45 41 45 50 V 77", 8.8)
+    sh.stroke("M 45 52 C 46 41 51 34 59 34 C 67 34 70 41 70 50 V 75 C 70 87 63 94 51 94", 8.8)
+    return center(sh.ring(81, 75, 11, 8.8), sc=0.9)
+
+
+# drawn here because their font outlines clog or nick when thickened
+ZODIAC_DRAWN = {"♌": leo, "♍": virgo, "♒": aquarius, "♏": scorpio, "♐": sagittarius, "♑": capricorn}
 for _stem, _ch in ZODIAC.items():
     def _mk(ch):
         def fn(g):

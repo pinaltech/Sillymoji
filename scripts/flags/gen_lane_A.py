@@ -159,15 +159,6 @@ def palm(cx, cy, s, trunk="brown", leaf="green", n=6):
         out.append((ell(ex, ey, 5.0 * s, 1.7 * s, a + (14 if math.cos(ar) > 0 else -14)), leaf, (leaf, 0.3)))
     return out
 
-def lion(cx, cy, s, key):
-    """Rampant lion silhouette facing left."""
-    out = [(ell(cx, cy, 3.6 * s, 6.2 * s, 18), key, (key, 0.5)),
-           (circ(cx - 2.2 * s, cy - 7.4 * s, 2.7 * s, 24), key, (key, 0.4)),
-           (ell(cx - 5 * s, cy - 2.5 * s, 3.2 * s, 1.3 * s, -35), key, (key, 0.3)),
-           (ell(cx - 3 * s, cy + 6.5 * s, 3.4 * s, 1.3 * s, 20), key, (key, 0.3)),
-           line([(cx + 3 * s, cy + 4 * s), (cx + 7 * s, cy), (cx + 5 * s, cy - 6 * s)], key, 1.5 * s, True)]
-    return out
-
 def sine_band(yc, hw, amp=2.0, wl=24.0, ph=0.0):
     xs = [-10 + 3.0 * i for i in range(0, 48)]
     top = [(x, yc - hw + amp * math.sin(2 * math.pi * x / wl + ph)) for x in xs]
@@ -183,11 +174,11 @@ def tower(x, yb, w, h, key, taper=0.35):
                  (x, yb - h), (x + w * taper / 2, yb - h * 0.85), (x + w / 2, yb - h * 0.4), (x + w / 2, yb)],
                 key, (key, 0.6))
 
-def ring_stars(cx, cy, r, n, R, key, rot0=0, ow=0.4):
+def ring_stars(cx, cy, r, n, R, key, rot0=0, ow=0.4, upright=False):
     out = []
     for i in range(n):
         a = math.radians(rot0 + 360 * i / n)
-        out.append(st(cx + r * math.sin(a), cy - r * math.cos(a), R, key, 360 * i / n + rot0, ow))
+        out.append(st(cx + r * math.sin(a), cy - r * math.cos(a), R, key, 0 if upright else 360 * i / n + rot0, ow))
     return out
 
 # ---------------------------------------------------------------- common flag bodies
@@ -260,27 +251,33 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["red", "ink"])
-    L.append((dens([(cx + 11.5 * math.cos(math.radians(a)), cy + 1 + 11.5 * math.sin(math.radians(a))) for a in range(20, 161, 10)], 2, False), None, ("gold", 3.4), "o"))
-    for a in range(30, 151, 20):
+    gx, gy, R = cx + 0.5, cy - 0.5, 16.0
+    arc = [(gx + R * math.cos(math.radians(a)), gy + R * math.sin(math.radians(a))) for a in range(-88, 143, 5)]
+    L.append((dens(arc, 2, False), None, ("gold", 3.8), "o"))
+    for a in range(-76, 140, 27):
         ar = math.radians(a)
-        L.append(line([(cx + 11.5 * math.cos(ar), cy + 1 + 11.5 * math.sin(ar)), (cx + 15 * math.cos(ar), cy + 1 + 15 * math.sin(ar))], "gold", 2.4))
-    L.append(line([(cx - 13, cy + 10), (cx - 3, cy + 4), (cx + 6, cy - 3), (cx + 14, cy - 11)], "gold", 2.6, True))
-    L.append(st(cx - 2, cy - 4, 7.2, "gold", 0, 0.8))
-    return ("a crimson-red upper band over a plum-ink lower band with a sunny gold half-cogwheel, machete and star emblem", L, "ink")
+        L.append(line([(gx + R * math.cos(ar), gy + R * math.sin(ar)), (gx + (R + 3.8) * math.cos(ar), gy + (R + 3.8) * math.sin(ar))], "gold", 3.4))
+    L.append(st(cx - 3, cy - 8, 7.4, "gold", 0, 0.8))
+    blade = sm([(cx - 17, cy - 5), (cx - 10.5, cy - 2.6), (cx - 1, cy + 3.6), (cx + 8.6, cy + 10.4), (cx + 5.6, cy + 14.6), (cx - 4.6, cy + 10.6), (cx - 12.4, cy + 4)], 5)
+    handle = [(cx + 6, cy + 12), (cx + 17, cy + 20.4)]
+    L.append(poly(blade, "gold", ("ink", 2.2)))
+    L.append(line(handle, "ink", 5.8))
+    L.append(line(handle, "gold", 3.6))
+    L.append(poly(blade, "gold", ("gold", 0.3)))
+    L.append(line([(cx + 10.4, cy + 9.8), (cx + 4.4, cy + 17.6)], "gold", 2.4))
+    return ("a crimson-red upper band over a plum-ink lower band with a sunny gold half-cogwheel, star and broad machete with its handle at the lower fly side", L, "ink")
+
 
 @flag("1f1e6-1f1ee")  # Anguilla
 def _():
     L = ujack_canton()
-    cx, cy = P(0.76, 0.5)
-    disc_pts = circ(cx, cy, 13.5, 48)
-    L.append(poly(disc_pts, "pearl", ("pearl", 0.8)))
-    L += inside(disc_pts, [(halfplane_rect(cx - 15, cy + 5.5, cx + 15, cy + 15), "aqua", None)])
-    L.append(wave_line(cy + 5.5, "aqua", 1.8, 1.0, 9.0, x0=cx - 14, x1=cx + 14))
-    for ang in (90, 210, 330):
-        ar = math.radians(ang)
-        ex, ey = cx + 5.2 * math.cos(ar), cy - 1.5 + 5.2 * math.sin(ar)
-        L.append(line([(ex - 3, ey + 1.4), (ex - 0.5, ey - 1.8), (ex + 3, ey - 0.4)], "saffron", 2.4, True))
-    return ("a cobalt-indigo ensign with a Union Flag canton and a pearl disc badge of three saffron dolphins above aqua sea", L, "navy")
+    cx, cy = P(0.765, 0.5)
+    sh = shield(cx, cy, 33, 41)
+    L.append(poly(sh, "pearl", ("pearl", 1.4)))
+    L += inside(sh, [(halfplane_rect(cx - 17, cy + 12.4, cx + 17, cy + 22), "azure", None)])
+    L += heraldry.dolphin_ring(cx, cy - 3.4, 0.87, "saffron")
+    return ("a cobalt-indigo ensign with a Union Flag canton and a pearl shield holding three orange dolphins circling above a blue base", L, "navy")
+
 
 @flag("1f1e6-1f1f6")  # Antarctica
 def _():
@@ -404,12 +401,27 @@ def _():
 @flag("1f1e7-1f1ff")  # Belize
 def _():
     cx, cy = P(0.5, 0.5)
-    L = [HB(0, 0.11, "red"), HB(0.89, 1, "red"), disc(cx, cy, 17, "pearl", ("pearl", 0.6)),
-         ring(cx, cy, 13.8, "green", 3.0)]
-    sh = shield(cx, cy, 11, 13)
-    L.append(poly(sh, "amber", ("amber", 0.8)))
-    L += inside(sh, [(halfplane_rect(cx - 7, cy - 7, cx + 7, cy - 1), "cobalt", None)])
-    return ("a cobalt field with crimson stripes top and bottom and a pearl-white disc holding a green wreath and a small shield", L, "navy")
+    L = [HB(0, 0.11, "red"), HB(0.89, 1, "red"), disc(cx, cy, 21, "pearl", ("pearl", 0.6))]
+    for sg in (-1, 1):
+        for i in range(10):
+            a = math.radians(14 + 15.6 * i)
+            x, y = cx + sg * 17.4 * math.sin(a), cy + 17.4 * math.cos(a)
+            turn = math.degrees(math.atan2(-math.sin(a), sg * math.cos(a)))
+            L.append((ell(x, y, 3.2, 1.6, turn - sg * 24), "green", ("green", 0.4)))
+    L.append(line([(cx, cy - 3), (cx, cy - 10)], "brown", 2.4))
+    for dx, dy, r in ((-4.6, -9, 3.6), (4.6, -9, 3.6), (0, -11.6, 4.4)):
+        L.append(disc(cx + dx, cy + dy, r, "green", None, 24))
+    sh = shield(cx, cy + 3.4, 18, 20)
+    L.append(poly(sh, "gold", None))
+    L += inside(sh, [(halfplane_rect(cx, cy - 8, cx + 10, cy + 4), "azure", None),
+                     (halfplane_rect(cx - 10, cy + 4, cx + 10, cy + 15), "cobalt", None),
+                     ([(cx - 0.6, cy + 4), (cx - 0.6, cy + 10), (cx + 4.6, cy + 10)], "pearl", None),
+                     ([(cx - 5.4, cy + 10), (cx + 5.4, cy + 10), (cx + 3.4, cy + 12.6), (cx - 3.4, cy + 12.6)], "brown", None)])
+    L.append(line([(cx - 6, cy - 3), (cx - 2, cy + 1.6)], "brown", 1.6))
+    L.append(line([(cx - 2, cy - 3), (cx - 6, cy + 1.6)], "brown", 1.6))
+    L.append(poly(sh, None, ("amber", 1.2)))
+    return ("a cobalt field with crimson stripes top and bottom and a pearl-white disc holding a leaf wreath around a tree and a large shield with tools and a ship", L, "navy")
+
 
 @flag("1f1e7-1f1ef")  # Benin
 def _():
@@ -420,53 +432,27 @@ def _():
 @flag("1f1e7-1f1f2")  # Bermuda
 def _():
     L = ujack_canton()
-    cx, cy = P(0.77, 0.54)
-    sh = shield(cx, cy, 25, 31)
+    cx, cy = P(0.765, 0.53)
+    sh = shield(cx, cy, 29, 36)
     L.append(poly(sh, "pearl", ("pearl", 1.4)))
-    L += inside(sh, [(halfplane_rect(cx - 14, cy + 6, cx + 14, cy + 17), "green", None)])
-    L += heraldry.bermuda_lion(cx, cy + 0.6, 0.95)
-    return ("a crimson-red ensign with a Union Flag canton and a pearl shield holding a seated crimson lion with a small blue shield, above green ground", L, "red")
+    L += inside(sh, [(halfplane_rect(cx - 16, cy + 9, cx + 16, cy + 20), "green", None)])
+    L += heraldry.bermuda_lion(cx, cy + 0.6, 1.02)
+    return ("a crimson-red ensign with a Union Flag canton and a pearl shield holding a seated red lion facing front, gripping a small gold shield with a wrecked ship, above green ground", L, "red")
+
 
 @flag("1f1e7-1f1f9")  # Bhutan
 def _():
     L = [poly([P(-0.2, 1.2), P(1.2, -0.2), P(1.2, 1.2)], "saffron", None, 2.0)]
-    A = P(0.12, 0.90); B = P(0.80, 0.22)
-    dx, dy = B[0] - A[0], B[1] - A[1]; ln = math.hypot(dx, dy); nx, ny = -dy / ln, dx / ln
-    wv = lambda t: (A[0] + dx * t + nx * 8 * math.sin(2 * math.pi * 1.5 * t), A[1] + dy * t + ny * 8 * math.sin(2 * math.pi * 1.5 * t))
-    pts = [wv(i / 14) for i in range(15)]
-    for kk, ww in (("amber", 1.4), ("pearl", 0)):
-        L.append(line(pts[0:6], kk, 3.0 + ww, True)); L.append(line(pts[4:11], kk, 5.6 + ww, True)); L.append(line(pts[9:15], kk, 7.2 + ww, True))
-    # spines along the back, claws and scales
-    for t in (0.22, 0.34, 0.46, 0.58, 0.70):
-        mx, my = wv(t)
-        L.append(poly([(mx - 2.6, my - 4.8), (mx + 2.6, my - 5.6), (mx, my - 10)], "pearl", ("pearl", 0.4)))
-    for t in (0.30, 0.62):
-        mx, my = wv(t)
-        for sg in (-1, 1):
-            L.append(line([(mx + sg * 2, my + sg * 2), (mx + sg * 6, my + sg * 7), (mx + sg * 10, my + sg * 7)], "pearl", 2.0, True))
-            for q in (-1, 0, 1):
-                L.append(line([(mx + sg * 10, my + sg * 7), (mx + sg * (13 + q), my + sg * (8 + q * 2.4))], "pearl", 1.0, True))
-    hx, hy = pts[-1]
-    L.append(poly(sm([(hx - 7, hy - 3), (hx - 3, hy - 8), (hx + 5, hy - 8), (hx + 9, hy - 3), (hx + 8, hy + 3), (hx - 1, hy + 4), (hx - 8, hy + 3)], 4), "pearl", ("pearl", 0.8)))
-    L.append(poly([(hx - 8, hy - 1), (hx - 15, hy - 2), (hx - 14, hy + 2), (hx - 7, hy + 3)], "pearl", ("pearl", 0.6)))
-    L.append(poly([(hx - 2, hy - 8), (hx + 1, hy - 14), (hx + 4, hy - 8)], "pearl", ("pearl", 0.5)))
-    L.append(poly([(hx + 4, hy - 8), (hx + 9, hy - 13), (hx + 8, hy - 6)], "pearl", ("pearl", 0.5)))
-    L.append(line([(hx + 8, hy - 2), (hx + 15, hy - 5), (hx + 17, hy - 1)], "pearl", 1.4, True))
-    L.append(line([(hx - 14, hy + 1), (hx - 22, hy + 4), (hx - 24, hy + 9)], "pearl", 1.2, True))
-    L.append((circ(hx + 1, hy - 3, 1.5, 12), "saffron", None))
-    L.append((circ(hx - 24, hy + 9, 1.7, 12), "pearl", ("pearl", 0.4)))
-    return ("a sunny gold upper-hoist half and a saffron-orange lower-fly half divided on the diagonal with a pearl-white dragon with a horned head, open jaws, whiskers, spines and clawed feet", L, "gold")
+    L += heraldry.thunder_dragon([(14, 86), (26, 88), (39, 75), (51, 65), (66, 72), (79, 64), (81, 53), (91, 48)], 11)
+    return ("a sunny gold upper-hoist half and a saffron-orange lower-fly half divided on the diagonal with a thick pearl-white dragon with open jaws and horns, clutching round jewels in its claws", L, "gold")
+
 
 @flag("1f1e7-1f1f4")  # Bolivia
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["red", "gold", "green"])
-    e = ell(cx, cy, 8.0, 9.4)
-    L.append(poly(e, "amber", ("amber", 1.0)))
-    L += inside(e, [(halfplane_rect(cx - 9, cy - 10, cx + 9, cy + 1), "azure", None),
-                    (halfplane_rect(cx - 9, cy + 1, cx + 9, cy + 10), "green", None),
-                    ([(cx - 5, cy + 1), (cx, cy - 6), (cx + 5, cy + 1)], "amber", None)])
-    return ("crimson-red, sunny gold and emerald horizontal stripes with a small oval coat-of-arms at the center", L, "gold")
+    L = hstripes(["red", "gold", "green"]) + heraldry.bolivian_arms(cx, cy + 0.4, 0.95)
+    return ("crimson-red, sunny gold and emerald horizontal stripes with a coat of arms of a condor over a mountain oval flanked by a pair of red flags", L, "gold")
+
 
 @flag("1f1e7-1f1e6")  # Bosnia & Herzegovina
 def _():
@@ -506,14 +492,12 @@ def _():
 @flag("1f1fb-1f1ec")  # British Virgin Islands
 def _():
     L = ujack_canton()
-    cx, cy = P(0.77, 0.52)
-    sh = shield(cx, cy, 21, 26)
+    cx, cy = P(0.77, 0.53)
+    sh = shield(cx, cy, 29, 37)
     L.append(poly(sh, "green", ("gold", 1.4)))
-    L += inside(sh, [([(cx - 4, cy + 11), (cx - 2.2, cy - 1), (cx + 2.2, cy - 1), (cx + 4, cy + 11)], "pearl", None)])
-    L.append(disc(cx, cy - 5, 2.6, "pearl", ("pearl", 0.3), 16))
-    for dx, dy in [(-7, -6), (7, -6), (-7, 1), (7, 1), (-7, 8), (7, 8)]:
-        L.append(disc(cx + dx, cy + dy, 1.3, "gold", None, 10))
-    return ("a cobalt-indigo ensign with a Union Flag canton and a green shield with a pearl-white figure and gold lamps", L, "navy")
+    L += heraldry.virgin_figure(cx - 0.4, cy - 0.8, 1.03)
+    return ("a cobalt-indigo ensign with a Union Flag canton and a green shield with a robed figure holding a lamp among gold lamps", L, "navy")
+
 
 @flag("1f1e7-1f1f3")  # Brunei
 def _():
@@ -580,8 +564,9 @@ def _():
 def _():
     cx, cy = P(0.375, 0.64)
     L = [HB(0.50, 0.80, "pearl"), HB(0.58, 0.72, "red")]
-    L += ring_stars(cx, cy, 15.5, 10, 3.3, "gold")
-    return ("a cobalt field with a pearl-white and crimson stripe band low on the cloth and a ring of ten sunny gold stars near the hoist", L, "navy")
+    L += ring_stars(cx, cy, 15.5, 10, 3.5, "gold", upright=True)
+    return ("a cobalt field with a pearl-white and crimson stripe band low on the cloth and a ring of ten upright sunny gold stars near the hoist", L, "navy")
+
 
 @flag("1f1e7-1f1f6")  # Caribbean Netherlands
 def _():
@@ -590,16 +575,17 @@ def _():
 @flag("1f1f0-1f1fe")  # Cayman Islands
 def _():
     L = ujack_canton()
-    cx, cy = P(0.77, 0.5)
-    sh = shield(cx, cy, 22, 27)
+    cx, cy = P(0.765, 0.52)
+    sh = shield(cx, cy, 30, 37)
     L.append(poly(sh, "pearl", ("pearl", 1.4)))
-    L += inside(sh, [(halfplane_rect(cx - 12, cy - 14, cx + 12, cy - 3), "red", None)])
-    L += lion(cx, cy - 8.2, 0.62, "gold")
-    L.append(wave_line(cy + 3.5, "cobalt", 1.7, 1.0, 8.0, x0=cx - 10, x1=cx + 10))
-    L.append(wave_line(cy + 8, "cobalt", 1.7, 1.0, 8.0, x0=cx - 10, x1=cx + 10))
-    for dx, dy in [(-4.5, 0.2), (4.5, 0.2), (0, 5.8)]:
-        L.append(st(cx + dx, cy + dy, 1.9, "green", 0, 0.3))
-    return ("a cobalt-indigo ensign with a Union Flag canton and a pearl shield with a gold lion over crimson, green stars and blue waves", L, "navy")
+    L += inside(sh, [(halfplane_rect(cx - 16, cy - 20, cx + 16, cy - 3), "red", None)])
+    L += heraldry.lion_passant(cx, cy - 10.4, 0.72, "gold")
+    L.append(wave_line(cy + 1, "cobalt", 2.0, 1.1, 9.0, x0=cx - 14, x1=cx + 14))
+    L.append(wave_line(cy + 6.4, "cobalt", 2.0, 1.1, 9.0, x0=cx - 14, x1=cx + 14))
+    for dx, dy in [(-7, 1.4), (7, 1.4), (0, 9)]:
+        L.append(st(cx + dx, cy + dy + 2, 3.0, "green", 0, 0.4))
+    return ("a cobalt-indigo ensign with a Union Flag canton and a pearl shield with a gold lion passant on a crimson chief above blue waves and green stars", L, "navy")
+
 
 @flag("1f1e8-1f1eb")  # Central African Republic
 def _():
@@ -649,13 +635,14 @@ def _():
 @flag("1f1e8-1f1fd")  # Christmas Island
 def _():
     cx, cy = P(0.5, 0.5)
-    L = [poly([P(-0.15, -0.15), P(1.15, -0.15), P(-0.15, 1.15)], "cobalt", None, 2.0)]
-    for x, y, R in [(0.20, 0.10, 3.6), (0.20, 0.42, 3.6), (0.09, 0.26, 3.2), (0.31, 0.21, 3.2), (0.26, 0.33, 2.2)]:
+    L = [poly([P(-0.15, -0.15), P(-0.15, 1.15), P(1.15, 1.15)], "cobalt", None, 2.0)]
+    for x, y, R in [(0.18, 0.36, 4.0), (0.07, 0.60, 3.8), (0.29, 0.52, 3.6), (0.22, 0.66, 2.4), (0.18, 0.86, 4.2)]:
         L.append(st(*P(x, y), R, "pearl", 0, 0.4))
     L.append(disc(cx, cy, 12.5, "gold", ("gold", 0.6), 48))
     L.append((sm([(cx - 7, cy + 2), (cx - 4, cy - 4), (cx + 1, cy - 3), (cx + 6, cy - 6), (cx + 5, cy + 1), (cx + 2, cy + 5), (cx - 4, cy + 6)], 4), "green", ("green", 0.5)))
-    L += heraldry.bosun_bird(*P(0.76, 0.74), 0.86)
-    return ("a green lower-fly triangle and cobalt upper-hoist triangle split on the diagonal with a white Southern Cross, a gold island disc and a gold bird", L, "green")
+    L += heraldry.bosun_bird(*P(0.79, 0.33), 0.96)
+    return ("a green upper-fly triangle and cobalt lower-hoist triangle split on the diagonal with a white Southern Cross, a gold island disc and a gold tropicbird with raised wings and a long tail streamer", L, "green")
+
 
 @flag("1f1e8-1f1f5")  # Clipperton Island
 def _():
@@ -779,14 +766,11 @@ def _():
         o = (i - 1) * 4.2
         L.append((rect(0, cy + o - 2.1, 130, cy + o + 2.1), k, None))
         L.append((rect(cx + o - 2.1, 0, cx + o + 2.1, 130), k, None))
-    L.append(disc(cx, cy, 16, "red", ("red", 0.5), 56))
-    L += ring_stars(cx, cy, 12.6, 10, 2.0, "green", 0, 0.3)
-    # parrot
-    L.append((ell(cx + 0.5, cy + 2, 3.6, 5.8, 20), "violet", ("violet", 0.5)))
-    L.append((circ(cx - 2.2, cy - 4.2, 2.7, 16), "violet", ("violet", 0.4)))
-    L.append(poly([(cx - 4.4, cy - 4.8), (cx - 7.2, cy - 3.4), (cx - 4.4, cy - 2.2)], "gold", ("gold", 0.4)))
-    L.append(line([(cx + 2.8, cy + 6.5), (cx + 4.8, cy + 10.5), (cx + 3.4, cy + 11.5)], "violet", 2.0, True))
-    return ("an emerald field with a triple-striped gold, plum-ink and white cross, a crimson disc with a violet parrot and ten green stars", L, "pine")
+    L.append(disc(cx, cy, 18.5, "red", ("red", 0.5), 56))
+    L += ring_stars(cx, cy, 14.6, 10, 3.1, "green", 0, 0.5, upright=True)
+    L += heraldry.parrot(cx + 0.6, cy - 0.6, 0.94)
+    return ("an emerald field with a triple-striped gold, plum-ink and white cross, a crimson disc with a violet and green parrot on a perch and ten upright green stars", L, "pine")
+
 
 @flag("1f1e9-1f1f4")  # Dominican Republic
 def _():
@@ -807,13 +791,9 @@ def _():
 @flag("1f1ea-1f1e8")  # Ecuador
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["gold", "cobalt", "red"], [2, 1, 1])
-    e = ell(cx, cy, 8.4, 10)
-    L.append(poly(e, "amber", ("amber", 1.0)))
-    L += inside(e, [(halfplane_rect(cx - 10, cy - 11, cx + 10, cy - 1), "azure", None),
-                    (halfplane_rect(cx - 10, cy - 1, cx + 10, cy + 11), "green", None),
-                    ([(cx - 6, cy + 1), (cx, cy - 6.5), (cx + 6, cy + 1)], "pearl", None)])
-    return ("a sunny gold upper half with cobalt and crimson-red lower bands and a small oval coat-of-arms at the center", L, "gold")
+    L = hstripes(["gold", "cobalt", "red"], [2, 1, 1]) + heraldry.ecuador_arms(cx, cy + 1.4, 1.02)
+    return ("a sunny gold upper half with cobalt and crimson-red lower bands and a coat of arms of a spread condor over a snow-peaked oval flanked by flags", L, "gold")
+
 
 @flag("1f1ea-1f1ec")  # Egypt
 def _():
@@ -823,23 +803,23 @@ def _():
 @flag("1f1f8-1f1fb")  # El Salvador
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["cobalt", "pearl", "cobalt"])
-    L.append(ring(cx, cy, 10.5, "green", 2.8))
-    L.append(poly([(cx, cy - 6.5), (cx + 6.5, cy + 5), (cx - 6.5, cy + 5)], "azure", ("gold", 1.4)))
-    L.append(disc(cx, cy + 0.5, 1.7, "gold", None, 12))
-    return ("cobalt, pearl-white and cobalt horizontal stripes with a green wreath around a small triangle emblem", L, "pearl")
+    L = hstripes(["cobalt", "pearl", "cobalt"]) + heraldry.salvador_arms(cx, cy - 0.6, 1.02)
+    return ("cobalt, pearl-white and cobalt horizontal stripes with a leafed wreath around a gold-edged triangle holding five green volcanoes and a red liberty cap", L, "pearl")
+
 
 @flag("1f1ec-1f1f6")  # Equatorial Guinea
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["green", "pearl", "red"])
     L.append(hoist_tri(0.28, "cobalt"))
-    sh = shield(cx, cy, 11, 13)
+    sh = shield(cx, cy + 3.2, 16, 16.6)
     L.append(poly(sh, "silver", ("silver", 0.8)))
-    L.append(line([(cx, cy + 6), (cx, cy - 1)], "brown", 1.8))
-    L.append(disc(cx, cy - 3, 3.6, "green", ("green", 0.3), 20))
-    L.append(st(cx, cy - 10.5, 1.8, "gold", 0, 0.2))
-    return ("emerald, pearl-white and crimson-red stripes with a cobalt hoist triangle and a small tree shield on the white band", L, "pearl")
+    L.append(poly([(cx - 2.2, cy + 9), (cx - 1, cy + 6.5), (cx - 0.9, cy), (cx + 0.9, cy), (cx + 1, cy + 6.5), (cx + 2.2, cy + 9)], "brown"))
+    for dx, dy, r in [(-3.6, 0.6, 2.8), (3.6, 0.6, 2.8), (0, -1.2, 3.8)]:
+        L.append(disc(cx + dx, cy + dy, r, "green", None, 24))
+    for dx, dy in [(-10.5, 2.2), (-6.3, 0.7), (-2.1, 0), (2.1, 0), (6.3, 0.7), (10.5, 2.2)]:
+        L.append((sun(cx + dx, cy - 8.8 + dy, 2.2, 6, 0.56, 0), "gold", ("brown", 0.3)))
+    return ("emerald, pearl-white and crimson-red stripes with a cobalt hoist triangle and a tree shield under six gold stars on the white band", L, "pearl")
 
 @flag("1f1ea-1f1f7")  # Eritrea
 def _():
@@ -860,48 +840,46 @@ def _():
 @flag("1f1f8-1f1ff")  # Eswatini
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["cobalt", "gold", "red", "gold", "cobalt"], [3.2, 1, 7, 1, 3.2])
-    L.append(line([(cx - 22, cy + 11), (cx + 22, cy - 11)], "ink", 1.6))
-    L.append(line([(cx - 22, cy - 11), (cx + 22, cy + 11)], "ink", 1.6))
-    L.append(line([(cx - 24, cy), (cx + 24, cy)], "pearl", 1.8))
-    e = ell(cx, cy, 15, 7.4)
-    L.append(poly(e, "ink", ("pearl", 1.0)))
-    L += inside(e, [(halfplane_rect(cx, cy - 9, cx + 16, cy + 9), "pearl", None)])
-    return ("cobalt, gold, a wide crimson-red band, gold and cobalt stripes with a plum-ink and pearl-white Nguni shield and spears", L, "red")
+    L = hstripes(["cobalt", "gold", "red", "gold", "cobalt"], [3.2, 1, 7, 1, 3.2]) + heraldry.swazi_shield(cx - 0.6, cy + 1, 1.04)
+    return ("cobalt, gold, a wide crimson-red band, gold and cobalt stripes with a plum-ink and pearl-white Nguni shield over two white-headed spears and a tasselled staff", L, "red")
+
 
 @flag("1f1ea-1f1f9")  # Ethiopia
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["green", "gold", "red"])
-    L.append(disc(cx, cy, 16.0, "cobalt", ("cobalt", 0.5), 56))
-    for i in range(5):
-        a = math.radians(36 + 72 * i)
-        L.append(line([(cx + 6.2 * math.sin(a), cy - 6.2 * math.cos(a)), (cx + 13.6 * math.sin(a), cy - 13.6 * math.cos(a))], "gold", 1.5))
-    R = 12.2
+    L.append(disc(cx, cy, 17.5, "cobalt", ("cobalt", 0.5), 56))
+    R = 13.6
     p = [(cx + R * math.sin(math.radians(144 * k)), cy - R * math.cos(math.radians(144 * k))) for k in range(5)]
     L.append((dens(p, 1.5), None, ("gold", 2.0)))
-    return ("emerald, sunny gold and crimson-red horizontal stripes with a cobalt disc holding an open gold pentagram and radiating rays", L, "gold")
+    for i in range(5):
+        a = math.radians(36 + 72 * i)
+        L.append(line([(cx + 9.4 * math.sin(a), cy - 9.4 * math.cos(a)), (cx + 15.4 * math.sin(a), cy - 15.4 * math.cos(a))], "gold", 1.4))
+    return ("emerald, sunny gold and crimson-red horizontal stripes with a cobalt disc holding an open gold pentagram with a short ray in each gap", L, "gold")
+
 
 @flag("1f1ea-1f1fa")  # European Union
 def _():
     cx, cy = P(0.5, 0.5)
-    L = ring_stars(cx, cy, 19.5, 12, 4.0, "gold", 0, 0.5)
-    return ("a cobalt-indigo field with a ring of twelve sunny gold stars", L, "navy")
+    L = ring_stars(cx, cy, 19.5, 12, 4.2, "gold", 0, 0.5, upright=True)
+    return ("a cobalt-indigo field with a ring of twelve upright sunny gold stars", L, "navy")
+
 
 @flag("1f1eb-1f1f0")  # Falkland Islands
 def _():
     L = ujack_canton()
-    cx, cy = P(0.77, 0.5)
-    sh = shield(cx, cy, 22, 27)
+    cx, cy = P(0.77, 0.52)
+    sh = shield(cx, cy, 28, 35)
     L.append(poly(sh, "green", ("pearl", 1.4)))
-    L += inside(sh, [(halfplane_rect(cx - 12, cy - 14, cx + 12, cy - 1), "azure", None)])
-    L.append(wave_line(cy - 2.5, "pearl", 1.4, 0.9, 7.0, x0=cx - 10, x1=cx + 10))
-    L.append(poly([(cx - 5, cy - 4.5), (cx + 5, cy - 4.5), (cx + 3, cy - 1.8), (cx - 3, cy - 1.8)], "amber", ("amber", 0.4)))
-    L.append(line([(cx, cy - 4.5), (cx, cy - 10)], "pearl", 1.3))
-    L.append(poly([(cx + 0.8, cy - 10), (cx + 4.5, cy - 5.6), (cx + 0.8, cy - 5.6)], "pearl", ("pearl", 0.3)))
-    L.append((ell(cx, cy + 6.5, 5.6, 3.4), "pearl", ("pearl", 0.5)))
-    L.append((circ(cx - 5, cy + 4.4, 2.0, 14), "pearl", ("pearl", 0.3)))
-    return ("a cobalt-indigo ensign with a Union Flag canton and a shield with a ship above a pearl-white ram on green", L, "navy")
+    L += inside(sh, [(halfplane_rect(cx - 15, cy - 18, cx + 15, cy - 2), "azure", None)])
+    L.append(wave_line(cy - 3.4, "pearl", 1.4, 0.9, 7.0, x0=cx - 13, x1=cx + 13))
+    L.append(poly([(cx - 7, cy - 8.4), (cx + 7, cy - 8.4), (cx + 4.4, cy - 5), (cx - 4.4, cy - 5)], "brown", ("brown", 0.6)))
+    L.append(line([(cx, cy - 8.4), (cx, cy - 15)], "brown", 1.4))
+    L.append(poly([(cx + 1, cy - 15), (cx + 6.4, cy - 9.8), (cx + 1, cy - 9.8)], "pearl", ("pearl", 0.4)))
+    L.append(poly([(cx - 1, cy - 14), (cx - 5.6, cy - 9.8), (cx - 1, cy - 9.8)], "pearl", ("pearl", 0.4)))
+    L += heraldry.ram(cx + 1.4, cy + 5.4, 0.96)
+    return ("a cobalt-indigo ensign with a Union Flag canton and a shield with a sailing ship above a horned white ram on green", L, "navy")
+
 
 @flag("1f1eb-1f1f4")  # Faroe Islands
 def _():
@@ -911,15 +889,24 @@ def _():
 @flag("1f1eb-1f1ef")  # Fiji
 def _():
     L = ujack_canton()
-    cx, cy = P(0.77, 0.5)
-    sh = shield(cx, cy, 22, 27)
+    cx, cy = P(0.77, 0.52)
+    sh = shield(cx, cy, 30, 37)
     L.append(poly(sh, "pearl", ("pearl", 1.4)))
-    L += inside(sh, [(halfplane_rect(cx - 12, cy - 14, cx + 12, cy - 4), "red", None),
-                     (halfplane_rect(cx - 1.8, cy - 4, cx + 1.8, cy + 14), "red", None),
-                     (halfplane_rect(cx - 12, cy + 3.2, cx + 12, cy + 6.8), "red", None)])
-    L += lion(cx, cy - 8.8, 0.6, "gold")
-    L.append(disc(cx + 6, cy + 11 - 3, 1.7, "green", None, 12)); L.append(disc(cx - 6, cy + 0.5, 1.7, "green", None, 12))
-    return ("a sky-blue ensign with a Union Flag canton and a pearl shield with a red cross and a gold lion on a crimson chief", L, "sky")
+    L += inside(sh, [(halfplane_rect(cx - 16, cy - 20, cx + 16, cy - 7), "red", None),
+                     (halfplane_rect(cx - 1.6, cy - 7, cx + 1.6, cy + 20), "red", None),
+                     (halfplane_rect(cx - 16, cy + 2.2, cx + 16, cy + 5.4), "red", None)])
+    L += heraldry.lion_passant(cx + 0.2, cy - 12, 0.56, "gold")
+    for dx in (-10.4, -7.4, -4.4):
+        L.append(line([(cx + dx, cy + 0.4), (cx + dx + 0.6, cy - 5)], "green", 1.7))
+    L.append(line([(cx + 7.4, cy + 0.6), (cx + 8, cy - 3)], "brown", 1.8))
+    for a in (-170, -125, -55, -10):
+        ar = math.radians(a)
+        L.append((ell(cx + 8 + 3 * math.cos(ar), cy - 3.4 + 2.4 * math.sin(ar), 3.2, 1.2, a), "green", ("green", 0.3)))
+    L.append(poly(sm([(cx - 11, cy + 9), (cx - 8, cy + 10), (cx - 6, cy + 7), (cx - 5.4, cy + 10.4), (cx - 2.8, cy + 10.6), (cx - 5.6, cy + 13), (cx - 9, cy + 12.4)], 4), "sky", ("sky", 0.4)))
+    for off in (-2.2, 0.6, 3.4):
+        L.append(line([(cx + 5 + off, cy + 7.6), (cx + 5.6 + off, cy + 10.6), (cx + 8.2 + off * 0.7, cy + 12)], "amber", 2.0, True))
+    return ("a sky-blue ensign with a Union Flag canton and a pearl shield with a red cross, a gold lion on a crimson chief, sugar cane, a palm, a dove and bananas", L, "sky")
+
 
 @flag("1f1eb-1f1ee")  # Finland
 def _():
@@ -1043,9 +1030,8 @@ def _():
     for xfr in (0.22, 0.5, 0.78):
         L.append(st(X0 + W * xfr, Y0 + 3.6, 2.8, "gold", 0, 0.3))
         L.append(st(X0 + W * xfr, Y0 + H - 3.6, 2.8, "gold", 0, 0.3))
-    nx_, ny_ = P(0.115, 0.5)
-    L.append((ell(nx_, ny_, 3.0, 4.4, 20), "gold", ("red", 1.0)))
-    return ("a crimson-red border with six gold stars around gold and emerald triangles and a red disc with a gold star", L, "red")
+    L += heraldry.nutmeg(*P(0.137, 0.5), 1.0)
+    return ("a crimson-red border with six gold stars around gold and emerald triangles and a red disc with a gold star and a split nutmeg pod showing red mace at the hoist", L, "red")
 
 @flag("1f1ec-1f1f5")  # Guadeloupe
 def _():
@@ -1094,12 +1080,10 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = [HB(0, 0.5, "cobalt")]
-    L.append(poly([(cx - 14, cy - 10), (cx + 14, cy - 10), (cx + 14, cy + 10), (cx - 14, cy + 10)], "pearl", ("pearl", 0.8)))
-    L += palm(cx, cy + 1, 1.0, "brown", "pine")
-    L.append(poly([(cx - 12, cy + 6.5), (cx - 7, cy + 6.5), (cx - 7, cy + 2.5), (cx - 12, cy + 2.5)], "cobalt", None))
-    L.append(poly([(cx + 7, cy + 6.5), (cx + 12, cy + 6.5), (cx + 12, cy + 2.5), (cx + 7, cy + 2.5)], "red", None))
-    L.append(poly([(cx - 5, cy + 9.2), (cx + 5, cy + 9.2), (cx + 5, cy + 7.2), (cx - 5, cy + 7.2)], "amber", None))
-    return ("a cobalt upper half over a crimson-red lower half with a pearl-white panel holding a green palm tree", L, "red")
+    L.append(poly([(cx - 26, cy - 19), (cx + 26, cy - 19), (cx + 26, cy + 19), (cx - 26, cy + 19)], "pearl", ("pearl", 1.0)))
+    L += heraldry.haiti_arms(cx, cy + 0.4, 1.04)
+    return ("a cobalt upper half over a crimson-red lower half with a pearl-white panel holding a palm topped by a liberty cap, fans of blue and red flags, two cannons and a green mound", L, "red")
+
 
 @flag("1f1ed-1f1f2")  # Heard Island & McDonald Islands
 def _():
@@ -1171,16 +1155,17 @@ def _():
 
 @flag("1f1ef-1f1ea")  # Jersey
 def _():
-    cx, cy = P(0.5, 0.3)
+    cx, cy = P(0.5, 0.31)
     L = [(dens(band(*P(-0.1, -0.1), *P(1.1, 1.1), 4.4), 2.0), "red", None),
          (dens(band(*P(-0.1, 1.1), *P(1.1, -0.1), 4.4), 2.0), "red", None)]
-    sh = shield(cx, cy, 11, 13)
-    L.append(poly(sh, "red", ("gold", 1.2)))
-    for dy in (-3.6, 0, 3.6):
-        L.append(poly([(cx - 3.8, cy + dy - 0.9), (cx + 3.8, cy + dy - 0.9), (cx + 3.8, cy + dy + 0.9), (cx - 3.8, cy + dy + 0.9)], "gold", None))
-    gy = cy - 10.5
-    L.append(poly([(cx - 4.5, gy + 3), (cx - 4.5, gy - 1.5), (cx - 2.2, gy + 0.3), (cx, gy - 2.5), (cx + 2.2, gy + 0.3), (cx + 4.5, gy - 1.5), (cx + 4.5, gy + 3)], "gold", ("gold", 0.6)))
-    return ("a pearl-white field with a crimson saltire and a small gold-edged shield with a gold crown at the top", L, "pearl")
+    sy = cy - 5.8   # the shield tip has to clear the saltire crossing
+    L.append(poly(shield(cx, sy, 15.2, 18.6), "red", ("gold", 1.1)))
+    for dy, k in ((-5.2, 1.08), (0.2, 1.08), (5.4, 0.85)):
+        L += heraldry.lion_small(cx, sy + dy, k, "gold")
+    gy = sy - 11.2
+    L.append(poly([(cx - 4.3, gy + 1.9), (cx - 4.6, gy - 1.9), (cx - 2.2, gy - 0.3), (cx, gy - 2.9), (cx + 2.2, gy - 0.3), (cx + 4.6, gy - 1.9), (cx + 4.3, gy + 1.9)], "gold", ("amber", 0.6)))
+    return ("a pearl-white field with a crimson saltire and a red shield with three gold lions passant under a gold crown at the top", L, "pearl")
+
 
 @flag("1f1ef-1f1f4")  # Jordan
 def _():
@@ -1195,8 +1180,8 @@ def _():
     cx, cy = P(0.52, 0.4)
     L = [(sun(cx, cy, 15.5, 16, 0.74, 0), "gold", ("gold", 0.6)), disc(cx, cy, 8.4, "saffron", ("saffron", 0.4), 32)]
     L += heraldry.steppe_eagle(cx, cy + 20, 0.98)
-    x = X0 + 7.5
-    for yf in (0.1, 0.3, 0.5, 0.7, 0.9):
+    x = X0 + 9
+    for yf in (0.17, 0.335, 0.5, 0.665, 0.83):
         y = Y0 + H * yf
         L.append(poly([(x, y - 5.4), (x + 3.6, y), (x, y + 5.4), (x - 3.6, y)], "gold", ("gold", 0.8)))
     return ("a sky-blue field with a sunny gold sun and soaring eagle and a gold ornament strip at the hoist", L, "sky")
@@ -1205,13 +1190,20 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["ink", "pearl", "red", "pearl", "green"], [6, 1, 6, 1, 6])
-    L.append(line([(cx - 14, cy + 15), (cx + 14, cy - 15)], "ink", 1.6)); L.append(line([(cx - 14, cy - 15), (cx + 14, cy + 15)], "ink", 1.6))
-    L.append((ell(cx, cy, 8.4, 14), "ink", ("ink", 0.5)))
-    L.append((ell(cx, cy, 6.6, 12), "pearl", None))
-    L.append((ell(cx, cy, 5.0, 10), "red", None))
-    L.append((ell(cx, cy, 2.2, 8.4), "ink", None))
-    L.append(line([(cx - 9, cy), (cx + 9, cy)], "pearl", 1.2))
-    return ("plum-ink, crimson-red and emerald stripes edged in pearl white with a crimson and ink Maasai shield and crossed spears", L, "red")
+    for sg in (-1, 1):
+        L.append(line([(cx - sg * 15, cy + 22), (cx + sg * 14, cy - 17)], "pearl", 2.6))
+        dx, dy = sg * 0.597, -0.802
+        bx, by = cx + sg * 14, cy - 17
+        leaf = [(bx + dx * a - dy * b, by + dy * a + dx * b) for a, b in ((-1, 0), (3, 3.6), (10, 0), (3, -3.6))]
+        L.append(poly(sm(leaf, 5), "pearl", ("pearl", 0.4)))
+    L.append((ell(cx, cy, 9.6, 17), "ink", ("ink", 0.5)))
+    L.append((ell(cx, cy, 7.8, 15), "pearl", None))
+    L.append((ell(cx, cy, 6.2, 13), "red", None))
+    L.append((ell(cx, cy, 2.4, 9.6), "ink", None))
+    for dy in (-11.2, 11.2):
+        L.append((ell(cx, cy + dy, 2.0, 1.4), "pearl", None))
+    return ("plum-ink, crimson-red and emerald stripes edged in pearl white with a crimson and ink Maasai shield over two crossed white spears", L, "red")
+
 
 @flag("1f1f0-1f1ee")  # Kiribati
 def _():
@@ -1231,8 +1223,8 @@ def _():
     L = [heraldry.geo(cx, cy + 3, heraldry.KOSOVO, 25, "gold", 0.8)]
     for a in (-50, -30, -10, 10, 30, 50):
         ar = math.radians(a)
-        L.append(st(cx + 29 * math.sin(ar), cy - 29 * math.cos(ar) + 2, 3.6, "pearl", a, 0.4))
-    return ("a cobalt-indigo field with a sunny gold map of Kosovo under an arc of six white stars", L, "navy")
+        L.append(st(cx + 29 * math.sin(ar), cy - 29 * math.cos(ar) + 2, 3.8, "pearl", 0, 0.4))
+    return ("a cobalt-indigo field with a sunny gold map of Kosovo under an arc of six upright white stars", L, "navy")
 
 @flag("1f1f0-1f1fc")  # Kuwait
 def _():
@@ -1243,11 +1235,16 @@ def _():
 @flag("1f1f0-1f1ec")  # Kyrgyzstan
 def _():
     cx, cy = P(0.5, 0.5)
-    L = [(sun(cx, cy, 21, 20, 0.84, 0), "gold", ("gold", 0.5)), disc(cx, cy, 13.5, "gold", None, 40), disc(cx, cy, 10, "red", ("red", 0.3), 40)]
-    for a in (0, 60, 120):
-        ar = math.radians(a)
-        L.append(line([(cx - 10 * math.cos(ar), cy - 10 * math.sin(ar)), (cx + 10 * math.cos(ar), cy + 10 * math.sin(ar))], "gold", 1.4))
-    return ("a crimson-red field with a sunny gold sun whose center holds a crimson tunduk roof ring", L, "red")
+    L = [(sun(cx, cy, 24, 20, 0.83, 0), "gold", ("gold", 0.5)), disc(cx, cy, 16, "gold", None, 48), disc(cx, cy, 13, "red", ("red", 0.3), 48),
+         ring(cx, cy, 9.6, "gold", 2.4)]
+    for turn in (45, -45):
+        ca, sa = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        for off, bow in ((-3.8, -2.6), (0, 0), (3.8, 2.6)):
+            end = math.sqrt(9.6 ** 2 - off ** 2)
+            pts = [(-end, off), (0, off + bow), (end, off)]
+            L.append(line([(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in pts], "gold", 1.5, True))
+    return ("a crimson-red field with a sunny gold sun whose center holds a tunduk roof ring of two crossing sets of three curved bars", L, "red")
+
 
 @flag("1f1f1-1f1e6")  # Laos
 def _():
@@ -1262,22 +1259,23 @@ def _():
 @flag("1f1f1-1f1e7")  # Lebanon
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["red", "pearl", "red"], [1, 2, 1])
-    g = "green"
-    L.append(poly([(cx - 1.6, cy + 12), (cx + 1.6, cy + 12), (cx + 1.6, cy + 7), (cx - 1.6, cy + 7)], "brown", ("brown", 0.5)))
-    L.append(poly([(cx, cy - 13), (cx + 6, cy - 5), (cx - 6, cy - 5)], g, (g, 1.2)))
-    L.append(poly([(cx, cy - 8), (cx + 9, cy + 1), (cx - 9, cy + 1)], g, (g, 1.2)))
-    L.append(poly([(cx, cy - 3), (cx + 12, cy + 8), (cx - 12, cy + 8)], g, (g, 1.2)))
-    return ("crimson-red, wide pearl-white and crimson-red stripes with a green cedar tree at the center", L, "pearl")
+    L = hstripes(["red", "pearl", "red"], [1, 2, 1]) + heraldry.cedar(cx, cy, 1.0)
+    return ("crimson-red, wide pearl-white and crimson-red stripes with a broad flat-layered green cedar tree reaching both red stripes", L, "pearl")
+
 
 @flag("1f1f1-1f1f8")  # Lesotho
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["cobalt", "pearl", "green"], [3, 4, 3])
     k = "ink"
-    L.append(poly([(cx - 13, cy + 10), (cx - 4.4, cy - 7), (cx - 1.8, cy - 11), (cx - 1.8, cy - 14.5), (cx + 1.8, cy - 14.5), (cx + 1.8, cy - 11),
-                   (cx + 4.4, cy - 7), (cx + 13, cy + 10)], k, (k, 1.6)))
-    return ("cobalt, pearl-white and emerald horizontal stripes with a plum-ink Basotho hat on the white band", L, "pearl")
+    top = circ(cx, cy - 11.8, 3.0, 24)
+    L.append((top + [top[0]], None, (k, 2.2), "o"))
+    L.append(line([(cx, cy - 9), (cx, cy - 6)], k, 3.6))
+    L.append(poly([(cx - 2.6, cy - 8), (cx + 2.6, cy - 8), (cx + 13.4, cy + 6), (cx - 13.4, cy + 6)], k, (k, 1.6)))
+    L.append(poly(sm([(cx - 15.4, cy + 4.6), (cx, cy + 6.6), (cx + 15.4, cy + 4.6), (cx + 13.6, cy + 10.4), (cx, cy + 12.6), (cx - 13.6, cy + 10.4)], 5), k, (k, 0.8)))
+    L.append(line([(cx - 12.6, cy + 6.4), (cx, cy + 8), (cx + 12.6, cy + 6.4)], "pearl", 1.2, True))
+    return ("cobalt, pearl-white and emerald horizontal stripes with a plum-ink Basotho hat with a looped knot and a curved brim on the white band", L, "pearl")
+
 
 @flag("1f1f1-1f1f7")  # Liberia
 def _():

@@ -76,7 +76,6 @@
   </defs>
 
   <g id="layer-ghost">
-    <g transform="translate(1.2 1.8)" fill="#7E88B5" fill-opacity="0.28" filter="url(#s1f47b-blur-shadow)"><path d="M 22 60 C 22 28 40 8 64 8 C 88 8 106 28 106 60 L 106 104 L 22 104 Z" /><circle cx="36" cy="104" r="14.6" /><circle cx="64" cy="104" r="14.6" /><circle cx="92" cy="104" r="14.6" /><ellipse cx="20" cy="66" rx="7.5" ry="13" transform="rotate(-28 20 66)" /><ellipse cx="108" cy="66" rx="7.5" ry="13" transform="rotate(28 108 66)" /></g>
     <g fill="url(#s1f47b-ghost-base)"><path d="M 22 60 C 22 28 40 8 64 8 C 88 8 106 28 106 60 L 106 104 L 22 104 Z" /><circle cx="36" cy="104" r="14.6" /><circle cx="64" cy="104" r="14.6" /><circle cx="92" cy="104" r="14.6" /><ellipse cx="20" cy="66" rx="7.5" ry="13" transform="rotate(-28 20 66)" /><ellipse cx="108" cy="66" rx="7.5" ry="13" transform="rotate(28 108 66)" /></g>
     <g mask="url(#s1f47b-clip-ghost)">
       <ellipse cx="64" cy="119.99" rx="51.79" ry="21.8" fill="url(#s1f47b-ghost-bounce)" />

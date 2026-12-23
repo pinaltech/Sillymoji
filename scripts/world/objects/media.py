@@ -49,14 +49,13 @@ def _(g):
 
 @sym("1f4ef", "postal horn: a gold coiled horn with a mouthpiece at the upper left, a round coil and a flared bell at the right, with a red cord and tassel")
 def _(g):
+    L(g, "M 56 44 H 48 C 36 44 36 22 22 22 H 16", 8, "gold", sh=False)
     L(g, circle_d(52, 70, 26), 10, "gold", bbox=(16, 34, 88, 106), sh=True)
-    L(g, "M 52 44 L 26 22 H 16", 8, "gold", sh=False)
     P(g, rr(8, 16, 12, 12, 4), "gold", sh=False)
     P(g, rpoly([(70, 56), (114, 24), (114, 100), (74, 84)], 5), "gold", bbox=(70, 24, 114, 100), gloss=True)
     P(g, ell(114, 62, 6, 38), "gold", sh=False)
     L(g, "M 46 96 C 40 108 70 116 80 106", 3.4, "red", sh=False, flat=True)
     P(g, rr(78, 100, 8, 14, 3), "red", sh=False, flat=True)
-
 
 @sym("1f514", "bell: a glossy gold bell with a flared lip, a round clapper below and a small ring on top")
 def _(g):
@@ -82,7 +81,8 @@ def _(g):
     P(g, rr(10, 20, 108, 88, 10), "pearl", hem=True, bbox=(10, 20, 118, 108))
     for y in (44, 54, 64, 74, 84):
         I(g, f"M 20 {y} H 108", "#3B1A2E", w=1.8, op=0.85)
-    I(g, "M 30 90 C 24 84 34 76 36 66 C 38 56 28 40 36 36 C 44 34 44 52 34 62 C 24 72 28 82 40 80", "#3B1A2E", w=3.4)
+    I(g, "M 36 74 C 37 70 43 70 43.5 75 C 44 80 40 83 35 82.5 C 29 82 25 77 26 70 C 27 61 38 57 42 48 C 45 42 46 36 45 31 C 44 25 40 24 37 28 C 34 33 34 40 35.5 47 L 42.5 91 C 44 99 37 103 32 99", "#3B1A2E", w=3.4)
+    I(g, Shape().disc(33.5, 97, 3.6), "#3B1A2E")
     for x, y in ((62, 74), (90, 64)):
         P(g, Shape().fill(ell(x, y, 8, 6)).tf(R(-20, x, y)), "plum", sh=False, flat=True)
     I(g, "M 69 71 V 40 M 97 61 V 30 M 69 40 L 97 30", "#3B1A2E", w=3)
@@ -97,6 +97,7 @@ def _(g):
 
 @sym("1f3b6", "musical notes: two purple eighth notes joined by a thick beam with round tilted heads and straight stems")
 def _(g):
+    g.place = T(8.5, 2.5)
     P(g, rr(36, 28, 8, 66, 3), "purple", sh=True)
     P(g, rr(92, 20, 8, 66, 3), "purple", sh=False)
     P(g, poly_d([(36, 22), (100, 12), (100, 32), (36, 42)]), "purple", sh=True)
@@ -183,23 +184,29 @@ def _(g):
 # ----------------------------------------------------------------- instruments
 @sym("1f3b7", "saxophone: a curved gold saxophone with a plum mouthpiece at the upper left, steel keys down the body and a flared bell turning up at the right")
 def _(g):
-    L(g, "M 44 24 C 54 44 58 72 60 92 C 62 106 80 108 90 96 C 98 86 100 72 102 58", 17, "gold", bbox=(30, 10, 112, 110), sh=True)
-    L(g, "M 44 24 L 28 10", 8, "gold", sh=False)
-    P(g, Shape().fill(ell(102, 52, 16, 8)).tf(R(-8, 102, 52)), "gold", sh=True)
-    for y in (40, 54, 68, 82):
-        P(g, circ(54 + (y - 40) * 0.2, y, 4.2), "steel", sh=False)
-    HL(g, "M 48 34 C 54 52 56 70 58 86", 3.6, 0.55)
-
+    bore = tube_outline_d([((30, 22), (44, 8), (56, 14), (54, 34)), ((54, 34), (52, 54), (48, 70), (49, 88)),
+                    ((49, 88), (50, 118), (88, 120), (91, 92)), ((91, 92), (93, 78), (93, 66), (96, 52))],
+                   [(0, 7), (0.22, 11), (0.55, 21), (0.8, 27), (0.93, 31), (1, 44)])
+    L(g, "M 18 34 L 31 21", 9, "plum", sh=True, flat=True)
+    P(g, bore, "gold", sh=True, gloss=True, bbox=(24, 10, 118, 116))
+    bell = R(14, 96, 52)
+    P(g, Shape().fill(ell(96, 52, 23, 10)).tf(bell), "gold", sh=True, bbox=(73, 40, 119, 66))
+    P(g, Shape().fill(ell(96, 51.5, 17.5, 6)).tf(bell), "plum", sh=False, flat=True)
+    I(g, "M 62 44 C 60 62 58 74 59 88", "#A64E29", w=2.6, op=0.8)
+    for x, y in ((54, 46), (52.5, 61), (50.5, 76), (50, 90)):
+        P(g, circ(x, y, 5), "steel", hem=True, sh=True)
+    HL(g, "M 62 100 C 68 108 78 108 83 101", 3, 0.7)
 
 @sym("1f3ba", "trumpet: a gold trumpet lying sideways with a mouthpiece at the left, a looped tube, three steel-capped valves and a wide flared bell at the right")
 def _(g):
     L(g, "M 16 46 H 92", 8, "gold", sh=True)
-    L(g, "M 34 46 V 78 Q 34 86 42 86 H 78 Q 86 86 86 78 V 56", 8, "gold", sh=False)
+    L(g, "M 34 46 V 78 Q 34 86 42 86 H 78 Q 86 86 86 78 V 46", 8, "gold", sh=False)
     P(g, rpoly([(88, 40), (122, 14), (122, 94), (88, 62)], 6), "gold", bbox=(88, 14, 122, 94), gloss=True)
     P(g, rr(6, 40, 12, 12, 4), "steel", hem=True, sh=False)
     for x in (48, 60, 72):
         P(g, rr(x - 4, 28, 8, 30, 4), "storm", hem=True, sh=True)
         P(g, circ(x, 26, 5), "steel", hem=True, sh=False)
+    g.place = T(0, 9.5)
 
 
 @sym("1fa8a", "trombone: a gold trombone lying sideways with a tuning crook at the left, a wide flared bell at the upper right, a long lower slide with braces and a silver mouthpiece plugged directly into the leadpipe")
@@ -219,8 +226,12 @@ def _(g):
 def _(g):
     P(g, rr(10, 22, 28, 84, 8), "red", sh=True, gloss=True)
     P(g, rr(90, 22, 28, 84, 8), "red", sh=True, gloss=True)
-    for i in range(8):
-        P(g, rr(38 + i * 6.5, 28, 5, 72, 1.5), "pearl" if i % 2 == 0 else "plum", sh=(i == 0), flat=(i % 2 == 1))
+    top = [(34 + i * 7.5, 32 if i % 2 else 26) for i in range(9)]
+    bellows = poly_d(top + [(x, 128 - y) for x, y in reversed(top)])
+    P(g, bellows, "plum", sh=True)
+    for i in (0, 2, 4, 6):
+        a, b = top[i], top[i + 1]
+        P(g, poly_d([(a[0], a[1]), (b[0], b[1]), (b[0], 128 - b[1]), (a[0], 128 - a[1])]), "pearl", sh=False)
     for y in range(34, 98, 12):
         P(g, circ(104, y, 4.2), "pearl", sh=False)
         P(g, circ(24, y, 4.2), "gold", sh=False)
@@ -262,7 +273,7 @@ def _(g):
 def _(g):
     P(g, rr(6, 24, 116, 80, 10), "slate", gloss=True)
     for i in range(7):
-        P(g, rr(12 + i * 15.2, 32, 13.4, 66, 4), "pearl", sh=False, hem=(i == 0))
+        P(g, rr(12 + i * 15.2, 32, 13.4, 66, 4), "pearl", sh=False)
     for i in (0, 1, 3, 4, 5):
         P(g, rr(12 + (i + 1) * 15.2 - 5.5, 32, 11, 38, 3), "plum", sh=True)
 
@@ -349,19 +360,22 @@ def _(g):
 
 @sym("1fa89", "harp: a gold curved pillar, a tilted wooden soundboard and a sweeping gold neck holding a full fan of warm champagne-gold strings")
 def _(g):
-    # Warm champagne-gold strings drawn cleanly from inside the gold neck all the way to the soundboard
-    for i in range(8):
-        t = i / 7
-        x0 = 48 + t * 38
-        y0 = 26 - 6 * t
-        x1 = 40 + t * 44
-        y1 = 104 + t * 7
-        I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#E3B65B", w=2.2, op=0.95)
-    P(g, "M 98 14 C 112 40 108 80 96 114 H 82 C 92 82 90 50 78 24 Z", "gold", sh=True, bbox=(78, 14, 112, 114))
-    P(g, "M 30 100 L 82 108 L 96 114 H 24 Z", "gold", sh=True)
-    P(g, "M 24 114 L 30 100 L 40 26 L 52 24 L 44 114 Z", "wood", sh=True, bbox=(24, 24, 52, 114), gloss=True)
-    P(g, "M 38 26 C 56 12 82 12 98 14 L 94 26 C 78 22 56 22 40 32 Z", "gold", sh=True)
+    neck_top = [((20, 24), (38, 6), (48, 46), (68, 36)), ((68, 36), (82, 29), (86, 14), (102, 14))]
 
+    def bez(seg, t):
+        return tuple((1 - t) ** 3 * seg[0][i] + 3 * (1 - t) ** 2 * t * seg[1][i] + 3 * (1 - t) * t * t * seg[2][i] + t ** 3 * seg[3][i] for i in (0, 1))
+
+    curve = [bez(s, k / 60) for s in neck_top for k in range(61)]
+    for x in (35, 45, 55, 65, 75, 85):
+        y0 = min(curve, key=lambda p: abs(p[0] - x))[1]
+        y1 = 34 + (x - 30) * 1.2
+        I(g, f"M {x} {f(y0 + 3)} L {x} {f(y1 + 3)}", "#E3A52E", w=2.6)
+    P(g, "M 17 26 Q 22 16 31 28 L 100 104 Q 102 112 92 114 L 80 112 Z", "wood", sh=True, bbox=(17, 20, 102, 114), gloss=True)
+    P(g, rr(94, 14, 14, 100, 6), "gold", sh=True, gloss=True)
+    P(g, tube_outline_d(neck_top, [(0, 9), (0.3, 12), (0.6, 11), (1, 13)]), "gold", sh=True, bbox=(16, 8, 108, 48), gloss=True)
+    P(g, circ(101, 14, 9), "gold", sh=True)
+    P(g, circ(21, 24, 6.5), "gold", sh=False)
+    P(g, rr(72, 108, 42, 13, 5), "gold", sh=True)
 
 # ----------------------------------------------------------------- phones
 def smartphone(g, x, y, w, h):
@@ -404,8 +418,10 @@ def _(g):
     P(g, a, "green", sh=False, bbox=(8, 36, 76, 92), gloss=True)
 
 
-@sym("260e", "telephone: a red desk telephone with a curved handset seated smoothly on twin cradle prongs, a round pearl rotary dial with holes and a wide base")
-def _(g):
+STEPPED_HANDSET = ("M 10 42 C 10 22 30 26 38 30 H 90 C 98 26 118 22 118 42 V 52 C 118 56 108 56 108 50 V 44 H 90 V 54 H 38 V 44 H 20 V 50 C 20 56 10 56 10 52 Z", (10, 22, 118, 56))
+
+
+def desk_phone(g, handset, bbox):
     P(g, rr(40, 40, 9, 20, 3), "red", sh=False)
     P(g, rr(79, 40, 9, 20, 3), "red", sh=False)
     P(g, rr(8, 76, 112, 40, 14), "red", gloss=True)
@@ -415,7 +431,12 @@ def _(g):
         a = math.radians(i * 40 - 20)
         I(g, Shape().disc(64 + 11 * math.cos(a), 90 + 11 * math.sin(a), 2.6), "#C9164B")
     I(g, Shape().disc(64, 90, 3), "#C9164B")
-    P(g, "M 10 42 C 10 22 30 26 38 30 H 90 C 98 26 118 22 118 42 V 52 C 118 56 108 56 108 50 V 44 H 90 V 54 H 38 V 44 H 20 V 50 C 20 56 10 56 10 52 Z", "red", bbox=(10, 22, 118, 56), gloss=True)
+    P(g, handset, "red", bbox=bbox, gloss=True)
+
+
+@sym("260e", "telephone: a red desk telephone with a curved handset seated smoothly on twin cradle prongs, a round pearl rotary dial with holes and a wide base")
+def _(g):
+    desk_phone(g, "M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 C 88 45 84 43 78 43 H 50 C 44 43 40 45 37 50 C 35 54 32 58 24 59 C 16 60 8 58 8 47 Z", (8, 23, 120, 60))
 
 
 @sym("1f4de", "telephone receiver: a classic red handset lying diagonally, one smooth curved piece with a round earpiece at the top and mouthpiece at the bottom right, both facing inward with speaker holes, and two ringing arcs")
@@ -444,20 +465,23 @@ def _(g):
         P(g, circ(x + 6, 86, 6), "pearl", sh=False)
 
 
-@sym("1f4e0", "fax machine: a pearl body with a slate top and keypad, a blank page feeding out of the top slot, a printout tray and a side handset")
+@sym("1f4e0", "fax machine: a fax with a corded handset resting along its left side, a printed page feeding out of the top, a keypad, a small screen and a red button")
 def _(g):
-    P(g, rr(40, 6, 48, 34, 3), "pearl", hem=True, sh=True)
-    I(g, "M 48 16 H 80 M 48 24 H 74 M 48 32 H 78", "#A7B2DB", w=2)
-    P(g, rr(10, 34, 108, 74, 12), "pearl", hem=True, gloss=True)
-    P(g, rr(10, 34, 108, 22, 10), "slate", sh=False)
-    P(g, rr(22, 64, 44, 30, 5), "slate", sh=False, flat=True)
+    I(g, "M 22 102 C 20 116 28 122 34 116 C 38 110 32 108 34 114 C 37 122 46 120 46 112 C 46 106 40 108 43 114 C 47 120 54 116 54 108", "#5C678F", w=3.2)
+    P(g, rr(56, 8, 46, 56, 3), "pearl", hem=True, sh=True)
+    for y, x1 in ((19, 93), (28, 88), (37, 93), (46, 80)):
+        I(g, f"M 65 {y} H {x1}", "#92A0C4", w=3)
+    body = rr(34, 50, 86, 62, 10)
+    P(g, body, "storm", hem=True, gloss=True, sh=True)
+    P(g, rr(48, 48, 62, 12, 5), "slate", sh=True)
     for r_ in range(3):
         for c in range(3):
-            I(g, Shape().disc(30 + c * 12, 72 + r_ * 8, 2.6), "#9CA8FF")
-    P(g, rr(76, 64, 32, 14, 4), "lime", sh=False)
-    P(g, rr(28, 100, 72, 18, 3), "pearl", hem=True, sh=True)
-    I(g, "M 36 108 H 90", "#A7B2DB", w=2)
-
+            P(g, circ(54 + c * 13, 74 + r_ * 12, 4.4), "slate", sh=False, flat=True)
+    P(g, rr(94, 68, 20, 14, 3), "lime", sh=False)
+    P(g, circ(104, 98, 6.5), "red", sh=False)
+    hand = Shape().fill(rr(14, 36, 14, 56, 7)).fill(rr(8, 20, 30, 26, 10)).fill(rr(8, 80, 30, 26, 10))
+    P(g, hand, "slate", sh=True, bbox=(8, 20, 38, 106))
+    dark_rim(g, hand, op=0.5)
 
 # ----------------------------------------------------------------- computers
 @sym("1f50b", "battery: a green cell with a pearl terminal cap on top, a glowing yellow lightning bolt and a shiny left highlight")
@@ -511,13 +535,13 @@ def _(g):
     ex = lambda x, y: 64 + (x - 64) * (45 + (y - 79) / 29 * 15) / 45
     q = lambda x0, x1, y0, y1, r: rpoly([(ex(x0, y0), y0), (ex(x1, y0), y0), (ex(x1, y1), y1), (ex(x0, y1), y1)], r)
     I(g, q(26, 102, 81.6, 96.6, 1.5), "#26111F", op=0.9)
-    keys = Shape()
+    keys = []
     for r_, (y0, y1) in enumerate(((82.6, 85.3), (86.2, 89), (89.9, 92.8))):
         for k in range(12):
-            keys.fill(q(27 + k * 6.17, 27 + k * 6.17 + 5, y0, y1, 0.6))
+            keys.append(q(27 + k * 6.17, 27 + k * 6.17 + 5, y0, y1, 0.6))
     for a, b in ((27, 32), (33.2, 38.2), (39.4, 44.4), (45.6, 81.4), (82.6, 87.6), (88.8, 93.8), (95, 100)):
-        keys.fill(q(a, b, 93.6, 95.9, 0.6))
-    I(g, keys, "#76688F")
+        keys.append(q(a, b, 93.6, 95.9, 0.6))
+    I(g, " ".join(keys), "#76688F")
     P(g, q(49, 79, 98.4, 106, 1.4), "storm", sh=False, bbox=(40, 98, 88, 106), flat=True)
     I(g, Shape().stroke(q(49, 79, 98.4, 106, 1.4), 0.9), "#7E8DC2", op=0.8)
     P(g, "M 4 107 L 124 107 L 124 111 C 124 114 121 116 117 116 L 11 116 C 7 116 4 114 4 111 Z", "steel", bbox=(4, 100, 124, 116), gloss=False, crown=0.2)
@@ -530,7 +554,7 @@ def _(g):
     P(g, rr(56, 86, 16, 26, 3), "steel", sh=True)
     P(g, rr(8, 12, 112, 78, 10), "slate", gloss=True)
     P(g, rr(15, 19, 98, 60, 5), "glass", sh=False, crown=0.5)
-    soft(g, circ(88, 68, 22), "#FF8C6B", 0.4, 4, clip=rr(15, 19, 98, 60, 5))
+    soft(g, ell(64, 82, 46, 8), "#8A6BFF", 0.45, 4, clip=rr(15, 19, 98, 60, 5))
     P(g, circ(64, 84, 2.6), "pearl", sh=False)
     HL(g, "M 22 26 H 52", 3.2, 0.7)
 
@@ -613,7 +637,7 @@ def disc_shape(cx=64, cy=64, R_=54, r_=10):
 @sym("1f4bf", "optical disc: a silver CD with a clear centre hole, a hub ring and shimmering pink, teal and violet rainbow bands across its face")
 def _(g):
     P(g, disc_shape(), "steel", bbox=(10, 10, 118, 118), gloss=True)
-    sector = lambda a0, a1, c, op: I(g, Shape().fill(f"M 64 64 L {f(arc_pt(64,64,52,a0)[0])} {f(arc_pt(64,64,52,a0)[1])} " + arc(64, 64, 52, a0, a1, move=False) + " Z"), c, op=op, clip=circle_d(64, 64, 53))
+    sector = lambda a0, a1, c, op: I(g, Shape().fill(arc(64, 64, 52, a0, a1) + " L {} {} ".format(*map(f, arc_pt(64, 64, 10, a1))) + " ".join(f"L {f(x)} {f(y)}" for x, y in (arc_pt(64, 64, 10, a1 + (a0 - a1) * k / 8) for k in range(1, 9))) + " Z"), c, op=op)
     sector(-60, -10, "#DE6BFF", 0.45)
     sector(-10, 30, "#5CEAD4", 0.4)
     sector(120, 170, "#FF6BA6", 0.35)
@@ -625,7 +649,7 @@ def _(g):
 @sym("1f4c0", "DVD: a gold-tinted disc with a clear centre hole, a hub ring and a shimmering rainbow band")
 def _(g):
     P(g, disc_shape(), "gold", bbox=(10, 10, 118, 118), gloss=True)
-    sector = lambda a0, a1, c, op: I(g, Shape().fill(f"M 64 64 L {f(arc_pt(64,64,52,a0)[0])} {f(arc_pt(64,64,52,a0)[1])} " + arc(64, 64, 52, a0, a1, move=False) + " Z"), c, op=op, clip=circle_d(64, 64, 53))
+    sector = lambda a0, a1, c, op: I(g, Shape().fill(arc(64, 64, 52, a0, a1) + " L {} {} ".format(*map(f, arc_pt(64, 64, 10, a1))) + " ".join(f"L {f(x)} {f(y)}" for x, y in (arc_pt(64, 64, 10, a1 + (a0 - a1) * k / 8) for k in range(1, 9))) + " Z"), c, op=op)
     sector(-70, -20, "#DE6BFF", 0.4)
     sector(110, 160, "#5CEAD4", 0.4)
     I(g, Shape().ring(64, 64, 20, 5), "#FFFFFF", op=0.6)

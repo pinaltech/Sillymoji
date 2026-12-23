@@ -144,24 +144,16 @@ def _():
 
 @flag("1f1e6-1f1eb", "Afghanistan")
 def _():
-    dome = [(CX - 7.5 + 15 * i / 24, CY - math.sqrt(max(0, 7.5 ** 2 - (-7.5 + 15 * i / 24) ** 2))) for i in range(25)]
     w3 = W / 3
-    L = [(rect(0, 0, X0 + w3, 130), "ink", None), (rect(X0 + w3, 0, X0 + 2 * w3, 130), "red", None), (rect(X0 + 2 * w3, 0, 130, 130), "green", None),
-         (circ(CX, CY, 15.5), None, ("pearl", 3.0)),
-         (rect(CX - 10, CY, CX + 10, CY + 8.5, 1.5), "pearl", ("pearl", 1.2)),
-         (dens(dome + [(CX + 7.5, CY), (CX - 7.5, CY)], 1.2), "pearl", ("pearl", 1.2)),
-         (rect(CX - 11.5, CY - 8, CX - 8.5, CY, 1.5), "pearl", ("pearl", 0.8)), (rect(CX + 8.5, CY - 8, CX + 11.5, CY, 1.5), "pearl", ("pearl", 0.8))]
-    return "a softly waving vertical tricolor of plum-ink, crimson-red and emerald with a white wreathed mosque emblem at the center", L, "red"
+    L = [(rect(0, 0, X0 + w3, 130), "ink", None), (rect(X0 + w3, 0, X0 + 2 * w3, 130), "red", None), (rect(X0 + 2 * w3, 0, 130, 130), "green", None)]
+    L += heraldry.afghan_emblem(CX, CY - 0.6, 0.98)
+    return "a softly waving vertical tricolor of plum-ink, crimson-red and emerald with a white domed mosque and arched mihrab between two minarets inside a wheat wreath", L, "red"
 
 
 @flag("1f1ee-1f1f7", "Iran")
 def _():
-    left = crescent((CX - 2.5, CY + 1), 8.4, (CX + 0.6, CY + 1), 7.4)
-    right = [(2 * CX - x, y) for x, y in left][::-1]
-    L = [hband(0, "green"), hband(2, "red"), (dens(left, 1.2), "red", ("red", 0.8)), (dens(right, 1.2), "red", ("red", 0.8)),
-         (rrect(CX - 1.1, CY - 10.5, 2.2, 19, 1.1), "red", None),
-         (dens([(CX, CY - 12.5), (CX + 1.8, CY - 9.5), (CX, CY - 6.5), (CX - 1.8, CY - 9.5)], 1.0), "red", ("red", 0.6))]
-    return ("a softly waving cloth with emerald, pearl-white and crimson-red horizontal stripes and a simplified crimson tulip emblem of paired crescents and a center stem on the white band", L, "pearl")
+    L = [hband(0, "green"), hband(2, "red")] + heraldry.iran_emblem(CX, CY + 0.2, 0.94)
+    return ("a softly waving cloth with emerald, pearl-white and crimson-red horizontal stripes and the crimson tulip emblem of a central blade between paired crescents on the white band", L, "pearl")
 
 
 @flag("1f1f9-1f1fc", "Taiwan", "the Republic of China (Taiwan)")

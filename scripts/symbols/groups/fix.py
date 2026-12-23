@@ -31,31 +31,30 @@ def _clip(subj, clip, op):
     return [[(x / sc, y / sc) for x, y in pl] for pl in res]
 
 
-@sym("2623", "orange sphere with a plum biohazard sign: three overlapping claws, each a thick crescent opening outward around a small dot, joined round a clear gap with a small centre ring")
+@sym("2623", "orange sphere with the plum biohazard sign: three interlocking crescents with narrow gaps at their tips, a small central hole and a ring threaded through all three")
 def _(g):
     import pyclipper
     sphere(g, "orange")
-    cx, cy = 64, 64
-    R, r, off, dist = 22.0, 17.0, 6.5, 21.5
-    claws = []
-    for k in range(3):
-        a = math.radians(-90 + 120 * k)
-        ux, uy = math.cos(a), math.sin(a)
-        ccx, ccy = cx + dist * ux, cy + dist * uy
-        outer = [_circ(ccx, ccy, R)]
-        hole = [_circ(ccx + off * ux, ccy + off * uy, r)]
-        claws += _clip(outer, hole, pyclipper.CT_DIFFERENCE)
-    # union the three crescents, then clear a ring-shaped gap around the centre and add the little centre ring
-    body = _clip(claws[:1], claws[1:], pyclipper.CT_UNION)
-    body = _clip(body, [_circ(cx, cy, 11.5)], pyclipper.CT_DIFFERENCE)
-    sh = Shape()
-    for poly in body:
-        sh.fill(poly_d(poly), r=1.2)
-    sh.ring(cx, cy, 6.6, 4.2)
-    for k in range(3):
-        a = math.radians(-90 + 120 * k)
-        sh.disc(cx + (dist + off + 1.5) * math.cos(a), cy + (dist + off + 1.5) * math.sin(a), 4.2)
-    ink(g, "mark", center(sh, 64, 64, 1.1))
+    k = 1.65
+
+    def spin(pts, turn):
+        c, s = math.cos(math.radians(120 * turn)), math.sin(math.radians(120 * turn))
+        return [(64 + k * (x * c - y * s), 66 + k * (x * s + y * c)) for x, y in pts]
+
+    def box(x0, y0, x1, y1):
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+    # the published construction, in its own units: circles of r15 at 11 from the centre, cut by r10.5 at 15
+    def thirds(cy, r):
+        return [spin(_circ(0, cy, r, 180), t) for t in range(3)]
+
+    cuts = thirds(-15, 10.5) + [spin(_circ(0, 0, 3), 0)]
+    cuts += [spin(box(*b), t) for t in range(3) for b in ((-2, -27, 2, -23), (-.5, -6, .5, -2))]
+    body = _clip(_clip(thirds(-11, 15), [], pyclipper.CT_UNION), cuts, pyclipper.CT_DIFFERENCE)
+    band = _clip([spin(_circ(0, 0, 13.5), 0)], [spin(_circ(0, 0, 10), 0)], pyclipper.CT_DIFFERENCE)
+    band = _clip(band, thirds(-15, 9.5), pyclipper.CT_INTERSECTION)
+    mark = _clip(body, band, pyclipper.CT_UNION)
+    ink(g, "mark", Shape().fill(" ".join(poly_d(p) for p in mark)))
 
 
 @sym("1f6c2", "blue badge with a solid white passport booklet: a spine crease, a globe emblem and two text lines")
@@ -98,21 +97,20 @@ def _(g):
     lit(g, "diaper", Shape().stroke("M 74 48.5 C 70 58 71 68 77 77", 3.2), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
-def kid(cx, top, s):
-    sh = Shape().disc(cx, top + 9 * s, 9.2 * s)
-    sh.fill(rpoly([(cx - 8 * s, top + 22 * s), (cx + 8 * s, top + 22 * s), (cx + 11 * s, top + 44 * s), (cx - 11 * s, top + 44 * s)], 4 * s))
-    sh.stroke(f"M {cx - 4 * s} {top + 44 * s} V {top + 58 * s} M {cx + 4 * s} {top + 44 * s} V {top + 58 * s}", 6 * s)
-    return sh
-
-
-@sym("1f6b8", "yellow badge with two plum children, big-headed and holding hands, walking across white zebra-crossing stripes at the bottom")
+@sym("1f6b8", "yellow badge with two plum children of different heights walking hand in hand across a white crosswalk, school bag on the taller one")
 def _(g):
     tile(g, "yellow")
-    st = Shape()
-    for i in range(5):
-        st.fill(rrect_d(24.5 + i * 17, 89, 11, 13.5, 3))
-    lit(g, "zebra", st, "pearl", shadow=None, gloss=False, flat=True)
-    sh = kid(43, 25.5, 0.94) + kid(85, 25.5, 0.94)
-    sh.stroke("M 51.5 50 Q 64 58.5 76.5 50", 4.8)
-    sh.stroke("M 34.5 48 L 28.5 60", 4.8).stroke("M 93.5 48 L 99.5 60", 4.8)
-    ink(g, "kids", sh)
+    road = Shape()
+    for x in (19, 43, 67, 91):
+        road.fill(rpoly([(x + 6, 85), (x + 17, 85), (x + 15, 105), (x, 105)], 2))
+    lit(g, "zebra", road, "pearl", shadow="#E8782A", shadow_op=0.35, gloss=False, flat=True)
+    tall = Shape().disc(75, 32, 10)
+    tall.stroke("M 76 50 L 79 65", 14)
+    tall.stroke("M 77 68 L 70 80 L 66 96", 8.5).stroke("M 81 68 L 87 80 L 96 92", 8.5)
+    tall.stroke("M 73 49 L 66 62 L 57 65", 6.4).stroke("M 80 49 L 87 59 L 93 63", 6.4)
+    tall.rrect(84, 45, 12, 18, 5)
+    small = Shape().disc(41, 47, 9)
+    small.fill(rpoly([(36, 58), (47, 58), (53, 78), (31, 78)], 4))
+    small.stroke("M 39 76 L 35 86 L 29 96", 7).stroke("M 45 76 L 49 86 L 54 96", 7)
+    small.stroke("M 46 63 L 57 65", 5.8).stroke("M 37 63 L 29 72", 5.8)
+    ink(g, "kids", tall + small)

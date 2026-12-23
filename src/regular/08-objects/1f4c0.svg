@@ -8,8 +8,6 @@
     <radialGradient id="s1f4c0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1f4c0-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
     <filter id="s1f4c0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <clipPath id="s1f4c0-ic2"><path d="M 64 11 C 93.27 11 117 34.73 117 64 C 117 93.27 93.27 117 64 117 C 34.73 117 11 93.27 11 64 C 11 34.73 34.73 11 64 11 Z" /></clipPath>
-    <clipPath id="s1f4c0-ic3"><path d="M 64 11 C 93.27 11 117 34.73 117 64 C 117 93.27 93.27 117 64 117 C 34.73 117 11 93.27 11 64 C 11 34.73 34.73 11 64 11 Z" /></clipPath>
     <filter id="s1f4c0-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
   </defs>
 
@@ -17,10 +15,10 @@
     <g mask="url(#s1f4c0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4c0-p0-crown)" /><ellipse cx="42.4" cy="31.6" rx="18.36" ry="7.14" transform="rotate(-24 42.4 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4c0-blur-11)" /></g>
   </g>
   <g id="layer-i2">
-    <g clip-path="url(#s1f4c0-ic2)"><path d="M 64 64 L 81.79 15.14 C 96.23 20.39 107.61 31.77 112.86 46.21 Z" fill="#DE6BFF" opacity="0.4" /></g>
+    <path d="M 81.79 15.14 C 96.23 20.39 107.61 31.77 112.86 46.21 L 73.4 60.58 L 72.97 59.58 L 72.43 58.63 L 71.8 57.74 L 71.07 56.93 L 70.26 56.2 L 69.37 55.57 L 68.42 55.03 L 67.42 54.6 Z" fill="#DE6BFF" opacity="0.4" />
   </g>
   <g id="layer-i3">
-    <g clip-path="url(#s1f4c0-ic3)"><path d="M 64 64 L 46.21 112.86 C 31.77 107.61 20.39 96.23 15.14 81.79 Z" fill="#5CEAD4" opacity="0.4" /></g>
+    <path d="M 46.21 112.86 C 31.77 107.61 20.39 96.23 15.14 81.79 L 54.6 67.42 L 55.03 68.42 L 55.57 69.37 L 56.2 70.26 L 56.93 71.07 L 57.74 71.8 L 58.63 72.43 L 59.58 72.97 L 60.58 73.4 Z" fill="#5CEAD4" opacity="0.4" />
   </g>
   <g id="layer-i4">
     <circle cx="64" cy="64" r="20" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />

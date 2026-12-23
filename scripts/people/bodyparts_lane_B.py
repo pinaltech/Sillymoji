@@ -36,94 +36,99 @@ def arm_parts():
 
 
 def biceps_parts():
-    """Flexed arm (facing left) as ONE continuous contour: shoulder at right, upper arm with a peaked bicep on top, a soft
-    notch at the inner elbow, forearm rising smoothly into the wrist (spec 15.3: unified silhouette, no stacked ellipses)."""
-    return [blob([(-33, -34), (-36, -4), (-38, 22), (-34, 42), (-20, 53), (2, 55), (26, 55), (46, 52), (58, 42), (59, 24),
-                  (50, 8), (34, -6), (16, -16), (0, -14), (-6, -4), (-8, 6), (-8, -10), (-9, -34)], name="palm")]
+    """Flexed arm as one contour: a thick forearm tapering up into the wrist, an open rounded inner elbow and a peaked
+    bicep running to the shoulder."""
+    return [blob([(-33, -30), (-37, -4), (-40, 18), (-38, 38), (-27, 52), (-8, 56), (22, 54), (46, 52), (58, 44), (60, 28),
+                  (53, 12), (38, 2), (22, 2), (11, 10), (4, 20), (-4, 20), (-7, 10), (-6, -8), (-6, -30)], tension=0.95, name="palm")]
+
+
+def fist_parts():
+    """Bold fist on the wrist, facing the shoulder: a rounded mass, three knuckle rolls and the thumb across the top."""
+    mass = blob([(-35, -20), (-40, -34), (-35, -49), (-20, -56), (-3, -52), (2, -36), (-2, -21), (-18, -16)], name="palm")
+    rolls = [chain([(-14, y, r), (x1, y, r)], cast=True, sheen=False) for y, x1, r in ((-25, 0, 7.0), (-36.5, 4, 7.4), (-48, 0, 7.0))]
+    thumb = chain([(-30, -36, 8.6), (-20, -52, 7.8), (-10, -56, 6.8)], cast=True, sheen=False)
+    thumb.over_ok = True
+    return [mass] + rolls + [thumb]
 
 
 def pose_biceps():
     import hands as _H
-    gs = [Group(biceps_parts(), [], tag="arm", shadow=False, share="fist")]  # arm + fist heel/pad: one gradient, no wrist seam
-    # fist on top of the forearm: side-on fist with softened wrist join (no hard horizontal dark contact shadow shelf)
-    pl = Place(-19, -62, -6, False, 0.66)
-    for g in _H.side_fist_groups("fold"):
-        skin_kw = dict(g.skin)
-        sh = g.shadow
-        if g.tag == "heel":
-            sh = False
-        elif g.tag == "thumb":
-            skin_kw["shadow_k"] = 0.28
-        elif g.tag == "pinky":
-            skin_kw["shadow_k"] = 0.45
-        on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else None
-        gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=sh, share=g.share, shadow_on=on, **skin_kw))
-    over = lines_tone([[(-8, 12), (-3, 22)]], "rim", 0.4, 3.0, 1.0)
-    return Pose(gs, over=over)
-
-
-def pose_mech_arm():
-    """Mechanical arm (1f9be): unified flexed-arm + mechanical fist silhouette matching 1f4aa (no floating bicep disc,
-    no golf-ball fist, no dark scratch seams), with sleek metallic panel bands and a glowing cyan elbow joint."""
-    import hands as _H
     gs = [Group(biceps_parts(), [], tag="arm", shadow=False, share="fist")]
     pl = Place(-19, -62, -6, False, 0.66)
-    for g in _H.side_fist_groups("fold"):
+    fist = _H.side_fist_groups("fold")
+    # fist shadows stay on the fist: one falling on the forearm would draw a shelf across the wrist
+    tags = tuple("f" + g.tag for g in fist)
+    for g in fist:
         skin_kw = dict(g.skin)
-        sh = False if g.tag == "heel" else g.shadow
         if g.tag == "thumb":
             skin_kw["shadow_k"] = 0.28
         elif g.tag == "pinky":
             skin_kw["shadow_k"] = 0.45
-        on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else None
-        gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=sh, share=g.share, shadow_on=on, **skin_kw))
+        on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else tags
+        gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=g.tag != "heel" and g.shadow,
+                        share=g.share, shadow_on=on, **skin_kw))
+    over = lines_tone([[(-3, 28), (1, 34)]], "rim", 0.4, 3.0, 1.0)
+    return Pose(gs, over=over)
 
-    def over(d, pl_, tones):
+
+def pose_mech_arm():
+    """Mechanical arm (1f9be): separate shoulder shell, ball elbow, forearm, wrist collar and simple mechanical fist."""
+    upper = blob([(-10, 30), (2, 20), (13, 8), (30, 2), (46, 8), (58, 24), (60, 40), (52, 50), (30, 54), (4, 54), (-10, 48)], tension=0.9, name="palm")
+    fore = blob([(-37, -8), (-32, -15), (-10, -15), (-5, -8), (-7, 8), (-8, 24), (-32, 26), (-39, 8)], tension=0.8, name="palm")
+    gs = [Group([upper], [], tag="upper", shadow=False),
+          Group([fore], [], tag="fore", shadow=False),
+          Group(fist_parts(), [], tag="hand", shadow=True, shadow_k=0.6)]
+
+    def over(d, pl, tones):
         out = []
-        # Subtle recessed metallic panel lines (soft slate + specular highlight)
-        for seg in ([(-34, -14), (-11, -14)], [(12, -8), (12, 46)], [(34, 4), (34, 46)]):
-            W = [pl_(*p) for p in seg]
-            out.append(f'<path d="{poly_d(W)}" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="{f(pl_.r(2.0))}" stroke-linecap="round" />')
-            W2 = [(p[0] + 1.1, p[1] + 1.1) for p in W]
-            out.append(f'<path d="{poly_d(W2)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="{f(pl_.r(1.2))}" stroke-linecap="round" />')
-        # Glowing cyan elbow joint
-        c = pl_(-20, 32)
+        for i, (a, b, r) in enumerate((((-28, -17), (-15, -17), 5.0),)):
+            dd, bb = capsule_pair(pl, [(a[0], a[1], r), (b[0], b[1], r)])
+            out += solid(d, f"collar{i}", dd, bb, "slate", shadow=False)
+        seam = cr_d([pl(17, 9), pl(26, 24), pl(28, 40), pl(26, 52)], False)
+        out.append(f'<path d="{seam}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
+        out.append(f'<path d="{poly_d([pl(-35, 6), pl(-8, 6)])}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
+        c = pl(-17, 37)
         ring = d.rad("elbow-ring", 'cx="40%" cy="35%" r="70%"', RAMPS["slate"])
         g = d.rad("led", 'cx="40%" cy="35%" r="55%"', [(0, "#FFFFFF", 1), (35, "#C4FFFF", 1), (70, "#29D4E8", 0.95), (100, "#178CE0", 0.85)])
-        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl_.r(9.5))}" fill="{ring}" />')
-        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl_.r(6.2))}" fill="{g}" />')
+        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(12.5))}" fill="{ring}" />')
+        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(7))}" fill="{g}" />')
         return out
     return Pose(gs, over=over)
 
 
-def leg_parts(cast=False):
-    """Bent leg (knee to the upper left, foot pointing left) in one shared gradient: a smooth thigh-knee-calf-ankle chain
-    running into a real foot with a heel, an arched instep and a rounded toe end."""
-    limb = chain(smooth([(36, -40, 18.0), (18, -20, 15.6), (6, -4, 13.6), (9, 14, 12.6), (12, 30, 9.8), (11, 44, 8.8)], 5), cast=cast, sheen=False)
-    foot = blob([(3, 36), (-4, 43), (-15, 47.5), (-29, 50), (-38, 53), (-41, 58.5), (-36, 63), (-20, 63.5), (-8, 62), (4, 63.5),
-                 (15, 63), (21, 57), (20.5, 48), (17, 38)])
-    return [limb, foot]
-
-
 def pose_leg():
-    return Pose([Group(leg_parts(), [])])
+    """Bent leg with the knee forward: one thigh-to-toe contour with a rounded knee, calf, heel, instep and flat sole."""
+    leg = blob([(22, -48), (37, -52), (47, -43), (44, -31), (34, -19), (26, -8), (24, 6), (22, 21), (18, 36), (17, 49), (21, 58),
+                (13, 64), (-14, 65), (-35, 65), (-42, 59), (-37, 52), (-21, 49), (-9, 43), (-3, 33), (-4, 21), (-8, 7), (-9, -5),
+                (-4, -16), (8, -32)], tension=0.9, name="palm")
+    return Pose([Group([leg], [])])
 
 
 def pose_mech_leg():
-    def over(d, pl_, tones):
+    """Prosthetic leg (1f9bf): thigh socket, knee joint, straight shin pylon, ankle joint and foot plate."""
+    socket = blob([(17, -49), (33, -53), (45, -45), (43, -33), (24, -10), (12, -7), (-2, -15), (0, -23)], tension=0.85, name="palm")
+    shin = blob([(-8, 0), (20, 0), (19, 20), (17, 48), (-3, 48), (-5, 22)], tension=0.45, name="palm")
+    foot = blob([(-4, 43), (16, 43), (24, 49), (28, 58), (24, 65), (14, 66), (3, 64), (-10, 61), (-22, 65.5), (-35, 66), (-42, 62),
+                 (-40, 57), (-31, 54), (-18, 51)], tension=0.85, name="palm")
+
+    def over(d, pl, tones):
         out = []
-        for seg in ([(-1, 16), (18, 13)], [(4, 34), (19.5, 32)], [(16, -34), (33, -18)]):
-            W = [pl_(*p) for p in seg]
-            out.append(f'<path d="{poly_d(W)}" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-width="{f(pl_.r(2.0))}" stroke-linecap="round" />')
-            W2 = [(p[0] + 1.0, p[1] + 1.0) for p in W]
-            out.append(f'<path d="{poly_d(W2)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="{f(pl_.r(1.2))}" stroke-linecap="round" />')
-        c = pl_(9, -5)
+        for i, part in enumerate((socket, shin, foot)):
+            dd = SkinShape([part], pl).all_els("#FFFFFF", "")
+            cl = d.clip(f"clip-edge{i}", dd)
+            edge = SkinShape([part], pl).all_els("none", f' stroke="#56649C" stroke-opacity="0.75" stroke-width="{f(pl.r(5.0))}"')
+            out.append(f'<g clip-path="{cl}"><g filter="{d.filt(1.1)}">{edge}</g></g>')
         ring = d.rad("knee-ring", 'cx="40%" cy="35%" r="70%"', RAMPS["slate"])
         g = d.rad("knee-led", 'cx="40%" cy="35%" r="55%"', [(0, "#FFFFFF", 1), (35, "#C4FFFF", 1), (70, "#29D4E8", 0.95), (100, "#178CE0", 0.85)])
-        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl_.r(8.5))}" fill="{ring}" />')
-        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl_.r(5.2))}" fill="{g}" />')
+        for (x, y), r in (((6, -5), 13.5), ((7, 48), 9.5)):
+            c = pl(x, y)
+            out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(r))}" fill="{ring}" />')
+        c = pl(6, -5)
+        out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(5.6))}" fill="{g}" />')
+        rim = poly_d([pl(3, -22), pl(36, -44)])
+        out.append(f'<path d="{rim}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
         return out
-    return Pose([Group(leg_parts(cast=False), [], 0, "m")], over=over)
+    return Pose([Group([socket], [], 0, "s"), Group([shin], [], 0, "n"), Group([foot], [], 0, "f")], over=over)
 
 
 def pose_foot():
@@ -207,10 +212,10 @@ def hearing_aid_over():
 
 
 def pose_nose():
-    """Front-view nose as ONE soft wedge: a narrow bridge widening into a rounded tip and two flared wings, with the
-    nostrils as soft shadows underneath (no separate shaft, ball tip or side balls)."""
-    body = blob([(0, -52), (7, -48), (10, -32), (13, -14), (18, 2), (27, 12), (33, 24), (30, 35), (20, 40), (10, 38), (0, 41),
-                 (-10, 38), (-20, 40), (-30, 35), (-33, 24), (-27, 12), (-18, 2), (-13, -14), (-10, -32), (-7, -48)], cast=True)
+    """Front-view nose as ONE soft wedge: a narrow bridge widening into a smooth rounded tip and two wings, with the nostrils set
+    into the underside."""
+    body = blob([(0, -52), (7, -48), (10, -32), (13, -14), (18, 2), (27, 12), (33, 23), (31, 34), (21, 41), (0, 44),
+                 (-21, 41), (-31, 34), (-33, 23), (-27, 12), (-18, 2), (-13, -14), (-10, -32), (-7, -48)], cast=True)
 
     def over(d, pl, tones):
         S = SKIN[tones[0]]
@@ -219,10 +224,10 @@ def pose_nose():
         side = cr_d([pl(7, -40), pl(10, -20), pl(14, -2)], False)
         o.append(f'<path d="{side}" fill="none" stroke="{S["rim"]}" stroke-opacity="0.35" stroke-width="{f(pl.r(6))}" stroke-linecap="round" filter="{d.filt(2.0)}" />')
         for sg in (-1, 1):
-            wing = cr_d([pl(sg * 15, 8), pl(sg * 21, 16), pl(sg * 22, 28)], False)
-            o.append(f'<path d="{wing}" fill="none" stroke="{S["rim"]}" stroke-opacity="0.42" stroke-width="{f(pl.r(3.4))}" stroke-linecap="round" filter="{d.filt(1.3)}" />')
-            c = pl(sg * 12, 34)
-            o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(6.4))}" ry="{f(pl.r(3.2))}" transform="rotate({f(sg * 14)} {f(c[0])} {f(c[1])})" fill="{INK}" fill-opacity="0.6" filter="{d.filt(1.1)}" />')
+            wing = cr_d([pl(sg * 17, 13), pl(sg * 23, 20), pl(sg * 23, 29)], False)
+            o.append(f'<path d="{wing}" fill="none" stroke="{S["rim"]}" stroke-opacity="0.45" stroke-width="{f(pl.r(3.2))}" stroke-linecap="round" filter="{d.filt(0.9)}" />')
+            c = pl(sg * 13, 33.5)
+            o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(7))}" ry="{f(pl.r(3.8))}" transform="rotate({f(sg * 18)} {f(c[0])} {f(c[1])})" fill="{S["shadow2"]}" filter="{d.filt(0.35)}" />')
         return [f'<g clip-path="{cl}">' + "".join(o) + "</g>"]
     return Pose([Group([body], [])], over=over, box=(18, 10, 110, 118))
 
@@ -247,29 +252,39 @@ def clipped_lines(d, tag, shape_d, lines, color, op, width, blur=0.9):
 
 
 def doc_brain(d):
-    out = [(22, 66), (14, 52), (18, 38), (30, 30), (36, 20), (50, 14), (62, 16), (72, 10), (88, 14), (100, 24), (112, 34), (114, 50), (108, 62), (110, 74), (100, 82), (86, 84), (78, 94), (64, 96), (54, 88), (42, 90), (30, 86), (22, 76)]
+    """Side view, front to the left: scalloped cerebrum with broad separate gyri, cerebellum at the back and a short stem."""
+    out = [(14, 58), (15, 42), (26, 32), (34, 20), (50, 18), (62, 12), (78, 15), (90, 16), (101, 28), (113, 38), (114, 55), (118, 66), (108, 76),
+           (96, 80), (80, 80), (68, 86), (52, 88), (40, 80), (26, 80), (16, 72)]
     body = cr_d(out, True)
     bb = bbox_pts(out)
-    els = solid(d, "brain", body, bb, None, stops=PINK_BRAIN, bounce_c="#FF6EA6", shadow_c="#9C1E63", shadow=False)
-    stem = capsule_pair(Place(0, 0), [(70, 86, 8), (74, 108, 6.4)])
-    cb = solid(d, "stem", stem[0], stem[1], None, stops=PINK_BRAIN, bounce_c="#FF6EA6", shadow_c="#9C1E63", crown=False, shadow=False)
-    folds = [[(30, 52), (38, 42), (52, 44), (60, 36)], [(24, 66), (40, 62), (54, 54), (70, 56)], [(52, 24), (60, 32), (74, 28), (86, 36)],
-             [(66, 18), (68, 42), (64, 62), (72, 74)], [(88, 46), (98, 40), (108, 46)], [(80, 62), (92, 58), (104, 64)],
-             [(36, 76), (50, 72), (60, 78)], [(88, 24), (96, 32)]]
-    ln = clipped_lines(d, "brain-fold", body, folds, "#A8325F", 0.5, 2.6, 0.5)
-    lip = clipped_lines(d, "brain-lip", body, [[(x + 1.2, y + 1.2) for x, y in l] for l in folds], "#FFE0EC", 0.5, 1.2, 0.3)
-    return cb + els + [ln, lip]
+    stem = capsule_pair(Place(0, 0), [(70, 82, 9), (76, 108, 6)])
+    o = solid(d, "stem", stem[0], stem[1], None, stops=PINK_BRAIN, bounce_c="#FF6EA6", shadow_c="#9C1E63", crown=False, shadow=False)
+    cere = [(74, 84), (86, 74), (104, 74), (112, 84), (104, 97), (88, 100), (76, 94)]
+    cd = cr_d(cere, True)
+    o += solid(d, "cere", cd, bbox_pts(cere), None, stops=[(0, "#FF9CC0"), (60, "#E8527F"), (100, "#A8325F")], bounce_c="#FF6EA6", shadow_c="#9C1E63", crown=False, shadow=False)
+    o.append(clipped_lines(d, "cere-fold", cd, [[(78, 85), (92, 81), (112, 84)], [(79, 92), (92, 89), (108, 93)]], "#8E2252", 0.6, 2.4, 0.3))
+    o += solid(d, "brain", body, bb, None, stops=[(0, "#E8628E"), (60, "#C93D70"), (100, "#97285A")], bounce_c="#FF6EA6", shadow_c="#9C1E63", shadow=False)
+    gyri = ["M 23 58 C 22 44 30 40 40 43", "M 39 31 C 46 24 56 24 60 33 C 62 40 56 46 50 46", "M 72 23 C 84 22 92 26 92 36",
+            "M 24 70 C 34 71 36 60 46 59 C 56 58 58 66 66 65", "M 70 36 C 64 46 70 54 80 50 C 90 46 96 50 94 60",
+            "M 105 44 C 108 52 104 58 108 66", "M 50 77 C 58 79 62 77 68 75", "M 79 66 C 80 72 88 72 98 70"]
+    light = d.lin("gyri", 'gradientUnits="userSpaceOnUse" x1="28" y1="16" x2="104" y2="88"', [(0, "#FFC4DA"), (45, "#FF8FB5"), (100, "#E8628E")])
+    cl = d.clip("clip-gyri", f'<path d="{body}" />')
+    paths = "".join(f'<path d="{g}" />' for g in gyri)
+    o.append(f'<g clip-path="{cl}"><g fill="none" stroke="{light}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round">{paths}</g></g>')
+    return o
 
 
 def doc_heart(d):
-    body_pts = [(64, 114), (44, 98), (28, 74), (26, 50), (38, 38), (56, 40), (66, 34), (84, 36), (98, 52), (98, 76), (86, 98)]
+    body_pts = [(62, 114), (44, 100), (28, 76), (26, 52), (38, 39), (55, 40), (66, 35), (84, 36), (99, 52), (99, 76), (84, 100), (72, 113)]
     body = cr_d(body_pts, True)
-    # vessels (behind the body): aorta (red), vena (blue), pulmonary (pink) — no floating exterior shadows (spec 12.8)
-    ao = capsule_pair(Place(0, 0), [(64, 42, 9.5), (62, 26, 8.6), (76, 16, 8.2)])
-    ve = capsule_pair(Place(0, 0), [(42, 46, 8.0), (36, 30, 7.4), (30, 18, 7.0)])
-    pu = capsule_pair(Place(0, 0), [(84, 44, 7.0), (92, 32, 6.6), (102, 26, 6.2)])
-    o = solid(d, "ao", ao[0], ao[1], "red", crown=False, shadow=False)
-    o += solid(d, "ve", ve[0], ve[1], "blue", crown=False, shadow=False)
+
+    def vessel(pts):
+        return capsule_pair(Place(0, 0), [(p[0], p[1], p[2]) for p in smooth(pts, 7)])
+    ao = vessel([(64, 50, 12.5), (59, 31, 10.0), (64, 18, 9.0), (76, 14, 8.6), (87, 21, 8.0)])
+    ve = vessel([(48, 54, 12.0), (39, 39, 8.8), (34, 27, 7.8), (33, 16, 7.4)])
+    pu = vessel([(76, 54, 12.0), (88, 39, 8.6), (97, 31, 7.4), (106, 29, 6.8)])
+    o = solid(d, "ve", ve[0], ve[1], "blue", crown=False, shadow=False)
+    o += solid(d, "ao", ao[0], ao[1], "red", crown=False, shadow=False)
     o += solid(d, "pu", pu[0], pu[1], "pink", crown=False, shadow=False)
     o += solid(d, "body", body, bbox_pts(body_pts), "red", shadow=False)
     folds = [[(54, 46), (60, 70), (72, 96)], [(78, 44), (86, 64), (82, 86)], [(40, 58), (46, 76), (58, 96)]]
@@ -309,7 +324,10 @@ def doc_lungs(d):
 def doc_tooth(d):
     pts = [(28, 30), (40, 16), (54, 18), (64, 26), (74, 18), (88, 16), (100, 30), (102, 52), (94, 70), (90, 96), (84, 112), (74, 112), (68, 88), (64, 80), (60, 88), (54, 112), (44, 112), (38, 96), (34, 70), (26, 52)]
     dd = cr_d(pts, True)
-    o = solid(d, "tooth", dd, bbox_pts(pts), "white", bounce_c="#9CA8FF", shadow_c="#7E88B5", rk=0.55, shadow=False)
+    o = solid(d, "tooth", dd, bbox_pts(pts), "white", bounce_c="#9CA8FF", shadow_c="#7E88B5", rk=0.78, shadow=False)
+    hem = d.clip("clip-tooth-hem", f'<path d="{dd}" />')
+    o.append(f'<g clip-path="{hem}"><path d="{dd}" fill="none" stroke="#A7B2DB" stroke-opacity="0.22" stroke-width="2.4" />'
+             f'<path d="{dd}" transform="translate(-3 -3)" fill="none" stroke="#98A4D6" stroke-opacity="0.6" stroke-width="5" filter="{d.filt(1.6)}" /></g>')
     return o
 
 
@@ -352,26 +370,37 @@ def doc_eyes(d):
 
 def doc_eye(d):
     almond = "M 10 64 C 28 30 100 30 118 64 C 100 98 28 98 10 64 Z"
-    wh = d.rad("sclera", 'gradientUnits="userSpaceOnUse" cx="66" cy="68" r="56" fx="40" fy="44"', RAMPS["white"])
+    wh = d.rad("sclera", 'gradientUnits="userSpaceOnUse" cx="66" cy="70" r="58" fx="44" fy="56"', RAMPS["white"])
     clip = d.clip("clip-almond", f'<path d="{almond}" />')
     iris = d.rad("iris", 'gradientUnits="userSpaceOnUse" cx="64" cy="62" r="30" fx="54" fy="50"', [(0, "#8CE6FF"), (45, "#2EA6FF"), (80, "#2B62F0"), (100, "#2D32A6")])
     pup = d.lin("pupil", 'x1="46%" y1="0%" x2="54%" y2="100%"', [(0, _tok.LENS[0]), (60, _tok.LENS[1]), (100, _tok.LENS[2])])
     cat = d.lin("catch", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", 0.96), (100, "#FFF4EA", 0.86)])
-    lid = d.lin("lid", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#7A2E4E", 0.34), (100, "#7A2E4E", 0)])
     return [f'<path d="{almond}" fill="{wh}" />',
-            f'<g clip-path="{clip}"><ellipse cx="64" cy="62" rx="60" ry="14" fill="{lid}" />'
-            f'<circle cx="64" cy="64" r="28" fill="{iris}" /><circle cx="64" cy="64" r="12.5" fill="{pup}" />'
+            f'<g clip-path="{clip}"><circle cx="64" cy="64" r="28" fill="{iris}" /><circle cx="64" cy="64" r="12.5" fill="{pup}" />'
+            f'<path d="M 6 66 C 28 30 100 30 122 66" fill="none" stroke="#4A2E6E" stroke-opacity="0.34" stroke-width="10" filter="{d.filt(2.6)}" />'
             f'<ellipse cx="53" cy="52" rx="6.4" ry="7.6" transform="rotate(-22 53 52)" fill="{cat}" /><circle cx="73" cy="76" r="3.4" fill="#FFFDF8" fill-opacity="0.9" />'
-            f'<ellipse cx="20" cy="66" rx="9" ry="6" fill="#FF8DA8" fill-opacity="0.45" filter="{d.filt(1.6)}" />'
-            f'<path d="{almond}" fill="none" stroke="#A7B2DB" stroke-opacity="0.34" stroke-width="2.4" stroke-linejoin="round" /></g>']
+            f'<path d="{almond}" fill="none" stroke="#A7B2DB" stroke-opacity="0.7" stroke-width="3.2" stroke-linejoin="round" /></g>']
 
 
 def doc_tongue(d):
-    pts = [(34, 14), (30, 46), (36, 82), (50, 106), (64, 112), (78, 106), (92, 82), (98, 46), (94, 14), (64, 8)]
-    dd = cr_d(pts, True)
-    o = solid(d, "tongue", dd, bbox_pts(pts), None, stops=TONGUE, bounce_c="#FF8DA8", shadow_c="#D1285C", shadow=False)
-    o.append(clipped_lines(d, "tongue-groove", dd, [[(64, 22), (64, 60), (63, 86)]], "#D1285C", 0.62, 3.4, 0.7))
-    o.append(clipped_lines(d, "tongue-lip", dd, [[(66, 24), (66, 60), (65, 84)]], "#FFD0DC", 0.55, 1.4, 0.5))
+    """A tongue hanging out of an open mouth."""
+    upper = "M 12 42 C 24 18 48 12 64 24 C 80 12 104 18 116 42 C 90 37 38 37 12 42 Z"
+    cav = "M 12 42 C 38 35 90 35 116 42 C 108 72 88 84 64 84 C 40 84 20 72 12 42 Z"
+    lower = "M 12 42 C 20 72 40 84 64 84 C 88 84 108 72 116 42 C 114 82 92 101 64 101 C 36 101 14 82 12 42 Z"
+    tongue = "M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z"
+    bb = (12, 17, 116, 101)
+    cavg = d.lin("cavity", 'gradientUnits="userSpaceOnUse" x1="64" y1="38" x2="64" y2="84"', [(0, _tok.CAVITY[0][1]), (100, _tok.CAVITY[1][1])])
+    teeth = d.lin("teeth", 'gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="52"', [(0, "#CED6EE"), (45, "#FFFFFF"), (100, "#E3E8F6")])
+    cav_clip = d.clip("clip-cavity", f'<path d="{cav}" />')
+    o = [f'<path d="{cav}" fill="{cavg}" stroke="{_tok.CAVITY[1][1]}" stroke-width="1.6" />', f'<g clip-path="{cav_clip}"><rect x="28" y="30" width="72" height="21" rx="9" fill="{teeth}" /></g>']
+    o += solid(d, "lower", lower, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
+    mouth = d.mask("mouth", f'<path d="{cav}" fill="#FFFFFF" /><path d="{lower}" fill="#FFFFFF" />')
+    o.append(f'<g mask="{mouth}"><path d="{tongue}" transform="translate(1.6 3)" fill="#5C0E34" fill-opacity="0.42" filter="{d.filt(1.8)}" /></g>')
+    o += solid(d, "tongue", tongue, (33, 47, 95, 117), None, stops=TONGUE, bounce_c="#FF8DA8", shadow_c="#D1285C", shadow=False)
+    tc = d.clip("clip-tongue-back", f'<path d="{tongue}" />')
+    o.append(f'<g clip-path="{tc}"><rect x="28" y="40" width="72" height="14" fill="#5C0E34" fill-opacity="0.5" filter="{d.filt(3.0)}" /></g>')
+    o.append(clipped_lines(d, "tongue-groove", tongue, [[(64, 54), (64, 74), (64, 94)]], "#D1285C", 0.55, 4.0, 1.1))
+    o += solid(d, "upper", upper, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
     return o
 
 
@@ -394,7 +423,6 @@ def doc_mouth(d):
     o.append(f'<g clip-path="{lo_clip}"><path d="{up}" transform="translate(0 2.0)" fill="#8E1048" fill-opacity="0.28" filter="{d.filt(1.4)}" /></g>')
     o += solid(d, "upper", up, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
     o.append(f'<path d="M 14 64.4 C 34 67 50 68 64 68 C 78 68 94 67 114 64.4" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />')
-    o.append(f'<ellipse cx="50" cy="86" rx="12" ry="4.2" transform="rotate(-6 50 86)" fill="#FFE0EC" fill-opacity="0.36" filter="{d.filt(1.1)}" />')
     return o
 
 
@@ -403,7 +431,7 @@ def doc_bitelip(d):
     bb = (12, 30, 116, 104)
     up = "M 12 58 C 28 34 48 29 63 41 C 79 29 100 34 116 57 C 102 61 92 62 80 61 C 66 59.5 48 60 38 62 C 28 63 19 61 12 58 Z"
     lo = ("M 12 58 C 22 59.5 34 60.5 43 60 C 46 69 52 74 62 75.2 C 72 76 82 73.5 87 60 C 96 60 106 59 116 57 "
-          "C 111 78 100 92 86 95.5 C 78 97.5 72 93.5 64 93.5 C 56 93.5 50 98.5 41 96 C 27 92 17 78 12 58 Z")
+          "C 108 82 90 96 64 96 C 38 96 20 82 12 58 Z")
     cav = "M 38 58 C 50 56 80 56 92 58 C 92 70 86 82 65 82 C 44 82 38 70 38 58 Z"
     tooth = lambda x0, x1, y: f"M {x0} 54 L {x1} 54 L {x1 - 0.6} {y - 5} Q {x1 - 1} {y} {x1 - 5} {y} L {x0 + 5} {y} Q {x0 + 1} {y} {x0 + 0.6} {y - 5} Z"
     front = [tooth(49.5, 65.2, 76.5), tooth(64.8, 80.5, 76.2)]
@@ -421,6 +449,4 @@ def doc_bitelip(d):
     o += solid(d, "upper", up, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
     # the lips stay closed on both sides of the teeth
     o.append('<path d="M 15 59 C 22 61.4 30 62.4 38 61.6 M 113 58 C 106 60.2 99 61.4 91 61.6" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />')
-    o.append(f'<ellipse cx="33" cy="75" rx="9" ry="3.8" transform="rotate(32 33 75)" fill="#FFE0EC" fill-opacity="0.5" filter="{d.filt(1.1)}" />')
-    o.append(f'<ellipse cx="97" cy="75" rx="7" ry="3" transform="rotate(-36 97 75)" fill="#FFE0EC" fill-opacity="0.36" filter="{d.filt(1.1)}" />')
     return o

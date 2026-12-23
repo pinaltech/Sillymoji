@@ -58,7 +58,7 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f4a9-clip-tip"><path d="M 50 38 C 44 26 56 12 74 8 C 70 15 80 22 80 34 C 80 44 54 46 50 38 Z" /></clipPath>
+    <clipPath id="s1f4a9-clip-tip"><path d="M 50 38 C 44 26 54 14 68 9 C 76 6.5 79.5 11.5 74.5 14.5 C 73 17 80 22 80 34 C 80 44 54 46 50 38 Z" /></clipPath>
     <linearGradient id="s1f4a9-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
       <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
@@ -112,23 +112,22 @@
   </defs>
 
   <g id="layer-poo">
-    <path d="M 14 96 A 50 21 0 1 0 114 96 A 50 21 0 1 0 14 96 Z" transform="translate(1 2.2)" fill="#54222D" fill-opacity="0.18" filter="url(#s1f4a9-blur-shadow)" />
     <g fill="url(#s1f4a9-tier1-base)"><ellipse cx="64" cy="96" rx="50" ry="21" /></g>
     <g clip-path="url(#s1f4a9-clip-tier1)">
       <ellipse cx="64" cy="117.38" rx="44.64" ry="15" fill="url(#s1f4a9-tier1-bounce)" />
     </g>
-    <ellipse cx="64" cy="74.5" rx="38" ry="19" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" />
+    <g clip-path="url(#s1f4a9-clip-tier1)"><ellipse cx="64" cy="74.5" rx="38" ry="19" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" /></g>
     <g fill="url(#s1f4a9-tier2-base)"><ellipse cx="64" cy="70" rx="39" ry="19" /></g>
     <g clip-path="url(#s1f4a9-clip-tier2)">
       <ellipse cx="64" cy="89.34" rx="34.82" ry="13.57" fill="url(#s1f4a9-tier2-bounce)" />
     </g>
-    <ellipse cx="64" cy="50.5" rx="26" ry="16" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" />
+    <g clip-path="url(#s1f4a9-clip-tier2)"><ellipse cx="64" cy="50.5" rx="26" ry="16" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" /></g>
     <g fill="url(#s1f4a9-tier3-base)"><ellipse cx="64" cy="46" rx="27" ry="16" /></g>
     <g clip-path="url(#s1f4a9-clip-tier3)">
       <ellipse cx="64" cy="62.29" rx="24.11" ry="11.43" fill="url(#s1f4a9-tier3-bounce)" />
     </g>
-    <path d="M 50 38 C 44 26 56 12 74 8 C 70 15 80 22 80 34 C 80 44 54 46 50 38 Z" transform="translate(0 4.6)" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" />
-    <g fill="url(#s1f4a9-tip-base)"><path d="M 50 38 C 44 26 56 12 74 8 C 70 15 80 22 80 34 C 80 44 54 46 50 38 Z" /></g>
+    <g clip-path="url(#s1f4a9-clip-tier3)"><path d="M 50 38 C 44 26 54 14 68 9 C 76 6.5 79.5 11.5 74.5 14.5 C 73 17 80 22 80 34 C 80 44 54 46 50 38 Z" transform="translate(0 4.6)" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" /></g>
+    <g fill="url(#s1f4a9-tip-base)"><path d="M 50 38 C 44 26 54 14 68 9 C 76 6.5 79.5 11.5 74.5 14.5 C 73 17 80 22 80 34 C 80 44 54 46 50 38 Z" /></g>
     <g clip-path="url(#s1f4a9-clip-tip)">
       <ellipse cx="65" cy="46.34" rx="13.39" ry="13.57" fill="url(#s1f4a9-tip-bounce)" />
     </g>

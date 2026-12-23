@@ -2,28 +2,37 @@
 import math
 from objlib import *
 from reg import sym
-from travel.ground import plane_up, ground, wheel
+from travel.ground import ground, wheel
 
 
-def sea(g, y=100, h=18, x=4, w=120):
-    P(g, rr(x, y, w, h, 8), "blue", sh=False, bbox=(x, y, x + w, y + h), crown=0.3)
-    for i in range(4):
-        xx = x + 12 + i * (w - 38) / 3
-        I(g, f"M {f(xx)} {y + 6} q 7 -5 14 0", "#E6FCFF", w=2.2, op=0.75)
+def sea(g, y=100, h=18, x=6, w=116):
+    s = w / 4
+    crest = f"M {f(x)} {f(y + 4)} " + " ".join(
+        f"Q {f(x + i * s + s / 4)} {f(y - 2)} {f(x + i * s + s / 2)} {f(y + 4)} Q {f(x + i * s + s * 3 / 4)} {f(y + 9)} {f(x + (i + 1) * s)} {f(y + 4)}"
+        for i in range(4))
+    # a shallow bowl under the swell, so the water never reads as a tray
+    d = (crest + f" C {f(x + w)} {f(y + h * 0.8)} {f(x + w * 0.8)} {f(y + h)} {f(x + w / 2)} {f(y + h)}"
+         f" C {f(x + w * 0.2)} {f(y + h)} {f(x)} {f(y + h * 0.8)} {f(x)} {f(y + 4)} Z")
+    P(g, d, "blue", sh=False, bbox=(x, y, x + w, y + h), crown=0.3)
+    I(g, crest, "#E6FCFF", w=2.4, op=0.85, clip=d)
+    for i in range(3):
+        I(g, f"M {f(x + w * (0.22 + i * 0.22))} {f(y + h * 0.66)} q 7 -4 14 0", "#E6FCFF", w=2.2, op=0.6)
 
 
-def wake(g, puffs):
-    sh_ = Shape()
-    for x, y, r_ in puffs:
-        sh_.disc(x, y, r_)
-    P(g, sh_, "pearl", hem=True, sh=False)
+def spray(g, d, bbox):
+    P(g, d, "glass", sh=False, bbox=bbox, crown=0.4)
 
 
 @sym("1f6d9", "lighthouse: a tapering red-and-pearl striped tower on a violet rock base with a glass lantern room, a red cap and golden light beams")
 def _(g):
     glow(g, 64, 34, 50, "#FFE03D", 0.25)
     for sgn in (-1, 1):
-        soft(g, poly_d([(64, 34), (64 + sgn * 58, 22), (64 + sgn * 58, 46)]), "#FFE03D", 0.55, 2.4)
+        g.k += 1
+        gid, blur = g.i(f"beam{g.k}"), g.blur(1.6)
+        g.defs.append(f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="64" y1="34" x2="{64 + sgn * 58}" y2="34">'
+                      f'<stop offset="0%" stop-color="#FFE03D" stop-opacity="0.9" /><stop offset="50%" stop-color="#FFE03D" stop-opacity="0.55" />'
+                      f'<stop offset="100%" stop-color="#FFE03D" stop-opacity="0" /></linearGradient>')
+        g.layer(f"beam{g.k}", f'<path d="{poly_d([(64, 34), (64 + sgn * 58, 20), (64 + sgn * 58, 48)])}" fill="url(#{gid})" filter="url(#{blur})" />')
     tw = "M 46 104 L 53 42 H 75 L 82 104 Z"
     P(g, tw, "pearl", hem=True, bbox=(46, 42, 82, 104))
     for y0, y1 in ((44, 58), (72, 86)):
@@ -34,14 +43,14 @@ def _(g):
     P(g, "M 18 118 C 24 98 40 96 52 100 H 82 C 98 96 108 104 112 118 Z", "rock", bbox=(18, 96, 112, 118))
 
 
-@sym("2693", "anchor: a steel anchor with a ring at the top, a stock bar, a long shaft and a curved base ending in two pointed flukes")
+@sym("2693", "anchor: a slate-steel anchor with a ring at the top, a stock bar, a long shaft and curved arms flowing into two pointed flukes")
 def _(g):
-    L(g, circle_d(64, 22, 8), 5, "steel", sh=False, bbox=(52, 10, 76, 34))
-    L(g, "M 64 30 V 102", 9, "steel", sh=True)
-    L(g, "M 44 44 H 84", 7, "steel", sh=False)
-    L(g, "M 22 76 Q 26 108 64 108 Q 102 108 106 76", 9, "steel", sh=True)
-    P(g, rpoly([(14, 78), (32, 78), (23, 60)], 3), "steel", sh=False)
-    P(g, rpoly([(96, 78), (114, 78), (105, 60)], 3), "steel", sh=False)
+    iron = dict(highlight="#C9D4F2", core="#8391BC", falloff="#5C6896", deep="#3C4266", bounce="#9CA8FF")
+    L(g, circle_d(64, 21, 9), 6, iron, sh=False, bbox=(52, 9, 76, 33))
+    body = Shape().stroke("M 64 36 V 104", 11).stroke("M 43 47 H 85", 9).stroke("M 22 76 Q 26 108 64 108 Q 102 108 106 76", 11)
+    body.fill("M 21 54 C 26 64 32 71 37 81 C 30 77 25 78 22 86 C 18 79 13 78 7 82 C 10 71 17 65 21 54 Z", 2)
+    body.fill("M 107 54 C 111 65 118 71 121 82 C 115 78 110 79 106 86 C 103 78 98 77 91 81 C 96 71 102 64 107 54 Z", 2)
+    P(g, body, iron, sh=True, bbox=(6, 32, 122, 114))
 
 
 @sym("1f6df", "ring buoy: a red lifebuoy ring with four pearl quarters and short rope loops, floating on a blue wave")
@@ -67,35 +76,46 @@ def _(g):
     sea(g, 97, 19, x=6, w=116)
 
 
-@sym("26f5", "sailboat: a red hull with two pearl triangular sails on a wooden mast, a little yellow pennant and a blue sea")
+@sym("26f5", "sailboat: a red hull with two pearl sails set on a wooden mast, a little yellow pennant and a blue sea")
 def _(g):
-    P(g, rr(61, 12, 5, 84, 2), "wood", sh=True)
-    P(g, "M 68 14 V 86 H 112 Z", "pearl", hem=True, sh=True)
-    P(g, "M 59 28 V 86 H 18 Z", "pearl", hem=True, sh=True)
-    P(g, rpoly([(66, 8), (80, 12), (66, 16)], 1.5), "yellow", sh=False, flat=True)
-    P(g, "M 14 92 H 114 Q 108 110 90 110 H 38 Q 20 110 14 92 Z", "red", gloss=True)
-    sea(g, 102, 18)
+    cloth = dict(highlight="#FFFFFF", core="#E8ECFA", falloff="#B7C2E8", deep="#7F8FC4", bounce="#9CA8FF")
+    P(g, "M 66 16 C 82 34 100 60 114 86 Q 90 91 66 88 Z", cloth, hem=True, sh=True, bbox=(65, 16, 114, 90))
+    P(g, "M 62 30 Q 46 64 15 85 Q 38 91 62 88 Z", cloth, hem=True, sh=True, bbox=(14, 30, 62, 90))
+    P(g, rr(60.5, 10, 6, 86, 2), "wood", sh=True)
+    L(g, "M 22 88 H 108", 4, "wood", sh=False)
+    P(g, rpoly([(65, 6), (82, 11), (65, 16)], 1.5), "yellow", sh=False, flat=True)
+    P(g, "M 12 92 H 116 Q 110 111 92 111 H 36 Q 18 111 12 92 Z", "red", gloss=True)
+    sea(g, 100, 20)
 
 
-@sym("1f6f6", "canoe: an orange curved canoe floating on blue water with a wooden paddle laid across it")
+@sym("1f6f6", "canoe: a long low red canoe with pointed upturned ends on a strip of blue water, with a flat-bladed wooden paddle laid across it")
 def _(g):
-    P(g, "M 6 70 C 30 108 98 108 122 70 C 98 82 30 82 6 70 Z", "orange", gloss=True, bbox=(6, 70, 122, 102))
-    P(g, "M 14 72 C 36 84 92 84 114 72 C 92 78 36 78 14 72 Z", "brown", sh=False, flat=True)
-    g.xf = R(-24, 64, 68)
-    L(g, "M 24 68 H 98", 5, "wood", sh=True)
-    P(g, rr(90, 58, 24, 20, 8), "wood", sh=True)
+    hull = "M 5 62 C 20 74 40 78 64 78 C 88 78 108 74 123 62 C 116 86 100 102 80 103 H 48 C 28 102 12 86 5 62 Z"
+    P(g, hull, "red", bbox=(5, 62, 123, 103), gloss=True)
+    P(g, "M 12 68 C 28 76 44 80 64 80 C 84 80 100 76 116 68 C 100 71 84 72 64 72 C 44 72 28 71 12 68 Z", "plum", sh=False, flat=True)
+    L(g, "M 7 65 C 22 80 42 83 64 83 C 86 83 106 80 121 65", 4.5, "wood", sh=False)
+    ang = math.degrees(math.atan2(-80, 76))
+    g.xf = mm(T(26, 96), R(ang, 0, 0))
+    L(g, "M 44 0 H 111", 6.5, "wood", sh=True)
+    L(g, "M 111 -9 V 9", 7, "wood", sh=False)
+    P(g, "M -1 0 C -1 -10 12 -11 28 -9 C 38 -7 42 -3 52 -3 V 3 C 42 3 38 7 28 9 C 12 11 -1 10 -1 0 Z", "cream", sh=True, bbox=(-1, -11, 52, 11))
+    I(g, "M 9 0 H 46", "#C98A55", w=2.2)
     g.xf = None
-    sea(g, 92, 24, x=6, w=116)
+    sea(g, 93, 24)
 
 
-@sym("1f6a4", "speedboat: a white-and-blue hull in left-facing side view with a raised bow, a glass windscreen, a white wake spraying behind it and a blue sea")
+@sym("1f6a4", "speedboat: a red planing hull with a sharp raked bow lifted to the left, a low glass windscreen, an outboard motor and a spray wake thrown up from the blue sea")
 def _(g):
-    P(g, "M 8 62 H 74 L 92 48 H 108 Q 118 48 116 58 L 104 92 Q 102 98 94 98 H 36 Q 14 96 8 62 Z", "pearl", hem=True, gloss=True, bbox=(8, 48, 116, 98))
-    P(g, "M 16 76 H 102 L 98 88 Q 96 94 88 94 H 34 Q 22 92 16 76 Z", "blue", sh=False, flat=True)
-    P(g, rpoly([(60, 62), (74, 40), (92, 42), (92, 62)], 3), "glass", sh=True)
-    P(g, rr(96, 30, 6, 20, 2), "steel", hem=True, sh=False)
-    sea(g, 90, 26, x=6, w=116)
-    wake(g, ((101, 91, 5), (109, 87, 7), (116, 92, 5)))
+    spray(g, "M 96 102 C 100 88 104 70 122 60 Q 117 68 119 73 Q 123 74 123 79 Q 117 80 119 86 Q 123 90 122 102 Z", (96, 60, 123, 102))
+    for x, y, r_ in ((112, 50, 4), (120, 42, 3), (102, 56, 2.6)):
+        P(g, circ(x, y, r_), "glass", sh=False)
+    P(g, rr(98, 56, 16, 34, 6), "slate", sh=True)
+    P(g, "M 52 62 L 68 40 Q 70 37 74 37 H 88 Q 92 37 91 41 L 86 64 Z", "steel", sh=True)
+    P(g, "M 59 60 L 72 43 H 85 L 81 61 Z", "glass", sh=False, crown=0.8)
+    hull = "M 5 42 C 38 52 68 58 102 60 Q 109 60.5 108 67 L 104 92 Q 103 100 94 100 H 56 C 34 94 16 72 5 42 Z"
+    P(g, hull, "red", bbox=(5, 42, 109, 100), gloss=True)
+    P(g, "M 0 48 C 36 64 72 70 116 72 V 80 C 72 78 34 72 0 56 Z", "pearl", sh=False, clip=hull, flat=True)
+    sea(g, 90, 28)
 
 
 @sym("1f6f3", "passenger ship: a big navy hull with three tiers of white decks and rows of glass windows, a red funnel and a blue sea")
@@ -110,19 +130,20 @@ def _(g):
     sea(g, 100, 20)
 
 
-@sym("26f4", "ferry: a wide red hull with a white two-deck superstructure, glass windows, a blue funnel with a white stripe and a lowered bow ramp")
+@sym("26f4", "ferry: a wide red hull with a white two-deck superstructure, glass windows, a blue funnel with a white stripe and a blue sea")
 def _(g):
+    g.xf = T(-6, 0)
     P(g, rr(80, 18, 18, 22, 4), "blue", sh=True)
     P(g, rr(80, 24, 18, 5, 1), "pearl", sh=False)
     P(g, rr(36, 38, 74, 22, 4), "pearl", hem=True, sh=True)
     P(g, rr(26, 58, 90, 20, 4), "pearl", hem=True, sh=True)
     windows(g, grid(42, 44, 6, 1, 7, 9, 11, 0) + grid(34, 64, 7, 1, 8, 8, 11, 0))
-    L(g, "M 26 82 L 8 98", 8, "steel", sh=True, bbox=(4, 78, 30, 102))
     P(g, "M 16 78 H 124 L 114 104 Q 110 110 102 110 H 38 Q 28 110 24 104 Z", "red", gloss=True, bbox=(16, 78, 124, 110))
+    g.xf = None
     sea(g, 100, 20)
 
 
-@sym("1f6e5", "motor boat: a sleek white yacht in left-facing side view with a teal stripe, a glass cabin with a pearl roof, a small flag and a white wake")
+@sym("1f6e5", "motor boat: a sleek white yacht in left-facing side view with a teal stripe, a glass cabin with a pearl roof, a small flag and a wake curling off the stern")
 def _(g):
     P(g, "M 6 64 H 90 Q 118 64 120 80 L 112 96 Q 108 100 100 100 H 36 Q 12 96 6 64 Z", "pearl", hem=True, gloss=True, bbox=(6, 64, 120, 100))
     P(g, "M 12 82 H 114 L 110 92 Q 108 96 100 96 H 38 Q 22 94 12 82 Z", "teal", sh=False, flat=True)
@@ -130,8 +151,8 @@ def _(g):
     P(g, Shape().fill(rr(42, 46, 18, 14, 4)).fill(rr(64, 46, 20, 14, 4)), "glass", sh=False)
     I(g, "M 98 64 V 34", "#5C678F", w=2.4)
     P(g, rpoly([(98, 34), (112, 38), (98, 43)], 1.5), "red", sh=False, flat=True)
+    spray(g, "M 98 102 C 106 98 106 86 120 84 Q 115 89 117 93 Q 121 92 123 95 Q 118 97 121 102 Z", (98, 84, 123, 102))
     sea(g, 94, 24)
-    wake(g, ((104, 95, 4.5), (111, 92, 6), (117, 96, 4.5)))
 
 
 @sym("1f6a2", "cargo ship: a red hull with a pearl bridge and funnel at the stern and stacks of coloured containers on deck, on a blue sea")
@@ -139,7 +160,7 @@ def _(g):
     cols = ("orange", "blue", "green", "yellow", "purple", "red")
     for i in range(3):
         for j in range(2):
-            P(g, rr(14 + i * 24, 52 - j * 16, 22, 14, 2), cols[(i + j * 2) % 6], sh=True, flat=True)
+            P(g, rr(14 + i * 24, 57 - j * 14, 22, 15, 2), cols[(i + j * 2) % 6], sh=True, flat=True)
     P(g, rr(88, 38, 28, 34, 3), "pearl", hem=True, sh=True)
     P(g, rr(92, 24, 20, 16, 3), "pearl", hem=True, sh=True)
     P(g, rr(96, 14, 12, 12, 2), "red", sh=False)
@@ -197,6 +218,7 @@ def _(g):
 
 @sym("1f69f", "suspension railway: a pearl train car hanging from an overhead steel rail on two arms, with a purple stripe, glass windows and a rounded nose at the left")
 def _(g):
+    g.xf = T(0, 11)
     P(g, rr(6, 10, 116, 10, 5), "steel", hem=True, sh=True)
     for x in (34, 94):
         P(g, rr(x - 3.5, 18, 7, 30, 2), "storm", hem=True, sh=False)
@@ -204,6 +226,7 @@ def _(g):
     P(g, rr(8, 44, 112, 52, 18), "pearl", hem=True, gloss=True)
     P(g, rr(10, 72, 108, 8, 3), "purple", sh=False, flat=True)
     P(g, sum((Shape().fill(rr(18 + i * 19, 52, 15, 16, 4)) for i in range(5)), Shape()), "glass", sh=False)
+    g.xf = None
 
 
 def cabin(g, ramp, x, y, w=40, h=30):
@@ -212,22 +235,27 @@ def cabin(g, ramp, x, y, w=40, h=30):
     P(g, Shape().fill(rr(x - w / 2 + 5, y + 6, (w - 14) / 2, h - 14, 3)).fill(rr(x + 2, y + 6, (w - 14) / 2, h - 14, 3)), "glass", sh=False)
 
 
-@sym("1f6a0", "mountain cableway: a red gondola cabin with glass windows hanging from a steel cable that climbs diagonally past a violet mountain")
+@sym("1f6a0", "mountain cableway: a red gondola cabin with glass windows hanging upright from a wheel carriage on a steel cable that climbs diagonally past a violet mountain")
 def _(g):
     P(g, "M 4 118 L 52 50 L 78 84 L 94 66 L 124 118 Z", "rock", sh=True)
     P(g, "M 52 50 L 42 66 L 48 62 L 54 70 L 60 62 Z", "pearl", hem=True, sh=False)
-    I(g, "M 4 54 L 124 8", "#5C678F", w=3.2)
-    I(g, "M 4 62 L 124 16", "#5C678F", w=3.2)
-    g.xf = R(-21, 64, 40)
-    cabin(g, "red", 64, 54, 44, 34)
+    I(g, "M 6 50 L 122 6", "#5C678F", w=4)
+    L(g, "M 64 28 V 56", 6, "steel", sh=True)
+    g.xf = mm(T(64, 28), R(-20.8, 0, 0))
+    P(g, rr(-15, -7, 30, 10, 5), "slate", sh=True)
+    for x in (-9, 9):
+        P(g, circ(x, -6, 5), "steel", sh=False)
     g.xf = None
+    cabin(g, "red", 64, 58, 50, 40)
 
 
 @sym("1f6a1", "aerial tramway: a big blue cabin with wide glass windows hanging from a steel cable running across the sky between two supports")
 def _(g):
-    P(g, rr(6, 40, 8, 78, 2), "steel", sh=True)
-    P(g, rr(114, 40, 8, 78, 2), "steel", sh=True)
+    P(g, rr(8, 18, 9, 100, 3), "steel", sh=True)
+    P(g, rr(111, 18, 9, 100, 3), "steel", sh=True)
     I(g, "M 8 30 H 120 M 8 38 H 120", "#5C678F", w=3)
+    for x in (6, 109):
+        P(g, rr(x, 24, 13, 20, 4), "slate", sh=True)
     P(g, rr(58, 16, 12, 28, 3), "steel", sh=False)
     P(g, rr(24, 44, 80, 50, 14), "blue", sh=True, gloss=True)
     P(g, Shape().fill(rr(32, 52, 20, 22, 4)).fill(rr(56, 52, 16, 22, 4)).fill(rr(76, 52, 20, 22, 4)), "glass", sh=False)
@@ -243,7 +271,7 @@ def _(g):
         I(g, f"M {x - 7} 44 V 84 M {x + 7} 44 V 84 M {x - 22} 57 H {x + 22} M {x - 22} 71 H {x + 22}", "#E6FCFF", w=1.4, op=0.8)
     P(g, rr(40, 62, 48, 5, 2), "steel", sh=False)
     P(g, rr(46, 48, 36, 32, 8), "gold", sh=True, gloss=True)
-    P(g, Shape().fill("M 52 84 Q 64 110 76 84 Z"), "steel", sh=True)
+    P(g, Shape().fill("M 50 79 Q 64 113 78 79 Z"), "steel", sh=True)
     L(g, "M 64 96 V 108", 4, "steel", sh=False)
     P(g, circ(64, 110, 4), "red", sh=False, flat=True)
     L(g, "M 64 48 V 30", 3.5, "steel", sh=False)
@@ -303,4 +331,3 @@ def _(g):
         P(g, rr(x, 36, 8, 74, 2), "wood", sh=False, flat=True)
     P(g, rr(56, 58, 16, 12, 3), "gold", sh=True)
     I(g, Shape().disc(64, 64, 2), "#A64E29")
-

@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4a8 desc-1f4a8">
   <title id="title-1f4a8">Dashing Away (U+1F4A8)</title>
-  <desc id="desc-1f4a8">Sillymoji dashing away: three pearl-white wind streaks with curled ends rushing left to right, shaded with periwinkle-lavender hems and soft cool shadows.</desc>
+  <desc id="desc-1f4a8">Sillymoji dashing away: three pearl-white wind streaks with curled ends rushing left to right, shaded in a periwinkle-lavender ramp.</desc>
 
   <defs>
-    <filter id="s1f4a8-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s1f4a8-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
-    <filter id="s1f4a8-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s1f4a8-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1f4a8-wind-base" gradientUnits="userSpaceOnUse" cx="56" cy="45.21" r="69.21" fx="44" fy="27.14">
-      <stop offset="0%" stop-color="#E9EBF6" />
-      <stop offset="30%" stop-color="#E9EBF6" />
-      <stop offset="62%" stop-color="#B9C3E6" />
-      <stop offset="88%" stop-color="#98A4D2" />
-      <stop offset="100%" stop-color="#7E8CC4" />
+      <stop offset="0%" stop-color="#BCC5E8" />
+      <stop offset="30%" stop-color="#BCC5E8" />
+      <stop offset="62%" stop-color="#A7B2DB" />
+      <stop offset="88%" stop-color="#8F9BCB" />
+      <stop offset="100%" stop-color="#7684BC" />
     </radialGradient>
     <radialGradient id="s1f4a8-wind-bounce" gradientUnits="userSpaceOnUse" cx="62" cy="107.64" r="40.07">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.5" />
@@ -23,7 +19,6 @@
   </defs>
 
   <g id="layer-wind">
-    <g transform="translate(1.2 1.8)" fill="none" stroke="#5C678F" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f4a8-blur-shadow)"><path d="M 18 40 L 71 40 A 13.5 13.5 0 1 0 57.5 26.5" stroke-width="10" /><path d="M 18 63 L 94 63 A 15.5 15.5 0 1 1 78.5 78.5" stroke-width="10" /><path d="M 32 86 L 57 86 A 11 11 0 1 1 46 97" stroke-width="9" /></g>
     <g mask="url(#s1f4a8-clip-wind)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f4a8-wind-base)" />
       <ellipse cx="62" cy="106.82" rx="50" ry="32.86" fill="url(#s1f4a8-wind-bounce)" />

@@ -3,10 +3,6 @@
   <desc id="desc-2763">Sillymoji heart exclamation: a tall plump lineless red exclamation bar with a rounded tapering body whose dot is a small plump red heart, shaded with the Red Ramp.</desc>
 
   <defs>
-    <filter id="s2763-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s2763-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
-    <filter id="s2763-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s2763-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s2763-bar-base" gradientUnits="userSpaceOnUse" cx="62.39" cy="30.39" r="32.57" fx="59.18" fy="17.43">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
@@ -20,6 +16,10 @@
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s2763-clip-bar"><path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" /></clipPath>
+    <filter id="s2763-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s2763-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s2763-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s2763-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s2763-dot-base" gradientUnits="userSpaceOnUse" cx="60.64" cy="92.52" r="31.92" fx="54.76" fy="84.96">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
@@ -36,7 +36,6 @@
   </defs>
 
   <g id="layer-bar">
-    <path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" transform="translate(1.2 2)" fill="#9C1143" fill-opacity="0.22" filter="url(#s2763-blur-shadow)" />
     <g fill="url(#s2763-bar-base)"><path d="M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z" /></g>
     <g clip-path="url(#s2763-clip-bar)">
       <ellipse cx="64" cy="74.59" rx="13.39" ry="23.57" fill="url(#s2763-bar-bounce)" />

@@ -5,6 +5,7 @@ from reg import sym
 from animals.kit import smooth_d
 from travel.sky import crescent_d, umb_canopy, moon_face_feats  # noqa: F401
 from travel.build import cross_d_
+from travel.water_air import sea
 
 OCEAN = circ(64, 64, 56)
 
@@ -76,14 +77,12 @@ def _(g):
     globe(g, 116, 8, [(EURASIA, "green"), (JAPAN_FAR, "green"), (BORNEO, "green"), (SUMATRA, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime")])
 
 
-@sym("1f310", "globe with meridians: a blue sphere crossed by white latitude and longitude lines")
+@sym("1f310", "globe with meridians: a blue sphere crossed by bold white latitude and longitude lines")
 def _(g):
     P(g, OCEAN, "blue", bbox=(8, 8, 120, 120))
-    for rx in (22, 44):
-        I(g, Shape().stroke(ell(64, 64, rx, 54), 2.6), "#E6FCFF", op=0.85, clip=OCEAN)
-    I(g, "M 64 10 V 118 M 10 64 H 118", "#E6FCFF", w=2.6, op=0.85, clip=OCEAN)
-    for y, rx in ((36, 50), (92, 50)):
-        I(g, f"M {64 - rx} {y} Q 64 {y + (6 if y < 64 else -6)} {64 + rx} {y}", "#E6FCFF", w=2.6, op=0.85, clip=OCEAN)
+    lines = Shape().stroke(ell(64, 64, 29, 54), 4.8).stroke("M 64 8 V 120", 4.8).stroke("M 8 64 H 120", 4.8)
+    lines.stroke("M 14 37 Q 64 49 114 37", 4.8).stroke("M 14 91 Q 64 79 114 91", 4.8)
+    I(g, lines, "#E6FCFF", clip=OCEAN)
 
 
 @sym("1f5fa", "world map: a folded sky-blue paper map with six spread-out green continents, two crease lines and a red pin")
@@ -104,7 +103,8 @@ def _(g):
         I(g, f"M {x} 22 V 106", "#2B62F0", w=1.8, op=0.25, clip=c)
         I(g, f"M {x + 1.5} 22 V 106", "#FFFFFF", w=1.6, op=0.45, clip=c)
     I(g, "M 32 76 Q 48 64 62 72 Q 78 82 96 50", "#FF4545", w=2.4, op=0.9, clip=c)
-    P(g, drop_d(96, 48, 6), "red", sh=False)
+    P(g, "M 96 52 C 92 45 84 40 84 31 C 84 24 89 19 96 19 C 103 19 108 24 108 31 C 108 40 100 45 96 52 Z", "red", sh=True, bbox=(84, 19, 108, 52))
+    I(g, Shape().disc(96, 31, 4.4), "#FBFAFF")
 
 
 @sym("1f5fe", "map of Japan: a sky-blue card with the green Japanese islands in their real outline, Hokkaido at the top right and Kyushu at the lower left")
@@ -141,10 +141,10 @@ def _(g):
 # ----------------------------------------------------------------- religious
 @sym("26ea", "church: a cream church with a central steeple and blue spire, a golden cross, a round rose window, an arched door and low side wings with red roofs")
 def _(g):
-    for x in (10, 90):
-        P(g, rr(x, 78, 28, 38, 3), "cream")
-        P(g, rpoly([(x - 4, 82), (x + 32, 82), (x + 14, 62)], 3), "red")
-        windows(g, [(x + 9, 90, 10, 14)], r=5)
+    for x in (10, 86):
+        P(g, rr(x, 78, 32, 38, 3), "cream")
+        P(g, rpoly([(x - 4, 82), (x + 36, 82), (x + 16, 62)], 3), "red")
+        windows(g, [(x + (9 if x == 10 else 13), 90, 10, 14)], r=5)
     P(g, rr(40, 50, 48, 66, 3), "cream")
     P(g, rr(52, 34, 24, 24, 2), "cream")
     P(g, rpoly([(48, 38), (80, 38), (64, 19)], 2.5), "blue", gloss=True)
@@ -207,7 +207,7 @@ def _(g):
 @sym("26e9", "Shinto shrine: a vermilion torii gate with two pillars, a red cross beam and a curved plum-black top lintel on pearl footing stones")
 def _(g):
     for x in (28, 92):
-        P(g, rr(x, 36, 10, 82, 3), "red")
+        P(g, rr(x, 28, 10, 90, 2), "red")
         P(g, rr(x - 3, 112, 16, 7, 2), "pearl", hem=True, sh=False)
     P(g, rr(18, 52, 92, 9, 3), "red")
     P(g, "M 4 30 Q 64 46 124 30 L 118 20 Q 64 34 10 20 Z", "plum", gloss=True)
@@ -244,19 +244,19 @@ def _(g):
     P(g, "M 12 118 C 2 118 2 109 12 107 C 26 98 50 98 66 108 C 80 99 102 99 116 107 C 126 110 126 118 116 118 Z", "green", sh=False, bbox=(4, 100, 124, 118))
 
 
-@sym("1f30b", "volcano: a brown cone with a glowing lava crater, orange lava streams down the sides and rising grey-lavender smoke puffs")
+@sym("1f30b", "volcano: a brown cone with a glowing lava crater, orange lava flows spilling from the rim and a grey-lavender smoke cloud rising out of it")
 def _(g):
-    for x, y, r_ in ((56, 22, 12), (72, 14, 13), (84, 26, 10)):
-        P(g, circ(x, y, r_), "storm", hem=True, sh=False)
-    glow(g, 64, 48, 30, "#FF832B", 0.35)
-    cone = "M 9 116 Q 5 116 8 111 L 43 49 H 85 L 120 111 Q 123 116 119 116 Z"
-    P(g, cone, "brown", bbox=(6, 48, 122, 116))
-    for d, w in (("M 55 50 C 57 66 49 76 51 95", 9), ("M 66 50 V 72", 7), ("M 77 50 C 79 64 87 72 88 88", 8.5)):
-        L(g, d, w, "flame", sh=False, flat=True, bbox=(44, 46, 94, 104))
-    P(g, ell(64, 49, 22, 7), "flame", sh=False, flat=True)
-    P(g, ell(64, 49, 15, 3.8), "fire", sh=False, flat=True)
-    for x, y in ((34, 32), (96, 34), (24, 52)):
-        P(g, circ(x, y, 3.4), "fire", sh=False, flat=True)
+    glow(g, 64, 50, 30, "#FF832B", 0.35)
+    cone = "M 9 116 Q 5 116 8 111 L 43 51 H 85 L 120 111 Q 123 116 119 116 Z"
+    P(g, cone, "brown", bbox=(6, 50, 122, 116))
+    P(g, ell(64, 51, 22, 7), "flame", sh=False, flat=True)
+    smoke = Shape().disc(64, 45, 9).disc(57, 35, 11).disc(68, 24, 14).disc(84, 23, 11).disc(52, 24, 9)
+    P(g, smoke, "storm", hem=True, sh=False, bbox=(43, 10, 95, 54))
+    lava = Shape().fill("M 42 51 C 48 58 72 60 86 51 C 84 58 80 58 80 63 C 81 72 91 76 90 87 C 89 93 83 92 83 87 C 83 78 72 74 70 63 C 69 60 66 60 64 62 C 61 66 64 72 62 77 C 60 81 55 80 56 75 C 57 70 56 64 54 62 C 50 64 52 72 49 80 C 46 88 41 92 44 100 C 45 106 36 108 36 100 C 35 90 43 84 43 74 C 44 66 46 58 42 51 Z")
+    P(g, lava, "flame", sh=False, flat=True, bbox=(36, 51, 92, 108))
+    I(g, "M 44 52 C 54 60 74 60 84 52", "#FFE03D", w=3.4)
+    for x, y in ((30, 34), (100, 38), (22, 54)):
+        P(g, circ(x, y, 3.8), "fire", sh=False, flat=True)
 
 
 @sym("1f5fb", "Mount Fuji: a blue cone with a pearl wavy snow cap, a red rising sun behind it and a band of pearl cloud at its foot")
@@ -265,35 +265,40 @@ def _(g):
     cone = "M 14 116 C 32 98 43 56 54 36 Q 55 34 57 34 H 71 Q 73 34 74 36 C 85 56 96 98 114 116 Z"
     P(g, cone, "blue", bbox=(6, 34, 122, 116), crown=0.5)
     P(g, "M 43.4 58 C 47 49 50.5 42.5 54 36 Q 55 34 57 34 H 71 Q 73 34 74 36 C 77.5 42.5 81 49 84.6 58 L 78 55 L 72 69 L 64 57 L 56 71 L 50 56 Z", "pearl", hem=True, sh=False, clip=cone)
-    cloud(g, 30, 105, 0.62)
-    cloud(g, 98, 106, 0.58)
+    bank = Shape().fill(rr(8, 103, 112, 17, 8.5)).disc(23, 106, 12).disc(43, 103, 13).disc(63, 108, 11).disc(83, 102, 14).disc(104, 107, 12)
+    P(g, bank, "pearl", hem=True, sh=True, bbox=(8, 88, 120, 120))
 
 
-@sym("1f3d5", "camping: an orange tent with a dark open flap beside a green pine tree and a small campfire in the clearing on grassy ground")
+@sym("1f3d5", "camping: a tall orange tent with a dark open flap beside a green pine tree and a campfire on grassy ground")
 def _(g):
-    P(g, ell(64, 108, 56, 12), "green", bbox=(8, 96, 120, 120))
-    P(g, rpoly([(8, 108), (40, 34), (72, 108)], 6), "orange", bbox=(8, 34, 72, 108), gloss=True)
-    P(g, rpoly([(40, 56), (25, 108), (55, 108)], 3), "plum", sh=False, flat=True)
-    # Pine tree cleanly placed at right
-    P(g, rr(102, 92, 6, 14, 2), "wood", sh=False)
-    for y, w in ((92, 32), (74, 26), (56, 20)):
-        P(g, rpoly([(105, y - 20), (105 + w / 2, y), (105 - w / 2, y)], 3), "green", sh=(y == 92))
-    # Campfire cleanly in the open foreground clearing beside the tent, clear of the pine tree
-    L(g, "M 69 113 L 87 109 M 69 109 L 87 113", 3.8, "wood", sh=False)
-    P(g, drop_d(78, 103, 6.2), "flame", sh=False, flat=True)
-    P(g, drop_d(78, 105, 3.4), "fire", sh=False, flat=True)
+    P(g, ell(64, 105, 56, 13), "green", bbox=(8, 92, 120, 118))
+    P(g, rpoly([(8, 106), (41, 16), (76, 106)], 7), "orange", bbox=(8, 16, 76, 106), gloss=True)
+    P(g, rpoly([(41, 46), (23, 106), (59, 106)], 3), "plum", sh=False, flat=True)
+    P(g, rr(96, 86, 8, 18, 2), "wood", sh=False)
+    for y, w, h in ((90, 40, 32), (68, 33, 28), (46, 25, 26)):
+        P(g, rpoly([(100, y - h), (100 + w / 2, y), (100 - w / 2, y)], 4), "green", sh=True)
+    L(g, "M 65 116 L 89 108 M 65 108 L 89 116", 5.4, "wood", sh=True)
+    P(g, drop_d(77, 99, 10), "flame", sh=False, flat=True)
+    P(g, drop_d(77, 103, 5.4), "fire", sh=False, flat=True)
 
 
-@sym("1f3d6", "beach with umbrella: a red-and-pearl umbrella tilted over sand, with a blue sea band behind and a small yellow sun")
+@sym("1f3d6", "beach with umbrella: a red-and-pearl striped umbrella planted in the sand, with the sea behind it and a yellow sun in the sky")
 def _(g):
-    P(g, circ(100, 30, 11), "yellow", bbox=(89, 19, 111, 41))
-    P(g, rr(6, 70, 116, 46, 10), "blue", sh=False)
-    g.xf = mm(R(-14, 60, 100), S(0.82, 0.82, 60, 100))
-    L(g, "M 60 56 V 102", 6, "steel", hem=True)
-    g.xf = None
-    P(g, "M 6 98 C 36 84 92 86 122 100 V 108 Q 122 118 112 118 H 16 Q 6 118 6 108 Z", "sand", bbox=(6, 84, 122, 118))
-    g.xf = mm(R(-14, 60, 100), S(0.82, 0.82, 60, 100))
-    umb_canopy(g, "red", cx=60, top=14, bot=60, hw=48)
+    card(g, [(0, "#8CE6FF"), (55, "#E4FAFF"), (100, "#FFF3C9")])
+    P(g, circ(98, 33, 11), "yellow", sh=False, clip=CARD)
+    P(g, "M 0 66 H 128 V 120 H 0 Z", "blue", sh=False, clip=CARD, crown=0.2)
+    for x, y in ((80, 74), (100, 80), (18, 76)):
+        I(g, f"M {x} {y} q 6 -4 12 0", "#E6FCFF", w=2.4, op=0.85, clip=CARD)
+    P(g, "M 0 96 C 24 80 62 80 90 88 C 104 92 118 90 128 86 V 120 H 0 Z", "sand", sh=False, clip=CARD, bbox=(10, 82, 118, 116))
+    soft(g, ell(66, 101, 17, 4.5), "#A8702E", 0.55, 1.6, clip=CARD)
+    L(g, "M 50 40 L 66 101", 5.5, "wood", sh=False)
+    P(g, ell(66, 102, 9, 3.6), "sand", sh=False)
+    g.xf = mm(T(48, 42), R(-15, 0, 0))
+    dome = "M -37 10 C -37 -14 -20 -24 0 -24 C 20 -24 37 -14 37 10 Q 28 3 19 9 Q 9.5 3 0 9 Q -9.5 3 -19 9 Q -28 3 -37 10 Z"
+    P(g, dome, "red", bbox=(-37, -24, 37, 10), sh=True)
+    for x0, x1 in ((-19, -6), (6, 19)):
+        P(g, f"M 0 -24 Q {x1 * 1.35} -16 {x1} 14 L {x0} 14 Q {x0 * 1.35} -16 0 -24 Z", "pearl", sh=False, clip=dome, flat=True)
+    P(g, circ(0, -25, 3.2), "steel", sh=False)
     g.xf = None
 
 
@@ -309,7 +314,6 @@ def _(g):
 
 @sym("1f3dd", "desert island: a small sand island with a curved palm tree, green fronds and coconuts, on a blue sea")
 def _(g):
-    P(g, rr(4, 94, 120, 24, 10), "blue", sh=False)
     P(g, "M 18 104 C 30 84 98 84 110 104 Z", "sand", bbox=(18, 84, 110, 104))
     L(g, "M 56 94 C 62 70 62 50 72 30", 8, "wood")
     for a, ln in ((-150, 40), (-120, 38), (-90, 30), (-60, 38), (-30, 42), (-175, 30)):
@@ -318,7 +322,7 @@ def _(g):
         P(g, f"M 72 30 Q {f(mx)} {f(my)} {f(ex)} {f(ey)} Q {f(mx)} {f(my + 12)} 72 30 Z", "green", sh=False)
     for x, y in ((66, 34), (76, 36)):
         P(g, circ(x, y, 4.2), "brown", sh=False)
-    P(g, rr(10, 108, 108, 8, 4), "teal", sh=False)
+    sea(g, 96, 23)
 
 
 @sym("1f3de", "national park: a rounded scenic card with a sky-blue sky, violet mountains, a winding blue river, green pine trees and a yellow sun")
@@ -334,32 +338,26 @@ def _(g):
 
 
 # ----------------------------------------------------------------- scenic places
-def city_sil(g, ramp, win, base=108):
-    skyline(g, base, ((14, 16, 40), (30, 14, 58), (44, 18, 34), (62, 14, 66), (76, 18, 44), (94, 16, 54), (110, 8, 30)), ramp, win)
+def city_sil(g, ramp, win):
+    # heights run to y=116, the card floor, so no sky strip shows under a tower
+    skyline(g, 110, ((8, 22, 42), (30, 14, 60), (44, 18, 36), (62, 14, 68), (76, 18, 46), (94, 16, 56), (110, 10, 32)), ramp, win)
 
 
-@sym("1f301", "foggy: a pale lavender card with a red suspension bridge, two towers and cables, half hidden in pearl fog bands")
+@sym("1f301", "foggy: a lavender-grey card with a bold red suspension bridge, two towers and cables, crossed by bands of fog")
 def _(g):
-    card(g, [(0, "#C5CCE6"), (60, "#E9EBF6"), (100, "#FAF9FF")])
-    for x in (36, 90):
-        P(g, rr(x, 34, 8, 80, 2), "red", sh=False, clip=CARD)
-        P(g, rr(x - 3, 54, 14, 5, 2), "red", sh=False, clip=CARD)
-        P(g, rr(x - 3, 80, 14, 5, 2), "red", sh=False, clip=CARD)
-    spans = (
-        ((10, 70), (22, 72), (40, 36), (0.3, 0.65)),
-        ((40, 36), (67, 100), (94, 36), (0.16, 0.32, 0.5, 0.68, 0.84)),
-        ((94, 36), (110, 72), (118, 70), (0.35, 0.7)),
-    )
-    for (x0, y0), (x1, y1), (x2, y2), ts in spans:
-        for t in ts:
-            mt = 1 - t
-            px = mt * mt * x0 + 2 * mt * t * x1 + t * t * x2
-            py = mt * mt * y0 + 2 * mt * t * y1 + t * t * y2
-            I(g, f"M {f(px)} 84 V {f(py)}", "#C9164B", w=1.2, op=0.75, clip=CARD)
-    I(g, "M 10 70 Q 22 72 40 36 Q 67 100 94 36 Q 110 72 118 70", "#C9164B", w=2.6, clip=CARD)
-    I(g, "M 10 84 H 118", "#9C1143", w=4, clip=CARD)
-    for y, x0, w in ((60, 8, 90), (82, 30, 96), (100, 10, 80)):
-        soft(g, rr(x0, y, w, 14, 7), "#FFFFFF", 0.92, 3.2, clip=CARD)
+    card(g, [(0, "#8F99C4"), (55, "#B4BCDB"), (100, "#99A2CC")])
+    I(g, "M 8 72 Q 24 68 38 26 Q 64 110 90 26 Q 104 68 120 72", "#C9164B", w=4.6, clip=CARD)
+    for x in (18, 28, 48, 56, 64, 72, 80, 100, 110):
+        y = {18: 66, 28: 52, 48: 50, 56: 63, 64: 68, 72: 63, 80: 50, 100: 52, 110: 66}[x]
+        I(g, f"M {x} {y} V 86", "#C9164B", w=2.4, clip=CARD)
+    for x in (32, 84):
+        P(g, rr(x, 22, 12, 98, 3), "red", sh=False, clip=CARD, flat=True)
+        for y in (40, 58):
+            I(g, rr(x + 3.5, y, 5, 10, 2), "#B4BCDB", clip=CARD)
+    P(g, rr(8, 82, 112, 9, 2), "red", sh=False, clip=CARD, flat=True)
+    fog = "#DCE1F2"
+    soft(g, Shape().fill(rr(0, 62, 58, 11, 5.5)).fill(rr(20, 68, 56, 10, 5)), fog, 0.88, 1.4, clip=CARD)
+    soft(g, Shape().fill(rr(48, 97, 90, 13, 6.5)).fill(rr(-6, 104, 86, 14, 7)).disc(76, 102, 10).disc(36, 108, 11), fog, 0.95, 1.4, clip=CARD)
 
 
 @sym("1f303", "night with stars: a deep indigo card with a skyline of dark towers with lit yellow windows, a crescent moon and white stars")
@@ -375,8 +373,19 @@ def _(g):
 def _(g):
     card(g, [(0, "#8CE6FF"), (70, "#C8F3FF"), (100, "#FFFFFF")])
     P(g, circ(98, 30, 9), "yellow", sh=False, clip=CARD)
-    skyline(g, 108, ((14, 18, 44), (30, 16, 66), (46, 20, 38), (66, 16, 72), (82, 20, 50), (102, 14, 34)), "steel", "#4BB6FF")
-    skyline(g, 108, ((22, 14, 30), (58, 12, 40), (92, 14, 26)), "blue", "#C8F3FF")
+    front = ((20, 18, 34), (56, 16, 44), (90, 18, 30))
+    for x, w, h in ((8, 24, 46), (30, 16, 68), (46, 20, 40), (66, 16, 74), (82, 20, 52), (102, 18, 36)):
+        P(g, rr(x, 110 - h, w, h + 8, 2), "steel", sh=False, clip=CARD)
+        panes = Shape()
+        for y in range(116 - h, 104, 10):
+            for xx in range(x + 3, x + w - 4, 7):
+                # a pane is dropped rather than sliced by a nearer block
+                if 8 < xx < 117 and not any(fx - 4 < xx < fx + fw + 1 and y + 5 > 110 - fh - 1 for fx, fw, fh in front):
+                    panes.fill(rr(xx, y, 3.6, 5, 0.8))
+        I(g, panes, "#4BB6FF", clip=CARD)
+    for x, w, h in front:
+        P(g, rr(x, 110 - h, w, h + 8, 2), "blue", sh=False, clip=CARD)
+        I(g, sum((Shape().fill(rr(x + 3.5 + c * 7, 116 - h + r * 10, 4, 5, 0.8)) for c in range(2) for r in range((h - 8) // 10)), Shape()), "#C8F3FF", clip=CARD)
 
 
 @sym("1f304", "sunrise over mountains: a warm card with a yellow sun rising between layered violet mountains under a pink-to-gold sky")
@@ -401,7 +410,7 @@ def _(g):
 @sym("1f306", "cityscape at dusk: a card with a violet-orange sky, a dark plum skyline lit with yellow windows and a low pink sun")
 def _(g):
     card(g, [(0, "#401C8C"), (45, "#DE3885"), (85, "#FF9A5C")])
-    P(g, circ(36, 82, 14), "orange", sh=False, clip=CARD)
+    P(g, circ(53, 64, 13), "orange", sh=False, clip=CARD)
     city_sil(g, "slate", "#FFE03D")
 
 
@@ -537,15 +546,23 @@ def _(g):
     P(g, circ(64, 58, 8), "gold", sh=False)
 
 
-@sym("1f3a2", "roller coaster: a red track looping over hills on steel supports with a little blue car near the first crest")
+@sym("1f3a2", "roller coaster: a red track looping over hills on steel supports with a blue car full of riders cresting the first hill")
 def _(g):
-    pts = [(8, 96), (18, 46), (32, 24), (46, 42), (56, 78), (66, 92), (76, 72), (86, 34), (100, 22), (114, 40), (120, 74)]
-    for x, y in pts:
-        if y < 104:
-            I(g, f"M {x} {y} V 116", "#92A0C4", w=2.8)
+    pts = [(8, 108), (17, 70), (35, 50), (52, 68), (59, 92), (69, 102), (79, 86), (88, 52), (101, 40), (114, 54), (120, 84)]
+    for x, y in pts[1:]:
+        I(g, f"M {x} {y} V 116", "#92A0C4", w=2.8)
     I(g, "M 6 116 H 122", "#5C678F", w=3)
     L(g, catmull(pts), 7, "red", sh=True, flat=True)
-    P(g, "M 16 9 Q 16 5 20 5 H 23 Q 26 5 27 8 L 28 11 H 45 Q 49 11 49 15 Q 49 23 41 23 H 24 Q 16 23 16 15 Z", "blue", sh=True)
+    g.xf = mm(T(35, 52), R(6, 0, 0))
+    for x in (-13, 5):
+        L(g, f"M {x - 6} -30 L {x - 2} -20 M {x + 7} -31 L {x + 3} -20", 3.6, "skin", sh=False, flat=True)
+        P(g, circ(x, -27, 7), "skin", sh=False)
+    P(g, "M -24 -23 H 10 Q 25 -21 26 -11 Q 26 -7 21 -7 H -20 Q -24 -7 -24 -11 Z", "blue", sh=True, bbox=(-24, -23, 26, -7))
+    P(g, rr(-22, -16, 40, 3.6, 1.8), "yellow", sh=False, flat=True)
+    for x in (-13, 14):
+        P(g, circ(x, -6, 5.5), "slate", sh=False)
+        P(g, circ(x, -6, 2), "steel", sh=False)
+    g.xf = None
 
 
 @sym("1f488", "barber pole: a glass cylinder with diagonal red and blue stripes on pearl, capped with steel top and bottom plates and a ball")

@@ -46,6 +46,7 @@ class W(G):
         self.sh = []
         self.xf = None
         self.fit = None
+        self.place = None
 
 
 def ell(cx, cy, rx, ry):
@@ -167,6 +168,9 @@ def finish(g, shadow_op=0.2):
         g.defs.append(f'<mask id="{g.i("cs-mask")}" maskUnits="userSpaceOnUse" x="{mx0}" y="{my0}" width="{mx1 - mx0}" height="{my1 - my0}">{body}</mask>')
     if g.fit:
         g.layers.insert(0, f'  <g id="fit" transform="matrix({" ".join(f(v) for v in g.fit)})">')
+        g.layers.append("  </g>")
+    if g.place:  # optical centring / scale of the finished drawing, outside the bleed-guard refit
+        g.layers.insert(0, f'  <g id="place" transform="matrix({" ".join(f(v) for v in g.place)})">')
         g.layers.append("  </g>")
     return g
 
@@ -372,3 +376,26 @@ def bez(p0, p1, p2, p3, t):
     mt = 1 - t
     return (mt**3 * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t**3 * p3[0],
             mt**3 * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t**3 * p3[1])
+
+
+def tube_outline_d(segs, stops, n=18):
+    """Smooth filled outline of a tube along cubic segments [(p0, c1, c2, p3), ...]; stops = [(t, width), ...] over t in 0..1."""
+    pts, tans = [], []
+    for p0, c1, c2, p3 in segs:
+        for k in range(n):
+            t, u = k / n, 1 - k / n
+            pts.append(tuple(u ** 3 * p0[i] + 3 * u * u * t * c1[i] + 3 * u * t * t * c2[i] + t ** 3 * p3[i] for i in (0, 1)))
+            tans.append(tuple(u * u * (c1[i] - p0[i]) + 2 * u * t * (c2[i] - c1[i]) + t * t * (p3[i] - c2[i]) for i in (0, 1)))
+    pts.append(segs[-1][3])
+    tans.append(tuple(segs[-1][3][i] - segs[-1][2][i] for i in (0, 1)))
+    run = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        run.append(run[-1] + math.dist(a, b))
+    left, right = [], []
+    for (x, y), (tx, ty), s in zip(pts, tans, run):
+        t = s / run[-1]
+        (t0, w0), (t1, w1) = next((a, b) for a, b in zip(stops, stops[1:]) if t <= b[0] + 1e-9)
+        h = (w0 + (w1 - w0) * (t - t0) / (t1 - t0)) / 2 / (math.hypot(tx, ty) or 1.0)
+        left.append((x - ty * h, y + tx * h))
+        right.append((x + ty * h, y - tx * h))
+    return poly_d(left + right[::-1])

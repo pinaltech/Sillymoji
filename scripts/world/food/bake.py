@@ -53,42 +53,38 @@ def _(g):
         I(g, f"M {x} 72 C {x + 4} 60 {x + 12} 50 {x + 20} 43", "#FFE3A8", w=1.4, op=0.8)
 
 
-@sym("1f950", "croissant: a golden flaky crescent croissant of overlapping buttery segments with caramel fold lines, the fat middle ringed by smaller tapering side segments curling to two tips")
+@sym("1f950", "croissant: a plump golden crescent of five overlapping rolled segments, fat in the middle and tapering to rounded tips that curl down, with flaky caramel folds")
 def _(g):
-    # one tapered crescent (width profile along an arc centreline), bands shown as wrap creases
-    acx, acy, ar, sq = 64, 112, 46, 0.92
-    a0, a1 = -172, -8
+    cx, cy = 64, 98
 
-    def C(t):
-        th = math.radians(a0 + (a1 - a0) * t)
-        return acx + ar * math.cos(th), acy + ar * math.sin(th) * sq, th
-    Wd = lambda t: 3.5 + 20 * math.sin(math.pi * t) ** 0.9
-    out_, in_ = [], []
-    for k in range(25):
-        t = k / 24
-        x, y, th = C(t)
-        nx, ny = math.cos(th), math.sin(th) * sq
-        nl = math.hypot(nx, ny)
-        out_.append((x + nx / nl * Wd(t), y + ny / nl * Wd(t)))
-        in_.append((x - nx / nl * Wd(t) * 0.8, y - ny / nl * Wd(t) * 0.8))
-    body = catmull(out_ + in_[::-1], closed=True)
-    P(g, body, "crust", bbox=(8, 40, 120, 118), gloss=True, crown=0.7)
-    # wrap creases: curved bands bowing toward the middle, caramel shadow + light ridge
-    cr, lt = Shape(), Shape()
-    for t in (0.14, 0.27, 0.4, 0.6, 0.73, 0.86):
-        x, y, th = C(t)
-        nx, ny = math.cos(th), math.sin(th) * sq
-        nl = math.hypot(nx, ny); nx, ny = nx / nl, ny / nl
-        tx, ty = -ny, nx
-        bow = (6 if t < 0.5 else -6) * math.sin(math.pi * t)
-        w = Wd(t)
-        p0 = (x + nx * w * 1.1, y + ny * w * 1.1); p2 = (x - nx * w * 0.9, y - ny * w * 0.9)
-        p1 = (x + tx * bow, y + ty * bow)
-        cr = cr + Shape().stroke(f"M {f(p0[0])} {f(p0[1])} Q {f(p1[0])} {f(p1[1])} {f(p2[0])} {f(p2[1])}", 2.2)
-        o = 2.6 if t < 0.5 else -2.6
-        lt = lt + Shape().stroke(f"M {f(p0[0] + tx * o)} {f(p0[1] + ty * o)} Q {f(p1[0] + tx * o)} {f(p1[1] + ty * o)} {f(p2[0] + tx * o)} {f(p2[1] + ty * o)}", 1.4)
-    soft(g, cr, "#854434", 0.55, 1.0, clip=body)
-    I(g, lt, "#FFE3A8", op=0.55, clip=body)
+    def at(a, r):
+        return cx + r * math.sin(math.radians(a)), cy - r * 0.94 * math.cos(math.radians(a))
+
+    def seg(a0, r0, a1, r1, mid, bulge):
+        """segment between two angles: (inner, outer) radius at each end; the outer edge swells by `bulge`"""
+        am = (a0 + a1) / 2
+        rin, rout = (r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2
+        q = lambda a, r: f"{f(at(a, r)[0])} {f(at(a, r)[1])}"
+        e0, e1 = (r0[1] - r0[0]) / 2, (r1[1] - r1[0]) / 2
+        return (f"M {q(a0, r0[1])} Q {q(am, rout + bulge)} {q(a1, r1[1])} Q {q(a1 + mid, (r1[0] + r1[1]) / 2)} {q(a1, r1[0])} "
+                f"Q {q(am, rin - 3)} {q(a0, r0[0])} Q {q(a0 - mid, (r0[0] + r0[1]) / 2)} {q(a0, r0[1])} Z")
+    parts = []
+    for s in (-1, 1):
+        parts.append((s, seg(s * 68, (38, 61), s * 100, (43, 52), s * 7, 5)))
+    for s in (-1, 1):
+        parts.append((s, seg(s * 40, (30, 70), s * 74, (37, 63), s * 9, 9)))
+    for s in (-1, 1):
+        parts.append((s, seg(s * 14, (25, 75), s * 47, (30, 69), s * 9, 9)))
+    parts.append((0, seg(-23, (24, 76), 23, (24, 76), 8, 12)))
+    for s, d in parts:
+        P(g, d, "crust", sh=True, gloss=False)
+    # a fold along the middle of every segment keeps them separate at small sizes
+    for a, r0, r1 in ((0, 36, 70), (-33, 40, 66), (33, 40, 66), (-58, 42, 60), (58, 42, 60)):
+        x0, y0 = at(a * .8, r0)
+        x1, y1 = at(a * 1.05, r1)
+        mx, my = at(a, (r0 + r1) / 2)
+        d = f"M {f(x0)} {f(y0)} Q {f(mx + (5 if a >= 0 else -5))} {f(my)} {f(x1)} {f(y1)}"
+        I(g, d, "#9A5228", w=2.6, op=0.45)
 
 
 @sym("1f956", "baguette bread: a long golden baguette lying along the diagonal with five pale slanted scoring cuts, rounded tapered ends and a crust")
@@ -97,12 +93,15 @@ def _(g):
     g.xf = R(-42, 64, 64)
     body = catmull([(-12, 64), (-4, 54), (16, 48.5), (64, 47), (112, 48.5), (132, 54), (140, 64), (132, 74), (112, 80), (64, 82), (16, 80), (-4, 74)], closed=True)
     P(g, body, "crust", bbox=(-12, 47, 140, 82), gloss=True, crown=0.7)
-    # five overlapping diagonal scores (grigne): opened crumb, dark lower lip, light upper lip
-    for x in (14, 40, 66, 92, 118):
-        cut = f"M {x - 12} 72 C {x - 6} 62 {x + 4} 55 {x + 14} 53 C {x + 15} 55 {x + 14} 57 {x + 12} 58 C {x + 4} 61 {x - 4} 67 {x - 8} 74 C {x - 10} 75 {x - 12} 74 {x - 12} 72 Z"
-        P(g, cut, "crumb", sh=False, gloss=False, flat=True, bbox=(x - 12, 53, x + 15, 75))
-        I(g, f"M {x - 8} 74 C {x - 4} 67 {x + 4} 61 {x + 12} 58", "#854434", w=1.6, op=0.55)
-        I(g, f"M {x - 12} 72 C {x - 6} 62 {x + 4} 55 {x + 14} 53", "#FFE3A8", w=1.2, op=0.8)
+    # scores stay well inside the crust and differ a little in length and angle
+    for x, y, h, a in ((17, 64.5, 11.5, -34), (41, 63.5, 15, -28), (66, 65, 16.5, -36), (90, 63.5, 14.5, -29), (111, 64.5, 10.5, -35)):
+        def lens(up, lo, dx=0, dy=0):
+            return (f"M {f(x - h + dx)} {f(y + dy)} Q {f(x + dx)} {f(y - up + dy)} {f(x + h + dx)} {f(y + dy)} "
+                    f"Q {f(x + dx)} {f(y + lo + dy)} {f(x - h + dx)} {f(y + dy)} Z")
+        g.xf = mm(R(-42, 64, 64), R(a, x, y))
+        P(g, lens(10, 10), "toast", sh=False, gloss=False, flat=True, bbox=(x - h, y - 6, x + h, y + 6))
+        P(g, lens(6, 9, dy=0.8), "crumb", sh=False, gloss=False, flat=True, bbox=(x - h, y - 6, x + h, y + 6))
+        I(g, f"M {f(x - h + 2)} {f(y - 1.5)} Q {f(x)} {f(y - 7)} {f(x + h - 2)} {f(y - 1.5)}", "#854434", w=2, op=0.65)
     g.xf = None
 
 
@@ -112,34 +111,37 @@ def _(g):
     rnd = random.Random(1103)
     # teardrop naan lying diagonally (narrow end upper right), thin darker underside showing at the front
     g.xf = R(-24, 64, 66)
-    pts = [(6, 66), (12, 48), (30, 38), (56, 38), (84, 44), (108, 54), (124, 64), (108, 76), (84, 86), (56, 94), (30, 94), (12, 84)]
+    pts = [(6, 66), (12, 48), (30, 38), (56, 38), (84, 44), (106, 52), (119, 59), (121, 67), (114, 74), (102, 80), (84, 87), (56, 94), (30, 94), (12, 84)]
     under = catmull([(x, y + 5) for x, y in pts], closed=True)
     top = catmull(pts, closed=True)
     P(g, under, "toast", sh=True, bbox=(6, 43, 124, 99), gloss=False, crown=0.3)
     P(g, top, "naan", sh=False, bbox=(6, 38, 124, 94), gloss=False, crown=0.7)
-    # low soft puffs (light) with soft shade beneath - no discrete discs
-    for x, y, rx, ry in ((30, 58, 14, 8), (60, 54, 16, 8), (90, 62, 12, 6), (44, 78, 14, 7), (74, 80, 12, 6)):
-        soft(g, ell(x + 1, y + 4, rx, ry * 0.7), "#C8915A", 0.35, 3, clip=top)
-        soft(g, ell(x, y, rx * 0.8, ry * 0.6), "#FFFCEA", 0.7, 2.6, clip=top)
-    # leopard char: scattered irregular soft blotches, denser on the puffs
-    ch = Shape()
-    for _ in range(26):
-        x, y = rnd.uniform(16, 112), rnd.uniform(44, 90)
-        ch = ch + Shape().fill(ell(x, y, rnd.uniform(1.2, 3.6), rnd.uniform(0.9, 2.2))).tf(R(rnd.uniform(-40, 40), x, y))
-    soft(g, ch, "#7A3A22", 0.65, 0.7, clip=top)
+
+    def patch(x, y, rx, ry):
+        ring = [(x + rx * k * math.cos(i * math.pi / 4), y + ry * k * math.sin(i * math.pi / 4)) for i, k in ((i, rnd.uniform(.78, 1.2)) for i in range(8))]
+        return catmull(ring, closed=True)
+    # crisp baked blisters with scorched hearts, then a scatter of small freckles
+    for x, y, rx, ry in ((32, 56, 11, 8), (64, 51, 9, 6), (91, 62, 10, 7), (48, 76, 12, 8), (78, 76, 8, 6), (20, 74, 5, 4)):
+        I(g, patch(x, y, rx * .9, ry * .9), "#E8AC62", clip=top)
+        I(g, patch(x + rx * .15, y + ry * .15, rx * .42, ry * .42), "#A85E2C", clip=top)
+    fr = Shape()
+    for x, y in ((22, 60), (46, 47), (49, 61), (76, 61), (79, 49), (105, 66), (33, 86), (63, 68), (64, 87), (92, 77), (110, 61), (16, 66), (38, 68), (57, 40)):
+        fr = fr + Shape().fill(ell(x, y, rnd.uniform(1.8, 2.8), rnd.uniform(1.4, 2))).tf(R(rnd.uniform(-40, 40), x, y))
+    I(g, fr, "#A8602E", clip=top)
     g.xf = None
 
 
 @sym("1f968", "pretzel: a glossy golden-brown twisted pretzel knot with smooth continuous rounded loops and a braided central twist, sprinkled with chunky white salt crystals")
 def _(g):
     W_ = 15
-    # main rope: right lobe -> belly -> left lobe (the two arms are drawn separately so they cross at the twist)
-    loop = catmull([(70, 52), (84, 32), (100, 26), (114, 40), (113, 64), (102, 88), (84, 104), (64, 109), (44, 104), (26, 88), (15, 64), (14, 40), (28, 26), (44, 32), (58, 52)])
-    P(g, Shape().stroke(loop, W_), "crust", sh=True, bbox=(6, 18, 122, 117), gloss=True, crown=0.7)
-    # arm A (under): from the right lobe down to rest on the belly at lower left
-    L(g, catmull([(70, 52), (60, 70), (50, 86), (44, 98)]), W_, "crust", sh=True, bbox=(36, 44, 78, 106), gloss=True, crown=0.6)
-    # arm B (over): from the left lobe down to rest on the belly at lower right
-    L(g, catmull([(58, 52), (68, 70), (78, 86), (84, 98)]), W_, "crust", sh=True, bbox=(50, 44, 92, 106), gloss=True, crown=0.6)
+    bb = (6, 18, 122, 117)
+    # one unbroken rope: up through the twist, round both lobes and the belly, back through the twist
+    rope = catmull([(44, 99), (60, 72), (70, 52), (84, 32), (100, 26), (114, 40), (113, 64), (102, 88), (84, 104), (64, 109),
+                    (44, 104), (26, 88), (15, 64), (14, 40), (28, 26), (44, 32), (58, 52), (68, 72), (84, 99)])
+    P(g, Shape().stroke(rope, W_), "crust", sh=True, bbox=bb, gloss=True, crown=0.7)
+    # repaint the upper strand and both ends with the same shading, so only their shadows show what lies on top
+    for d in (catmull([(44, 32), (58, 52), (68, 72), (84, 99)]), catmull([(56, 79), (50, 89), (44, 99)])):
+        P(g, Shape().stroke(d, W_), "crust", sh=True, bbox=bb, gloss=True, crown=0.7)
     for x, y, a in ((14, 52, 20), (35, 28, -30), (101, 27, 30), (113, 62, -15), (50, 104, 20), (78, 105, -25), (27, 89, 45), (101, 89, -45), (55, 78, 10), (67, 68, -20)):
         I(g, Shape().fill(rr(x - 3, y - 2.2, 6, 4.4, 1.2)).tf(R(a, x, y)), "#FFFFFF", op=0.95)
 
@@ -196,11 +198,12 @@ def _(g):
     P(g, pk, "waffpock", sh=False, bbox=(24, 28, 108, 108), flat=True)
     I(g, lip, "#6E2E2A", op=0.45, clip=top)
     I(g, lit, "#FFE3A8", op=0.6, clip=top)
-    # one glossy syrup pool upper-right that runs down a pocket column, butter cube off-centre upper-left
-    syr = catmull([(60, 40), (68, 30), (84, 28), (98, 32), (104, 44), (98, 52), (100, 62), (93, 66), (92, 84), (88, 89), (84, 84), (84, 68), (74, 64), (66, 66), (60, 58), (62, 50)], closed=True)
-    P(g, syr, "syrup", sh=False, bbox=(58, 26, 106, 90), gloss=False, crown=0.5, op=0.82)
-    P(g, "M 34 44 L 58 42 L 60 50 L 36 53 Z", "butter", sh=True, bbox=(34, 42, 60, 53), gloss=False, crown=0.4)
-    P(g, "M 36 36 L 56 34 L 58 42 L 34 44 Z", "butter", sh=False, bbox=(34, 34, 58, 44), gloss=False, crown=0.9)
+    # opaque syrup pooled round the butter, running down the grid and dripping over the front edge
+    syr = ("M 40 62 C 34 48 48 40 60 43 C 70 33 94 38 92 54 C 100 66 92 78 82 75 L 82 115 C 82 125 69 125 69 115 L 69 84 "
+           "C 69 76 63 75 61 80 C 59 92 46 91 47 81 C 48 73 44 69 40 62 Z")
+    P(g, syr, "syrup", sh=True, bbox=(36, 34, 98, 123), gloss=False, crown=0.5)
+    P(g, "M 50 56 L 80 53 L 81 63 Q 81 66 78 66 L 54 68 Q 51 68 51 65 Z", "butter", sh=True, bbox=(50, 53, 81, 68), gloss=False, crown=0.4)
+    P(g, "M 52 45 Q 52 43 54 43 L 74 41 Q 77 41 78 43 L 80 53 L 50 56 Z", "butter", sh=False, bbox=(50, 41, 80, 56), gloss=False, crown=0.9)
     g.xf = None
 
 
@@ -208,18 +211,20 @@ def _(g):
 def _(g):
     # triangular prism, 3/4 view: depth vector (18,-16), steeper than the 82:44 slope so the top plane opens up
     front = rpoly([(10, 108), (10, 80), (92, 36), (92, 108)], [4, 4, 0.5, 1.5])
-    top = rpoly([(10, 80), (92, 36), (110, 20), (28, 64)], [1.5, 0.5, 3, 4])
-    rind = rpoly([(92, 36), (110, 20), (110, 92), (92, 108)], [0.5, 3, 4, 1.5])
-    P(g, rind, "cheeserind", bbox=(92, 24, 114, 108), gloss=False, crown=0.4)
-    P(g, top, "cheesetop", sh=False, bbox=(10, 24, 114, 80), gloss=False, crown=0.6)
+    top = poly_d([(2, 84), (92, 36), (120, 12), (26, 60)])
+    rind = poly_d([(92, 36), (120, 12), (120, 92), (92, 114)])
+    # one rounded outline; both planes are cut from it, so no face can poke past a corner
+    whole = rpoly([(10, 108), (10, 80), (28, 64), (110, 20), (110, 92), (92, 108)], [4, 4, 3, 7, 4, 1.5])
+    P(g, whole, "cheeserind", bbox=(92, 24, 114, 108), gloss=False, crown=0.4)
+    P(g, top, "cheesetop", sh=False, bbox=(10, 24, 114, 80), gloss=False, crown=0.6, clip=whole)
     P(g, front, "cheese", sh=False, bbox=(10, 36, 92, 108), gloss=False, crown=0.7)
+    I(g, "M 12 79 L 92 36 L 92 107", "#E0901E", w=2, op=0.75)
     # holes: shaded inner wall at upper-left, lit floor at lower-right; one bitten into the top edge
     for x, y, rx, ry in ((30, 94, 9, 7.5), (62, 90, 7, 6), (74, 62, 8, 7), (46, 74, 5, 4.4), (101, 62, 4, 6)):
         clip = rind if x > 92 else front
         I(g, Shape().fill(ell(x, y, rx, ry)), "#C8741E", op=0.85, clip=clip)
         I(g, Shape().fill(ell(x + rx * 0.2, y + ry * 0.22, rx * 0.78, ry * 0.7)), "#FFC83E", op=0.95, clip=clip)
     I(g, Shape().fill(ell(58, 50, 5.5, 3)).tf(R(-28, 58, 50)), "#E8A030", op=0.9, clip=top)
-    I(g, "M 16 78 L 88 39", "#FFFBD0", w=2.4, op=0.85)
 
 
 @sym("1f356", "meat on bone: a thick glazed roasted barrel of meat skewered on a pale bone whose rounded knobs stick out of both ends, tilted diagonally")
@@ -248,18 +253,10 @@ def _(g):
     P(g, rr(59.5, 80, 9, 30, 4), "bone2", sh=True, bbox=(59, 80, 69, 110), crown=0.5)
     P(g, circ(58.5, 112, 6.2), "bone2", sh=True, bbox=(52, 106, 65, 118), crown=0.6)
     P(g, circ(70, 112, 6.2), "bone2", sh=True, bbox=(63, 106, 77, 118), crown=0.6)
-    # plump teardrop drumstick tapering into a short neck, with a crispy bumpy outline
-    base = [(64, 8), (84, 12), (98, 28), (100, 50), (92, 68), (78, 80), (70, 88), (58, 88), (50, 80), (36, 68), (28, 50), (30, 28), (44, 12)]
-    pts = []
-    for i, (x, y) in enumerate(base):
-        if 1 <= i <= 4 or 9 <= i <= 12:
-            dx, dy = x - 64, y - 46
-            k = 1 + rnd.uniform(-0.03, 0.04)
-            pts.append((64 + dx * k, 46 + dy * k))
-        else:
-            pts.append((x, y))
-    body = catmull(pts, closed=True)
-    P(g, body, "friedc", bbox=(28, 8, 100, 88), gloss=False, crown=0.7)
+    # one smooth plump teardrop drawn into the neck around the bone
+    body = ("M 64 8 C 88 8 102 24 102 44 C 102 62 89 70 79 78 C 73 83 73 88 71 90 C 67 94 61 94 57 90 C 55 88 55 83 49 78 "
+            "C 39 70 26 62 26 44 C 26 24 40 8 64 8 Z")
+    P(g, body, "friedc", bbox=(26, 8, 102, 93), gloss=False, crown=0.7)
     cr = Shape()
     for _ in range(22):
         x, y = rnd.uniform(36, 94), rnd.uniform(16, 78)

@@ -30,9 +30,9 @@
       <stop offset="100%" stop-color="#8F5239" />
     </linearGradient>
     <linearGradient id="s1f469-1f3fe-200d-1f52c-glass-a1" gradientUnits="userSpaceOnUse" x1="81.25" y1="84.13" x2="106.82" y2="116.08">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
-      <stop offset="60%" stop-color="#E9EBF6" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#C5CCE6" stop-opacity="0.86" />
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#E3E9FA" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#C5CCE6" stop-opacity="0.94" />
     </linearGradient>
     <filter id="s1f469-1f3fe-200d-1f52c-blur-1p6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.6" />
@@ -128,11 +128,13 @@
     <path id="smile-a1" d="M 57.48 69.82 Q 64 75.18 70.52 69.82" fill="none" stroke="#3B1A2E" stroke-width="2.81" stroke-linecap="round" />
     <ellipse cx="55.95" cy="58.31" rx="7.16" ry="6.8" fill="#FFFFFF" fill-opacity="0.12" stroke="#3B1A2E" stroke-width="1.66" /><ellipse cx="72.05" cy="58.31" rx="7.16" ry="6.8" fill="#FFFFFF" fill-opacity="0.12" stroke="#3B1A2E" stroke-width="1.66" /><path d="M 62.98 57.8 Q 64 55.76 65.02 57.8" fill="none" stroke="#3B1A2E" stroke-width="1.66" stroke-linecap="round" />
     <path d="M 41.38 56.78 C 40.1 38.89 49.05 21.76 64 21.76 C 78.95 21.76 87.9 38.89 86.62 56.78 C 83.56 47.58 77.16 39.4 67.96 36.07 C 65.15 35.05 61.83 34.8 59.27 36.33 C 51.86 40.42 45.47 47.83 41.38 56.78 Z" fill="url(#s1f469-1f3fe-200d-1f52c-hair-chestnut-a1)" />
-    <g clip-path="url(#s1f469-1f3fe-200d-1f52c-clip-torso-a1)"><path d="M 91.1 85.92 L 98.25 85.92 L 98.25 96.14 L 106.94 113.78 C 108.48 116.85 106.69 118.38 104.39 118.38 L 84.96 118.38 C 82.66 118.38 80.87 116.85 82.4 113.78 L 91.1 96.14 Z" fill="#2D1236" fill-opacity="0.22" filter="url(#s1f469-1f3fe-200d-1f52c-blur-1p6)" /></g>
+    <g clip-path="url(#s1f469-1f3fe-200d-1f52c-clip-torso-a1)"><path d="M 91.1 85.92 L 98.25 85.92 L 98.25 96.14 L 106.94 113.78 C 108.48 116.85 106.69 118.38 104.39 118.38 L 84.96 118.38 C 82.66 118.38 80.87 116.85 82.4 113.78 L 91.1 96.14 Z" fill="#2D1236" fill-opacity="0.3" filter="url(#s1f469-1f3fe-200d-1f52c-blur-1p6)" /></g>
     <path d="M 90.46 84.13 L 97.61 84.13 L 97.61 94.36 L 106.31 111.99 C 107.84 115.06 106.05 116.59 103.75 116.59 L 84.32 116.59 C 82.02 116.59 80.23 115.06 81.77 111.99 L 90.46 94.36 Z" fill="url(#s1f469-1f3fe-200d-1f52c-glass-a1)" />
     <g clip-path="url(#s1f469-1f3fe-200d-1f52c-clip-flask-a1)"><path d="M 83.04 107.39 C 90.2 104.58 97.87 109.69 105.54 106.62 L 109.37 117.36 L 78.7 117.36 Z" fill="url(#s1f469-1f3fe-200d-1f52c-liq-a1)" /></g>
+    <path d="M 90.46 84.13 L 97.61 84.13 L 97.61 94.36 L 106.31 111.99 C 107.84 115.06 106.05 116.59 103.75 116.59 L 84.32 116.59 C 82.02 116.59 80.23 115.06 81.77 111.99 L 90.46 94.36 Z" fill="none" stroke="#7F8CC4" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.95" />
+    <path d="M 88.67 84.13 L 99.4 84.13" fill="none" stroke="#7F8CC4" stroke-width="3.07" stroke-linecap="round" stroke-linejoin="round" />
     <ellipse cx="90.97" cy="110.97" rx="1.41" ry="1.41" fill="#FFFFFF" fill-opacity="0.85" />
     <ellipse cx="97.36" cy="108.67" rx="1.02" ry="1.02" fill="#FFFFFF" fill-opacity="0.85" />
-    <path d="M 91.99 87.33 L 91.99 95.63" fill="none" stroke="#FFFFFF" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" filter="url(#s1f469-1f3fe-200d-1f52c-blur-0p9)" />
+    <path d="M 92.76 87.33 L 92.76 95.63" fill="none" stroke="#FFFFFF" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" filter="url(#s1f469-1f3fe-200d-1f52c-blur-0p9)" />
   </g>
 </svg>

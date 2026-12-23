@@ -725,8 +725,8 @@ def g_1f92d():
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(29, 74), d.blush(99, 74)))
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
-    d.add(layer("layer-mouth", d.ink((48, 84), (60, 92), (70, 86), r=3.4, kind="mouth")))
-    d.add(layer("layer-hand", face_flat_hand(d, Place(84, 96, -54, False, 0.9), thumb=0.8)))
+    d.add(layer("layer-mouth", d.ink((48, 84), (61, 93), (74, 85), r=3.4, kind="mouth")))
+    d.add(layer("layer-hand", face_flat_hand(d, Place(73, 97, -56, False, 0.94), thumb=0.8)))
     return d
 
 
@@ -892,115 +892,46 @@ def g_1f636():
 
 @reg("1fae5")
 def g_1fae5():
-    d = make("1fae5", "Sillymoji dotted line face built from a ring of honey-gold dots over a faint pearl ghost disc, with dotted plum oval eyes and a dotted mouth on pearl-periwinkle underlays so it reads on light and dark backgrounds.")
-    base = d.rad("face-base", 'gradientUnits="userSpaceOnUse" cx="58" cy="46" r="76" fx="46" fy="24"', matte(d.ramp["base"]))
-    pearl = d.rad("pearl-disc", 'cx="40%" cy="32%" r="80%"', [(0, "#FFFFFF", .82), (60, "#FAF9FF", .7), (100, "#D3D9EE", .6)], True)
-    ring = 2 * math.pi * 52.6
-    n = 28
-    pr = 3.5
-    ringdots = "".join(f'<circle cx="{f(64 + 52.6 * math.cos(2 * math.pi * i / n))}" cy="{f(64 + 52.6 * math.sin(2 * math.pi * i / n))}" r="{pr + 1.6}" />' for i in range(n))
-    d.add(layer("layer-face-dots",
-                f'<circle cx="64" cy="64" r="52" fill="{pearl}" />',
-                f'<circle cx="64" cy="64" r="52" fill="{base}" fill-opacity="0.26" />',
-                f'<g fill="#FAF9FF" fill-opacity="0.9" stroke="#C5CCE6" stroke-width="0.9">{ringdots}</g>',
-                f'<circle cx="64" cy="64" r="52.6" fill="none" stroke="{base}" stroke-width="{pr * 2}" stroke-linecap="round" stroke-dasharray="0 {f(ring / n)}" />'))
-    def pts_ellipse(cx, cy, rx, ry, k=7):
-        return [(cx + rx * math.cos(2 * math.pi * i / k - math.pi / 2), cy + ry * math.sin(2 * math.pi * i / k - math.pi / 2)) for i in range(k)]
-    pts = pts_ellipse(44, 52, 10, 13.4) + pts_ellipse(84, 52, 10, 13.4) + [(x, 90) for x in (48, 59, 70, 81)]
-    sh = d.filt("blur-shadow")
-    under = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="5.6" />' for x, y in pts)
-    dots = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="3.6" />' for x, y in pts)
+    d = make("1fae5", "Sillymoji dotted line face: a ring of separate amber dots around a faint pearl disc, two solid plum oval eyes and a mouth of three plum dots, readable on light and dark backgrounds.")
+    dot = d.lin("dot-gold", 'gradientUnits="userSpaceOnUse" x1="24" y1="14" x2="104" y2="114"', [(0, "#FFBC30"), (55, "#FF9F2E"), (100, "#E8682C")])
+    pearl = d.rad("pearl-disc", 'cx="40%" cy="32%" r="80%"', [(0, "#FFFFFF", .88), (60, "#F4F5FD", .84), (100, "#D3D9EE", .8)], True)
+    n, ring = 22, 52.0
+    dots = "".join(f'<circle cx="{f(64 + ring * math.cos(2 * math.pi * i / n))}" cy="{f(64 + ring * math.sin(2 * math.pi * i / n))}" r="5.2" />' for i in range(n))
+    d.add(layer("layer-face-dots", f'<circle cx="64" cy="64" r="50" fill="{pearl}" />', f'<g fill="{dot}">{dots}</g>'))
     d.add(layer("layer-features",
-                f'<g fill="#FAF9FF" stroke="#C5CCE6" stroke-width="0.9">{under}</g>',
-                f'<g fill="{INK}">{dots}</g>'))
+                f'<g id="eye-left"><ellipse cx="45" cy="52" rx="8.6" ry="11.6" fill="{INK}" /><ellipse cx="42" cy="47" rx="2.9" ry="3.6" transform="rotate(-20 42 47)" fill="#FFF4EA" /></g>',
+                f'<g id="eye-right"><ellipse cx="83" cy="52" rx="8.6" ry="11.6" fill="{INK}" /><ellipse cx="80" cy="47" rx="2.9" ry="3.6" transform="rotate(-20 80 47)" fill="#FFF4EA" /></g>',
+                f'<g fill="{INK}">' + "".join(f'<circle cx="{x}" cy="88" r="4.8" />' for x in (50, 64, 78)) + "</g>"))
     return d
 
 
 @reg("1f636-200d-1f32b")
 def g_cloud_face():
-    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular honey-gold sphere with dazed half-lidded plum eyes peeking through lush, billowing pearl-white periwinkle-tinted cloud banks that completely cover the mouth and lower face and drift asymmetrically across part of the forehead.")
+    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular honey-gold sphere with dazed half-lidded plum eyes above an opaque pearl-white fog bank that hides the mouth and lower face, with two small clouds drifting at the temples.")
     d.P = "s1f636-200d-1f32b"
     d.add(d.sphere())
-    l = d.eye_lidded(44, 52, 8.6, 11.4, 49.5, 49.5, side=-1, lid_r=2.9)
-    r = d.eye_lidded(84, 52, 8.6, 11.4, 49.5, 49.5, side=1, lid_r=2.9)
+    l = d.eye_lidded(44, 51, 9.0, 11.8, 48.5, 48.5, side=-1, lid_r=3.0)
+    r = d.eye_lidded(84, 51, 9.0, 11.8, 48.5, 48.5, side=1, lid_r=3.0)
     d.add(layer("layer-eyes", l.replace("<g>", '<g id="eye-left">', 1), r.replace("<g>", '<g id="eye-right">', 1)))
-
-    face_clip = d.clip("clip-face-sh", '<circle cx="64" cy="64" r="56" />')
-    safe_clip = d.clip("clip-safe-cl", '<rect x="5" y="5" width="118" height="118" />')
+    face = d.clip("clip-face-sh", '<circle cx="64" cy="64" r="56" />')
     sh = d.filt("blur-shadow")
-    soft_b = d.define("blur-mist", f'    <filter id="{d.id("blur-mist")}" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">\n      <feGaussianBlur stdDeviation="2.0" />\n    </filter>')
 
-    def mk_mask(name, inner):
-        return d.define(name, f'    <mask id="{d.id(name)}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">\n      {inner}\n    </mask>')
-
-    def cloud_bank(tag, puffs, x0, y0, x1, y1, op=1.0, shadow_clip=None, hem_op=0.22, front_tint=True):
-        w, h = x1 - x0, y1 - y0
-        m = max(w, h)
-        stops = [(0, "#FAF9FF"), (32, "#FAF9FF"), (62, "#EAEBF7"), (86, "#CBD2EB"), (100, "#B0BCE3")] if front_tint else [
-            (0, "#EEF0FA"), (36, "#EEF0FA"), (68, "#D8DFF3"), (90, "#BCC6E6"), (100, "#A7B2DB")]
-        grad = d.rad(f"cl-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.44)}" cy="{f(y0 + h * 0.34)}" r="{f(m * 0.88)}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.10)}"', stops)
-        bnc = d.rad(f"clb-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.5)}" cy="{f(y1 + h * 0.08)}" r="{f(w * 0.60)}"',
-                    [(0, "#9CA8FF", 0.38), (55, "#B8C4F2", 0.14), (100, "#E9EBF6", 0)], opacity=True)
+    def cloud_bank(tag, puffs):
+        x0, x1 = min(x - r for x, y, r in puffs), max(x + r for x, y, r in puffs)
+        y0, y1 = min(y - r for x, y, r in puffs), max(y + r for x, y, r in puffs)
         circles = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in puffs)
-        msk = mk_mask(f"msk-{tag}", f'<g fill="#FFFFFF">{circles}</g>')
-        out = []
-        if shadow_clip:
-            out.append(f'<g clip-path="{shadow_clip}"><g fill="#C46A1E" fill-opacity="0.18" filter="{sh}" transform="translate(0.8 2.2)">{circles}</g></g>')
-        p_hi = d.rad(f"clh-{tag}", 'cx="38%" cy="28%" r="72%"', [(0, "#FFFFFF", 0.58), (62, "#FAF9FF", 0.14), (100, "#E9EBF6", 0)], opacity=True)
-        hi_els = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r * 0.94)}" fill="{p_hi}" />' for x, y, r in puffs)
-        bank = (f'<g mask="{msk}" opacity="{f(op)}">'
-                f'<rect x="{f(x0 - 4)}" y="{f(y0 - 4)}" width="{f(w + 8)}" height="{f(h + 8)}" fill="{grad}" />'
-                f'{hi_els}'
-                f'<rect x="{f(x0 - 4)}" y="{f(y0 - 4)}" width="{f(w + 8)}" height="{f(h + 8)}" fill="{bnc}" />'
-                f'</g>')
-        if hem_op > 0:
-            hem_msk = mk_mask(f"hms-{tag}", f'<g fill="#FFFFFF">{circles}</g><g fill="#0A0006">' +
-                              "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(max(1.0, r - 1.1))}" />' for x, y, r in puffs) + "</g>")
-            bank += (f'<g mask="{hem_msk}" opacity="{f(op)}">'
-                     f'<rect x="{f(x0 - 4)}" y="{f(y0 - 4)}" width="{f(w + 8)}" height="{f(h + 8)}" fill="#A7B2DB" fill-opacity="{f(hem_op)}" />'
-                     f'</g>')
-        out.append(bank)
-        return "\n    ".join(out)
-
-    # 1. Asymmetric forehead cloud drifting across the upper-left brow/forehead (leaves upper-right crown clearly yellow!)
-    forehead_l = [
-        (19, 28, 12.0), (31, 19, 12.5), (46, 20, 12.0), (60, 21, 10.0),
-        (15, 40, 9.5), (27, 34, 10.5), (40, 31, 9.5), (53, 30, 8.2),
-    ]
-    # Soft smaller wispy cloud puff drifting off the right temple (asymmetric, avoids wig look)
-    temple_r = [(105, 36, 10.5), (113, 47, 8.5), (96, 31, 8.0)]
-
-    # 2. Lush unified lower cloud bank completely covering the mouth and lower cheeks (asymmetric billowing top edge)
-    lower_main = [
-        (16, 70, 10.5), (23, 83, 15.0), (38, 79, 14.5), (54, 84, 14.8),
-        (71, 81, 15.8), (88, 76, 15.2), (104, 79, 14.5), (112, 66, 10.5), (110.5, 77, 11.5),
-        (21, 99, 14.8), (39, 103, 16.5), (49, 105.5, 16.0), (59, 105.5, 17.0), (68, 106, 17.0), (78, 104.5, 17.0),
-        (95, 102, 16.0), (108, 97, 13.5),
-    ]
-
-    # 3. Softly feathered foreground cloud swell inside the lower bank (adds fluffy 3D volume with ZERO hard seam line)
-    lower_swell = [
-        (26, 98, 13.0), (45, 95, 15.0), (65, 97, 16.0), (85, 94, 15.2), (101, 98, 13.0),
-        (55, 107, 13.0), (75, 107, 13.0),
-    ]
-    lm_msk = mk_mask("msk-lm-recv", '<g fill="#FFFFFF">' + "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in lower_main) + "</g>")
-    sw_circles = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in lower_swell)
-    sw_grad = d.rad("cl-swell", 'gradientUnits="userSpaceOnUse" cx="62" cy="96" r="56" fx="48" fy="84"',
-                    [(0, "#FFFFFF", 0.92), (55, "#FAF9FF", 0.78), (100, "#DDE3F5", 0.45)], opacity=True)
-    sw_layer = (f'<g clip-path="{safe_clip}"><g mask="{lm_msk}">'
-                f'<g fill="#7E88B5" fill-opacity="0.16" filter="{sh}" transform="translate(0.6 2.0)">{sw_circles}</g>'
-                f'<g fill="{sw_grad}" filter="{soft_b}">{sw_circles}</g>'
-                f'</g></g>')
-
-    # Soft misty veil wisps drifting gently across the inner edges of the forehead & lower clouds
-    mist_l = f'<g clip-path="{safe_clip}"><ellipse cx="66" cy="24" rx="14" ry="7" fill="#FAF9FF" fill-opacity="0.52" filter="{soft_b}" /><ellipse cx="64" cy="76" rx="28" ry="8" fill="#FAF9FF" fill-opacity="0.45" filter="{soft_b}" /></g>'
+        hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.1)}" />' for x, y, r in puffs)
+        body = d.lin(f"cl-{tag}", f'gradientUnits="userSpaceOnUse" x1="{f(x0 + (x1 - x0) * 0.35)}" y1="{f(y0)}" x2="{f(x0 + (x1 - x0) * 0.65)}" y2="{f(y1)}"',
+                     [(0, "#FFFFFF"), (42, "#F4F5FD"), (74, "#DCE1F4"), (100, "#B3BDE0")])
+        # one hem circle set under one body set gives a single outer contour with no inner outlines
+        return (f'<g clip-path="{face}"><g fill="#C46A1E" fill-opacity="0.3" filter="{sh}" transform="translate(0.8 2.6)">{circles}</g></g>'
+                f'<g fill="#A7B2DB" fill-opacity="0.8">{hem}</g><g fill="{body}">{circles}</g>')
 
     d.add(layer("layer-clouds",
-                cloud_bank("fh-l", forehead_l, 5, 6, 72, 52, op=0.95, shadow_clip=face_clip, hem_op=0.24, front_tint=True),
-                cloud_bank("tm-r", temple_r, 86, 22, 122, 58, op=0.92, shadow_clip=face_clip, hem_op=0.22, front_tint=True),
-                cloud_bank("lo-m", lower_main, 5, 54, 123, 123, op=0.97, shadow_clip=face_clip, hem_op=0.24, front_tint=True),
-                sw_layer,
-                mist_l))
+                cloud_bank("top-l", [(17, 33, 10), (29, 25, 13), (43, 30, 9.5), (30, 35, 10)]),
+                cloud_bank("top-r", [(98, 30, 9), (108, 36, 10.5), (96, 36, 7.5)]),
+                cloud_bank("low", [(21, 88, 15.5), (37, 79, 14), (59, 83, 17.5), (84, 78, 15), (106, 87, 16),
+                                   (32, 103, 16.5), (54, 105, 17), (76, 105, 17), (97, 102, 16.5), (64, 96, 24)])))
     return d
 
 
@@ -1091,8 +1022,14 @@ def g_1f925():
     d.add(layer("layer-mouth", d.ink((38, 92), (54, 98), (70, 90), r=3.5, kind="mouth")))
     # one straight cone, wide at the face and narrow at the tip (R17: no bulb at either end)
     cone = finger_d((61, 73), (113, 80), 9.5, 3.2)
-    nose = skin_solid(d, [f'<path d="{cone}" fill="{{F}}" />'], (51.5, 63, 117, 84))
-    d.add(layer("layer-nose", nose))
+    body = d.lin("nose-body", 'gradientUnits="userSpaceOnUse" x1="86" y1="66" x2="83" y2="88"', [(0, "#FFE24F"), (45, "#FFC433"), (100, "#EE7C2C")])
+    # the edge fades in from the root so the nose grows out of the face instead of lying on it
+    edge = d.lin("nose-edge", 'gradientUnits="userSpaceOnUse" x1="54" y1="0" x2="82" y2="0"', [(0, "#9A4312", 0), (100, "#9A4312", 0.85)], True)
+    face = d.clip("clip-face-nose", '<circle cx="64" cy="64" r="56" />')
+    d.add(layer("layer-nose",
+                f'<g clip-path="{face}"><path d="{cone}" transform="translate(0.6 4)" fill="#B8561C" fill-opacity="0.38" filter="{d.filt("blur-shadow")}" /></g>',
+                f'<path d="{cone}" fill="none" stroke="{edge}" stroke-width="3.6" />',
+                f'<path d="{cone}" fill="{body}" />'))
     return d
 
 
@@ -1230,8 +1167,7 @@ def zed(d, cx, cy, s, rot=0.0):
     dd = poly_d(pts)
     w = max(3.2, s * 0.3)
     return (f'<path d="{dd}" transform="translate(0.8 1.6)" fill="none" stroke="#1E4B9E" stroke-opacity="0.24" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round" filter="{sh}" />'
-            f'<path d="{dd}" fill="none" stroke="{g}" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round" />'
-            f'<path d="M {pt((pts[0][0] + 1.4, pts[0][1] - 0.5))} L {pt((pts[1][0] - 2.5, pts[1][1] - 0.5))}" stroke="#E0FBFF" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />')
+            f'<path d="{dd}" fill="none" stroke="{g}" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round" />')
 
 
 @reg("1f634")
@@ -1343,52 +1279,28 @@ def g_1f915():
     d.add(layer("layer-eyes", *eyepair(d, y=66, rx=8.6, ry=11.4)))
     d.add(layer("layer-mouth", d.ink((50, 98), (64, 91), (78, 98), r=3.5, kind="mouth")))
     sh = d.filt("blur-shadow")
-    fine = d.filt("blur-fine")
     face = d.clip("clip-face-bandage", '<circle cx="64" cy="64" r="56" />')
-    band = d.lin("bandage-body", 'gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="56"', [(0, "#FFFFFF"), (34, "#FAF9FF"), (70, "#E9EBF6"), (100, "#B8C2E0")])
+    # the cloth has thickness, so the band stands a little proud of the head at both sides
+    wrap = d.clip("clip-wrap-bandage", '<circle cx="64" cy="63.4" r="57.6" />')
+    band = d.lin("bandage-body", 'gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="58"', [(0, "#FFFFFF"), (34, "#FAF9FF"), (70, "#E9EBF6"), (100, "#C5CCE6")])
     gauze = d.lin("gauze-body", 'x1="0%" y1="0%" x2="100%" y2="100%"', [(0, "#FFF1D6"), (55, "#FFD9A0"), (100, "#EDB58E")])
-    # the bandage is a true latitude band on the head sphere (R=56) seen from slightly above: its ends run
-    # around the limb to the silhouette, the front dips lower than the sides, and it is foreshortened toward the edges
-    R, TAU, ROLL = 56.0, math.radians(14), -8.0
-
-    def sph(phi_deg, lam_deg):
-        ph, la = math.radians(phi_deg), math.radians(lam_deg)
-        return (64 + R * math.cos(ph) * math.sin(la), 64 - R * (math.sin(ph) * math.cos(TAU) - math.cos(ph) * math.cos(la) * math.sin(TAU)))
-
-    def limb(phi_deg):
-        # seen from above, latitudes over the equator stay visible past +-90 deg; stopping there leaves spikes at the ends
-        return math.degrees(math.acos(-math.tan(math.radians(phi_deg)) * math.tan(TAU)))
-
-    def lat(phi_deg, n=48):
-        m = limb(phi_deg)
-        return [sph(phi_deg, -m + 2 * m * k / n) for k in range(n + 1)]
-    PH_TOP, PH_BOT = 54.0, 29.0
-    top, bot = lat(PH_TOP), lat(PH_BOT)
-    pl_ = lambda pts: " L ".join(pt(p_) for p_ in pts)
-    rim = [PH_TOP + (PH_BOT - PH_TOP) * k / 10 for k in range(1, 10)]
-    bd = f"M {pl_(top + [sph(p_, limb(p_)) for p_ in rim] + bot[::-1] + [sph(p_, -limb(p_)) for p_ in rim[::-1]])} Z"
-    on_band = d.clip("clip-band", f'<path d="{bd}" />')
-    seam = lambda phi: f"M {pl_(lat(phi))}"
     side_shade = d.lin("bandage-wrapshade", 'gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="122" y2="0"',
                        [(0, "#8F9CCB", .62), (18, "#A7B2DB", .26), (38, "#A7B2DB", 0), (62, "#A7B2DB", 0), (82, "#A7B2DB", .26), (100, "#8F9CCB", .62)], True)
-    # gauze patch on the band, right of centre, rotated to the band tangent and squeezed by the viewing angle
-    LAM, PHM = 22.0, (PH_TOP + PH_BOT) / 2
-    (mx, my), (nx, ny) = sph(PHM, LAM), sph(PHM, LAM + 3)
-    ang = math.degrees(math.atan2(ny - my, nx - mx))
-    sq = math.cos(math.radians(LAM)) * 0.5 + 0.5
+    # both edges arch over the dome; the left side sits a little higher than the right
+    bd = "M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z"
+    on_band = d.clip("clip-band", f'<path d="{bd}" />')
+    px, py = 84, 34
     d.add(layer("layer-bandage",
-                f'<g transform="rotate({ROLL} 64 64)">'
-                f'<g clip-path="{face}"><path d="{bd}" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.26" filter="{sh}" />'
-                f'<path d="{bd}" fill="{band}" />'
-                f'<g clip-path="{on_band}"><path d="{seam(PH_BOT + (PH_TOP - PH_BOT) * 0.3)}" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" />'
-                f'<path d="{seam(PH_BOT + (PH_TOP - PH_BOT) * 0.7)}" fill="none" stroke="#C5CCE6" stroke-opacity="0.6" stroke-width="1.5" />'
-                f'<path d="{seam(PH_TOP - 2.2)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" /></g>'
-                f'<path d="{bd}" fill="{side_shade}" /></g></g>',
-                f'<g transform="rotate({ROLL} 64 64)"><g transform="rotate({f(ang)} {f(mx)} {f(my)}) translate({f(mx)} {f(my)}) scale({f((sq + 0.35) * 0.84)} 0.84) translate({f(-mx)} {f(-my)})">'
-                f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" transform="translate(0.6 1.8)" fill="#C46A1E" fill-opacity="0.22" filter="{sh}" />'
-                f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" fill="{gauze}" />'
-                f'<path d="M {f(mx - 11)} {f(my)} L {f(mx + 11)} {f(my)} M {f(mx)} {f(my - 8.5)} L {f(mx)} {f(my + 8.5)}" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3.4" stroke-linecap="round" />'
-                f'<rect x="{f(mx - 16)}" y="{f(my - 13)}" width="32" height="26" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.4" /></g></g>'))
+                f'<g clip-path="{face}"><path d="{bd}" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.28" filter="{sh}" /></g>',
+                f'<g clip-path="{wrap}"><path d="{bd}" fill="{band}" />'
+                f'<g clip-path="{on_band}"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" />'
+                f'<path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" />'
+                f'<path d="{bd}" fill="{side_shade}" />'
+                f'<path d="M 0 54 C 28 13 96 9 128 45" fill="none" stroke="#A7B2DB" stroke-width="3" /></g></g>',
+                f'<g transform="rotate(16 {px} {py})">'
+                f'<rect x="{px - 13}" y="{py - 10}" width="26" height="20" rx="5" transform="translate(0.6 1.8)" fill="#7E88B5" fill-opacity="0.34" filter="{sh}" />'
+                f'<rect x="{px - 13}" y="{py - 10}" width="26" height="20" rx="5" fill="{gauze}" />'
+                f'<path d="M {px - 7} {py} L {px + 7} {py} M {px} {py - 6} L {px} {py + 6}" stroke="#C98B63" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round" /></g>'))
     return d
 
 
@@ -1613,16 +1525,28 @@ def g_1f920():
                 '<path d="M 26 27.8 L 102 27.8" stroke="#FFD9A0" stroke-opacity="0.7" stroke-width="1.4" />'
                 f'<path d="M 64 14 Q 60 24 62 31" fill="none" stroke="#854434" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" filter="{fine}" /></g>',
                 f'<path d="{brim}" fill="{hat}" stroke="{hat}" stroke-width="3.6" stroke-linejoin="round" />',
-                f'<path d="M 17 34 C 28 41 44 43 64 43" fill="none" stroke="#FFE9C2" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" filter="{fine}" />',
                 f'<path d="M 66 49 C 88 49 108 44 114 32" fill="none" stroke="#B85E6B" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round" filter="{fine}" />'))
     return d
 
 
 def confetti(d, items):
+    """items: (kind, x, y, size, rot, colour); flat paper pieces."""
     out = []
-    for x, y, w, h, rot_, col, hi in items:
-        out.append(f'<g transform="rotate({rot_} {x} {y})"><rect x="{f(x - w / 2)}" y="{f(y - h / 2)}" width="{w}" height="{h}" rx="{f(h / 2)}" fill="{col}" />'
-                   f'<rect x="{f(x - w / 2 + 1)}" y="{f(y - h / 2 + 0.5)}" width="{f(w * 0.5)}" height="{f(h * 0.32)}" rx="{f(h * 0.16)}" fill="{hi}" fill-opacity="0.7" /></g>')
+    for kind, x, y, sz, rot_, col in items:
+        if kind == "dot":
+            el = f'<circle cx="{x}" cy="{y}" r="{f(sz / 2)}" fill="{col}" />'
+        elif kind == "square":
+            el = f'<rect x="{f(x - sz / 2)}" y="{f(y - sz / 2)}" width="{sz}" height="{sz}" rx="1.4" fill="{col}" />'
+        elif kind == "strip":
+            el = f'<rect x="{f(x - sz / 2)}" y="{f(y - sz / 6)}" width="{sz}" height="{f(sz / 3)}" rx="1.2" fill="{col}" />'
+        elif kind == "tri":
+            h = sz / 2
+            el = f'<path d="{poly_d([(x, y - h), (x + h, y + h * 0.7), (x - h, y + h * 0.7)], close=True)}" fill="{col}" stroke="{col}" stroke-width="1.6" stroke-linejoin="round" />'
+        else:
+            h = sz / 2
+            el = (f'<path d="M {f(x - h)} {f(y)} Q {f(x - h / 2)} {f(y - h * 0.8)} {f(x)} {f(y)} Q {f(x + h / 2)} {f(y + h * 0.8)} {f(x + h)} {f(y)}" '
+                  f'fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round" />')
+        out.append(f'<g transform="rotate({rot_} {x} {y})">{el}</g>')
     return "\n    ".join(out)
 
 
@@ -1661,15 +1585,13 @@ def g_1f973():
                 f'<g clip-path="{cl}"><circle cx="{f(tip[0])}" cy="{f(tip[1])}" r="5" transform="translate(0.8 1.4)" fill="#A64E29" fill-opacity="0.3" filter="{sh}" /></g>',
                 f'<circle cx="{f(tip[0])}" cy="{f(tip[1])}" r="5" fill="{pom}" />'))
     d.add(layer("layer-confetti", confetti(d, [
-        (101, 16, 11, 5, 28, "#3DBBFF", "#E0FBFF"), (116, 38, 10, 5, -42, "#9E5CFF", "#E6BAFF"), (22, 22, 10, 5, -30, "#3BD466", "#C8FA75"),
-        (113, 66, 11, 5, 64, "#FF6EA6", "#FFD4E6"), (10, 62, 10, 5, 38, "#FFCF38", "#FFFAD1"), (13, 92, 10, 5, -52, "#3DBBFF", "#E0FBFF"),
-        (114, 96, 10, 5, 24, "#3BD466", "#C8FA75"), (96, 114, 11, 5, -20, "#FFCF38", "#FFFAD1"), (30, 112, 10, 5, 50, "#9E5CFF", "#E6BAFF"),
-        (82, 20, 9, 4.6, 70, "#FF6EA6", "#FFD4E6")])))
-    # a few pieces fall in front of the face, clear of the eyes and the grin, each with a small shadow on the skin
-    front = [(70, 42, 10, 5, -24, "#3DBBFF", "#E0FBFF"), (94, 50, 10, 5, 42, "#3BD466", "#C8FA75"), (28, 80, 10, 5, 30, "#FF6EA6", "#FFD4E6"),
-             (40, 50, 9, 4.6, 62, "#9E5CFF", "#E6BAFF"), (100, 84, 10, 5, -36, "#3DBBFF", "#E0FBFF"), (48, 111, 10, 5, -14, "#3BD466", "#C8FA75"), (78, 113, 9, 4.6, 36, "#9E5CFF", "#E6BAFF")]
-    casts = "".join(f'<rect x="{f(x - w / 2)}" y="{f(y - h / 2)}" width="{w}" height="{h}" rx="{f(h / 2)}" transform="translate(1 2) rotate({r} {x} {y})" />' for x, y, w, h, r, _, _ in front)
-    d.add(layer("layer-confetti-front", f'<g fill="#A64E29" fill-opacity="0.38" filter="{fine}">{casts}</g>', confetti(d, front)))
+        ("curl", 101, 17, 18, 32, "#2EA6FF"), ("square", 117, 39, 8, 24, "#9E5CFF"), ("tri", 19, 24, 10, -18, "#3BD466"),
+        ("strip", 113, 68, 14, 68, "#FF6EA6"), ("dot", 10, 61, 6, 0, "#FFB326"), ("curl", 12, 91, 15, -62, "#2EA6FF"),
+        ("tri", 113, 97, 11, 34, "#3BD466"), ("strip", 97, 115, 11, -24, "#FFB326"), ("square", 26, 111, 7, 38, "#9E5CFF"),
+        ("dot", 82, 14, 7.5, 0, "#FF6EA6")])))
+    # only a couple of pieces fall in front of the face, out by the rim
+    front = [("strip", 96, 47, 12, 40, "#2EA6FF"), ("tri", 25, 83, 9, 24, "#DE3885")]
+    d.add(layer("layer-confetti-front", confetti(d, front)))
     return d
 
 
@@ -1719,7 +1641,8 @@ def g_1f60e():
                 f'<path d="M {ox + 4} 49 Q {ox + 10} 43.5 {ox + 22} 43" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round" />'
                 f'<path d="M {ox + 4} 55 L {ox + 12} 47" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="3.2" stroke-linecap="round" /></g>')
     d.add(layer("layer-sunglasses",
-                f'<path d="M 22 43 L 11 40.5 M 106 43 L 117 40.5" fill="none" stroke="{lens}" stroke-width="4.6" stroke-linecap="round" />',
+                # the temples turn back along the head, so the face circle cuts them off
+                f'<g clip-path="{d.clip("clip-face-temple", '<circle cx="64" cy="64" r="56" />')}"><path d="M 24 44 Q 13 43 6 53 M 104 44 Q 115 43 122 53" fill="none" stroke="{lens}" stroke-width="4.8" stroke-linecap="round" /></g>',
                 f'<path d="M 61 44.5 Q 64.5 41.5 68 44.5" fill="none" stroke="{lens}" stroke-width="4.4" stroke-linecap="round" />',
                 lens_el(L, cl, 22), lens_el(R, cr_, 64.5),
                 f'<path d="M 24 41.8 L 61 41.8" stroke="#8C7AA8" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" /><path d="M 67 41.8 L 103 41.8" stroke="#8C7AA8" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" />'))
@@ -1761,26 +1684,18 @@ def g_1f9d0():
     d.add(layer("layer-eyebrows", d.ink((27, 36), (41, 29.5), (56, 35), r=3.5), d.ink((70, 25), (86, 11), (102, 24), r=3.5)))
     d.add(layer("layer-mouth", d.ink((52, 92), (66, 93), (80, 89), r=3.5, kind="mouth")))
     sh = d.filt("blur-shadow")
-    gold = d.lin("monocle-gold", 'gradientUnits="userSpaceOnUse" x1="68" y1="36" x2="102" y2="74"', [(0, "#FFFCE0"), (34, "#FFE788"), (72, "#FFCF38"), (100, "#E9A02A")])
+    gold = d.lin("monocle-gold", 'gradientUnits="userSpaceOnUse" x1="68" y1="36" x2="102" y2="74"', [(0, "#FFE788"), (34, "#FFCF38"), (72, "#E38D1E"), (100, "#B4661C")])
     glass = d.lin("monocle-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", .36), (60, "#FFF2EE", .1), (100, "#FFF2EE", .05)], True)
-    chain = "M 100 69 Q 114 84 102 100 Q 96 108 100 117"
-    curve = [tuple((1 - t) ** 2 * p[i] + 2 * t * (1 - t) * q[i] + t * t * e[i] for i in (0, 1))
-             for p, q, e in (((100, 69), (114, 84), (102, 100)), ((102, 100), (96, 108), (100, 117))) for t in (k / 60 for k in range(60))] + [(100, 117)]
-    beads, run = [curve[0]], 0.0
-    for p, q in zip(curve, curve[1:]):
-        run += math.dist(p, q)
-        if run >= 4.1:
-            beads.append(q)
-            run = 0.0
-    cgold = d.lin("chain-gold", 'gradientUnits="userSpaceOnUse" x1="96" y1="66" x2="112" y2="116"', [(0, "#FFE9A0"), (40, "#FFCF38"), (100, "#E38D1E")])
+    # the chain is beaded along its whole length and leaves over the edge of the face
+    chain = "M 100.5 70 Q 116 88 106 116"
     d.add(layer("layer-monocle",
-                f'<g clip-path="{d.ref("clip-face")}"><path d="{chain}" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.2" stroke-linecap="round" filter="{sh}" /></g>',
-                f'<path d="{chain}" fill="none" stroke="#C9781C" stroke-width="1.6" stroke-linecap="round" />',
-                f'<g fill="{cgold}">' + "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="1.9" />' for x, y in beads) + "</g>",
+                f'<g clip-path="{d.ref("clip-face")}"><path d="{chain}" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.6" filter="{sh}" />'
+                f'<path d="{chain}" fill="none" stroke="#9A4312" stroke-width="3.8" />'
+                f'<path d="{chain}" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" /></g>',
                 '<circle cx="85" cy="55" r="19.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="5.4" filter="%s" />' % sh,
                 f'<circle cx="85" cy="55" r="19.5" fill="{glass}" />',
-                f'<circle cx="85" cy="55" r="19.5" fill="none" stroke="{INK}" stroke-width="7.6" />',
-                f'<circle cx="85" cy="55" r="19.5" fill="none" stroke="{gold}" stroke-width="4.6" />',
+                '<circle cx="85" cy="55" r="22.2" fill="none" stroke="#7A2E26" stroke-width="1.6" />',
+                f'<circle cx="85" cy="55" r="19.5" fill="none" stroke="{gold}" stroke-width="4.8" />',
                 '<path d="M 71 46 Q 76 38 86 36.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" />',
                 '<path d="M 70.6 56 Q 71 64 76 69.5" fill="none" stroke="#FFFAD1" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />'))
     return d

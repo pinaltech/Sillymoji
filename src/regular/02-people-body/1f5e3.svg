@@ -9,17 +9,9 @@
       <stop offset="74%" stop-color="#6A55A3" />
       <stop offset="100%" stop-color="#43307A" />
     </radialGradient>
-    <clipPath id="s1f5e3-clip-speak">
-      <path d="M 82 14 C 101 14 113 27 113 46 C 113 58 107 67 101 74 C 109 80 117 89 117 104 L 117 108 Q 117 118 107 118 Q 83 120 59 118 Q 49 118 49 108 C 49 97 56 89 65 82 L 65 76 C 58 76 53 74 52 70 C 51.5 68 53 66 56 65 L 63 62.5 L 54 58.5 C 51.5 57.5 51.5 55.5 53 54.5 C 48 54 44.5 51.5 45.5 48.5 C 47 45 52 41 54.5 36 C 56 22 67 14 82 14 Z" />
-    </clipPath>
-    <radialGradient id="s1f5e3-speak-bounce" gradientUnits="userSpaceOnUse" cx="84" cy="120" r="42">
-      <stop offset="0%" stop-color="#B89EFF" stop-opacity="0.45" />
-      <stop offset="55%" stop-color="#8E73D8" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#43307A" stop-opacity="0" />
-    </radialGradient>
   </defs>
 
-<path d="M 82 14 C 101 14 113 27 113 46 C 113 58 107 67 101 74 C 109 80 117 89 117 104 L 117 108 Q 117 118 107 118 Q 83 120 59 118 Q 49 118 49 108 C 49 97 56 89 65 82 L 65 76 C 58 76 53 74 52 70 C 51.5 68 53 66 56 65 L 63 62.5 L 54 58.5 C 51.5 57.5 51.5 55.5 53 54.5 C 48 54 44.5 51.5 45.5 48.5 C 47 45 52 41 54.5 36 C 56 22 67 14 82 14 Z" fill="url(#s1f5e3-speak-sil)" /><g clip-path="url(#s1f5e3-clip-speak)"><ellipse cx="84" cy="118" rx="42" ry="18" fill="url(#s1f5e3-speak-bounce)" /></g>
+<path d="M 82 14 C 101 14 114 28 114 47 C 114 60 108 70 102 76 C 101 86 117 89 117 104 L 117 108 Q 117 118 107 118 L 57 118 Q 47 118 47 108 C 47 96 62 93 69 87 C 71.6 84.6 72 81 70 78 C 60 79 51.4 76 52 68.6 C 52.2 66.6 52.8 65.6 54 64.8 L 65.4 61.4 Q 69 59.8 65.4 58.2 L 54 54.4 C 52.4 53.6 52.4 52 53.6 51 C 48 51 43.6 49 45.4 45.8 C 48 41.6 53 38 54.6 33 C 57 21 68 14 82 14 Z" fill="url(#s1f5e3-speak-sil)" />
 
 <path d="M 35.71 68.18 A 12 12 0 0 1 35.71 55.82" fill="none" stroke="#858FFF" stroke-width="5.2" stroke-linecap="round" stroke-opacity="0.96" /><path d="M 26.29 73.85 A 23 23 0 0 1 26.29 50.15" fill="none" stroke="#2EA6FF" stroke-width="5.2" stroke-linecap="round" stroke-opacity="0.96" /><path d="M 16.86 79.51 A 34 34 0 0 1 16.86 44.49" fill="none" stroke="#29D4E8" stroke-width="5.2" stroke-linecap="round" stroke-opacity="0.96" />
 </svg>

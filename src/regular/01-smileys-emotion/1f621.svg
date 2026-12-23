@@ -130,8 +130,8 @@
     <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f621-blur-shadow)" />
     <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" fill="url(#s1f621-mouth-cavity)" />
     <g clip-path="url(#s1f621-clip-mouth)">
-      <path d="M 43 91 C 54 87 74 87 85 91 L 85 94 C 74 90 54 90 43 94 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f621-blur-soft)" />
-      <path d="M 42 86 C 48 80 80 80 86 86 L 85 91 C 76 87 52 87 43 91 Z" fill="url(#s1f621-teeth)" />
+      <path d="M 30 92 C 44 83.5 84 83.5 98 92 L 98 95 C 84 86.5 44 86.5 30 95 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f621-blur-soft)" />
+      <path d="M 30 70 L 98 70 L 98 92 C 84 83.5 44 83.5 30 92 Z" fill="url(#s1f621-teeth)" />
       <ellipse cx="64" cy="99" rx="14" ry="7.6" fill="url(#s1f621-tongue)" />
       <path d="M 38 99 C 38 84 49 77 64 77 C 79 77 90 84 90 99 C 80 93 48 93 38 99 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>

@@ -36,7 +36,6 @@
   </defs>
 
   <g id="layer-lips">
-    <path d="M 10 70 C 22 54 40 44 54 50 C 59 52 61 56 64 56 C 67 56 69 52 74 50 C 88 44 106 54 118 70 C 100 80 82 82 64 82 C 46 82 28 80 10 70 Z M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" transform="translate(1 2.2)" fill="#7A1038" fill-opacity="0.28" filter="url(#s1f48b-blur-shadow)" />
     <g fill="url(#s1f48b-lower-base)"><path d="M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></g>
     <g clip-path="url(#s1f48b-clip-lower)">
       <ellipse cx="64" cy="112.38" rx="48.21" ry="12.75" fill="url(#s1f48b-lower-bounce)" />

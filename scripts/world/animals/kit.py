@@ -177,6 +177,16 @@ def tail_c(g, d, w, fur):
     L(g, d, w, fur, sh=True, flat=False)
 
 
+def float_on(g, y):
+    """Water drawn over the lower body of a swimming bird: the surface at y hides the hull, with rings spreading from it."""
+    d = (f"M 8 {y + 6} Q 20 {y - 1} 32 {y + 3} Q 46 {y + 7} 60 {y + 2} Q 76 {y - 3} 92 {y + 2} Q 106 {y + 6} 117 {y + 2.8} C 120.6 {y + 1.8} 121.8 {y + 4} 121.4 {y + 7} "
+         f"C 119.8 {y + 18} 110 {y + 26} 92 {y + 28} C 74 {y + 30} 54 {y + 30} 36 {y + 28} C 16 {y + 26} 5 {y + 16} 8 {y + 6} Z")
+    P(g, d, "blue", sh=False, bbox=(6, y - 2, 122, y + 30), gloss=False, crown=0.5)
+    I(g, f"M 12 {y + 6} Q 21 {y + 1.5} 32 {y + 5} Q 46 {y + 9} 60 {y + 4} Q 76 {y - 1} 92 {y + 4} Q 105 {y + 7.5} 116 {y + 5}", "#E6FCFF", w=2.6, op=0.85, clip=d)
+    for x0, x1, dy in ((24, 58, 13), (72, 104, 12), (42, 84, 21)):
+        I(g, f"M {x0} {y + dy} Q {(x0 + x1) / 2} {y + dy + 4} {x1} {y + dy}", "#E6FCFF", w=2.2, op=0.6)
+
+
 def ground(g, cx=64, w=46, y=114):
     """Retired per §12.8: no floating whole-glyph drop shadows."""
     pass

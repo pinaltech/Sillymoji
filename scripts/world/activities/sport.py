@@ -26,6 +26,8 @@ def _(g):
         I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#A7B2DB", w=3, clip=BALL)
         (x0, y0), (x1, y1) = arc_pt(64, 64, 49, a + 17), arc_pt(64, 64, 49, a + 55)
         I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#A7B2DB", w=3, clip=BALL)
+    for k in range(5):
+        a = -90 + 72 * k
         cx, cy = arc_pt(64, 64, 52, a)
         I(g, pent(cx, cy, 17, a + 180), INKC, clip=BALL)
     I(g, pent(64, 64, 18, -90), INKC)
@@ -85,13 +87,13 @@ def _(g):
     g.xf = None
 
 
-@sym("1f3c9", "rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a pearl lace seam")
+@sym("1f3c9", "rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a panel seam running from tip to tip")
 def _(g):
     g.xf = R(-35, 64, 64)
     d = "M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z"
     P(g, d, "orange", bbox=(7, 28, 121, 100), gloss=True)
+    I(g, "M 7 64 Q 64 44 121 64", "#A8321E", w=3.6, op=0.85, clip=d)
     I(g, "M 32 24 Q 22 64 32 104 M 47 24 Q 39 64 47 104 M 81 24 Q 89 64 81 104 M 96 24 Q 106 64 96 104", "#FFFFFF", w=4, op=0.9, clip=d)
-    I(g, "M 53 64 H 75", "#FFFFFF", w=3)
     g.xf = None
 
 
@@ -141,13 +143,14 @@ def _(g):
     I(g, "M 84 90 C 92 98 92 108 86 114", "#FFFFFF", w=2.2)
 
 
-@sym("1f3d1", "field hockey: a blue curved hockey stick with a hooked head, wrapped pearl grip tape aligned along the shaft and a pearl ball resting beside it")
+@sym("1f3d1", "field hockey: a blue hockey stick ending in a rounded J hook with the toe turned up, wrapped pearl grip tape aligned along the shaft and a pearl ball resting beside it")
 def _(g):
-    L(g, "M 102 13 L 56 98 Q 50 112 34 112 H 18", 12, "blue", sh=True, bbox=(10, 6, 110, 120), flat=False)
-    L(g, "M 102 13 L 86 43", 13.4, "pearl", hem=True, sh=False, flat=False)
+    # the curve leaves the shaft on its own tangent and turns the toe back up
+    L(g, "M 102 12 L 59 91.5 C 52 104.4 44 112 33 111 C 21 110 16 99 21 87", 13, "blue", sh=True, bbox=(10, 6, 110, 120), flat=False)
+    L(g, "M 102 12 L 86 41.6", 14.4, "pearl", hem=True, sh=False, flat=False)
     for t in (0.28, 0.56, 0.84):
         cx = 102 - 16 * t
-        cy = 13 + 30 * t
+        cy = 12 + 29.6 * t
         I(g, f"M {f(cx - 5.4)} {f(cy - 2.9)} L {f(cx + 5.4)} {f(cy + 2.9)}", "#A7B2DB", w=1.8, op=0.85)
     P(g, circ(98, 108, 11), "pearl", hem=True, bbox=(87, 97, 109, 119), gloss=True)
 
@@ -174,14 +177,17 @@ def _(g):
     P(g, circ(98, 98, 14), "pearl", hem=True, bbox=(84, 84, 112, 112), gloss=True)
 
 
-@sym("1f94a", "boxing glove: a red boxing glove with a rounded fist, a thumb folded across the side and a pearl cuff band with lace lines")
+@sym("1f94a", "boxing glove: a red boxing glove with a big rounded fist, a thumb rising from the wrist and folded up against its side, and a pearl cuff with lace lines")
 def _(g):
-    fist = "M 44 100 C 43 90 37 78 37 56 C 35 24 48 8 74 8 C 102 8 118 26 116 50 C 114 72 99 82 95 100 Z"
-    P(g, fist, "red", bbox=(36, 8, 116, 100), gloss=True, crown=0.7)
-    L(g, "M 27 51 C 27 66 42 76 62 73", 25, "red", sh=True, bbox=(14, 38, 78, 88))
-    I(g, "M 39.5 52 C 41 58 50 62 62 60.5", "#9C1143", w=2.4, op=0.45)
-    P(g, rr(39, 92, 61, 27, 8), "pearl", hem=True, sh=True)
-    I(g, "M 53 99 L 67 112 M 67 99 L 53 112 M 74 99 L 88 112 M 88 99 L 74 112", "#A7B2DB", w=2.4)
+    fist = "M 42 100 C 36 84 29 70 29 46 C 29 20 48 6 74 6 C 102 6 118 24 117 50 C 116 72 102 84 97 100 Z"
+    thumb = "M 45 100 C 32 90 18 78 18 61 C 18 50 25 43 35 43 C 47 43 52 54 53 66 C 55 78 62 85 71 92 C 73 97 69 100 65 100 Z"
+    P(g, fist, "red", bbox=(29, 6, 117, 100), sh=True)
+    g.xf = T(3, -0.5)
+    soft(g, thumb, "#7A0E2E", 0.55, 2.4, clip="M 39 100 C 33 84 26 70 26 46 C 26 20 45 6 71 6 C 99 6 115 24 114 50 C 113 72 99 84 94 100 Z")
+    g.xf = None
+    P(g, thumb, "red", bbox=(18, 36, 86, 104), sh=False)
+    P(g, rr(37, 95, 64, 26, 8), "pearl", hem=True, sh=True)
+    I(g, "M 52 102 L 65 114 M 65 102 L 52 114 M 73 102 L 86 114 M 86 102 L 73 114", "#A7B2DB", w=2.8)
 
 
 @sym("1f94b", "martial arts uniform: a white karate jacket with a wide collar band wrapped left over right and wide sleeves, tied with a knotted plum black belt")
@@ -201,33 +207,36 @@ def _(g):
     P(g, rr(56, 73, 16, 16, 5), "plum", sh=True, gloss=True)
 
 
-@sym("1f945", "goal net: a pearl goal frame standing on grass with a deep periwinkle net behind it, its white mesh running back from the posts to a recessed rear panel")
+@sym("1f945", "goal net: a wide football goal with thick pearl posts and crossbar standing on grass, a periwinkle net with white mesh running back to a rear panel")
 def _(g):
-    recess = dict(highlight="#C3CEF7", core="#93A2E2", falloff="#6C7BC6", deep="#4A4F94", bounce="#8FD8B8")
-    P(g, rr(6, 100, 116, 16, 8), "green", sh=True)
-    outer = poly_d([(14, 20), (114, 20), (114, 108), (14, 108)])
-    P(g, outer, recess, sh=False, bbox=(14, 20, 114, 108), crown=0.3)
-    P(g, poly_d([(14, 108), (30, 94), (98, 94), (114, 108)]), "green", sh=False, flat=True)
+    back = dict(highlight="#C3CEF7", core="#A9B6EE", falloff="#93A2E2", deep="#6C7BC6", bounce="#8FD8B8")
+    side = dict(highlight="#93A2E2", core="#7B8AD2", falloff="#6C7BC6", deep="#4A4F94", bounce="#8FD8B8")
+    P(g, rr(4, 94, 120, 18, 9), "green", sh=True)
+    outer = poly_d([(10, 36), (118, 36), (118, 103), (10, 103)])
+    P(g, outer, side, sh=False, flat=True)
+    panel = poly_d([(28, 49), (100, 49), (100, 92), (28, 92)])
+    P(g, panel, back, sh=False, flat=True)
+    P(g, poly_d([(10, 103), (28, 92), (100, 92), (118, 103)]), "green", sh=False, flat=True)
+    # diamond mesh: a square grid read as a window
     mesh = Shape()
-    for k in range(7):
-        x = 30 + k * 68 / 6
-        mesh.stroke(f"M {f(x)} 34 V 94", 1.9)
-        mesh.stroke(f"M {f(x)} 34 L {f(14 + k * 100 / 6)} 20", 1.9)
-    for k in range(6):
-        y, yo = 34 + k * 12, 20 + k * 17.6
-        mesh.stroke(f"M 14 {f(yo)} L 30 {f(y)} H 98 L 114 {f(yo)}", 1.9)
-    I(g, mesh, "#FFFFFF", op=0.9, clip=outer)
-    for d in (rr(8, 12, 112, 10, 5), rr(8, 12, 10, 98, 5), rr(110, 12, 10, 98, 5)):
-        P(g, d, "pearl", hem=True, sh=True)
-    P(g, rr(9.5, 13.5, 109, 7, 3.5), "pearl", sh=False)
+    for k in range(-2, 6):
+        x = 28 + k * 18
+        mesh.stroke(f"M {x} 49 L {x + 43} 92", 2.2)
+        mesh.stroke(f"M {x + 43} 49 L {x} 92", 2.2)
+    I(g, mesh, "#FFFFFF", op=0.95, clip=panel)
+    edges = "M 10 36 L 28 49 H 100 L 118 36 M 10 103 L 28 92 V 49 M 118 103 L 100 92 V 49 M 10 58 L 28 71 M 10 80 L 28 92 M 118 58 L 100 71 M 118 80 L 100 92 M 46 36 L 55 49 M 82 36 L 73 49"
+    I(g, edges, "#FFFFFF", w=2.4, op=0.95, clip=outer)
+    frame = Shape().fill(rr(5, 30, 118, 12, 6)).fill(rr(5, 30, 12, 77, 6)).fill(rr(111, 30, 12, 77, 6))
+    P(g, frame, "pearl", hem=True, sh=True, bbox=(5, 30, 123, 107))
 
 
 @sym("26f3", "flag in hole: a red triangular flag on a pearl pole standing in a dark golf hole on a green mound with a pearl golf ball beside it")
 def _(g):
     P(g, ell(64, 104, 56, 14), "green", bbox=(8, 90, 120, 118))
     P(g, ell(64, 102, 12, 4), "plum", sh=False, flat=True)
-    P(g, rr(62, 14, 4, 90, 2), "pearl", hem=True, sh=True)
-    P(g, rpoly([(66, 14), (110, 30), (66, 46)], 3), "red", sh=True, gloss=True)
+    pole = dict(RAMPS["steel"], highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8", deep="#4A5480")
+    P(g, rr(60.5, 9, 7, 95, 3.5), pole, sh=True)
+    P(g, rpoly([(66, 11), (116, 30), (66, 50)], 3.5), "red", sh=True, gloss=True)
     P(g, circ(96, 102, 7), "pearl", hem=True, sh=True)
 
 
@@ -303,31 +312,43 @@ def _(g):
         g.xf = None
 
 
-@sym("1f6f7", "sled: a wooden sled with three long planks on steel struts, steel runners curling up to meet the front of the deck and a red pull rope")
+@sym("1f6f7", "sled: a wooden sled seen at a slant with a solid slatted deck on wooden struts, two steel runners curling up at the front and a red pull rope tied to both")
 def _(g):
-    L(g, "M 24 66 C 4 50 2 82 15 92", 3.4, "red", sh=False, flat=True)
-    far = dict(RAMPS["steel"], highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8")
-    L(g, "M 118 92 H 46", 5, far, sh=False)
-    for x in (62, 106):
-        P(g, rr(x, 70, 6, 23, 2), far, sh=False)
-    for x in (44, 92):
-        P(g, rr(x, 74, 8, 34, 3), "steel", hem=True, sh=False)
-    L(g, "M 112 108 H 36 C 10 108 6 80 26 71", 7, "steel", hem=True, sh=True, bbox=(8, 68, 116, 112))
-    for x, y in ((40, 45), (32, 57), (24, 69)):
-        P(g, rr(x, y, 82, 11, 5), "wood", sh=True, gloss=True)
-    for x, y in ((40, 45), (32, 57), (24, 69)):
-        for dx in (22, 66):
-            I(g, Shape().disc(x + dx, y + 5.5, 1.7), "#6E3A26", op=0.7)
+    far = dict(highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8", deep="#4A5480", bounce="#B8C8F5", metal=True)
+    near = dict(highlight="#FFFFFF", core="#B8C3E6", falloff="#7F8DB8", deep="#4A5480", bounce="#B8C8F5", metal=True)
+    dark = dict(highlight="#D9A062", core="#AE6B38", falloff="#8A4E2C", deep="#5A2E1E", bounce="#C9704E")
+    curl = "M 105 114 H 34 C 16 114 6 101 9 89 C 12 76 28 72 32 79"
+    for x in (52, 94):
+        P(g, rr(x, 62, 9, 29, 3), dark, sh=False)
+    g.xf = T(13, -23)
+    L(g, curl, 7, far, sh=False)
+    g.xf = None
+    for x in (38, 82):
+        P(g, rr(x, 76, 11, 39, 3), "wood", sh=False)
+    L(g, curl, 8, near, sh=True)
+    P(g, poly_d([(22, 72), (108, 72), (122, 48), (36, 48)]), dark, sh=False, flat=True)
+    for k in range(3):
+        y0, y1 = 48 + k * 8.3, 54.6 + k * 8.3
+        x0, x1 = 22 + (72 - y0) * 0.58, 22 + (72 - y1) * 0.58
+        P(g, rpoly([(x0, y0), (x0 + 86, y0), (x1 + 86, y1), (x1, y1)], 1.8), "wood", sh=False, flat=True)
+    P(g, rr(20, 71, 90, 12, 4.5), "wood", sh=True)
+    for x in (43.5, 87.5):
+        I(g, Shape().disc(x, 77, 2.6), "#6E3A26")
+    L(g, "M 15 81 C 3 66 11 46 34 52", 5.6, "red", sh=True)
+    for x, y in ((15, 81), (35, 52)):
+        P(g, circ(x, y, 4.8), "red", sh=False)
 
 
-@sym("1f94c", "curling stone: a polished violet-grey granite stone with a smooth rounded body, a lighter running band and a red handle on top")
+@sym("1f94c", "curling stone: a wide flat polished granite stone with a pale running band and a red gooseneck handle that rises from the middle and bends over to a grip")
 def _(g):
-    # gooseneck handle: the stem is drawn after the stone so it visibly stands on the top, the grip arches over it
-    P(g, "M 12 96 C 12 60 30 52 64 52 C 98 52 116 60 116 96 C 116 108 100 114 64 114 C 28 114 12 108 12 96 Z", "rock", bbox=(12, 52, 116, 114), gloss=True, crown=0.7)
-    P(g, "M 12 96 C 14 108 30 112 64 112 C 98 112 114 108 116 96 V 100 C 112 112 98 118 64 118 C 30 118 16 112 12 100 Z", "storm", sh=False)
-    P(g, ell(64, 58, 16, 5), "slate", sh=False, flat=True)
-    P(g, rr(57, 38, 14, 22, 4), "slate", sh=True)
-    P(g, rr(34, 30, 60, 15, 7), "red", sh=True, gloss=True)
+    stone = "M 6 86 C 6 67 30 59 64 59 C 98 59 122 67 122 86 V 91 C 122 108 100 116 64 116 C 28 116 6 108 6 91 Z"
+    P(g, stone, "rock", bbox=(6, 59, 122, 116))
+    I(g, "M 0 83 Q 64 101 128 83 V 95 Q 64 113 0 95 Z", "#DDE3F3", clip=stone)
+    for x, y, r_ in ((24, 76, 2.4), (100, 74, 2), (108, 107, 2.2), (44, 110, 1.8), (80, 111, 2.4), (20, 103, 1.8)):
+        I(g, Shape().disc(x, y, r_), "#C4BDE0")
+    P(g, ell(58, 66, 25, 7.5), "slate", sh=False)
+    L(g, "M 54 63 V 44 C 54 30 64 27 78 27 H 98", 15, "red", sh=True, bbox=(46, 18, 106, 68))
+    P(g, rr(43, 59, 22, 8, 4), "red", sh=True)
 
 
 # ----------------------------------------------------------------- awards

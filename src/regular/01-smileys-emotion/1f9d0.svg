@@ -83,22 +83,16 @@
     </clipPath>
 
     <linearGradient id="s1f9d0-monocle-gold" gradientUnits="userSpaceOnUse" x1="68" y1="36" x2="102" y2="74">
-      <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="34%" stop-color="#FFE788" />
-      <stop offset="72%" stop-color="#FFCF38" />
-      <stop offset="100%" stop-color="#E9A02A" />
+      <stop offset="0%" stop-color="#FFE788" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="72%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#B4661C" />
     </linearGradient>
 
     <linearGradient id="s1f9d0-monocle-glass" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36" />
       <stop offset="60%" stop-color="#FFF2EE" stop-opacity="0.1" />
       <stop offset="100%" stop-color="#FFF2EE" stop-opacity="0.05" />
-    </linearGradient>
-
-    <linearGradient id="s1f9d0-chain-gold" gradientUnits="userSpaceOnUse" x1="96" y1="66" x2="112" y2="116">
-      <stop offset="0%" stop-color="#FFE9A0" />
-      <stop offset="40%" stop-color="#FFCF38" />
-      <stop offset="100%" stop-color="#E38D1E" />
     </linearGradient>
   </defs>
 
@@ -139,13 +133,11 @@
   </g>
 
   <g id="layer-monocle">
-    <g clip-path="url(#s1f9d0-clip-face)"><path d="M 100 69 Q 114 84 102 100 Q 96 108 100 117" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.2" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)" /></g>
-    <path d="M 100 69 Q 114 84 102 100 Q 96 108 100 117" fill="none" stroke="#C9781C" stroke-width="1.6" stroke-linecap="round" />
-    <g fill="url(#s1f9d0-chain-gold)"><circle cx="100" cy="69" r="1.9" /><circle cx="102.91" cy="72.51" r="1.9" /><circle cx="105.12" cy="76.05" r="1.9" /><circle cx="106.77" cy="80.13" r="1.9" /><circle cx="107.5" cy="84.25" r="1.9" /><circle cx="107.3" cy="88.4" r="1.9" /><circle cx="106.18" cy="92.59" r="1.9" /><circle cx="104.14" cy="96.81" r="1.9" /><circle cx="101.8" cy="100.27" r="1.9" /><circle cx="99.62" cy="104.06" r="1.9" /><circle cx="98.5" cy="108.25" r="1.9" /><circle cx="98.62" cy="112.56" r="1.9" /><circle cx="99.87" cy="116.7" r="1.9" /></g>
+    <g clip-path="url(#s1f9d0-clip-face)"><path d="M 100.5 70 Q 116 88 106 116" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.6" filter="url(#s1f9d0-blur-shadow)" /><path d="M 100.5 70 Q 116 88 106 116" fill="none" stroke="#9A4312" stroke-width="3.8" /><path d="M 100.5 70 Q 116 88 106 116" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" /></g>
     <circle cx="85" cy="55" r="19.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="5.4" filter="url(#s1f9d0-blur-shadow)" />
     <circle cx="85" cy="55" r="19.5" fill="url(#s1f9d0-monocle-glass)" />
-    <circle cx="85" cy="55" r="19.5" fill="none" stroke="#3B1A2E" stroke-width="7.6" />
-    <circle cx="85" cy="55" r="19.5" fill="none" stroke="url(#s1f9d0-monocle-gold)" stroke-width="4.6" />
+    <circle cx="85" cy="55" r="22.2" fill="none" stroke="#7A2E26" stroke-width="1.6" />
+    <circle cx="85" cy="55" r="19.5" fill="none" stroke="url(#s1f9d0-monocle-gold)" stroke-width="4.8" />
     <path d="M 71 46 Q 76 38 86 36.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" />
     <path d="M 70.6 56 Q 71 64 76 69.5" fill="none" stroke="#FFFAD1" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
   </g>

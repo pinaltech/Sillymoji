@@ -3,37 +3,84 @@
   <desc id="desc-1f445">Lineless Sillymoji tongue emoji: a rosy tongue with a centre groove, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
 
   <defs>
-    <radialGradient id="s1f445-fill-tongue" gradientUnits="userSpaceOnUse" cx="67.4" cy="60" r="88.4" fx="49.04" fy="18.4">
+    <linearGradient id="s1f445-cavity" gradientUnits="userSpaceOnUse" x1="64" y1="38" x2="64" y2="84">
+      <stop offset="0%" stop-color="#35131F" />
+      <stop offset="100%" stop-color="#5C1D2C" />
+    </linearGradient>
+    <linearGradient id="s1f445-teeth" gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="52">
+      <stop offset="0%" stop-color="#CED6EE" />
+      <stop offset="45%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E3E8F6" />
+    </linearGradient>
+    <clipPath id="s1f445-clip-cavity">
+      <path d="M 12 42 C 38 35 90 35 116 42 C 108 72 88 84 64 84 C 40 84 20 72 12 42 Z" />
+    </clipPath>
+    <radialGradient id="s1f445-fill-lower" gradientUnits="userSpaceOnUse" cx="69.2" cy="59" r="88.4" fx="41.12" fy="25.4">
+      <stop offset="0%" stop-color="#FF4D6A" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1f445-clip-lower">
+      <path d="M 12 42 C 20 72 40 84 64 84 C 88 84 108 72 116 42 C 114 82 92 101 64 101 C 36 101 14 82 12 42 Z" />
+    </clipPath>
+    <radialGradient id="s1f445-bnc-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 102.68) scale(68.64 25.2)">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8DA8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8DA8" stop-opacity="0" />
+    </radialGradient>
+    <mask id="s1f445-mouth" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 12 42 C 38 35 90 35 116 42 C 108 72 88 84 64 84 C 40 84 20 72 12 42 Z" fill="#FFFFFF" /><path d="M 12 42 C 20 72 40 84 64 84 C 88 84 108 72 116 42 C 114 82 92 101 64 101 C 36 101 14 82 12 42 Z" fill="#FFFFFF" />
+    </mask>
+    <filter id="s1f445-blur-1_8" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.8" />
+    </filter>
+    <radialGradient id="s1f445-fill-tongue" gradientUnits="userSpaceOnUse" cx="67.1" cy="82" r="59.5" fx="50.36" fy="54">
       <stop offset="0%" stop-color="#FF7A72" />
       <stop offset="50%" stop-color="#FF7A72" />
       <stop offset="100%" stop-color="#DB4A55" />
     </radialGradient>
     <clipPath id="s1f445-clip-tongue">
-      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+      <path d="M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z" />
     </clipPath>
-    <radialGradient id="s1f445-bnc-tongue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 114.08) scale(44.88 31.2)">
+    <radialGradient id="s1f445-bnc-tongue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(64 118.4) scale(40.92 21)">
       <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.6" />
       <stop offset="50%" stop-color="#FF8DA8" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF8DA8" stop-opacity="0" />
     </radialGradient>
+    <clipPath id="s1f445-clip-tongue-back">
+      <path d="M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z" />
+    </clipPath>
+    <filter id="s1f445-blur-3" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
     <clipPath id="s1f445-clip-tongue-groove">
-      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+      <path d="M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z" />
     </clipPath>
-    <filter id="s1f445-blur-0_7" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="0.7" />
+    <filter id="s1f445-blur-1_1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.1" />
     </filter>
-    <clipPath id="s1f445-clip-tongue-lip">
-      <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" />
+    <radialGradient id="s1f445-fill-upper" gradientUnits="userSpaceOnUse" cx="69.2" cy="59" r="88.4" fx="41.12" fy="25.4">
+      <stop offset="0%" stop-color="#FF4D6A" />
+      <stop offset="35%" stop-color="#FF4D6A" />
+      <stop offset="75%" stop-color="#D41F5C" />
+      <stop offset="100%" stop-color="#8E1048" />
+    </radialGradient>
+    <clipPath id="s1f445-clip-upper">
+      <path d="M 12 42 C 24 18 48 12 64 24 C 80 12 104 18 116 42 C 90 37 38 37 12 42 Z" />
     </clipPath>
-    <filter id="s1f445-blur-0_5" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="0.5" />
-    </filter>
   </defs>
 
   <g id="layer-body-part">
-    <path d="M 34 14 C 28.33 20.33 29.67 34.67 30 46 C 30.33 57.33 32.67 72 36 82 C 39.33 92 45.33 101 50 106 C 54.67 111 59.33 112 64 112 C 68.67 112 73.33 111 78 106 C 82.67 101 88.67 92 92 82 C 95.33 72 97.67 57.33 98 46 C 98.33 34.67 99.67 20.33 94 14 C 88.33 7.67 74 8 64 8 C 54 8 39.67 7.67 34 14 Z" fill="url(#s1f445-fill-tongue)" fill-opacity="1" />
-    <g clip-path="url(#s1f445-clip-tongue)"><rect x="28" y="80.8" width="72" height="37.36" fill="url(#s1f445-bnc-tongue)" /></g>
-    <g clip-path="url(#s1f445-clip-tongue-groove)"><g fill="none" stroke="#D1285C" stroke-opacity="0.62" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f445-blur-0_7)"><path d="M 64 22 C 64 28.33 64.17 49.33 64 60 C 63.83 70.67 63.17 81.67 63 86" /></g></g>
-    <g clip-path="url(#s1f445-clip-tongue-lip)"><g fill="none" stroke="#FFD0DC" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f445-blur-0_5)"><path d="M 66 24 C 66 30 66.17 50 66 60 C 65.83 70 65.17 80 65 84" /></g></g>
+    <path d="M 12 42 C 38 35 90 35 116 42 C 108 72 88 84 64 84 C 40 84 20 72 12 42 Z" fill="url(#s1f445-cavity)" stroke="#5C1D2C" stroke-width="1.6" />
+    <g clip-path="url(#s1f445-clip-cavity)"><rect x="28" y="30" width="72" height="21" rx="9" fill="url(#s1f445-teeth)" /></g>
+    <path d="M 12 42 C 20 72 40 84 64 84 C 88 84 108 72 116 42 C 114 82 92 101 64 101 C 36 101 14 82 12 42 Z" fill="url(#s1f445-fill-lower)" fill-opacity="1" />
+    <g clip-path="url(#s1f445-clip-lower)"><rect x="10" y="75.8" width="108" height="30.56" fill="url(#s1f445-bnc-lower)" /></g>
+    <g mask="url(#s1f445-mouth)"><path d="M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z" transform="translate(1.6 3)" fill="#5C0E34" fill-opacity="0.42" filter="url(#s1f445-blur-1_8)" /></g>
+    <path d="M 37 54 C 46 46 82 46 91 54 C 95 70 95 88 89 100 C 83 112 74 117 64 117 C 54 117 45 112 39 100 C 33 88 33 70 37 54 Z" fill="url(#s1f445-fill-tongue)" fill-opacity="1" />
+    <g clip-path="url(#s1f445-clip-tongue)"><rect x="31" y="96" width="66" height="25.8" fill="url(#s1f445-bnc-tongue)" /></g>
+    <g clip-path="url(#s1f445-clip-tongue-back)"><rect x="28" y="40" width="72" height="14" fill="#5C0E34" fill-opacity="0.5" filter="url(#s1f445-blur-3)" /></g>
+    <g clip-path="url(#s1f445-clip-tongue-groove)"><g fill="none" stroke="#D1285C" stroke-opacity="0.55" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f445-blur-1_1)"><path d="M 64 54 C 64 57.33 64 67.33 64 74 C 64 80.67 64 90.67 64 94" /></g></g>
+    <path d="M 12 42 C 24 18 48 12 64 24 C 80 12 104 18 116 42 C 90 37 38 37 12 42 Z" fill="url(#s1f445-fill-upper)" fill-opacity="1" />
   </g>
 </svg>

@@ -3,6 +3,7 @@ import math
 from symlib import *
 from pics import *
 from reg import sym
+from groups.fix import _clip
 
 
 def fontmark(ch, cx=64, cy=64, size=58, grow=2.0, mode="box"):
@@ -22,7 +23,8 @@ def _(g):
 
 @sym("2642", "blue badge with the white male sign: ring with an arrow at the upper right")
 def _(g):
-    badge(g, fontmark("♂", 64, 64, 66, 2.6), "blue")
+    sh = Shape().ring(55, 73, 21, 12.5).line(70, 58, 93, 35, 12.5).stroke("M 71 34 H 94 V 57", 12.5)
+    badge(g, center(sh), "blue")
 
 
 @sym("26a7", "purple badge with the white transgender sign combining ring, arrow, cross and bar")
@@ -77,9 +79,9 @@ def bang(cx=64, top=12):
     return sh.disc(cx, top + 98, 11)
 
 
-def quest(cx=64, top=10):
-    sh = Shape().stroke(arc(cx, top + 32, 24, 168, 450) + f" V {f(top + 70)}", 16)
-    return sh.disc(cx, top + 94, 10.5)
+def quest(cx=64, top=10, stem=70, dot=94, dot_r=10.5):
+    sh = Shape().stroke(arc(cx, top + 32, 24, 168, 450) + f" V {f(top + stem)}", 16)
+    return sh.disc(cx, top + dot, dot_r)
 
 
 def scaled(sh, sc, cx, cy, ox=0, oy=0):
@@ -115,7 +117,8 @@ def _(g):
 @sym("2049", "a red exclamation mark beside a red question mark")
 def _(g):
     lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -26, 0), "red", shadow_op=0.28)
-    lit(g, "mark-r", scaled(quest(), 0.8, 64, 64, 22, 1.2), "red", shadow_op=0.28)
+    # same top and dot as bang(), so the pair shares a cap line and a baseline
+    lit(g, "mark-r", scaled(quest(top=12, stem=72, dot=98, dot_r=11), 0.8, 64, 64, 22, 0), "red", shadow_op=0.28)
 
 
 @sym("3030", "purple badge with a bold white wavy dash")
@@ -138,12 +141,62 @@ def _(g):
 
 
 # ----------------------------------------------------------------- other symbols
-@sym("2695", "teal badge with the white staff of Asclepius: a rod with a coiled serpent")
+def _serpent(pts, widths, n=12):
+    """Tapered round-ended band along a Catmull-Rom path, one width per control point."""
+    mid, rad = [], []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        for j in range(n + (i == len(pts) - 2)):
+            t = j / n
+            mid.append(tuple(0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t
+                                    + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t ** 3) for k in (0, 1)))
+            rad.append((widths[i] + (widths[i + 1] - widths[i]) * t) / 2)
+    left, right = [], []
+    for i, ((x, y), r) in enumerate(zip(mid, rad)):
+        (ax, ay), (bx, by) = mid[max(i - 1, 0)], mid[min(i + 1, len(mid) - 1)]
+        d = math.hypot(bx - ax, by - ay)
+        nx, ny = -(by - ay) / d * r, (bx - ax) / d * r
+        left.append((x + nx, y + ny))
+        right.append((x - nx, y - ny))
+
+    def cap(c, start, r):
+        a0 = math.atan2(start[1] - c[1], start[0] - c[0])
+        return [(c[0] + r * math.cos(a0 - math.pi * k / 8), c[1] + r * math.sin(a0 - math.pi * k / 8)) for k in range(1, 8)]
+
+    return left + cap(mid[-1], left[-1], rad[-1]) + right[::-1] + cap(mid[0], right[0], rad[0])
+
+
+@sym("2695", "teal badge with the white staff of Asclepius: a serpent wound round a rod, passing in front and behind, its head with an eye at the upper right")
 def _(g):
-    sh = Shape().line(64, 32, 64, 101, 7).disc(64, 29, 6.5)
-    sh.stroke("M 84 42 C 76 36 44 38 44 50 C 44 62 81 58 81 71 C 81 83 50 79 50 89 C 50 95 56 97 61 98", 6.8)
-    sh.fill("M 78 36 C 86 33 94 38 94 43 C 92 48 84 48 78 46 Z", r=2)
-    badge(g, sh, "teal")
+    import pyclipper
+
+    def box(x0, y0, x1, y1):
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+    rod = [[(64 + 3.4 * math.cos(math.pi * k / 8), (26 if k > 8 else 103) + 3.4 * math.sin(math.pi * k / 8)) for k in range(17)]]
+    rod = _clip(rod, [[(64 + 5.6 * math.cos(2 * math.pi * k / 48), 23.5 + 5.6 * math.sin(2 * math.pi * k / 48)) for k in range(48)]], pyclipper.CT_UNION)
+    body = [_serpent([(78, 46.5), (66, 41.5), (52, 43.5), (46, 52.5), (52, 60.5), (64, 65), (77, 69.5), (82, 77.5), (76, 84.5), (64, 88),
+                      (53, 91.5), (51, 97.5), (56, 102)],
+                     [8, 8.6, 9.4, 10, 10.2, 10.2, 10.2, 10, 9.4, 8.4, 7, 5, 2.6])]
+    head = [(80 + 10 * math.cos(t) * c - 7 * math.sin(t) * s_, 48 + 10 * math.cos(t) * s_ + 7 * math.sin(t) * c)
+            for c, s_ in [(math.cos(math.radians(14)), math.sin(math.radians(14)))] for t in [2 * math.pi * k / 48 for k in range(48)]]
+    snake = _clip(body, [head], pyclipper.CT_UNION)
+
+    def grown(polys, d):
+        sc = 1000
+        off = pyclipper.PyclipperOffset()
+        for pl in polys:
+            off.AddPath([(round(x * sc), round(y * sc)) for x, y in pl], pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
+        return [[(x / sc, y / sc) for x, y in pl] for pl in off.Execute(d * sc)]
+
+    # the gap is cut from whichever of the two passes behind at each crossing
+    front = _clip(grown(snake, 2.2), [box(30, 32.5, 100, 52.5), box(30, 76.5, 100, 98.5)], pyclipper.CT_INTERSECTION)
+    behind = _clip(grown(rod, 2.2), [box(30, 54.5, 100, 76.5)], pyclipper.CT_INTERSECTION)
+    rod = _clip(rod, front, pyclipper.CT_DIFFERENCE)
+    snake = _clip(snake, behind, pyclipper.CT_DIFFERENCE)
+    snake = _clip(snake, [[(82 + 2.3 * math.cos(2 * math.pi * k / 24), 46 + 2.3 * math.sin(2 * math.pi * k / 24)) for k in range(24)]],
+                 pyclipper.CT_DIFFERENCE)
+    badge(g, Shape().fill(" ".join(poly_d(p) for p in rod + snake)), "teal")
 
 
 @sym("267b", "green badge with the white recycling symbol: three bent arrows chasing in a triangle")
@@ -164,7 +217,7 @@ def _(g):
 @sym("269c", "free-standing glossy gold fleur-de-lis: a tall centre petal, two curling side petals and a band around the stems")
 def _(g):
     left = "M 59 78 C 58 62 50 38 32 37 C 17 37 10 52 15 64 C 18 73 29 74 32 66 C 33 60 38 57 43 61 C 48 66 49 72 49 78 Z"
-    foot = "M 60 82 C 59 94 52 105 41 104 C 34 103 32 95 37 92 C 43 93 48 89 49 82 Z"
+    foot = "M 60 82 C 59 95 52 104.5 42 104.5 C 30 104.5 29 90.5 40 90.5 C 45 90.5 49 88 49 82 Z"
     sides = Shape().fill(left, r=3).fill(foot, r=3)
     sides = sides + sides.tf(S(-1, 1, 64, 0))
     lit(g, "sides", sides, "gold", bbox=(10, 12, 118, 118), shadow_op=0.3)

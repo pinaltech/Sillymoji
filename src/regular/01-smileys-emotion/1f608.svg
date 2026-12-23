@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f608 desc-1f608">
   <title id="title-1f608">Smiling Face with Horns (U+1F608)</title>
-  <desc id="desc-1f608">Sillymoji smiling face with horns on a lineless circular violet-ramp sphere with two curved violet horns, glossy plum eyes under mischievous slanted brows, and a wide open grin with a tooth bar and coral tongue.</desc>
+  <desc id="desc-1f608">Sillymoji smiling face with horns on a lineless circular violet-ramp sphere with two curved round-tipped violet horns, glossy plum eyes under mischievous slanted brows, and a wide open grin with a tooth bar and coral tongue.</desc>
 
   <defs>
     <radialGradient id="s1f608-horn-l-base" gradientUnits="userSpaceOnUse" cx="27.64" cy="9.57" r="28.5" fx="22.93" fy="1.71">
@@ -15,7 +15,7 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f608-clip-horn-l"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></clipPath>
+    <clipPath id="s1f608-clip-horn-l"><path d="M 20 38 C 8 26 7.5 11 16 -0.5 Q 21.5 -7 23 1 C 26 11 35 18 50 22 Z" /></clipPath>
     <radialGradient id="s1f608-horn-r-base" gradientUnits="userSpaceOnUse" cx="95.64" cy="9.57" r="28.5" fx="90.93" fy="1.71">
       <stop offset="0%" stop-color="#B06BFF" />
       <stop offset="30%" stop-color="#B06BFF" />
@@ -28,7 +28,7 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f608-clip-horn-r"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></clipPath>
+    <clipPath id="s1f608-clip-horn-r"><path d="M 108 38 C 120 26 120.5 11 112 -0.5 Q 106.5 -7 105 1 C 102 11 93 18 78 22 Z" /></clipPath>
     <clipPath id="s1f608-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f608-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#CB96FF" />
@@ -102,11 +102,11 @@
 
   <g id="layer-fit" transform="translate(6.4 9.5) scale(0.9)">
 <g id="layer-horns">
-    <g fill="url(#s1f608-horn-l-base)"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></g>
+    <g fill="url(#s1f608-horn-l-base)"><path d="M 20 38 C 8 26 7.5 11 16 -0.5 Q 21.5 -7 23 1 C 26 11 35 18 50 22 Z" /></g>
     <g clip-path="url(#s1f608-clip-horn-l)">
       <ellipse cx="30" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f608-horn-l-bounce)" />
     </g>
-    <g fill="url(#s1f608-horn-r-base)"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></g>
+    <g fill="url(#s1f608-horn-r-base)"><path d="M 108 38 C 120 26 120.5 11 112 -0.5 Q 106.5 -7 105 1 C 102 11 93 18 78 22 Z" /></g>
     <g clip-path="url(#s1f608-clip-horn-r)">
       <ellipse cx="98" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f608-horn-r-bounce)" />
     </g>

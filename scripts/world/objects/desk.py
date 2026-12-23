@@ -70,12 +70,13 @@ sym("1f4e5", "inbox tray: a blue-fronted tray holding a pearl letter with a red 
 @sym("1f4e6", "package: a cardboard box in three-quarter view with a pale lit top, a tan front and a darker right side, a brown packing tape strip and a pearl shipping label")
 def _(g):
     P(g, poly_d([(12, 48), (84, 48), (84, 116), (12, 116)]), "sand", bbox=(12, 48, 84, 116))
-    P(g, poly_d([(84, 48), (116, 34), (116, 100), (84, 116)]), "wood", sh=False, bbox=(84, 34, 116, 116))
+    P(g, poly_d([(84, 48), (116, 32), (116, 100), (84, 116)]), "wood", sh=False, bbox=(84, 34, 116, 116))
     P(g, poly_d([(12, 48), (44, 32), (116, 32), (84, 48)]), "cream", sh=False, bbox=(12, 32, 116, 48))
     P(g, poly_d([(40, 48), (54, 48), (86, 33), (72, 33)]), "wood", sh=False, flat=True)
     P(g, rr(40, 48, 14, 24, 0), "wood", sh=False, flat=True)
     P(g, rr(22, 80, 34, 24, 3), "pearl", hem=True, sh=False)
     lines(g, 27, 51, (88, 96), PAGE, 2)
+    g.place = T(0, -10)
 
 
 def mailbox(g, open_, flag_up):
@@ -140,13 +141,15 @@ def pencil(g):
     P(g, poly_d([(54, 94), (74, 94), (64, 122)]), "sand", sh=True)
     P(g, poly_d([(60.5, 110), (67.5, 110), (64, 122)]), "plum", sh=False, flat=True)
     g.xf = None
+    g.place = (1.38, 0, 0, 1.38, 64 - 1.38 * 66, 64 - 1.38 * 62)
 
 
-sym("270f", "pencil: a yellow hexagonal pencil with a pink eraser, a steel ferrule, a sharpened wood cone and a graphite tip, pointing down and to the left")(lambda g: pencil(g))
+sym("270f", "pencil: a yellow hexagonal pencil with a pink eraser, a steel ferrule, a sharpened wood cone and a graphite tip, pointing down and to the left")(pencil)
 
 
 @sym("2712", "black nib: a gold pen nib with a centre slit and a round breather hole on a black plum holder, pointing down and to the left")
 def _(g):
+    g.place = (1.25, 0, 0, 1.25, 64 - 1.25 * 69, 64 - 1.25 * 59)
     g.xf = R(45, 64, 64)
     holder = rr(52, 4, 24, 46, 6)
     P(g, holder, "plum", sh=True, gloss=True)
@@ -160,6 +163,7 @@ def _(g):
 
 @sym("1f58b", "fountain pen: a blue barrel with a pearl grip section and a gold nib with a slit and hole, pointing down and to the left")
 def _(g):
+    g.place = (1.25, 0, 0, 1.25, 64 - 1.25 * 68, 64 - 1.25 * 60)
     g.xf = R(45, 64, 64)
     P(g, rr(52, 4, 24, 56, 8), "blue", sh=True, gloss=True)
     P(g, rr(50, 56, 28, 8, 3), "gold", sh=False)
@@ -172,6 +176,7 @@ def _(g):
 
 @sym("1f58a", "pen: a ballpoint pen with a blue barrel, a steel clip, a pearl grip and a steel tip, pointing down and to the left")
 def _(g):
+    g.place = (1.29, 0, 0, 1.29, 64 - 1.29 * 66, 64 - 1.29 * 61.5)
     g.xf = R(45, 64, 64)
     P(g, rr(54, 6, 20, 74, 8), "blue", sh=True, gloss=True)
     P(g, rr(72, 12, 4, 34, 2), "steel", sh=False)
@@ -183,8 +188,9 @@ def _(g):
 
 @sym("1f58c", "paintbrush: a long red-brown handle, a steel ferrule and a round bristle head loaded with blue paint, pointing down and to the left")
 def _(g):
+    g.place = (1.22, 0, 0, 1.22, 64 - 1.22 * 66, 64 - 1.22 * 62)
     g.xf = R(45, 64, 64)
-    P(g, "M 58 4 H 70 L 72 62 H 56 Z", "red", sh=True, gloss=True)
+    P(g, "M 56.5 4 H 71.5 L 74 62 H 54 Z", "red", sh=True, gloss=True)
     P(g, rr(54, 58, 20, 22, 3), "steel", sh=True)
     I(g, "M 54 66 H 74 M 54 72 H 74", "#5C678F", w=1.4, op=0.7)
     P(g, "M 54 80 H 74 C 74 100 70 112 64 124 C 58 112 54 100 54 80 Z", "pearl", hem=True, sh=True)
@@ -194,6 +200,7 @@ def _(g):
 
 @sym("1f58d", "crayon: a red wax crayon with a pearl paper wrapper band, a stripe pattern and a rounded cone tip, pointing down and to the left")
 def _(g):
+    g.place = (1.25, 0, 0, 1.25, 64 - 1.25 * 66.5, 64 - 1.25 * 62)
     g.xf = R(45, 64, 64)
     P(g, rr(54, 8, 20, 84, 3), "red", sh=True, gloss=True)
     P(g, rr(54, 24, 20, 40, 1), "pearl", hem=True, sh=False)
@@ -253,7 +260,7 @@ def _(g):
 def folder(g, open_):
     P(g, "M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 V 100 Q 118 108 110 108 H 18 Q 10 108 10 100 Z", "gold", bbox=(10, 20, 118, 108), sh=True)
     if open_:
-        P(g, "M 22 54 H 126 L 112 108 H 8 Z", "yellow", bbox=(8, 54, 126, 108), gloss=True, sh=True)
+        P(g, rpoly([(22, 54), (126, 54), (112, 108), (8, 108)], 7), "yellow", bbox=(8, 54, 126, 108), gloss=True, sh=True)
     else:
         P(g, rr(10, 40, 108, 68, 8), "yellow", bbox=(10, 40, 118, 108), gloss=True)
         P(g, rr(10, 40, 108, 6, 0), "pearl", sh=False, flat=True)
@@ -470,7 +477,7 @@ def _(g):
 @sym("1f5c4", "file cabinet: a blue-grey metal cabinet with three drawers, each with a pearl label holder and a steel handle")
 def _(g):
     P(g, rr(22, 8, 84, 110, 8), "storm", hem=True, bbox=(22, 8, 106, 118), gloss=True)
-    for y in (14, 50, 86):
+    for y in (13, 48, 83):
         P(g, rr(28, y, 72, 30, 5), "blue", sh=False, gloss=False)
         P(g, rr(46, y + 8, 36, 10, 3), "pearl", sh=False, hem=True)
         P(g, rr(52, y + 22, 24, 5, 2.5), "steel", sh=True)
@@ -545,14 +552,17 @@ def _(g):
     key = Shape().fill(circle_d(24, 64, 20) + " " + circle_d(24, 64, 8), eo=True)
     key.fill(rr(36, 58, 80, 12, 5)).fill(rr(91, 62, 10, 22, 3)).fill(rr(106, 62, 10, 18, 3))
     P(g, key, "gold", sh=True, bbox=(4, 44, 116, 84), gloss=True)
+    HL(g, arc(24, 64, 14.5, 205, 300), 4.6, 0.85)
+    HL(g, "M 48 61.5 H 82", 3, 0.8)
     g.xf = None
 
 
-@sym("1f5dd", "old key: an ornate brown-and-gold skeleton key with a clover-shaped bow of three round lobes, a long shaft and a notched bit, tilted diagonally")
+@sym("1f5dd", "old key: an antique bronze key with a bow of open rings, two gold collars, a long shaft and a notched bit, tilted diagonally")
 def _(g):
     g.xf = R(-45, 64, 64)
-    P(g, Shape().fill(rr(30, 58, 86, 12, 5)).fill(rr(91, 62, 10, 24, 2)).fill(rr(105, 62, 11, 18, 2)), "wood", sh=True, bbox=(30, 58, 116, 86))
-    sh_ = Shape().disc(20, 50, 14).disc(20, 78, 14).disc(8, 64, 14).disc(32, 64, 14)
-    P(g, sh_, "brown", sh=True, bbox=(-6, 36, 46, 92), gloss=True)
-    P(g, circ(20, 64, 6), "gold", sh=False)
+    P(g, Shape().fill(rr(44, 58.5, 72, 11, 5)).fill(rr(92, 64, 10, 24, 2.5)).fill(rr(106, 64, 11, 19, 2.5)), "wood", sh=True, bbox=(44, 58, 118, 88))
+    bow = Shape().ring(29, 46, 11.5, 8.5).ring(15, 64, 11.5, 8.5).ring(29, 82, 11.5, 8.5).ring(34, 64, 11.5, 8.5)
+    P(g, bow, "brown", sh=True, bbox=(-1, 30, 50, 98))
+    P(g, rr(46, 53, 9, 22, 3.5), "gold", sh=True)
+    P(g, rr(59, 56, 6, 16, 3), "gold", sh=False)
     g.xf = None

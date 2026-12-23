@@ -45,14 +45,11 @@ def _(g):
     # patty with charred grill texture
     pat = rr(12, 74, 104, 22, 11)
     P(g, pat, "roast", bbox=(12, 74, 116, 96), gloss=False, crown=0.6)
-    tex = Shape()
-    for i, x in enumerate(range(18, 114, 7)):
-        y = 84 + ((i * 37) % 9) - 4
-        tex = tex + Shape().fill(ell(x, y, 2.6, 1.4)).tf(R((i * 53) % 60 - 30, x, y))
-    soft(g, tex, "#4F1E26", 0.5, 0.8, clip=pat)
-    I(g, "M 22 79 L 106 79", "#E8A36E", w=1.8, op=0.5, clip=pat)
-    # cheese slice: square seen edge-on, corners drooping over the patty
-    P(g, "M 10 70 L 118 70 L 118 76 L 108 76 L 102 89 L 96 76 L 34 76 L 26 87 L 20 76 L 10 76 Z", "cheese", sh=True, bbox=(10, 68, 118, 88), gloss=False, crown=0.6)
+    for x in (44, 58, 72, 86):
+        I(g, f"M {x} 81 L {x + 5} 89", "#5E1F22", w=3.2, op=0.75)
+    # cheese slice with soft corners drooping over the patty
+    P(g, "M 16 69 L 112 69 C 120 69 120 76 112 76 L 109 77 C 107 84 106 90 101.5 90 C 97 90 95 82 90 76 L 38 76 C 34 81 31 88 27 88 "
+         "C 23 88 22 81 19 77 L 16 76 C 8 76 8 69 16 69 Z", "cheese", sh=True, bbox=(10, 68, 118, 90), gloss=False, crown=0.6)
     # tomato slice peeking, then a ruffled lettuce frill wider than the bun
     P(g, rr(16, 64, 96, 9, 4.5), "tomato", sh=False, bbox=(16, 64, 112, 73), gloss=False, crown=0.6)
     lettuce_band(g, 8, 120, 63, 4, 11, w=6)
@@ -455,7 +452,6 @@ def _(g):
         L(g, f"M {64 + sd * 48} 66 C {64 + sd * 62} 62 {64 + sd * 62} 82 {64 + sd * 48} 80", 7, "tin", sh=True, flat=False)
     # straight-walled pot, gently tapering, flat base with rounded corners
     P(g, "M 16 60 L 112 60 L 108 104 C 107 112 100 116 92 116 L 36 116 C 28 116 21 112 20 104 Z", "terra", sh=True, bbox=(16, 60, 112, 116), gloss=False, crown=0.7)
-    I(g, "M 24 72 L 26 102", "#FFC4A0", w=3.4, op=0.6)
     # thick rim lip and the stew surface inside it
     P(g, ell(64, 60, 52, 15), "terra", sh=False, bbox=(12, 45, 116, 75), gloss=False, crown=0.9)
     P(g, ell(64, 60, 45, 11), "stew", sh=False, bbox=(19, 49, 109, 71), gloss=False, crown=0.7)
@@ -485,7 +481,6 @@ def _(g):
     P(g, rr(74, 21, 16, 9, 3), "crumb", sh=False, bbox=(74, 21, 90, 30), gloss=False)
     # cheese coats only the lower half of the cube, with two drips
     P(g, "M 69 31 C 75 29 89 29 95 31 L 95 36 C 95 40 92 41 90 41 C 89 46 87 48 86 44 L 85 41 L 78 41 C 77 50 74 50 74 45 C 72 41 69 40 69 36 Z", "cheese", sh=False, bbox=(69, 29, 95, 50), gloss=True, crown=0.8)
-    I(g, "M 26 62 C 28 74 36 83 47 87", "#FFB8A0", w=3, op=0.6)
 
 
 @sym("1f963", "bowl with spoon: a white ceramic bowl of milk and golden honey cereal rings seen at a tilt with a silver spoon holding a few rings resting on the right rim")
@@ -506,7 +501,7 @@ def _(g):
     # wooden salad bowl (holds on white), rim ellipse
     P(g, "M 12 66 L 116 66 C 116 100 96 116 64 116 C 32 116 12 100 12 66 Z", "wood", sh=True, bbox=(12, 66, 116, 116), gloss=False, crown=0.7)
     P(g, ell(64, 66, 52, 12), "wood", sh=False, bbox=(12, 54, 116, 78), gloss=False, crown=0.9)
-    I(g, "M 18 78 C 40 86 88 86 110 78", "#F7CE9B", w=2, op=0.5)
+    I(g, "M 18 78 C 40 86 88 86 110 78", "#8A4E2C", w=2, op=0.45)
     # heaped ruffled lettuce: overlapping frilly mounds (back darker, front lighter)
     def frill(cx, cy, rx, ry, n=22):
         return catmull([(cx + (rx + (2.4 if i % 2 else -1.2)) * math.cos(math.radians(180 + i * 180 / (n - 1))),
@@ -526,7 +521,6 @@ def _(g):
     I(g, sd.tf(R(-20, cx, cy)), "#9CC447", op=0.9)
     I(g, Shape().ring(98, 62, 6.5, 3.2), "#B060E0")
     P(g, Shape().stroke("M 52 70 C 56 62 66 66 62 74", 5), "carrot", sh=False, flat=True)
-    I(g, "M 22 84 C 26 96 36 106 48 110", "#F7CE9B", w=3, op=0.6)
 
 
 @sym("1f37f", "popcorn: a red and white striped cardboard popcorn bucket at a tilt overflowing with puffy cream popcorn kernels with golden butter-yellow cores")

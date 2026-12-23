@@ -38,7 +38,7 @@ def _sample_catmull(pts, segs=6):
     return out
 
 
-@sym("1f438", "frog: a bright green frog face with two bulging glossy eyes on top of the head, a wide smiling mouth, two nostrils, rosy cheeks and a paler chin")
+@sym("1f438", "frog: a bright green frog face with two bulging glossy eyes on top of the head, a wide smiling mouth, two nostrils and a paler chin")
 def _(g):
     for s in (-1, 1):
         P(g, circ(64 + s * 26, 34, 20), "green", sh=True, bbox=(18, 14, 110, 54), gloss=True)
@@ -49,62 +49,56 @@ def _(g):
         eye(g, 64 + s * 26, 34, 8)
     I(g, Shape().disc(58, 68, 2) + Shape().disc(70, 68, 2), "#0D696B")
     I(g, "M 26 86 Q 64 112 102 86", INKC, w=3.4)
-    blush(g, 28, 88, 7, 4.4)
-    blush(g, 100, 88, 7, 4.4)
 
 
 @sym("1f40a", "crocodile: a sleek low-slung green crocodile in left-facing side view with embedded dorsal scutes, elongated snout with framed teeth, sweeping tail and rounded reptilian feet")
 def _(g):
-    # Dorsal scutes strictly seated INSIDE the curved back contour (zero floating spikes!)
-    for sx, sy, rot in ((46, 61, -6), (56, 60, 0), (66, 61, 6), (76, 63, 12), (86, 67, 18), (96, 73, 22)):
-        g.xf = R(rot, sx, sy)
-        P(g, rpoly([(sx - 5, sy + 6), (sx, sy - 6), (sx + 5, sy + 6)], 1.6), "leaf", sh=False, bbox=(sx - 6, sy - 6, sx + 6, sy + 6))
-        g.xf = None
-    # Far-side reptilian legs behind body
-    for x in (44, 78):
-        P(g, rr(x - 5, 84, 11, 19, 5), RAMP_FAR_GREEN, sh=False, bbox=(x - 6, 84, x + 6, 104))
-    # Unified sleek low-slung crocodile body + elongated snout + sweeping tapered tail
-    body_d = (
-        "M 8 73 C 8 64 20 63 36 63 L 48 59 C 64 56 84 60 100 72 "
-        "C 109 78 115 84 119 91 C 107 93 96 92 84 91 "
-        "C 62 93 34 91 10 81 Z"
-    )
-    P(g, body_d, "green", sh=True, bbox=(8, 56, 119, 94), gloss=True, crown=0.68)
-    # Pale lime lower belly strip clipped strictly inside body_d
-    P(g, "M 8 78 C 34 88 64 89 88 87.5 C 102 87 112 89.5 120 91 L 120 98 H 8 Z", "lime", sh=False, clip=body_d, flat=True)
-    # Crisp dark mouthline framing bright white triangular teeth so they pop on #FFFFFF!
-    I(g, "M 10 78 Q 25 84 42 79", "#0A4A48", w=3.2, clip=body_d)
-    for x in (14, 21, 28, 35):
-        I(g, rpoly([(x - 2.0, 79), (x + 2.0, 79), (x, 85)], 0.7), "#FFFFFF")
-        I(g, f"M {x - 2} 79 L {x} 85 L {x + 2} 79", "#0A4A48", w=0.9, op=0.55)
-    # Near-side rounded reptilian legs with 3-toed webbed feet seamlessly shaded into torso
-    for x in (52, 86):
-        leg = Shape().fill(rr(x - 6, 82, 13, 20, 6)).fill(ell(x - 3, 102, 10, 4.8))
-        P(g, leg, "green", sh=True, bbox=(x - 14, 82, x + 10, 108), gloss=False, crown=0.55)
-        for dx in (-9, -4, 1):
-            I(g, Shape().disc(x + dx, 104, 1.5), "#0D5A58", op=0.65)
-    # Yellow slit eye & snout nostril
-    P(g, circ(45, 60, 5.8), "yellow", sh=False, bbox=(39, 54, 51, 66), gloss=True)
-    I(g, ell(45, 60, 1.6, 4.4), INKC)
-    I(g, Shape().disc(12, 68, 1.8), "#0D5A58")
+    def leg(x, y, ramp, sh):
+        foot = Shape().fill(ribbon_d([(x + 4, y - 16), (x, y - 5), (x - 2, y)], 15, 11)).fill(ell(x - 6, y + 2, 11, 5.4))
+        for dx in (-13, -8):
+            foot.disc(x + dx, y + 3.5, 3.0)
+        P(g, foot, ramp, sh=sh, bbox=(x - 18, y - 24, x + 14, y + 9), gloss=False, crown=0.55)
+    leg(48, 98, RAMP_FAR_GREEN, False)
+    leg(92, 96, RAMP_FAR_GREEN, False)
+    for x, y in ((56, 52), (68, 52), (80, 55)):
+        P(g, rpoly([(x - 7, y + 8), (x, y - 5), (x + 7, y + 8)], 3.4), "leaf", sh=False, bbox=(x - 7, y - 5, x + 7, y + 8))
+    leg(62, 104, "green", True)
+    leg(100, 101, "green", True)
+    mouth = "M 9 68 L 52 70 L 46 82 L 12 80 Z"
+    P(g, mouth, "plum", sh=False, bbox=(9, 68, 52, 82), gloss=False)
+    jaw_lo = "M 10 79 C 24 79 36 78 50 72 L 60 80 C 52 92 26 89 14 87 C 8 86 6 80 10 79 Z"
+    jaw_up = ("M 7 66 C 7 57 16 56 22 60 C 30 62 36 60 40 54 C 44 45 58 45 62 54 C 76 52 88 55 96 63 "
+              "C 100 67 106 67 106.5 61 C 107 55 104 52 99.5 51.5 C 94 51 94 43.5 100 42.5 "
+              "C 112 40 120 52 119.5 66 C 119 82 104 92 76 92 C 62 92 52 86 46 72 L 12 71 C 8 71 7 69 7 66 Z")
+    for x in (18, 28, 38):
+        I(g, rpoly([(x - 3, 81), (x + 3, 81), (x, 74.5)], 0.8), "#FFFFFF")
+    P(g, Shape().fill(jaw_up).fill(jaw_lo), "green", sh=True, bbox=(6, 38, 121, 92), gloss=True, crown=0.68)
+    for x in (15, 24, 33, 42):
+        lip = 70.5 + (x - 9) * 1.5 / 38
+        I(g, rpoly([(x - 3, lip + 0.4), (x + 3, lip + 0.4), (x, lip + 6.6)], 0.8), "#FFFFFF")
+    I(g, "M 9 70.5 L 47 72", "#0A4A48", w=2.6)
+    P(g, "M 52 84 C 62 90 82 90 92 84 C 88 90 82 92 74 92 C 64 92 58 90 52 84 Z", "lime", sh=False, flat=True)
+    for x, y in ((68, 66), (80, 68), (74, 76)):
+        I(g, ell(x, y, 4, 3), "#0D696B", op=0.45)
+    P(g, circ(51, 56, 7.4), "yellow", sh=False, bbox=(43, 48, 59, 64), gloss=True)
+    I(g, ell(50, 56, 2.2, 5.4), INKC)
+    I(g, Shape().disc(48.6, 53.6, 1.3), "#FFFFFF")
+    I(g, Shape().disc(13.5, 62.5, 1.9), "#0D5A58")
 
 
 @sym("1f40d", "snake: a green snake coiled in an S tapering smoothly to a pointed tail tip, with diamond markings, rounded head, snout nostril and forked red tongue")
 def _(g):
-    pts = [(32, 30), (56, 22), (86, 30), (100, 52), (84, 70), (50, 74), (30, 92), (48, 108), (82, 108), (112, 100)]
-    dense = _sample_catmull(pts, segs=6)
-    # Smoothly tapering snake body (thick mid-body tapering to slim pointed tail tip at (112, 100)!)
-    snake_body = _taper_pts(dense, 17, 4.2)
-    P(g, snake_body, "green", sh=True, bbox=(14, 16, 118, 118), gloss=True, crown=0.62)
-    # Subtle lime dorsal stripe clipped inside body
-    I(g, catmull(pts), "#9CF568", w=4.5, op=0.72, clip=snake_body)
-    for x, y in pts[1:-2:2]:
-        I(g, ell(x, y, 3.6, 3), "#0D696B", op=0.7, clip=snake_body)
-    # Rounded head + forked red tongue + nostril on front snout (zero stray chin dot!)
-    L(g, "M 18 33 L 10 35 M 11 35 L 7 32 M 11 35 L 7 38", 2.2, "red", sh=False, flat=True)
-    P(g, ell(30, 30, 14, 12), "green", sh=True, bbox=(16, 18, 44, 42), gloss=True)
-    eye_s(g, 28, 26, 3)
-    I(g, Shape().disc(20, 30, 1.5), "#0D5A58")
+    pts = [(34, 34), (60, 24), (92, 30), (104, 50), (86, 66), (54, 68), (30, 80), (30, 98), (52, 108), (84, 106), (102, 100), (116, 88)]
+    body = _taper_pts(_sample_catmull(pts, segs=6), 24, 6)
+    L(g, "M 14 39 L 9 40 L 5 36 M 9 40 L 6 45", 3.0, "red", sh=False, flat=True)
+    head_d = "M 12 36 C 12 24 22 17 34 18 C 46 19 52 26 50 34 C 48 44 38 48 28 47 C 18 46 12 43 12 36 Z"
+    P(g, Shape().fill(body).fill(head_d), "green", sh=True, bbox=(12, 14, 118, 118), gloss=True, crown=0.62)
+    for x, y, a in ((74, 25, 4), (101, 53, 100), (68, 68, -4), (30, 89, 90), (68, 108, -2)):
+        I(g, Shape().fill(rpoly([(x - 9, y), (x, y - 7.5), (x + 9, y), (x, y + 7.5)], 2.4)).tf(R(a, x, y)), "#E4F76A", clip=body)
+        I(g, Shape().disc(x, y, 2.6), "#0D696B", clip=body)
+    eye(g, 29, 29, 5.6)
+    I(g, Shape().disc(16.5, 33, 1.7), "#0D5A58")
+    I(g, "M 13.5 40 Q 22 44 31 40", INKC, w=2.2)
 
 
 @sym("1f432", "dragon face: a green dragon head with rich gold-amber curved horns, embedded swept ears, brow ridges, snout whiskers, sharp fangs and golden slit eyes")
@@ -120,10 +114,6 @@ def _(g):
     # Head & flared snout
     head(g, "green", cy=72, rx=44, ry=40)
     P(g, ell(64, 92, 31, 19), "lime", sh=False, bbox=(33, 73, 95, 111), gloss=False)
-    # Curling golden dragon whiskers attached cleanly to the left & right edges of the snout!
-    for s in (-1, 1):
-        L(g, f"M {64 + s * 26} 90 Q {64 + s * 46} 90 {64 + s * 49} 106", 3.6, RAMP_GOLD_HORN, sh=False, flat=True)
-        L(g, f"M {64 + s * 24} 95 Q {64 + s * 42} 99 {64 + s * 44} 112", 2.8, RAMP_GOLD_HORN, sh=False, flat=True)
     # Golden slit dragon eyes with sculpted green brow ridges
     for s in (-1, 1):
         P(g, ell(64 + s * 18, 60, 10.5, 7.8), "yellow", sh=False, bbox=(34, 52, 94, 68), gloss=True)
@@ -131,53 +121,58 @@ def _(g):
         I(g, Shape().disc(64 + s * 18 - 2.2, 57.5, 1.5), "#FFFFFF", op=0.9)
         L(g, f"M {64 + s * 8} 54 Q {64 + s * 18} 47 {64 + s * 30} 53", 4.2, "green", sh=False, flat=True)
         I(g, ell(64 + s * 12, 90, 4.2, 5.0), "#0D5A58")
-    # Dark burgundy mouth framing clean sharp white fangs
-    P(g, "M 42 103 Q 64 114 86 103 Q 64 107 42 103 Z", "plum", sh=False, bbox=(42, 102, 86, 114))
-    I(g, "M 40 103 Q 64 114 88 103", INKC, w=2.8)
-    for x in (48, 58, 70, 80):
-        I(g, rpoly([(x - 2.8, 104), (x + 2.8, 104), (x, 111)], 0.8), "#FFFFFF")
+    mouth = "M 42 98 Q 64 105 86 98 Q 64 122 42 98 Z"
+    P(g, mouth, "plum", sh=False, bbox=(42, 98, 86, 111), gloss=False)
+    for x in (52, 60, 68, 76):
+        I(g, rpoly([(x - 3, 99), (x + 3, 99), (x, 108)], 0.8), "#FFFFFF", clip=mouth)
+    I(g, "M 41 97.6 Q 64 105.6 87 97.6", INKC, w=3.0)
+    I(g, "M 43 99 Q 64 120 85 99", INKC, w=2.2)
+    for s in (-1, 1):
+        L(g, f"M {64 + s * 22} 87 C {64 + s * 34} 82 {64 + s * 46} 88 {64 + s * 46} 101", 3.8, RAMP_GOLD_HORN, sh=True, flat=True)
+        L(g, f"M {64 + s * 24} 94 C {64 + s * 32} 93 {64 + s * 37} 98 {64 + s * 36} 107", 3.0, RAMP_GOLD_HORN, sh=False, flat=True)
 
 
 @sym("1f409", "dragon: a green Chinese-style long dragon facing left coiled in tapered S curves with gold horns, front and hind clawed legs, orange dorsal ridge and flame-tufted tail")
 def _(g):
-    pts = [(42, 28), (62, 42), (94, 48), (102, 74), (80, 90), (50, 90), (26, 104)]
+    pts = [(40, 40), (62, 36), (90, 34), (105, 52), (92, 72), (62, 74), (36, 82), (34, 100), (54, 110), (80, 106), (98, 92)]
     dense = _sample_catmull(pts, segs=6)
-    # Fiery orange flame tuft at tapered tail tip (x=14..32, y=98..114)
-    P(g, "M 35 97 C 28 91 19 95 11 88 C 10 94 12 97 14 100 C 12 101 10 101 8 100 C 9 110 22 116 35 109 C 39 106 39 100 35 97 Z", "orange", sh=True, bbox=(8, 89, 36, 115))
-    P(g, "M 33 100 C 27 96 22 99 17 96 C 17 100 19 101 20 103 C 18 104 16 104 14 104 C 18 110 27 110 33 107 Z", "yellow", sh=False, flat=True)
-    # Dorsal spines sit on the body edge: along the back of the upper coil, then the top of the lower one
-    for t, side in ((0.20, -1), (0.29, -1), (0.38, -1), (0.47, -1), (0.56, -1), (0.73, 1), (0.81, 1), (0.89, 1)):
+
+    def leg(x0, y0, x1, y1, ramp, sh):
+        P(g, ribbon_d([(x0, y0), ((x0 + x1) / 2 - 3, (y0 + y1) / 2), (x1, y1)], 13, 9), ramp, sh=sh, bbox=(x1 - 12, y0 - 8, x0 + 12, y1 + 10), gloss=False)
+        for dx in (-6, 0, 6):
+            L(g, f"M {x1} {y1 + 1} L {x1 + dx - 1} {y1 + 8}", 3.4, RAMP_GOLD_HORN, sh=False, flat=True)
+
+    for t, side in ((0.10, -1), (0.19, -1), (0.28, -1), (0.37, -1), (0.66, 1), (0.75, 1), (0.83, 1), (0.91, 1)):
         k = round(t * (len(dense) - 1))
         (ax, ay), (cx, cy) = dense[k - 1], dense[k + 1]
         ln = math.hypot(cx - ax, cy - ay)
         nx, ny = -(cy - ay) / ln * side, (cx - ax) / ln * side
-        off = (19 - 12.5 * t) / 2 - 3
+        off = (23 - 15 * t) / 2 - 2
         g.xf = mm(T(dense[k][0] + nx * off, dense[k][1] + ny * off), R(math.degrees(math.atan2(nx, -ny)), 0, 0))
-        P(g, rpoly([(-5.5, 3), (0.5, -9), (5.5, 3)], 1.8), "orange", sh=False, bbox=(-6, -9, 6, 3))
+        P(g, rpoly([(-7, 3), (1, -9), (7, 3)], 2.6), "orange", sh=False, bbox=(-7, -9, 7, 3))
         g.xf = None
-    # Clearly attached front leg+claw (upper chest curve) and hind thigh+claw (lower loop) with rich amber-gold claws!
-    for lx, ly, dx in ((52, 44, -8), (76, 90, -5)):
-        L(g, f"M {lx} {ly} Q {lx + dx} {ly + 10} {lx + dx - 3} {ly + 16}", 6.2, "green", sh=True, flat=False)
-        fx, fy = lx + dx - 3, ly + 16
-        for cdx in (-4, 0, 4):
-            L(g, f"M {fx} {fy} L {fx + cdx} {fy + 5}", 2.2, RAMP_GOLD_HORN, sh=False, flat=True)
-    # Smoothly tapering serpentine dragon body (ZERO blunt tube endcap!)
-    body_d = _taper_pts(dense, 19, 6.5)
-    P(g, body_d, "green", sh=True, bbox=(16, 16, 116, 116), gloss=True, crown=0.62)
-    I(g, catmull(pts), "#9CF568", w=5.2, op=0.68, clip=body_d)
-    # Rich amber-gold antlers/horns visible on #FFFFFF
-    for dx in (-3, 7):
-        L(g, f"M {42 + dx} 18 Q {46 + dx} 10 {55 + dx} 11", 3.8, RAMP_GOLD_HORN, sh=False, flat=True)
-    # Fuller sculpted dragon head & snout jaw
-    head_d = "M 14 28 C 14 19 26 16 40 16 C 52 16 58 24 54 34 C 46 40 28 40 16 34 Z"
-    P(g, head_d, "green", sh=True, bbox=(14, 16, 58, 40), gloss=True, crown=0.68)
-    P(g, "M 15 31 Q 26 37 40 35 Q 28 40 16 36 Z", "lime", sh=False, flat=True)
-    # Flowing golden dragon whiskers from snout
-    L(g, "M 22 33 Q 14 40 12 52", 2.8, RAMP_GOLD_HORN, sh=False, flat=True)
-    L(g, "M 27 35 Q 20 45 21 56", 2.4, RAMP_GOLD_HORN, sh=False, flat=True)
-    I(g, Shape().disc(34, 24, 3.6), "#FFE03D")
-    I(g, ell(33.5, 24, 1.3, 2.9), "#26111F")
-    I(g, Shape().disc(19, 26, 1.6), "#0D5A58")
+    P(g, "M 94 96 C 92 84 98 78 104 76 C 103 80 105 82 108 81 C 108 74 113 68 119 66 C 117 74 122 80 118 90 C 114 99 104 102 94 96 Z",
+      "orange", sh=True, bbox=(92, 66, 122, 102))
+    P(g, "M 98 94 C 99 88 103 85 108 85 C 109 81 111 79 114 77 C 113 84 116 88 112 93 C 109 97 103 98 98 94 Z", "yellow", sh=False, flat=True)
+    body = _taper_pts(dense, 23, 8)
+    P(g, body, "green", sh=True, bbox=(22, 22, 118, 122), gloss=True, crown=0.62)
+    I(g, smooth_d(pts[1:]), "#9CF568", w=4.6, op=0.7, clip=body)
+    leg(58, 74, 52, 90, "green", True)
+    leg(92, 102, 100, 112, "green", True)
+    for d in ("M 40 24 C 48 10 58 8 66 12", "M 46 32 C 56 22 64 22 72 26"):
+        L(g, d, 5.4, RAMP_GOLD_HORN, sh=True, flat=False)
+    P(g, "M 38 22 C 52 20 60 26 64 34 C 58 34 56 36 60 44 C 52 42 50 44 50 52 C 42 46 36 40 38 22 Z", "orange", sh=True, bbox=(36, 20, 64, 52))
+    head_d = ("M 7 38 C 6 29 15 27 22 29 C 24 19 32 14 42 16 C 54 18 58 28 55 38 C 52 50 40 52 30 50 "
+              "C 20 52 8 48 7 38 Z")
+    P(g, head_d, "green", sh=True, bbox=(7, 15, 57, 52), gloss=True, crown=0.68)
+    I(g, "M 9 42 Q 22 49 36 43", INKC, w=2.6)
+    I(g, rpoly([(15, 44), (20, 45.5), (17.5, 50)], 0.6), "#FFFFFF")
+    I(g, "M 9 42 Q 22 49 36 43", INKC, w=2.6)
+    eye(g, 38, 28, 6.0)
+    L(g, "M 31 20 Q 38 16 46 20", 3.4, "lime", sh=False, flat=True)
+    I(g, Shape().disc(13, 34, 1.9), "#0D5A58")
+    L(g, "M 14 36 C 6 40 7 50 10 58", 3.0, RAMP_GOLD_HORN, sh=False, flat=True)
+    L(g, "M 26 40 C 24 50 26 56 30 62", 3.0, RAMP_GOLD_HORN, sh=True, flat=True)
 
 
 @sym("1f995", "sauropod: a green long-necked dinosaur in left-facing side view with a distinct rounded snout, sweeping tapered tail, depth-shaded far legs and unified body")
@@ -193,12 +188,10 @@ def _(g):
         "C 76 96 58 94 50 86 C 42 74 36 62 30 50 "
         "C 25 40 24 34 22 32 C 15 32 10 29 10 24 Z"
     )
-    P(g, body_d, "green", sh=True, bbox=(10, 14, 120, 96), gloss=True, crown=0.68)
-    # Soft lime belly clipped cleanly inside body_d
-    P(g, "M 48 84 C 62 94 86 94 104 86 L 104 96 C 80 100 54 98 46 88 Z", "lime", sh=False, clip=body_d, flat=True)
-    # Near-side pillar legs blended cleanly into torso above belly line
+    body = Shape().fill(body_d)
     for x in (58, 90):
-        P(g, rr(x - 7, 76, 14, 34, 6), "green", sh=True, bbox=(x - 7, 76, x + 7, 110), gloss=False, crown=0.55)
+        body.fill(rr(x - 7, 74, 14, 36, 6.5))
+    P(g, body, "green", sh=True, bbox=(10, 14, 120, 110), gloss=True, crown=0.68)
     # Distinct head features: eye, snout nostril & friendly gentle smile
     eye_s(g, 25, 20, 2.8)
     I(g, Shape().disc(14, 22, 1.4), "#0D5A58")
@@ -219,28 +212,23 @@ def _(g):
     # Draw dark burgundy mouth throat & pink tongue FIRST behind jaws so ZERO transparent gap cuts through!
     P(g, "M 19 36 L 54 36 L 54 58 L 19 54 Q 15 45 19 36 Z", "plum", sh=False, bbox=(14, 34, 54, 58), gloss=False)
     P(g, ell(32, 50, 12, 4.5), "tongue", sh=False, bbox=(20, 45, 44, 55), gloss=False)
-    # the teeth go in before the jaws: each root is inside the gum line, so none floats
-    for k, ln in enumerate((7, 6.4, 7.4, 6.2, 6.8, 5.6)):
-        x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.05 + k * 0.145)
-        I(g, rpoly([(x - 2.7, y - 3), (x + 2.7, y - 3), (x + 0.2, y + ln)], 0.8), "#FFFFFF")
-    for x, y in ((18, 47.5), (25.5, 50.5), (33, 51.4)):
-        I(g, rpoly([(x - 2.2, y + 3), (x + 2.2, y + 3), (x, y - 4)], 0.7), "#FFFFFF")
+    for k in range(4):
+        x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.08 + k * 0.17)
+        I(g, rpoly([(x - 2.8, y - 3), (x + 2.8, y - 3), (x + 0.2, y + 5.4)], 0.8), "#FFFFFF")
     # Unified body + sweeping tail + neck + jaws
-    trex_body = (
-        Shape()
-        .fill("M 74 50.7 C 84 60 108 70 119 95 C 120 98 117 97 114 95 C 100 90 88 89 72 91 Z")
-        .fill("M 40 48 C 52 38 74 44 84 62 C 89 78 80 96 64 98 C 54 99 47 95 44 87 C 39 76 38 60 40 48 Z")
-        .fill("M 8 26 C 8 14 26 8 43 10 C 57 12 62 23 59 36 C 58 42 56 46 52 48 C 40 48 25 44 13 39 C 9 37 8 32 8 26 Z")
-        .fill("M 16 46 C 26 51.4 40 53.4 51.5 47 L 56 47 C 54 62 34 65 21 58 C 14 54 9 48 11 45.5 C 12 44 14 45 16 46 Z")
-    )
-    P(g, trex_body, "green", sh=True, bbox=(8, 8, 120, 100), gloss=True, crown=0.68)
-    # Smoothly blended foreground thigh/leg + rounded foot + warm-ivory claws
-    fg_leg = (
-        Shape()
-        .fill(ell(66, 82, 14, 15))
-        .fill("M 55 84 L 53 101 C 51 105 43 105 42 109 C 42 112 45 113 48 113 H 67 C 72 113 73 109 72 104 L 75 84 Z")
-    )
-    P(g, fg_leg, "green", sh=True, bbox=(44, 67, 80, 113), gloss=False, crown=0.6)
+    parts = [
+        "M 74 50.7 C 84 60 108 70 119 95 C 120 98 117 97 114 95 C 100 90 88 89 72 91 Z",
+        "M 40 48 C 52 38 74 44 84 62 C 89 78 80 96 64 98 C 54 99 47 95 44 87 C 39 76 38 60 40 48 Z",
+        "M 8 26 C 8 14 26 8 43 10 C 57 12 62 23 59 36 C 58 42 56 46 52 48 C 40 48 25 44 13 39 C 9 37 8 32 8 26 Z",
+        "M 16 46 C 26 51.4 40 53.4 51.5 47 L 56 47 C 54 62 34 65 21 58 C 14 54 9 48 11 45.5 C 12 44 14 45 16 46 Z",
+        ell(66, 82, 14, 15),
+        "M 55 84 L 53 101 C 51 105 43 105 42 109 C 42 112 45 113 48 113 H 67 C 72 113 73 109 72 104 L 79 84 Z",
+    ]
+    trex_body = Shape()
+    for d in parts:
+        trex_body = trex_body.fill(d)
+    P(g, trex_body, "green", sh=True, bbox=(8, 8, 120, 113), gloss=True, crown=0.68)
+    soft(g, "M 61 70 C 73 68 81 76 79 86 C 78 91 75 94 72 96 C 77 85 74 74 61 70 Z", "#0D696B", 0.26, 1.2, clip=" ".join(parts))
     for cx_ in (46, 52, 58):
         P(g, rpoly([(cx_, 108), (cx_ - 3.5, 114), (cx_ + 2.2, 113)], 0.8), RAMP_CLAW, sh=False, bbox=(cx_ - 4, 108, cx_ + 3, 115))
     # Near tiny bent T-Rex arm extending forward from chest with tiny 2-finger hand
@@ -262,8 +250,7 @@ def _(g):
     # Unified whale body + graceful upward-curving tailstock + symmetric fanning flukes!
     whale_d = (
         "M 10 78 C 10 48 38 40 62 42 C 86 44 94 58 96 72 "
-        "C 100 68 104 60 105 54 C 98 50 96 42 106 42 C 110 46 111 52 112 56 "
-        "C 116 52 121 50 120 60 C 118 66 112 68 107 67 "
+        f"{fluke_path(106, 59, 22, '107 67')} "
         "C 104 82 96 96 78 102 C 58 108 36 106 24 100 C 14 96 10 88 10 78 Z"
     )
     P(g, whale_d, "blue", sh=True, bbox=(10, 40, 120, 108), gloss=True, crown=0.7)
@@ -279,8 +266,7 @@ def _(g):
     # Unified sleek whale silhouette with tapered tail peduncle & balanced twin flukes!
     whale_d = (
         "M 8 80 C 8 50 34 38 62 40 C 84 42 94 56 98 68 "
-        "C 104 62 108 54 109 46 C 102 44 100 36 110 36 C 114 42 115 48 114 54 "
-        "C 119 52 122 54 120 64 C 117 70 111 70 106 68 "
+        f"{fluke_path(106, 56, 20, '106 68')} "
         "C 102 84 90 100 68 106 C 48 110 30 108 18 100 C 10 95 8 88 8 80 Z"
     )
     P(g, whale_d, "blue", sh=True, bbox=(8, 36, 122, 110), gloss=True, crown=0.7)
@@ -294,11 +280,8 @@ def _(g):
     I(g, "M 10 82 Q 20 86 34 82", INKC, w=2.4)
 
 
-@sym("1f42c", "dolphin: an arching leaping bottlenose dolphin in left-facing view with a rounded forehead melon, protruding beak, swept crescent dorsal fin, tapered tailstock and sky-blue belly")
+@sym("1f42c", "dolphin: an arching leaping bottlenose dolphin in left-facing view with a rounded forehead melon, protruding beak, swept crescent dorsal fin, tapered tailstock and sky-blue belly, clear of the water")
 def _(g):
-    # Splash droplets
-    for x, y, r_ in ((102, 102, 4.0), (112, 109, 3.2), (94, 111, 3.0)):
-        P(g, drop_d(x, y, r_), "glass", sh=False)
     # Unified arching leaping bottlenose dolphin: rounded melon (26,34) -> protruding bottlenose beak (10,48) -> swept crescent dorsal fin -> slender tapered tailstock -> swept flukes!
     dolph_d = (
         "M 10 47 C 10 43 16 42 21 41 C 22 30 34 22 48 24 C 54 24 60 27 64 30 "
@@ -372,6 +355,15 @@ def _(g):
     whiskers_side(g, 34, 48.5, 10, 3.4, col="#4A3B61", op=0.55)
 
 
+def fluke_path(x, y, rot, end):
+    """Whale-tail lobes around (x, y) turned by rot degrees, continuing the body path and landing on `end`."""
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    at = lambda dx, dy: f"{f(x + dx * c - dy * s)} {f(y + dx * s + dy * c)}"
+    return (f"C {at(-3, -7)} {at(-7, -10)} {at(-13, -12)} C {at(-21, -15)} {at(-19, -25)} {at(-11, -23)} "
+            f"C {at(-5, -22)} {at(-1.5, -19)} {at(0, -16)} C {at(1.5, -19)} {at(5, -22)} {at(11, -23)} "
+            f"C {at(19, -25)} {at(21, -15)} {at(13, -12)} C {at(7, -10)} {at(3, -7)} {end}")
+
+
 def fish_shape(g, ramp, belly=None, stripes=None, rx=40, ry=24, tail_c=None, cx=58, cy=64, fin=None, size=1.0):
     P(g, f"M {cx + rx - 8} {cy} L {cx + rx + 18} {cy - 22} C {cx + rx + 13} {cy - 6} {cx + rx + 13} {cy + 6} {cx + rx + 18} {cy + 22} Z", tail_c or ramp, sh=True, bbox=(cx + rx - 8, cy - 22, cx + rx + 18, cy + 22))
     if fin:
@@ -388,10 +380,17 @@ def fish_shape(g, ramp, belly=None, stripes=None, rx=40, ry=24, tail_c=None, cx=
 
 @sym("1f41f", "fish: a blue fish in left-facing side view with an ice-blue shaded belly crisp on light mode, scale arcs, dorsal fin and fan tail")
 def _(g):
-    cl = fish_shape(g, "blue", RAMP_ICE_BELLY, fin="navy", tail_c="teal", cx=58)
-    for r_ in range(2):
-        for k in range(4):
-            I(g, Shape().stroke(arc(46 + k * 12 - r_ * 6, 48 + r_ * 8, 6, -20, 90), 1.8), "#E6FCFF", op=0.6, clip=cl)
+    P(g, "M 92 58 L 114 42 C 119 39 122 43 120 48 C 115 57 115 71 120 80 C 122 85 119 89 114 86 L 92 70 Z", "teal", sh=True, bbox=(92, 40, 121, 88))
+    P(g, rpoly([(48, 44), (72, 25), (80, 46)], 5), "navy", sh=True)
+    body_d = ("M 16 64 C 16 48 36 39 58 39 C 76 39 86 56 100 59 C 103 61 103 67 100 69 C 86 72 76 89 58 89 "
+              "C 36 89 16 80 16 64 Z")
+    P(g, body_d, "blue", bbox=(16, 39, 103, 89), gloss=True, crown=0.7)
+    P(g, ell(58, 80, 40, 14), RAMP_ICE_BELLY, sh=False, clip=body_d, bbox=(16, 64, 98, 90), gloss=False, crown=0.45)
+    for x, y in ((52, 50), (66, 50), (80, 56), (59, 61), (73, 62)):
+        I(g, arc(x - 4, y, 6, -55, 55), "#E6FCFF", w=2.4, op=0.75, clip=body_d)
+    eye_s(g, 31, 58, 4.0)
+    I(g, "M 17 68 Q 23 73 30 69", INKC, w=2.2)
+    P(g, Shape().fill(ell(52, 73, 11, 5.5)).tf(R(20, 52, 73)), "blue", sh=True)
 
 
 @sym("1f420", "tropical fish: a yellow-orange angelfish in left-facing side view with shaded cream and blue vertical stripes, tall dorsal and anal fins and a fan tail")
@@ -417,7 +416,8 @@ def _(g):
         x0, y0 = 60 + 41 * math.cos(a), 64 + 41 * math.sin(a)
         P(g, rpoly([(x0 - 3 * math.sin(a), y0 + 3 * math.cos(a)), (x0 + 3 * math.sin(a), y0 - 3 * math.cos(a)), (60 + 52 * math.cos(a), 64 + 52 * math.sin(a))], 1), "orange", sh=False, flat=True)
     eye(g, 40, 54, 7.5)
-    I(g, ell(24, 70, 4, 3.2), "#C9164B")
+    P(g, ell(26, 71, 5.6, 6.8), "rose", sh=True, bbox=(20, 64, 32, 78))
+    I(g, ell(25.4, 71, 2.0, 3.0), INKC)
     P(g, Shape().fill(ell(62, 74, 10, 6)).tf(R(30, 62, 74)), "orange", sh=True)
     blush(g, 36, 76, 6, 3.6)
 
@@ -440,35 +440,28 @@ def _(g):
     P(g, "M 54 82 C 62 94 72 106 78 106 C 78 96 76 86 70 80 Z", RAMP_SHARK, sh=True, bbox=(54, 80, 78, 106), gloss=False)
     for x in (40, 45, 50):
         I(g, f"M {x} 62 q 2.5 7 0 13", "#364A70", w=1.9, op=0.72)
-    # Crisp dark mouth cavity with 4 clean triangular white teeth
-    mouth_d = "M 12 78 Q 25 83 39 78 Q 26 88 12 78 Z"
-    P(g, mouth_d, "plum", sh=False, bbox=(12, 77, 39, 88), gloss=False)
-    for x in (16, 22, 28, 34):
-        I(g, rpoly([(x - 2, 79), (x + 2, 79), (x, 84.5)], 0.5), "#FFFFFF")
+    mouth_d = "M 12 77 Q 26 81 41 77 Q 29 93 12 77 Z"
+    P(g, mouth_d, "plum", sh=False, bbox=(12, 77, 41, 90), gloss=False)
+    for x in (18, 24.5, 31):
+        I(g, rpoly([(x - 2.6, 78), (x + 2.6, 78), (x, 84.5)], 0.5), "#FFFFFF", clip=mouth_d)
+    I(g, "M 11 76.6 Q 26 81.6 42 76.6", INKC, w=2.4)
     eye_s(g, 24, 68, 3.0)
 
 
 @sym("1f419", "octopus: a purple octopus with a tall rounded domed head, glossy eyes, rosy blush and gracefully S-curved tapered tentacles staying cleanly inside the safe zone")
 def _(g):
-    # 8 gracefully S-curved tapered tentacles with curled tips strictly inside x=12..116, y=68..116 (ZERO clipping at x=120!)
-    tentacles = [
-        ([(36, 72), (24, 84), (16, 94), (14, 106), (22, 110)], 10.5, 4.4),
-        ([(44, 74), (34, 90), (28, 104), (32, 114), (39, 112)], 10.5, 4.4),
-        ([(54, 76), (48, 92), (45, 106), (48, 115), (54, 112)], 10.5, 4.4),
-        ([(64, 76), (62, 92), (62, 106), (64, 115)], 10.5, 4.5),
-        ([(74, 76), (80, 92), (83, 106), (80, 115), (74, 112)], 10.5, 4.4),
-        ([(84, 74), (94, 90), (100, 104), (96, 114), (89, 112)], 10.5, 4.4),
-        ([(92, 72), (104, 84), (112, 94), (114, 106), (106, 110)], 10.5, 4.4),
-    ]
-    for pts, w0, w1 in tentacles:
+    left = (
+        [(34, 72), (22, 82), (14, 94), (13, 105), (20, 108)],
+        [(43, 76), (34, 90), (28, 103), (30, 113), (36, 112)],
+        [(52, 78), (46, 94), (43, 107), (45, 115), (50, 114)],
+        [(60, 78), (58, 94), (57, 106), (58.5, 116)],
+    )
+    for pts in left + tuple([(128 - x, y) for x, y in p] for p in left):
         dense = _sample_catmull(pts, segs=5)
-        td = _taper_pts(dense, w0, w1)
-        P(g, td, "purple", sh=True, bbox=(12, 68, 116, 118), gloss=False, crown=0.58)
-        # Centered pale lavender suckers along each curved tentacle
-        for idx in (5, 10, 14):
+        P(g, _taper_pts(dense, 9.6, 4.6), "purple", sh=True, bbox=(8, 68, 120, 120), gloss=False, crown=0.58)
+        for idx in (6, 10, 14):
             if idx < len(dense):
-                sx, sy = dense[idx]
-                I(g, Shape().disc(sx, sy, 1.7), "#F0C8FF", op=0.88)
+                I(g, Shape().disc(*dense[idx], 1.6), "#F0C8FF", op=0.88)
     # Taller, rounder bulbous octopus mantle raised to cy=46 (y=14..78)
     P(g, "M 24 54 C 22 14 106 14 104 54 C 102 74 86 80 64 80 C 42 80 26 74 24 54 Z", "purple", sh=True, bbox=(22, 14, 106, 80), gloss=True, crown=0.7)
     eyes(g, 54, 17, 8.0)
@@ -569,9 +562,11 @@ def _(g):
     # Swimming legs firmly anchored deeply inside the inner ventral curve of the orange body (ZERO floating gaps!)
     for x0, y0, x1, y1 in ((62, 43, 50, 63), (78, 56, 61, 72), (82, 72, 62, 82)):
         L(g, f"M {x0} {y0} Q {(x0 + x1) / 2 - 2} {(y0 + y1) / 2 + 2} {x1} {y1}", 3.4, "orange", sh=False, flat=True)
-    P(g, rpoly([(62, 99), (34, 98), (44, 110), (64, 104)], 3.5), "red", sh=True, bbox=(34, 94, 66, 114))
-    P(g, rpoly([(64, 101), (42, 113), (56, 119), (70, 107)], 3.5), "orange", sh=True, bbox=(40, 100, 72, 120))
     body = ribbon_d(bez_pts((33, 44), (66, 10), (118, 54), (62, 102), 24), 32, 11)
+    fan = ("M 70 94 C 56 96 44 86 36 91 C 30 96 33 103 41 104 C 32 106 31 116 40 117 C 45 118 48 115 51 113 "
+           "C 48 121 57 125 63 119 C 69 113 72 108 74 102 Z")
+    P(g, fan, "red", sh=True, bbox=(30, 86, 74, 123), gloss=False)
+    I(g, "M 62 101 L 41 98 M 63 104 L 42 111 M 65 106 L 57 117", "#FFD0C0", w=2.2, op=0.75, clip=fan)
     P(g, body, "orange", sh=True, bbox=(16, 20, 110, 112), gloss=True, crown=0.7)
     # Clean single curved segment stripes (fixed bottom stripe — no U-loop!)
     for d in (
@@ -600,11 +595,14 @@ def _(g):
     ]
     for pts, w0, w1, rmp in tent_specs:
         P(g, _taper_pts(_sample_catmull(pts, segs=4), w0, w1), rmp, sh=False, bbox=(30, 74, 98, 118), gloss=False)
-    # Two longer graceful outer feeding tentacles with small paddle tips
     for s in (-1, 1):
-        fpts = [(64 + s * 14, 75), (64 + s * 28, 88), (64 + s * 34, 102), (64 + s * 28, 115)]
-        P(g, _taper_pts(_sample_catmull(fpts, segs=4), 4.6, 2.2), "pink", sh=False, bbox=(24, 74, 104, 118), gloss=False)
-        P(g, ell(64 + s * 28, 115, 4.2, 2.8), "purple", sh=False, bbox=(22, 111, 106, 119), gloss=False)
+        fpts = [(64 + s * 14, 75), (64 + s * 28, 86), (64 + s * 36, 98), (64 + s * 35, 108)]
+        arm = Shape().fill(_taper_pts(_sample_catmull(fpts, segs=4), 4.8, 4.0))
+        club = ribbon_d([(64 + s * 36, 100), (64 + s * 36.5, 108), (64 + s * 33, 116)], 5, 5)
+        arm = arm.fill(club).fill(ell(64 + s * 36, 108, 4.6, 8))
+        P(g, arm, "pink", sh=False, bbox=(22, 74, 106, 120), gloss=False)
+        for y in (104, 110):
+            I(g, Shape().disc(64 + s * 36, y, 1.5), "#FBD6FF")
     # Classic triangular arrow squid fins flanking the pointed apex (consistent 315-degree lighting, NOT floppy ears!)
     P(g, "M 64 8 L 96 32 C 88 38 78 36 74 30 Z", "purple", sh=True, bbox=(32, 8, 96, 38), gloss=False)
     P(g, "M 64 8 L 32 32 C 40 38 50 36 54 30 Z", "purple", sh=True, bbox=(32, 8, 96, 38), gloss=False)

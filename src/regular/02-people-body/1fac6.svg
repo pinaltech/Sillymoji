@@ -4,24 +4,30 @@
 
   <defs>
     <linearGradient id="s1fac6-fp" gradientUnits="userSpaceOnUse" x1="24" y1="12" x2="104" y2="118">
-      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="0%" stop-color="#C98CFF" />
       <stop offset="35%" stop-color="#9E5CFF" />
       <stop offset="75%" stop-color="#6A32D9" />
       <stop offset="100%" stop-color="#401C8C" />
     </linearGradient>
   </defs>
 
-<ellipse cx="64.0" cy="64.0" rx="3.2" ry="5.4" fill="url(#s1fac6-fp)" />
+<path d="M 62 84 C 57 70 60 55 70 54 C 79 54 80 68 74 80" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 57.54 75.21 A 9.3 12.8 0 1 1 61.44 78.3" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 52 91 C 42 72 47 43 69 42 C 88 42 92 63 86 84" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 67.46 85.68 A 15.4 20.2 0 1 1 74.5 80.77" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 41 89 C 29 62 38 31 67 30 C 83 30 94 37 100 49" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 43.33 73.61 A 21.5 27.6 0 1 1 48.53 85.17" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 104 59 C 107 72 103 86 98 93" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 84.19 89.87 A 27.6 35 0 1 1 90.89 73.87" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 28 79 C 20 45 39 18 68 18" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 41.02 97.01 A 33.7 42.4 0 1 1 56.42 107.31" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 78 19 C 98 23 110 39 111 57" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 
-<path d="M 75.64 113.62 A 39.8 49.8 0 1 1 93.11 99.96" fill="none" stroke="url(#s1fac6-fp)" stroke-width="4.2" stroke-linecap="round" />
+<path d="M 35 103 C 49 98 59 107 74 102 C 82 99 87 95 90 89" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
+
+<path d="M 48 114 C 60 118 79 115 95 105" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
+
+<path d="M 17 66 C 17 76 20 86 25 94" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
+
+<path d="M 71 66 L 69 72" fill="none" stroke="url(#s1fac6-fp)" stroke-width="5.2" stroke-linecap="round" />
 </svg>

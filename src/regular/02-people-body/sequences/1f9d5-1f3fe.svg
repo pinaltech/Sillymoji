@@ -20,9 +20,9 @@
     <filter id="s1f9d5-1f3fe-blur-1p4" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.4" />
     </filter>
-    <filter id="s1f9d5-1f3fe-blur-0p9" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="0.9" />
-    </filter>
+    <clipPath id="s1f9d5-1f3fe-clip-drape-a1">
+      <path d="M 36.86 50.15 C 34.92 23.85 49.32 11.94 64 11.94 C 78.68 11.94 93.08 23.85 91.14 50.15 C 90.31 59.85 95.29 70.92 101.94 84.77 C 105.54 93.08 101.38 104.71 88.92 106.92 C 75.08 109.14 52.92 109.14 39.08 106.92 C 26.62 104.71 22.46 93.08 26.06 84.77 C 32.71 70.92 37.69 59.85 36.86 50.15 Z M 64 25.78 C 77.02 25.78 84.49 37.69 84.49 51.54 C 84.49 67.32 75.91 79.78 64 79.78 C 52.09 79.78 43.51 67.32 43.51 51.54 C 43.51 37.69 50.98 25.78 64 25.78 Z" clip-rule="evenodd" />
+    </clipPath>
     <radialGradient id="s1f9d5-1f3fe-shirt-a1" gradientUnits="userSpaceOnUse" cx="54.13" cy="92.38" r="65.07" fx="42.2" fy="84.08">
       <stop offset="0%" stop-color="#2EA6FF" />
       <stop offset="34%" stop-color="#2EA6FF" />
@@ -78,6 +78,6 @@
     <path id="smile-a1" d="M 56.94 65.8 Q 64 71.62 71.06 65.8" fill="none" stroke="#3B1A2E" stroke-width="3.05" stroke-linecap="round" />
     <g clip-path="url(#s1f9d5-1f3fe-clip-head-a1)"><path d="M 64 25.78 C 77.02 25.78 84.49 37.69 84.49 51.54 C 84.49 67.32 75.91 79.78 64 79.78 C 52.09 79.78 43.51 67.32 43.51 51.54 C 43.51 37.69 50.98 25.78 64 25.78 Z" fill="none" stroke="#592330" stroke-width="6.37" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.32" filter="url(#s1f9d5-1f3fe-blur-1p4)" /></g>
     <path d="M 36.86 50.15 C 34.92 23.85 49.32 11.94 64 11.94 C 78.68 11.94 93.08 23.85 91.14 50.15 C 90.31 59.85 95.29 70.92 101.94 84.77 C 105.54 93.08 101.38 104.71 88.92 106.92 C 75.08 109.14 52.92 109.14 39.08 106.92 C 26.62 104.71 22.46 93.08 26.06 84.77 C 32.71 70.92 37.69 59.85 36.86 50.15 Z M 64 25.78 C 77.02 25.78 84.49 37.69 84.49 51.54 C 84.49 67.32 75.91 79.78 64 79.78 C 52.09 79.78 43.51 67.32 43.51 51.54 C 43.51 37.69 50.98 25.78 64 25.78 Z" fill="url(#s1f9d5-1f3fe-scarf-a1)" fill-rule="evenodd" />
-    <path d="M 36.31 82 C 33.54 90.31 39.08 98.62 50.15 101.38" fill="none" stroke="#1D4BB8" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" filter="url(#s1f9d5-1f3fe-blur-0p9)" />
+    <g clip-path="url(#s1f9d5-1f3fe-clip-drape-a1)"><path d="M 29.38 75.08 C 34.92 87.54 40.46 98.62 52.92 111.08" fill="none" stroke="#1D4BB8" stroke-width="6.37" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.34" filter="url(#s1f9d5-1f3fe-blur-1p4)" /><path d="M 97.23 77.85 C 94.46 88.92 87.54 98.62 76.46 111.08" fill="none" stroke="#1D4BB8" stroke-width="4.98" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22" filter="url(#s1f9d5-1f3fe-blur-1p4)" /></g>
   </g>
 </svg>

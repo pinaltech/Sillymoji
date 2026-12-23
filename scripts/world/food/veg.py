@@ -127,9 +127,11 @@ def _(g):
             w = max(2.8, 9.8 * math.cos(th) * half / 28)
             ks.fill(rr(x - w / 2, y - 4.3, w, 8.6, min(3.4, w / 2)))
     P(g, ks, "corn", sh=False, bbox=(34, 6, 94, 108), gloss=True, crown=0.7, clip=cob)
-    P(g, leaf_d(64, 122, 24, 24, 17), "leaf", sh=True, bbox=(10, 24, 78, 124), gloss=True)
-    P(g, leaf_d(64, 122, 104, 24, 17), "leafd", sh=True, bbox=(52, 24, 116, 124), gloss=True)
-    P(g, leaf_d(64, 123, 64, 52, 14), "leaf", sh=True, bbox=(48, 52, 80, 124), gloss=True)
+    # the husk gathers into a short stalk; the outer leaves stand clear of the cob's edges
+    P(g, rr(55, 106, 18, 19, 7), "leafd", sh=True, bbox=(55, 106, 73, 125), gloss=False)
+    P(g, "M 61 117 C 30 106 17 66 24 23 C 25 20 28 20 30 23 C 40 50 56 84 70 114 C 68 118 64 119 61 117 Z", "leaf", sh=True, bbox=(10, 20, 78, 124), gloss=True)
+    P(g, "M 67 117 C 98 106 111 66 104 23 C 103 20 100 20 98 23 C 88 50 72 84 58 114 C 60 118 64 119 67 117 Z", "leafd", sh=True, bbox=(52, 20, 116, 124), gloss=True)
+    P(g, leaf_d(64, 119, 64, 52, 14), "leaf", sh=True, bbox=(48, 52, 80, 124), gloss=True)
     g.xf = None
 
 
@@ -364,28 +366,27 @@ def _(g):
     pn(72, 84, -12, 0.95)
 
 
-@sym("1fad8", "beans: three kidney beans in deep red, pink-speckled cream and dark red-brown, heaped together")
+@sym("1fad8", "beans: three smooth kidney beans, red, dark brown and speckled cream, each with one hollow side and a pale hilum, lying at different angles")
 def _(g):
-    import random
-    rnd = random.Random(8)
-    KID = [(-28, -2), (-22, -14), (-6, -17), (10, -16), (24, -11), (29, 0), (24, 12), (12, 15), (3, 10), (-6, 9), (-16, 14), (-26, 9)]
+    kidney = [("M", -30, 3), ("C", -32, -13, -21, -21, -11, -18), ("C", -4, -16, -4, -10, 0, -10), ("C", 4, -10, 4, -16, 11, -18),
+              ("C", 21, -21, 32, -13, 30, 3), ("C", 28, 17, 15, 22, 0, 22), ("C", -15, 22, -28, 17, -30, 3)]
 
-    def bean(cx, cy, ang, ramp, sp=False):
-        g.xf = R(ang, cx, cy)
-        d = catmull([(cx + x * 1.12, cy + y * 1.12) for x, y in KID], closed=True)
-        P(g, d, ramp, bbox=(cx - 32, cy - 19, cx + 32, cy + 19), gloss=True, crown=0.7)
-        if sp:  # pinto marbling: small irregular blotches (no arcs -> no accidental faces)
-            bl = Shape()
-            for _ in range(14):
-                x, y = cx + rnd.uniform(-23, 23), cy + rnd.uniform(-12, 9)
-                bl = bl + Shape().fill(ell(x, y, rnd.uniform(1.4, 3.2), rnd.uniform(1.0, 2.0))).tf(R(rnd.uniform(-40, 40), x, y))
-            I(g, bl, "#A8403A", op=0.55, clip=d)
-        # hilum: small pale eye on the concave belly
-        g.xf = None
-    # tight heap: the front bean sits high enough to cover the hollow undersides of the back pair (no gap between them)
-    bean(40, 56, -24, "bean_r")
-    bean(87, 58, 24, "choc")
-    bean(64, 82, -4, "bean_p", True)
+    def bean(cx, cy, ang, k, ramp):
+        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        at = lambda x, y: f"{f(cx + k * (x * ca - y * sa))} {f(cy + k * (x * sa + y * ca))}"
+        d = " ".join(c[0] + " " + " ".join(at(c[i], c[i + 1]) for i in range(1, len(c), 2)) for c in kidney) + " Z"
+        r = 31 * k
+        P(g, d, ramp, sh=True, bbox=(cx - r, cy - r, cx + r, cy + r), gloss=False)
+        return d, at
+    for cx, cy, ang, k, ramp, hil in ((41, 37, 140, 1.08, "bean_r", "#FFE4D4"), (93, 63, -82, 1.08, "choc", "#F6D8C4"), (46, 93, 12, 1.12, "bean_p", "#FFF6E4")):
+        d, at = bean(cx, cy, ang, k, ramp)
+        if ramp == "bean_p":
+            sp = Shape()
+            for x, y, rx in ((-20, 4, 3), (-9, 13, 2.2), (6, 9, 3.2), (19, 3, 2.4), (14, 15, 2), (-4, 4, 1.8), (22, -8, 2), (-22, -9, 2.2)):
+                px, py = map(float, at(x, y).split())
+                sp = sp + Shape().fill(ell(px, py, rx * 1.1, rx * .75)).tf(R(ang + x * 2, px, py))
+            I(g, sp, "#A8403A", op=0.7, clip=d)
+        I(g, f"M {at(-7, -6)} Q {at(0, -2)} {at(7, -6)}", hil, w=4.6)
 
 
 @sym("1f330", "chestnut: a mahogany chestnut with a rounded body, a pointed top tuft, a paler tan patch at the base, with a smaller second chestnut beside it")

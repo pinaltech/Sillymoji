@@ -154,8 +154,7 @@ def _(g):
         P(g, m_d, "fur_dark", sh=True, bbox=bb, gloss=False)
     P(g, "M 40 22 C 29 27 25 46 28 66 C 30 84 32 98 38 107 C 46 119 82 119 90 107 C 96 98 98 84 100 66 C 103 46 99 27 88 22 C 78 17 50 17 40 22 Z",
       "brown", bbox=(26, 18, 102, 118), gloss=True, crown=0.65)
-    # Pale facial blaze
-    P(g, rr(59.5, 24, 9, 54, 4.5), "white_fur", sh=False, flat=True)
+    P(g, "M 61 30 C 63 27 66 27 68 30 C 67 46 68 64 76 80 C 72 86 56 86 52 80 C 60 64 61 46 61 30 Z", "white_fur", sh=False, flat=True)
     # Organic swept forelock tuft (replaces rigid inverted triangle)
     P(g, "M 48 20 C 56 14 72 14 80 20 C 76 30 70 36 62 40 C 60 32 54 28 48 20 Z",
       "fur_dark", sh=True, bbox=(48, 14, 80, 40), gloss=False, crown=0.35)

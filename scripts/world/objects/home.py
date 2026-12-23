@@ -75,6 +75,7 @@ def _(g):
 
 @sym("1f6cf", "bed: a wooden bed in side view with a tall headboard at the left, a pearl mattress, a blue blanket folded over and a pink pillow")
 def _(g):
+    g.place = T(0, -9)
     P(g, rr(8, 34, 14, 78, 5), "wood", sh=True, gloss=True)
     P(g, rr(108, 66, 12, 46, 4), "wood", sh=True)
     P(g, rr(14, 72, 104, 18, 5), "wood", sh=True)
@@ -107,17 +108,20 @@ def _(g):
         I(g, f"M {x + 4.5} 71 C {x + 4.5} 63 {x + 14.5} 63 {x + 14.5} 71 V 104", "#401C8C", w=1.6, op=0.4)
 
 
-@sym("1fa91", "chair: a wooden chair with a slatted back supported by twin upright posts, a seat and straight legs")
+@sym("1fa91", "chair: a wooden chair in three-quarter view with a seat surface, a slatted back and four legs")
 def _(g):
-    for y in (14, 29, 44):
-        P(g, rr(30, y, 58, 8, 2.5), "sand", sh=False)
-    P(g, rr(26, 8, 10, 56, 4), "wood", sh=True)
-    P(g, rr(84, 8, 10, 56, 4), "wood", sh=True)
-    P(g, rr(20, 60, 82, 14, 5), "wood", sh=True, gloss=True)
-    for x in (26, 86):
-        P(g, rr(x, 72, 10, 46, 3), "wood", sh=True)
-    P(g, rr(36, 90, 52, 6, 2), "sand", sh=False)
-
+    P(g, rr(46, 78, 10, 26, 3.5), "brown", sh=True)
+    P(g, rr(96, 76, 10, 28, 3.5), "brown", sh=True)
+    for y in (27, 44):
+        P(g, rr(48, y, 54, 9, 3), "sand", sh=False)
+    P(g, rr(43, 8, 11, 60, 4), "wood", sh=True)
+    P(g, rr(96, 8, 11, 60, 4), "wood", sh=True)
+    P(g, rr(43, 10, 64, 12, 4), "wood", sh=True)
+    P(g, rr(22, 76, 11, 45, 3.5), "wood", sh=True)
+    P(g, rr(77, 76, 11, 45, 3.5), "wood", sh=True)
+    P(g, rpoly([(84, 66), (108, 58), (108, 70), (84, 86)], 3), "brown", sh=True, bbox=(84, 58, 108, 86))
+    P(g, rpoly([(20, 66), (86, 66), (86, 80), (20, 80)], 3), "wood", sh=True, bbox=(20, 66, 86, 80))
+    P(g, rpoly([(20, 68), (44, 56), (108, 56), (84, 68)], 3), "sand", sh=False, gloss=True, bbox=(20, 56, 108, 68))
 
 @sym("1f6bd", "toilet: a pearl toilet in side view with a tall tank at the back, a flush handle, a round bowl with a seat and a base")
 def _(g):
@@ -132,6 +136,7 @@ def _(g):
 
 @sym("1faa0", "plunger: a small red rubber cup with a folded rim on the end of a long straight wooden handle, tilted slightly")
 def _(g):
+    g.place = T(9.5, 0)
     g.xf = R(18, 64, 64)
     P(g, rr(59.5, -4, 9, 98, 4.5), "wood", bbox=(59, -4, 69, 94), gloss=True)
     P(g, rr(56, 82, 16, 10, 4), "red", sh=False)
@@ -154,17 +159,15 @@ def _(g):
 
 @sym("1f6c1", "bathtub: a pearl tub with rolled rim, curved sides and two small gold feet, blue water, a pile of white bubbles and a gold tap anchored into the rim")
 def _(g):
-    L(g, "M 22 68 V 18 Q 22 12 28 12 H 40 Q 44 12 44 18", 6, "gold", sh=True)
-    P(g, rr(17, 60, 10, 8, 3), "gold", sh=False)
-    P(g, rr(8, 64, 112, 14, 7), "pearl", hem=True, sh=True)
-    P(g, "M 10 70 H 118 C 118 100 100 110 76 110 H 52 C 28 110 10 100 10 70 Z", "pearl", hem=True, bbox=(10, 70, 118, 110), gloss=True)
-    P(g, rr(16, 70, 96, 6, 3), "glass", sh=False, flat=True)
-    foam = (Shape().disc(44, 62, 11).disc(60, 55, 10).disc(78, 60, 12)
-            .disc(95, 62, 8.5).disc(29, 65, 7.5))
-    P(g, foam, "pearl", hem=True, sh=False, bbox=(21, 45, 104, 73))
-    for x in (30, 96):
-        P(g, rr(x, 108, 12, 10, 4), "gold", sh=True)
-
+    L(g, "M 22 68 V 22 Q 22 14 30 14 H 40 Q 48 14 48 22 V 26", 7, "gold", sh=True)
+    for x in (28, 88):
+        P(g, rr(x, 108, 12, 11, 4), "gold", sh=True)
+    P(g, "M 8 70 C 8 100 30 114 52 114 H 76 C 98 114 120 100 120 70 Z", "pearl", hem=True, bbox=(8, 55, 120, 114), gloss=True)
+    P(g, ell(64, 70, 57, 17), "pearl", hem=True, sh=True, bbox=(7, 53, 121, 87))
+    I(g, ell(64, 70, 50, 12), "#A7B2DB")
+    P(g, ell(64, 72.5, 47, 9.5), "glass", sh=False, flat=True)
+    foam = (Shape().disc(48, 68, 10).disc(62, 62, 11).disc(78, 67, 11).disc(91, 71, 7).disc(37, 72, 6.5))
+    P(g, foam, "pearl", hem=True, sh=True, bbox=(30, 51, 98, 79), clip="M 0 0 H 128 V 70 C 114 84 14 84 0 70 Z")
 
 @sym("1faa4", "mouse trap: a wooden snap trap seen from above at an angle, a thick board with a coiled steel spring across its middle, the wire hammer cocked back at one end, a trigger arm and a wedge of holed cheese on the bait plate at the other")
 def _(g):
@@ -202,6 +205,7 @@ def _(g):
 
 @sym("1fa92", "razor: a wide T-headed cartridge shaving razor with silver twin blades, a moisture strip and an ergonomic teal handle, tilted diagonally")
 def _(g):
+    g.place = T(-8.5, 5.5)
     g.xf = R(38, 64, 64)
     # Ergonomic tapered teal handle with slate grip panel
     P(g, "M 57 42 H 71 L 73 104 Q 73 114 64 114 Q 55 114 55 104 Z", "teal", sh=True, bbox=(55, 42, 73, 114), gloss=True)
@@ -220,13 +224,12 @@ def _(g):
 
 @sym("1f9f4", "lotion bottle: a pearl and pink pump bottle with a rounded body, a wide shoulder, a white pump nozzle on top and a plum label band")
 def _(g):
-    P(g, rr(56, 6, 28, 8, 4), "pearl", hem=True, sh=True)
-    P(g, rr(30, 8, 30, 8, 4), "pearl", hem=True, sh=False)
-    P(g, rr(64, 12, 12, 16, 3), "pearl", hem=True, sh=True)
-    P(g, rr(36, 28, 56, 90, 16), "pink", gloss=True)
-    P(g, rr(36, 58, 56, 34, 4), "pearl", hem=True, sh=False)
-    I(g, "M 46 70 H 82 M 46 80 H 72", "#DE3885", w=3)
-
+    P(g, rr(58, 16, 12, 14, 3), "pearl", hem=True, sh=True)
+    P(g, rpoly([(32, 6), (76, 6), (76, 19), (44, 19), (44, 25), (32, 25)], 5), "pearl", hem=True, sh=True)
+    P(g, rr(50, 24, 28, 9, 3), "pearl", hem=True, sh=False)
+    P(g, rr(36, 30, 56, 90, 16), "pink", gloss=True)
+    P(g, rr(36, 60, 56, 34, 4), "pearl", hem=True, sh=False)
+    I(g, "M 46 72 H 82 M 46 82 H 72", "#DE3885", w=3)
 
 @sym("1f9f7", "safety pin: a steel safety pin with a round coil at one end, a separate pin arm above the back arm and a wide clasp cap at the other, tilted diagonally")
 def _(g):
@@ -241,6 +244,7 @@ def _(g):
 
 @sym("1f9f9", "broom: a long wooden handle with a yellow straw broom head bound by a red band and trimmed bristle ends, tilted diagonally")
 def _(g):
+    g.place = T(9.5, 0)
     g.xf = R(32, 64, 64)
     P(g, rr(60, 4, 8, 84, 4), "wood", sh=True)
     P(g, "M 38 84 H 90 L 100 122 H 28 Z", "yellow", bbox=(28, 84, 100, 122), gloss=True)
@@ -252,15 +256,15 @@ def _(g):
 
 @sym("1f9fa", "basket: a woven wicker basket with a curved double handle, horizontal weave bands and a blue-and-white striped cloth peeking out of the top")
 def _(g):
+    body = "M 12 52 H 116 L 104 112 Q 102 120 94 120 H 34 Q 26 120 24 112 Z"
     L(g, "M 22 54 C 22 8 106 8 106 54", 8, "wood", sh=True, flat=False)
     P(g, "M 30 46 C 40 36 54 34 64 36 C 76 34 92 38 98 46 Z", "blue", sh=True)
-    P(g, "M 12 52 H 116 L 104 112 Q 102 120 94 120 H 34 Q 26 120 24 112 Z", "sand", bbox=(12, 52, 116, 120), gloss=True)
+    P(g, body, "sand", bbox=(12, 52, 116, 120), gloss=True)
     for y in (66, 80, 94, 108):
-        I(g, f"M 18 {y} H 110", "#A8702E", w=2.4, op=0.7)
+        I(g, f"M 8 {y} H 120", "#A8702E", w=2.4, op=0.7, clip=body)
     for x in range(30, 100, 14):
-        I(g, f"M {x} 54 V 118", "#A8702E", w=1.8, op=0.4)
+        I(g, f"M {x} 54 V 118", "#A8702E", w=1.8, op=0.4, clip=body)
     P(g, rr(8, 46, 112, 10, 5), "wood", sh=True)
-
 
 @sym("1f9fb", "roll of paper: a pearl toilet paper roll in three-quarter cylinder perspective with an angled elliptical top face showing the recessed cardboard core and concentric spiral, plus a perforated sheet hanging down")
 def _(g):
@@ -356,10 +360,12 @@ def _(g):
     top = [(8, 58), (40, 34), (120, 40), (92, 68)]
     pad = "M 8 86 C 9 96 10 98 14 100 L 88 114 C 91 115 93 114 95 112 L 118 88 C 120 86 120 82 120 76 Z"
     P(g, pad, "leafd_p", bbox=(8, 76, 120, 114), gloss=False, crown=0.3)
+    hatches = []
     for k in range(26):
         x = rnd.uniform(12, 116)
         y = 91 + (x - 8) * 0.17 + rnd.uniform(0, 8) if x < 92 else 108 - (x - 92) * 0.85 + rnd.uniform(-6, 2)
-        I(g, f"M {f(x)} {f(y)} l {f(rnd.uniform(-3, 3))} {f(rnd.uniform(-2, 2))}", "#8CE0A0", w=1.3, op=0.5, clip=pad)
+        hatches.append(f"M {f(x)} {f(y)} L {f(x + rnd.uniform(-3, 3))} {f(y + rnd.uniform(-2, 2))}")
+    I(g, " ".join(hatches), "#8CE0A0", w=1.3, op=0.5, clip=pad)
     body = ("M 7 60 C 6 56 9 54 13 51 L 37 35 C 41 32 45 33 50 33.4 L 113 37 C 119 37.4 122 40 121 45 L 120.5 78 C 120.5 82 119 84 116 87 L 97 105 "
             "C 94 108 91 108.6 87 107.8 L 15 93 C 10 92 8.4 90 8.2 86 Z")
     P(g, body, "wash", bbox=(6, 32, 122, 108), gloss=False, crown=0.5)
@@ -368,9 +374,21 @@ def _(g):
     face = "M 7 59 C 12 52 24 44 40 33 L 122 39 L 92 69 C 70 66 30 62 7 59 Z"
     P(g, face, "wash_t", sh=False, clip=body, bbox=(7, 32, 122, 69), gloss=False, crown=0.8)
 
+    holes, shade = {}, []
+
+    def rot(d, a, x, y):
+        it = iter(d.replace("Z", "").split())
+        out = []
+        for t in it:
+            if t.isalpha():
+                out.append(t)
+            else:
+                out.extend(f(v) for v in apply(R(a, x, y), float(t), float(next(it))))
+        return " ".join(out) + " Z"
+
     def hole(x, y, rx, ry, a, c="#C07A12"):
-        I(g, Shape().fill(ell(x, y, rx, ry)).tf(R(a, x, y)), c, op=0.95, clip=body)
-        I(g, Shape().fill(ell(x + rx * 0.14, y + ry * 0.3, rx * 0.74, ry * 0.6)).tf(R(a, x, y)), "#8A4A14", op=0.55, clip=body)
+        holes.setdefault(c, []).append(rot(ell(x, y, rx, ry), a, x, y))
+        shade.append(rot(ell(x + rx * 0.14, y + ry * 0.3, rx * 0.74, ry * 0.6), a, x, y))
     for x, y, rx, ry, a in ((22, 72, 5.6, 4.6, 10), (37, 84, 4, 4.6, -10), (46, 71, 3, 2.6, 0), (55, 88, 6.4, 5, 12), (68, 74, 4.8, 4, 20), (79, 91, 4.6, 5.4, 0), (84, 78, 2.6, 2.8, 0),
                             (17, 86, 2.8, 2.6, 0), (30, 66, 2, 1.8, 0), (64, 98, 2.6, 2, 0), (44, 95, 2.4, 2, 0), (71, 85, 1.9, 1.9, 0), (9, 75, 3.4, 4.4, 0), (33, 95, 3.4, 2.4, 10), (89, 100, 2.4, 2.2, 0)):
         hole(x, y, rx, ry, a)
@@ -378,6 +396,9 @@ def _(g):
         hole(x, y, rx, ry, a, "#A8620C")
     for x, y, rx, ry, a in ((34, 47, 6.4, 2.9, -8), (54, 41, 4, 1.8, 0), (58, 55, 7, 3, 4), (80, 46, 5.6, 2.4, 4), (84, 60, 4.6, 2, 0), (102, 48, 4.6, 2, 0), (27, 56, 3, 1.4, 0), (70, 37.5, 3.4, 1.5, 0), (43, 58, 2.2, 1.1, 0), (97, 40, 2.6, 1.2, 0)):
         hole(x, y, rx, ry, a, "#D9961E")
+    for c, ds in holes.items():
+        I(g, " ".join(ds), c, op=0.95, clip=body)
+    I(g, " ".join(shade), "#8A4A14", op=0.55, clip=body)
     for x, y, r in ((18, 32, 9), (34, 18, 6), (106, 22, 8)):
         P(g, circ(x, y, r), "glass", sh=False, crown=0.9, op=0.5)
         I(g, Shape().ring(x, y, r - 0.7, 1.5), "#5AB8F5", op=0.75)
@@ -476,12 +497,17 @@ def _(g):
 
 @sym("26b0", "coffin: a hexagonal brown wooden coffin with a lighter lid panel, a gold cross on the lid and gold handles along the sides")
 def _(g):
-    P(g, "M 44 6 H 84 L 116 40 L 98 122 H 30 L 12 40 Z", "brown", bbox=(12, 6, 116, 122), gloss=True)
-    P(g, "M 48 16 H 80 L 104 42 L 90 112 H 38 L 24 42 Z", "wood", sh=False, bbox=(24, 16, 104, 112))
-    P(g, Shape().fill(rr(61, 36, 6, 54, 2)).fill(rr(50, 48, 28, 6, 2)), "gold", sh=True)
-    for x, y in ((16, 54), (112, 54), (22, 88), (106, 88)):
-        P(g, circ(x, y, 3.4), "gold", sh=False)
-
+    lid = [(50, 2), (78, 2), (90, 36), (76, 124), (52, 124), (38, 36)]
+    g.xf = R(38, 64, 64)
+    side = rpoly([(x + 11, y + 3) for x, y in lid], 5)
+    P(g, Shape().fill(side).fill(rpoly([(78, 2), (89, 5), (101, 39), (87, 127), (76, 124), (90, 36)], 2)), "plum", sh=True)
+    P(g, rpoly(lid, 5), "brown", sh=True, gloss=True, bbox=(38, 2, 90, 124))
+    P(g, rpoly([(53, 9), (75, 9), (83, 37), (71, 117), (57, 117), (45, 37)], 4), "wood", sh=True, bbox=(45, 9, 83, 117))
+    P(g, Shape().fill(rr(60.5, 24, 7, 46, 2.5)).fill(rr(50, 35, 28, 7, 2.5)), "gold", sh=True)
+    for x, y in ((43, 45), (85, 45), (49, 92), (79, 92)):
+        P(g, circ(x, y, 3.2), "gold", sh=False)
+    g.xf = None
+    g.place = (0.96, 0, 0, 0.96, 0, 0)
 
 @sym("1faa6", "headstone: a grey-violet rounded gravestone with a carved cross, a few cracks and tufts of green grass at its base")
 def _(g):
@@ -510,6 +536,7 @@ def _(g):
 def _(g):
     d = ("M 64 118 C 40 112 30 94 30 74 C 20 70 8 62 8 46 C 8 38 14 36 20 40 C 26 46 28 52 32 56 V 32 C 32 24 44 24 44 32 V 18 C 44 8 56 8 56 18 V 14 C 56 4 72 4 72 14 V 18 C 72 8 84 8 84 18 V 32 C 84 24 96 24 96 32 V 56 C 100 52 102 46 108 40 C 114 36 120 38 120 46 C 120 62 108 70 98 74 C 98 94 88 112 64 118 Z")
     P(g, d, "blue", bbox=(8, 4, 120, 118), gloss=True)
+    I(g, "M 44 29 V 58 M 56 16 V 58 M 72 16 V 58 M 84 29 V 58", "#2457D6", w=2.8, op=0.8)
     P(g, circ(64, 80, 20), "pearl", sh=False, hem=True)
     P(g, circ(64, 80, 13), "navy", sh=False, flat=True)
     P(g, circ(64, 80, 6), "plum", sh=False, flat=True)

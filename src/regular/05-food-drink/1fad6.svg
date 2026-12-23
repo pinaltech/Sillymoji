@@ -3,8 +3,8 @@
   <desc id="desc-1fad6">Sillymoji teapot: teapot: a round teal ceramic teapot with a domed lid and ball knob, a curved spout on the left, a looped handle on the right, a cream band of dots</desc>
 
   <defs>
-    <mask id="s1fad6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="137" height="128"><path d="M 100 62 C 128 56 128 100 98 98" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s1fad6-p0-base" gradientUnits="userSpaceOnUse" cx="108.6" cy="71.64" r="34.04" fx="104.4" fy="61.52"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <mask id="s1fad6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="135" height="128"><path d="M 92 70 C 104 56 126 58 123 78 C 121 94 108 100 92 98" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1fad6-p0-base" gradientUnits="userSpaceOnUse" cx="108.2" cy="71.64" r="34.04" fx="102.8" fy="61.52"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s1fad6-p0-bounce" gradientUnits="userSpaceOnUse" cx="110" cy="103.38" r="21.16"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
     <filter id="s1fad6-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1fad6-p1-mask"><path d="M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z" /></clipPath>
@@ -31,12 +31,12 @@
     <radialGradient id="s1fad6-p16-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="44.83" r="5.06"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1fad6-p16-crown" gradientUnits="userSpaceOnUse" cx="62.24" cy="35.37" r="3.52"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
     <filter id="s1fad6-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <mask id="s1fad6-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="137" height="128"><path d="M 100 62 C 128 56 128 100 98 98" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z" fill="#FFFFFF" /><path d="M 64 56 C 87.2 56 106 69.43 106 86 C 106 102.57 87.2 116 64 116 C 40.8 116 22 102.57 22 86 C 22 69.43 40.8 56 64 56 Z" fill="#FFFFFF" /><path d="M 64 52 C 75.05 52 84 54.69 84 58 C 84 61.31 75.05 64 64 64 C 52.95 64 44 61.31 44 58 C 44 54.69 52.95 52 64 52 Z" fill="#FFFFFF" /><path d="M 46 58 C 46 46 54 42 64 42 C 74 42 82 46 82 58 Z" fill="#FFFFFF" /><path d="M 64 33.5 C 67.04 33.5 69.5 35.96 69.5 39 C 69.5 42.04 67.04 44.5 64 44.5 C 60.96 44.5 58.5 42.04 58.5 39 C 58.5 35.96 60.96 33.5 64 33.5 Z" fill="#FFFFFF" /></mask>
+    <mask id="s1fad6-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="135" height="128"><path d="M 92 70 C 104 56 126 58 123 78 C 121 94 108 100 92 98" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z" fill="#FFFFFF" /><path d="M 64 56 C 87.2 56 106 69.43 106 86 C 106 102.57 87.2 116 64 116 C 40.8 116 22 102.57 22 86 C 22 69.43 40.8 56 64 56 Z" fill="#FFFFFF" /><path d="M 64 52 C 75.05 52 84 54.69 84 58 C 84 61.31 75.05 64 64 64 C 52.95 64 44 61.31 44 58 C 44 54.69 52.95 52 64 52 Z" fill="#FFFFFF" /><path d="M 46 58 C 46 46 54 42 64 42 C 74 42 82 46 82 58 Z" fill="#FFFFFF" /><path d="M 64 33.5 C 67.04 33.5 69.5 35.96 69.5 39 C 69.5 42.04 67.04 44.5 64 44.5 C 60.96 44.5 58.5 42.04 58.5 39 C 58.5 35.96 60.96 33.5 64 33.5 Z" fill="#FFFFFF" /></mask>
   </defs>
 
-  <g id="fit" transform="matrix(0.99 0 0 0.99 -2.92 0.64)">
+  <g id="fit" transform="matrix(0.97 0 0 0.97 -2.77 1.88)">
   <g id="layer-p0">
-    <g mask="url(#s1fad6-p0-mask)"><rect x="0" y="0" width="137" height="128" fill="url(#s1fad6-p0-base)" /><rect x="0" y="0" width="137" height="128" fill="url(#s1fad6-p0-bounce)" /></g>
+    <g mask="url(#s1fad6-p0-mask)"><rect x="0" y="0" width="135" height="128" fill="url(#s1fad6-p0-base)" /><rect x="0" y="0" width="135" height="128" fill="url(#s1fad6-p0-bounce)" /></g>
   </g>
   <g id="layer-cs3">
     <g mask="url(#s1fad6-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1fad6-blur-16)" opacity="0.22"><path d="M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z" fill="#1D4BB8" stroke="#1D4BB8" stroke-width="0.6" stroke-linejoin="round" /></g></g>

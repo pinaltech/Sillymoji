@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f47f desc-1f47f">
   <title id="title-1f47f">Angry Face with Horns (U+1F47F)</title>
-  <desc id="desc-1f47f">Sillymoji angry face with horns on a lineless circular deep-violet sphere with two sharp violet horns, glossy plum eyes under steep furious brows, and a snarling open frown with an upper fang bar.</desc>
+  <desc id="desc-1f47f">Sillymoji angry face with horns on a lineless circular deep-violet sphere with two curved round-tipped violet horns, glossy plum eyes under steep furious brows, and a snarling open frown with an upper fang bar.</desc>
 
   <defs>
     <radialGradient id="s1f47f-horn-l-base" gradientUnits="userSpaceOnUse" cx="27.64" cy="9.57" r="28.5" fx="22.93" fy="1.71">
@@ -15,7 +15,7 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f47f-clip-horn-l"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></clipPath>
+    <clipPath id="s1f47f-clip-horn-l"><path d="M 20 38 C 8 26 7.5 11 16 -0.5 Q 21.5 -7 23 1 C 26 11 35 18 50 22 Z" /></clipPath>
     <radialGradient id="s1f47f-horn-r-base" gradientUnits="userSpaceOnUse" cx="95.64" cy="9.57" r="28.5" fx="90.93" fy="1.71">
       <stop offset="0%" stop-color="#B06BFF" />
       <stop offset="30%" stop-color="#B06BFF" />
@@ -28,7 +28,7 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f47f-clip-horn-r"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></clipPath>
+    <clipPath id="s1f47f-clip-horn-r"><path d="M 108 38 C 120 26 120.5 11 112 -0.5 Q 106.5 -7 105 1 C 102 11 93 18 78 22 Z" /></clipPath>
     <clipPath id="s1f47f-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f47f-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#B678FF" />
@@ -102,11 +102,11 @@
 
   <g id="layer-fit" transform="translate(6.4 9.5) scale(0.9)">
 <g id="layer-horns">
-    <g fill="url(#s1f47f-horn-l-base)"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></g>
+    <g fill="url(#s1f47f-horn-l-base)"><path d="M 20 38 C 8 26 7.5 11 16 -0.5 Q 21.5 -7 23 1 C 26 11 35 18 50 22 Z" /></g>
     <g clip-path="url(#s1f47f-clip-horn-l)">
       <ellipse cx="30" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f47f-horn-l-bounce)" />
     </g>
-    <g fill="url(#s1f47f-horn-r-base)"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></g>
+    <g fill="url(#s1f47f-horn-r-base)"><path d="M 108 38 C 120 26 120.5 11 112 -0.5 Q 106.5 -7 105 1 C 102 11 93 18 78 22 Z" /></g>
     <g clip-path="url(#s1f47f-clip-horn-r)">
       <ellipse cx="98" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f47f-horn-r-bounce)" />
     </g>
@@ -168,8 +168,8 @@
     <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f47f-blur-shadow)" />
     <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" fill="url(#s1f47f-mouth-cavity)" />
     <g clip-path="url(#s1f47f-clip-mouth)">
-      <path d="M 43 92 C 54 88.5 74 88.5 85 92 L 85 95 C 74 91.5 54 91.5 43 95 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f47f-blur-soft)" />
-      <path d="M 42 88 C 48 81 80 81 86 88 L 85 92 C 76 88.5 52 88.5 43 92 Z" fill="url(#s1f47f-teeth)" />
+      <path d="M 30 93 C 44 84.5 84 84.5 98 93 L 98 96 C 84 87.5 44 87.5 30 96 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f47f-blur-soft)" />
+      <path d="M 30 70 L 98 70 L 98 93 C 84 84.5 44 84.5 30 93 Z" fill="url(#s1f47f-teeth)" />
       <ellipse cx="64" cy="100" rx="14" ry="7.4" fill="url(#s1f47f-tongue)" />
       <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>

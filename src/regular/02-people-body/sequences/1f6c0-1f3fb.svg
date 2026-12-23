@@ -3,6 +3,11 @@
   <desc id="desc-1f6c0-1f3fb">Sillymoji person taking bath: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
+    <linearGradient id="s1f6c0-1f3fb-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="66.5" x2="64" y2="74">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
+    </linearGradient>
     <radialGradient id="s1f6c0-1f3fb-tub" gradientUnits="userSpaceOnUse" cx="54.72" cy="94.4" r="110.2" fx="26.88" fy="82.88">
       <stop offset="0%" stop-color="#E4E9F8" />
       <stop offset="34%" stop-color="#E4E9F8" />
@@ -85,19 +90,11 @@
       <stop offset="100%" stop-color="#FF9F2E" />
     </radialGradient>
     <radialGradient id="s1f6c0-1f3fb-shirt-a1" gradientUnits="userSpaceOnUse" cx="57.76" cy="76.5" r="41.14" fx="50.22" fy="70.5">
-      <stop offset="0%" stop-color="#E9EBF6" />
-      <stop offset="34%" stop-color="#E9EBF6" />
-      <stop offset="74%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
+      <stop offset="0%" stop-color="#FFD6BA" />
+      <stop offset="34%" stop-color="#FFD6BA" />
+      <stop offset="74%" stop-color="#F0A38B" />
+      <stop offset="100%" stop-color="#D97E7B" />
     </radialGradient>
-    <clipPath id="s1f6c0-1f3fb-clip-torso-a1">
-      <path d="M 38 85 L 38 82.45 C 38 78.11 48.4 68 64 68 C 79.6 68 90 78.11 90 82.45 L 90 85 Q 90 92 83 92 L 45 92 Q 38 92 38 85 Z" />
-    </clipPath>
-    <linearGradient id="s1f6c0-1f3fb-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="66.5" x2="64" y2="74">
-      <stop offset="0%" stop-color="#DF877F" />
-      <stop offset="45%" stop-color="#F2A890" />
-      <stop offset="100%" stop-color="#F9C2A7" />
-    </linearGradient>
     <radialGradient id="s1f6c0-1f3fb-ear-1f3fb" cx="0.42" cy="0.35" r="0.65">
       <stop offset="0%" stop-color="#FBC9AE" />
       <stop offset="65%" stop-color="#F0A38B" />
@@ -148,7 +145,6 @@
     <ellipse cx="64" cy="18.5" rx="8" ry="8" fill="url(#s1f6c0-1f3fb-hair-chestnut-a1)" />
     <ellipse cx="64" cy="25.4" rx="5.4" ry="1.5" fill="url(#s1f6c0-1f3fb-hairtie-a1)" />
     <path d="M 38 85 L 38 82.45 C 38 78.11 48.4 68 64 68 C 79.6 68 90 78.11 90 82.45 L 90 85 Q 90 92 83 92 L 45 92 Q 38 92 38 85 Z" fill="url(#s1f6c0-1f3fb-shirt-a1)" />
-    <g clip-path="url(#s1f6c0-1f3fb-clip-torso-a1)"><ellipse cx="64" cy="69.5" rx="8.6" ry="5.4" fill="#A7B2DB" fill-opacity="0.34" /></g>
     <path d="M 58.5 61 L 58.5 67.2 C 58.5 67.76 58.5 68.2 58.5 69 C 59.38 71.31 61.25 72.6 64 72.6 C 66.75 72.6 68.62 71.31 69.5 69 C 69.5 68.2 69.5 67.76 69.5 67.2 L 69.5 61 Z" fill="url(#s1f6c0-1f3fb-neck-a1)" />
     <ellipse cx="46.7" cy="49" rx="3.5" ry="4.5" fill="url(#s1f6c0-1f3fb-ear-1f3fb)" />
     <ellipse cx="81.3" cy="49" rx="3.5" ry="4.5" fill="url(#s1f6c0-1f3fb-ear-1f3fb)" />

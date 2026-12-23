@@ -73,10 +73,10 @@ def _(g):
         (dk if rnd.random() < 0.5 else lt).fill(ell(x, y, rnd.uniform(1.2, 2.6), rnd.uniform(0.8, 1.6)))
     I(g, dk, "#854434", op=0.4, clip=top)
     I(g, lt, "#FFE0A0", op=0.5, clip=top)
-    # nori strip lying flat across the top and wrapping over the front edge
-    nori = "M 50 32.5 L 74 32.5 L 74 104 L 50 104 Z"
-    P(g, nori, "nori", sh=True, bbox=(50, 32, 74, 104), gloss=False, crown=0.5, clip=ell(64, 68, 54.5, 36.5))
-    I(g, "M 52 40 L 52 96", "#8A86B8", w=1.6, op=0.5, clip=ell(64, 68, 54.5, 36.5))
+    # nori bent over the disc: bowed sides, cut off by the rim, then turned down the toasted edge
+    nori = "M 49 24 Q 43 66 49 112 L 75 112 Q 69 66 75 24 Z"
+    P(g, nori, "nori", sh=False, bbox=(44, 40, 76, 116), gloss=False, flat=True, clip=ell(64, 72, 54, 32))
+    P(g, nori, "nori", sh=False, bbox=(44, 30, 74, 96), gloss=False, crown=0.5, clip=top)
     g.xf = None
 
 
@@ -95,7 +95,6 @@ def _(g):
     nori = rr(42, 70, 44, 44, 4)
     soft(g, rr(42.5, 70.5, 45, 44, 4), "#4A2A66", 0.3, 1.4, clip=rice)
     P(g, nori, "nori", sh=False, bbox=(42, 70, 86, 114), gloss=False, crown=0.6, clip=rice)
-    I(g, "M 46 76 L 46 106", "#8A86B8", w=1.6, op=0.5, clip=rice)
 
 
 @sym("1f35a", "cooked rice: a blue and white porcelain bowl with a painted band heaped with a round mound of white steamed rice with grain texture and a wisp of steam")
@@ -106,14 +105,15 @@ def _(g):
     # bowl body, then its rim opening (interior), then the rice mound rising out of it, then the front lip
     P(g, "M 12 64 L 116 64 C 112 100 96 116 64 116 C 32 116 16 100 12 64 Z", "porcelain", sh=True, bbox=(12, 64, 116, 116), gloss=False, crown=0.7)
     P(g, ell(64, 64, 52, 12), "ceramic", sh=False, bbox=(12, 52, 116, 76), gloss=False, crown=0.9)
-    mound = "M 18 66 C 18 40 40 28 64 28 C 88 28 110 40 110 66 C 96 72 32 72 18 66 Z"
-    P(g, mound, "riceball", sh=True, bbox=(18, 28, 110, 72), gloss=False, crown=0.9)
+    mound = "M 17 64 C 17 40 40 28 64 28 C 88 28 111 40 111 64 " + arc(64, 64, 47, 0, 180, move=False, ry=10) + " Z"
+    P(g, mound, "riceball", sh=True, bbox=(17, 28, 111, 74), gloss=False, crown=0.9)
     gr = Shape()
     for _ in range(30):
         x, y = rnd.uniform(24, 104), rnd.uniform(34, 68)
         gr = gr + Shape().fill(ell(x, y, 2.4, 1.2)).tf(R(rnd.uniform(0, 180), x, y))
     I(g, gr, "#A7B2DB", op=0.75, clip=mound)
-    I(g, "M 12 64 C 12 72 116 72 116 64", "#C5CCF2", w=2.4, op=0.8)
+    lip = arc(64, 64, 52, 0, 180, ry=12) + " L 17 64 " + arc(64, 64, 47, 180, 0, move=False, ry=8) + " Z"
+    P(g, lip, "ceramic", hem="#9CA8D6", sh=True, bbox=(12, 52, 116, 76), gloss=False)
     # painted cobalt band + small motif on the bowl
     band = "M 16 80 C 40 90 88 90 112 80 L 109 88 C 86 98 42 98 19 88 Z"
     I(g, band, "#3A62C8", op=0.85)
@@ -140,7 +140,6 @@ def _(g):
     # fukujinzuke: small heap of red chopped pickle at the rim
     for x, y, a, col in ((103, 60, -30, "#C22A3E"), (109, 62, 35, "#C22A3E"), (104, 66, 15, "#E8402E"), (110, 68, -25, "#E8402E"), (106, 71, 40, "#FF6A4E")):
         I(g, Shape().fill(rr(x - 4, y - 2, 8, 4, 2)).tf(R(a, x, y)), col)
-    I(g, "M 74 82 C 84 86 92 84 98 76", "#FFC4A0", w=2.6, op=0.5)
 
 
 @sym("1f35c", "steaming bowl: a red lacquer ramen bowl with a white rim holding wavy golden noodles, a halved egg, a pink-swirl fish cake, dark nori and green onion, with steam rising and chopsticks resting across the rim")
@@ -159,12 +158,14 @@ def _(g):
     P(g, ell(96, 49, 7, 4.5), "white", hem=True, sh=True, bbox=(89, 44, 103, 54), gloss=False)
     I(g, Shape().stroke(arc(96, 49, 2.6, 0, 300, ry=1.8), 1.6), "#FF6EA6")
     dots(g, [(48, 62), (58, 52), (66, 64), (40, 52), (74, 52)], 1.9, "#3BD466")
-    # Lifted noodle strands + chopsticks resting gracefully across rim toward center
-    for dx in (-4, 0, 4):
-        I(g, f"M {62 + dx} 38 Q {60 + dx} 47 {63 + dx} 56", "#FFE59A", w=3.2, op=0.95)
     L(g, "M 54 44 L 116 20", 3.6, "wood", sh=True, flat=True)
     L(g, "M 58 51 L 118 32", 3.6, "wood", sh=True, flat=True)
-    I(g, "M 18 78 C 22 92 32 104 44 108", "#FFC4B0", w=3, op=0.6)
+    # noodles lifted out of the broth and draped over both sticks, each a closed loop with no free end
+    for x, foot, sway in ((56, 61, -2), (63, 66, 2), (70, 59, -1.5), (77, 63, 2)):
+        top = 44 - (x - 54) * 24 / 62
+        d = f"M {x + sway} {foot} C {x - sway} {foot - 9} {x} {top + 9} {x} {top} C {x} {top - 5} {x + 3.5} {top - 6} {x + 4} {top - 1}"
+        I(g, d, "#CC9440", w=4.4)
+        I(g, d, "#FFE59A", w=2.6)
 
 
 @sym("1f35d", "spaghetti: a white plate at a tilt with a deep twirled nest of about thirty bold, varied golden spaghetti strands, bright red tomato sauce, a textured meatball and basil on top, and a silver fork with four tines lifting noodles that hang between the tines")
@@ -210,27 +211,24 @@ def _(g):
     I(g, mb_l, "#E8A36E", op=0.6, clip=circ(64, 46 + D, 14))
     soft(g, "M 52 %d C 56 %d 72 %d 76 %d C 70 %d 58 %d 52 %d Z" % (50 + D, 60 + D, 60 + D, 50 + D, 56 + D, 56 + D, 50 + D), "#E8402E", 0.6, 1.5)
     leaf2(g, 44, 60 + D, 30, 50 + D, 4.6, "leaf", sh=False, vein=False)
-    FM = mm(R(282, 46, 38), mm(T(46, 38), S(.6, .6, 0, 0)))
-    W = lambda lx, ly: apply(FM, lx, ly)
-    rnd2 = random.Random(5)
-    hang = []
-    for lx in (-11.1, 0, 11.1):
-        p1, p2 = W(lx, 30), W(lx, 4)
-        p3 = (p2[0] + rnd2.uniform(-5, 5), p2[1] + 12)
-        p4 = (p3[0] + rnd2.uniform(-5, 5), 66)
-        hang.append((catmull([p1, p2, p3, p4]), 3.4, "#FFEDB0"))
-    strand_layer("pasta-fork-strands", hang)
+    # fork held nearly level, tines to the left, so all four read as one fork against the white
+    tip, ang = (26.0, 49.0), 255
+    FM = mm(T(*tip), mm(R(ang, 0, 0), S(.74, .74, 0, 0)))
     g.xf = FM
     fk = Shape().fill("M -19 38 L 19 38 L 19 50 C 19 64 5 64 4.5 76 L 4.5 112 C 4.5 118 -4.5 118 -4.5 112 L -4.5 76 C -5 64 -19 64 -19 50 Z")
     for ox in (-16.7, -5.57, 5.57, 16.7):
         fk = fk + Shape().fill(rr(ox - 2.3, 0, 4.6, 50, 2.3))
     P(g, fk, "cutlery", sh=False, gloss=False, crown=0.9)
     g.xf = None
-    wraps = []
-    for ly, sw in ((14, 1), (30, -1)):
-        pts = [W(-21, ly + 2 * sw), W(-8, ly - 2 * sw), W(8, ly + 2 * sw), W(21, ly - 2 * sw)]
-        wraps.append((catmull(pts), 3.2, "#FFEDB0"))
-    strand_layer("pasta-fork-wraps", wraps)
+    # lifted strands: inverted loops over the tines whose two legs run down into the nest
+    loops = []
+    for s_, dl, dr, yl, yr, col in ((16, -8, 1, 80, 70, "#FFEDB0"), (25, -6, 6, 66, 84, "#FFF3C4"), (35, -2, 9, 76, 72, "#FFE59A")):
+        x, y = apply(FM, 0, s_ / .74)
+        a = y - 14.5
+        d = (f"M {f(x + dl)} {yl} C {f(x + dl + 7)} {yl - 9} {f(x - 7)} {f(y + 10)} {f(x - 3)} {f(y - 4)} "
+             f"C {f(x - 2)} {f(a - 1)} {f(x + 3)} {f(a - 1)} {f(x + 3)} {f(y - 4)} C {f(x + 4)} {f(y + 14)} {f(x + dr - 8)} {yr - 12} {f(x + dr)} {yr}")
+        loops.append((d, 3.3, col))
+    strand_layer("pasta-fork-strands", loops)
 
 
 @sym("1f360", "roasted sweet potato: a plump purple-skinned sweet potato tilted diagonally split open along the top to show steaming golden-yellow flesh, with tapered ends")
@@ -250,32 +248,28 @@ def _(g):
     split = catmull([(26, 61), (37, 54), (49, 55), (60, 50), (73, 52), (86, 50), (101, 58), (88, 66), (70, 69), (50, 69), (36, 66)], closed=True)
     P(g, split, "flesh", sh=False, bbox=(28, 50, 98, 68), gloss=False, crown=0.8)
     I(g, Shape().stroke(split, 1.6), "#401E5A", op=0.5)
-    I(g, "M 14 74 C 18 66 26 60 36 58", "#E8A8E8", w=2.6, op=0.6)
     g.xf = None
     steam(g, 62, 34, 16, 2, 0, op=0.8)
 
 
-@sym("1f362", "oden: a wooden skewer standing at a slight tilt in a pool of amber dashi broth, packed with three large glazed pieces: a warm dashi-glazed konnyaku triangle, a round white fish cake with a pink spiral and a thick brown daikon round, with a wisp of steam")
+@sym("1f362", "oden: a long wooden skewer on the diagonal threaded with a speckled konnyaku triangle, a round white fish cake with a pink spiral and a toasted chikuwa cylinder")
 def _(g):
-    P(g, ell(64, 111, 44, 10), "ceramic", hem=True, sh=True, bbox=(20, 101, 108, 121), gloss=False, crown=0.8)
-    P(g, ell(64, 110, 38, 7.5), "broth", sh=False, bbox=(26, 102, 102, 118), gloss=False, crown=0.8)
-    I(g, Shape().stroke(arc(64, 110, 26, 200, 340, ry=3.2), 1.8), "#FFD28A", op=0.85)
-    g.xf = mm(S(.9, .9, 64, 62), R(4, 64, 62))
-    L(g, "M 64 4 L 64 116", 5.2, "wood", sh=True, flat=False)
-    # konnyaku triangle (grey with dark flecks)
-    tri = rpoly([(64, 12), (92, 46), (36, 46)], 7)
-    P(g, tri, "konnyaku", sh=True, bbox=(36, 12, 92, 46), gloss=True, crown=0.8)
-    dots(g, [(58, 30), (70, 34), (52, 40), (65, 41), (75, 40), (63, 24)], 1.2, "#3A3248", 0.6)
-    # fish cake (white, pink spiral)
-    ball(g, 64, 64, 17, "white", hem=True, crown=0.75)
-    soft(g, circ(64, 67, 13), "#F2A648", 0.22, 2.2, clip=circ(64, 64, 17))
-    I(g, Shape().stroke(arc(64, 64, 10, 0, 300), 3.8), "#FF7EB0")
-    I(g, Shape().stroke(arc(64, 64, 4.4, 40, 340), 3.0), "#FF7EB0")
-    # daikon round: short cylinder (front wall + broth-stained top)
-    P(g, "M 40 86 L 40 102 C 40 110 88 110 88 102 L 88 86 Z", "daikon", sh=True, bbox=(40, 84, 88, 110), gloss=False, crown=0.5)
-    P(g, ell(64, 86, 24, 7), "broth", sh=False, bbox=(40, 79, 88, 93), gloss=True, crown=0.8)
+    g.xf = mm(T(4, -4), R(40, 64, 68))
+    L(g, "M 64 -6 L 64 140", 7, "wood", sh=False, flat=False)
+    tri = rpoly([(64, -1), (95, 46), (33, 46)], 9)
+    P(g, tri, "konnyaku", sh=True, bbox=(33, -1, 95, 46), gloss=False)
+    dots(g, [(61, 17), (72, 30), (50, 35), (64, 38), (80, 39), (58, 27)], 1.9, "#3A3248", 0.65)
+    ball(g, 64, 71, 22, "white", hem="#9CA8D6", sh=True, gloss=False)
+    spiral = [(64 + (2 + 1.45 * t) * math.cos(t), 71 + (2 + 1.45 * t) * math.sin(t)) for t in [i * 0.5 for i in range(20)]]
+    I(g, Shape().stroke(catmull(spiral), 5), "#FF6EA6")
+    tube = "M 42 101 C 42 93 86 93 86 101 L 86 121 C 86 129 42 129 42 121 Z"
+    P(g, tube, "crust", sh=True, bbox=(42, 95, 86, 127), gloss=False)
+    I(g, "M 40 108 Q 64 116 88 108 L 88 119 Q 64 127 40 119 Z", "#8A3E1E", op=0.75, clip=tube)
+    P(g, ell(64, 101, 20, 5.6), "daikon", sh=False, bbox=(44, 95, 84, 107), gloss=False)
+    I(g, ell(64, 101, 6.5, 2.4), "#8A4E2C")
+    L(g, "M 64 -6 L 64 3", 7, "wood", sh=False, flat=False)
+    L(g, "M 64 100 L 64 90", 7, "wood", sh=False, flat=False)
     g.xf = None
-    steam(g, 92, 44, 18, 2, 0, op=0.8, w=3.2)
 
 
 @sym("1f363", "sushi: a nigiri sushi with an oblong white rice pillow topped by a draped slice of orange-pink salmon with white fat stripes, held with a dark green nori band")
@@ -289,8 +283,10 @@ def _(g):
         x = 4 + k * 18
         st = st + Shape().stroke(f"M {x} 86 C {x + 8} 72 {x + 14} 58 {x + 24} 40", 2.8)
     I(g, st, "#FFF1E6", op=0.8, clip=fish)
-    P(g, rr(54, 42, 20, 66, 4), "nori", sh=True, bbox=(54, 42, 74, 108), gloss=False, crown=0.5)
-    I(g, "M 58 48 L 58 102", "#8A86B8", w=1.8, op=0.5)
+    # band bent over the arched slice and drawn tight where it drops onto the rice
+    band = "M 53 42 Q 64 36.5 75 42 C 78 56 78 68 75 80 C 74 90 74 98 75 108 Q 64 110 53 108 C 54 98 54 90 53 80 C 50 68 50 56 53 42 Z"
+    P(g, band, "nori", sh=True, bbox=(50, 39, 78, 110), gloss=False, crown=0.5)
+    soft(g, Shape().stroke("M 50 80 Q 64 75 78 80", 3), "#150F2E", 0.35, 1.4, clip=band)
 
 
 @sym("1f364", "fried shrimp: a curved golden tempura shrimp with a crunchy ridged batter coat and a fanned orange-red tail at the lower left, glistening with crisp specks")
@@ -393,31 +389,25 @@ def _(g):
 
 @sym("1f95f", "dumpling: a crescent pan-fried gyoza dumpling at a tilt with a row of pinched pleats along the curved top, soft white dough and a golden-brown crispy base")
 def _(g):
-    # crescent body (flat-ish bottom, pointed ends) with the pleated crest along the top
-    body = "M 6 94 C 12 58 38 38 64 38 C 90 38 116 58 122 94 C 106 108 22 108 6 94 Z"
-    P(g, body, "gyoza", hem="#B4A0C8", sh=True, bbox=(6, 38, 122, 106), gloss=False, crown=0.8)
-    # crispy golden base
+    # one dough outline: the pleats are its own top edge and die away into both corners
+    def at(t, k=1.0):
+        a_ = math.radians(180 + 180 * t)
+        return 64 + 58 * k * math.cos(a_), 94 + 50 * k * math.sin(a_)
+    nodes = [0, .08, .162, .246, .33, .415, .5, .585, .67, .754, .838, .92, 1]
+    body = "M 6 94"
+    for t0, t1 in zip(nodes, nodes[1:]):
+        tm = (t0 + t1) / 2
+        (cx, cy), (x, y) = at(tm, 1 + 0.14 * math.sin(math.pi * tm)), at(t1)
+        body += f" Q {f(cx)} {f(cy)} {f(x)} {f(y)}"
+    body += " C 106 108 22 108 6 94 Z"
+    P(g, body, "gyoza", hem="#B4A0C8", sh=True, bbox=(4, 34, 124, 106), gloss=False, crown=0.8)
     P(g, "M 4 90 C 30 100 98 100 124 90 L 124 110 L 4 110 Z", "toast", sh=False, bbox=(4, 90, 124, 110), gloss=False, crown=0.5, clip=body)
-    # crest: a row of pinched scallops sitting on the seam
-    crest = []
-    for k in range(21):
-        t = k / 20
-        a_ = math.radians(198 + t * 144)
-        x, y = 64 + 54 * math.cos(a_), 96 + 56 * math.sin(a_)
-        out = 5.5 if k % 2 else 1.0
-        crest.append((x + out * math.cos(a_), y + out * math.sin(a_)))
-    inner = [(64 + 50 * math.cos(math.radians(198 + t * 144)), 96 + 52 * math.sin(math.radians(198 + t * 144))) for t in [k / 20 for k in range(21)]]
-    cr = catmull(crest + inner[::-1], closed=True)
-    P(g, cr, "gyoza", hem="#B4A0C8", sh=True, bbox=(4, 34, 124, 96), gloss=False, crown=0.9)
-    # pleat folds hanging down from each crest peak
+    # pleat folds run from each notch of the edge into the dough
     fd = Shape()
-    for k in range(1, 20, 2):
-        t = k / 20
-        a_ = math.radians(198 + t * 144)
-        x0, y0 = 64 + 52 * math.cos(a_), 96 + 54 * math.sin(a_)
-        x1, y1 = 64 + 38 * math.cos(a_), 96 + 38 * math.sin(a_)
-        fd = fd + Shape().stroke(f"M {f(x0)} {f(y0)} Q {f((x0 + x1) / 2 + 2)} {f((y0 + y1) / 2)} {f(x1)} {f(y1)}", 1.8)
-    I(g, fd, "#C8A47A", op=0.6, clip=body)
+    for t in nodes[1:-1]:
+        (x0, y0), (x1, y1) = at(t, 0.99), at(t + 0.035, 0.99 - 0.34 * math.sin(math.pi * t) ** 0.5)
+        fd = fd + Shape().stroke(f"M {f(x0)} {f(y0)} Q {f((x0 + x1) / 2 - 3)} {f((y0 + y1) / 2 + 1)} {f(x1)} {f(y1)}", 2.4)
+    I(g, fd, "#C8A47A", op=0.75, clip=body)
 
 
 @sym("1f960", "fortune cookie: a crisp golden fortune cookie folded into two plump lobes that pinch together at a deep notch below, a dark crease between them and a white paper fortune with red print hanging out of the open edge at the right")
@@ -454,4 +444,7 @@ def _(g):
     P(g, "M 22 54 L 34 36 L 94 36 L 106 54 Z", "cream2", hem=True, sh=True, bbox=(22, 36, 106, 54), gloss=False, crown=0.5)
     P(g, "M 18 56 L 64 40 L 110 56 Z", "white", hem=True, sh=True, bbox=(18, 40, 110, 56), gloss=False, crown=0.8)
     I(g, "M 64 40 L 64 56", "#C5CCE6", w=1.6, op=0.8)
-    L(g, "M 24 46 C 24 10 104 10 104 46", 3.6, "tin", sh=True, flat=True)
+    # wire runs outside the flaps and ends in a rivet on each side wall
+    L(g, "M 29 68 C 10 40 26 14 64 14 C 102 14 118 40 99 68", 3.6, "tin", sh=True, flat=True)
+    for x in (29, 99):
+        P(g, circ(x, 68, 3.8), "tin", sh=True, flat=True)

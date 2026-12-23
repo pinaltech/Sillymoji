@@ -191,23 +191,41 @@ def _(g):
     I(g, Shape().disc(wx, wy, 3.6), "#F4FFD0")
 
 
-@sym("1f34c", "banana: a thick curved banana peeled part of the way down, the pale fruit showing at the top and three strips of yellow peel folding outward over the lower part")
+@sym("1f34c", "banana: a curved crescent banana lying on the diagonal, its upper half bare pale fruit and two strips of yellow peel flowing down from the torn rim, with a brown stem end at the lower left")
 def _(g):
-    g.xf = R(14, 64, 64)
-    fruit = "M 47 26 C 47 12 56 5 65 6 C 75 7 81 15 81 27 C 81 40 82 52 82 66 L 44 66 C 45 52 47 40 47 26 Z"
-    for d, bb in (("M 48 56 C 34 44 18 46 8 60 C 6 64 9 67 13 65 C 24 61 36 68 46 82 Z", (6, 44, 50, 82)), ("M 80 56 C 94 46 110 50 119 64 C 121 68 118 71 114 69 C 103 64 91 70 82 84 Z", (78, 46, 121, 84))):
-        P(g, d, "flesh", sh=False, bbox=bb, gloss=False)
-    P(g, fruit, "flesh", bbox=(44, 6, 82, 66), gloss=False, crown=0.8)
-    I(g, "M 57 18 C 56 34 55 46 54 58 M 71 16 C 72 32 72 46 72 58", "#E8A030", w=1.8, op=0.4)
-    peel = "M 43 60 C 41 84 44 104 58 118 C 62 122 70 122 72 117 C 82 104 86 84 84 60 C 76 70 52 70 43 60 Z"
-    P(g, peel, "banana", bbox=(40, 58, 88, 122), gloss=False, crown=0.6)
-    I(g, "M 55 78 C 54 94 57 106 63 115 M 74 78 C 74 92 72 104 67 114", "#D88A1E", w=2, op=0.5)
-    # outer strips fold over and hang; their pale lining shows along the upper edge
-    P(g, "M 45 58 C 32 52 18 54 9 63 C 6 68 9 71 14 70 C 26 68 38 76 46 90 L 54 78 Z", "banana", bbox=(6, 52, 46, 94), gloss=True, crown=0.7)
-    P(g, "M 83 58 C 96 54 110 57 118 67 C 121 72 118 75 113 74 C 101 71 90 78 82 91 L 74 78 Z", "banana", bbox=(83, 54, 121, 96), gloss=False, crown=0.5)
-    P(g, "M 51 62 C 58 66 70 66 77 62 C 78 78 74 92 65 101 C 55 92 50 78 51 62 Z", "banana", bbox=(50, 60, 78, 101), gloss=True, crown=0.8)
-    P(g, ell(65, 119, 5, 3.2), "brown", sh=False, flat=True)
-    g.xf = None
+    c = ((40, 112), (74, 102), (92, 64), (78, 12))
+
+    def side(t, k):
+        (x, y), (x0, y0), (x1, y1) = bez(*c, t), bez(*c, max(0, t - .01)), bez(*c, min(1, t + .01))
+        nx, ny = -(y1 - y0), x1 - x0
+        nl = math.hypot(nx, ny)
+        return x + nx / nl * k, y + ny / nl * k
+    half = lambda t: 6 + 16 * math.sin(math.pi * t * .96) ** .8 + max(0, t - .8) * 15
+
+    def run(t0, t1, sign, k=1.0, n=8):
+        return [side(t0 + (t1 - t0) * i / n, sign * half(t0 + (t1 - t0) * i / n) * k) for i in range(n + 1)]
+    fruit = catmull(run(.4, .97, -1, .86) + [bez(*c, 1.04)] + run(.97, .4, 1, .86), closed=True)
+    P(g, fruit, "flesh", sh=False, bbox=(52, 6, 104, 84), gloss=False, crown=0.6)
+    for k in (-.28, .28):
+        I(g, catmull(run(.55, .9, 1, k, 5)), "#E8A030", w=1.8, op=0.45)
+    skin = catmull(run(0, .5, -1) + [bez(*c, .57)] + run(.5, 0, 1), closed=True)
+    P(g, skin, "banana", bbox=(20, 58, 108, 128), gloss=False, crown=0.6)
+    I(g, catmull(run(.06, .46, 1, .1, 6)), "#D88A1E", w=2.2, op=0.55)
+    stem = bez(*c, 0)
+    P(g, rpoly([(stem[0] - 12, stem[1] - 4), (stem[0] + 3, stem[1] - 6), (stem[0] + 3, stem[1] + 5), (stem[0] - 10, stem[1] + 4)], 3), "banana", sh=False,
+      bbox=(26, 104, 44, 118), gloss=False, flat=True)
+    I(g, Shape().fill(ell(stem[0] - 11, stem[1], 3, 4.6)), "#8A5A2A")
+    # two peel strips flow down from the torn rim, the pale lining showing along their upper edge
+    ax, ay = side(.48, -half(.48))
+    bx, by = side(.48, half(.48))
+    for strip in (
+            f"M {f(ax)} {f(ay)} C {f(ax - 20)} {f(ay - 14)} 24 62 11 94 C 8 103 17 108 23 101 C 34 88 46 86 {f(ax + 10)} {f(ay + 24)} Z",
+            f"M {f(bx)} {f(by)} C {f(bx + 16)} {f(by - 6)} 112 90 122 110 C 126 118 117 124 111 118 C 102 106 92 100 {f(bx - 15)} {f(by + 13)} Z"):
+        P(g, strip, "flesh", sh=True, bbox=(12, 40, 122, 122), gloss=False, crown=0.5)
+        outer = Shape().fill(strip).tf(T(0, 6))
+        xf, g.xf = g.xf, None
+        P(g, outer, "banana", sh=False, bbox=(12, 46, 122, 122), gloss=False, crown=0.6, clip=strip)
+        g.xf = xf
 
 
 @sym("1f34d", "pineapple: an oval golden pineapple with a diamond lattice of ridged scales and brown eyes, topped by a crown of spiky green leaves")

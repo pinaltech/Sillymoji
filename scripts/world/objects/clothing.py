@@ -54,14 +54,18 @@ def _(g):
 
 @sym("1f97c", "lab coat: a white coat with lapels, two front pockets, buttons and a blue pen in the pocket")
 def _(g):
-    body = "M 46 14 L 64 40 L 82 14 L 112 30 L 120 100 L 100 104 L 94 56 L 94 118 H 34 L 34 56 L 28 104 L 8 100 L 16 30 Z"
-    P(g, body, "pearl", hem=True, bbox=(8, 14, 120, 118), crown=0.6)
-    I(g, "M 46 14 L 64 40 L 82 14 M 64 40 V 116", "#A7B2DB", w=2.2)
-    I(g, "M 40 76 H 54 V 92 H 40 Z M 74 76 H 88 V 92 H 74 Z", "#A7B2DB", w=2)
-    for y in (58, 74, 90):
-        I(g, Shape().disc(68, y, 2.2), "#92A0C4")
-    P(g, rr(79, 68, 4, 16, 2), "blue", sh=False, flat=True)
-
+    body = "M 46 12 L 64 40 L 82 12 L 112 28 L 120 98 L 100 102 L 94 54 L 94 120 H 34 L 34 54 L 28 102 L 8 98 L 16 28 Z"
+    P(g, body, "pearl", hem=True, bbox=(8, 12, 120, 120), crown=0.6)
+    P(g, "M 46 12 H 82 L 64 46 Z", "blue", sh=False, flat=True)
+    I(g, "M 64 46 V 118", "#A7B2DB", w=2.4)
+    I(g, "M 40 78 H 54 V 94 H 40 Z M 74 78 H 88 V 94 H 74 Z", "#92A0C4", w=2.2)
+    for y in (68, 84, 100):
+        I(g, Shape().disc(69, y, 2.6), "#5C678F")
+    P(g, rr(79, 70, 4, 16, 2), "blue", sh=False, flat=True)
+    for s in (-1, 1):
+        x = lambda v: 64 + s * v
+        lapel = [(x(19), 12), (x(0), 46), (x(9), 66), (x(24), 45), (x(17), 40), (x(28), 34), (x(27), 17)]
+        P(g, rpoly(lapel, 2), "storm", hem=True, sh=True)
 
 @sym("1f9ba", "safety vest: an open orange high-visibility vest with broad shoulders and cut-in armholes, a V neck showing the dark inside of the back, yellow-edged silver reflective bands round the waist and over both shoulders, and a front zip")
 def _(g):
@@ -109,7 +113,7 @@ def _(g):
     I(g, "M 64 23 V 54", "#2D32A6", w=1.8, op=0.8)
     I(g, "M 38 28 Q 46 44 56 30 M 90 28 Q 82 44 72 30", "#FFE03D", w=1.8, op=0.8)
     for x in (40, 88):
-        I(g, rr(x, 8, 3, 8, 1), "#14164F", op=0.8)
+        I(g, rr(x, 10.5, 3.4, 12, 1.2), "#14164F", op=0.8)
     I(g, "M 28 110 H 56 M 72 110 H 100", "#FFE03D", w=1.4, op=0.7)
 
 
@@ -207,27 +211,26 @@ def _(g):
 
 @sym("1fa73", "shorts: teal shorts with a pearl waistband, a drawstring bow and two short legs")
 def _(g):
+    g.place = T(0, 9)
     P(g, "M 24 20 H 104 L 112 96 H 72 L 64 62 L 56 96 H 16 Z", "teal", bbox=(16, 20, 112, 96), gloss=True)
     P(g, rr(22, 14, 84, 14, 5), "pearl", hem=True, sh=False)
     I(g, "M 58 28 Q 54 44 50 52 M 70 28 Q 74 44 78 52", "#FFFFFF", w=2.4)
     I(g, Shape().disc(50, 54, 2.6) + Shape().disc(78, 54, 2.6), "#FFFFFF")
 
 
-@sym("1f459", "bikini: a pink two-piece swimsuit with halter triangle top cups connected along a straight under-bust band, a neck-tie halter strap and a matching tie-side bottom")
+@sym("1f459", "bikini: a pink two-piece swimsuit with two soft triangle cups joined by a short centre band, a halter strap, and briefs with tie ends at the hips")
 def _(g):
-    # Continuous halter neck strap connecting both cup apexes and tying behind the neck
-    I(g, "M 42 28 C 44 10 54 8 64 8 C 74 8 84 10 86 28", "#DE3885", w=3.4)
-    I(g, "M 60 8 L 68 8", "#B02E6E", w=4.4)
-    # Two upright triangle halter top cups connected directly along bottom under-bust band
-    P(g, Shape().fill(rpoly([(42, 24), (22, 60), (61, 60)], 5)).fill(rpoly([(86, 24), (67, 60), (106, 60)], 5)), "pink", gloss=True, bbox=(22, 24, 106, 60))
-    # Continuous under-bust band flush along bottom edge of both cups
-    P(g, rr(18, 56, 92, 6, 3), "rose", sh=False, flat=True)
-    I(g, "M 14 59 H 114", "#DE3885", w=2.8)
-    # Matching bikini bottom with hip ties
-    I(g, "M 16 80 H 112", "#DE3885", w=3.0)
-    P(g, "M 24 78 H 104 C 96 92 80 104 72 114 H 56 C 48 104 32 92 24 78 Z", "pink", gloss=True, bbox=(24, 78, 104, 114))
-    P(g, rr(22, 77, 84, 5.5, 2.7), "rose", sh=False, flat=True)
-
+    I(g, "M 38 28 C 40 10 52 7 64 7 C 76 7 88 10 90 28", "#DE3885", w=4.6)
+    P(g, rr(52, 52, 24, 8, 3), "rose", sh=False, flat=True)
+    for s in (-1, 1):
+        x = lambda v: 64 + s * v
+        I(g, f"M {x(42)} 82 Q {x(52)} 80 {x(54)} 70 M {x(42)} 82 Q {x(52)} 86 {x(52)} 97", "#DE3885", w=4.4)
+        cup = rpoly([(x(26), 21), (x(49), 63), (x(5), 63)], 9)
+        P(g, cup, "pink", sh=True, bbox=(min(x(5), x(49)), 21, max(x(5), x(49)), 63))
+        I(g, f"M {x(2)} 59.5 H {x(52)}", "#DE3885", w=6, clip=cup)
+    briefs = "M 20 76 Q 64 88 108 76 Q 110 88 104 92 C 90 95 78 104 74 116 Q 64 123 54 116 C 50 104 38 95 24 92 Q 18 88 20 76 Z"
+    P(g, briefs, "pink", sh=True, bbox=(20, 76, 108, 121))
+    I(g, "M 18 78 Q 64 90 110 78", "#DE3885", w=6, clip=briefs)
 
 @sym("1faad", "folding hand fan: an open pink paper fan with red rib lines and gold edge sticks fanning out from a single pivot")
 def _(g):
@@ -338,9 +341,8 @@ def _(g):
             "C 56 114 62 101 78 97 C 87 95 95 97 101 99 C 106 88 97 78 97 64 C 97 46 105 32 106 12 Z")
     P(g, "M 77 92 L 103 94 C 102 104 99 111 99 116 Q 99 118 97 118 H 89 Q 87 118 87 116 C 87 107 83 101 77 98 Z", "plum", sh=True, flat=True)
     P(g, boot, "brown", bbox=(9, 12, 106, 114), gloss=True)
-    sole = Shape().stroke("M 13 114 H 40 C 57 114 63 101 78 97.5 C 87 95.5 94 97 98.5 98.8", 5)
-    P(g, sole, "plum", sh=True, flat=True)
-    dark_rim(g, sole, op=0.5, k=(1.2, 1.8))
+    sole = Shape().stroke("M 5 114 H 40 C 57 114 63 101 78 97.5 C 87 95.5 94 97 105 100", 10)
+    P(g, sole, "plum", sh=False, flat=True, clip=boot)
     I(g, "M 92 24 C 90 40 85 50 85 62", "#54222D", w=2.2, op=0.45)
     P(g, "M 58 60 C 72 68 86 68 100 62 V 71 C 86 77 72 77 58 70 Z", "wood", sh=False, clip=boot)
     P(g, rr(69, 61, 13, 15, 3), "gold", sh=True)
@@ -379,8 +381,9 @@ def _(g):
         I(g, f"M {64 - dx} {y} Q 64 {cy} {64 + dx} {y}", "#A8702E", w=1.8, op=0.45)
     P(g, "M 30 76 C 30 30 98 30 98 76 Z", "sand", bbox=(30, 34, 98, 76), gloss=True)
     P(g, "M 30 66 C 50 74 80 74 98 66 V 76 C 80 84 50 84 30 76 Z", "red", sh=False, flat=True)
-    P(g, Shape().fill(rpoly([(80, 76), (100, 64), (102, 88)], 4)).fill(rpoly([(80, 76), (92, 96), (74, 94)], 4)), "red", sh=False, flat=True)
-    P(g, circ(80, 76, 5), "red", sh=False)
+    P(g, Shape().fill(rpoly([(78, 75), (66, 96), (77, 98)], 3)).fill(rpoly([(82, 75), (94, 96), (83, 98)], 3)), "red", sh=True, flat=True)
+    P(g, Shape().fill(rpoly([(80, 75), (60, 64), (61, 87)], 6)).fill(rpoly([(80, 75), (100, 64), (99, 87)], 6)), "red", sh=True, flat=True)
+    P(g, circ(80, 75, 6), "red", sh=True)
 
 
 @sym("1f3a9", "top hat: a tall plum-black hat with a wide flat brim and a red band")
@@ -392,7 +395,8 @@ def _(g):
 
 @sym("1f393", "graduation cap: a flat plum mortarboard diamond on a rounded cap base with a gold tassel hanging from the centre button")
 def _(g):
-    P(g, "M 30 62 V 88 C 30 100 98 100 98 88 V 62 L 64 78 Z", "plum", bbox=(30, 62, 98, 100), sh=True)
+    P(g, "M 30 50 V 88 C 30 100 98 100 98 88 V 50 Z", "plum", bbox=(30, 62, 98, 100), sh=True)
+    I(g, "M 30 57 L 64 74 L 98 57 V 66 L 64 83 L 30 66 Z", "#26111F", op=0.7, clip="M 30 50 V 88 C 30 100 98 100 98 88 V 50 Z")
     P(g, rpoly([(64, 22), (122, 48), (64, 74), (6, 48)], 4), "slate", bbox=(6, 22, 122, 74), gloss=True)
     L(g, "M 64 48 L 108 54 V 90", 3, "gold", sh=False, flat=True)
     P(g, rr(103, 86, 10, 22, 4), "gold", sh=True)
@@ -402,11 +406,10 @@ def _(g):
 @sym("1f9e2", "billed cap: a blue baseball cap in left-facing side view with panel seams, a top button, a darker visor to the left and a pearl logo patch")
 def _(g):
     P(g, "M 26 84 C 22 40 52 22 82 30 C 104 36 110 62 108 84 Z", "blue", bbox=(22, 24, 110, 84), gloss=True, crown=0.7)
+    I(g, "M 64 28 C 56 46 52 66 54 84 M 82 30 C 82 50 92 70 100 86", "#2D32A6", w=1.8, op=0.7)
     P(g, "M 4 80 C 14 70 40 74 108 84 V 92 C 60 98 14 96 6 90 Z", "navy", sh=True, bbox=(4, 70, 108, 98))
-    I(g, "M 64 28 C 56 46 52 66 54 84 M 82 30 C 82 50 92 70 100 84", "#2D32A6", w=1.8, op=0.7)
     P(g, circ(60, 30, 4.5), "blue", sh=False)
     P(g, circ(36, 68, 7), "pearl", sh=False, hem=True)
-
 
 @sym("1fa96", "military helmet: an olive-green steel helmet with a rounded dome, a short rim, a camouflage net band with leaf tabs and an anchored chin strap")
 def _(g):
@@ -433,18 +436,18 @@ def cross_d_h(cx, cy, a, b):
     return rpoly(pts, 2)
 
 
-@sym("1f4ff", "prayer beads: a loop of round wooden beads with a larger guide bead and a pearl tassel hanging from the bottom")
+@sym("1f4ff", "prayer beads: a loop of round wooden beads with a larger guide bead and a red tassel hanging from the bottom")
 def _(g):
-    n = 22
-    for i in range(n):
-        a = math.radians(i * 360 / n - 90)
-        x, y = 64 + 40 * math.cos(a), 52 + 36 * math.sin(a)
-        P(g, circ(x, y, 7.2), "wood", sh=True, bbox=(x - 7, y - 7, x + 7, y + 7))
-    P(g, circ(64, 90, 10), "brown", sh=True)
-    L(g, "M 64 98 V 112", 4.5, "sand", hem=True, sh=False)
-    for dx in (-7, 0, 7):
-        L(g, f"M {64 + dx * 0.4} 107 L {64 + dx} 120", 3.8, "sand", hem=True, sh=False)
-
+    rp = RAMPS["wood"]
+    gid = g.i("bead")
+    g.defs.append(f'<radialGradient id="{gid}" cx="0.42" cy="0.36" r="0.7"><stop offset="0%" stop-color="{rp["core"]}" />'
+                  f'<stop offset="55%" stop-color="{mix(rp["core"], rp["falloff"], .7)}" /><stop offset="100%" stop-color="{rp["deep"]}" /></radialGradient>')
+    pts = [(64 + 40 * math.cos(math.radians(i * 360 / 22 - 90)), 50 + 36 * math.sin(math.radians(i * 360 / 22 - 90))) for i in range(22)]
+    g.layer("beads", "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="7.4" fill="url(#{gid})" />' for x, y in pts))
+    P(g, "M 56 94 H 72 C 74 104 78 112 82 119 Q 64 126 46 119 C 50 112 54 104 56 94 Z", "red", bbox=(46, 94, 82, 123), sh=True)
+    I(g, "M 60 104 L 56 119 M 68 104 L 72 119", "#B02E6E", w=2.2, op=0.6)
+    P(g, circ(64, 87, 10), "brown", sh=True)
+    P(g, rr(55, 95, 18, 7, 3), "gold", sh=True)
 
 @sym("1f484", "lipstick: a red lipstick bullet with a slanted tip rising from a gold case on a dark plum base, tilted")
 def _(g):

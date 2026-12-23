@@ -15,7 +15,7 @@
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f479-clip-horn-l"><path d="M 22 36 C 10 24 10 6 22 -6 C 26 8 36 16 52 20 Z" /></clipPath>
+    <clipPath id="s1f479-clip-horn-l"><path d="M 22 36 C 10 24 9.5 9 18 -2 Q 23.5 -8.5 25 -0.5 C 28 10 37 16.5 52 20 Z" /></clipPath>
     <radialGradient id="s1f479-horn-r-base" gradientUnits="userSpaceOnUse" cx="95.64" cy="8.25" r="29.18" fx="90.93" fy="0">
       <stop offset="0%" stop-color="#FFF0C4" />
       <stop offset="28%" stop-color="#FFF0C4" />
@@ -28,7 +28,7 @@
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f479-clip-horn-r"><path d="M 106 36 C 118 24 118 6 106 -6 C 102 8 92 16 76 20 Z" /></clipPath>
+    <clipPath id="s1f479-clip-horn-r"><path d="M 106 36 C 118 24 118.5 9 110 -2 Q 104.5 -8.5 103 -0.5 C 100 10 91 16.5 76 20 Z" /></clipPath>
     <clipPath id="s1f479-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f479-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
       <stop offset="0%" stop-color="#FF5E4A" />
@@ -116,11 +116,11 @@
 
   <g id="layer-fit" transform="translate(6.4 10) scale(0.9)">
 <g id="layer-horns">
-    <g fill="url(#s1f479-horn-l-base)"><path d="M 22 36 C 10 24 10 6 22 -6 C 26 8 36 16 52 20 Z" /></g>
+    <g fill="url(#s1f479-horn-l-base)"><path d="M 22 36 C 10 24 9.5 9 18 -2 Q 23.5 -8.5 25 -0.5 C 28 10 37 16.5 52 20 Z" /></g>
     <g clip-path="url(#s1f479-clip-horn-l)">
       <ellipse cx="30" cy="36.38" rx="19.64" ry="15" fill="url(#s1f479-horn-l-bounce)" />
     </g>
-    <g fill="url(#s1f479-horn-r-base)"><path d="M 106 36 C 118 24 118 6 106 -6 C 102 8 92 16 76 20 Z" /></g>
+    <g fill="url(#s1f479-horn-r-base)"><path d="M 106 36 C 118 24 118.5 9 110 -2 Q 104.5 -8.5 103 -0.5 C 100 10 91 16.5 76 20 Z" /></g>
     <g clip-path="url(#s1f479-clip-horn-r)">
       <ellipse cx="98" cy="36.38" rx="19.64" ry="15" fill="url(#s1f479-horn-r-bounce)" />
     </g>

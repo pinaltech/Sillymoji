@@ -41,8 +41,8 @@ def _(g):
 def _(g):
     # Shaggy, tousled reddish-orange orangutan fur silhouette (tufted crown + hanging locks, no plastic parka ring!)
     hair = ("M 16 74 C 10 54 14 34 26 22 C 30 14 40 12 46 15 C 54 8 66 8 72 13 C 80 9 92 12 96 20 "
-            "C 110 30 116 52 112 76 C 114 92 108 108 98 116 C 92 108 88 106 84 114 C 76 118 52 118 44 114 "
-            "C 40 106 36 108 30 116 C 20 108 14 92 16 74 Z")
+            "C 110 30 116 52 112 76 C 115 94 112 114 100 115 C 93 115 89 111 87 107 C 85 116 74 119 68 112 "
+            "L 60 112 C 54 119 43 116 41 107 C 39 111 35 115 28 115 C 16 114 13 94 16 74 Z")
     P(g, hair, "orange", bbox=(10, 8, 118, 118), gloss=False, crown=0.4)
     # Soft organic shaggy hair strands clipped strictly inside fur silhouette
     for d in ("M 28 24 C 20 46 18 76 24 104", "M 38 18 C 30 42 28 74 32 102",
@@ -68,7 +68,7 @@ def _(g):
     I(g, ell(69, 73, 2.3, 1.8), "#54222D", op=0.9)
     I(g, "M 49 87 Q 64 95 79 87", "#54222D", w=3.0)
     # Shaggy chin beard tufts
-    P(g, "M 44 102 C 50 112 58 116 64 114 C 70 116 78 112 84 102 C 74 107 54 107 44 102 Z",
+    P(g, "M 44 102 C 46 113 58 117 64 112 C 70 117 82 113 84 102 C 74 107 54 107 44 102 Z",
       "orange", sh=False, flat=True)
 
 
@@ -82,9 +82,9 @@ def _(g):
     head = ("M 14 86 C 12 74 20 68 28 64 L 40 36 C 48 22 70 20 82 30 C 96 44 94 78 82 104 "
             "C 75 116 62 118 52 114 C 46 106 42 100 32 100 C 20 101 14 95 14 86 Z")
     P(g, head, "white_fur", hem=True, bbox=(12, 20, 96, 118), gloss=True, crown=0.65)
-    P(g, ell(26, 88, 13.5, 11.5), "pink", sh=False, bbox=(12, 76, 40, 100), flat=False)
-    I(g, ell(20, 86, 2.4, 3.4), "#B02E6E")
-    I(g, "M 15 92 Q 24 97 33 95", "#B02E6E", w=2.2)
+    soft(g, ell(21, 89, 14, 12), "#F59AC8", 0.5, 2.4, clip=head)
+    I(g, ell(20, 86, 2.2, 3.0), "#B02E6E")
+    I(g, "M 16 95 Q 22 98 28 96", "#B02E6E", w=2.0)
     ear_pt(g, 62, 28, 20, 28, 14, "white_fur", "pink", hem=True)
     # Gold spiral horn with spiral bands cleanly clipped inside the horn cone
     horn_d = rpoly([(46, 38), (62, 38), (40, 4)], 2)
@@ -94,13 +94,6 @@ def _(g):
     I(g, "M 50 58 L 42 52 M 54 55 L 50 46 M 60 54 L 60 45", "#26111F", w=2)
     soft(g, ell(66, 84, 9, 6), "#FF6BA6", 0.5, 2)
     P(g, spark_d(104, 28, 8, 1), "yellow", sh=False, flat=True)
-
-
-def trunk_shape(base, tip_curl, w0=24, w1=9):
-    P0, P3 = base, tip_curl
-    p1 = (P0[0] - 8, P0[1] + 26)
-    p2 = (P3[0] - 12, P3[1] - 20)
-    return taper_d(P0, p1, p2, P3, w0, w1), (P0, p1, p2, P3)
 
 
 def trunk_ridges(g, ctrl, w0, w1, col="#4A3B61", op=0.42):
@@ -117,7 +110,7 @@ def _(g):
     for x in (66, 100):
         P(g, rr(x - 8, 68, 16, 40, 6), "rock", sh=True)
         for dx in (-4, 0, 4):
-            I(g, ell(x + dx, 106.5, 2.3, 2.5), "#D8CEBE", op=0.95)
+            I(g, ell(x + dx, 104.6, 2.3, 2.3), "#D8CEBE", op=0.95)
     # Tail clearly tinted so upper shaft never disappears on #FFFFFF
     L(g, "M 110 56 C 122 60 120 82 115 94", 4.2, "rock", sh=False)
     P(g, Shape().disc(115, 96, 3.6), "fur_dark", sh=False, flat=True)
@@ -125,16 +118,14 @@ def _(g):
     for x in (52, 86):
         P(g, rr(x - 8.5, 68, 17, 42, 6.5), "fur_gray", sh=True)
         for dx in (-4.5, 0, 4.5):
-            I(g, ell(x + dx, 108.5, 2.4, 2.6), "#E4DAC8", op=0.98)
+            I(g, ell(x + dx, 106.4, 2.4, 2.4), "#E4DAC8", op=0.98)
     # Torso
     P(g, ell(76, 58, 39, 29), "fur_gray", bbox=(37, 29, 115, 87), gloss=True, crown=0.65)
-    # Unified head + trunk silhouette (zero flat horizontal top cap or corner!)
-    td, ctrl = trunk_shape((30, 56), (14, 104), 22, 9)
-    head_trunk = Shape().disc(39, 50, 22).fill(td)
-    P(g, head_trunk, "fur_gray", sh=True, bbox=(8, 28, 61, 108), gloss=True, crown=0.6)
-    trunk_ridges(g, ctrl, 22, 9)
-    # Warm ivory tusk emerging smoothly from cheek/trunk junction
-    P(g, "M 32 66 C 21 75 21 91 29 97 C 28 88 33 78 40 72 Z", "cream", hem=True, sh=True, bbox=(20, 66, 40, 97))
+    P(g, ribbon_d([(35, 66), (30, 84), (36, 96), (48, 93)], 11, 4), "cream", hem=True, sh=True, bbox=(24, 62, 52, 102))
+    trunk = ((30, 56), (22, 78), (10, 90), (14, 102))
+    head_trunk = Shape().disc(39, 50, 22).fill(ribbon_d(bez_pts(*trunk), 23, 11))
+    P(g, head_trunk, "fur_gray", sh=True, bbox=(8, 28, 61, 110), gloss=True, crown=0.6)
+    trunk_ridges(g, trunk, 22, 11)
     # Big floppy elephant ear
     P(g, Shape().fill(ell(60, 54, 16.5, 23)).tf(R(8, 60, 54)), "fur_gray", sh=True, bbox=(42, 30, 78, 78), gloss=True)
     P(g, Shape().fill(ell(60, 56, 9.5, 16)).tf(R(8, 60, 56)), "rose", sh=False, flat=True)
@@ -142,65 +133,56 @@ def _(g):
     I(g, "M 28 39 Q 34 35 40 39", "#4A3B61", w=2.2, op=0.6)
 
 
+RAMP_MAMMOTH_FAR_TUSK = dict(highlight="#F0DFB4", core="#D8BE84", falloff="#B08E58", deep="#76592F", bounce="#E2C896")
+
+
 @sym("1f9a3", "mammoth: a shaggy rust-brown woolly mammoth in left-facing side view with a high domed head, a seamlessly merged tapering ridged trunk, a long pointed ivory tusk sweeping upward, a shaggy skirt over thick legs and a tucked curved tail")
 def _(g):
-    # Tail tucked behind the rear flank
-    L(g, "M 108 68 C 122 72 121 90 115 98", 5.6, "brown", sh=True, flat=False)
-    # Far and near legs
-    for x in (63, 99):
-        P(g, rr(x - 9, 80, 18, 28, 6), "plum", sh=True)
-    for x in (50, 86):
-        P(g, rr(x - 9.5, 80, 19, 30, 6), "brown", sh=True)
-    # Shaggy body with organic uneven hem
-    P(g, "M 34 40 C 30 10 72 6 86 24 C 110 28 120 56 113 84 L 104 104 L 94 92 L 82 106 L 70 92 L 58 106 L 46 92 L 38 102 Z",
-      "wood", bbox=(28, 6, 120, 106), gloss=True, crown=0.65)
-    # Organic varied shaggy fur lines (not identical parallel bars!)
-    for d in ("M 50 56 Q 47 76 44 92", "M 61 64 Q 58 82 56 98", "M 73 58 Q 70 76 68 90",
-              "M 85 62 Q 83 80 80 98", "M 96 54 Q 95 74 92 90", "M 105 64 Q 104 78 101 94"):
-        I(g, d, "#54222D", w=2.0, op=0.36)
-    # Unified domed head + tapering trunk (trunk starts cleanly inside head contour so zero corner notch!)
-    td, ctrl = trunk_shape((40, 56), (18, 108), 20, 8.5)
-    head_d = "M 31 44 C 29 14 60 8 75 24 C 83 34 64 66 40 70 C 31 64 31 54 31 44 Z"
-    P(g, Shape().fill(head_d).fill(td), "brown", sh=True, bbox=(12, 8, 83, 112), gloss=True, crown=0.55)
-    trunk_ridges(g, ctrl, 20, 8.5, "#3B1A2E", 0.45)
-    # Naturally tapering curved ivory tusk ending in a crisp tip (warm cream-ivory so it pops on #FFFFFF)
-    tusk_d = ("M 37 74 C 14 82 8 60 22 40 C 26 35 30 34 29 38 C 19 54 20 71 39 66 Z")
-    P(g, tusk_d, "cream", sh=True, hem=True, bbox=(8, 34, 40, 82), gloss=True)
-    I(g, "M 41 41 Q 49 34 57 38", "#54222D", w=2.4, op=0.6)
-    eye_s(g, 45, 44, 3.4)
+    L(g, "M 108 70 C 120 74 120 90 115 98", 6.0, "brown", sh=True, flat=False)
+    for x in (66, 100):
+        P(g, rr(x - 9, 80, 18, 30, 7), "plum", sh=True)
+    for x in (52, 86):
+        P(g, rr(x - 9.5, 80, 19, 33, 7), "brown", sh=True)
+    P(g, ribbon_d([(32, 70), (18, 84), (7, 76), (9, 62)], 8, 3.6), RAMP_MAMMOTH_FAR_TUSK, sh=False, bbox=(5, 60, 36, 88))
+    coat = ("M 24 46 C 20 24 34 9 52 10 C 66 11 72 22 74 30 C 80 34 86 30 96 34 C 110 40 118 58 116 76 "
+            "C 118 90 112 102 104 100 C 101 108 92 108 88 100 C 84 108 74 108 70 100 C 66 108 56 108 52 98 "
+            "C 48 102 40 100 40 92 C 40 82 46 72 46 66 C 34 68 26 60 24 46 Z")
+    trunk = ((35, 50), (30, 76), (16, 86), (19, 106))
+    P(g, Shape().fill(coat).fill(ribbon_d(bez_pts(*trunk), 23, 11)), "brown", bbox=(12, 8, 118, 112), gloss=True, crown=0.6)
+    trunk_ridges(g, trunk, 22, 11, "#3B1A2E", 0.45)
+    for d in ("M 58 74 Q 57 84 54 92", "M 74 66 Q 74 80 72 94", "M 90 62 Q 91 78 89 94", "M 104 62 Q 107 76 105 90", "M 40 14 Q 48 18 50 26", "M 56 14 Q 62 19 62 27"):
+        I(g, d, "#54222D", w=2.6, op=0.45)
+    P(g, "M 64 36 C 76 34 80 46 76 58 C 73 66 64 66 62 58 C 60 50 58 40 64 36 Z", "wood", sh=True, bbox=(58, 34, 80, 66), gloss=False)
+    P(g, ribbon_d([(42, 62), (36, 82), (20, 88), (9, 78), (11, 66)], 11, 4), "cream", sh=True, hem=True, bbox=(6, 60, 48, 94), gloss=False)
+    eye_s(g, 42, 40, 3.8)
+    I(g, "M 37 33 Q 43 29 49 33", "#3B1A2E", w=2.4, op=0.6)
+
+
+RAMP_POODLE = dict(highlight="#F3F4FF", core="#D5DAF6", falloff="#A9B2E2", deep="#6873AC", bounce="#C4B8F4")
+RAMP_POODLE_FAR = dict(highlight="#C6CCEC", core="#A4ADDC", falloff="#848EC4", deep="#56609A", bounce="#A89CD8")
 
 
 @sym("1f429", "poodle: a light-mode-safe white curly poodle in left-facing side view with a seamlessly blended topknot, a shaved cream muzzle with a plum nose, fluffy ear puffs, a ruffed chest, a fluffy haunch, tapered shaved legs with pom-pom cuffs and a pom-pom tail")
 def _(g):
-    # Far legs (recessed warm sand for depth)
-    for x, bend in ((61, 0), (96, 5)):
-        P(g, ribbon_d([(x, 72), (x + bend, 90), (x, 105)], 8, 6), "sand", sh=True)
-        P(g, ell(x, 105, 7.2, 6.5), "white_fur", hem=True, sh=True, bbox=(x - 8, 98, x + 8, 112), gloss=False)
-    # Tail stem + puff
-    L(g, "M 98 64 C 105 63 108 61 110 58", 4.6, "sand", sh=False)
-    P(g, circ(111, 56, 10.5), "white_fur", hem=True, sh=True, bbox=(100, 45, 122, 67), gloss=True)
-    # Near legs (slightly tapered cream with fluffy ankle puffs)
-    for x, bend in ((50, 0), (84, 5.5)):
-        P(g, ribbon_d([(x, 72), (x + bend, 90), (x, 106)], 9, 6.6), "cream", sh=True)
-        P(g, ell(x, 106, 7.8, 6.8), "white_fur", hem=True, sh=True, bbox=(x - 8, 99, x + 8, 113), gloss=True)
-    # Fluffy poodle body + chest ruff
-    P(g, Shape().disc(74, 62, 22).disc(91, 65, 17).disc(58, 66, 16).fill(ell(76, 66, 31, 19)).disc(46, 65, 14).disc(48, 52, 12),
-      "white_fur", hem=True, sh=True, bbox=(32, 40, 109, 86), gloss=True, crown=0.6)
-    # Shaved head + snout
-    P(g, "M 18 50 C 16 41 28 35 40 41 C 50 47 46 61 40 69 C 30 73 18 65 18 50 Z", "cream", sh=True, bbox=(16, 35, 50, 73), gloss=True)
-    P(g, "M 8 61 C 8 55 14 53 22 55 C 26 59 24 65 18 67 C 12 67 8 65 8 61 Z", "cream", sh=True, bbox=(8, 53, 26, 67))
-    # Topknot seated flush onto head crown
-    P(g, Shape().disc(34, 34, 10).disc(44, 30, 10.5).disc(26, 39, 7.8),
-      "white_fur", hem=True, sh=True, bbox=(18, 19, 55, 47), gloss=True)
-    # Fluffy hanging ear puffs
-    P(g, Shape().disc(49, 49, 10.5).disc(46, 62, 9.5).disc(51, 73, 7.5),
-      "white_fur", hem=True, sh=True, bbox=(36, 38, 60, 81), gloss=True)
-    I(g, ell(10, 60, 3.6, 3.0), "#26111F")
-    eye_s(g, 27, 51, 3.1)
-    # Pink collar bow cleanly at the throat WITH a center knot
-    P(g, Shape().fill(rpoly([(36, 72), (27, 65), (27, 79)], 2.5)).fill(rpoly([(36, 72), (45, 65), (45, 79)], 2.5)),
-      "pink", sh=False, flat=True)
-    P(g, circ(36, 72, 3.6), "rose", sh=False, flat=True)
+    for x, fx in ((66, 64), (92, 98)):
+        P(g, ribbon_d([(x, 70), (fx, 104)], 10, 8), RAMP_POODLE_FAR, sh=False)
+        P(g, ell(fx, 104, 8.5, 7.5), RAMP_POODLE_FAR, sh=False, bbox=(fx - 9, 96, fx + 9, 112))
+    for x, fx in ((50, 46), (84, 87)):
+        P(g, ribbon_d([(x, 70), (fx, 108)], 11, 9), RAMP_POODLE, sh=True)
+        P(g, ell(fx - 1, 109, 10.5, 8.5), RAMP_POODLE, hem=True, sh=True, bbox=(fx - 12, 100, fx + 10, 118), gloss=False)
+    coat = (Shape().disc(54, 66, 21).disc(91, 63, 17).fill(rr(56, 56, 36, 22, 11))
+            .fill(ribbon_d([(98, 56), (108, 48), (110, 40)], 9, 7)).disc(111, 35, 10.5)
+            .fill(ribbon_d([(34, 48), (46, 62)], 20, 24)).disc(34, 44, 15)
+            .fill("M 28 42 C 18 42 8 46 8 54 C 8 61 14 63 22 62 L 36 60 Z")
+            .disc(37, 26, 13.5))
+    P(g, coat, RAMP_POODLE, hem=True, sh=True, bbox=(8, 12, 122, 90), gloss=False, crown=0.6)
+    P(g, Shape().disc(48, 46, 8.5).disc(50, 57, 9.5).disc(50, 68, 8.5), RAMP_POODLE_FAR, sh=True, bbox=(40, 38, 60, 78), gloss=False)
+    I(g, "M 27 36 Q 37 40 47 34 M 76 58 Q 76 68 82 76", "#6B77AE", w=2.2, op=0.6)
+    I(g, ell(10.8, 52, 4.0, 3.4), "#26111F")
+    I(g, "M 13 59 Q 19 61 25 58", INKC, w=1.9)
+    eye_s(g, 30, 45, 3.8)
+    L(g, "M 35 62 Q 40 70 48 73", 5.0, "pink", sh=False, flat=True)
+    P(g, circ(36, 67, 4.2), "gold", sh=True, bbox=(32, 63, 40, 71), gloss=False)
 
 
 @sym("1f9ae", "guide dog: a golden labrador in left-facing side view with two straight front legs, two angled hind legs, a white harness with a red chest strap and a dark steel handle sweeping back toward a handler, a floppy ear, a cream muzzle and a happy tongue")
@@ -271,26 +253,24 @@ def _(g):
             I(g, ell(x + dx, 105.5, 2.2, 2.5), "#D9A062", op=0.95)
     # Small pointed tail
     P(g, "M 98 88 C 108 89 116 92 120 95 C 114 98 104 98 98 95 Z", "lime", sh=True)
-    # Organic neck connecting head cleanly under front shell edge
-    P(g, "M 16 74 C 24 72 34 76 38 86 L 26 90 C 20 86 16 82 16 74 Z", "lime", sh=True)
+    turtle_head = Shape().fill(ell(17, 68, 12.5, 12)).fill(ribbon_d([(20, 72), (30, 80), (44, 82)], 17, 17))
+    P(g, turtle_head, "lime", sh=True, bbox=(5, 58, 52, 92), gloss=False)
     # Domed shell with harmonious dome-following scutes (no clashing dark pentagon!)
-    sh = "M 18 88 C 20 34 112 34 114 88 Z"
+    sh = "M 27 88 C 28 34 112 34 114 88 Z"
     P(g, sh, "wood", bbox=(18, 36, 114, 88), gloss=True, crown=0.65)
     hexp = lambda cx, cy, rx, ry: rpoly([(cx + rx * math.cos(math.radians(60 * i)), cy + ry * math.sin(math.radians(60 * i))) for i in range(6)], 3.2)
     for cx, cy, rx, ry in ((66, 55, 14, 10), (42, 60, 12, 9), (90, 60, 12, 9), (34, 76, 12, 8), (66, 75, 14, 8.5), (98, 76, 12, 8)):
         P(g, hexp(cx, cy, rx, ry), "sand", sh=False, flat=False, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), gloss=False, clip=sh, op=0.32)
         I(g, hexp(cx, cy, rx, ry), "#6E3A26", w=2.0, op=0.45, clip=sh)
     # Smooth curved warm-sand plastron rim (replaces neon-green square-window bar!)
-    P(g, "M 18 86 C 42 83 90 83 114 86 C 116 90 112 94 106 94 L 26 94 C 20 94 16 90 18 86 Z",
+    P(g, "M 27 86 C 48 83 90 83 114 86 C 116 90 112 94 106 94 L 35 94 C 29 94 25 90 27 86 Z",
       "sand", sh=True, bbox=(16, 83, 116, 94), gloss=False, crown=0.35)
-    # Smiling turtle head with dark-green nostril (no blue dot!)
-    P(g, ell(18, 71, 13.5, 12.5), "lime", bbox=(4, 58, 32, 84), gloss=True, sh=True)
-    eye_s(g, 13, 67, 3.0)
+    eye_s(g, 12.5, 64.5, 3.2)
     I(g, Shape().disc(8, 72, 1.3), "#1B6E3A")
     I(g, "M 8 77 Q 14 82 21 77", INKC, w=2.2)
 
 
-@sym("1f98e", "lizard: a green lizard seen from above on a diagonal with a single organic flowing head, slender oval torso and sinuous tapering tail, jointed legs ending in three-toed feet rooted under the torso, bulging eyes and subtle dorsal stripes")
+@sym("1f98e", "lizard: a green lizard seen from above on a diagonal with a single organic flowing head, slender oval torso and sinuous tapering tail, jointed legs ending in round-toed feet rooted under the torso, bulging eyes and a few bold back spots")
 def _(g):
     g.xf = R(-20, 64, 64)
     # Four jointed legs rooted cleanly UNDER the torso
@@ -299,8 +279,12 @@ def _(g):
             x0 = 64 + sx * 10
             pts = [(x0, y), (64 + sx * 30, y + fwd * -5), (64 + sx * 38, y + fwd * 10)]
             L(g, f"M {pts[0][0]} {pts[0][1]} Q {pts[1][0]} {pts[1][1]} {pts[2][0]} {pts[2][1]}", 6.8, "green", sh=True, flat=False)
+            fx, fy = pts[2]
+            toes = Shape().disc(fx, fy, 4.8)
             for k in (-1, 0, 1):
-                I(g, f"M {pts[2][0]} {pts[2][1]} l {sx * 2.5 + k * 4.5} {fwd * 6.5 + 2}", "#12A67C", w=3.2)
+                tx, ty = fx + sx * 2.5 + k * 5.2, fy + fwd * 6.5 + 2 - abs(k) * fwd * 1.5
+                toes.line(fx, fy, tx, ty, 4.0).disc(tx, ty, 2.7)
+            P(g, toes, "green", sh=False, flat=True)
     # Unified seamless organic body: wedge head + smooth oval torso + sinuous tapering tail (ZERO sharp rectangle or gap!)
     tail_d = ribbon_d(bez_pts((64, 84), (62, 106), (86, 112), (112, 102)), 18, 3)
     head_d = "M 64 9 C 73 9 79 18 78 28 C 77 35 75 39 71 43 H 57 C 53 39 51 35 50 28 C 49 18 55 9 64 9 Z"
@@ -308,11 +292,9 @@ def _(g):
     body_shape = Shape().fill(tail_d).fill(torso_d).fill(head_d)
     P(g, body_shape, "green", sh=True, bbox=(44, 10, 116, 114), gloss=True, crown=0.65)
     # Dorsal markings cleanly clipped inside torso ellipse
-    I(g, "M 64 42 V 84", "#0D696B", w=2.8, op=0.5, clip=torso_d)
-    for y in (48, 60, 72):
-        I(g, f"M 53 {y} L 61 {y + 3} M 75 {y} L 67 {y + 3}", "#0D696B", w=2.4, op=0.55, clip=torso_d)
-    for x, y in ((57, 54), (71, 64), (58, 74)):
-        I(g, Shape().disc(x, y, 2.0), "#FFFAD1", op=0.9)
+    for x, y, rx, ry in ((60, 45, 4.6, 3.8), (69, 56, 5.4, 4.4), (58, 66, 5.0, 4.6), (68, 77, 4.4, 3.8), (62, 90, 3.6, 3.2), (73, 102, 3.0, 2.6)):
+        I(g, ell(x, y, rx, ry), "#0D696B", op=0.6)
+        I(g, Shape().disc(x - 1, y - 1, rx * 0.34), "#E4F76A")
     # Bulging lizard eyes
     for s in (-1, 1):
         P(g, circ(64 + s * 9.5, 19, 4.8), "lime", sh=True, flat=False)
@@ -360,5 +342,3 @@ def _(g):
     # Soft translucent inner dome + organic horseshoe lobes (replaces geometric ship-wheel!)
     P(g, "M 30 60 C 30 30 98 30 98 60 C 84 53 74 53 64 59 C 54 53 44 53 30 60 Z",
       "rose", sh=False, flat=True, op=0.42, clip=bell)
-    for s in (-1, 1):
-        I(g, ell(64 + s * 13, 44, 9.5, 5.5), "#FFE3EE", op=0.45, clip=bell)

@@ -2,6 +2,7 @@
 from food.kit import *
 from animals.kit import ribbon_d
 from reg import sym
+import re
 
 RAMPS["icecube"] = dict(highlight="#FFFFFF", core="#CDEBFF", falloff="#8EC4F4", deep="#4A7EDA", bounce="#A8C0F8")
 RAMPS["orangeside"] = dict(highlight="#F0904A", core="#D8602E", falloff="#B0402E", deep="#7A2230", bounce="#E8706E")
@@ -130,7 +131,7 @@ def _(g):
 
 @sym("1fad6", "teapot: a round teal ceramic teapot with a domed lid and ball knob, a curved spout on the left, a looped handle on the right, a cream band of dots")
 def _(g):
-    P(g, Shape().stroke("M 100 62 C 128 56 128 100 98 98", 9), "teal", sh=True, bbox=(96, 56, 124, 102), gloss=False, crown=0.5)
+    P(g, Shape().stroke("M 92 70 C 104 56 126 58 123 78 C 121 94 108 100 92 98", 9), "teal", sh=True, bbox=(92, 56, 128, 102), gloss=False, crown=0.5)
     # tapered S-spout rising from the lower left of the body
     P(g, "M 34 92 C 22 88 18 70 10 54 C 8 50 14 46 18 50 C 24 62 30 74 40 78 Z", "teal", sh=True, bbox=(8, 46, 40, 92), gloss=False, crown=0.5)
     body = ell(64, 86, 42, 30)
@@ -157,14 +158,16 @@ def _(g):
     flask = "M 36 6 L 62 6 L 62 28 C 62 40 78 48 78 74 C 78 100 74 118 48 118 C 22 118 18 100 18 74 C 18 48 36 40 36 28 Z"
     P(g, flask, "indigo", sh=True, bbox=(18, 6, 78, 118), gloss=True, crown=0.8)
     P(g, rr(34, 4, 30, 8, 4), "ceramic", sh=False, bbox=(34, 4, 64, 12), gloss=False)
-    I(g, "M 20 72 Q 34 64 48 72 Q 62 80 76 72", "#E6F0FF", w=3, op=0.85, clip=flask)
-    I(g, "M 20 80 Q 34 72 48 80 Q 62 88 76 80", "#E6F0FF", w=2, op=0.6, clip=flask)
+    I(g, "M 6 72 Q 20 80 34 72 Q 48 64 62 72 Q 76 80 90 72", "#E6F0FF", w=3, op=0.85, clip=flask)
+    I(g, "M 6 80 Q 20 88 34 80 Q 48 72 62 80 Q 76 88 90 80", "#E6F0FF", w=2, op=0.6, clip=flask)
     # white ochoko cup with a cobalt janome (bullseye) visible through the clear sake
     P(g, "M 66 78 L 118 78 C 118 102 108 116 92 116 C 76 116 66 102 66 78 Z", "ceramic", hem=True, sh=True, bbox=(66, 78, 118, 116), gloss=False, crown=0.8)
-    P(g, ell(92, 78, 26, 7), "ceramic", sh=False, bbox=(66, 71, 118, 85), gloss=False, crown=0.9)
-    I(g, Shape().stroke(ell(92, 79, 14, 3.6), 2.2), "#3A62C8", op=0.85)
-    I(g, Shape().fill(ell(92, 79, 5, 1.4)), "#3A62C8", op=0.85)
-    P(g, ell(92, 79, 22, 5), "glassw", sh=False, bbox=(70, 74, 114, 84), gloss=False, crown=0.4, op=0.45)
+    P(g, ell(92, 78, 26, 8), "ceramic", hem=True, sh=False, bbox=(66, 70, 118, 86), gloss=False, crown=0.9)
+    # open mouth: shaded far wall, then clear sake standing below the lip
+    mouth = ell(92, 78.5, 22.5, 6.2)
+    I(g, mouth, "#8E9AD0")
+    I(g, ell(92, 82.5, 22.5, 6), "#D4ECFF", clip=mouth)
+    I(g, "M 79 81.5 Q 86 84 94 83.5", "#FFFFFF", w=1.8, op=0.95, clip=mouth)
 
 
 @sym("1f37e", "bottle with popping cork: a tilted dark green champagne bottle with a gold foil neck and a cream label, a cork flying off the top right ahead of four arcing jets of golden champagne and flying drops")
@@ -240,8 +243,8 @@ def _(g):
     L(g, "M 55 48 L 65 8", 5.2, "tomato", sh=True, flat=False)
     I(g, "M 58.6 33.5 L 60.6 25.5", "#FFFFFF", w=4.8, op=0.95)
     I(g, "M 62.2 19 L 63.8 12.8", "#FFFFFF", w=4.8, op=0.95)
-    I(g, "M 75 26 C 77 19 81 16 86 17", "#2F7A55", w=2.2)
-    ball(g, 74, 30, 6.2, "tomato", crown=0.6)
+    I(g, "M 88 27 C 89 22 93 20 99 21", "#2F7A55", w=2.2)
+    ball(g, 87.5, 33, 7, "tomato", crown=0.6)
     P(g, "M 78 14 C 90 4 110 10 116 28 Q 104 20 96 22 Q 86 16 78 14 Z", "pink", sh=True, bbox=(78, 6, 116, 28), gloss=True)
     I(g, "M 101 11 L 96 22 M 101 11 L 87 17 M 101 11 L 108 23", "#B02E6E", w=1.4, op=0.55)
     g.xf = R(-28, 30, 32)
@@ -264,8 +267,11 @@ def _(g):
 @sym("1f37b", "clinking beer mugs: two glass beer mugs tilted toward each other and clinking, golden beer and foamy heads with a splash of foam and droplets between them")
 def _(g):
     g.xf = mm(R(14, 50, 80), S(-0.74, 0.74, 50, 80))
+    I(g, rr(17, 30, 66, 90, 12), "#E6F2FF")
     mug(g, 17, 24, 66, 90)
     g.xf = mm(R(-14, 80, 80), S(0.74, 0.74, 80, 80))
+    # an opaque backing hides the rear mug behind the front one; the rear gets it too so both bases match
+    I(g, rr(47, 30, 66, 90, 12), "#E6F2FF")
     mug(g, 47, 24, 66, 90)
     g.xf = None
     for x, y, r in ((64, 24, 4), (56, 14, 3), (74, 16, 3), (64, 8, 2.4)):
@@ -310,26 +316,42 @@ def _(g):
     I(g, "M 34 40 L 38 96", "#FFFFFF", w=4, op=0.85)
 
 
-@sym("1fad7", "pouring liquid: a tilted blue-glass pitcher at the upper left pouring a long glossy blue ribbon of liquid in a smooth arc into a clear tumbler at the lower right, which is part full with a rippling surface, a splash crown and droplets")
+@sym("1fad7", "pouring liquid: a tipped glass jug of blue water with a pointed spout and a handle at the upper left pouring a long glossy blue ribbon of liquid in a smooth arc into a clear tumbler at the lower right, which is part full with a rippling surface, and three round droplets")
 def _(g):
-    g.xf = mm(T(8, 12), mm(S(.86, .86, 30, 34), R(58, 30, 34)))
-    pbody = "M 4 4 L 58 4 L 54 54 C 53 61 48 64 42 64 L 20 64 C 14 64 9 61 8 54 Z"
-    P(g, "M 8 6 L 54 6 L 50 52 C 49 58 45 60 40 60 L 22 60 C 17 60 13 58 12 52 Z", "water", sh=False, bbox=(8, 6, 54, 60), gloss=False, crown=0.8, op=0.92)
-    glass(g, pbody, 0.25, bbox=(4, 4, 58, 64))
-    I(g, pbody, "#8FA6E8", w=1.9, op=0.55)
-    P(g, Shape().stroke("M 56 12 C 72 8 74 34 56 38", 6), "glassw", op=0.62, hem=GL, sh=False, bbox=(54, 6, 72, 40), crown=0.2, gloss=False)
-    g.xf = None
+    # pitcher authored upright with its spout at (70, 8), then tipped 55 degrees about that spout onto the stream
+    ca, sa = math.cos(math.radians(55)), math.sin(math.radians(55))
+
+    def pour(d):
+        nums = iter(re.findall(r"[A-Z]|-?[\d.]+", d))
+        out = []
+        for t in nums:
+            if t.isalpha():
+                out.append(t)
+                continue
+            u, v = float(t) - 70, float(next(nums)) - 8
+            out.append(f"{f(70 + .85 * (u * ca - v * sa))} {f(50 + .85 * (u * sa + v * ca))}")
+        return " ".join(out)
+    jug = pour("M 20 12 L 54 12 C 60 12 64 8 70 8 C 70 14 63 17 60 24 C 66 36 70 48 66 61 C 63 69 57 73 50 73 L 28 73 C 20 73 14 69 12 61 C 8 48 12 34 18 24 C 19 20 20 16 20 12 Z")
+    handle = pour("M 17 25 C -6 22 -6 60 13 58")
+    P(g, Shape().stroke(handle, 7), "glassw", op=0.75, hem=GL, sh=False, bbox=(0, 0, 40, 50), crown=0.2, gloss=False)
+    I(g, handle, "#8FA6E8", w=7, op=0.55)
+    I(g, handle, "#E9F8FF", w=3.4)
+    glass(g, jug, 0.45, bbox=(4, 6, 74, 76))
+    # the water stays level however far the jug is tipped, and reaches the spout
+    P(g, jug, "water", sh=False, bbox=(4, 34, 74, 76), gloss=False, crown=0.8, op=0.92, clip="M 0 39 L 128 39 L 128 128 L 0 128 Z")
+    I(g, "M 0 39.5 L 128 39.5", "#B0F3FF", w=2.4, clip=jug)
+    I(g, jug, "#7A90D8", w=2.4, op=0.85)
+    I(g, pour("M 55 12 C 60 12 64 8 70 8"), "#5C74C8", w=3)
     tbody = "M 58 72 L 120 72 L 111 113 C 110 118 106 121 101 121 L 77 121 C 72 121 68 118 67 113 Z"
     P(g, "M 65 96 L 113 96 L 109 113 C 108 118 104 120 99 120 L 79 120 C 74 120 70 118 69 113 Z", "water", sh=False, bbox=(64, 92, 114, 121), gloss=False, crown=0.8)
     P(g, ell(89, 96, 24, 4.5), "water", sh=False, bbox=(65, 91, 113, 101), crown=0.95)
-    ribbon = "M 69 50 C 81 51 91 64 93 97 L 84 97 C 83 70 77 58 67 55 Z"
-    P(g, ribbon, "water", sh=True, bbox=(67, 50, 93, 97), gloss=False, crown=0.75)
-    I(g, "M 71 53 C 81 56 87 68 88 94", "#E6FCFF", w=2.2, op=0.85)
+    ribbon = "M 67 47 C 82 46 93 62 93 97 L 84 97 C 84 70 78 57 68 53 Z"
+    P(g, ribbon, "water", sh=True, bbox=(67, 46, 93, 97), gloss=False, crown=0.75)
+    I(g, "M 71 50 C 82 53 88 68 88.5 94", "#E6FCFF", w=2.2, op=0.85)
     I(g, Shape().stroke(arc(89, 96, 21, 0, 360, ry=4), 1.8), "#E0FBFF", op=0.9)
-    P(g, "M 83 96 Q 77 86 73 88 Q 79 93 83 96 Z", "water", sh=False, flat=True)
-    P(g, "M 94 96 Q 100 86 104 88 Q 98 93 94 96 Z", "water", sh=False, flat=True)
-    for x, y, r in ((74, 86, 2.3), (103, 86, 2.3), (96, 82, 1.9)):
-        P(g, drop_d(x, y, r), "water", sh=False, flat=True)
+    for x, y, r in ((74, 85, 3.6), (103, 86, 3.2), (101, 62, 3)):
+        P(g, circ(x, y, r), "water", sh=False, bbox=(x - r, y - r, x + r, y + r))
+        I(g, Shape().disc(x - r * .3, y - r * .3, r * .3), "#FFFFFF", op=0.95)
     glass(g, tbody, 0.22, bbox=(58, 72, 120, 121), hem=False)
     P(g, ell(89, 72, 31, 5), "glassw", op=0.35, hem=False, sh=False, bbox=(58, 67, 120, 77), gloss=False)
     I(g, open_rim(tbody), "#8FA6E8", w=1.9, op=0.55)
@@ -351,7 +373,6 @@ def _(g):
     for x, y, a in ((69.2, 17.6, -53.7), (74, 11.1, -53.7), (84, 7, 0), (92, 7, 0), (100, 7, 0)):
         bands = bands + Shape().fill(rr(x - 2, y - 3.1, 4, 6.2, 0.2)).tf(R(a, x, y))
     I(g, bands, "#E8402E", op=0.95)
-    I(g, "M 28 52 L 34 100", "#FFFFFF", w=3.4, op=0.9)
     # condensation: tiny teardrops with a highlight, not flat dots
     for x, y in ((40, 54), (88, 56), (92, 104), (38, 106)):
         I(g, Shape().fill(ell(x, y, 1.8, 2.6)), "#C8D4F8", op=0.9)
@@ -406,9 +427,10 @@ def _(g):
     # round gourd body, narrowing to a neck at the mouth
     gourd = "M 40 44 C 22 52 16 74 20 92 C 26 112 44 120 64 120 C 84 120 102 112 108 92 C 112 74 106 52 88 44 Z"
     P(g, gourd, "wood", sh=True, bbox=(16, 44, 112, 120), gloss=True, crown=0.8)
-    I(g, "M 22 82 Q 64 96 106 82", "#E8B878", w=3, op=0.7)
-    for x in (40, 58, 76, 94):
-        I(g, f"M {x} 88 q 4 -6 8 0", "#E8B878", w=1.8, op=0.65)
+    band = "M 10 76 Q 64 92 118 76 L 118 89 Q 64 105 10 89 Z"
+    I(g, band, "#8A4E2C", clip=gourd)
+    I(g, "M 10 79 Q 64 95 118 79", "#F2D2A0", w=2.2, clip=gourd)
+    I(g, "M 10 86 Q 64 102 118 86", "#F2D2A0", w=2.2, clip=gourd)
     # metal rim band around the mouth, yerba heaped above it
     P(g, ell(64, 44, 26, 7), "tin", sh=False, bbox=(38, 37, 90, 51), gloss=True, crown=0.9)
     P(g, "M 40 44 C 42 30 54 24 64 24 C 76 24 86 32 88 44 C 76 48 52 48 40 44 Z", "yerba", sh=True, bbox=(40, 24, 88, 48), gloss=False, crown=0.6)

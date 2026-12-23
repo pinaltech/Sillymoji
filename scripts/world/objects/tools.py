@@ -15,6 +15,7 @@ def hammer_shape(g, ramp="steel", handle="wood", hem=False):
 
 @sym("1f528", "hammer: a steel hammer head with a dark striking face on a wooden handle, tilted diagonally")
 def _(g):
+    g.place = T(-9, 3)
     g.xf = mm(R(38, 64, 64), S(0.92, 0.92, 64, 64))
     hammer_shape(g)
     g.xf = None
@@ -46,6 +47,7 @@ def pick_shape(g, span=1.0):
 
 @sym("26cf", "pick: a bold curved brushed-steel double-pointed pickaxe head with a proportional dark collar on a long wooden handle, tilted diagonally")
 def _(g):
+    g.place = (1.23, 0, 0, 1.23, 64 - 1.23 * 73, 64 - 1.23 * 62)
     g.xf = mm(R(35, 64, 64), S(0.94, 0.94, 64, 64))
     pick_shape(g)
     g.xf = None
@@ -88,37 +90,44 @@ def _(g):
 
 
 def sword(g, ramp_guard="gold"):
-    P(g, "M 64 2 L 74 20 V 84 H 54 V 20 Z", "steel", sh=True, bbox=(54, 2, 74, 84), gloss=True)
-    I(g, "M 64 8 V 84", "#92A0C4", w=2, op=0.7)
-    P(g, rr(34, 82, 60, 10, 5), ramp_guard, sh=True)
-    P(g, rr(58, 90, 12, 24, 4), "brown", sh=True)
-    P(g, circ(64, 118, 6.5), ramp_guard, sh=True)
+    P(g, "M 64 -8 L 76 14 V 82 H 52 V 14 Z", "steel", sh=True, bbox=(52, -6, 76, 82), gloss=True)
+    I(g, "M 64 4 V 82", "#92A0C4", w=2.8, op=0.7)
+    P(g, rr(30, 80, 68, 13, 6.5), ramp_guard, sh=True)
+    P(g, rr(56, 91, 16, 24, 4), "brown", sh=True)
+    P(g, circ(64, 118, 9), ramp_guard, sh=True)
 
 
 @sym("1f5e1", "dagger: a short steel blade with a centre ridge, a gold crossguard, a brown grip and a gold pommel, pointing up and to the right")
 def _(g):
-    g.xf = mm(R(40, 64, 64), S(0.9, 0.9, 64, 64))
-    sword(g)
+    g.xf = R(45, 64, 64)
+    P(g, "M 64 -2 L 78 24 L 77 74 H 51 L 50 24 Z", "steel", sh=True, bbox=(50, -2, 78, 74), gloss=True)
+    I(g, "M 64 14 V 74", "#92A0C4", w=3, op=0.7)
+    P(g, rr(27, 72, 74, 15, 7.5), "gold", sh=True)
+    P(g, rr(54.5, 85, 19, 28, 4), "brown", sh=True)
+    P(g, circ(64, 117, 11), "gold", sh=True)
     g.xf = None
+    g.place = (1.14, 0, 0, 1.14, 64 - 1.14 * 62, 64 - 1.14 * 66)
 
 
 @sym("2694", "crossed swords: two steel swords with gold crossguards and brown grips crossed in an X, tips pointing up")
 def _(g):
     for a in (-38, 38):
-        g.xf = mm(R(a, 64, 68), S(0.86, 0.86, 64, 68))
+        g.xf = mm(R(a, 64, 68), S(0.9, 0.9, 64, 68))
         sword(g)
         g.xf = None
+    g.place = (1.13, 0, 0, 1.13, 64 - 1.13 * 64, 64 - 1.13 * 63)
 
 
 @sym("1f4a3", "bomb: a round dark violet bomb with a steel cap, a curved sand-coloured fuse and a bright yellow-orange spark")
 def _(g):
-    glow(g, 100, 18, 22, "#FFB326", 0.5)
-    L(g, "M 82 30 C 96 20 94 10 104 14", 5, "sand", sh=False)
-    P(g, spark_d(104, 14, 11, 2), "yellow", sh=False, flat=True)
-    P(g, rr(66, 22, 26, 16, 5), "steel", sh=True)
+    glow(g, 105, 22, 18, "#FFB326", 0.5)
+    L(g, "M 93 39 C 104 33 95 22 106 21", 5, "sand", sh=False)
+    P(g, spark_d(107, 21, 11, 2), "yellow", sh=False, flat=True)
+    g.xf = R(45, 58, 76)
+    P(g, rr(45, 21, 26, 18, 5), "steel", sh=True)
+    g.xf = None
     P(g, circ(58, 76, 44), "slate", bbox=(14, 32, 102, 120), gloss=True, crown=0.7)
     HL(g, arc(58, 76, 34, 200, 250), 5, 0.7)
-
 
 @sym("1fa83", "boomerang: an orange curved V-shaped boomerang with pearl and red decorative stripes near both ends")
 def _(g):
@@ -137,9 +146,10 @@ def _(g):
     P(g, rr(72, 51, 11, 26, 4), "brown", sh=True)
     P(g, rr(20, 61.5, 92, 5, 2.5), "sand", sh=True)
     P(g, rpoly([(124, 64), (106, 54), (106, 74)], 2), STEEL_DARK, hem=True, sh=True)
-    for dx in (4, 14):
-        P(g, poly_d([(20 + dx, 64), (12 + dx, 53), (18 + dx, 53), (28 + dx, 64), (18 + dx, 75), (12 + dx, 75)]), "red", sh=False, flat=True)
+    for s in (-1, 1):
+        P(g, rpoly([(x, 64 + s * y) for x, y in ((21, 1), (14, 11), (33, 11), (47, 1))], 3), "red", sh=False, flat=True)
     g.xf = None
+    g.place = T(0, -10)
 
 
 @sym("1f6e1", "shield: a blue heater shield with a gold border, a pearl vertical band and a gold star on the boss")
@@ -224,6 +234,7 @@ def _(g):
 
 @sym("1f9af", "white cane: a long white mobility cane with red reflective bands, a crooked grip at the top and a rounded steel tip, tilted diagonally")
 def _(g):
+    g.place = T(-10, 0)
     g.xf = R(32, 64, 64)
     P(g, rr(60, 14, 8, 104, 4), "pearl", hem=True, sh=True, bbox=(60, 14, 68, 118))
     for y in (50, 66, 82):
@@ -295,10 +306,10 @@ def _(g):
 
 @sym("1fa9d", "hook: a steel hook with an eye ring at the top, a straight shank and a curved barbed end")
 def _(g):
+    L(g, "M 64 32 V 78 C 64 108 104 108 104 78 V 68", 12, "steel", sh=True, bbox=(52, 8, 112, 112))
     L(g, circle_d(64, 18, 9), 6, "steel", sh=True)
-    L(g, "M 64 28 V 78 C 64 108 104 108 104 78 V 70", 12, "steel", sh=True, bbox=(52, 8, 112, 112))
-    P(g, rpoly([(104, 58), (92, 74), (116, 74)], 3), "steel", sh=False)
-
+    P(g, "M 104 48 C 108 56 110 63 110 72 H 98 L 87 82 C 89 70 95 57 104 48 Z", "steel", sh=False, bbox=(52, 8, 112, 112))
+    g.place = T(-18, 0)
 
 @sym("1f9f0", "toolbox: a red metal toolbox with a dark carry handle, a steel latch and a pearl lid band, with a small hammer and spanner handles poking out")
 def _(g):
@@ -314,6 +325,7 @@ def _(g):
 
 @sym("1f9f2", "magnet: a red U-shaped horseshoe magnet with silver-white tips and short magnetic field lines, tilted")
 def _(g):
+    g.place = T(-6, -1.5)
     g.xf = R(-25, 64, 64)
     L(g, "M 34 92 V 56 C 34 10 94 10 94 56 V 92", 22, "red", bbox=(16, 12, 112, 112), sh=True)
     P(g, rr(22, 86, 24, 26, 3), "steel", sh=True)
@@ -357,6 +369,7 @@ def _(g):
 
 @sym("1f9ea", "test tube: a tilted glass test tube with a rounded bottom, green liquid, a few bubbles and a rim lip at the top")
 def _(g):
+    g.place = T(-7, 2)
     g.xf = R(28, 64, 64)
     P(g, "M 46 6 H 82 V 90 C 82 126 46 126 46 90 Z", "glass", sh=True, bbox=(46, 6, 82, 118), crown=0.8)
     P(g, "M 46 56 H 82 V 90 C 82 126 46 126 46 90 Z", "green", sh=False, flat=True, clip="M 46 6 H 82 V 90 C 82 126 46 126 46 90 Z")
@@ -368,6 +381,7 @@ def _(g):
 
 @sym("1f9eb", "petri dish: a shallow glass dish with a lid rim, pink agar inside with several round colonies in green and white and a highlight")
 def _(g):
+    g.place = T(0, -14)
     P(g, ell(64, 78, 56, 32), "glass", sh=True, bbox=(8, 46, 120, 110), crown=0.7)
     P(g, ell(64, 80, 46, 24), "rose", sh=False, flat=True)
     for x, y, r_ in ((48, 78, 8), (72, 70, 6), (80, 86, 7), (58, 92, 5), (92, 76, 4)):
@@ -409,8 +423,8 @@ def _(g):
     P(g, rr(30, 104, 68, 12, 5), "slate", sh=True)
     P(g, rr(58, 74, 12, 32, 3), "steel", sh=True)
     g.xf = R(-35, 64, 66)
-    P(g, "M 14 38 C 18 96 110 96 114 38 C 90 70 38 70 14 38 Z", "pearl", hem=True, sh=True, bbox=(14, 38, 114, 90), gloss=True)
-    P(g, ell(64, 50, 46, 13), "storm", sh=False)
+    P(g, "M 16 48 C 16 100 112 100 112 48 C 112 28 16 28 16 48 Z", "pearl", hem=True, sh=True, bbox=(16, 33, 112, 88), gloss=True)
+    P(g, ell(64, 48, 43, 11), "storm", sh=False)
     L(g, "M 64 52 V 14", 5, "steel", sh=True, flat=False)
     P(g, circ(64, 12, 7), "red", sh=False, flat=True)
     g.xf = None
@@ -477,17 +491,19 @@ def _(g):
     P(g, rr(42, 44, 44, 10, 5), "red", sh=True)
     P(g, rr(34, 6, 60, 15, 7.5), "red", sh=True, gloss=True)
     g.xf = None
+    g.place = T(-9, 0)
 
 
-@sym("1fa7a", "stethoscope: a plum rubber tube Y splitting into two steel ear tips at the top and a round steel chest piece at the bottom")
+@sym("1fa7a", "stethoscope: two angled ear tips on steel binaurals that join into one long curved plum tube ending in a round steel chest piece")
 def _(g):
-    L(g, "M 36 16 C 32 62 46 76 64 76 C 82 76 96 62 92 16", 7, "slate", sh=True, flat=True)
-    L(g, "M 64 76 V 94", 7, "slate", sh=False, flat=True)
-    for x in (36, 92):
-        P(g, circ(x, 14, 7), "steel", sh=True)
-    P(g, circ(64, 106, 16), "steel", sh=True, bbox=(48, 90, 80, 122), gloss=True)
-    P(g, circ(64, 106, 9), "storm", sh=False)
-
+    for d in ("M 25 17 C 10 30 14 54 42 66", "M 59 17 C 74 30 70 54 42 66"):
+        L(g, d, 7, "steel", sh=True)
+    L(g, "M 42 66 C 42 92 42 116 68 116 C 100 116 96 98 96 80", 10, "slate", sh=True, flat=True)
+    P(g, rr(36, 58, 12, 16, 5), "slate", sh=True, flat=True)
+    for x, a in ((27, -40), (57, 40)):
+        P(g, Shape().fill(ell(x, 15, 9, 6.5)).tf(R(-a, x, 15)), "slate", sh=True)
+    P(g, circ(96, 70, 22), "steel", sh=True, bbox=(74, 48, 118, 92), gloss=True)
+    P(g, circ(96, 70, 13), "storm", sh=False)
 
 @sym("1fa7b", "x-ray: a deep blue film plate with white rib bones curving around a white spine, a pale pelvis shape and a small corner label")
 def _(g):

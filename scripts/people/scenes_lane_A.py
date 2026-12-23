@@ -63,34 +63,53 @@ def heart_abs(doc, name, x, y, r, ramp="red"):
 def lotus(doc, skin, gender):
     d = {"man": dict(hair="dark", style="short", shirt="blue"), "woman": dict(hair="chestnut", style="bun", shirt="pink"),
          "person": dict(hair="dark", style="bob", shirt="green")}[gender]
-    a = Actor(doc, cx=64, cy=42 if gender == "woman" else 39.5, s=0.88, skin=skin, gender=gender, eyes="closed", hw=24.0, bottom=96.0, **d)
-    # Use the torso's exact shirt gradient and root the sleeves inside the shoulders (behind the torso outline)
-    # so the sleeves grow seamlessly out of the shoulders with zero white gaps or floating shoulder caps (§15.7)
+    a = Actor(doc, cx=64, cy=42 if gender == "woman" else 39.5, s=0.88, skin=skin, gender=gender, eyes="closed", hw=23.0, bottom=96.0, **d)
     sl = a.shirt_fill()
-    near = aradial(doc, "legn", "purple", 14, 90, 100, 114)
-    far = aradial(doc, "legf", {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}, 30, 90, 116, 114)
-    skg = lambda name, x, y: doc.radial(name, x, y, 9.5, skin_stops(skin), fx=x - 3, fy=y - 3)
-    # arms grow seamlessly from inside the shoulders down to the knees
-    for x0, x1 in ((52, 26), (76, 102)):
-        a.parts["back"].append(abar(x0, 65, x1, 90, 10.6, sl))
-        a.parts["back"].append(tube_abs(doc, x0, 65, x1, 90, 10.6, d["shirt"]))
-    # far leg (right knee -> left foot), then its foot, then the near leg crossing on top
-    a.add("front", abar(108, 96, 46, 109, 16.5, far))
-    a.add("front", tube_abs(doc, 108, 96, 46, 109, 16.5, {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}))
-    a.add("front", aell(41.5, 110.2, 7.4, 4.6, skg("footl", 41.5, 110.2)))
-    near_d = "M 20 91 L 82 106 L 78 114 L 16 99 Z"
-    a.add("front", ashadow(doc, near_d, 0.3, 1.8, 1.8))
-    a.add("front", abar(20, 96, 82, 109, 16.5, near))
-    a.add("front", tube_abs(doc, 20, 96, 82, 109, 16.5, "purple"))
-    a.add("front", aell(86.5, 110.4, 7.4, 4.6, skg("footr", 86.5, 110.4)))
-    # forearms + hands resting cleanly on the knees
-    a.add("front", hand_abs(doc, "l", skin, 24.5, 92.5, 5.2))
-    a.add("front", hand_abs(doc, "r", skin, 103.5, 92.5, 5.2))
+    skg = lambda name, x, y, r=10: doc.radial(name, x, y, r, skin_stops(skin), fx=x - 3, fy=y - 3)
+    pants = aradial(doc, "legs", "purple", 10, 84, 118, 118)
+    deep = ramp_of("purple")["deep"]
+    for sg in (-1, 1):
+        arm = f"M {64 + sg * 14} 68 C {64 + sg * 27} 72 {64 + sg * 31} 82 {64 + sg * 39} 93"
+        a.parts["back"].append(f'<path d="{arm}" fill="none" stroke="{sl}" stroke-width="10.4" stroke-linecap="round" />')
+    far = aradial(doc, "legf", {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}, 10, 84, 118, 118)
+
+    # hips and thighs are one shape behind the torso, so the shirt hem covers their roots
+    lap = ("M 48 84 L 80 84 C 87 93 99 96 110 98 C 119 100 119 111 110 113 C 97 114 83 110 64 110 C 45 110 31 114 18 113 "
+           "C 9 111 9 100 18 98 C 29 96 41 93 48 84 Z")
+    a.parts["back"].append(apath(lap, pants))
+    below_hem = doc.clip("clip-lap", '<rect x="0" y="96" width="128" height="32" />')
+    trousers = [f'<path d="{lap}" fill="#FFFFFF" clip-path="{below_hem}" />']
+
+    def limb(path, fill, key):
+        on = doc.mask(key, "".join(trousers))
+        a.add("front", f'<g mask="{on}"><path d="{path}" transform="translate(0.4 -1.0)" fill="none" stroke="#2D1236" stroke-opacity="0.5" stroke-width="18.6" stroke-linecap="round" filter="{doc.blur(1.4)}" /></g>')
+        a.add("front", f'<path d="{path}" fill="none" stroke="{fill}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />')
+        trousers.append(f'<path d="{path}" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" />')
+    # each shin folds back from its knee across to the other side
+    shins = ("M 108 108 C 92 116 66 108 46 98", "M 20 108 C 36 116 62 108 82 98")
+    for n, path in enumerate(shins):
+        limb(path, far if n == 0 else pants, f"on-legs{n}")
+    for n, (fx, sg) in enumerate(((44.0, -1), (84.0, 1))):
+        foot = (f"M {fx - sg * 7} 95 C {fx - sg * 2} 91.6 {fx + sg * 8} 92 {fx + sg * 11} 96.6 C {fx + sg * 12} 102 {fx + sg * 4} 105 {fx - sg * 2} 104.4 "
+                f"C {fx - sg * 7} 104 {fx - sg * 9} 98 {fx - sg * 7} 95 Z")
+        a.add("front", apath(foot, skg(f"foot{n}", fx, 98, 13)))
+    # hands lie over the knees, fingers hanging forward and the thumb turned in
+    for n, sg in enumerate((-1, 1)):
+        x = 64 + sg * 42
+        g = skg(f"knee{n}", x, 95, 12)
+        for k in (-1, 0, 1):
+            a.add("front", abar(x + k * 3.4, 96, x + k * 4.0 + sg * 1.0, 104 - abs(k) * 1.2, 3.8, g))
+        a.add("front", abar(x - sg * 3, 95, x - sg * 8.6, 99, 4.0, g))
+        a.add("front", aell(x, 95, 6.4, 5.4, g))
     return a
 
 
 def bath(doc, skin):
-    a = Actor(doc, cx=64, cy=47, s=1.0, skin=skin, gender="person", hair="chestnut", style="bun", shirt="white", bottom=92.0, hw=26.0)
+    k = SKIN[skin]
+    bare = dict(highlight=k["highlight"], core=k["core"], falloff=k["falloff"], deep=k["edge"])
+    a = Actor(doc, cx=64, cy=47, s=1.0, skin=skin, gender="person", hair="chestnut", style="bun", shirt=bare, collar="none", bottom=92.0,
+              hw=26.0)
+    a.add("neck", a.neck())
     tub_ramp = {"highlight": "#FAF9FF", "core": "#E4E9F8", "falloff": "#BAC5E6", "deep": "#92A0D0"}
     tub = aradial(doc, "tub", tub_ramp, 6, 80, 122, 116)
     d_tub = "M 11 86 L 117 86 C 117 106 108 114 94 114 L 34 114 C 20 114 11 106 11 86 Z"
@@ -362,28 +381,47 @@ def couple_heart(doc, T, g1, g2):
 
 
 def kiss(doc, T, g1, g2):
-    A, B = pair_actors(doc, [T[0], T[-1]], g1, g2, 45.0, 83.0, 50.0, 1.0, 11.0, eyes="closed", smile=True)
-    return [A, B, heart_abs(doc, "k", 64, 28, 8.6)]
+    """Two heads turned to each other and tilted in, puckered lips touching, a heart above."""
+    looks = {"man": (dict(hair="dark", style="short", shirt="blue"), dict(hair="chestnut", style="short", shirt="green")),
+             "woman": (dict(hair="chestnut", style="long", shirt="pink"), dict(hair="dark", style="long", shirt="purple")),
+             "person": (dict(hair="chestnut", style="bob", shirt="teal"), dict(hair="dark", style="bob", shirt="orange"))}
+    actors = []
+    for sg, g, sk, st in ((1, g1, T[0], looks[g1][0]), (-1, g2, T[-1], looks[g2][1])):
+        a = Actor(doc, cx=64 - sg * 22.6, cy=55, s=1.12, skin=sk, gender=g, eyes=False, smile=False, bottom=117.0, hw=23.5,
+                  tilt=sg * 9.0, **st)
+        a.hide_ears = True
+        for x in (1.0, 11.0):
+            arc = f"M {sg * (x - 2.6)} 0.4 Q {sg * x} 3.6 {sg * (x + 2.6)} 0.4"
+            a.add("face", f'<path d="{a.h(arc)}" fill="none" stroke="{PLUM}" stroke-width="{f(1.9 * a.s)}" stroke-linecap="round" />')
+        a.build()
+        a.add("hair", a.ell(-sg * 14.6, 3.4, 3.2, 4.4, a._ear_fill(), head=True))
+        a.add("hair", a.ell(sg * 16.6, 4.4, 2.6, 2.3, a.skin_fill(), head=True))
+        lips = aradial(doc, f"lips-{a.u}", {"highlight": "#FF8DA8", "core": "#FF4D6A", "falloff": "#D41F5C", "deep": "#8E1048"},
+                       54, 58, 74, 76)
+        for x, y, rx, ry in ((16.8, 9.8, 3.8, 2.2), (16.4, 13.8, 3.4, 2.1)):
+            a.add("front", a.ell(sg * x, y, rx, ry, lips, head=True))
+        actors.append(a)
+    return actors + [heart_abs(doc, "k", 64, 23, 11.0)]
 
 
 def hug(doc, T):
-    A, B = pair_actors(doc, [T[0], T[-1]], "person", "person", 45.0, 81.0, 46.0, 1.0, 11.0)
-    sk1, sk2 = T[0], T[-1]
-    ar2 = B.shirt_fill()
-    items = [A]
-    # the crossing arm's shadow goes under B, so it lands on A's shirt only
-    cl = doc.clip("clip-hugged", apath(A.p(A.torso_d()), "#FFFFFF"))
-    items.append(f'<g clip-path="{cl}"><path d="M 72 98 C 62 100 52 99 42 91" fill="none" stroke="#2D1236" stroke-opacity="0.32" stroke-width="10" '
-                 f'stroke-linecap="round" filter="{doc.blur(1.6)}" /></g>')
-    items.append(B)
-    # A's arm goes round B's back: only the fingertips come round the far shoulder
-    items.append(finger_row(doc, "h1", sk1, 105.2, 91.5, -0.97, -0.24, 5.5, 3.8))
-    # B's arm crosses A's chest as one curved sleeve in B's own torso gradient; its root sits inside B's silhouette
-    arm = "M 84 91 C 68 99 52 98 41 88.5"
-    items.append(finger_row(doc, "h2", sk2, 41, 88.5, -0.76, -0.65, 11.5))
-    items.append(f'<path d="{arm}" fill="none" stroke="{ar2}" stroke-width="11" stroke-linecap="round" />')
-    sh = tube_shade(B.shirt)
-    items.append(f'<path d="M 70 98.6 C 60 99.4 50 97 43 91.6" fill="none" stroke="{sh}" stroke-opacity="0.3" stroke-width="3.6" stroke-linecap="round" filter="{doc.blur(1.3)}" />')
+    """Two people leaning cheek to cheek, each with an arm round the other's back: the arm runs behind the partner and only
+    its cuff and hand come round the partner's far shoulder."""
+    A = Actor(doc, cx=46, cy=47, s=1.08, skin=T[0], gender="person", hair="dark", style="bob", shirt="teal", eyes="closed",
+              bottom=117.0, hw=27.0, tilt=10.0)
+    B = Actor(doc, cx=81, cy=50, s=1.08, skin=T[-1], gender="person", hair="red", style="bob", shirt="orange", eyes="closed",
+              bottom=117.0, hw=27.0, tilt=-10.0)
+    items = [A, B]
+    for n, (owner, d, hx, hy, dx, dy) in enumerate((
+            (A, "M 118 100 L 101 91", 98.0, 89.6, -0.92, -0.39),
+            (B, "M 9 100 L 26 91", 29.0, 89.4, 0.92, -0.39))):
+        other = B if owner is A else A
+        cl = doc.clip(f"clip-hug{n}", apath(other.p(other.torso_d()), "#FFFFFF"))
+        items.append(f'<g clip-path="{cl}"><path d="{d}" transform="translate(0 -1.2)" fill="none" stroke="#2D1236" stroke-opacity="0.4" '
+                     f'stroke-width="15" stroke-linecap="round" filter="{doc.blur(1.6)}" />'
+                     f'<path d="{d}" fill="none" stroke="{owner.shirt_fill()}" stroke-width="12.4" stroke-linecap="round" /></g>')
+        items.append(finger_row(doc, f"hug{n}", owner.skin, hx, hy, dx, dy, 11.0, 4.6))
+        items.append(aell(hx - dx * 0.6, hy - dy * 0.6, 4.6, 5.2, doc.radial(f"hugpalm{n}", hx - 1.5, hy - 2, 9, skin_stops(owner.skin), fx=hx - 3, fy=hy - 4)))
     return items
 
 
@@ -447,29 +485,13 @@ def register(REG, bust):
         doc.desc = ("Lineless Sillymoji speaking head emoji: a clean left-facing lavender-aubergine head-and-shoulders profile "
                     "silhouette with an open speaking mouth and three crisp periwinkle-to-cyan sound wave arcs radiating to the left.")
         profile = (
-            "M 82 14 "
-            "C 101 14 113 27 113 46 "
-            "C 113 58 107 67 101 74 "
-            "C 109 80 117 89 117 104 "
-            "L 117 108 Q 117 118 107 118 "
-            "Q 83 120 59 118 Q 49 118 49 108 "
-            "C 49 97 56 89 65 82 "
-            "L 65 76 "
-            "C 58 76 53 74 52 70 "
-            "C 51.5 68 53 66 56 65 "
-            "L 63 62.5 L 54 58.5 "
-            "C 51.5 57.5 51.5 55.5 53 54.5 "
-            "C 48 54 44.5 51.5 45.5 48.5 "
-            "C 47 45 52 41 54.5 36 "
-            "C 56 22 67 14 82 14 Z"
+            "M 82 14 C 101 14 114 28 114 47 C 114 60 108 70 102 76 C 101 86 117 89 117 104 L 117 108 Q 117 118 107 118 "
+            "L 57 118 Q 47 118 47 108 C 47 96 62 93 69 87 C 71.6 84.6 72 81 70 78 C 60 79 51.4 76 52 68.6 C 52.2 66.6 52.8 65.6 54 64.8 "
+            "L 65.4 61.4 Q 69 59.8 65.4 58.2 L 54 54.4 C 52.4 53.6 52.4 52 53.6 51 C 48 51 43.6 49 45.4 45.8 "
+            "C 48 41.6 53 38 54.6 33 C 57 21 68 14 82 14 Z"
         )
         g = aradial(doc, "speak-sil", SILHOUETTE, 44, 14, 118, 120, 0.92)
-        sc = doc.clip("clip-speak", f'<path d="{profile}" />')
-        bounce = doc.radial("speak-bounce", 84, 120, 42, [(0, "#B89EFF", 0.45), (55, "#8E73D8", 0.16), (100, "#43307A", 0)])
-        sil = (apath(profile, g) +
-               f'<g clip-path="{sc}">'
-               f'<ellipse cx="84" cy="118" rx="42" ry="18" fill="{bounce}" />'
-               f'</g>')
+        sil = apath(profile, g)
         return [sil, sound_waves(doc, 46, 62, (12, 23, 34), 31, direction=-1)]
     REG["1f5e3"] = speaking
 
@@ -493,19 +515,19 @@ def register(REG, bust):
     REG["1f463"] = feet
 
     def finger(doc, T):
-        g = doc.linear("fp", 24, 12, 104, 118, [(0, "#E6BAFF"), (35, "#9E5CFF"), (75, "#6A32D9"), (100, "#401C8C")])
-        cx, cy = 64.0, 66.0
-        out = [f'<ellipse cx="{cx}" cy="{cy - 2}" rx="3.2" ry="5.4" fill="{g}" />']
-        # concentric loop/whorl ridges: every ring is open (a break), the break migrates round the print
-        gaps = [(120, 28), (62, 30), (150, 28), (28, 30), (118, 30), (58, 30)]
-        for i, (gc, gw) in enumerate(gaps, start=1):
-            rx, ry = 3.2 + i * 6.1, 5.4 + i * 7.4
-            a0, a1 = math.radians(gc + gw / 2), math.radians(gc - gw / 2 + 360)
-            p0 = (cx + rx * math.cos(a0), cy + ry * math.sin(a0))
-            p1 = (cx + rx * math.cos(a1), cy + ry * math.sin(a1))
-            out.append(f'<path d="M {f(p0[0])} {f(p0[1])} A {f(rx)} {f(ry)} 0 1 1 {f(p1[0])} {f(p1[1])}" fill="none" stroke="{g}" '
-                       f'stroke-width="4.2" stroke-linecap="round" />')
-        return out
+        g = doc.linear("fp", 24, 12, 104, 118, [(0, "#C98CFF"), (35, "#9E5CFF"), (75, "#6A32D9"), (100, "#401C8C")])
+        # an off-centre loop inside arching ridges, over flatter ridges at the base; breaks and a fork keep them uneven
+        ridges = ("M 62 84 C 57 70 60 55 70 54 C 79 54 80 68 74 80",
+                  "M 52 91 C 42 72 47 43 69 42 C 88 42 92 63 86 84",
+                  "M 41 89 C 29 62 38 31 67 30 C 83 30 94 37 100 49",
+                  "M 104 59 C 107 72 103 86 98 93",
+                  "M 28 79 C 20 45 39 18 68 18",
+                  "M 78 19 C 98 23 110 39 111 57",
+                  "M 35 103 C 49 98 59 107 74 102 C 82 99 87 95 90 89",
+                  "M 48 114 C 60 118 79 115 95 105",
+                  "M 17 66 C 17 76 20 86 25 94",
+                  "M 71 66 L 69 72")
+        return [f'<path d="{d}" fill="none" stroke="{g}" stroke-width="5.2" stroke-linecap="round" />' for d in ridges]
     REG["1fac6"] = finger
 
     REG["1fac2"] = lambda doc, T: hug(doc, ["yellow", "yellow"])

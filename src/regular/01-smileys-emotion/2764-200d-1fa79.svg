@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2764-200d-1fa79 desc-2764-200d-1fa79">
   <title id="title-2764-200d-1fa79">Mending Heart (U+2764 U+200D U+1FA79)</title>
-  <desc id="desc-2764-200d-1fa79">Sillymoji mending heart: a plump lineless red heart held together by a sandy-tan adhesive bandage strip with a cream centre pad and tiny perforations, curving around the heart and tucked in at its edges, with a thin crack showing on either side.</desc>
+  <desc id="desc-2764-200d-1fa79">Sillymoji mending heart: a plump lineless red heart held together by a sandy-tan adhesive bandage strip with a cream centre pad and tiny perforations, wrapping around the heart, with a crack running from the cleft into the bandage and out toward the tip.</desc>
 
   <defs>
     <filter id="s2764-200d-1fa79-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -22,6 +22,7 @@
     <clipPath id="s2764-200d-1fa79-clip-heart"><path d="M 64 112.56 C 60.93 112.56 57.86 110.93 54.59 108.34 C 34.62 92.5 12.64 75.02 12.64 49.2 C 12.64 31.44 26.18 19.44 42.11 19.44 C 52.1 19.44 59.68 24.53 64 31.82 C 68.32 24.53 75.9 19.44 85.89 19.44 C 101.82 19.44 115.36 31.44 115.36 49.2 C 115.36 75.02 93.38 92.5 73.41 108.34 C 70.14 110.93 67.07 112.56 64 112.56 Z" /></clipPath>
     <clipPath id="s2764-200d-1fa79-clip-heart-mend"><path d="M 64 112.56 C 60.93 112.56 57.86 110.93 54.59 108.34 C 34.62 92.5 12.64 75.02 12.64 49.2 C 12.64 31.44 26.18 19.44 42.11 19.44 C 52.1 19.44 59.68 24.53 64 31.82 C 68.32 24.53 75.9 19.44 85.89 19.44 C 101.82 19.44 115.36 31.44 115.36 49.2 C 115.36 75.02 93.38 92.5 73.41 108.34 C 70.14 110.93 67.07 112.56 64 112.56 Z" /></clipPath>
     <clipPath id="s2764-200d-1fa79-clip-strip-mend"><path d="M 13.52 105.34 L 16.36 100.31 L 19.31 95.42 L 22.38 90.69 L 25.57 86.11 L 28.88 81.69 L 32.31 77.41 L 35.86 73.29 L 39.52 69.32 L 43.31 65.5 L 47.21 61.84 L 51.24 58.33 L 55.38 54.97 L 59.64 51.76 L 64.02 48.71 L 68.52 45.8 L 73.14 43.05 L 77.88 40.46 L 82.74 38.01 L 87.72 35.72 L 92.81 33.58 L 98.03 31.59 L 103.36 29.75 L 108.82 28.07 L 114.39 26.54 L 131.63 48.6 L 126.05 50.13 L 120.6 51.82 L 115.27 53.65 L 110.05 55.64 L 104.96 57.78 L 99.98 60.07 L 95.12 62.52 L 90.38 65.12 L 85.76 67.87 L 81.26 70.77 L 76.88 73.82 L 72.62 77.03 L 68.48 80.39 L 64.45 83.9 L 60.55 87.57 L 56.76 91.39 L 53.09 95.36 L 49.55 99.48 L 46.12 103.75 L 42.81 108.18 L 39.62 112.76 L 36.55 117.49 L 33.59 122.37 L 30.76 127.41 Z" /></clipPath>
+    <linearGradient id="s2764-200d-1fa79-turn" gradientUnits="userSpaceOnUse" x1="19.87" y1="100.48" x2="108.13" y2="31.52"><stop offset="0%" stop-color="#A65E44" stop-opacity="0.75" /><stop offset="20%" stop-color="#A65E44" stop-opacity="0" /><stop offset="80%" stop-color="#A65E44" stop-opacity="0" /><stop offset="100%" stop-color="#A65E44" stop-opacity="0.75" /></linearGradient>
     <radialGradient id="s2764-200d-1fa79-strip-base" gradientUnits="userSpaceOnUse" cx="66.03" cy="60.12" r="77.01" fx="52.95" fy="39.52">
       <stop offset="0%" stop-color="#FFD9A6" />
       <stop offset="30%" stop-color="#FFD9A6" />
@@ -50,7 +51,7 @@
   </g>
 
   <g id="layer-crack">
-    <g clip-path="url(#s2764-200d-1fa79-clip-heart-mend)"><path d="M 64 34 L 70 45 L 60 56" fill="none" stroke="#FFD4B8" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.4 1.2)" /><path d="M 64 34 L 70 45 L 60 56" fill="none" stroke="#3B1A2E" stroke-opacity="0.7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g clip-path="url(#s2764-200d-1fa79-clip-heart-mend)"><path d="M 64 31 L 71 41 L 61 50 L 68 62 L 60 76 L 69 89 L 61 97 L 65 106" fill="none" stroke="#FFD4B8" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.4 1.2)" /><path d="M 64 31 L 71 41 L 61 50 L 68 62 L 60 76 L 69 89 L 61 97 L 65 106" fill="none" stroke="#3B1A2E" stroke-opacity="0.7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
   </g>
 
   <g id="layer-bandage">
@@ -60,9 +61,9 @@
     <g clip-path="url(#s2764-200d-1fa79-clip-strip)">
       <ellipse cx="72.57" cy="130.34" rx="54.51" ry="20.6" fill="url(#s2764-200d-1fa79-strip-bounce)" />
     </g>
-    <g clip-path="url(#s2764-200d-1fa79-clip-strip-mend)"><path d="M 64 112.56 C 60.93 112.56 57.86 110.93 54.59 108.34 C 34.62 92.5 12.64 75.02 12.64 49.2 C 12.64 31.44 26.18 19.44 42.11 19.44 C 52.1 19.44 59.68 24.53 64 31.82 C 68.32 24.53 75.9 19.44 85.89 19.44 C 101.82 19.44 115.36 31.44 115.36 49.2 C 115.36 75.02 93.38 92.5 73.41 108.34 C 70.14 110.93 67.07 112.56 64 112.56 Z" fill="none" stroke="#7A1038" stroke-opacity="0.55" stroke-width="10" stroke-linejoin="round" filter="url(#s2764-200d-1fa79-blur-shadow)" /></g>
     <path d="M 44.03 64.81 L 46.78 62.23 L 49.59 59.74 L 52.46 57.31 L 55.38 54.97 L 58.37 52.7 L 61.41 50.5 L 64.51 48.38 L 67.67 46.34 L 84.91 68.4 L 81.75 70.45 L 78.65 72.57 L 75.6 74.76 L 72.62 77.03 L 69.69 79.38 L 66.83 81.8 L 64.02 84.3 L 61.27 86.87 Z" fill="url(#s2764-200d-1fa79-pad)" />
     <circle cx="31.39" cy="92.49" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="37.8" cy="100.68" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="36.43" cy="85.93" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="42.83" cy="94.13" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="41.73" cy="79.72" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="48.13" cy="87.92" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="82.7" cy="47.71" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="89.1" cy="55.9" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="90.01" cy="44.07" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="96.41" cy="52.26" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="97.59" cy="40.77" r="1.5" fill="#C98B63" fill-opacity="0.7" /><circle cx="103.99" cy="48.97" r="1.5" fill="#C98B63" fill-opacity="0.7" />
+    <path d="M 13.52 105.34 L 16.36 100.31 L 19.31 95.42 L 22.38 90.69 L 25.57 86.11 L 28.88 81.69 L 32.31 77.41 L 35.86 73.29 L 39.52 69.32 L 43.31 65.5 L 47.21 61.84 L 51.24 58.33 L 55.38 54.97 L 59.64 51.76 L 64.02 48.71 L 68.52 45.8 L 73.14 43.05 L 77.88 40.46 L 82.74 38.01 L 87.72 35.72 L 92.81 33.58 L 98.03 31.59 L 103.36 29.75 L 108.82 28.07 L 114.39 26.54 L 131.63 48.6 L 126.05 50.13 L 120.6 51.82 L 115.27 53.65 L 110.05 55.64 L 104.96 57.78 L 99.98 60.07 L 95.12 62.52 L 90.38 65.12 L 85.76 67.87 L 81.26 70.77 L 76.88 73.82 L 72.62 77.03 L 68.48 80.39 L 64.45 83.9 L 60.55 87.57 L 56.76 91.39 L 53.09 95.36 L 49.55 99.48 L 46.12 103.75 L 42.81 108.18 L 39.62 112.76 L 36.55 117.49 L 33.59 122.37 L 30.76 127.41 Z" fill="url(#s2764-200d-1fa79-turn)" />
     </g>
   </g>
 </svg>

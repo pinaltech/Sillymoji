@@ -13,7 +13,6 @@
     <radialGradient id="s1f359-p3-base" gradientUnits="userSpaceOnUse" cx="61.8" cy="84.96" r="32.56" fx="55.2" fy="75.28"><stop offset="0%" stop-color="#3A3560" /><stop offset="26%" stop-color="#3A3560" /><stop offset="58%" stop-color="#2F2952" /><stop offset="86%" stop-color="#262046" /><stop offset="100%" stop-color="#181233" /></radialGradient>
     <radialGradient id="s1f359-p3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.32" r="20.24"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f359-p3-cl"><path d="M 42.95 44.48 C 54.74 22.93 73.26 22.93 85.05 44.48 L 102.56 76.48 C 113.45 96.37 104.18 112 81.51 112 L 46.49 112 C 23.82 112 14.55 96.37 25.44 76.48 Z" /></clipPath>
-    <clipPath id="s1f359-ic5"><path d="M 42.95 44.48 C 54.74 22.93 73.26 22.93 85.05 44.48 L 102.56 76.48 C 113.45 96.37 104.18 112 81.51 112 L 46.49 112 C 23.82 112 14.55 96.37 25.44 76.48 Z" /></clipPath>
   </defs>
 
   <g id="layer-p0">
@@ -27,8 +26,5 @@
   </g>
   <g id="layer-p3">
     <g clip-path="url(#s1f359-p3-cl)"><g clip-path="url(#s1f359-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f359-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f359-p3-bounce)" /></g></g>
-  </g>
-  <g id="layer-i5">
-    <g clip-path="url(#s1f359-ic5)"><path d="M 46 76 L 46 106" fill="none" stroke="#8A86B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" /></g>
   </g>
 </svg>

@@ -83,7 +83,7 @@ def _(g):
     I(g, "M 64 28 L 40 6 M 64 28 L 88 6", "#5C678F", w=3.2)
     P(g, rr(8, 26, 112, 80, 14), "wood", gloss=True)
     P(g, rr(16, 34, 76, 64, 10), "glass", sh=False, crown=0.6)
-    soft(g, circ(70, 86, 18), "#FF8C6B", 0.35, 4, clip=rr(16, 34, 76, 64, 10))
+    soft(g, ell(54, 100, 36, 8), "#8A6BFF", 0.45, 4, clip=rr(16, 34, 76, 64, 10))
     P(g, circ(106, 48, 7), "steel", sh=False)
     P(g, circ(106, 68, 7), "steel", sh=False)
     for y in (82, 88, 94):
@@ -279,8 +279,8 @@ def _(g):
     P(g, rr(26, 10, 78, 108, 7), "plum", gloss=True)
     P(g, rr(26, 10, 14, 108, 7), "slate", sh=False)
     P(g, rr(98, 14, 8, 100, 3), "pearl", sh=False, hem=True)
-    P(g, rr(52, 28, 40, 24, 4), "pearl", hem=True, sh=False)
-    lines(g, 58, 86, (36, 44))
+    P(g, rr(47, 28, 32, 24, 4), "pearl", hem=True, sh=False)
+    lines(g, 52, 74, (36, 44))
     P(g, rr(84, 10, 7, 108, 2), "red", sh=False, flat=True)
 
 
@@ -360,6 +360,7 @@ def _(g):
 
 @sym("1f4d1", "bookmark tabs: three stacked pearl pages with coloured red, blue and yellow index tabs sticking out of the right edge")
 def _(g):
+    g.place = T(-10, -2)
     for i, (dx, c) in enumerate(((0, "red"), (0, "blue"), (0, "yellow"))):
         P(g, rr(34 + i * 2, 12 + i * 8, 56, 92, 4), "pearl", hem=True, sh=True)
         P(g, rr(88 + i * 2, 24 + i * 22, 22, 14, 4), c, sh=False, flat=True)
@@ -404,17 +405,20 @@ def _(g):
 
 @sym("1fa8e", "treasure chest: an open wooden chest with steel bands and a gold lock, a heap of shiny gold coins spilling over the rim and the lid tilted back")
 def _(g):
-    P(g, "M 14 60 V 50 C 14 14 114 14 114 50 V 60 Z", "wood", bbox=(14, 22, 114, 66), gloss=True)
-    P(g, "M 23 60 V 53 C 23 28 105 28 105 53 V 60 Z", "brown", sh=False, flat=True)
-    P(g, "M 14 56 H 114 V 106 Q 114 112 108 112 H 20 Q 14 112 14 106 Z", "wood", bbox=(14, 56, 114, 112), sh=False)
-    for x in (30, 89):
-        P(g, rr(x, 56, 9, 56, 2), "steel", sh=False)
-    for x, y in ((46, 45), (64, 40), (82, 45), (33, 53), (95, 53), (55, 53), (74, 53), (42, 61), (86, 61), (64, 62)):
-        P(g, circ(x, y, 9), "gold", sh=True)
-        I(g, Shape().ring(x, y, 5.6, 1.5), "#A64E29", op=0.4)
-    P(g, rr(54, 72, 20, 22, 4), "gold", sh=True)
-    I(g, Shape().disc(64, 82, 3), "#A64E29")
-
+    P(g, "M 18 62 V 40 C 18 8 110 8 110 40 V 62 Z", "wood", sh=True, bbox=(18, 16, 110, 62), gloss=True)
+    P(g, "M 26 62 V 42 C 26 20 102 20 102 42 V 62 Z", "brown", sh=False, flat=True)
+    P(g, rr(13, 56, 102, 24, 4), "plum", sh=False, flat=True)
+    for x, y, r_ in ((38, 58, 9), (56, 48, 10), (77, 50, 8.5), (93, 60, 9), (28, 70, 9), (47, 62, 11), (68, 59, 10.5), (84, 68, 10), (103, 72, 8),
+                     (37, 74, 10), (58, 73, 9.5), (73, 75, 11), (94, 78, 9)):
+        P(g, circ(x, y, r_), "gold", sh=True)
+        I(g, Shape().ring(x, y, r_ * 0.62, 1.6), "#A64E29", op=0.45)
+    P(g, poly_d([(61, 39), (67, 45), (61, 53), (55, 45)]), "red", sh=True)
+    P(g, "M 12 76 H 116 V 108 Q 116 116 108 116 H 20 Q 12 116 12 108 Z", "wood", sh=True, bbox=(12, 76, 116, 116), gloss=True)
+    for x in (27, 92):
+        P(g, rr(x, 76, 10, 40, 2), "steel", sh=False)
+    P(g, rr(9, 73, 110, 9, 4), "brown", sh=True)
+    P(g, rr(53, 76, 22, 24, 5), "gold", sh=True)
+    I(g, Shape().disc(64, 86, 3.6).line(64, 87, 64, 94, 3.4), "#7A3A1E")
 
 def note(g, ramp, sym_, op=0.0):
     P(g, rr(6, 32, 116, 64, 8), ramp, bbox=(6, 32, 122, 96), gloss=True)
@@ -436,6 +440,7 @@ WING = dict(highlight="#FFFFFF", core="#EDF1FD", falloff="#C3CEF0", deep="#8E9CD
 
 @sym("1f4b8", "money with wings: a green dollar banknote with the dollar sign centred in its medallion, flying level on two big pearl feathered wings that rise from its ends")
 def _(g):
+    g.place = T(0, 10)
     for s in (-1, 1):
         x = lambda v: 64 + s * v
         # four feathers fan up and out from the end of the note; the shorter ones lie on top at the root

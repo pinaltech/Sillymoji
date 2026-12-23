@@ -36,31 +36,36 @@ def _(g):
     P(g, star_d(64, 16, 13, 0.5, 5, 2), "yellow", sh=False, flat=True)
 
 
-def burst(g, cx, cy, r0, r1, n, colors, w=4.4, rot=0):
+def burst(g, cx, cy, r0, r1, n, colors, w=4.4, rot=0, dot=3.2, gap=6):
     for i in range(n):
         a = math.radians(rot + i * 360 / n)
         c = colors[i % len(colors)]
         x0, y0 = cx + r0 * math.cos(a), cy + r0 * math.sin(a)
         x1, y1 = cx + r1 * math.cos(a), cy + r1 * math.sin(a)
         L(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", w, c, sh=False, flat=True)
-        P(g, circ(cx + (r1 + 6) * math.cos(a), cy + (r1 + 6) * math.sin(a), 3.2), c, sh=False, flat=True)
+        P(g, circ(cx + (r1 + gap) * math.cos(a), cy + (r1 + gap) * math.sin(a), dot), c, sh=False, flat=True)
 
 
 @sym("1f386", "fireworks: two bursts of coloured rays tipped with dots, a large red-orange-yellow one and a smaller pink-and-teal one, with small sparkles")
 def _(g):
-    burst(g, 48, 52, 12, 30, 14, ("red", "orange", "yellow"), 4.4)
-    burst(g, 98, 88, 7, 16, 10, ("pink", "teal"), 3.6, 10)
-    for x, y, r_ in ((100, 24, 7), (22, 106, 6)):
+    # ray angles leave a gap on the diagonal between the two bursts so no tips touch
+    burst(g, 48, 49, 13, 29, 9, ("red", "orange", "yellow"), 6.6, 24, 4.7, 8.6)
+    burst(g, 97, 96, 7, 14, 8, ("pink", "teal"), 5.6, 21.5, 3.7, 7.1)
+    for x, y, r_ in ((104, 24, 7), (24, 105, 6)):
         P(g, spark_d(x, y, r_ * 1.4, 1), "yellow", sh=False, flat=True)
 
 
 @sym("1f387", "sparkler: a steel wire stick held at the lower left with a shower of bright yellow, orange and red sparks bursting from its tip at the upper right")
 def _(g):
-    L(g, "M 20 112 L 76 56", 5, "steel", sh=True)
-    glow(g, 80, 48, 32, "#FFE03D", 0.5)
-    burst(g, 82, 46, 6, 28, 12, ("yellow", "orange", "red"), 3.8)
-    for x, y in ((40, 24), (108, 90)):
-        P(g, spark_d(x, y, 9, 1), "yellow", sh=False, flat=True)
+    wire = dict(highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8", deep="#4A5480", bounce="#B8C8F5")
+    L(g, "M 16 113 L 80 48", 8, wire, sh=True)
+    I(g, "M 15.5 110.8 L 62 63.6", "#E6EBFA", w=2.4)
+    glow(g, 80, 48, 34, "#FFE03D", 0.55)
+    burst(g, 80, 48, 9, 27, 9, ("orange", "yellow", "red"), 6.4, 33, 4.4, 8.2)
+    P(g, star_d(80, 48, 17, 0.66, 9, 2.5, 13), "yellow", sh=False, flat=True)
+    I(g, spark_d(80, 48, 11, 1.5), "#FFFCE0")
+    for x, y in ((28, 36), (108, 100)):
+        P(g, spark_d(x, y, 10, 1), "yellow", sh=False, flat=True)
 
 
 @sym("1f9e8", "firecracker: three red paper firecracker tubes bound together with a pearl band and gold end caps, with a twisted fuse and a bright yellow spark on top")
@@ -219,17 +224,26 @@ def _(g):
                 I(g, Shape().stroke(arc(x + k * 10, y + 4 + row * 7, 5.4, 270, 450), 2), "#FFFFFF", op=0.6)
 
 
-@sym("1f390", "wind chime: a glass dome bell with a clapper and a long pearl paper strip, hanging from a red cord with a small ring on top")
+@sym("1f390", "wind chime: a round glass furin bell painted with a red goldfish and blue waves, its open lip showing the clapper, with a long pink paper strip on a string below and a red hanging loop on top")
 def _(g):
-    L(g, circle_d(64, 12, 5), 3.4, "red", sh=False, flat=True)
-    I(g, "M 64 18 V 47", "#E53650", w=2.4)   # cord runs into the dome top (apex y~44): no floating bell
-    P(g, "M 22 74 C 22 34 106 34 106 74 Z", "glass", bbox=(22, 36, 106, 74), gloss=True, crown=0.8)
-    P(g, rr(18, 72, 92, 7, 3.5), "glass", sh=True)
-    I(g, "M 64 76 V 90", "#92A0C4", w=2)
-    P(g, circ(64, 92, 5), "red", sh=True, flat=True)
-    P(g, rr(52, 96, 24, 26, 3), "pearl", hem=True, sh=True)
-    I(g, "M 58 104 H 70 M 58 112 H 70", "#E53650", w=2)
-    HL(g, "M 34 62 C 36 50 44 44 54 42", 4, 0.8)
+    L(g, circle_d(64, 11, 4.8), 3.6, "red", sh=False, flat=True)
+    bell = "M 29 62 C 27 34 42 20 64 20 C 86 20 101 34 99 62 C 86 68 42 68 29 62 Z"
+    I(g, "M 64 16 V 24", "#E53650", w=3.6)
+    I(g, "M 64 62 V 82", "#6E7AA8", w=3.2)
+    P(g, ell(64, 62, 35, 7), "blue", sh=False, flat=True)
+    I(g, ell(64, 62.5, 29, 4.4), "#1D3FA8")
+    I(g, "M 64 62 V 74", "#C5CCE6", w=3.2)
+    P(g, circ(64, 73, 6.5), "gold", sh=True)
+    P(g, bell, "glass", bbox=(28, 20, 100, 66), gloss=True, crown=0.8)
+    I(g, "M 24 55 Q 34 47 44 55 Q 54 63 64 55 Q 74 47 84 55 Q 94 63 104 55", "#FFFFFF", w=4.2, clip=bell)
+    I(g, "M 24 63 Q 34 55 44 63 Q 54 71 64 63 Q 74 55 84 63 Q 94 71 104 63", "#2B78F0", w=4.2, clip=bell)
+    P(g, poly_d([(68, 40), (82, 31), (79, 40), (82, 49)]), "red", sh=False, flat=True)
+    P(g, ell(60, 40, 13, 8.5), "red", sh=False, flat=True)
+    I(g, circ(53.5, 38, 2), "#FFFFFF")
+    I(g, "M 64 79 V 84", "#6E7AA8", w=3.2)
+    P(g, rr(54, 80, 20, 42, 3), "rose", sh=True)
+    I(g, "M 64 89 V 96 M 64 103 V 113", "#FFFFFF", w=4.4)
+    HL(g, "M 37 45 C 38 35 45 28 55 26", 4, 0.85)
 
 
 @sym("1f9e7", "red envelope: a red lucky-money envelope with a gold flap seam, a round gold emblem and thin gold border lines")
@@ -265,16 +279,35 @@ def _(g):
 
 @sym("1f397", "reminder ribbon: a red awareness ribbon folded into a loop at the top with two tails crossing and spreading at the bottom")
 def _(g):
-    L(g, "M 64 70 C 30 40 40 6 64 6 C 88 6 98 40 64 70 L 40 118", 14, "red", bbox=(30, 4, 100, 118), sh=True)
-    L(g, "M 64 70 L 88 118", 14, "red", sh=True)
+    bb = (30, 4, 100, 118)
+    # one stroke from tail to tail; the upper-left-to-right strand is repainted so it passes over at the crossing
+    ribbon = "M 88 118 L 64 72 C 50 50 38 38 40 25 C 42 12 52 6 64 6 C 76 6 86 12 88 25 C 90 38 78 50 64 72 L 40 118"
+    over = "M 82 45 C 77 52 70 62 64 72 L 50 99"
+    L(g, ribbon, 14, "red", bbox=bb, sh=False)
+    under = (taper_d((88, 118), (80, 102.67), (72, 87.33), (64, 72), 13.6, 13.6) + " " +
+             taper_d((64, 72), (50, 50), (38, 38), (40, 25), 13.6, 13.6))
+    soft(g, Shape().stroke("M 76 53 L 56 87", 18), "#6E0A2C", 0.45, 2.2, clip=under)
+    L(g, over, 14, "red", bbox=bb, sh=False)
+
+
+def ticket_d(x, y, w, h, r, notch):
+    """Rounded ticket outline with a semicircular bite out of each short side."""
+    cy = y + h / 2
+    return (f"M {f(x + r)} {f(y)} H {f(x + w - r)} {arc(x + w - r, y + r, r, 270, 360, move=False)} V {f(cy - notch)} "
+            f"{arc(x + w, cy, notch, 270, 90, move=False)} V {f(y + h - r)} {arc(x + w - r, y + h - r, r, 0, 90, move=False)} "
+            f"H {f(x + r)} {arc(x + r, y + h - r, r, 90, 180, move=False)} V {f(cy + notch)} "
+            f"{arc(x, cy, notch, 90, -90, move=False)} V {f(y + r)} {arc(x + r, y + r, r, 180, 270, move=False)} Z")
 
 
 @sym("1f39f", "admission tickets: two overlapping tickets, an orange one tilted behind a pink one, each with a dashed tear line, a pearl star and side notches")
 def _(g):
     def ticket(ramp, rot, cx, cy):
         g.xf = R(rot, cx, cy)
-        P(g, rr(cx - 50, cy - 26, 100, 52, 8), ramp, bbox=(cx - 50, cy - 26, cx + 50, cy + 26), gloss=True)
-        I(g, f"M {cx + 18} {cy - 22} V {cy + 22}", "#FFFFFF", w=2, op=0.8)
+        P(g, ticket_d(cx - 50, cy - 26, 100, 52, 8, 8.5), ramp, bbox=(cx - 50, cy - 26, cx + 50, cy + 26), gloss=True)
+        dashes = Shape()
+        for k in range(4):
+            dashes.fill(rr(cx + 16, cy - 21 + k * 12, 4, 6.5, 1.6))
+        I(g, dashes, "#FFFFFF")
         P(g, star_d(cx - 16, cy, 14, 0.46, 5, 2), "pearl", sh=False)
         g.xf = None
     ticket("orange", -14, 62, 46)
@@ -283,12 +316,14 @@ def _(g):
 
 @sym("1f3ab", "ticket: a purple admission ticket with a dashed perforation line, a pearl star on the left stub and ruled text lines on the right")
 def _(g):
-    P(g, rr(10, 28, 108, 72, 10), "purple", bbox=(10, 28, 118, 100), gloss=True)
-    I(g, "M 82 32 V 96", "#FFFFFF", w=2.4, op=0.85)
-    I(g, "M 82 36 V 92", "#401C8C", w=2.4, op=0.0)
+    P(g, ticket_d(8, 28, 112, 72, 10, 11), "purple", bbox=(8, 28, 120, 100), gloss=True)
+    dashes = Shape()
+    for k in range(6):
+        dashes.fill(rr(78, 32.5 + k * 11.2, 5, 7, 2))
+    I(g, dashes, "#FFFFFF", op=0.95)
     P(g, star_d(44, 64, 22, 0.46, 5, 3), "yellow", sh=False, flat=True)
     for y in (50, 64, 78):
-        I(g, f"M 90 {y} H 108", "#FFFFFF", w=3, op=0.8)
+        I(g, f"M 91 {y} H 105", "#FFFFFF", w=4, op=0.85)
 
 
 # ----------------------------------------------------------------- arts & crafts
@@ -343,17 +378,17 @@ def _(g):
     g.xf = None
 
 
-@sym("1faa1", "sewing needle: a long steel needle pointing down to the left with a flat eye near the top threaded with a looping red thread, tilted diagonally")
+@sym("1faa1", "sewing needle: a thick steel needle pointing down to the left with a long open eye near the top, threaded with a single loop of red thread, tilted diagonally")
 def _(g):
-    # Back end of red thread looping into the transformed needle eye at (89.7, 33.4)
-    L(g, "M 89.7 33.4 C 76 24 68 30 62 40", 3.4, "red", sh=False, flat=True)
-    g.xf = R(40, 64, 64)
-    L(g, "M 64 16 V 116", 5.2, "steel", hem=True, sh=True)
-    P(g, ell(64, 24, 6.2, 13), "steel", hem=True, sh=False)
-    P(g, ell(64, 24, 2.6, 7.5), "plum", sh=False, flat=True)
+    wire = dict(highlight="#FFFFFF", core="#B8C3E6", falloff="#7F8DB8", deep="#4A5480", bounce="#B8C8F5", metal=True)
+    L(g, "M 100.5 27.5 C 88 8 56 8 46 26 C 40 37 42 46 36 54", 6, "red", sh=False, flat=True)
+    g.xf = R(45, 64, 64)
+    body = "M 53.5 3 C 53.5 -11 74.5 -11 74.5 3 V 30 C 74.5 40 69.5 46 69 56 V 100 C 69 114 66 128 64 139 C 62 128 59 114 59 100 V 56 C 58.5 46 53.5 40 53.5 30 Z"
+    eye = rr(59.6, -1, 8.8, 28, 4.4)
+    P(g, Shape().fill(body + " " + eye, eo=True), wire, sh=True, bbox=(53.5, -8, 74.5, 139))
+    I(g, "M 62 48 V 112", "#FFFFFF", w=2.2, op=0.75)
     g.xf = None
-    # Front red thread passing directly through the eye at (89.7, 33.4) and looping down-right
-    L(g, "M 89.7 33.4 C 116 20 120 56 88 60 C 62 64 68 92 98 104", 3.4, "red", sh=False, flat=True)
+    L(g, "M 100.5 27.5 C 122 46 110 64 90 72 C 68 81 80 104 112 106", 6, "red", sh=True)
 
 
 @sym("1f9f6", "yarn: a pink ball of wool wound in three overlapping bundles of parallel strands, with a loose strand trailing out at the lower right")

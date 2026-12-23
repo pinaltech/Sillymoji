@@ -8,8 +8,7 @@ RAMP_WING = dict(highlight="#EDF7FF", core="#C4E0FF", falloff="#84B2F2", deep="#
 RAMP_FAR_GREEN = dict(highlight="#78CF8E", core="#209B6A", falloff="#0E735E", deep="#084745", bounce="#4CB88C")
 RAMP_ANT_FAR = dict(highlight="#B07A62", core="#854E3A", falloff="#5E3126", deep="#3B1D19", bounce="#9E6550")
 RAMP_ROACH_WING = dict(highlight="#D68758", core="#9E4E2D", falloff="#6E2E1D", deep="#421814", bounce="#B8663E")
-RAMP_CLITELLUM = dict(highlight="#FFE0EC", core="#FFA8CB", falloff="#E66FA2", deep="#B03A70", bounce="#FFC4DC")
-RAMP_WEB = dict(highlight="#D4DEFA", core="#A4B2E0", falloff="#7F8EC2", deep="#586799", bounce="#C0CCF0")
+RAMP_WEB_DEEP = dict(highlight="#A4B2E8", core="#7D8BC8", falloff="#6470AE", deep="#465288", bounce="#98A6DC")
 
 
 def _taper_tube(pts, w0, w1):
@@ -127,18 +126,17 @@ def _(g):
 def _(g):
     # Far-side 3 jointed legs originating from thorax (x=58..70, y=79), readable warm-brown on #1E1F22
     for d in ("M 59 80 L 46 90 L 38 104", "M 64 81 L 60 95 L 56 107", "M 70 80 L 82 91 L 89 105"):
-        L(g, d, 4.0, RAMP_ANT_FAR, sh=False, flat=True)
+        L(g, d, 4.6, RAMP_ANT_FAR, sh=False, flat=True)
     # Three glossy copper-brown ant segments: abdomen, thorax, head
     P(g, ell(97, 75, 22, 19), "brown", bbox=(75, 56, 119, 94), gloss=True)
+    for d in ("M 60 80 L 48 94 L 44 109", "M 65 82 L 66 96 L 67 110", "M 69 80 L 86 94 L 96 108"):
+        L(g, d, 4.8, "brown", sh=False, flat=True)
     P(g, ell(64, 76, 13, 11), "brown", bbox=(51, 65, 77, 87), gloss=True)
     P(g, ell(39, 71, 16, 14), "brown", bbox=(23, 57, 55, 85), gloss=True)
     eye_s(g, 31, 67, 3.6)
     # Elbowed antennae with natural insect bend
     L(g, "M 30 61 L 21 48 L 11 53 M 37 59 L 33 44 L 22 39", 2.9, "brown", sh=False, flat=True)
     I(g, "M 29 77 Q 35 81 41 77", INKC, w=2)
-    # Near-side 3 jointed legs originating cleanly from thorax (zero legs sprouting from head!)
-    for d in ("M 58 81 L 48 94 L 44 109", "M 65 82 L 66 96 L 67 110", "M 72 81 L 86 94 L 96 108"):
-        L(g, d, 4.2, "brown", sh=False, flat=True)
     rim_all(g, op=0.42, k=(2.4, 2.8), color="#E0BFA8")
 
 
@@ -154,7 +152,7 @@ def _(g):
         g.xf = None
     # Jointed legs tucked cleanly BEHIND abdomen underside (zero blunt caps pasted over yellow stripes!)
     for d in ("M 50 90 L 44 101 L 40 110", "M 66 93 L 62 103 L 59 112", "M 82 91 L 84 102 L 88 110"):
-        L(g, d, 4.2, "fur_dark", sh=False, flat=True)
+        L(g, d, 4.8, "fur_dark", sh=False, flat=True)
     # Pointed stinger behind abdomen
     P(g, rpoly([(102, 67), (118, 74), (102, 82)], 2), "fur_dark", sh=True, bbox=(102, 66, 118, 83))
     # Striped yellow abdomen
@@ -218,12 +216,12 @@ def _(g):
 @sym("1f997", "cricket: a green cricket in left-facing side view with a signature high-kneed jumping hind leg, jointed front/middle legs, long curved antennae and veined wing")
 def _(g):
     # Long sweeping antennae
-    L(g, "M 36 56 Q 20 28 8 22 M 42 54 Q 40 26 28 12", 2.6, "green", sh=False, flat=True)
+    L(g, "M 36 56 Q 20 28 8 22 M 42 54 Q 40 26 28 12", 3.4, "green", sh=False, flat=True)
     # Recessed far-side hind jumping leg (proper inverted-V ^ peeking subtly behind)
     L(g, "M 74 74 L 94 45 L 106 102", 4.6, RAMP_FAR_GREEN, sh=False, flat=True)
     # Jointed front & middle legs with realistic knee bends
-    L(g, "M 48 82 L 42 96 L 37 108", 4.2, "green", sh=False, flat=True)
-    L(g, "M 62 84 L 60 97 L 66 109", 4.2, "green", sh=False, flat=True)
+    L(g, "M 48 82 L 42 96 L 37 108", 5.0, "green", sh=False, flat=True)
+    L(g, "M 62 84 L 60 97 L 66 109", 5.0, "green", sh=False, flat=True)
     # Body & folded wing with soft clipped veins
     P(g, ell(70, 74, 38, 17.5), "green", bbox=(32, 56, 108, 92), gloss=True)
     wd = ell(78, 67, 29, 9.5)
@@ -236,22 +234,21 @@ def _(g):
     eye_s(g, 32, 62, 3.6)
     # Signature near-side high-kneed jumping hind leg (continuous inverted-V ^: muscular femur UP to high knee (96,43), slender tibia DOWN to foot (114,108))
     femur = _taper_tube([(70, 78), (82, 60), (94, 43)], 9.5, 5.2)
-    tibia = _taper_tube([(94, 43), (102, 76), (110, 108)], 4.8, 3.0)
+    tibia = _taper_tube([(94, 43), (102, 76), (109, 106), (116, 110)], 5.8, 4.8)
     P(g, Shape().fill(femur).fill(tibia), "leaf", sh=True, bbox=(66, 40, 114, 110), gloss=True, crown=0.65)
-    L(g, "M 110 108 L 115 109", 3.0, "leaf", sh=False, flat=True)
 
 
 @sym("1fab3", "cockroach: a top-view reddish-brown cockroach with long whip-like antennae, domed pronotum shield, elongated overlapping wings, rear cerci and naturally posed spined legs")
 def _(g):
     # Six naturally posed jointed cockroach legs (front forward/up, middle out, hind sweeping back/down)
     for s in (-1, 1):
-        L(g, f"M {64 + s * 16} 44 L {64 + s * 34} 34 L {64 + s * 42} 22", 4.0, "brown", sh=False, flat=True)
-        L(g, f"M {64 + s * 20} 64 L {64 + s * 40} 64 L {64 + s * 48} 78", 4.2, "brown", sh=False, flat=True)
-        L(g, f"M {64 + s * 18} 84 L {64 + s * 38} 96 L {64 + s * 44} 114", 4.4, "brown", sh=False, flat=True)
+        L(g, f"M {64 + s * 16} 44 L {64 + s * 34} 34 L {64 + s * 42} 22", 4.8, "brown", sh=False, flat=True)
+        L(g, f"M {64 + s * 20} 64 L {64 + s * 40} 64 L {64 + s * 48} 78", 4.8, "brown", sh=False, flat=True)
+        L(g, f"M {64 + s * 18} 84 L {64 + s * 38} 96 L {64 + s * 44} 114", 4.8, "brown", sh=False, flat=True)
         # Long slender whip-like cockroach antennae sweeping wide inside safe zone
-        L(g, f"M {64 + s * 6} 26 C {64 + s * 16} 10 {64 + s * 36} 8 {64 + s * 50} 18", 2.2, "wood", sh=False, flat=True)
+        L(g, f"M {64 + s * 6} 26 C {64 + s * 16} 10 {64 + s * 36} 8 {64 + s * 50} 18", 3.0, "wood", sh=False, flat=True)
         # Signature rear cerci prongs at abdomen tail
-        L(g, f"M {64 + s * 5} 109 L {64 + s * 10} 118", 3.0, "brown", sh=False, flat=True)
+        L(g, f"M {64 + s * 5} 109 L {64 + s * 10} 118", 3.8, "brown", sh=False, flat=True)
     # Small tucked head peeking subtly in front of pronotum
     P(g, ell(64, 27, 9, 6.5), "brown", sh=True, bbox=(55, 20, 73, 34), gloss=False)
     # Elongated flattened oval reddish-brown wing covers (zero beetle split nub!)
@@ -278,9 +275,8 @@ def _(g):
             (58, 32, 82, 44, 102),
         ):
             L(g, f"M {64 + s * 10} {y0} L {64 + s * x1} {y1} L {64 + s * x2} {y2}", 4.5, "fur_dark", sh=False, flat=True)
-    # Forward-projecting fangs / chelicerae at front (top) edge of the head (y=26..38)!
     for s in (-1, 1):
-        L(g, f"M {64 + s * 5} 37 Q {64 + s * 9} 30 {64 + s * 6} 26", 3.4, "fur_gray", sh=False, flat=True)
+        L(g, f"M {64 + s * 6} 42 Q {64 + s * 10.5} 32 {64 + s * 4} 29", 5.4, "fur_gray", sh=False, flat=True)
     # Glossy round abdomen with seamless continuous red hourglass mark
     abd = ell(64, 83, 21.5, 26.5)
     P(g, abd, "fur_dark", bbox=(42, 56, 86, 110), gloss=True, crown=0.7)
@@ -288,35 +284,35 @@ def _(g):
     P(g, hourglass, "red", sh=False, bbox=(56, 73, 72, 96), gloss=False, clip=abd)
     # Cephalothorax head with eyes positioned cleanly along the front (top) edge facing forward!
     P(g, ell(64, 48, 15, 14), "fur_dark", bbox=(49, 34, 79, 62), gloss=True)
-    I(g, Shape().disc(59, 40, 3.0) + Shape().disc(69, 40, 3.0) + Shape().disc(53, 44, 2.0) + Shape().disc(75, 44, 2.0), "#FFFFFF", op=0.92)
-    I(g, Shape().disc(59, 39.5, 1.3) + Shape().disc(69, 39.5, 1.3), "#26111F")
+    for x in (57.5, 70.5):
+        I(g, Shape().disc(x, 43, 4.8), "#FFFFFF")
+        I(g, Shape().disc(x, 42.4, 2.6), "#26111F")
+        I(g, Shape().disc(x - 1, 41.4, 0.9), "#FFFFFF")
     rim_all(g, op=0.46, k=(2.4, 2.8), color="#C6CEFF")
 
 
 @sym("1f578", "spider web: a crisp unified lavender-silver spider web with eight radial threads, three well-spaced scalloped rings and glossy dew drops")
 def _(g):
-    # Unified single Shape union of all spokes + 3 open scalloped rings -> ZERO murky overlap knot at (64,64)!
     web = Shape()
     for i in range(8):
         a = math.radians(i * 45 - 90)
-        web = web.stroke(f"M 64 64 L {f(64 + 54 * math.cos(a))} {f(64 + 54 * math.sin(a))}", 4.2)
-    for r_ in (18, 34, 50):
+        web = web.stroke(f"M 64 64 L {f(64 + 54 * math.cos(a))} {f(64 + 54 * math.sin(a))}", 5.0)
+    for r_ in (23, 44):
         pts = [(64 + r_ * math.cos(math.radians(i * 45 - 90)), 64 + r_ * math.sin(math.radians(i * 45 - 90))) for i in range(8)]
         d = f"M {f(pts[0][0])} {f(pts[0][1])}"
         for i in range(8):
             a = math.radians(i * 45 - 90)
             b = math.radians((i + 1) * 45 - 90)
-            mx, my = 64 + r_ * 0.85 * math.cos((a + b) / 2), 64 + r_ * 0.85 * math.sin((a + b) / 2)
+            mx, my = 64 + r_ * 0.83 * math.cos((a + b) / 2), 64 + r_ * 0.83 * math.sin((a + b) / 2)
             nx, ny = 64 + r_ * math.cos(b), 64 + r_ * math.sin(b)
             d += f" Q {f(mx)} {f(my)} {f(nx)} {f(ny)}"
-        web = web.stroke(d, 3.8)
-    P(g, web, RAMP_WEB, sh=False, bbox=(10, 10, 118, 118), gloss=False, crown=0.55)
-    # Sparkling sky-blue dewdrops
-    for r_, idx in ((34, 7), (18, 2), (34, 5), (50, 3)):
+        web = web.stroke(d, 4.6)
+    P(g, web, RAMP_WEB_DEEP, sh=False, bbox=(10, 10, 118, 118), gloss=False, crown=0.55)
+    for r_, idx in ((44, 7), (23, 2), (44, 5), (44, 3)):
         a = math.radians(idx * 45 - 90)
         x, y = 64 + r_ * math.cos(a), 64 + r_ * math.sin(a)
-        P(g, circ(x, y, 4.4), "glass", sh=False, flat=False, bbox=(x - 4.4, y - 4.4, x + 4.4, y + 4.4))
-        I(g, Shape().disc(x - 1.3, y - 1.3, 1.3), "#FFFFFF", op=0.94)
+        P(g, circ(x, y, 5.0), "glass", sh=False, flat=False, bbox=(x - 5, y - 5, x + 5, y + 5))
+        I(g, Shape().disc(x - 1.5, y - 1.5, 1.5), "#FFFFFF", op=0.94)
 
 
 @sym("1f982", "scorpion: an orange-brown scorpion seen from above with open pincer claws, cleanly fanned legs, segmented body and a wide arched tail with poised stinger")
@@ -377,10 +373,10 @@ def _(g):
         I(g, Shape().disc(64 + s * 6, 52, 2.4), INKC)
 
 
-@sym("1f99f", "mosquito: a sleek grey-brown mosquito in left-facing side view with a slender needle proboscis, crisp sky-periwinkle wings, striped abdomen and six thin jointed legs from the thorax")
+@sym("1f99f", "mosquito: a sleek grey-brown mosquito in left-facing side view with a slender needle proboscis, crisp sky-periwinkle wings, striped abdomen and jointed legs from the thorax")
 def _(g):
     # Sleek tapered needle proboscis
-    P(g, _taper_tube([(35, 65), (22, 70), (10, 75)], 3.2, 1.4), "fur_dark", sh=False, bbox=(9, 63, 36, 76), gloss=False)
+    P(g, _taper_tube([(35, 65), (22, 70), (10, 76)], 5.4, 3.4), "fur_dark", sh=False, bbox=(9, 63, 36, 76), gloss=False)
     # Crisp cool sky-periwinkle translucent wings (clearly readable on #FFFFFF down to 16px!)
     for rot, dx in ((-38, 0), (-16, 9)):
         wd = ell(70 + dx, 39, 10.5, 26)
@@ -389,15 +385,8 @@ def _(g):
         I(g, f"M {70 + dx} 60 L {70 + dx} 18", "#5C86D6", w=1.4, op=0.5, clip=wd)
         g.xf = None
     # Six sleek thin jointed legs originating cleanly BEHIND thorax (x=48..64, y=72..76) — zero rear abdomen stick!
-    for d in (
-        "M 49 72 L 36 86 L 30 106",
-        "M 55 74 L 50 92 L 49 110",
-        "M 62 74 L 78 88 L 88 107",
-        "M 51 74 L 42 90 L 40 112",
-        "M 58 75 L 62 94 L 65 114",
-        "M 64 75 L 86 90 L 102 112",
-    ):
-        L(g, d, 2.9, "fur_dark", sh=False, flat=True)
+    for d in ("M 52 73 L 38 88 L 32 107", "M 60 75 L 60 93 L 56 111", "M 68 75 L 86 90 L 98 110"):
+        L(g, d, 4.6, "fur_dark", sh=False, flat=True)
     # Striped slim abdomen (no stray tail stick!)
     abd = ell(82, 70, 29, 10.5)
     P(g, abd, "fur_gray", sh=True, bbox=(53, 59, 111, 81), gloss=True, crown=0.65)
@@ -410,7 +399,7 @@ def _(g):
     rim_all(g, op=0.52, k=(2.2, 2.6), color="#C6CEFF")
 
 
-@sym("1fab0", "fly: a dark violet fly in left-facing side view with big glossy red compound eyes, swept-back veined sky-periwinkle wings, distinct thorax/abdomen and six jointed thorax legs")
+@sym("1fab0", "fly: a dark violet fly in left-facing side view with big glossy red compound eyes, swept-back veined sky-periwinkle wings, distinct thorax/abdomen and jointed thorax legs")
 def _(g):
     # Swept-back tapered veined fly wings with crisp sky-periwinkle tint (unmistakable on #FFFFFF at 16px-128px!)
     for rot, dx, dy in ((-44, 0, 0), (-22, 10, 4)):
@@ -421,17 +410,10 @@ def _(g):
         I(g, f"M {74 + dx} {46 + dy} L {82 + dx} {35 + dy} M {74 + dx} {49 + dy} L {66 + dx} {37 + dy}", "#567FD0", w=1.3, op=0.45, clip=wd)
         g.xf = None
     # Six jointed insect legs originating cleanly BEHIND thorax underside (x=52..66, y=80)
-    for d in (
-        "M 52 80 L 42 94 L 38 106",
-        "M 59 82 L 56 96 L 54 109",
-        "M 66 81 L 78 94 L 88 107",
-        "M 55 82 L 48 97 L 46 111",
-        "M 62 83 L 64 98 L 66 113",
-        "M 68 82 L 84 96 L 98 111",
-    ):
-        L(g, d, 3.6, "fur_dark", sh=False, flat=True)
+    for d in ("M 50 80 L 38 92 L 32 108", "M 61 82 L 59 97 L 53 112", "M 70 82 L 78 96 L 77 112", "M 82 86 L 98 94 L 106 108"):
+        L(g, d, 4.6, "fur_dark", sh=False, flat=True)
     # Short dark-mode-safe proboscis
-    L(g, "M 32 76 L 23 84", 3.6, "fur_dark", sh=False, flat=True)
+    L(g, "M 32 76 L 22 85", 4.8, "fur_dark", sh=False, flat=True)
     # Distinct segmented oval abdomen + separate domed thorax + head
     abd = ell(85, 76, 22, 18)
     P(g, abd, "fur_dark", sh=True, bbox=(63, 58, 107, 94), gloss=True, crown=0.65)
@@ -463,7 +445,7 @@ def _(g):
     for rd in ring_segs:
         I(g, rd, "#B82B6B", w=2.2, op=0.45, clip=worm_body)
     # Smooth lighter clitellum saddle band strictly clipped inside worm_body (no chin bump!)
-    P(g, Shape().fill(rr(38, 43, 14, 21, 5)).tf(R(40, 45, 53)), RAMP_CLITELLUM, sh=False, bbox=(35, 40, 56, 65), gloss=False, crown=0.48, clip=worm_body)
+    I(g, "M 58 47 Q 48 62 32 62", "#FFB4D2", w=13, clip=worm_body)
     # Eyes cleanly seated INSIDE the rounded head contour
     eye(g, 24, 38, 3.8)
     eye(g, 33, 36, 3.8)

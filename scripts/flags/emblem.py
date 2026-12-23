@@ -77,7 +77,7 @@ def _clusters(boxes, gap):
 WHOLE = {
     "1f1ea-1f1fa", "1f1e8-1f1f0", "1f1e8-1f1fb", "1f1fd-1f1f0", "1f1f9-1f1ef", "1f1f2-1f1f5", "1f1f0-1f1ff", "1f1fb-1f1e8",
     "1f1ed-1f1f3", "1f1f2-1f1f4", "1f1fa-1f1f3", "1f1fc-1f1eb", "1f1f8-1f1e6", "1f1f9-1f1f7", "1f1f5-1f1f0", "1f1ee-1f1f6",
-    "1f1e6-1f1ff", "1f1fb-1f1ea", "1f1f9-1f1eb",
+    "1f1e6-1f1ff", "1f1fb-1f1ea", "1f1f9-1f1eb", "1f1ea-1f1f8", "1f1ea-1f1e6",
 }
 # geometry that must keep following the stripes or borders it touches
 KEEP = {"1f1ec-1f1e9": {"green"}, "1f1f2-1f1fb": {"green"}, "1f1e6-1f1ec": {"cobalt", "pearl", "ink"}, "1f1f2-1f1fc": {"red"},
