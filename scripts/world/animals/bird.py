@@ -443,13 +443,17 @@ def _(g):
     L(g, "M 58 26 Q 54 14 64 18 M 66 26 Q 68 12 78 18", 3.4, "yellow", sh=False, flat=True)
 
 
-@sym("1f54a", "dove: a white dove in flight in left-facing view with crisp cool-shaded wings and unified body, orange beak and sharp green olive twig")
+@sym("1f54a", "dove: a white dove in flight in left-facing view with crisp cool-shaded wings and unified body, orange beak, trailing orange legs and sharp green olive twig")
 def _(g):
     # Sharp crisp green olive branch & leaves (no excessive blur!)
     L(g, "M 29 63 Q 19 60 10 52", 2.8, "green", sh=False, flat=True)
     for x0, y0, x1, y1 in ((22, 60, 14, 48), (19, 59, 10, 67), (14, 55, 8, 46)):
         d_ = f"M {x0} {y0} Q {(x0 + x1) / 2 - 3} {(y0 + y1) / 2 - 3} {x1} {y1} Q {(x0 + x1) / 2 + 3} {(y0 + y1) / 2 + 3} {x0} {y0} Z"
         P(g, d_, "leaf", sh=False, bbox=(8, 45, 24, 68), gloss=False)
+    # Legs trail back in flight; rooted inside the torso so the body hides their tops
+    for x0, y0, x1, y1 in ((74, 80, 90, 98), (55, 75, 73, 96)):
+        L(g, f"M {x0} {y0} L {x1} {y1}", 4.2, "orange", sh=True, flat=True)
+        L(g, f"M {x1} {y1} L {x1 - 0.5} {y1 + 7} M {x1} {y1} L {x1 + 5.5} {y1 + 5.5} M {x1} {y1} L {x1 + 7} {y1 + 0.5}", 3.4, "orange", sh=False, flat=True)
     # Far wing in deeper cool shadow white_fur
     P(g, "M 64 64 C 50 48 54 26 74 18 C 74 36 78 48 82 60 Z", RAMP_WING_SHADOW, hem=True, sh=True, bbox=(50, 18, 84, 64), gloss=False)
     # Unified head + neck + chest + flying torso + fanned tail in white_fur + hem (ZERO neck seam, crisp on #FFFFFF!)
