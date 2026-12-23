@@ -197,9 +197,10 @@ def to_d(p):
     return pen.getCommands()
 
 
-def _is_dark(fill):
+def _is_cutout(el):
     """Mask leaves painted (near-)black subtract from the clip (used by the inset-hem unions, spec 12.7)."""
-    m = re.fullmatch(r"#([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})", fill or "")
+    paint = paint_of(el, "fill") or paint_of(el, "stroke")  # open strokes are cut out by their stroke paint
+    m = re.fullmatch(r"#([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})([0-9A-Fa-f]{2})", paint or "")
     return bool(m) and sum(int(x, 16) for x in m.groups()) < 96
 
 
@@ -209,7 +210,7 @@ def build_clip(mask):
         g = leaf_geom(ch, m)
         if g is None:
             continue
-        op = pathops.PathOp.DIFFERENCE if _is_dark(ch.get("fill")) else pathops.PathOp.UNION
+        op = pathops.PathOp.DIFFERENCE if _is_cutout(ch) else pathops.PathOp.UNION
         try:
             acc = pathops.op(acc, g, op, fix_winding=True)
         except pathops.PathOpsError:
@@ -279,7 +280,7 @@ def convert(svg):
     mask_ids = set()
     for mk in list(defs.findall(Q("mask"))):
         mid = mk.get("id")
-        # blurred leaves inside a mask are ignored for the clip silhouette
+        # blurred leaves inside a mask clip with their unblurred outline
         cp = ET.Element(Q("clipPath"), {"id": mid})
         pe = ET.SubElement(cp, Q("path"))
         pe.set("d", to_d(build_clip(mk)))
