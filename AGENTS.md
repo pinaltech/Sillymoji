@@ -30,8 +30,9 @@ sillymoji/
 ├── src/
 │   ├── regular/              # strict Unicode 18.0 RGI catalog (3,972 SVGs across 01..10)
 │   ├── preview/              # unreleased RGI candidates (Emoji 19.0; 5 SVGs)
-│   ├── extended/             # opt-in non-RGI Unicode emojis & subdivision flags (6,504 SVGs)
-│   └── extended-preview/     # unreleased/draft extended-set candidates
+│   ├── extended/             # opt-in non-RGI Unicode emojis & subdivision flags (6,732 SVGs)
+│   ├── extended-preview/     # unreleased/draft extended-set candidates
+│   └── web-only/             # flags without a code point; web bundle only, never in a font (3 SVGs)
 ├── scripts/
 │   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
 │   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json)
@@ -68,6 +69,7 @@ Generators are the source of truth; SVGs are deterministic build outputs. Always
 | `bun run build:preview` | Regenerate `src/preview/`; `bun run refit:preview` updates `fit.json` |
 | `bun run build:extended` | Regenerate `src/extended/` non-flag glyphs; `bun run refit:extended` updates `fit.json` |
 | `bun run build:subdivisions` | Regenerate `src/extended/10-flags/` subdivision tag flags (`scripts/flags/gen.py --lane subdiv`) |
+| `bun run build:web-flags` | Regenerate `src/web-only/10-flags/` (`scripts/flags/gen.py --lane web`) |
 | `bun run fetch:subdivisions` | Fetch & trace Wikimedia Commons flags (needs `SILLYMOJI_CONTACT=...` and `.venv`) |
 | `bun run setup:fonts` | Create `.venv` with `nanoemoji`, `picosvg`, `skia-pathops`, `fonttools`, `resvg-cli`, `ninja` |
 | `bun run build:fonts [targets]` | Build `web`, `colrv1`, `extended`, `sbix`, `cbdt` into `dist/`; add `--with-preview` to include preview sets; unchanged glyphs come from `.build/cache`, `--clean` rebuilds from scratch |
@@ -131,6 +133,7 @@ bun run inspect <touched.svg>  # visual check on light/dark at 128/48/24/16px
 ## Don't
 
 - Hand-edit generated SVGs in `src/` without updating their Python generator.
+- Give `src/web-only/` flags invented code points or add them to a font.
 - Bundle `src/extended/` or `src/preview/` into the default `Sillymoji-COLRv1.ttf` (system fallback must stay strict RGI).
 - Use `#000000`, `black`, `rgb(0,0,0)`, or desaturated neutral gray (`S < 8%, L < 85%`).
 - Put multiple drawable shapes or `<use>` inside a `<clipPath>`.

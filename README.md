@@ -27,8 +27,9 @@ Sillymoji is a cross-platform emoji set named for Silly Mountain in Pinal County
 | --- | --- | ---: | --- |
 | `src/regular/` | Unicode 18.0 RGI across all 10 groups (`01-smileys-emotion` – `10-flags`) | `3,972` | Yes (`Sillymoji-COLRv1.ttf`, `sbix`, `CBDT`) |
 | `src/preview/` | Unreleased RGI candidates (Emoji 19.0, UTC #189 `L2/26-237`) | `5` | Opt-in (`--with-preview`) |
-| `src/extended/` | Opt-in non-RGI Unicode pictographs, game sets, symbols, and 1,097 ISO 3166-2 subdivision flags | `6,504` | Separate font (`Sillymoji-Extended-COLRv1.ttf`) |
+| `src/extended/` | Opt-in non-RGI Unicode pictographs, game sets, symbols, and 1,098 ISO 3166-2 subdivision flags | `6,732` | Separate font (`Sillymoji-Extended-COLRv1.ttf`) |
 | `src/extended-preview/` | Unreleased or draft extended-set candidates | `72` | Opt-in (`--with-preview`) |
+| `src/web-only/` | Flags with no emoji sequence or ISO code: Somaliland, Northern Cyprus, South Ossetia | `3` | No font; web bundle only |
 
 ### Unicode 18.0 Groups (`src/regular/`)
 
@@ -89,6 +90,7 @@ bun run build:flags          # src/regular/10-flags/
 bun run build:preview        # src/preview/
 bun run build:extended       # src/extended/ (non-flag glyphs)
 bun run build:subdivisions   # src/extended/10-flags/
+bun run build:web-flags      # src/web-only/10-flags/
 ```
 
 ### Linting & Visual QA

@@ -15,14 +15,17 @@ First release.
 - **Emoji 19.0 preview (`src/preview/`, 5 SVGs):** candidates from UTC #189 (`L2/26-237`): eyes looking right, ornate bottle, orchid, vulture, and inukshuk.
 
 ### Extended set
-- **Opt-in extended set (`src/extended/`, 6,504 SVGs):** non-RGI Unicode characters in the same style, shipped as a separate font so system fallback stays strict RGI.
-  - 1,097 ISO 3166-2 subdivision tag flags, traced from reference files. Regions with no flag that could be confirmed are left out.
+- **Opt-in extended set (`src/extended/`, 6,732 SVGs):** non-RGI Unicode characters in the same style, shipped as a separate font so system fallback stays strict RGI.
+  - 1,098 ISO 3166-2 subdivision tag flags, traced from reference files. Regions with no flag that could be confirmed are left out.
   - Game sets: chess and fairy chess, xiangqi, shatranj, playing cards, tarot, mahjong, dominoes, dice, and draughts. The tarot trumps (`1f0e0`–`1f0f5`) show the themes Unicode lists, such as life stages, seasons, and times of day, instead of the occult names.
   - Complete or near-complete symbol blocks: Miscellaneous Symbols, Dingbats, Ornamental Dingbats, Miscellaneous Technical, Arrows, Geometric Shapes, Alchemical Symbols, Musical Symbols, Enclosed Alphanumerics, Enclosed CJK, CJK Compatibility, Letterlike Symbols, Control Pictures, Symbols for Legacy Computing, Braille, Sutton SignWriting, I Ching, Tai Xuan Jing, Phaistos Disc, and Leibnizian operators.
+  - Six Windows 10 cat sequences as `1f431-200d-*`: ninja, astro, dino, hacker, hipster, and stunt cat.
+  - Every sign in Currency Symbols, Number Forms (fractions and Roman numerals), Supplemental Arrows-A, Runic, and Counting Rod Numerals, plus 59 Egyptian hieroglyphs.
   - Regional indicator letters `🇦–🇿` as letter tiles, so a lone or unpaired indicator renders instead of falling back to another font.
 - **Extended preview (`src/extended-preview/`, 72 SVGs):** Unicode 19.0 candidates accepted at UTC #189, drawn to match the proposal charts: the Belarusian ruble sign, two alchemical symbols, Leibniz letterlike and miscellaneous symbols, and the Leibnizian Ambiguous Signs block.
 
 ### Fonts and web
+- **Web-only flags (`src/web-only/`, 3 SVGs):** Somaliland, Northern Cyprus, and South Ossetia have no emoji sequence or ISO code, so they ship as `flag-<name>` SVG and PNG files in the web bundle and are not in any font.
 - **Font and web builds (`bun run build:fonts`):** `Sillymoji-COLRv1.ttf`, `Sillymoji-Extended-COLRv1.ttf`, `Sillymoji-sbix.ttf`, `Sillymoji-CBDT.ttf`, and minified SVG plus `32/64/128/256px` PNG web bundles in `dist/`. Preview sets are included only with `--with-preview`.
 - **Incremental builds:** compiled glyphs are cached by content in `.build/cache` and shared between fonts, so a rebuild only touches edited glyphs. `--clean` rebuilds from scratch.
 - **Font revision follows `package.json`:** `0.1.0` is stored as `0.100`, the closest form OpenType allows.
