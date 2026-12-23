@@ -7,7 +7,7 @@ from reg import sym
 PAGE = "#A7B2DB"
 
 
-STEEL_CORE = dict(highlight="#92A0C4", core="#7987B0", falloff="#5C678F", deep="#4D5880", bounce="#9CA8FF")
+STEEL_CORE = dict(metal=True, highlight="#92A0C4", core="#7987B0", falloff="#5C678F", deep="#4D5880", bounce="#9CA8FF")
 
 
 def lines(g, x0, x1, ys, color=PAGE, w=2.4, op=1.0, clip=None):
@@ -90,7 +90,6 @@ def _(g):
         I(g, f"M 98 {y} H 114", "#6E3A26", w=2)
     P(g, rr(22, 106, 14, 8, 3), "wood", sh=False)
     P(g, rr(92, 106, 14, 8, 3), "wood", sh=False)
-    HL(g, "M 24 42 H 44", 3.4, 0.7)
 
 
 def camera_body(g, dy=0):
@@ -259,10 +258,10 @@ def book(g, ramp, tilt=0, label=True):
     g.xf = None
 
 
-sym("1f4d5", "closed red book: a glossy red cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "red"))
-sym("1f4d7", "closed green book: a glossy green cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "green"))
-sym("1f4d8", "closed blue book: a glossy blue cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "blue"))
-sym("1f4d9", "closed orange book: a glossy orange cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "orange"))
+sym("1f4d5", "closed red book: a red cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "red"))
+sym("1f4d7", "closed green book: a green cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "green"))
+sym("1f4d8", "closed blue book: a blue cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "blue"))
+sym("1f4d9", "closed orange book: an orange cover with a darker spine, a pearl label with title lines, gold spine bands and pearl page edges at the right")(lambda g: book(g, "orange"))
 
 
 @sym("1f4d4", "notebook with decorative cover: a pink cover with a gold border frame and a gold circular emblem, a darker spine and pearl page edges")
@@ -367,10 +366,9 @@ def _(g):
     lines(g, 42, 80, (40, 54, 68, 82), PAGE)
 
 
-@sym("1f516", "bookmark: a red ribbon bookmark with a V-shaped notch at the bottom and a soft highlight on its left")
+@sym("1f516", "bookmark: a red ribbon bookmark with a V-shaped notch at the bottom")
 def _(g):
     P(g, "M 32 8 H 96 V 118 L 64 94 L 32 118 Z", "red", bbox=(32, 8, 96, 118), gloss=True, crown=0.7)
-    HL(g, "M 42 18 V 90", 4, 0.5)
 
 
 @sym("1f3f7", "label: an orange tag tilted with a punched hole at one end and a red string loop threaded cleanly through the hole")
@@ -402,7 +400,6 @@ def _(g):
     P(g, "M 48 30 H 80 C 112 52 120 82 108 104 C 100 118 28 118 20 104 C 8 82 16 52 48 30 Z", "wood", bbox=(14, 30, 114, 116), gloss=True)
     P(g, rr(44, 26, 40, 8, 4), "red", sh=True)
     I(g, Shape().glyphs("$", 64, 80, 36, grow=3), "#FFCF38")
-    HL(g, "M 30 76 C 30 64 36 54 46 46", 4, 0.5)
 
 
 @sym("1fa8e", "treasure chest: an open wooden chest with steel bands and a gold lock, a heap of shiny gold coins spilling over the rim and the lid tilted back")

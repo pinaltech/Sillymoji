@@ -367,7 +367,7 @@ for _cp, _fn in MJ.items():
 
 
 # ------------------------------------------------------------------------------ classic dingbats
-@sym("2605", "black star: a plump rounded five-point gold star with satin shading and a bright highlight")
+@sym("2605", "black star: a plump rounded five-point gold star with satin shading")
 def _(g):
     P(g, star_d(64, 66, 58, 0.5, 5, 7), "gold", sh=False, bbox=(6, 8, 122, 120), gloss=True, crown=0.7)
 
@@ -387,7 +387,7 @@ def _(g):
     P(g, d, "pearl", sh=False, gloss=False)
 
 
-@sym("1f394", "heart with tip on the left: a plump glossy red heart whose rounded tip swings to the lower left")
+@sym("1f394", "heart with tip on the left: a plump red heart whose rounded tip swings to the lower left")
 def _(g):
     P(g, "M 63 33 C 59 20 48 12 36 12 C 20 12 8 25 8 43 C 8 70 34 78 32 102 C 31 111 36 117 46 115 C 86 106 120 80 120 44 C 120 25 107 12 91 12 C 77 12 67 20 63 33 Z", "red", sh=False, gloss=True, crown=0.6)
 

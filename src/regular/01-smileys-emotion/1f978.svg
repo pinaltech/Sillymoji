@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f978-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f978-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f978-clip-face">
@@ -86,7 +80,7 @@
     </linearGradient>
 
     <radialGradient id="s1f978-fake-nose" gradientUnits="userSpaceOnUse" cx="64" cy="81" r="17" fx="58" fy="73">
-      <stop offset="0%" stop-color="#FFD2B4" />
+      <stop offset="0%" stop-color="#FF9F78" />
       <stop offset="38%" stop-color="#FF9F78" />
       <stop offset="80%" stop-color="#E8603F" />
       <stop offset="100%" stop-color="#C9483B" />
@@ -120,7 +114,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f978-face-base)" />
     <g clip-path="url(#s1f978-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f978-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f978-face-crown)" />
     </g>
   </g>
 
@@ -157,13 +150,11 @@
   <g id="layer-nose">
     <ellipse cx="64" cy="80" rx="16.5" ry="13" transform="translate(0.8 2.4)" fill="#A64E29" fill-opacity="0.3" filter="url(#s1f978-blur-shadow)" />
     <ellipse cx="64" cy="80" rx="16.5" ry="13" fill="url(#s1f978-fake-nose)" />
-    <ellipse cx="58.5" cy="75" rx="4.4" ry="2.4" transform="rotate(-30 58.5 75)" fill="#FFFFFF" fill-opacity="0.7" />
   </g>
 
   <g id="layer-mustache">
     <path d="M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z" transform="translate(0.8 2.4)" fill="#54222D" fill-opacity="0.34" filter="url(#s1f978-blur-shadow)" />
     <path d="M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z" fill="url(#s1f978-mustache-body)" />
-    <path d="M 38 91 Q 46 86.5 56 90" fill="none" stroke="#F8D29C" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round" />
   </g>
 
   <g id="layer-mouth">

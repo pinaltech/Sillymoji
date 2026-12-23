@@ -58,8 +58,7 @@ def pose_biceps():
             skin_kw["shadow_k"] = 0.45
         on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else None
         gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=sh, share=g.share, shadow_on=on, **skin_kw))
-    over = compose(lines_tone([[(0, -6), (14, -11), (28, -6)]], "crown", 0.55, 3.4, 1.2),
-                   lines_tone([[(-8, 12), (-3, 22)]], "rim", 0.4, 3.0, 1.0))
+    over = lines_tone([[(-8, 12), (-3, 22)]], "rim", 0.4, 3.0, 1.0)
     return Pose(gs, over=over)
 
 
@@ -224,8 +223,6 @@ def pose_nose():
             o.append(f'<path d="{wing}" fill="none" stroke="{S["rim"]}" stroke-opacity="0.42" stroke-width="{f(pl.r(3.4))}" stroke-linecap="round" filter="{d.filt(1.3)}" />')
             c = pl(sg * 12, 34)
             o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(6.4))}" ry="{f(pl.r(3.2))}" transform="rotate({f(sg * 14)} {f(c[0])} {f(c[1])})" fill="{INK}" fill-opacity="0.6" filter="{d.filt(1.1)}" />')
-        h = pl(-4, 14)
-        o.append(f'<ellipse cx="{f(h[0])}" cy="{f(h[1])}" rx="{f(pl.r(8))}" ry="{f(pl.r(6))}" fill="{S["crown"]}" fill-opacity="0.45" filter="{d.filt(1.6)}" />')
         return [f'<g clip-path="{cl}">' + "".join(o) + "</g>"]
     return Pose([Group([body], [])], over=over, box=(18, 10, 110, 118))
 
@@ -313,7 +310,6 @@ def doc_tooth(d):
     pts = [(28, 30), (40, 16), (54, 18), (64, 26), (74, 18), (88, 16), (100, 30), (102, 52), (94, 70), (90, 96), (84, 112), (74, 112), (68, 88), (64, 80), (60, 88), (54, 112), (44, 112), (38, 96), (34, 70), (26, 52)]
     dd = cr_d(pts, True)
     o = solid(d, "tooth", dd, bbox_pts(pts), "white", bounce_c="#9CA8FF", shadow_c="#7E88B5", rk=0.55, shadow=False)
-    o.append(clipped_lines(d, "tooth-fold", dd, [[(40, 40), (46, 60)]], "#FFFFFF", 0.8, 3, 0.8))
     return o
 
 

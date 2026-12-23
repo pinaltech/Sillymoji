@@ -304,14 +304,13 @@ def _(g):
     eyes(g, 59, 20, 6.9)
 
 
-@sym("1f43d", "pig nose: a huge pink rounded-rectangle snout face-on with two big dark-rose oval nostrils and a soft highlight")
+@sym("1f43d", "pig nose: a huge pink rounded-rectangle snout face-on with two big dark-rose oval nostrils")
 def _(g):
     P(g, rr(14, 28, 100, 76, 36), "pink", bbox=(14, 28, 114, 104), gloss=True, crown=0.8)
     P(g, ell(40, 66, 14, 22), "rose", sh=False, flat=True)
     P(g, ell(88, 66, 14, 22), "rose", sh=False, flat=True)
     I(g, ell(40, 68, 9, 16), "#9C1143")
     I(g, ell(88, 68, 9, 16), "#9C1143")
-    HL(g, "M 30 40 H 56", 4, 0.7)
 
 
 @sym("1f42d", "mouse face: a grey head with two huge round ears with pink inners, a pointed pale muzzle with a pink nose and smile, whiskers and glossy eyes")
@@ -386,7 +385,6 @@ def _(g):
     head(g, "fur_gray", rx=42, ry=40, cy=72)
     eyes(g, 63, 20, 6.7)
     P(g, ell(64, 78, 10.5, 14), "plum", sh=False, bbox=(53, 64, 75, 92), crown=0.6)
-    I(g, Shape().fill(ell(60, 72, 3.2, 4.6)), "#FFFFFF", op=0.5)
     I(g, "M 52 96 Q 64 104 76 96", INKC, w=2.8)
 
 

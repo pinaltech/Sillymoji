@@ -253,7 +253,7 @@ def _(g):
     P(g, circ(64, 52, 6), "gold", sh=False)
 
 
-@sym("1f45c", "handbag: a red trapezoid handbag with a rounded carry handle, a gold clasp and soft top highlights")
+@sym("1f45c", "handbag: a red trapezoid handbag with a rounded carry handle, a gold clasp")
 def _(g):
     bag = rpoly([(18, 50), (110, 50), (118, 114), (10, 114)], [5, 5, 10, 10])
     L(g, "M 38 58 V 40 C 38 6 90 6 90 40 V 58", 7, "wood", sh=True)
@@ -346,8 +346,6 @@ def _(g):
     P(g, rr(69, 61, 13, 15, 3), "gold", sh=True)
     P(g, rr(73, 65, 5, 7, 1.5), "brown", sh=False, flat=True)
     P(g, rr(50, 7, 60, 12, 5), "wood", sh=True)
-    HL(g, "M 20 101 Q 28 96 38 93", 3, 0.6)
-    HL(g, "M 63 28 Q 67 40 67.5 52", 3, 0.4)
 
 
 @sym("1faae", "hair pick: a red-orange afro comb with a sculpted curved handle above the teeth bar and five long parallel teeth")
@@ -360,7 +358,6 @@ def _(g):
     I(g, "M 46 26 H 82 M 44 33 H 84", "#B82E42", w=2.0, op=0.4)
     for x in (24, 44, 64, 84, 104):
         I(g, f"M {x} 54 v 54", "#B82E42", w=1.6, op=0.45)
-    HL(g, "M 48 16 Q 64 13 80 16", 3.2, 0.55)
 
 
 @sym("1f451", "crown: a glossy gold crown with five rounded points topped by pearls, a band set with a red ruby and two blue gems")
@@ -386,12 +383,11 @@ def _(g):
     P(g, circ(80, 76, 5), "red", sh=False)
 
 
-@sym("1f3a9", "top hat: a tall plum-black hat with a glossy sheen, a wide flat brim and a red band")
+@sym("1f3a9", "top hat: a tall plum-black hat with a wide flat brim and a red band")
 def _(g):
     P(g, ell(64, 94, 58, 16), "plum", bbox=(6, 78, 122, 110), sh=True)
     P(g, rr(30, 12, 68, 84, 10), "plum", bbox=(30, 12, 98, 96), gloss=True, crown=0.8)
     P(g, rr(30, 70, 68, 14, 0), "red", sh=False, flat=True)
-    HL(g, "M 42 22 V 62", 4, 0.5)
 
 
 @sym("1f393", "graduation cap: a flat plum mortarboard diamond on a rounded cap base with a gold tassel hanging from the centre button")
@@ -420,7 +416,6 @@ def _(g):
     P(g, rr(14, 56, 100, 8, 4), "wood", sh=False, flat=True)
     for x in (30, 52, 76, 98):
         I(g, rpoly([(x, 52), (x + 6, 62), (x - 6, 62)], 2), "#2E5A3A")
-    HL(g, "M 28 54 C 34 38 50 28 66 26", 4, 0.5)
 
 
 @sym("26d1", "rescue worker's helmet: a white hard hat with a raised centre ridge, a short visor, a red cross badge and an anchored chin strap")

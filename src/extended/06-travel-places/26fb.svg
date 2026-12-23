@@ -9,22 +9,20 @@
     <radialGradient id="s26fb-p0-crown" gradientUnits="userSpaceOnUse" cx="46.72" cy="28.36" r="34.56"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
     <filter id="s26fb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s26fb-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="44" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s26fb-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s26fb-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s26fb-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s26fb-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
     <clipPath id="s26fb-p2-mask"><path d="M 44 49 C 44 46.2 46.2 44 49 44 L 79 44 C 81.8 44 84 46.2 84 49 L 84 79 C 84 81.8 81.8 84 79 84 L 49 84 C 46.2 84 44 81.8 44 79 Z" /></clipPath>
     <linearGradient id="s26fb-p2-base" gradientUnits="userSpaceOnUse" x1="44" y1="44" x2="84" y2="84"><stop offset="0%" stop-color="#F2BE8A" /><stop offset="45%" stop-color="#BA7342" /><stop offset="100%" stop-color="#854434" /></linearGradient>
     <radialGradient id="s26fb-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="85.2" r="18.4"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s26fb-p2-crown" gradientUnits="userSpaceOnUse" cx="57.6" cy="50.8" r="12.8"><stop offset="0%" stop-color="#F9E2CA" stop-opacity="0.5" /><stop offset="100%" stop-color="#F2BE8A" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s26fb-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p0-crown)" /><ellipse cx="42.4" cy="31.6" rx="18.36" ry="7.14" transform="rotate(-24 42.4 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26fb-blur-11)" /></g>
   </g>
   <g id="layer-p1" opacity="0.8">
-    <g mask="url(#s26fb-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p1-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26fb-blur-11)" /></g>
+    <g mask="url(#s26fb-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p1-bounce)" /></g>
   </g>
   <g id="layer-p2">
-    <g clip-path="url(#s26fb-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p2-crown)" /></g>
+    <g clip-path="url(#s26fb-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26fb-p2-bounce)" /></g>
   </g>
 </svg>

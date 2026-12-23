@@ -29,7 +29,7 @@ def cap_star(g, cx, cy, r=14, n=5, ramp="leaf", rot=-90):
     P(g, star_d(cx, cy, r, 0.42, n, 2.5, rot), ramp, sh=False, flat=True, gloss=False)
 
 
-@sym("1f347", "grapes: a hanging bunch of glossy purple grapes in a triangular cluster with a small brown stem and a green leaf on top")
+@sym("1f347", "grapes: a hanging bunch of purple grapes in a triangular cluster with a small brown stem and a green leaf on top")
 def _(g):
     # stem starts inside the top row (no floating gap); leaf springs from the stem base
     stalk(g, "M 64 46 C 64 32 68 22 78 14", 5.5)
@@ -42,7 +42,6 @@ def _(g):
     for ramp, r_ in rows:
         for x, y, r in r_:
             ball(g, x, y, r, ramp, crown=0.55)
-            dot_spec(g, x - r * 0.38, y - r * 0.44, 2.6, 0.9)
 
 
 @sym("1f348", "melon: a whole round pale-green honeydew melon with a fine pale netting of curved lines and a short brown stem with a small leaf")
@@ -86,7 +85,7 @@ def _(g):
     I(g, "M 22 76 C 26 100 44 118 64 118", "#4E8F3A", w=0.01, op=0.0)
 
 
-@sym("1f349", "watermelon: a tilted slice with a red juicy flesh, a white inner rind and a green outer rind, dotted with plum seeds and a glossy highlight")
+@sym("1f349", "watermelon: a tilted slice with a red juicy flesh, a white inner rind and a green outer rind, dotted with plum seeds")
 def _(g):
     # half-disc slice, flat cut edge on top; tilted -16 deg and centred on the canvas (spans y ~28..104)
     g.xf = mm(T(6, 13), mm(S(.9, .9, 64, 64), R(-16, 64, 60)))
@@ -102,14 +101,11 @@ def _(g):
     I(g, stripes, "#0F7A4A", op=0.5, clip=hd(58, 70, 26))
     P(g, hd(52, 63, 26), "pearl", sh=False, flat=True, bbox=(10, 26, 118, 89))
     P(g, hd(47, 58, 26), "tomato", sh=False, bbox=(16, 26, 112, 84), gloss=True, crown=0.7)
-    # juicy cut edge: crisp wet highlight along the flat top of the flesh
-    I(g, "M 26 30.5 L 98 30.5", "#FFFFFF", w=2.2, op=0.7)
     # teardrop seeds pointing toward the slice centre, all well inside the flesh
     for x, y in ((38, 44), (64, 48), (90, 44), (50, 62), (78, 62), (64, 74), (28, 36), (100, 36)):
         ang = math.degrees(math.atan2(y - 26, x - 64)) - 90
         sd = f"M {f(x)} {f(y - 4.6)} C {f(x + 3.4)} {f(y - 1)} {f(x + 3)} {f(y + 4)} {f(x)} {f(y + 4)} C {f(x - 3)} {f(y + 4)} {f(x - 3.4)} {f(y - 1)} {f(x)} {f(y - 4.6)} Z"
         I(g, Shape().fill(sd).tf(R(ang, x, y)), "#3B1A2E")
-        I(g, Shape().disc(x - 1, y - 1, 0.9).tf(R(ang, x, y)), "#FFFFFF", op=0.6)
     g.xf = None
 
 
@@ -129,7 +125,6 @@ def _(g):
     leaf2(g, 66, 32, 98, 18, 9)
     cap_star(g, 64, 33, 13, 5, "leaf")
     stalk(g, "M 64 34 C 64 30 65 27 67.5 25", 4.2, "brown")
-    spec(g, 38, 52, 7, 3.4, -35, 0.85)
 
 
 @sym("1f34b", "lemon: a bright yellow lemon with pointed nipple tips at both ends and a dimpled peel, tilted, with a green leaf on a short stem")
@@ -147,7 +142,6 @@ def _(g):
     tx, ty = apply(R(rot, cx, cy), cx + rx + 8, cy)
     stalk(g, f"M {f(tx - 2)} {f(ty + 1)} C {f(tx + 2)} {f(ty - 2)} {f(tx + 4)} {f(ty - 5)} {f(tx + 5)} {f(ty - 9)}", 4, "brown")
     leaf2(g, tx + 4, ty - 7, tx - 22, ty - 20, 8)
-    spec(g, 40, 64, 7, 3.2, -48, 0.85)
 
 
 def lemon_body(cx, cy, rx, ry, tip=8, neck=4.5):
@@ -177,7 +171,6 @@ def _(g):
     g.xf = None
     tx, ty = apply(R(rot, cx, cy), cx + rx + 4, cy)
     leaf2(g, tx - 1, ty, tx + 20, ty - 18, 7)
-    spec(g, 30, 50, 6, 2.8, -40, 0.8)
     # cut wheel: dark rind, pale pith, eight juicy wedges separated by pale membranes
     wx, wy = 80, 84
     ball(g, wx, wy, 36, "limed", crown=0.5, gloss=False)
@@ -196,7 +189,6 @@ def _(g):
             ves.disc(*arc_pt(wx, wy, rr_, i * 45 + 22.5 + da), 1.5)
     I(g, ves, "#F4FFD0", op=0.75)
     I(g, Shape().disc(wx, wy, 3.6), "#F4FFD0")
-    spec(g, 66, 70, 5, 2.4, -40, 0.85)
 
 
 @sym("1f34c", "banana: a thick curved banana peeled part of the way down, the pale fruit showing at the top and three strips of yellow peel folding outward over the lower part")
@@ -251,7 +243,7 @@ def _(g):
     I(g, ticks, "#FFF4B0", op=0.6, clip=body)
 
 
-@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, with a dark stem scar, a short stem, a green leaf and a hard white highlight")
+@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, with a dark stem scar, a short stem, a green leaf")
 def _(g):
     # oblong kidney drawn lying flat (stem end left, concave belly lower left), then tipped 38 deg
     rot = R(38, 64, 66)
@@ -260,19 +252,17 @@ def _(g):
     P(g, d, "mango", bbox=(12, 30, 118, 102), gloss=True, crown=0.7)
     soft(g, ell(30, 52, 20, 16), "#9CD83A", 0.6, 9, clip=d)
     soft(g, ell(106, 76, 24, 26), "#E8402E", 0.6, 11, clip=d)
-    I(g, "M 36 84 C 48 90 60 94 74 94", "#FFFFFF", w=2.6, op=0.45)
     g.xf = None
     sx, sy = apply(rot, 15, 56)
     I(g, Shape().fill(ell(sx, sy, 5.4, 3)).tf(R(-30, sx, sy)), "#854434", op=0.85)
     stalk(g, f"M {f(sx)} {f(sy)} C {f(sx)} {f(sy - 8)} {f(sx + 4)} {f(sy - 14)} {f(sx + 12)} {f(sy - 16)}", 4.6)
     leaf2(g, sx + 10, sy - 15, sx + 44, sy - 22, 8)
-    spec(g, 46, 44, 6, 3.2, -52, 0.95)
 
 
 APPLE = ("M 64 36 C 52 26 22 28 16 62 C 12 92 36 120 54 117.5 C 60 116.5 62 115.5 64 115.5 C 66 115.5 68 116.5 74 117.5 C 92 120 116 92 112 62 C 106 28 76 26 64 36 Z")
 
 
-def apple(g, ramp, shine=True, leaf="leaf", flecks=False):
+def apple(g, ramp, leaf="leaf", flecks=False):
     P(g, APPLE, ramp, bbox=(12, 26, 116, 120), gloss=True, crown=0.7)
     # stem cavity: soft darker cup the stem rises out of
     soft(g, ell(64, 38, 15, 5.5), RAMPS[ramp]["deep"], op=0.4, blur=2.4, clip=APPLE)
@@ -284,17 +274,14 @@ def apple(g, ramp, shine=True, leaf="leaf", flecks=False):
             k, a = math.sqrt(i / 30) * 0.8, i * 137.5
             fl.disc(64 + 46 * k * math.cos(math.radians(a)), 76 + 38 * k * math.sin(math.radians(a)), 0.95)
         I(g, fl, "#F4FFC8", op=0.55)
-    if shine:
-        I(g, "M 28 58 C 30 48 36 42 44 40", "#FFFFFF", w=4, op=0.75)
-        dot_spec(g, 28, 70, 2.2, 0.75)
 
 
-@sym("1f34e", "red apple: a glossy red apple with a dipped top, a brown stem, a green leaf and a curved white highlight on the upper left")
+@sym("1f34e", "red apple: a red apple with a dipped top, a brown stem, a green leaf")
 def _(g):
     apple(g, "tomato")
 
 
-@sym("1f34f", "green apple: a glossy lime-green apple with a dipped top, a brown stem, a leaf and a curved white highlight on the upper left")
+@sym("1f34f", "green apple: a lime-green apple with a dipped top, a brown stem, a leaf")
 def _(g):
     apple(g, "gapple", leaf="leafd2", flecks=True)
 
@@ -312,7 +299,6 @@ def _(g):
         k, a = math.sqrt(i / 34) * 0.78, i * 137.5
         lent.disc(64 + 40 * k * math.cos(math.radians(a)), 92 + 26 * k * math.sin(math.radians(a)), 1.0)
     I(g, lent, "#8A6A2A", op=0.4)
-    I(g, "M 32 84 C 32 76 36 70 42 68", "#FFFFFF", w=4, op=0.7)
     g.xf = None
     tx, ty = apply(rot, 63, 24)
     I(g, f"M {f(tx)} {f(ty)} C {f(tx - 2)} {f(ty - 8)} {f(tx)} {f(ty - 12)} {f(tx + 4)} {f(ty - 16)}", "#6E3A26", w=5)
@@ -329,10 +315,9 @@ def _(g):
     soft(g, Shape().stroke("M 59 36 C 50 56 53 86 69 106", 2.6), "#FFFFFF", 0.35, 1.6, clip=body)
     I(g, "M 64 30 C 62 22 62 18 66 14", "#6E3A26", w=5)
     leaf2(g, 66, 26, 100, 12, 10, ramp="leafd")
-    I(g, "M 28 60 C 30 48 36 40 46 36", "#FFFFFF", w=4, op=0.7)
 
 
-@sym("1f352", "cherries: two glossy dark-red cherries joined by curved green stems at the top with a small green leaf, each with a white highlight")
+@sym("1f352", "cherries: two dark-red cherries joined by curved green stems at the top with a small green leaf")
 def _(g):
     stalk(g, "M 40 74 C 42 52 58 32 82 18", 4.4, "green")
     stalk(g, "M 86 80 C 88 58 86 36 82 18", 4.4, "green")
@@ -342,7 +327,6 @@ def _(g):
     for x, y in ((40, 92), (86, 98)):
         oval(g, x, y, 25.5, 23.5, "cherry", crown=0.6)
         soft(g, ell(x, y - 21, 6, 2.6), "#5A0C2E", 0.6, 1.2, clip=ell(x, y, 25.5, 23.5))
-        I(g, f"M {x - 15} {y - 4} C {x - 15} {y - 12} {x - 11} {y - 16} {x - 5} {y - 18}", "#FFFFFF", w=3.6, op=0.85)
 
 
 @sym("1f353", "strawberry: a plump softly rounded red strawberry dotted with small yellow seeds and a green leafy star-shaped crown with a tiny stem")
@@ -372,10 +356,9 @@ def _(g):
         g.xf = None
     P(g, circ(64, 37, 6), "leafd", sh=False, flat=True)
     stalk(g, "M 64 37 C 64 30 66 24 70 18", 3.6, "leafd")
-    I(g, "M 28 58 C 28 50 32 46 38 44", "#FFFFFF", w=3.4, op=0.7)
 
 
-@sym("1fad0", "blueberries: a cluster of three round glossy blue blueberries with star-shaped crowns, a powdery lighter bloom and white highlights, with a small green leaf")
+@sym("1fad0", "blueberries: a cluster of three round blue blueberries with star-shaped crowns, a powdery lighter bloom, with a small green leaf")
 def _(g):
     leaf2(g, 56, 40, 96, 22, 9)
     for cx, cy, r in ((38, 82, 28), (86, 84, 26), (62, 50, 25)):
@@ -386,7 +369,6 @@ def _(g):
         P(g, star_d(kx, ky, r * .24, 0.66, 5, 1.6, -90), "nori", sh=False, flat=True, gloss=False, op=0.85)
         I(g, Shape().disc(kx, ky, r * .1), "#150F2E", op=0.8)
         I(g, Shape().stroke(arc(kx, ky, r * .26, 200, 300), 1.2), "#C9D4FF", op=0.5)
-        spec(g, cx - r * .45, cy - r * .45, r * .17, r * .1, -35, 0.9)
 
 
 @sym("1f95d", "kiwi fruit: a halved kiwi showing a bright green flesh with a pale core, radiating lighter streaks and a ring of small plum seeds inside a fuzzy brown skin")
@@ -412,10 +394,9 @@ def _(g):
         x, y = 64 + rr_ * math.cos(math.radians(a)), 66 + rr_ * 1.08 * math.sin(math.radians(a))
         sd = sd + Shape().fill(ell(x, y, 1.5, 2.7)).tf(R(a + 90, x, y))
     I(g, sd, "#2A1A2E")
-    spec(g, 40, 40, 8, 3, -45, 0.35)
 
 
-@sym("1f345", "tomato: a plump red tomato with a slightly flattened round shape, a green star-shaped calyx with a short curled stem and a white highlight")
+@sym("1f345", "tomato: a plump red tomato with a slightly flattened round shape, a green star-shaped calyx with a short curled stem")
 def _(g):
     body = "M 64 34 C 78 22 120 30 116 74 C 112 106 90 118 64 118 C 38 118 16 106 12 74 C 8 30 50 22 64 34 Z"
     P(g, body, "tomato", bbox=(10, 24, 118, 118), gloss=True, crown=0.7)
@@ -428,10 +409,9 @@ def _(g):
         g.xf = None
     P(g, circ(64, 38, 6), "leafd", sh=False, flat=True)
     stalk(g, "M 64 37 C 64 28 67 22 74 19", 4, "leafd")
-    I(g, "M 26 64 C 26 52 32 44 42 40", "#FFFFFF", w=4.2, op=0.75)
 
 
-@sym("1fad2", "olive: a green olive with a red pimento centre showing at the cut end, a glossy highlight and a short branch with a leaf")
+@sym("1fad2", "olive: a green olive with a red pimento centre showing at the cut end and a short branch with a leaf")
 def _(g):
     rot = R(-35, 62, 76)
     tx, ty = apply(rot, 101, 76)          # far (stem) tip of the olive
@@ -444,10 +424,9 @@ def _(g):
     P(g, ell(32, 76, 5, 10), "tomato", sh=False, bbox=(27, 66, 37, 86), gloss=True, crown=0.5)
     I(g, Shape().fill(ell(31, 72, 2, 4)), "#FFB0B8", op=0.7)
     g.xf = None
-    spec(g, 56, 62, 9, 3.2, -35, 0.9)
 
 
-@sym("1f965", "coconut: a halved coconut with a hairy brown shell, a white rim of flesh and a hollow filled with glossy coconut water, with the shell behind showing three dark pores in a triangle")
+@sym("1f965", "coconut: a halved coconut with a hairy brown shell, a white rim of flesh and a hollow filled with coconut water, with the shell behind showing three dark pores in a triangle")
 def _(g):
     import random
     rnd = random.Random(965)
@@ -476,4 +455,3 @@ def _(g):
     P(g, ell(64, 68, 44, 14), "milk", sh=False, bbox=(20, 54, 108, 82), crown=0.2, gloss=False)
     soft(g, ell(64, 60, 40, 7), "#B8AED6", 0.55, 2.5, clip=ell(64, 68, 44, 14))
     I(g, Shape().stroke(ell(64, 66, 53, 19.2), 1.6), "#E8D2B8", op=0.8)
-    I(g, "M 30 74 C 44 80 66 82 86 78", "#FFFFFF", w=2.6, op=0.7)

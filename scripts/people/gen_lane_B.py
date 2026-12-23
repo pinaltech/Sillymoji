@@ -67,7 +67,7 @@ def make_desc(stem, name, tones, what):
 # ------------------------------------------------------------------ catalogue: hands & body parts
 HAND_POSES = {
     "1f44b": (H.pose_wave, "a waving open hand tilted to the right with two rose motion arcs"),
-    "1f91a": (H.pose_back, "the back of a raised hand with soft knuckle highlights"),
+    "1f91a": (H.pose_back, "the back of a raised hand"),
     "1f590": (H.pose_splayed, "an open hand with fingers splayed wide"),
     "270b": (H.pose_raised, "a raised open palm with fingers together"),
     "1f596": (H.pose_vulcan, "a Vulcan salute with a split between middle and ring fingers"),
@@ -108,7 +108,7 @@ HAND_POSES = {
     "1f932": (H.pose_palms_up, "two palms held up together side by side"),
     "1f64f": (H.pose_pray, "two hands pressed together in prayer"),
     "270d": (H.pose_writing, "a hand writing with a violet pen and a plum ink squiggle"),
-    "1f485": (H.pose_nail_polish, "a hand with glossy pink painted nails"),
+    "1f485": (H.pose_nail_polish, "a hand with pink painted nails"),
     "1f933": (H.pose_selfie, "a hand holding up a phone for a selfie"),
 }
 

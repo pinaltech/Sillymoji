@@ -166,7 +166,7 @@ def _(g):
     Z(g, pol([(64, 46), (88, 74), (76, 82), (64, 66), (52, 82), (40, 74)], 2), "lime", bbox=CELL, gloss=False)
 
 
-@sym("332c", "square paatu: the katakana word paatu in pearl on a glossy navy rounded square")
+@sym("332c", "square paatu: the katakana word paatu in pearl on a navy rounded square")
 def _(g):
     P(g, rr(8, 8, 112, 112, 26), "navy", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
     kanji(g, "パー", 64, 44, 72, "pearl", 1.2)
@@ -307,7 +307,7 @@ def _(g):
     Z(g, text_shape("∞", 64, 42, 64, "box", 3.0) + ln(30, 76, 98, 76, 10) + ln(30, 96, 98, 96, 10), "blue", bbox=(14, 14, 114, 114))
 
 
-@sym("1f1ae", "tomobiki symbol: the characters tomobiki in pearl on a glossy purple rounded square")
+@sym("1f1ae", "tomobiki symbol: the characters tomobiki in pearl on a purple rounded square")
 def _(g):
     P(g, rr(8, 8, 112, 112, 26), "purple", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
     kanji(g, "友引", 64, 64, 86, "pearl", 1.4)

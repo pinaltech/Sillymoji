@@ -33,10 +33,9 @@ THROAT = _P["mouth"]["throat"]
 LIP_SEAM = _P["mouth"]["lipSeam"]
 
 SPHERE = 'gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28"'
-# Bounding-box units let both glows reach zero at the ellipse edge; user-space ones were cut off mid-fade.
+# Bounding-box units let the bounce reach zero at the ellipse edge; a user-space one was cut off mid-fade.
 GLOW_BOX = 'cx="50%" cy="50%" r="50%"'
 BOUNCE_ELL = 'cx="66" cy="116" rx="46" ry="20"'
-CROWN_ELL = 'cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)"'
 
 
 def lens(mid=52, low=82):

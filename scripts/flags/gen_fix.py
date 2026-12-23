@@ -87,7 +87,7 @@ def run(only):
         desc, layers, base = fn()
         layers = emblem.settle(stem, layers)
         title = f"Flag: {nm} ({A.title_codes(stem)})"
-        full = f"Sillymoji flag of {nm} emoji: a softly waving cloth with {desc}, with satin wave overlay and periwinkle hem.".replace("&", "and")
+        full = f"Sillymoji flag of {nm} emoji: a softly waving cloth with {desc}, with soft wave shading and periwinkle hem.".replace("&", "and")
         flaglib.build(stem, title, full, layers, keys_used(layers, base), base=base)
     print("flags written:", len(FIX) if not only else "selected")
 

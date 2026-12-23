@@ -8,7 +8,7 @@
     <filter id="s1f5ef-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f5ef-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1f5ef-bub-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="41.32" r="73.96" fx="46.64" fy="19.71">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#F4F5FD" />
       <stop offset="30%" stop-color="#F4F5FD" />
       <stop offset="60%" stop-color="#D8DDF1" />
       <stop offset="86%" stop-color="#B3BDE0" />
@@ -19,14 +19,9 @@
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f5ef-bub-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="19.71" r="33.09">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
-      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f5ef-clip-bub"><path d="M 57.19 7.38 Q 60 4 62.81 7.38 L 69.84 15.85 Q 72.65 19.23 76.98 18.45 L 87.81 16.48 Q 92.14 15.7 92.12 20.1 L 92.06 31.1 Q 92.04 35.5 95.86 37.68 L 105.42 43.14 Q 109.24 45.32 106.4 48.67 L 99.28 57.07 Q 96.44 60.42 97.96 64.55 L 101.78 74.87 Q 103.3 79 98.96 79.74 L 88.12 81.6 Q 83.78 82.34 84.89 86.6 L 90.89 109.74 Q 92 114 89.18 110.62 L 74.82 93.38 Q 72 90 67.88 91.55 L 47.02 99.43 Q 42.9 100.98 41.41 96.84 L 37.7 86.49 Q 36.22 82.34 31.88 81.6 L 21.04 79.74 Q 16.7 79 18.22 74.87 L 22.04 64.55 Q 23.56 60.42 20.72 57.07 L 13.6 48.67 Q 10.76 45.32 14.58 43.14 L 24.14 37.68 Q 27.96 35.5 27.94 31.1 L 27.88 20.1 Q 27.86 15.7 32.19 16.48 L 43.02 18.45 Q 47.35 19.23 50.16 15.85 Z" /></clipPath>
     <radialGradient id="s1f5ef-zig-base" gradientUnits="userSpaceOnUse" cx="56.96" cy="50.96" r="29.86" fx="52.89" fy="41.14">
-      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
       <stop offset="56%" stop-color="#E53650" />
       <stop offset="84%" stop-color="#C9164B" />
@@ -37,11 +32,6 @@
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f5ef-zig-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="41.14" r="13.36">
-      <stop offset="0%" stop-color="#FFCFB3" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1f5ef-clip-zig" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 46 40 L 64 56 L 50 62 L 72 78" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" /></mask>
   </defs>
 
@@ -50,7 +40,6 @@
     <g fill="url(#s1f5ef-bub-base)"><path d="M 57.19 7.38 Q 60 4 62.81 7.38 L 69.84 15.85 Q 72.65 19.23 76.98 18.45 L 87.81 16.48 Q 92.14 15.7 92.12 20.1 L 92.06 31.1 Q 92.04 35.5 95.86 37.68 L 105.42 43.14 Q 109.24 45.32 106.4 48.67 L 99.28 57.07 Q 96.44 60.42 97.96 64.55 L 101.78 74.87 Q 103.3 79 98.96 79.74 L 88.12 81.6 Q 83.78 82.34 84.89 86.6 L 90.89 109.74 Q 92 114 89.18 110.62 L 74.82 93.38 Q 72 90 67.88 91.55 L 47.02 99.43 Q 42.9 100.98 41.41 96.84 L 37.7 86.49 Q 36.22 82.34 31.88 81.6 L 21.04 79.74 Q 16.7 79 18.22 74.87 L 22.04 64.55 Q 23.56 60.42 20.72 57.07 L 13.6 48.67 Q 10.76 45.32 14.58 43.14 L 24.14 37.68 Q 27.96 35.5 27.94 31.1 L 27.88 20.1 Q 27.86 15.7 32.19 16.48 L 43.02 18.45 Q 47.35 19.23 50.16 15.85 Z" /></g>
     <g clip-path="url(#s1f5ef-clip-bub)">
       <ellipse cx="64" cy="114.98" rx="48.21" ry="39.29" fill="url(#s1f5ef-bub-bounce)" />
-      <ellipse cx="56.29" cy="19.71" rx="32.79" ry="17.68" transform="rotate(-10 56.29 19.71)" fill="url(#s1f5ef-bub-crown)" />
     </g>
     <g clip-path="url(#s1f5ef-clip-bub)"><path d="M 57.19 7.38 Q 60 4 62.81 7.38 L 69.84 15.85 Q 72.65 19.23 76.98 18.45 L 87.81 16.48 Q 92.14 15.7 92.12 20.1 L 92.06 31.1 Q 92.04 35.5 95.86 37.68 L 105.42 43.14 Q 109.24 45.32 106.4 48.67 L 99.28 57.07 Q 96.44 60.42 97.96 64.55 L 101.78 74.87 Q 103.3 79 98.96 79.74 L 88.12 81.6 Q 83.78 82.34 84.89 86.6 L 90.89 109.74 Q 92 114 89.18 110.62 L 74.82 93.38 Q 72 90 67.88 91.55 L 47.02 99.43 Q 42.9 100.98 41.41 96.84 L 37.7 86.49 Q 36.22 82.34 31.88 81.6 L 21.04 79.74 Q 16.7 79 18.22 74.87 L 22.04 64.55 Q 23.56 60.42 20.72 57.07 L 13.6 48.67 Q 10.76 45.32 14.58 43.14 L 24.14 37.68 Q 27.96 35.5 27.94 31.1 L 27.88 20.1 Q 27.86 15.7 32.19 16.48 L 43.02 18.45 Q 47.35 19.23 50.16 15.85 Z" fill="none" stroke="#98A4D2" stroke-opacity="0.75" stroke-width="3.6" filter="url(#s1f5ef-blur-ridge)" /></g>
   </g>
@@ -60,7 +49,6 @@
     <g mask="url(#s1f5ef-clip-zig)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f5ef-zig-base)" />
       <ellipse cx="59" cy="84.45" rx="16.96" ry="17.86" fill="url(#s1f5ef-zig-bounce)" />
-      <ellipse cx="56.29" cy="41.14" rx="11.54" ry="8.04" transform="rotate(-10 56.29 41.14)" fill="url(#s1f5ef-zig-crown)" />
 
     </g>
   </g>

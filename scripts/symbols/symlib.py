@@ -4,21 +4,23 @@ Everything a symbol needs, built from a handful of primitives:
 
 * `Shape`   - a list of white-masked primitives (strokes / fills / glyph outlines) that can be
               re-rendered in any colour, optionally "grown" (used for periwinkle hems).
-* `lit()`   - Shader 1/9 satin volume (base radial + bottom bounce + crown bloom) poured through a
+* `lit()`   - Shader 1/9 satin volume (base radial + bottom bounce; crown bloom on glass and metal) poured through a
               <mask> built from a Shape, plus a soft chromatic contact shadow (Spec 03, 12.1, 12.2).
-* `tile()`  - the shared 98x98 / rx 22 satin badge with 2.5px top bevel glow and deepened lip (Spec 06.9).
+* `tile()`  - the shared 98x98 / rx 22 satin badge with a deepened lower lip (Spec 06.9).
 * `pict()`  - bold rounded white pictograms standing on a tile (shadowed in the tile's deep hue).
 * `sphere()`- r=56 three-pass sphere for circles / emissives.
 
 Only absolute M L C Q Z (and H V from glyph data) commands are authored, so bounding boxes
 are exact enough to anchor gradients.
 """
-import json, math, os, re
+import json, math, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "src", "regular", "09-symbols")
 
 from glyph_data import GLYPHS  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "scripts", "lib"))
+from shine import shines  # noqa: E402
 
 
 def f(v):
@@ -326,7 +328,8 @@ def shape_rrect(x, y, w, h, rx):
 # ------------------------------------------------------------------------------ glyph canvas
 class G:
     def __init__(self, stem, title, desc):
-        self.stem, self.title, self.desc = stem, title, desc
+        # many descriptions insert a colour name after "a"
+        self.stem, self.title, self.desc = stem, title, re.sub(r"\ba (?=orange\b)", "an ", desc)
         self.defs, self.layers, self._ids = [], [], set()
 
     def i(self, name):
@@ -364,8 +367,11 @@ def esc(s):
 
 # ------------------------------------------------------------------------------ shading
 def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=False, bounce=None,
-        gloss=True, shadow_off=(1.0, 1.6), crown=0.5, flat=False):
-    """Pour a satin volume through `shape` (see module doc)."""
+        gloss=True, shadow_off=(1.0, 1.6), crown=0.5, flat=False, shine=None):
+    """Pour a satin volume through `shape` (see module doc). `crown` and `gloss` only apply where the surface shines:
+    decided by the ramp and stem (scripts/lib/shine.py) unless `shine` is given."""
+    if shine is None:
+        shine = shines(ramp, g.stem)
     rp = RAMPS[ramp] if isinstance(ramp, str) else ramp
     sbb = shape.bbox()
     x0, y0, x1, y1 = bbox or sbb
@@ -390,14 +396,15 @@ def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=Fals
     else:
         g.defs.append(
             f'<radialGradient id="{base}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .45 * w)}" cy="{f(y0 + .34 * h)}" r="{f(.74 * m)}" fx="{f(x0 + .30 * w)}" fy="{f(y0 + .12 * h)}">'
-            f'<stop offset="0%" stop-color="{rp["highlight"]}" /><stop offset="26%" stop-color="{rp["core"]}" />'
+            f'<stop offset="0%" stop-color="{rp["highlight" if shine else "core"]}" /><stop offset="26%" stop-color="{rp["core"]}" />'
             f'<stop offset="58%" stop-color="{mix(rp["core"], rp["falloff"], .55)}" /><stop offset="86%" stop-color="{rp["falloff"]}" />'
             f'<stop offset="100%" stop-color="{mix(rp["falloff"], rp["deep"], .8)}" /></radialGradient>')
     bc = bounce or rp["bounce"]
     g.defs.append(f'<radialGradient id="{bnc}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .5 * w)}" cy="{f(y1 + .03 * h)}" r="{f(.46 * m)}">'
                   f'<stop offset="0%" stop-color="{bc}" stop-opacity="0.70" /><stop offset="50%" stop-color="{bc}" stop-opacity="0.30" /><stop offset="100%" stop-color="{bc}" stop-opacity="0" /></radialGradient>')
-    g.defs.append(f'<radialGradient id="{crw}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .34 * w)}" cy="{f(y0 + .17 * h)}" r="{f(.32 * m)}">'
-                  f'<stop offset="0%" stop-color="{mix(rp["highlight"], "#FFFFFF", .55)}" stop-opacity="{crown}" /><stop offset="100%" stop-color="{rp["highlight"]}" stop-opacity="0" /></radialGradient>')
+    if shine:
+        g.defs.append(f'<radialGradient id="{crw}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .34 * w)}" cy="{f(y0 + .17 * h)}" r="{f(.32 * m)}">'
+                      f'<stop offset="0%" stop-color="{mix(rp["highlight"], "#FFFFFF", .55)}" stop-opacity="{crown}" /><stop offset="100%" stop-color="{rp["highlight"]}" stop-opacity="0" /></radialGradient>')
     xml = ""
     shc = rp["deep"] if shadow == "auto" else shadow
     if shc:
@@ -406,8 +413,10 @@ def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=Fals
         shx = f'<g transform="translate({f(shadow_off[0])} {f(shadow_off[1])})" filter="url(#{bl})" opacity="{shadow_op}">{shape.render(shc, grow=0.6)}</g>'
         xml += f'<g clip-path="url(#{guard})">{shx}</g>\n    '
     xml += f'<g {"clip-path" if single else "mask"}="url(#{mid})"><rect {rb} fill="url(#{base})" />'
-    xml += f'<rect {rb} fill="url(#{bnc})" /><rect {rb} fill="url(#{crw})" />'
-    if gloss and not flat:
+    xml += f'<rect {rb} fill="url(#{bnc})" />'
+    if shine:
+        xml += f'<rect {rb} fill="url(#{crw})" />'
+    if gloss and shine and not flat:
         sf = g.blur(1.1)
         xml += (f'<ellipse cx="{f(x0 + .30 * w)}" cy="{f(y0 + .20 * h)}" rx="{f(.17 * w)}" ry="{f(.055 * h + 1.2)}" transform="rotate(-24 {f(x0 + .30 * w)} {f(y0 + .20 * h)})" '
                 f'fill="#FFFFFF" fill-opacity="0.26" filter="url(#{sf})" />')
@@ -451,21 +460,18 @@ def dark_rim(g, shape, op=0.55, k=(3.0, 3.4), color="#B3BCFF", name="drim"):
 
 
 def tile(g, ramp, x=15, y=15, w=98, h=98, rx=22, name="tile", hem=False, gloss=True):
-    """The shared satin badge: bevel glow top, deepened lower lip."""
+    """The shared satin badge with a deepened lower lip."""
     rp = RAMPS[ramp] if isinstance(ramp, str) else ramp
     sh = shape_rrect(x, y, w, h, rx)
     lit(g, name, sh, ramp, bbox=(x, y, x + w, y + h), shadow_op=0.26, shadow_off=(1.0, 2.0), hem=hem, gloss=gloss)
     cid = g.i(f"{name}-clip")
     g.defs.append(f'<clipPath id="{cid}"><path d="{rrect_d(x, y, w, h, rx)}" /></clipPath>')
-    top, low = g.i(f"{name}-bevel"), g.i(f"{name}-lip")
-    g.defs.append(f'<linearGradient id="{top}" gradientUnits="userSpaceOnUse" x1="0" y1="{f(y)}" x2="0" y2="{f(y + .55 * h)}"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>')
+    low = g.i(f"{name}-lip")
     g.defs.append(f'<linearGradient id="{low}" gradientUnits="userSpaceOnUse" x1="0" y1="{f(y + .78 * h)}" x2="0" y2="{f(y + h)}"><stop offset="0%" stop-color="{rp["deep"]}" stop-opacity="0" /><stop offset="100%" stop-color="{rp["deep"]}" stop-opacity="0.42" /></linearGradient>')
     outer = "M 0 0 H 128 V 128 H 0 Z "
-    topcut = rrect_d(x + 2, y + 2.5, w - 4, h, rx - 1.5)
     lowcut = rrect_d(x + 2, y - 3.5, w - 4, h, rx - 1.5)
-    g.layer(name + "-bevel",
-            f'<g clip-path="url(#{cid})"><path d="{outer}{topcut}" fill-rule="evenodd" fill="url(#{top})" />'
-            f'<path d="{outer}{lowcut}" fill-rule="evenodd" fill="url(#{low})" /></g>')
+    g.layer(name + "-lip",
+            f'<g clip-path="url(#{cid})"><path d="{outer}{lowcut}" fill-rule="evenodd" fill="url(#{low})" /></g>')
 
 
 def pict(g, name, shape, ramp, bbox=None, op=0.4, white="pearl"):

@@ -4,23 +4,20 @@
 
   <defs>
     <clipPath id="s2622-orb-mask"><circle cx="64" cy="64" r="56" /></clipPath>
-    <radialGradient id="s2622-orb-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s2622-orb-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s2622-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2622-orb-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
     <clipPath id="s2622-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s2622-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s2622-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s2622-mark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="8.5" fill="#FFFFFF" /><path d="M 41.5 25.03 C 55.42 16.99 72.58 16.99 86.5 25.03 L 72.5 49.28 C 67.24 46.24 60.76 46.24 55.5 49.28 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" /><path d="M 109 64 C 109 80.08 100.42 94.93 86.5 102.97 L 72.5 78.72 C 77.76 75.69 81 70.07 81 64 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" /><path d="M 41.5 102.97 C 27.58 94.93 19 80.08 19 64 L 47 64 C 47 70.07 50.24 75.69 55.5 78.72 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" /></mask>
     <linearGradient id="s2622-mark-base" gradientUnits="userSpaceOnUse" x1="17.5" y1="15.49" x2="110.5" y2="104.47"><stop offset="0%" stop-color="#6B5066" /><stop offset="45%" stop-color="#43283D" /><stop offset="100%" stop-color="#3B1A2E" /></linearGradient>
     <radialGradient id="s2622-mark-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="107.14" r="42.78"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2622-mark-crown" gradientUnits="userSpaceOnUse" cx="49.12" cy="30.62" r="29.76"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.15" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-orb">
     <g clip-path="url(#s2622-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2622-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="56" fill="#E8782A" stroke="#E8782A" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s2622-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2622-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-orb-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-orb-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2622-blur-11)" /></g>
+    <g clip-path="url(#s2622-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2622-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-orb-bounce)" /></g>
   </g>
   <g id="layer-mark">
-    <g mask="url(#s2622-mark-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2622-mark-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-mark-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-mark-crown)" /></g>
+    <g mask="url(#s2622-mark-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2622-mark-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2622-mark-bounce)" /></g>
   </g>
 </svg>

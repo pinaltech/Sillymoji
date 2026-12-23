@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4a2 desc-1f4a2">
   <title id="title-1f4a2">Anger Symbol (U+1F4A2)</title>
-  <desc id="desc-1f4a2">Sillymoji anger symbol: the manga popping-vein mark, four thick glossy red strokes, each bending through its own quadrant with the bend toward the centre, leaving an open cross between them, shaded with the Red Ramp and lit from the upper left.</desc>
+  <desc id="desc-1f4a2">Sillymoji anger symbol: the manga popping-vein mark, four thick red strokes, each bending through its own quadrant with the bend toward the centre, leaving an open cross between them, shaded with the Red Ramp and lit from the upper left.</desc>
 
   <defs>
     <filter id="s1f4a2-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -8,7 +8,7 @@
     <filter id="s1f4a2-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f4a2-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1f4a2-veins-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="46.64" r="73.29" fx="46.64" fy="25.43">
-      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
       <stop offset="56%" stop-color="#E53650" />
       <stop offset="84%" stop-color="#C9164B" />
@@ -19,11 +19,6 @@
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f4a2-veins-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="25.43" r="32.79">
-      <stop offset="0%" stop-color="#FFCFB3" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1f4a2-clip-veins" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 50 17 C 53 42 42 53 17 50" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 78 17 C 75 42 86 53 111 50" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 50 111 C 53 86 42 75 17 78" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 78 111 C 75 86 86 75 111 78" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></mask>
   </defs>
 
@@ -32,7 +27,6 @@
     <g mask="url(#s1f4a2-clip-veins)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f4a2-veins-base)" />
       <ellipse cx="64" cy="118.96" rx="48.21" ry="38.57" fill="url(#s1f4a2-veins-bounce)" />
-      <ellipse cx="56.29" cy="25.43" rx="32.79" ry="17.36" transform="rotate(-10 56.29 25.43)" fill="url(#s1f4a2-veins-crown)" />
 <g transform="translate(-1.6 -2.6)" fill="none" stroke="#FFE9DC" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" filter="url(#s1f4a2-blur-soft)"><path d="M 50 17 C 53 42 42 53 17 50" /><path d="M 78 17 C 75 42 86 53 111 50" /><path d="M 50 111 C 53 86 42 75 17 78" /><path d="M 78 111 C 75 86 86 75 111 78" /></g>
     </g>
   </g>

@@ -1,24 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3fc desc-1f3fc">
   <title id="title-1f3fc">Medium-light skin tone (U+1F3FC)</title>
-  <desc id="desc-1f3fc">Sillymoji medium-light skin tone: satin rounded-square swatch of the Fitzpatrick medium-light skin tone, with a lit upper-left highlight, a richer lower rim and one uninterrupted surface</desc>
+  <desc id="desc-1f3fc">Sillymoji medium-light skin tone: satin rounded-square swatch of the Fitzpatrick medium-light skin tone, with a richer lower rim and one uninterrupted surface</desc>
 
   <defs>
     <clipPath id="s1f3fc-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
-    <radialGradient id="s1f3fc-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#FFE3C7" /><stop offset="26%" stop-color="#EDB58E" /><stop offset="58%" stop-color="#DB9977" /><stop offset="86%" stop-color="#CC8264" /><stop offset="100%" stop-color="#B6685D" /></radialGradient>
+    <radialGradient id="s1f3fc-tile-base" gradientUnits="userSpaceOnUse" cx="59.1" cy="48.32" r="72.52" fx="44.4" fy="26.76"><stop offset="0%" stop-color="#EDB58E" /><stop offset="26%" stop-color="#EDB58E" /><stop offset="58%" stop-color="#DB9977" /><stop offset="86%" stop-color="#CC8264" /><stop offset="100%" stop-color="#B6685D" /></radialGradient>
     <radialGradient id="s1f3fc-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#EB8F9B" stop-opacity="0.70" /><stop offset="50%" stop-color="#EB8F9B" stop-opacity="0.30" /><stop offset="100%" stop-color="#EB8F9B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f3fc-tile-crown" gradientUnits="userSpaceOnUse" cx="48.32" cy="31.66" r="31.36"><stop offset="0%" stop-color="#FFF2E6" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE3C7" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f3fc-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s1f3fc-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f3fc-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
-    <linearGradient id="s1f3fc-tile-bevel" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="68.9"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
     <linearGradient id="s1f3fc-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#B0615B" stop-opacity="0" /><stop offset="100%" stop-color="#B0615B" stop-opacity="0.42" /></linearGradient>
   </defs>
 
   <g id="layer-tile">
     <g clip-path="url(#s1f3fc-clip-guard)"><g transform="translate(1 2)" filter="url(#s1f3fc-blur-16)" opacity="0.26"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" fill="#B0615B" stroke="#B0615B" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s1f3fc-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fc-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fc-tile-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fc-tile-crown)" /></g>
+    <g clip-path="url(#s1f3fc-tile-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fc-tile-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3fc-tile-bounce)" /></g>
   </g>
-  <g id="layer-tile-bevel">
-    <g clip-path="url(#s1f3fc-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 38 C 17 26.52 26.02 17.5 37.5 17.5 L 90.5 17.5 C 101.98 17.5 111 26.52 111 38 L 111 95 C 111 106.48 101.98 115.5 90.5 115.5 L 37.5 115.5 C 26.02 115.5 17 106.48 17 95 Z" fill-rule="evenodd" fill="url(#s1f3fc-tile-bevel)" /><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s1f3fc-tile-lip)" /></g>
+  <g id="layer-tile-lip">
+    <g clip-path="url(#s1f3fc-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s1f3fc-tile-lip)" /></g>
   </g>
 </svg>

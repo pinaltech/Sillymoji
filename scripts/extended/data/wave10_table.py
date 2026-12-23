@@ -3,8 +3,8 @@
 Every glyph is classified from its Unicode name into a style:
   bare     satin font outline                       squared  rounded square with a pearl abbreviation
   term     Legacy Computing cell art on the plum terminal tablet, placed in its true character cell
-  ball     glossy disc with pearl text (circled)    ball2    disc with an inner pearl ring (double circled)
-  sq       glossy rounded square with pearl text    sqglyph  rounded square with the pearl compatibility glyph (CJK units)
+  ball     disc with pearl text (circled)    ball2    disc with an inner pearl ring (double circled)
+  sq       rounded square with pearl text    sqglyph  rounded square with the pearl compatibility glyph (CJK units)
   cells    procedural block mosaics (octants, separated sextants/quadrants, sixteenths, fractional blocks)
   outlined procedural outlined Latin letters and digits"""
 import re

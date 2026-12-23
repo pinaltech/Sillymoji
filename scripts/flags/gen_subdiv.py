@@ -359,7 +359,7 @@ def build_one(code, name):
     aspect = TRACED[code][0]["aspect"]
     L = settle(code, L, W / H if aspect > 3 else aspect)
     title = f"Flag: {name} ({title_codes(stem)})".replace("&", "and")
-    desc = f"Sillymoji flag of {name} subdivision tag sequence: a softly waving stylised cloth in the regional colours, with satin wave overlay and periwinkle hem.".replace("&", "and")
+    desc = f"Sillymoji flag of {name} subdivision tag sequence: a softly waving stylised cloth in the regional colours, with soft wave shading and periwinkle hem.".replace("&", "and")
     used = []
     for it in L:
         for k in (it[1], it[2][0] if it[2] else None):

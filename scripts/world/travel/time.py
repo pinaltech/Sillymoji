@@ -91,7 +91,6 @@ def _(g):
     P(g, d, "red", sh=False, flat=True)
     ticks(g, 64, 68, 39)
     I(g, Shape().disc(64, 68, 4.4), INKC)
-    HL(g, arc(64, 68, 45, 205, 250), 3, 0.5)
 
 
 @sym("1f570", "mantelpiece clock: arched wooden case on a base, gold-rimmed pearl face and a small pendulum window")
@@ -104,7 +103,6 @@ def _(g):
     hands(g, 64, 56, 22, 10, 10, wid=0.65, hl=11.5, ml=14.2, hub=2.8)
     P(g, rr(46, 86, 36, 14, 6), "plum", sh=False, flat=True)
     P(g, circ(64, 93, 4.6), "gold", sh=False)
-    HL(g, "M 42 44 Q 45 30 56 24", 2.8, 0.45)
 
 
 def glass_body():

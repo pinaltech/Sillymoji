@@ -4,13 +4,11 @@
 
   <defs>
     <mask id="s2116-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M70 0V-714H287L461 -280H473Q472 -304 470 -338.5Q468 -373 466.5 -411Q465 -449 465 -483V-714H637V0H419L242 -441H233Q235 -413 237 -374.5Q239 -336 240.5 -297.5Q242 -259 242 -230V0ZM875 -149Q824 -149 784 -171Q744 -193 720.5 -234.5Q697 -276 697 -333Q697 -419 746 -467Q795 -515 877 -515Q927 -515 967 -493Q1007 -471 1030.5 -430.5Q1054 -390 1054 -333Q1054 -246 1005.5 -197.5Q957 -149 875 -149ZM876 -249Q924 -249 924 -331Q924 -415 876 -415Q827 -415 827 -331Q827 -249 876 -249ZM702 0V-108H1052V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10.25" stroke-linejoin="round" transform="matrix(0.1 0 0 0.1 9.17 98.83)" /></mask>
-    <radialGradient id="s2116-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s2116-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s2116-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2116-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s2116-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s2116-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2116-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2116-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2116-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2116-blur-11)" /></g>
+    <g mask="url(#s2116-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2116-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2116-p0-bounce)" /></g>
   </g>
 </svg>

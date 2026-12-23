@@ -126,7 +126,7 @@ for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (pro
         ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
         Z(g, Shape().ring(64, 64, 47, 4), "gold", bbox=(14, 14, 114, 114))
         kanji(g, ch, 64, 64, 60, "gold", 1.8)
-    sym(f"{_cp:x}", f"rounded symbol for {_n}: a glossy red medallion with a thin gold ring and the gold character {_ch}")(_med)
+    sym(f"{_cp:x}", f"rounded symbol for {_n}: a red medallion with a thin gold ring and the gold character {_ch}")(_med)
 
 
 # ------------------------------------------------------------------------------ 3. Egyptian hieroglyphs
@@ -574,7 +574,7 @@ sp(0x1CC95, "right-facing fish with open mouth", FISH_OPEN, "blue", flip=True, p
 sp(0x1CC96, "flapping bird", BIRD, "teal", pal={"#": "teal", "o": "pearl"})
 
 
-@sym("1cc6f", "black neutral face: a glossy plum-black ball with two pearl oval eyes and a straight pearl mouth")
+@sym("1cc6f", "black neutral face: a plum-black ball with two pearl oval eyes and a straight pearl mouth")
 def _(g):
     ball(g, 64, 64, 56, "plum", sh=False, crown=0.5, hem="#9C8CC4")
     dark_rim(g, circ(64, 64, 56))

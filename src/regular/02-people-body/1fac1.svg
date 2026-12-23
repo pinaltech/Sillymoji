@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1fac1-fill-lung-1" gradientUnits="userSpaceOnUse" cx="37.3" cy="69" r="59.5" fx="24.88" fy="41">
-      <stop offset="0%" stop-color="#FFD0C4" />
+      <stop offset="0%" stop-color="#FF8A92" />
       <stop offset="35%" stop-color="#FF8A92" />
       <stop offset="75%" stop-color="#E04A70" />
       <stop offset="100%" stop-color="#A8294F" />
@@ -17,13 +17,8 @@
       <stop offset="50%" stop-color="#FF6EA6" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF6EA6" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1fac1-crn-lung-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(27.64 46.6) scale(19.32 15.4)">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
-    </radialGradient>
     <radialGradient id="s1fac1-fill-lung1" gradientUnits="userSpaceOnUse" cx="95.3" cy="69" r="59.5" fx="82.88" fy="41">
-      <stop offset="0%" stop-color="#FFD0C4" />
+      <stop offset="0%" stop-color="#FF8A92" />
       <stop offset="35%" stop-color="#FF8A92" />
       <stop offset="75%" stop-color="#E04A70" />
       <stop offset="100%" stop-color="#A8294F" />
@@ -36,11 +31,6 @@
       <stop offset="50%" stop-color="#FF6EA6" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF6EA6" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1fac1-crn-lung1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(85.64 46.6) scale(19.32 15.4)">
-      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1fac1-lungs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 58 36 C 55 30.67 46 32.33 40 34 C 34 35.67 26.67 40 22 46 C 17.33 52 13.33 62.33 12 70 C 10.67 77.67 12 86.33 14 92 C 16 97.67 19 102 24 104 C 29 106 38.67 106 44 104 C 49.33 102 53.67 98.33 56 92 C 58.33 85.67 57.67 75.33 58 66 C 58.33 56.67 61 41.33 58 36 Z" fill="#FFFFFF" /><path d="M 70 36 C 73 30.67 82 32.33 88 34 C 94 35.67 101.33 40 106 46 C 110.67 52 114.67 62.33 116 70 C 117.33 77.67 116 86.33 114 92 C 112 97.67 109 102 104 104 C 99 106 89.33 106 84 104 C 78.67 102 74.33 98.33 72 92 C 69.67 85.67 70.33 75.33 70 66 C 69.67 56.67 67 41.33 70 36 Z" fill="#FFFFFF" />
     </mask>
@@ -48,7 +38,7 @@
       <feGaussianBlur stdDeviation="1.4" />
     </filter>
     <radialGradient id="s1fac1-fill-airway" gradientUnits="userSpaceOnUse" cx="66.62" cy="39" r="56.44" fx="52.47" fy="12.44">
-      <stop offset="0%" stop-color="#FFE0D6" />
+      <stop offset="0%" stop-color="#FFAAA5" />
       <stop offset="38%" stop-color="#FFAAA5" />
       <stop offset="78%" stop-color="#E36B78" />
       <stop offset="100%" stop-color="#B83B5E" />
@@ -63,9 +53,9 @@
 
   <g id="layer-body-part">
     <path d="M 58 36 C 55 30.67 46 32.33 40 34 C 34 35.67 26.67 40 22 46 C 17.33 52 13.33 62.33 12 70 C 10.67 77.67 12 86.33 14 92 C 16 97.67 19 102 24 104 C 29 106 38.67 106 44 104 C 49.33 102 53.67 98.33 56 92 C 58.33 85.67 57.67 75.33 58 66 C 58.33 56.67 61 41.33 58 36 Z" fill="url(#s1fac1-fill-lung-1)" fill-opacity="1" />
-    <g clip-path="url(#s1fac1-clip-lung-1)"><rect x="10" y="83" width="50" height="25.8" fill="url(#s1fac1-bnc-lung-1)" /><rect x="12" y="34" width="46" height="42" fill="url(#s1fac1-crn-lung-1)" /></g>
+    <g clip-path="url(#s1fac1-clip-lung-1)"><rect x="10" y="83" width="50" height="25.8" fill="url(#s1fac1-bnc-lung-1)" /></g>
     <path d="M 70 36 C 73 30.67 82 32.33 88 34 C 94 35.67 101.33 40 106 46 C 110.67 52 114.67 62.33 116 70 C 117.33 77.67 116 86.33 114 92 C 112 97.67 109 102 104 104 C 99 106 89.33 106 84 104 C 78.67 102 74.33 98.33 72 92 C 69.67 85.67 70.33 75.33 70 66 C 69.67 56.67 67 41.33 70 36 Z" fill="url(#s1fac1-fill-lung1)" fill-opacity="1" />
-    <g clip-path="url(#s1fac1-clip-lung1)"><rect x="68" y="83" width="50" height="25.8" fill="url(#s1fac1-bnc-lung1)" /><rect x="70" y="34" width="46" height="42" fill="url(#s1fac1-crn-lung1)" /></g>
+    <g clip-path="url(#s1fac1-clip-lung1)"><rect x="68" y="83" width="50" height="25.8" fill="url(#s1fac1-bnc-lung1)" /></g>
     <g mask="url(#s1fac1-lungs-mask)"><path d="M 60.53 40.13 L 46.8 52.42 A 4.8 4.8 0 0 0 53.04 59.71 L 67.3 48.02 A 5.2 5.2 0 1 0 60.53 40.13 Z M 45.9 53.51 L 38.41 65.82 A 4.2 4.2 0 0 0 45.39 70.47 L 53.88 58.83 A 4.8 4.8 0 1 0 45.9 53.51 Z M 60.7 48.02 L 74.96 59.71 A 4.8 4.8 0 0 0 81.2 52.42 L 67.47 40.13 A 5.2 5.2 0 1 0 60.7 48.02 Z M 74.12 58.83 L 82.61 70.47 A 4.2 4.2 0 0 0 89.59 65.82 L 82.1 53.51 A 4.8 4.8 0 1 0 74.12 58.83 Z M 57.8 12 L 57.8 45 A 6.2 6.2 0 0 0 70.2 45 L 70.2 12 A 6.2 6.2 0 1 0 57.8 12 Z" transform="translate(1.0 1.8)" fill="#9C1143" fill-opacity="0.26" filter="url(#s1fac1-blur-1_4)" /></g>
     <path d="M 60.53 40.13 L 46.8 52.42 A 4.8 4.8 0 0 0 53.04 59.71 L 67.3 48.02 A 5.2 5.2 0 1 0 60.53 40.13 Z M 45.9 53.51 L 38.41 65.82 A 4.2 4.2 0 0 0 45.39 70.47 L 53.88 58.83 A 4.8 4.8 0 1 0 45.9 53.51 Z M 60.7 48.02 L 74.96 59.71 A 4.8 4.8 0 0 0 81.2 52.42 L 67.47 40.13 A 5.2 5.2 0 1 0 60.7 48.02 Z M 74.12 58.83 L 82.61 70.47 A 4.2 4.2 0 0 0 89.59 65.82 L 82.1 53.51 A 4.8 4.8 0 1 0 74.12 58.83 Z M 57.8 12 L 57.8 45 A 6.2 6.2 0 0 0 70.2 45 L 70.2 12 A 6.2 6.2 0 1 0 57.8 12 Z" fill="url(#s1fac1-fill-airway)" fill-opacity="1" />
     <g clip-path="url(#s1fac1-clip-tr-rings)" fill="none" stroke="#B83B5E" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"><path d="M 59 18 Q 64 19.6 69 18" /><path d="M 59 25 Q 64 26.6 69 25" /><path d="M 59 32 Q 64 33.6 69 32" /><path d="M 59 39 Q 64 40.6 69 39" /></g>

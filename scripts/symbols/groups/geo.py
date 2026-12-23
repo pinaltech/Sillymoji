@@ -14,7 +14,7 @@ for _stem, _c in (("1f534", "red"), ("1f7e0", "orange"), ("1f7e1", "yellow"), ("
             sphere(g, COL[c], r=r, hem=("#7E8BC4" if c == "white" else ("#9C8CC4" if c == "black" else False)))
             edge_band(g, c, Shape().disc(64, 64, r))
         return fn
-    sym(_stem, f"glossy satin {_c} sphere filling the full circle keyline with a soft bottom bounce and upper-left bloom")(_mk(_c))
+    sym(_stem, f"satin {_c} sphere filling the full circle keyline with a soft bottom bounce")(_mk(_c))
 
 
 def sq(g, c, size):
@@ -37,7 +37,7 @@ def edge_band(g, c, shape):
 
 for _stem, _c in (("1f7e5", "red"), ("1f7e7", "orange"), ("1f7e8", "yellow"), ("1f7e9", "green"), ("1f7e6", "blue"),
                   ("1f7ea", "purple"), ("1f7eb", "brown"), ("2b1b", "black"), ("2b1c", "white")):
-    sym(_stem, f"large satin {_c} rounded square tile with a top bevel glow and deepened lower lip")(
+    sym(_stem, f"large satin {_c} rounded square tile with deepened lower lip")(
         (lambda c: lambda g: sq(g, c, 98))(_c))
 
 for _stem, _c, _s, _n in (("25fc", "black", 76, "medium"), ("25fb", "white", 76, "medium"), ("25fe", "black", 56, "medium-small"),
@@ -56,12 +56,12 @@ sym("1f538", "small satin orange diamond with rounded corners")(lambda g: diamon
 sym("1f539", "small satin blue diamond with rounded corners")(lambda g: diamond(g, "blue", 33, 8))
 
 
-@sym("1f53a", "glossy red upward triangle with rounded corners")
+@sym("1f53a", "red upward triangle with rounded corners")
 def _(g):
     lit(g, "tri", Shape().fill(rpoly([(64, 12), (120, 110), (8, 110)], 12)), "red", bbox=(8, 12, 120, 110), shadow_op=0.28)
 
 
-@sym("1f53b", "glossy red downward triangle with rounded corners")
+@sym("1f53b", "red downward triangle with rounded corners")
 def _(g):
     lit(g, "tri", Shape().fill(rpoly([(64, 116), (8, 18), (120, 18)], 12)), "red", bbox=(8, 18, 120, 116), shadow_op=0.28)
 
@@ -73,7 +73,7 @@ def _(g):
     lit(g, "dot", Shape().disc(64, 64, 12), "pearl", shadow=None, gloss=False)
 
 
-@sym("1f518", "pearl radio button: a hemmed white sphere holding a glossy blue sphere")
+@sym("1f518", "pearl radio button: a hemmed white sphere holding a blue sphere")
 def _(g):
     sphere(g, "pearl", r=55, name="orb", hem="#7E8BC4")
     lit(g, "core", Shape().disc(64, 64, 31), "blue", bbox=(33, 33, 95, 95), shadow_op=0.3)

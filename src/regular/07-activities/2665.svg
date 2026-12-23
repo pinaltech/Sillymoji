@@ -1,19 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2665 desc-2665">
   <title id="title-2665">Heart suit (U+2665)</title>
-  <desc id="desc-2665">Sillymoji heart suit: heart suit: a glossy red playing-card heart</desc>
+  <desc id="desc-2665">Sillymoji heart suit: heart suit: a red playing-card heart</desc>
 
   <defs>
     <clipPath id="s2665-s-mask"><path d="M 64 108.8 C 48.4 98.4 9.4 72.4 9.4 43.8 C 9.4 23 25 12.6 38 12.6 C 51 12.6 61.4 20.4 64 30.8 C 66.6 20.4 77 12.6 90 12.6 C 103 12.6 118.6 23 118.6 43.8 C 118.6 72.4 79.6 98.4 64 108.8 Z" /></clipPath>
-    <radialGradient id="s2665-s-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="46.04" r="78.44" fx="43.2" fy="22.72"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s2665-s-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="46.04" r="78.44" fx="43.2" fy="22.72"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s2665-s-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.18" r="48.76"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2665-s-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="28.02" r="33.92"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
     <clipPath id="s2665-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s2665-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s2665-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-s">
     <g clip-path="url(#s2665-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s2665-blur-16)" opacity="0.28"><path d="M 64 108.8 C 48.4 98.4 9.4 72.4 9.4 43.8 C 9.4 23 25 12.6 38 12.6 C 51 12.6 61.4 20.4 64 30.8 C 66.6 20.4 77 12.6 90 12.6 C 103 12.6 118.6 23 118.6 43.8 C 118.6 72.4 79.6 98.4 64 108.8 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s2665-s-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2665-s-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2665-s-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2665-s-crown)" /><ellipse cx="43.2" cy="31.2" rx="17.68" ry="7.03" transform="rotate(-24 43.2 31.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2665-blur-11)" /></g>
+    <g clip-path="url(#s2665-s-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2665-s-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2665-s-bounce)" /></g>
   </g>
 </svg>

@@ -67,14 +67,9 @@ def _(g):
     sbird(g, "blue", RAMP_BELLY_SKY, "navy", "navy")
 
 
-@sym("1f426-200d-2b1b", "black bird: a glossy charcoal-indigo crow-like bird in left-facing side view with a slate beak, clipped wing sheen, long tapered tail and dark-mode rim light")
+@sym("1f426-200d-2b1b", "black bird: a charcoal-indigo crow-like bird in left-facing side view with a slate beak, long tapered tail and dark-mode rim light")
 def _(g):
     sbird(g, RAMP_CROW, None, "fur_dark", "fur_dark", bk=RAMP_BEAK_SLATE, feet_c=RAMP_BEAK_SLATE, tail_len=26)
-    # Wing sheen strictly clipped inside the wing contour (zero stray arc crossing rear body!)
-    wd = ell(66, 74, 21, 12.5)
-    g.xf = R(-20, 66, 74)
-    soft(g, Shape().stroke("M 51 71 C 61 65 73 66 82 71", 3.0), "#D6DEFF", 0.45, 0.9, clip=wd)
-    g.xf = None
     rim_all(g, op=0.55, k=(2.4, 2.8), color="#B8C4FF")
 
 
@@ -225,7 +220,7 @@ def _(g):
     I(g, "M 30 34.5 Q 37 35.5 44 37.5", "#3B1A2E", w=2.8, clip=head_d)
 
 
-@sym("1f986", "duck: a mallard in left-facing side view sitting in rippling water that covers the bottom of its body, with a glossy green head, curved white collar, yellow bill, brown chest and curled tail")
+@sym("1f986", "duck: a mallard in left-facing side view sitting in rippling water that covers the bottom of its body, with a green head, curved white collar, yellow bill, brown chest and curled tail")
 def _(g):
     # Raised slightly for better vertical canvas balance
     body_d = ell(70, 74, 40, 23.5)

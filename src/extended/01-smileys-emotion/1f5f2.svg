@@ -4,12 +4,11 @@
 
   <defs>
     <clipPath id="s1f5f2-p0-mask"><path d="M 91.68 24.76 C 99.16 14.08 96.54 11.41 85.73 18.71 L 20.07 62.99 C 15.64 65.97 16.22 69.39 21.38 70.75 L 47.21 77.54 C 50.56 78.43 51.64 81.35 49.65 84.2 L 36.32 103.24 C 28.84 113.92 31.46 116.59 42.27 109.29 L 107.93 65.01 C 112.36 62.03 111.78 58.61 106.62 57.25 L 80.79 50.46 C 77.44 49.57 76.36 46.65 78.35 43.8 Z" /></clipPath>
-    <radialGradient id="s1f5f2-p0-base" gradientUnits="userSpaceOnUse" cx="59.16" cy="47.17" r="77.83" fx="44.66" fy="24.03"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
+    <radialGradient id="s1f5f2-p0-base" gradientUnits="userSpaceOnUse" cx="59.16" cy="47.17" r="77.83" fx="44.66" fy="24.03"><stop offset="0%" stop-color="#FF8C24" /><stop offset="26%" stop-color="#FF8C24" /><stop offset="58%" stop-color="#F26B27" /><stop offset="86%" stop-color="#E8502A" /><stop offset="100%" stop-color="#C2353D" /></radialGradient>
     <radialGradient id="s1f5f2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.75" r="48.38"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f5f2-p0-crown" gradientUnits="userSpaceOnUse" cx="48.52" cy="29.29" r="33.66"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f5f2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f2-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f2-p0-crown)" /></g>
+    <g clip-path="url(#s1f5f2-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f2-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5f2-p0-bounce)" /></g>
   </g>
 </svg>

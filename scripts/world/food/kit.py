@@ -74,15 +74,6 @@ def oval(g, cx, cy, rx, ry, ramp, rot=0, **kw):
     P(g, s, ramp, bbox=(cx - rx, cy - ry, cx + rx, cy + ry) if not rot else (cx - m, cy - m, cx + m, cy + m), **kw)
 
 
-def spec(g, cx, cy, rx, ry, rot=-30, op=0.9):
-    """Hard unblurred wet-glaze specular (Spec 06 dir. 5)."""
-    I(g, Shape().fill(ell(cx, cy, rx, ry)).tf(R(rot, cx, cy)), "#FFFFFF", op=op)
-
-
-def dot_spec(g, cx, cy, r, op=0.9):
-    I(g, Shape().disc(cx, cy, r), "#FFFFFF", op=op)
-
-
 def seeds(g, pts, color="#3B1A2E", rx=1.6, ry=2.6, rot=0, op=1.0):
     s = Shape()
     for x, y in pts:
@@ -177,10 +168,6 @@ def open_rim(d):
     """Glass outline without its top edge; the rim ellipse draws that edge, and a straight line would cut across it."""
     m = re.match(r"M (\S+ \S+) L (.*) Z$", d)
     return f"M {m[2]} L {m[1]}" if m else d[:-2]
-
-
-def hl_v(g, x, y0, y1, w=3.2, op=0.8):
-    I(g, f"M {f(x)} {f(y0)} L {f(x)} {f(y1)}", "#FFFFFF", w=w, op=op)
 
 
 def tag(g, *a, **k):

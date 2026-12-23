@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f475-1f3fc-shirt-a1" gradientUnits="userSpaceOnUse" cx="54.89" cy="94.36" r="60.07" fx="43.88" fy="86.69">
-      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="0%" stop-color="#9E5CFF" />
       <stop offset="34%" stop-color="#9E5CFF" />
       <stop offset="74%" stop-color="#6A32D9" />
       <stop offset="100%" stop-color="#401C8C" />
@@ -23,7 +23,7 @@
       <stop offset="100%" stop-color="#B0615B" />
     </radialGradient>
     <radialGradient id="s1f475-1f3fc-skin-a1" gradientUnits="userSpaceOnUse" cx="61.44" cy="48.98" r="34.51" fx="55.69" fy="36.84">
-      <stop offset="0%" stop-color="#FFE3C7" />
+      <stop offset="0%" stop-color="#EDB58E" />
       <stop offset="30%" stop-color="#EDB58E" />
       <stop offset="58%" stop-color="#DC9C79" />
       <stop offset="82%" stop-color="#CC8264" />
@@ -43,11 +43,6 @@
       <stop offset="56%" stop-color="#EB8F9B" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#CC8264" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f475-1f3fc-crown-1f3fc" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#FFEBD8" stop-opacity="0.42" />
-      <stop offset="55%" stop-color="#FFE3C7" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#EDB58E" stop-opacity="0" />
-    </radialGradient>
     <filter id="s1f475-1f3fc-blur-0p9" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.9" />
     </filter>
@@ -56,7 +51,7 @@
       <stop offset="100%" stop-color="#451F38" />
     </linearGradient>
     <radialGradient id="s1f475-1f3fc-hair-silver-a1" gradientUnits="userSpaceOnUse" cx="61.44" cy="45.15" r="40.9" fx="55.69" fy="34.92">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#E9EBF6" />
       <stop offset="38%" stop-color="#E9EBF6" />
       <stop offset="78%" stop-color="#B8C2E0" />
       <stop offset="100%" stop-color="#8B96BD" />
@@ -78,7 +73,6 @@
     <ellipse cx="86.11" cy="59.21" rx="4.47" ry="5.75" fill="url(#s1f475-1f3fc-ear-1f3fc)" />
     <ellipse cx="64" cy="56.65" rx="21.73" ry="26.84" fill="url(#s1f475-1f3fc-skin-a1)" />
     <g clip-path="url(#s1f475-1f3fc-clip-head-a1)">
-      <ellipse cx="59.91" cy="41.95" rx="15.98" ry="10.99" fill="url(#s1f475-1f3fc-crown-1f3fc)" />
       <ellipse cx="64" cy="81.57" rx="20.45" ry="10.22" fill="url(#s1f475-1f3fc-bounce-1f3fc)" />
       <ellipse cx="49.94" cy="65.98" rx="6.65" ry="4.6" fill="url(#s1f475-1f3fc-blush-1f3fc)" />
       <ellipse cx="78.06" cy="65.98" rx="6.65" ry="4.6" fill="url(#s1f475-1f3fc-blush-1f3fc)" />
@@ -88,6 +82,5 @@
     <path id="smile-a1" d="M 57.48 69.82 Q 64 75.18 70.52 69.82" fill="none" stroke="#3B1A2E" stroke-width="2.81" stroke-linecap="round" />
     <ellipse cx="55.95" cy="58.31" rx="7.16" ry="6.8" fill="#FFFFFF" fill-opacity="0.12" stroke="#3B1A2E" stroke-width="1.66" /><ellipse cx="72.05" cy="58.31" rx="7.16" ry="6.8" fill="#FFFFFF" fill-opacity="0.12" stroke="#3B1A2E" stroke-width="1.66" /><path d="M 62.98 57.8 Q 64 55.76 65.02 57.8" fill="none" stroke="#3B1A2E" stroke-width="1.66" stroke-linecap="round" />
     <path d="M 41.38 56.78 C 40.1 38.89 49.05 21.76 64 21.76 C 78.95 21.76 87.9 38.89 86.62 56.78 C 83.56 47.58 77.16 39.4 67.96 36.07 C 65.15 35.05 61.83 34.8 59.27 36.33 C 51.86 40.42 45.47 47.83 41.38 56.78 Z" fill="url(#s1f475-1f3fc-hair-silver-a1)" />
-    <path d="M 50.2 34.67 C 56.08 28.53 65.15 26.74 73.59 29.04" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.81" stroke-linecap="round" filter="url(#s1f475-1f3fc-blur-0p9)" />
   </g>
 </svg>

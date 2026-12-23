@@ -1,17 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f260 desc-1f260">
   <title id="title-1f260">Rounded symbol for fu (U+1F260)</title>
-  <desc id="desc-1f260">Sillymoji rounded symbol for fu: rounded symbol for Fu (fortune): a glossy red medallion with a thin gold ring and the gold character 福</desc>
+  <desc id="desc-1f260">Sillymoji rounded symbol for fu: rounded symbol for Fu (fortune): a red medallion with a thin gold ring and the gold character 福</desc>
 
   <defs>
     <clipPath id="s1f260-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
-    <radialGradient id="s1f260-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f260-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s1f260-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f260-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.6" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
-    <filter id="s1f260-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s1f260-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="47" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1f260-p1-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
     <radialGradient id="s1f260-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
     <radialGradient id="s1f260-p1-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s1f260-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s1f260-p2-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M585 -561H774V-512H585ZM457 -669V-404H908V-669ZM402 -817V-696H952V-817ZM611 -257V-211H541V-257ZM740 -257H810V-211H740ZM611 -105V-58H541V-105ZM740 -105H810V-58H740ZM157 -854V-671H46V-541H245C189 -436 102 -341 8 -287C29 -260 63 -186 74 -147C102 -166 130 -188 157 -213V96H299V-286C322 -259 344 -231 359 -209L408 -276V93H541V57H810V93H950V-372H408V-357C382 -379 349 -406 326 -423C365 -486 398 -555 422 -625L342 -676L318 -671H299V-854Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="28.5" stroke-linejoin="round" transform="matrix(0.06 0 0 0.06 33.68 87.94)" /></mask>
     <linearGradient id="s1f260-p2-base" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="94" y2="94"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="45%" stop-color="#FFCF38" /><stop offset="100%" stop-color="#E38D1E" /></linearGradient>
     <radialGradient id="s1f260-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="95.8" r="27.6"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
@@ -19,7 +18,7 @@
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f260-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f260-blur-11)" /></g>
+    <g clip-path="url(#s1f260-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p0-bounce)" /></g>
   </g>
   <g id="layer-p1">
     <g mask="url(#s1f260-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f260-p1-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f260-blur-11)" /></g>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f97a desc-1f97a">
   <title id="title-1f97a">Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor</title>
-  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky honey shading from a pale lemon crown through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
+  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky honey shading from clear yellow through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
 
   <defs>
     
@@ -33,7 +33,7 @@
 
     
     <radialGradient id="s1f97a-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -45,12 +45,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f97a-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     
@@ -91,7 +85,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f97a-face-base)" />
     <g clip-path="url(#s1f97a-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f97a-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f97a-face-crown)" />
     </g>
   </g>
 

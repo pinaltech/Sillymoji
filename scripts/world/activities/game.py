@@ -25,7 +25,6 @@ def _(g):
     P(g, circ(50, 82, 24), "red", sh=False, gloss=True)
     I(g, Shape().ring(50, 82, 20, 3), "#FFFFFF", op=0.9)
     P(g, circ(50, 82, 8), "gold", sh=False)
-    HL(g, arc(50, 82, 28, 200, 250), 3.6, 0.7)
 
 
 @sym("1fa81", "kite: a diamond kite quartered in red, yellow, blue and pink with crossed sticks and a long curving tail tied with small coloured bows")
@@ -50,13 +49,12 @@ def _(g):
     g.xf = None
 
 
-@sym("1f3b1", "pool 8 ball: a glossy near-black violet sphere with a pearl circle patch holding a bold black number 8 and a bright highlight")
+@sym("1f3b1", "pool 8 ball: a near-black violet sphere with a pearl circle patch holding a bold black number 8")
 def _(g):
     P(g, circ(64, 64, 56), "plum", bbox=(8, 8, 120, 120), gloss=True, crown=0.7)
     dark_rim(g, circ(64, 64, 56))
     P(g, circ(60, 54, 24), "pearl", sh=False, hem=True)
     I(g, Shape().glyphs("8", 60, 54, 28, grow=2.2), INKC)
-    HL(g, arc(64, 64, 48, 200, 250), 4.6, 0.7)
 
 
 @sym("1f52e", "crystal ball: a purple glass sphere with glowing violet swirls and small stars inside, resting on a gold stand with three feet")
@@ -103,7 +101,7 @@ def _(g):
         I(g, circ(x + 0.9, 76.4, 5.1), "#C5CCE6")
 
 
-@sym("1f579", "joystick: a slate base with a red glossy ball on a short stick, two small coloured buttons and a rounded front edge")
+@sym("1f579", "joystick: a slate base with a red ball on a short stick, two small coloured buttons and a rounded front edge")
 def _(g):
     P(g, rr(14, 76, 100, 38, 14), "slate", gloss=True)
     P(g, ell(64, 78, 24, 6), "plum", sh=False, flat=True)
@@ -234,13 +232,13 @@ def suit(g, kind):
         dark_rim(g, sh_)
 
 
-sym("2660", "spade suit: a glossy dark plum spade with an upturned heart shape and a flared stem, edged with a lilac rim light")(lambda g: suit(g, "spade"))
-sym("2665", "heart suit: a glossy red playing-card heart")(lambda g: suit(g, "heart"))
-sym("2666", "diamond suit: a glossy red playing-card diamond with softly rounded corners")(lambda g: suit(g, "diamond"))
-sym("2663", "club suit: a glossy dark plum club made of three round lobes and a flared stem, edged with a lilac rim light")(lambda g: suit(g, "club"))
+sym("2660", "spade suit: a dark plum spade with an upturned heart shape and a flared stem, edged with a lilac rim light")(lambda g: suit(g, "spade"))
+sym("2665", "heart suit: a red playing-card heart")(lambda g: suit(g, "heart"))
+sym("2666", "diamond suit: a red playing-card diamond with softly rounded corners")(lambda g: suit(g, "diamond"))
+sym("2663", "club suit: a dark plum club made of three round lobes and a flared stem, edged with a lilac rim light")(lambda g: suit(g, "club"))
 
 
-@sym("265f", "chess pawn: a glossy dark plum pawn with a round head, a flat collar, a tapering body and a wide base, edged with a lilac rim light")
+@sym("265f", "chess pawn: a dark plum pawn with a round head, a flat collar, a tapering body and a wide base, edged with a lilac rim light")
 def _(g):
     sh_ = Shape().disc(64, 30, 20).fill(rr(42, 48, 44, 12, 6)).fill("M 50 58 C 52 78 46 90 36 100 H 92 C 82 90 76 78 78 58 Z").fill(rr(28, 98, 72, 18, 8))
     lit(g, "p", sh_, "plum", bbox=(28, 10, 100, 116), shadow=None, gloss=True, hem="#B7A9D9")
@@ -319,4 +317,3 @@ def _(g):
     for x in range(86, 106, 4):
         I(g, f"M {x} 35 V 50", "#5C678F", w=1.8, op=0.8)
     I(g, "M 18 51 H 110", "#5C678F", w=1.6, op=0.5)
-    HL(g, "M 22 36 H 80", 3.4, 0.7)

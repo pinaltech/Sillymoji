@@ -95,7 +95,6 @@ def eyes(g, y=62, dx=18, r=7.5):
 
 def nose(g, x, y, w=9, h=6.5, ramp="plum"):
     P(g, rpoly([(x - w, y - h / 2), (x + w, y - h / 2), (x, y + h)], h * 0.45), ramp, sh=False, bbox=(x - w, y - h, x + w, y + h), crown=0.6)
-    I(g, Shape().fill(ell(x - w * 0.35, y - h * 0.25, w * 0.3, h * 0.18)), "#FFFFFF", op=0.55)
 
 
 def smile(g, x, y, w=10, h=6, col=INKC, wd=3.2):

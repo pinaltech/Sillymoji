@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as _tok  # noqa: E402
+from shine import matte, shines  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_BASE = os.path.join(ROOT, "src", "regular", "02-people-body")
@@ -159,13 +160,15 @@ class Doc:
             self.defs[name] = xml
         return self.ref(name)
 
-    def radial(self, name, cx, cy, r, stops, fx=None, fy=None, user=True):
+    def radial(self, name, cx, cy, r, stops, fx=None, fy=None, user=True, shine=False):
+        """fx/fy put a lit focal point at the upper left; only glass and metal (`shine`) show a hotspot there."""
         if name in self.defs:
             return self.ref(name)
         a = (f'gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}"' if user
              else f'cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}"')
         if fx is not None:
             a += f' fx="{f(fx)}" fy="{f(fy)}"'
+            stops = stops if shine else matte(stops)
         return self.add_def(name, self._grad("radialGradient", name, a, stops))
 
     def linear(self, name, x1, y1, x2, y2, stops, user=True):
@@ -614,11 +617,7 @@ class Actor:
         blush = d.radial(f"blush-{self.skin}", 0.5, 0.5, 0.5,
                          [(0, _tok.BLUSH if self.skin == "yellow" else mix(k["rimBounce"], k["edge"], 0.3), 0.38 if self.skin == "yellow" else 0.30),
                           (56, _tok.BLUSH_MID if self.skin == "yellow" else k["rimBounce"], 0.16), (100, k["falloff"], 0)], user=False)
-        crown = d.radial(f"crown-{self.skin}", 0.5, 0.5, 0.5,
-                         [(0, _tok.FACE["crown"][0][1] if self.skin == "yellow" else mix(k["highlight"], "#FFFFFF", 0.3),
-                           0.46 if self.skin == "yellow" else {"1f3fe": 0.50, "1f3ff": 0.56}.get(self.skin, 0.42)),
-                          (55, _tok.FACE["crown"][1][1] if self.skin == "yellow" else k["highlight"], 0.16), (100, k["core"], 0)], user=False)
-        inner = [self.ell(-3.2, -11.5, 12.5, 8.6, crown, head=True), self.ell(0, 19.5, 16, 8, bounce, head=True)]
+        inner = [self.ell(0, 19.5, 16, 8, bounce, head=True)]
         if self.blush:
             inner += [self.ell(-11, 7.3, 5.2, 3.6, blush, head=True), self.ell(11, 7.3, 5.2, 3.6, blush, head=True)]
         # forehead shadow (hair cap shifted down), clipped to head
@@ -685,14 +684,6 @@ class Actor:
             HAIR_PATHS[{"short": "cap_short", "bob": "cap_part", "long": "cap_part", "bun": "cap_part", "pigtails": "cap_part",
                         "curly": "cap_flat", "fringe": "cap_fringe", "tuft": "cap_flat"}[self.style]]
 
-    def _sheen(self, d, w=2.2):
-        hk = HAIR[self.hair]
-        op = hk["sheenOpacity"]
-        if self._rim_on():
-            op, w = min(0.85, op + 0.32), w * 1.6
-        return (f'<path d="{self.h(d)}" fill="none" stroke="{hk["sheen"]}" stroke-opacity="{op}" '
-                f'stroke-width="{f(w * self.s)}" stroke-linecap="round" filter="{self.doc.blur(0.9)}" />')
-
     def _hair(self):
         st = self.style
         if st in ("bald", "none"):
@@ -700,7 +691,6 @@ class Actor:
         hf = self.hair_fill(reach=36 if st in ("long", "curly") else 32)
         P = HAIR_PATHS
         back, front = self.parts["back"], self.parts["hair"]
-        sheen_main = "M -10.8 -17.2 C -6.2 -22.0 0.9 -23.4 7.5 -21.6"
         if st == "long":
             back.append(self.path(P["back_long"], hf, head=True))
         elif st == "bob":
@@ -724,10 +714,8 @@ class Actor:
         if st == "tuft":
             front.append(self.path(P[cap], hf, head=True))
             front.append(self.path("M -2.4 -24.5 C -5.5 -31 3.5 -33 4.8 -27.6 C 2.6 -29.2 0.8 -26.8 1.8 -24.4 Z", hf, head=True))
-            front.append(self._sheen("M -9 -20 C -5 -23.6 1 -24.4 5.5 -22.6", 1.8))
             return
         front.append(self.path(P[cap], hf, head=True))
-        front.append(self._sheen(sheen_main))
         if self.beard:
             self._beard(hf)
 

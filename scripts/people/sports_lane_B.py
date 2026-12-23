@@ -88,7 +88,6 @@ def helmet(ramp="red", visor=False):
         c = a.hp(0, -15)
         R = 21 * a.s
         o = solid(a.doc, "helmet", a.h(d), (c[0] - R, c[1] - R, c[0] + R, c[1] + R), ramp, shadow=False)
-        o.append(f'<path d="{a.h("M -10 -22 C -4 -26 4 -26 9 -23")}" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="{f(1.8*a.s)}" stroke-linecap="round" />')
         return "".join(o)
     fn.covers_hair = True
     return fn
@@ -142,7 +141,7 @@ def side_body(F, hip, lean, legs, arms, head_look=-1.0, tilt=None, nlen=28.0, mo
 
 def pole(a, b, w=1.9, tag="pole"):
     steel = [(0, "#DCE2F6"), (32, "#98A6CE"), (72, "#62709E"), (100, "#3F4972")]
-    return prop_capsule(tag, a, b, w / 2, None, stops=steel, bounce_c="#8A98CC", shadow_c="#3F4972", bounce=False, crown=False)
+    return prop_capsule(tag, a, b, w / 2, None, shine=True, stops=steel, bounce_c="#8A98CC", shadow_c="#3F4972", bounce=False, crown=False)
 
 
 def ribbon(tag, pts, r, ramp, **kw):
@@ -413,7 +412,7 @@ def pose_weights(F):
         R = pl.r(2.9)
         bd = tcap_d(A, R, B, R)
         bar_stops = [(0, "#E9EBF6"), (38, "#B4C0DE"), (78, "#7B8AB4"), (100, "#505C84")]
-        o = solid(doc, "bar", bd, (A[0] - R, A[1] - R, B[0] + R, B[1] + R), None, stops=bar_stops, bounce_c="#9CA8FF", shadow_c="#505C84", shadow=False, bounce=False)
+        o = solid(doc, "bar", bd, (A[0] - R, A[1] - R, B[0] + R, B[1] + R), None, shine=True, stops=bar_stops, bounce_c="#9CA8FF", shadow_c="#505C84", shadow=False, bounce=False)
         for i, x in enumerate((14, 114)):
             a, b = pl(x - 4.5, -2), pl(x + 4.5, 24)
             d = poly_d([a, (b[0], a[1]), b, (a[0], b[1])], close=True)
@@ -630,7 +629,7 @@ def pose_fence(F):
     F.seg("shirt", torso_chain(hip, neck))
     ar, ap = arm_chain((neck[0] - 2, neck[1] + 7), -76, -96)
     foil_stops = [(0, "#E9EBF6"), (30, "#9CAAD0"), (70, "#6674A3"), (100, "#424D78")]
-    F.prop(prop_capsule("sword", (ap[2][0] - 2, ap[2][1]), (-14, ap[2][1] + 2), 1.25, None, stops=foil_stops, bounce_c="#8A98CC", shadow_c="#424D78", bounce=False, crown=False), [(-14, ap[2][1] + 2)])
+    F.prop(prop_capsule("sword", (ap[2][0] - 2, ap[2][1]), (-14, ap[2][1] + 2), 1.25, None, shine=True, stops=foil_stops, bounce_c="#8A98CC", shadow_c="#424D78", bounce=False, crown=False), [(-14, ap[2][1] + 2)])
     F.seg("shirt", ar)
     F.seg("skin", hand_part(ap[2], 4.6))
     # Steel-silver bell guard (distinct from yellow hand, never blending into it)

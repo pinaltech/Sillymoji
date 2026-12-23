@@ -8,7 +8,7 @@ PAGE = "#A7B2DB"
 
 
 # ----------------------------------------------------------------- sky
-@sym("1f30a", "water wave: a big glossy blue curling wave whose crest overhangs in a hollow concave ocean barrel, a teal underlayer, a pearl foam lip along the crest and flying spray droplets")
+@sym("1f30a", "water wave: a big blue curling wave whose crest overhangs in a hollow concave ocean barrel, a teal underlayer, a pearl foam lip along the crest and flying spray droplets")
 def _(g):
     body = ("M 8 118 C 8 64 34 18 78 18 C 106 18 122 36 118 60 "
             "C 110 46 92 42 78 52 C 56 66 56 96 84 104 C 98 108 110 112 120 118 Z")
@@ -21,7 +21,6 @@ def _(g):
         P(g, circ(x, y, r_), "pearl", sh=False, hem=True)
     for x, y in ((118, 28), (84, 9), (108, 10)):
         P(g, drop_d(x, y + 4, 3.2), "glass", sh=False)
-    HL(g, "M 22 98 C 24 72 38 48 60 36", 4, 0.5)
 
 
 @sym("1f320", "shooting star: a bright yellow star with a halo at the upper right, pulling one curved comet tail that glows cream beside the star, deepens through gold and orange and tapers to a pink tip at the lower left, with sparkles")
@@ -194,7 +193,6 @@ def _(g):
         L(g, f"M {f(xa)} {f(ya)} L {f(xb)} {f(yb)}", 6.4, rung_ramps[idx], sh=False)
     L(g, catmull(pb), 13.5, "pink", sh=True, flat=False, bbox=(30, 6, 98, 122))
     L(g, catmull(pa), 13.5, "blue", sh=True, flat=False, bbox=(30, 6, 98, 122))
-    HL(g, catmull(pa[:20]), 3.0, 0.5)
     g.xf = None
 
 
@@ -221,7 +219,6 @@ def _(g):
     ):
         I(g, d, "#FFFFFF", w=2.8, op=0.95, clip=bag)
     L(g, ell(74, 46, 32, 13), 8.5, "rose", sh=True, bbox=(38, 28, 110, 64))
-    HL(g, "M 50 40 Q 64 34 80 35", 2.8, 0.6)
     g.xf = None
 
 
@@ -260,7 +257,7 @@ def shoe_sole(g, d, ramp="plum"):
     P(g, d, ramp, sh=True, flat=True)
 
 
-@sym("1f45e", "man's shoe: a glossy brown leather oxford in left-facing side view with a toe cap seam, three pairs of laces over a tongue, a dark oval opening at the collar, a stitched welt, a dark sole and a heel block")
+@sym("1f45e", "man's shoe: a brown leather oxford in left-facing side view with a toe cap seam, three pairs of laces over a tongue, a dark oval opening at the collar, a stitched welt, a dark sole and a heel block")
 def _(g):
     P(g, rpoly([(82, 90), (111, 90), (109, 111), (84, 111)], 3), "plum", sh=True, flat=True)
     P(g, "M 8 92 C 6 74 20 68 36 66 L 56 59 Q 63 56 66 49 C 70 40 78 36 88 36 H 99 C 105 36 107 39 107 44 C 106 57 112 66 110 80 V 92 Z", "brown", bbox=(6, 36, 110, 92), gloss=True, crown=0.7)
@@ -273,7 +270,6 @@ def _(g):
     P(g, welt, "plum", sh=True, flat=True)
     dark_rim(g, Shape().fill(welt).fill(rpoly([(82, 90), (111, 90), (109, 111), (84, 111)], 3)), op=0.5)
     I(g, "M 9 92 H 109", "#F2BE8A", w=1.4, op=0.6)
-    HL(g, "M 14 80 Q 22 72 36 70", 3.4, 0.7)
 
 
 @sym("1f461", "woman's sandal: a sculpted tan wooden wedge sandal in side view with a dark sole, graceful pink toe and instep straps and a buckled ankle strap anchored into the heel and instep")
@@ -308,7 +304,6 @@ def _(g):
     P(g, rpoly([(28, 66), (17, 57), (17, 73)], 2.5), "pink", sh=True)
     P(g, rpoly([(28, 66), (39, 57), (39, 73)], 2.5), "pink", sh=True)
     P(g, circ(28, 65, 4.4), "gold", sh=True)
-    HL(g, "M 16 76 Q 26 70 42 70", 2.8, 0.55)
 
 
 # ----------------------------------------------------------------- activities
@@ -363,7 +358,7 @@ def _(g):
     I(g, Shape().disc(23, 47, 2), "#26111F")
 
 
-@sym("1f9f5", "thread: a wooden spool with round discs top and bottom and a hole ring, tightly wound with glossy red thread in visible rows, a loose thread end hanging off the side and a steel needle threaded and stuck in the thread")
+@sym("1f9f5", "thread: a wooden spool with round discs top and bottom and a hole ring, tightly wound with red thread in visible rows, a loose thread end hanging off the side and a steel needle threaded and stuck in the thread")
 def _(g):
     P(g, rr(32, 22, 64, 84, 6), "red", bbox=(32, 22, 96, 106), gloss=True)
     for y in range(26, 104, 6):
@@ -429,7 +424,6 @@ def _(g):
         g.xf = R(rot)
         I(g, seam, "#5C678F", w=2.8, op=0.85, clip=cl)
         g.xf = None
-    HL(g, arc(64, 64, 46, 200, 250), 5, 0.65)
 
 
 @sym("1faa2", "knot: a thick twisted sand-coloured rope tied in an overhand trefoil knot whose strands visibly pass over and under each other, with diagonal twist ticks and two loose ends bound in red whipping at the lower corners")
@@ -482,9 +476,8 @@ def slipper(g, ox, oy, sc, ramp):
     # Recessed dark opening cleanly inside the upper edge
     P(g, "M 48 72 C 62 72 74 68 86 64 C 92 66 92 74 82 78 C 68 80 56 78 48 72 Z", "plum", sh=False, flat=True, clip=body)
     P(g, "M 54 73 C 66 73 76 70 84 67 C 88 70 86 74 80 76 C 68 78 58 76 54 73 Z", "rose", sh=False, flat=True, clip=body)
-    # Subtle sole line & vamp sheen
+    # Subtle sole line
     I(g, "M 16 93 C 40 97 70 97 94 92", "#9C1E63", w=2.0, op=0.45)
-    HL(g, "M 18 78 Q 30 74 44 76", 2.8, 0.65)
     g.xf = None
 
 
@@ -494,7 +487,7 @@ def _(g):
     slipper(g, 4, 14, 0.94, "pink")
 
 
-@sym("1f460", "high-heeled shoe: a glossy red pump in left-facing side view whose sole slopes up from a pointed toe at the left to a raised heel seat at the right, with a dipped throat, a back counter, a slim stiletto post and a thin dark sole")
+@sym("1f460", "high-heeled shoe: a red pump in left-facing side view whose sole slopes up from a pointed toe at the left to a raised heel seat at the right, with a dipped throat, a back counter, a slim stiletto post and a thin dark sole")
 def _(g):
     # stiletto first, so the heel seat covers its top
     P(g, "M 94 70 L 110 64 L 107 118 H 101 Z", "red", sh=True, bbox=(94, 64, 110, 118))
@@ -504,8 +497,6 @@ def _(g):
     P(g, upper, "red", bbox=(6, 32, 116, 111), gloss=True, crown=0.7)
     P(g, "M 58 78 C 74 72 88 62 98 50 L 108 48 C 104 58 96 64 88 68 C 76 74 66 78 58 78 Z", "rose", sh=False, flat=True)
     P(g, "M 12 108 C 46 100 82 86 110 66 L 111 72 C 84 92 48 106 14 113 Z", "plum", sh=True, flat=True)
-    HL(g, "M 14 96 Q 22 88 36 87", 3.2, 0.6)
-    HL(g, "M 106 54 Q 109 58 107 64", 2.6, 0.55)
 
 
 @sym("1f94d", "lacrosse: a long wooden shaft ending in a red oval scoop head strung with a wide pearl mesh of thick crossing cords, and a lime rubber ball beside it, tilted diagonally")
@@ -583,7 +574,7 @@ def _(g):
         L(g, d, w, "teal", sh=False, bbox=(96, 26, 124, 114))
 
 
-@sym("1f9ff", "nazar amulet: a teardrop-shaped glass talisman with a gold loop on top and concentric rings of deep blue, white, light blue and a black pupil with a bright highlight, with a glossy rim light")
+@sym("1f9ff", "nazar amulet: a teardrop-shaped glass talisman with a gold loop on top and concentric rings of deep blue, white, light blue and a black pupil with a bright highlight, with a rim light")
 def _(g):
     L(g, circle_d(64, 10, 6), 4.6, "gold", sh=True)
     td = "M 64 14 C 100 44 112 72 98 96 C 90 112 76 120 64 120 C 52 120 38 112 30 96 C 16 72 28 44 64 14 Z"

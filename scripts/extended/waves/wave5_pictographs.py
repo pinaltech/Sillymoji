@@ -89,7 +89,7 @@ for _cp, (_txt, _r, _sz) in T.BADGES.items():
         else:
             sh = text_shape(txt, 64, 64, sz * 1.1 if len(txt) > 3 else sz, "box", 1.6)
         P(g, sh, "pearl", sh=False, bbox=(14, 40, 114, 88), gloss=False, flat=True)
-    sym(f"{_cp:x}", look(_cp, f"a glossy {_r} rounded-square button with the pearl lettering {_txt}"))(_bd)
+    sym(f"{_cp:x}", look(_cp, f"a {_r} rounded-square button with the pearl lettering {_txt}"))(_bd)
 
 
 @sym("1f12d", "circled cd: a pearl disc with a plum ring around the letters CD")
@@ -110,7 +110,7 @@ for _cp, _a in zip(T.TRI, (180, 0, 270, 90)):
     def _tri(g, a=_a):
         P(g, rr(8, 8, 112, 112, 26), "blue", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
         P(g, Shape().fill(rpoly([(46, 34), (46, 94), (98, 64)], 6)).tf(R(a, 64, 64)), "pearl", sh=False, bbox=(40, 28, 104, 100), gloss=False, flat=True)
-    sym(f"{_cp:x}", look(_cp, "a pearl rounded triangle on a glossy blue rounded-square button"))(_tri)
+    sym(f"{_cp:x}", look(_cp, "a pearl rounded triangle on a blue rounded-square button"))(_tri)
 
 
 # ------------------------------------------------------------------------------ sheet music
@@ -124,7 +124,7 @@ for _cp, _r in T.COINS:
         ball(g, 64, 64, 56, r, sh=False, crown=0.6)
         Z(g, Shape().ring(64, 64, 47, 3.2), "pearl", bbox=(14, 14, 114, 114), op=0.5)
         P(g, text_shape(chr(cp), 64, 64, 58, "box", 1.4), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
-    sym(f"{_cp:x}", look(_cp, f"a glossy {_r} coin with a pearl currency sign"))(_coin)
+    sym(f"{_cp:x}", look(_cp, f"a {_r} coin with a pearl currency sign"))(_coin)
 
 
 # ------------------------------------------------------------------------------ I Ching trigrams

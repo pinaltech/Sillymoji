@@ -291,8 +291,6 @@ def _(g):
     leaf(g, 64, 105, 92, 95, 8.5)
     # Warm gold-yellow petals without harsh edge-bleaching white glare
     P(g, petals(64, 50, 8, 28, 12.5, 20), "yellow", sh=True, bbox=(16, 2, 112, 98), gloss=False, crown=0.58)
-    # Soft directional sheen pulled inward from the petal perimeter
-    HL(g, arc(64, 50, 31, 208, 250), 3.4, 0.28)
     # Soft warm-orange center with subtle textured pollen dots (no stark bullseye ring)
     P(g, circ(64, 50, 15.5), "orange", sh=True, bbox=(48, 34, 80, 66), gloss=True, crown=0.65)
     for k in range(8):
@@ -309,7 +307,6 @@ def _(g):
     P(g, cup, "red", bbox=(30, 14, 98, 74), gloss=False, crown=0.62)
     # Center petal with saturated rose-pink highlight so pointed apex reads crisply on #FFFFFF
     P(g, "M 59.5 20 C 49 36 48 58 64 74 C 80 58 79 36 68.5 20 Q 64 13 59.5 20 Z", RAMP_TULIP_CENTER, sh=False, flat=False, bbox=(48, 14, 80, 74), gloss=False, crown=0.55)
-    HL(g, "M 39 38 C 39 51 45 60 52 65", 3.4, 0.36)
 
 
 @sym("1fabb", "hyacinth: a purple hyacinth spike packed with tapered tiers of bell-shaped florets in violet and lilac, rising on a green stem with two cupped strap leaves")
@@ -405,7 +402,7 @@ def _(g):
     P(g, rr(26, 72, 76, 14, 6), "orange", sh=True, bbox=(26, 72, 102, 86), gloss=True, crown=0.65)
 
 
-@sym("1f332", "evergreen tree: a tall dark-green conifer made of four stacked tiers of drooping triangular boughs with lighter highlights on a short brown trunk")
+@sym("1f332", "evergreen tree: a tall dark-green conifer made of four stacked tiers of drooping triangular boughs on a short brown trunk")
 def _(g):
     # Extend trunk solidly behind the bottom foliage tier (y=88..120) so ZERO gap appears
     trunk_d = rr(55, 88, 18, 32, 3.5)
@@ -415,16 +412,13 @@ def _(g):
         P(g, rpoly([(64, y - 34), (64 + w / 2, y), (64 - w / 2, y)], 6), "green", sh=True, gloss=True, bbox=(64 - w / 2, y - 34, 64 + w / 2, y))
 
 
-@sym("1f333", "deciduous tree: a round bushy green canopy of overlapping puffs with highlights and a thick brown trunk with a small branch")
+@sym("1f333", "deciduous tree: a round bushy green canopy of overlapping puffs with a thick brown trunk with a small branch")
 def _(g):
     # Rounded bottom trunk corners for Sillymoji softness
     P(g, rpoly([(55, 120), (58, 78), (70, 78), (73, 120)], 3.2), "wood", sh=True, bbox=(55, 78, 73, 120), gloss=False)
     L(g, "M 64 96 L 82 82", 5, "wood", sh=False)
     sh_ = Shape().disc(40, 62, 24).disc(64, 40, 28).disc(90, 62, 24).disc(64, 70, 28).disc(48, 44, 20).disc(82, 42, 20)
     P(g, sh_, "green", sh=True, bbox=(14, 8, 116, 98), gloss=True, crown=0.68)
-    # Soft upper-left lobe crescent highlights aligned with the 315-degree key light (no pasted polka dots)
-    soft(g, "M 42 26 C 48 16 64 14 74 20 C 62 20 50 24 42 26 Z", "#D4FF85", 0.42, 2.0)
-    soft(g, "M 24 54 C 24 44 34 36 44 36 C 36 41 30 47 24 54 Z", "#D4FF85", 0.36, 2.0)
 
 
 @sym("1f334", "palm tree: a curved brown palm trunk with clipped ring marks topped by a crown of long green arching fronds and two brown coconuts")
@@ -571,8 +565,6 @@ def _(g):
     ]
     leaf_p = rpoly(pts, 2.4)
     P(g, leaf_p, "flame", bbox=(12, 8, 116, 98), gloss=False, crown=0.62)
-    # Soft clipped upper-left sheen pulled inward from the sub-lobe edge
-    I(g, "M 48 38 Q 54 28 62 24", "#FFFFFF", w=3.4, op=0.32, clip=leaf_p)
     # Tapered central & lateral veins connecting cleanly into base notch
     I(g, "M 64 92 L 64 24", "#8C113B", w=2.4, op=0.58, clip=leaf_p)
     for d in ("M 64 76 Q 48 64 34 54", "M 64 76 Q 80 64 94 54", "M 64 60 Q 52 46 44 36", "M 64 60 Q 76 46 84 36"):
@@ -594,7 +586,6 @@ def _(g):
     ]
     oak = smooth_d(pts, closed=True)
     P(g, oak, "wood", sh=True, bbox=(28, 12, 96, 102), gloss=False, crown=0.58)
-    I(g, "M 46 38 Q 52 26 60 22", "#FFFFFF", w=3.2, op=0.28, clip=oak)
     I(g, "M 62 102 V 22 M 62 80 L 78 66 M 62 80 L 46 66 M 62 58 L 80 44 M 62 58 L 44 44", "#6E3A26", w=2.1, op=0.6, clip=oak)
     g.xf = None
 
@@ -647,7 +638,6 @@ def _woven_nest(g, with_eggs=False):
             g.xf = R(rot, ex, ey)
             ed = ell(ex, ey, rx, ry)
             P(g, ed, RAMP_EGG_BLUE, sh=True, bbox=(ex - rx, ey - ry, ex + rx, ey + ry), gloss=False, crown=0.65)
-            I(g, f"M {f(ex - rx * 0.45)} {f(ey - ry * 0.25)} Q {f(ex - rx * 0.25)} {f(ey - ry * 0.55)} {f(ex + rx * 0.05)} {f(ey - ry * 0.58)}", "#FFFFFF", w=2.6, op=0.42, clip=ed)
             # Crisp varied organic speckles
             for sx, sy, sr in ((-5, -3, 1.5), (3, -6, 1.2), (-2, 4, 1.8), (6, 2, 1.4), (-7, 6, 1.1), (1, -1, 1.0)):
                 I(g, Shape().disc(ex + sx, ey + sy, sr), "#1D527A", op=0.58, clip=ed)
@@ -711,8 +701,6 @@ def _(g):
     for x, y, r_ in spots_list:
         I(g, ell(x, y + 1.0, r_, r_ * 0.85), "#D96682", op=0.35, clip=cl)
         I(g, ell(x, y, r_, r_ * 0.84), "#FFF4E8", op=0.96, clip=cl)
-    # Specular highlight strictly clipped inside cl and kept safely inside cap edge (y>=34)
-    soft(g, Shape().stroke("M 26 58 C 30 46 40 37 52 33", 4.0), "#FFFFFF", 0.42, 0.9, clip=cl)
 
 
 @sym("1fabe", "leafless tree: a unified organically tapering bare brown tree with flared roots and graceful branching boughs and twigs")

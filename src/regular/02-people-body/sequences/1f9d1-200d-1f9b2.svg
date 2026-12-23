@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f9d1-200d-1f9b2-shirt-a1" gradientUnits="userSpaceOnUse" cx="53.24" cy="91.54" r="70.96" fx="40.23" fy="82.95">
-      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="0%" stop-color="#FF5454" />
       <stop offset="34%" stop-color="#FF5454" />
       <stop offset="74%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
@@ -23,7 +23,7 @@
       <stop offset="100%" stop-color="#F5803A" />
     </radialGradient>
     <radialGradient id="s1f9d1-200d-1f9b2-skin-a1" gradientUnits="userSpaceOnUse" cx="61.14" cy="40.75" r="38.62" fx="54.7" fy="27.17">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -43,11 +43,6 @@
       <stop offset="56%" stop-color="#FF6B8A" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#FFBC30" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f9d1-200d-1f9b2-crown-yellow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.46" />
-      <stop offset="55%" stop-color="#FFFBD0" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#FFE75E" stop-opacity="0" />
-    </radialGradient>
     <linearGradient id="s1f9d1-200d-1f9b2-eye-simple" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#2D1324" />
       <stop offset="100%" stop-color="#451F38" />
@@ -62,7 +57,6 @@
     <ellipse cx="88.75" cy="52.2" rx="5.01" ry="6.44" fill="url(#s1f9d1-200d-1f9b2-ear-yellow)" />
     <ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="url(#s1f9d1-200d-1f9b2-skin-a1)" />
     <g clip-path="url(#s1f9d1-200d-1f9b2-clip-head-a1)">
-      <ellipse cx="59.42" cy="32.89" rx="17.88" ry="12.3" fill="url(#s1f9d1-200d-1f9b2-crown-yellow)" />
       <ellipse cx="64" cy="77.23" rx="22.89" ry="11.44" fill="url(#s1f9d1-200d-1f9b2-bounce-yellow)" />
       <ellipse cx="48.26" cy="59.78" rx="7.44" ry="5.15" fill="url(#s1f9d1-200d-1f9b2-blush-yellow)" />
       <ellipse cx="79.74" cy="59.78" rx="7.44" ry="5.15" fill="url(#s1f9d1-200d-1f9b2-blush-yellow)" />

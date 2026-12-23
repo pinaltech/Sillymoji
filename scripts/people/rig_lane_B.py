@@ -369,7 +369,7 @@ class Figure:
                     shirt="blue", collar="none", gender=d, eyes=False, smile=False, tilt=tilt)
         under_hat = getattr(h["hat"], "covers_hair", False) and style in ("short", "bob", "long")
         a.hide_hair = h["hide_hair"] or under_hat
-        # Boost dark-hair sheen when skin is medium-dark/dark (§15.2) without emitting a dummy torso rim
+        # Rim-light the head when skin is medium-dark/dark (§15.2) without emitting a dummy torso rim
         is_dark = tn in ("fe", "ff")
         a.rim_light = False
         # goggle lenses are smaller than the eyes behind them: drawn eyes would show below the frame
@@ -402,13 +402,6 @@ class Figure:
             if rim_shapes:
                 guard = doc.clip(f"clip-rimguard-{a.u}", '<rect x="5" y="5" width="118" height="118" />')
                 a.parts["back"].insert(0, f'<g clip-path="{guard}"><g id="rim-{a.u}" opacity="0.76" filter="{doc.blur(1.0)}">' + "".join(rim_shapes) + "</g></g>")
-            # Also brighten hair sheen for dark hair on dark skin (§15.2)
-            if not a.hide_hair and style not in ("bald", "none"):
-                hk = C.HAIR[a.hair]
-                op = min(0.85, hk["sheenOpacity"] + 0.30)
-                a.parts["hair"].append(
-                    f'<path d="{a.h("M -10.8 -17.2 C -6.2 -22.0 0.9 -23.4 7.5 -21.6")}" fill="none" stroke="{hk["sheen"]}" '
-                    f'stroke-opacity="{f(op)}" stroke-width="{f(3.2 * a.s)}" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
         if h.get("layer"):
             for k in a.parts:
                 if (k == "back") != (h["layer"] == "back"):
@@ -546,14 +539,6 @@ def prop_line(tag, pts, width, color, op=1.0, smooth=False, shadow=False, cap="r
             out.append(f'<path d="{d}" transform="translate(0.9 1.6)" fill="none" stroke="#5A658A" stroke-opacity="0.26" stroke-width="{f(pl.r(width))}" stroke-linecap="{cap}" stroke-linejoin="round" filter="{doc.filt(1.3)}" />')
         out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-opacity="{op}" stroke-width="{f(pl.r(width))}" stroke-linecap="{cap}" stroke-linejoin="round" />')
         return out
-    return fn
-
-
-def gloss(a, b, w=1.6, op=0.7):
-    """Specular streak (white) along local segment a->b."""
-    def fn(doc, pl):
-        A, B = pl(*a), pl(*b)
-        return [f'<path d="M {pt(A)} L {pt(B)}" stroke="#FFFFFF" stroke-opacity="{op}" stroke-width="{f(pl.r(w))}" stroke-linecap="round" fill="none" />']
     return fn
 
 

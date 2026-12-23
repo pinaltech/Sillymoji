@@ -19,12 +19,12 @@ def ramp_of(r):
     return WARDROBE[r] if isinstance(r, str) else r
 
 
-def rg(a, name, ramp, x0, y0, x1, y1, grow=0.95):
-    """Radial ramp across a local bbox, highlight at upper-left (315 deg key light)."""
+def rg(a, name, ramp, x0, y0, x1, y1, grow=0.95, shine=None):
+    """Radial ramp across a local bbox, lit from the upper left; only glass and metal ramps show a hotspot there."""
     w, h = x1 - x0, y1 - y0
     r = max(w, h) * grow
     return a.doc.radial(f"{name}-{a.u}", a.X(x0 + 0.42 * w), a.Y(y0 + 0.40 * h), r * a.s, shirt_stops(ramp_of(ramp)),
-                        fx=a.X(x0 + 0.18 * w), fy=a.Y(y0 + 0.08 * h))
+                        fx=a.X(x0 + 0.18 * w), fy=a.Y(y0 + 0.08 * h), shine=shines(ramp) if shine is None else shine)
 
 
 def lg(a, name, ramp, x0, y0, x1, y1):
@@ -119,7 +119,6 @@ def hat_hardhat(a, ramp="gold"):
     a.add("hat", P(a, brim, rg(a, "hatbrim", ramp, -25, -12, 25, -8)))
     a.add("hat", P(a, dome, g))
     a.add("hat", P(a, "M -3.4 -32 L 3.4 -32 L 3.8 -11.5 L -3.8 -11.5 Z", mix(ramp_of(ramp)["highlight"], "#FFFFFF", 0.2), ' fill-opacity="0.38"'))
-    a.add("hat", S(a, "M -14 -24 C -11 -28.5 -6 -30.5 -2 -30.8", "#FFFCE0", 1.6, 0.6, extra=f' filter="{a.doc.blur(0.9)}"'))
     a.hide_hair_top = True
 
 
@@ -131,7 +130,6 @@ def hat_cap(a, ramp="blue", band=True, peak=True):
         a.add("hat", P(a, "M -18.4 -11 C -9 -15 9 -15 15 -11 C 20 -12 28 -9.2 27.5 -6.2 C 27 -4.4 22 -5 15 -5.6 C 6 -3.6 -6 -3.6 -15.6 -6.2 C -18 -6.9 -19 -9.4 -18.4 -11 Z",
                        rg(a, "peak", ramp, -16, -12, 28, -3)))
     a.add("hat", P(a, dome, g))
-    a.add("hat", S(a, "M -12 -23.5 C -9 -27 -5 -28.4 -1 -28.6", "#FFFFFF", 1.8, 0.5, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_toque(a):
@@ -143,7 +141,6 @@ def hat_toque(a):
     for (x, y, r) in puffs:
         a.add("hat", E(a, x, y, r, r, rg(a, f"toque{int(x)}", "white", x - r, y - r, x + r, y + r)))
     a.add("hat", P(a, "M -19.4 -24 C -8 -21.6 8 -21.6 19.4 -24 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
-    a.add("hat", S(a, "M -12.5 -35 C -9 -39.6 -4 -41 0 -41", "#FFFFFF", 1.8, 0.8, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_beret(a, ramp="red"):
@@ -155,13 +152,12 @@ def hat_beret(a, ramp="red"):
 
 
 def hat_straw(a):
-    g = rg(a, "straw", "gold", -34, -34, 34, -6)
+    g = rg(a, "straw", "gold", -34, -34, 34, -6, shine=False)
     a.add("hat", hat_shadow(a, "M -22 -12 L 22 -12 L 22 -20 L -22 -20 Z"))
     a.add("hat", P(a, "M -33 -11.4 C -33 -17 -12 -18.4 0 -18.4 C 12 -18.4 33 -17 33 -11.4 C 33 -6.6 14 -5 0 -5 C -14 -5 -33 -6.6 -33 -11.4 Z", g))
     a.add("hat", P(a, "M -18.4 -14 C -19 -26 -10.4 -32 0 -32 C 10.4 -32 19 -26 18.4 -14 C 10 -17.6 -10 -17.6 -18.4 -14 Z",
-                   rg(a, "strawcrown", "gold", -20, -32, 20, -14)))
+                   rg(a, "strawcrown", "gold", -20, -32, 20, -14, shine=False)))
     a.add("hat", P(a, "M -18.8 -17 C -10 -20 10 -20 18.8 -17 L 18.6 -13.8 C 10 -17.2 -10 -17.2 -18.6 -13.8 Z", rg(a, "strawband", "red", -19, -20, 19, -14)))
-    a.add("hat", S(a, "M -26 -11 C -18 -13 -8 -14 0 -14", "#FFFAD1", 1.2, 0.55, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_police(a):
@@ -173,7 +169,6 @@ def hat_police(a):
     a.add("hat", P(a, "M -18.5 -13.2 C -10 -15.4 10 -15.4 18.5 -13.2 L 18.8 -10.6 C 10 -13 -10 -13 -18.8 -10.6 Z", "#26111F", ' fill-opacity="0.65"'))
     badge = rg(a, "pbadge", "gold", -4.6, -26, 4.6, -16)
     a.add("hat", P(a, "M 0 -26 L 4.2 -23.4 L 3.2 -18 L 0 -16 L -3.2 -18 L -4.2 -23.4 Z", badge))
-    a.add("hat", S(a, "M -15 -24.5 C -11 -29 -6 -30.6 -1 -30.8", "#FFFFFF", 1.7, 0.35, extra=f' filter="{a.doc.blur(0.9)}"'))
 
 
 def hat_helmet_fire(a):
@@ -341,22 +336,19 @@ def clip_group(a, clip, inner):
     return f'<g clip-path="{clip}">{inner}</g>'
 
 
-def tube_cols(mat):
-    """(highlight, shade) colours of the tubular shading, derived exactly like lane B's render_skin palettes:
-    skin -> crown = highlight toward #FFFCE0, rim = falloff/edge mix; garment ramp -> crown = highlight toward #FFFCE0
-    at 0.5, rim = falloff/deep midpoint."""
+def tube_shade(mat):
+    """Shade colour of the tubular shading, derived like lane B's render_skin palettes: falloff/edge mix for skin,
+    falloff/deep midpoint for a garment ramp."""
     if isinstance(mat, tuple) and mat[0] == "skin":
         k = SKIN[mat[1]]
-        light = mix(k["highlight"], "#FFFCE0", 0.55 if mat[1] in ("yellow", "1f3fb", "1f3fc") else 0.42)
-        return light, mix(k["falloff"], k["edge"], 0.55)
+        return mix(k["falloff"], k["edge"], 0.55)
     r = ramp_of(mat)
-    return mix(r["highlight"], "#FFFCE0", 0.5), mix(r["falloff"], r["deep"], 0.5)
+    return mix(r["falloff"], r["deep"], 0.5)
 
 
 def tube_abs(doc, x1, y1, x2, y2, w, mat, light=(-0.7071, -0.7071)):
     """Tubular shading (spec 15.5 D.14) for a capsule limb/digit from root (x1,y1) to tip (x2,y2), width w, in
-    absolute coordinates: one highlight stroke 0.4 r toward the 315 deg light (width 0.42 r, opacity .34, blur .9) and
-    one shade stroke 0.62 r away (width 0.7 r, opacity .3, blur 1.3), trimmed 18% from the root and 8% from the tip and
+    absolute coordinates: one shade stroke 0.62 r away from the 315 deg light (width 0.7 r, opacity .3, blur 1.3), trimmed 18% from the root and 8% from the tip and
     clipped to the capsule.  The same numbers as lane B, so busts, scenes and full-body figures shade alike."""
     L = math.hypot(x2 - x1, y2 - y1)
     if L < 1e-6:
@@ -371,14 +363,13 @@ def tube_abs(doc, x1, y1, x2, y2, w, mat, light=(-0.7071, -0.7071)):
     r = w / 2
     ax, ay = x1 + tx * L * 0.18, y1 + ty * L * 0.18
     bx, by = x2 - tx * L * 0.08, y2 - ty * L * 0.08
-    cl_, sh_ = tube_cols(mat)
+    sh_ = tube_shade(mat)
     cap = (f"M {f(x1 + -ty * r)} {f(y1 + tx * r)} L {f(x2 + -ty * r)} {f(y2 + tx * r)} A {f(r)} {f(r)} 0 0 0 {f(x2 + ty * r)} {f(y2 - tx * r)} "
            f"L {f(x1 + ty * r)} {f(y1 - tx * r)} A {f(r)} {f(r)} 0 0 0 {f(x1 + -ty * r)} {f(y1 + tx * r)} Z")
     clip = doc.clip(doc.uid("clip-tube-"), f'<path d="{cap}" />')
     seg = lambda o: f"M {f(ax + nx * r * o)} {f(ay + ny * r * o)} L {f(bx + nx * r * o)} {f(by + ny * r * o)}"
     return (f'<g clip-path="{clip}">'
             f'<path d="{seg(-0.62)}" fill="none" stroke="{sh_}" stroke-opacity="0.3" stroke-width="{f(r * 0.7)}" stroke-linecap="round" filter="{doc.blur(1.3)}" />'
-            f'<path d="{seg(0.4)}" fill="none" stroke="{cl_}" stroke-opacity="0.34" stroke-width="{f(r * 0.42)}" stroke-linecap="round" filter="{doc.blur(0.9)}" />'
             f'</g>')
 
 
@@ -425,7 +416,6 @@ def wrapped_turban(a, ramp="purple", jewel=False):
     # bottom roll: brighter lip just above the forehead edge
     inner.append(S(a, "M -21 -10.5 Q 0 -3.4 21 -10.5", r["highlight"], 2.2, 0.38, extra=f' filter="{a.doc.blur(0.8)}"').replace(a.p("M -21 -10.5 Q 0 -3.4 21 -10.5"), a.h("M -21 -10.5 Q 0 -3.4 21 -10.5")))
     a.add("hat", clip_group(a, clip, "".join(inner)))
-    a.add("hat", sheen_line(a, "M -15 -28 C -11 -33 -5 -35.6 1 -35.6", "#FFFFFF", 2.2, 0.5).replace(a.p("M -15 -28 C -11 -33 -5 -35.6 1 -35.6"), a.h("M -15 -28 C -11 -33 -5 -35.6 1 -35.6")))
     if jewel:
         a.add("hat", E(a, 0, -14.2, 2.7, 3.0, rg(a, "tgem", "red", -2.7, -17.2, 2.7, -11.2)))
         a.add("hat", sparkle(a, -0.7, -15.1, 1.0, "#FFFFFF", 0.9))

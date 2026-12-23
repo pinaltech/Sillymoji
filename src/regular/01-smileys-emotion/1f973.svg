@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f973-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f973-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f973-clip-face">
@@ -102,7 +96,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f973-face-base)" />
     <g clip-path="url(#s1f973-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f973-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f973-face-crown)" />
     </g>
   </g>
 
@@ -133,7 +126,7 @@
   <g id="layer-party-hat">
     <g clip-path="url(#s1f973-clip-face-hat)"><path d="M 33.99 11.47 L 56.85 27.22 L 32.33 39.18 Z" transform="translate(1.4 2.6)" fill="#A64E29" fill-opacity="0.3" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3" stroke-linejoin="round" filter="url(#s1f973-blur-shadow)" /></g>
     <path d="M 33.99 11.47 L 56.85 27.22 L 32.33 39.18 Z" fill="url(#s1f973-party-hat)" stroke="url(#s1f973-party-hat)" stroke-width="3" stroke-linejoin="round" />
-    <g clip-path="url(#s1f973-clip-party-hat)"><circle cx="39.06" cy="31.76" r="3.2" fill="#FFE03D" /><circle cx="46.33" cy="25.45" r="2.8" fill="#FFFCE0" /><circle cx="38.61" cy="20.94" r="2.6" fill="#FFE03D" /><circle cx="38.45" cy="37.58" r="2.6" fill="#FFFCE0" /><circle cx="51.85" cy="28.28" r="3" fill="#FFE03D" /><path d="M 30.88 17.82 L 34.57 36.71" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="3.4" stroke-linecap="round" filter="url(#s1f973-blur-fine)" /></g>
+    <g clip-path="url(#s1f973-clip-party-hat)"><circle cx="39.06" cy="31.76" r="3.2" fill="#FFE03D" /><circle cx="46.33" cy="25.45" r="2.8" fill="#FFFCE0" /><circle cx="38.61" cy="20.94" r="2.6" fill="#FFE03D" /><circle cx="38.45" cy="37.58" r="2.6" fill="#FFFCE0" /><circle cx="51.85" cy="28.28" r="3" fill="#FFE03D" /></g>
     <path d="M 31.78 38.76 Q 45.68 35.43 56.86 26.53" fill="none" stroke="#FFD4E6" stroke-opacity="0.75" stroke-width="3.2" stroke-linecap="round" />
     <g clip-path="url(#s1f973-clip-party-hat)"><circle cx="33.99" cy="11.47" r="5" transform="translate(0.8 1.4)" fill="#A64E29" fill-opacity="0.3" filter="url(#s1f973-blur-shadow)" /></g>
     <circle cx="33.99" cy="11.47" r="5" fill="url(#s1f973-party-pom)" />

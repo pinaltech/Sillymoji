@@ -59,25 +59,24 @@ def globe(g, lon0, lat0, conts):
     for pts, ramp in conts:
         # stroke width 1.6 rounds the coast corners that catmull leaves tight
         P(g, Shape().fill(blob(ortho(pts, lon0, lat0)), 1.6), ramp, sh=False, clip=OCEAN, bbox=(8, 8, 120, 120), flat=True)
-    HL(g, arc(64, 64, 46, 200, 250), 4, 0.5)
 
 
-@sym("1f30d", "globe showing Europe and Africa: a glossy blue sphere with green Africa below lime Europe and Asia, in true projection")
+@sym("1f30d", "globe showing Europe and Africa: a blue sphere with green Africa below lime Europe and Asia, in true projection")
 def _(g):
     globe(g, 17, 14, [(EURASIA, "lime"), (SCANDINAVIA, "lime"), (BRITAIN, "lime"), (AFRICA, "green"), (MADAGASCAR, "green")])
 
 
-@sym("1f30e", "globe showing the Americas: a glossy blue sphere with North and South America in green")
+@sym("1f30e", "globe showing the Americas: a blue sphere with North and South America in green")
 def _(g):
     globe(g, -85, 10, [(N_AM, "green"), (GREENLAND, "green"), (S_AM, "lime")])
 
 
-@sym("1f30f", "globe showing Asia and Australia: a glossy blue sphere with a large green Asia, island chains and a lime Australia")
+@sym("1f30f", "globe showing Asia and Australia: a blue sphere with a large green Asia, island chains and a lime Australia")
 def _(g):
     globe(g, 116, 8, [(EURASIA, "green"), (JAPAN_FAR, "green"), (BORNEO, "green"), (SUMATRA, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime")])
 
 
-@sym("1f310", "globe with meridians: a glossy blue sphere crossed by white latitude and longitude lines")
+@sym("1f310", "globe with meridians: a blue sphere crossed by white latitude and longitude lines")
 def _(g):
     P(g, OCEAN, "blue", bbox=(8, 8, 120, 120))
     for rx in (22, 44):
@@ -85,7 +84,6 @@ def _(g):
     I(g, "M 64 10 V 118 M 10 64 H 118", "#E6FCFF", w=2.6, op=0.85, clip=OCEAN)
     for y, rx in ((36, 50), (92, 50)):
         I(g, f"M {64 - rx} {y} Q 64 {y + (6 if y < 64 else -6)} {64 + rx} {y}", "#E6FCFF", w=2.6, op=0.85, clip=OCEAN)
-    HL(g, arc(64, 64, 46, 200, 250), 4, 0.5)
 
 
 @sym("1f5fa", "world map: a folded sky-blue paper map with six spread-out green continents, two crease lines and a red pin")
@@ -107,7 +105,6 @@ def _(g):
         I(g, f"M {x + 1.5} 22 V 106", "#FFFFFF", w=1.6, op=0.45, clip=c)
     I(g, "M 32 76 Q 48 64 62 72 Q 78 82 96 50", "#FF4545", w=2.4, op=0.9, clip=c)
     P(g, drop_d(96, 48, 6), "red", sh=False)
-    HL(g, "M 14 28 H 40", 3, 0.5)
 
 
 @sym("1f5fe", "map of Japan: a sky-blue card with the green Japanese islands in their real outline, Hokkaido at the top right and Kyushu at the lower left")
@@ -122,7 +119,6 @@ def _(g):
     for pts, ox, oy in ((hok, 0, -1.2), (hon, 0, 0), (kyu, -1.6, 0.8), (shi, 0.4, 1)):
         # 5.3 / 6.7 px per degree keeps the 0.79 longitude squeeze at 38 N
         P(g, Shape().fill(blob([(20 + ox + (lon - 129.2) * 5.3, 15.5 + (45.6 - lat) * 6.7 + oy) for lon, lat in pts]), 0.8), "green", sh=False, bbox=(20, 15, 108, 113), flat=True)
-    HL(g, "M 24 18 H 46", 3, 0.5)
 
 
 @sym("1f9ed", "compass: a gold-rimmed round case with a pearl face, eight tick marks and a red-and-silver diamond needle pointing north-east")
@@ -453,10 +449,9 @@ def _(g):
     P(g, "M 8 86 C 8 70 120 70 120 86 V 98 C 120 118 8 118 8 98 Z", "rock", bbox=(8, 70, 120, 116))
     P(g, ell(64, 86, 46, 12), "glass", sh=False, bbox=(18, 74, 110, 98), crown=0.7)
     I(g, "M 40 88 C 52 84 76 84 88 88", "#E0FBFF", w=1.6, op=0.7)
-    HL(g, "M 30 82 Q 40 78 52 78", 3.2, 0.7)
 
 
-@sym("26f2", "fountain: a steel two-tier fountain with blue water in the basins and glossy jets arcing from the top")
+@sym("26f2", "fountain: a steel two-tier fountain with blue water in the basins and jets arcing from the top")
 def _(g):
     P(g, ell(64, 100, 56, 15), "steel", bbox=(8, 85, 120, 115))
     P(g, ell(64, 98, 46, 9), "glass", sh=False)
@@ -511,7 +506,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f6dd", "playground slide: a blue ladder and platform on the left and a glossy orange curved slide sweeping down to the right")
+@sym("1f6dd", "playground slide: a blue ladder and platform on the left and an orange curved slide sweeping down to the right")
 def _(g):
     P(g, rr(8, 112, 112, 6, 3), "green", sh=False)
     for x in (14, 40):
@@ -521,7 +516,6 @@ def _(g):
     P(g, rr(8, 28, 52, 8, 4), "blue")
     L(g, "M 54 40 C 78 40 80 86 114 102", 20, "orange", sh=True)
     L(g, "M 54 33 C 82 33 86 78 116 94", 4.5, "red", sh=False)
-    HL(g, "M 62 42 C 78 44 82 70 98 88", 3.6, 0.5)
 
 
 @sym("1f3a1", "ferris wheel: a red rim with steel spokes and colourful hanging cars on a steel A-frame support")

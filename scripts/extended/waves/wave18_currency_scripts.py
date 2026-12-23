@@ -49,10 +49,10 @@ def boxed(shape, size):
 
 T_ = symlib.T
 for _cp, _r in T.COINS.items():
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a glossy {_r} coin with a pearl currency sign")(lambda g, cp=_cp, r=_r: coin(g, r, text_shape(chr(cp), 64, 64, 58, "box", 1.4)))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a {_r} coin with a pearl currency sign")(lambda g, cp=_cp, r=_r: coin(g, r, text_shape(chr(cp), 64, 64, 58, "box", 1.4)))
 for _cp, _fn in zip(T.COINS_DRAWN, (riyal, rufiyaa, dirham, omani)):
     _r = T.COINS_DRAWN[_cp][1]
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a glossy {_r} coin with a pearl currency sign")(lambda g, r=_r, fn=_fn: coin(g, r, boxed(fn(), 60)))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a {_r} coin with a pearl currency sign")(lambda g, r=_r, fn=_fn: coin(g, r, boxed(fn(), 60)))
 
 
 def bare(cps, ramp, size, grow, what):

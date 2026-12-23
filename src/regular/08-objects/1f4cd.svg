@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4cd desc-1f4cd">
   <title id="title-1f4cd">Round pushpin (U+1F4CD)</title>
-  <desc id="desc-1f4cd">Sillymoji round pushpin: round pushpin: a glossy red spherical round-head pushpin on a diagonal silver metal needle pointing down-left</desc>
+  <desc id="desc-1f4cd">Sillymoji round pushpin: round pushpin: a red spherical round-head pushpin on a diagonal silver metal needle pointing down-left</desc>
 
   <defs>
     <clipPath id="s1f4cd-p0-mask"><path d="M 58 58 L 70 70 L 24 114 Q 20 116 20 112 Z" /></clipPath>
@@ -11,9 +11,8 @@
     <filter id="s1f4cd-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
     <filter id="s1f4cd-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f4cd-p2-mask"><path d="M 78 10 C 96.78 10 112 25.22 112 44 C 112 62.78 96.78 78 78 78 C 59.22 78 44 62.78 44 44 C 44 25.22 59.22 10 78 10 Z" /></clipPath>
-    <radialGradient id="s1f4cd-p2-base" gradientUnits="userSpaceOnUse" cx="74.6" cy="33.12" r="50.32" fx="64.4" fy="18.16"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f4cd-p2-base" gradientUnits="userSpaceOnUse" cx="74.6" cy="33.12" r="50.32" fx="64.4" fy="18.16"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s1f4cd-p2-bounce" gradientUnits="userSpaceOnUse" cx="78" cy="80.04" r="31.28"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4cd-p2-crown" gradientUnits="userSpaceOnUse" cx="67.12" cy="21.56" r="21.76"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.75" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
     <mask id="s1f4cd-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 58 58 L 70 70 L 24 114 Q 20 116 20 112 Z" fill="#FFFFFF" /><path d="M 78 10 C 96.78 10 112 25.22 112 44 C 112 62.78 96.78 78 78 78 C 59.22 78 44 62.78 44 44 C 44 25.22 59.22 10 78 10 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -27,9 +26,6 @@
     <g mask="url(#s1f4cd-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s1f4cd-blur-16)" opacity="0.22"><path d="M 78 10 C 96.78 10 112 25.22 112 44 C 112 62.78 96.78 78 78 78 C 59.22 78 44 62.78 44 44 C 44 25.22 59.22 10 78 10 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
   </g>
   <g id="layer-p2">
-    <g clip-path="url(#s1f4cd-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4cd-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4cd-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4cd-p2-crown)" /><ellipse cx="64.4" cy="23.6" rx="11.56" ry="4.94" transform="rotate(-24 64.4 23.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4cd-blur-11)" /></g>
-  </g>
-  <g id="layer-hl5">
-    <g filter="url(#s1f4cd-blur-09)" opacity="0.75"><path d="M 55.45 35.79 C 57.87 29.13 63.13 23.87 69.79 21.45" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g clip-path="url(#s1f4cd-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4cd-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4cd-p2-bounce)" /></g>
   </g>
 </svg>

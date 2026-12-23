@@ -221,7 +221,7 @@ def pose_bow(F):
 def bowed_crown(a, pl):
     """The hair of a head bent forward: it covers the upper half of the face."""
     d = a.h("M -18.4 5 C -21 -14 -13 -29 0 -29 C 13 -29 21 -14 18.4 5 C 16 0 13 -3.5 9 -4.5 C 3 -6 -3 -6 -9 -4.5 C -13 -3.5 -16 0 -18.4 5 Z")
-    return f'<path d="{d}" fill="{a.hair_fill(34)}" />' + a._sheen("M -10 -20 C -5 -25 3 -26 9 -23", 3.0)
+    return f'<path d="{d}" fill="{a.hair_fill(34)}" />'
 
 
 def pose_facepalm(F):
@@ -732,7 +732,7 @@ def scissors(cx, cy, ang=-145, s=1.3):
             R = pl.r(2.4 * s)
             d = tcap_d(A, R, B, R * 0.35)
             out += solid(doc, f"blade{sg}", d, (min(A[0], B[0]) - R, min(A[1], B[1]) - R, max(A[0], B[0]) + R, max(A[1], B[1]) + R),
-                         None, stops=steel, bounce_c="#A7B2DB", shadow_c="#4B5680", shadow=False, bounce=False)
+                         None, shine=True, stops=steel, bounce_c="#A7B2DB", shadow_c="#4B5680", shadow=False, bounce=False)
             # Finger handle loops behind pivot
             hc = pl(cx - ux * 10.5 * s - nx * sg * 4.8 * s, cy - uy * 10.5 * s - ny * sg * 4.8 * s)
             out.append(f'<circle cx="{f(hc[0])}" cy="{f(hc[1])}" r="{f(pl.r(3.7 * s))}" fill="none" stroke="#E8502A" stroke-width="{f(pl.r(2.4 * s))}" />')

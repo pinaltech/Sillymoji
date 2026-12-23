@@ -267,7 +267,7 @@ def _(g):
         P(g, rr(12 + (i + 1) * 15.2 - 5.5, 32, 11, 38, 3), "plum", sh=True)
 
 
-@sym("1f3bb", "violin: a glossy orange-brown violin body with a waist, two f-holes, a dark fingerboard and scroll, and a wooden bow laid diagonally across it")
+@sym("1f3bb", "violin: an orange-brown violin body with a waist, two f-holes, a dark fingerboard and scroll, and a wooden bow laid diagonally across it")
 def _(g):
     g.xf = R(30, 64, 64)
     for y in (13, 20):
@@ -429,7 +429,6 @@ def _(g):
         for dx in (-7.5, -2.5, 2.5, 7.5):
             I(g, Shape().disc(x + dx, 89, 1.5), "#FFB58A", op=0.8)
     g.xf = None
-    HL(g, "M 29 37 C 25 55 35 74 51 87", 6, 0.6)
     for r_ in (13, 25):
         L(g, arc(74, 48, r_, -72, 18), 5.5, "teal", sh=False, flat=True)
 
@@ -487,7 +486,6 @@ def _(g):
     P(g, "M 42 16 C 42 12 45 10 49 10 L 79 10 C 83 10 86 12 86 16 L 86 40 C 86 58 74 62 72 76 L 72 82 L 56 82 L 56 76 C 54 62 42 58 42 40 Z", "blue", bbox=(42, 10, 86, 82), gloss=False, crown=0.9)
     P(g, rr(39, 8, 50, 9, 4), "navy", sh=True, bbox=(39, 8, 89, 17))
     I(g, "M 52 34 H 76 M 53 41 H 75 M 55 48 H 73", "#1D3FA8", w=2.8, op=0.55)
-    HL(g, "M 48 24 V 42", 4, 0.7)
     for k, w in enumerate((17, 15, 13)):
         P(g, rr(64 - w / 2, 80 + k * 6.4, w, 5.4, 2.4), "navy", sh=False, flat=True)
     g.xf = None
@@ -567,7 +565,7 @@ def _(g):
     P(g, rr(58, 48, 12, 20, 6), "blue", sh=False)
 
 
-@sym("1f5b2", "trackball: a slate base with a big glossy red ball in the middle and two pearl buttons at the top")
+@sym("1f5b2", "trackball: a slate base with a big red ball in the middle and two pearl buttons at the top")
 def _(g):
     P(g, rr(8, 30, 112, 82, 20), "slate", gloss=True)
     P(g, circ(50, 73, 30), "plum", sh=False, flat=True)

@@ -56,7 +56,7 @@ def microphone(a):
     gx, gy, gr = 13.6, 17.6, 5.8
     a.add("front", bar(a, gx + 2.6, gy + 5, 24, 40, 3.8, rg(a, "mich", "slate", 14, 20, 27, 42)))
     a.add("front", hand(a, 22.6, 36.6, 4.6))
-    mic_ramp = {"highlight": "#F4F6FC", "core": "#B8C4E3", "falloff": "#7D8BB8", "deep": "#4D5882"}
+    mic_ramp = {"metal": True, "highlight": "#F4F6FC", "core": "#B8C4E3", "falloff": "#7D8BB8", "deep": "#4D5882"}
     a.add("front", P(a, f"M {gx - 4.6} {gy + 3.6} L {gx + 5.6} {gy + 5.6} L {gx + 4.2} {gy + 9.2} L {gx - 3.6} {gy + 7.6} Z", rg(a, "micr", "pink", gx - 5, gy + 3, gx + 6, gy + 10)))
     a.add("front", E(a, gx, gy, gr, gr, rg(a, "micb", mic_ramp, gx - gr, gy - gr, gx + gr, gy + gr)))
     mclip = a.doc.clip(f"clip-mic-{a.u}", E(a, gx, gy, gr, gr, None))
@@ -88,7 +88,7 @@ def magnifier(a):
     ring = a.doc.linear(f"mgring-{a.u}", a.X(-34), a.Y(26), a.X(-14), a.Y(46), shirt_stops("gold"))
     a.add("front", shadow(a, "M -31 33 A 8.6 8.6 0 1 0 -13.8 33 A 8.6 8.6 0 1 0 -31 33 Z", op=0.2))
     a.add("front", E(a, -22.4, 33, 9.2, 9.2, ring))
-    a.add("front", E(a, -22.4, 33, 6.6, 6.6, rg(a, "mgl", "teal", -29, 26, -16, 40), ' fill-opacity="0.55"'))
+    a.add("front", E(a, -22.4, 33, 6.6, 6.6, rg(a, "mgl", "teal", -29, 26, -16, 40, shine=True), ' fill-opacity="0.55"'))
     a.add("front", sheen_line(a, "M -26.6 29.4 C -25 27.6 -23.2 27 -21.4 27", "#FFFFFF", 1.4, 0.9))
 
 
@@ -270,7 +270,6 @@ def spec_technologist():
         a.add("front", shadow(a, lap_d, op=0.2))
         a.add("front", P(a, lap_d, lg(a, "lap", "slate", -20, 32, 20, yb)))
         a.add("front", E(a, 0, 41, 3.6, 3.6, rg(a, "lapl", "gold", -3.6, 37.4, 3.6, 44.6)))
-        a.add("front", sheen_line(a, "M -16 36.4 C -10 35 -4 34.6 2 34.8", "#FFFFFF", 1.2, 0.4))
     return dict(top=29, pre=pre, post=post)
 
 
@@ -340,7 +339,7 @@ def spec_astronaut():
         a.add("outfit", E(a, 18, 41, 3.4, 3.4, rg(a, "patch", "blue", 14, 37, 22, 45)))
         # glass bubble
         glass = a.doc.radial(f"glass-{a.u}", a.X(-6), a.Y(-12), 30 * a.s, [(0, "#FFFFFF", 0.46), (45, "#BFE9FF", 0.20), (100, "#9CA8FF", 0.14)],
-                             fx=a.X(-10), fy=a.Y(-18))
+                             fx=a.X(-10), fy=a.Y(-18), shine=True)
         a.add("hat", E(a, 0, -1.0, 25.6, 29.0, glass))
         a.add("hat", P(a, "M -24.6 6 C -24.4 -22 -10 -30 0 -30 C 10 -30 24.4 -22 24.6 6 L 21.6 6 C 21.8 -19 10 -26.8 0 -26.8 C -10 -26.8 -21.8 -19 -21.6 6 Z",
                        lg(a, "rimb", "silver", -25, -30, 25, 6)))
@@ -383,7 +382,6 @@ def hat_fedora(a):
     a.add("hat", P(a, "M -31 -9.4 C -31 -15 -14 -17 0 -17 C 14 -17 31 -15 31 -9.4 C 31 -5.6 15 -4.4 0 -4.4 C -15 -4.4 -31 -5.6 -31 -9.4 Z", rg(a, "fbr", "brown", -31, -17, 31, -4)))
     a.add("hat", P(a, "M -18.4 -11.6 C -19.4 -26 -11 -33 -3 -32 C -1 -29.6 1 -29.6 3 -32 C 11 -33 19.4 -26 18.4 -11.6 C 8 -14.4 -8 -14.4 -18.4 -11.6 Z", rg(a, "fcr", "brown", -19, -33, 19, -11)))
     a.add("hat", P(a, "M -18.6 -16.4 C -8 -19 8 -19 18.6 -16.4 L 18.4 -12.4 C 8 -15 -8 -15 -18.4 -12.4 Z", "#26111F", ' fill-opacity="0.78"'))
-    a.add("hat", sheen_line(a, "M -13 -25 C -10 -29 -6 -30.4 -3 -30.4", "#F2BE8A", 1.7, 0.6))
 
 
 def spec_detective():
@@ -410,10 +408,8 @@ def spec_guard():
         # bearskin hat with scarlet-crimson side plume tucked neatly along upper-right flank (clearly visible on #FFFFFF & #1E1F22)
         a.add("hat", hat_shadow(a, "M -18 -12 L 18 -12 L 18 -20 L -18 -20 Z"))
         a.add("hat", P(a, "M -17.6 -10.6 C -23 -26 -13 -38.4 0 -38.4 C 13 -38.4 23 -26 17.6 -10.6 C 10 -13.4 -10 -13.4 -17.6 -10.6 Z", rg(a, "bear", "slate", -22, -39, 22, -10)))
-        a.add("hat", sheen_line(a, "M -13 -25 C -10 -32 -4 -35.6 2 -36", "#C9B8DD", 2.2, 0.35))
         plume_d = "M 15.8 -18.5 C 20.6 -23.0 22.8 -29.8 20.4 -35.6 C 17.0 -33.2 15.2 -26.8 14.0 -19.2 Z"
         a.add("hat", P(a, plume_d, rg(a, "plume", "red", 13, -36, 23, -18)))
-        a.add("hat", sheen_line(a, "M 17.4 -24.0 C 18.8 -28.0 19.6 -31.0 19.4 -33.2", "#FFB58A", 1.1, 0.65))
         a.add("hat", E(a, 15.4, -18.6, 2.2, 1.8, rg(a, "plpin", "gold", 13, -21, 18, -16)))
         buttons(a, "gold", (30, 36, 42), -5.6, 1.5)
         buttons(a, "gold", (30, 36, 42), 5.6, 1.5)
@@ -445,7 +441,6 @@ def spec_ninja():
         outer = "M -18.8 4 C -19.8 -18 -10 -25 0 -25 C 10 -25 19.8 -18 18.8 4 C 18.2 14.4 10 24.4 0 24.4 C -10 24.4 -18.2 14.4 -18.8 4 Z"
         slit = "M -9.6 -4.4 L 9.6 -4.4 C 12.8 -4.4 14.6 -2.4 14.6 0.4 C 14.6 3.2 12.8 5.4 9.6 5.4 L -9.6 5.4 C -12.8 5.4 -14.6 3.2 -14.6 0.4 C -14.6 -2.4 -12.8 -4.4 -9.6 -4.4 Z"
         a.add("hat", f'<path d="{a.h(outer + " " + slit)}" fill="{hood}" fill-rule="evenodd" />')
-        a.add("hat", sheen_line(a, "M -11 -17.6 C -7 -21.8 -2 -23 3 -22.6", "#C9B8DD", 2, 0.4))
         for d in ("M 17 -9.4 C 24 -8.4 29 -4.4 31 2.2 L 27.6 3.2 C 26 -0.8 22 -3.8 17 -4.8 Z", "M 17 -7.4 C 23.4 -3 27.4 2.6 27.4 9.6 L 24 9 C 23.8 4.4 20.4 0.4 16 -2.2 Z"):
             a.add("hat", P(a, d, rg(a, "tail", "red", 16, -10, 31, 10)))
         a.add("hat", P(a, "M -18.6 -5.4 C -10 -8.6 10 -8.6 18.6 -5.4 L 18.8 -11.2 C 10 -14.4 -10 -14.4 -18.8 -11.2 Z", rg(a, "hband", "red", -19, -14, 19, -5)))
@@ -536,7 +531,6 @@ def spec_skullcap():
         clip = a.doc.clip(f"clip-scap-{a.u}", f'<path d="{a.h(dome)}" />')
         a.add("hat", clip_group(a, clip, S(a, "M 0 -29 C -6 -22 -9.4 -14 -10.4 -6 M 0 -29 C 6 -22 9.4 -14 10.4 -6", "#FFCF38", 1.3, 0.9)))
         a.add("hat", E(a, 0, -30.2, 2.6, 2.6, rg(a, "sbtn", "red", -3, -33, 3, -27)))
-        a.add("hat", sheen_line(a, "M -12 -22 C -9 -26 -5 -27.6 -1 -27.6", "#FFFFFF", 1.6, 0.4))
     return dict(top=30, pre=pre, post=post)
 
 
@@ -557,7 +551,6 @@ def spec_headscarf():
         sc = INK["contactShadowWarm"] if a.skin == "yellow" else SKIN[a.skin]["edge"]
         a.add("hat", clip_group(a, head, S(a, face, sc, 4.6, 0.32, extra=f' filter="{a.doc.blur(1.4)}"')))
         a.add("hat", f'<path d="{a.p(outer + " " + face)}" fill="{g}" fill-rule="evenodd" />')
-        a.add("hat", sheen_line(a, "M -15 -17 C -11 -23.6 -5 -26 1 -26", "#FFFFFF", 2.2, 0.5))
         a.add("hat", sheen_line(a, "M -20 22 C -22 28 -18 34 -10 36", ramp_of("teal")["deep"], 2.0, 0.4))
     return dict(top=30, pre=pre, post=post)
 
@@ -584,8 +577,6 @@ def veil_shape(a):
     vclip = a.doc.clip(f"clip-veil-{a.u}", f'<path d="{a.p(vd)}" />')
     a.add("back", P(a, vd, g, ' fill-opacity="0.92"'))
     a.add("back", clip_group(a, vclip, P(a, vd, "none", f' stroke="#8695C9" stroke-opacity="0.45" stroke-width="{f(2.2 * a.s)}"')))
-    a.add("back", sheen_line(a, "M -16 -18 C -12 -25 -5 -28 2 -28", "#FFFFFF", 2.2, 0.85))
-    a.add("back", sheen_line(a, "M -22 8 C -23 20 -25 30 -27 38", "#FFFFFF", 1.5, 0.55))
     a.add("back", sheen_line(a, "M 22 8 C 23 20 25 30 27 38", "#9CA8D8", 1.4, 0.45))
 
 
@@ -690,7 +681,6 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
     a.add("front", plump_hand(a, X(hx), Y(hy), 176, -1))
     sl = doc.radial("side-sleeve", 80, 80, 34, shirt_stops(shirt), fx=74, fy=68)
     a.add("front", f'<path d="{arm}" fill="none" stroke="{sl}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />')
-    a.add("front", f'<path d="M 79 76 Q 85 91.5 64 95.6" fill="none" stroke="{w["highlight"]}" stroke-opacity="0.4" stroke-width="2.8" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
     return a
 
 

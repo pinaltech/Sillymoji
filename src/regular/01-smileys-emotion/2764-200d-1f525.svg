@@ -10,7 +10,7 @@
     <linearGradient id="s2764-200d-1f525-fire-outer" gradientUnits="userSpaceOnUse" x1="58" y1="12" x2="68" y2="118"><stop offset="0%" stop-color="#FF4545" /><stop offset="45%" stop-color="#FF832B" /><stop offset="100%" stop-color="#FF4545" /></linearGradient>
     <linearGradient id="s2764-200d-1f525-fire-inner" gradientUnits="userSpaceOnUse" x1="58" y1="30" x2="68" y2="114"><stop offset="0%" stop-color="#FFB02E" /><stop offset="40%" stop-color="#FFE03D" /><stop offset="100%" stop-color="#FFB02E" /></linearGradient>
     <radialGradient id="s2764-200d-1f525-heart-base" gradientUnits="userSpaceOnUse" cx="58.08" cy="60.94" r="56.24" fx="47.72" fy="47.62">
-      <stop offset="0%" stop-color="#FFB58A" />
+      <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
       <stop offset="56%" stop-color="#E53650" />
       <stop offset="84%" stop-color="#C9164B" />
@@ -21,20 +21,6 @@
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s2764-200d-1f525-heart-glow-l" gradientUnits="userSpaceOnUse" cx="44.02" cy="53.54" r="17.76">
-      <stop offset="0%" stop-color="#FFCBAD" stop-opacity="0.62" />
-      <stop offset="55%" stop-color="#FF846F" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="s2764-200d-1f525-heart-glow-r" gradientUnits="userSpaceOnUse" cx="82.5" cy="54.28" r="14.8">
-      <stop offset="0%" stop-color="#FFBC96" stop-opacity="0.42" />
-      <stop offset="55%" stop-color="#FF7B6A" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#FF5454" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="s2764-200d-1f525-heart-spec" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.58" />
-      <stop offset="100%" stop-color="#FFDAC4" stop-opacity="0.12" />
-    </linearGradient>
     <clipPath id="s2764-200d-1f525-clip-heart"><path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" /></clipPath>
     <clipPath id="s2764-200d-1f525-clip-heart-lit"><path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" /></clipPath>
   </defs>
@@ -48,9 +34,6 @@
     <path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" fill="url(#s2764-200d-1f525-heart-base)" />
     <g clip-path="url(#s2764-200d-1f525-clip-heart)">
       <ellipse cx="64" cy="109.78" rx="35.52" ry="19.24" fill="url(#s2764-200d-1f525-heart-bounce)" />
-      <ellipse cx="44.02" cy="53.54" rx="16.28" ry="12.58" transform="rotate(-18 44.02 53.54)" fill="url(#s2764-200d-1f525-heart-glow-l)" />
-      <ellipse cx="82.5" cy="54.28" rx="13.32" ry="10.36" transform="rotate(14 82.5 54.28)" fill="url(#s2764-200d-1f525-heart-glow-r)" />
-      <ellipse cx="40.69" cy="52.43" rx="7.03" ry="3.7" transform="rotate(-34 40.69 52.43)" fill="url(#s2764-200d-1f525-heart-spec)" />
 
     </g>
     <g clip-path="url(#s2764-200d-1f525-clip-heart-lit)"><path d="M 64 112 C 53 112 41 102 34 88 C 40 90 45 86 44 77 C 51 83 52 92 56 100 C 62 94 65 86 62 74 C 72 80 72 92 75 101 C 80 96 85 89 84 80 C 87 85 90 88 94 88 C 87 102 75 112 64 112 Z" fill="#FF832B" stroke="#FF832B" stroke-width="3.6" stroke-linejoin="round" filter="url(#s2764-200d-1f525-blur-soft)" /></g>

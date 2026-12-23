@@ -361,7 +361,7 @@ def puffed_cheek(d, name, cx, cy, rx, ry, side, light=1.0):
     """Air-filled cheek: a swell lit from the upper left, a blush core, and a compression shadow on the edge facing the mouth."""
     blur_filters(d)
     d.d(f"puff-{name}", f'''<radialGradient id="@puff-{name}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{rx}" fx="{f(cx - rx * 0.32)}" fy="{f(cy - ry * 0.45)}">
-      <stop offset="0%" stop-color="#FFF29A" stop-opacity="{f(0.95 * light)}" />
+      <stop offset="0%" stop-color="#FFDB48" stop-opacity="{f(0.8 * light)}" />
       <stop offset="38%" stop-color="#FFDB48" stop-opacity="{f(0.8 * light)}" />
       <stop offset="72%" stop-color="#FFA83C" stop-opacity="0.56" />
       <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0.04" />
@@ -685,7 +685,6 @@ HORN_R = "M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z"
 HORN = dict(
     base=[(0, "#E6BAFF"), (30, "#B06BFF"), (62, "#7A3DE6"), (88, "#4D24A8"), (100, "#401C8C")],
     bounce=[(0, "#DE6BFF", 0.55), (46, "#DE6BFF", 0.22), (100, "#DE6BFF", 0)],
-    crown=[(0, "#F9ECFF", 0.5), (55, "#E6BAFF", 0.16), (100, "#B06BFF", 0)],
 )
 
 
@@ -738,7 +737,6 @@ def skull_group(doc):
 BONE = dict(
     base=[(0, "#FFFFFF"), (26, "#F6F4FF"), (56, "#DDE0F2"), (86, "#B5BFE0"), (100, "#98A4D2")],
     bounce=[(0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)],
-    crown=[(0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)],
     bry=40,
 )
 
@@ -784,11 +782,6 @@ def ebox(cx, cy, rx, ry):
     return (cx - rx, cy - ry, 2 * rx, 2 * ry)
 
 
-def sheen(doc, d_path, w=3.0, color="#E8AA7C", op=0.44):
-    blur_filters(doc)
-    return f'<path d="{d_path}" fill="none" stroke="{color}" stroke-opacity="{f(op)}" stroke-width="{f(w)}" stroke-linecap="round" filter="url(#@blur-soft)" />'
-
-
 @emoji("1f4a9", "costume")
 def e_1f4a9():
     d = new("1f4a9", "pile of poo: a plump lineless three-tier cinnamon-brown swirl with a curled tip, soft scalloped tier shadows, glossy plum eyes with dual catchlights, and a cheerful open smile with a coral tongue.")
@@ -798,16 +791,12 @@ def e_1f4a9():
     parts = []
     parts.append(shadow_path(d, f"M 14 96 A 50 21 0 1 0 114 96 A 50 21 0 1 0 14 96 Z", 1.0, 2.2, "#54222D", 0.18))
     parts.append(volume(d, "tier1", [ell(*t1)], BROWN, ebox(*t1)))
-    parts.append(sheen(d, "M 26 92 C 30 84 40 80 52 80"))
     parts.append(f'<ellipse cx="{t2[0]}" cy="{t2[1] + 4.5}" rx="{t2[2] - 1}" ry="{t2[3]}" fill="#54222D" fill-opacity="0.34" filter="url(#@blur-soft)" />')
     parts.append(volume(d, "tier2", [ell(*t2)], BROWN, ebox(*t2)))
-    parts.append(sheen(d, "M 34 64 C 38 56 46 52 56 52"))
     parts.append(f'<ellipse cx="{t3[0]}" cy="{t3[1] + 4.5}" rx="{t3[2] - 1}" ry="{t3[3]}" fill="#54222D" fill-opacity="0.34" filter="url(#@blur-soft)" />')
     parts.append(volume(d, "tier3", [ell(*t3)], BROWN, ebox(*t3)))
-    parts.append(sheen(d, "M 46 42 C 49 36 55 34 61 34", 2.8))
     parts.append(f'<path d="{tip}" transform="translate(0 4.6)" fill="#54222D" fill-opacity="0.34" filter="url(#@blur-soft)" />')
     parts.append(volume(d, "tip", [f'<path d="{tip}" />'], BROWN, (50, 8, 30, 38)))
-    parts.append(sheen(d, "M 56 30 C 57 22 63 16 69 14", 2.6))
     d.add(G("layer-poo", *parts))
     d.add(G("layer-eyes", eye(d, "l", 49, 64, 7.6, 10.2, -1), eye(d, "r", 79, 64, 7.6, 10.2, 1)))
     mouth = "M 47 84 C 47 82.6 48.4 81.8 50 82.1 Q 64 84.8 78 82.1 C 79.6 81.8 81 82.6 81 84 C 80.5 95 73 102 64 102 C 55 102 47.5 95 47 84 Z"
@@ -818,7 +807,7 @@ def e_1f4a9():
 
 @emoji("1f921", "costume")
 def e_1f921():
-    d = new("1f921", "clown face on a lineless pearl-white sphere with scalloped tangerine hair puffs at the sides, a glossy red ball nose, rosy cheeks, glossy plum eyes under raised arch brows, and a wide glossy red painted smile.")
+    d = new("1f921", "clown face on a lineless pearl-white sphere with scalloped tangerine hair puffs at the sides, a red ball nose, rosy cheeks, glossy plum eyes under raised arch brows, and a wide red painted smile.")
     start = len(d.layers)
     hairL = [(16, 40, 11.5), (11, 57, 11), (13, 74, 10.5), (22, 27, 9)]
     hairR = [(128 - x, y, r) for x, y, r in hairL]
@@ -828,10 +817,8 @@ def e_1f921():
     d.add(brow_pair(d, "arch", y=-4, dx=-3, w=6.6))
     smile = quad_capsule((30, 82), (64, 114), (98, 82), 13.5)
     nose_sh = f'<circle cx="64" cy="70" r="10.5" transform="translate(1.0 1.8)" fill="#9C1143" fill-opacity="0.24" filter="url(#@blur-shadow)" />'
-    d.add(G("layer-mouth", shadow_path(d, smile, 0.8, 1.8, "#9C1143", 0.22), volume(d, "smile", [f'<path d="{smile}" />'], RED_FACE, (22, 78, 84, 36)),
-            '<path d="M 36 83 Q 64 105 92 83" fill="none" stroke="#FFD8BC" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round" filter="url(#@blur-soft)" />'))
-    d.add(G("layer-nose", nose_sh, volume(d, "nose", [ell(64, 69, 10.5, 10.5)], RED_FACE, (53.5, 58.5, 21, 21)),
-            '<ellipse cx="60" cy="64.5" rx="3.6" ry="2.2" transform="rotate(-30 60 64.5)" fill="#FFFFFF" fill-opacity="0.8" />'))
+    d.add(G("layer-mouth", shadow_path(d, smile, 0.8, 1.8, "#9C1143", 0.22), volume(d, "smile", [f'<path d="{smile}" />'], RED_FACE, (22, 78, 84, 36))))
+    d.add(G("layer-nose", nose_sh, volume(d, "nose", [ell(64, 69, 10.5, 10.5)], RED_FACE, (53.5, 58.5, 21, 21))))
     scaled_layers(d, start, 0.89, 7.5)
     return d
 
@@ -839,13 +826,11 @@ def e_1f921():
 IVORY = dict(
     base=[(0, "#FFFCE0"), (28, "#FFF0C4"), (60, "#F5D9A0"), (86, "#E0B67A"), (100, "#C48F55")],
     bounce=[(0, "#FF9DB0", 0.5), (50, "#FF9DB0", 0.2), (100, "#FF9DB0", 0)],
-    crown=[(0, "#FFFFFF", 0.6), (55, "#FFFCE0", 0.2), (100, "#FFF0C4", 0)],
     bry=40,
 )
 ONI = dict(
     base=[(0, "#FFA67A"), (26, "#FF5E4A"), (56, "#EA3040"), (84, "#C41C48"), (100, "#921242")],
     bounce=[(0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)],
-    crown=[(0, "#FFD8BC", 0.55), (55, "#FF9C86", 0.2), (100, "#FF5454", 0)],
     bry=40,
 )
 
@@ -879,7 +864,6 @@ def e_1f479():
 TENGU_NOSE = dict(
     base=[(0, "#FFE0CC"), (22, "#FF9A7E"), (52, "#FF5A55"), (82, "#D92449"), (100, "#9C1143")],
     bounce=[(0, "#FF78A8", 0.6), (46, "#FF78A8", 0.26), (100, "#FF78A8", 0)],
-    crown=[(0, "#FFE6D2", 0.6), (55, "#FFC2A0", 0.22), (100, "#FF6E5E", 0)],
     bry=40,
 )
 
@@ -910,8 +894,7 @@ def e_1f47a():
     d.add(G("layer-mouth", mouth_q(d, "mouth", (38, 107), (62, 94), (88, 107), 7.0)))
     # straight cone out to the side: clear of the mouth, no bulb at the tip (R10, R17)
     nose = taper_d((60, 70), (117, 82), 10.5, 3.4)
-    d.add(G("layer-nose", shadow_path(d, nose, 1.8, 3.6, "#5A0E2E", 0.42), volume(d, "nose", [f'<path d="{nose}" />'], TENGU_NOSE, (49, 59, 72, 28)),
-            '<path d="M 62 64.6 L 107 77.4" fill="none" stroke="#FFE6D2" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round" filter="url(#@blur-soft)" />'))
+    d.add(G("layer-nose", shadow_path(d, nose, 1.8, 3.6, "#5A0E2E", 0.42), volume(d, "nose", [f'<path d="{nose}" />'], TENGU_NOSE, (49, 59, 72, 28))))
     browL = [(22 + i * 7.0, 32 + i * 3.4, 6.8 - (0.3 if i % 2 else 0)) for i in range(5)]
     browR = [(128 - x, y, r) for x, y, r in browL]
     d.add(G("layer-brows", cloud(d, "brow-l", browL), cloud(d, "brow-r", browR)))
@@ -1092,8 +1075,7 @@ def cat_head(doc, ramp=YELLOW, blush_y=None, blush_strength=0.34, whiskers=None)
     doc.add(G("layer-whiskers", wh))
     doc.add(G("layer-nose",
               f'<path d="{nose}" transform="translate(0.6 1.6)" fill="#C2661F" fill-opacity="0.24" filter="url(#@blur-shadow)" />',
-              f'<path d="{nose}" fill="url(#@nose)" />',
-              '<ellipse cx="60.4" cy="67.4" rx="2.6" ry="1.4" transform="rotate(-18 60.4 67.4)" fill="#FFFFFF" fill-opacity="0.8" />'))
+              f'<path d="{nose}" fill="url(#@nose)" />'))
 
 
 def cat_fit(doc, start):
@@ -1237,7 +1219,6 @@ def e_1f63e():
 HAND = dict(
     base=[(0, "#FFD9A6"), (30, "#E6A56A"), (62, "#BA7342"), (86, "#96553A"), (100, "#7A3F33")],
     bounce=[(0, "#B85E6B", 0.6), (46, "#B85E6B", 0.26), (100, "#B85E6B", 0)],
-    crown=[(0, "#FFE9C4", 0.55), (55, "#FFD9A6", 0.2), (100, "#E6A56A", 0)],
     bry=40,
 )
 
@@ -1341,23 +1322,23 @@ def heart_doc(stem, fam, desc, place=None):
 def _plain(stem, fam, label, ramp_desc):
     @emoji(stem, "heart")
     def _e():
-        return heart_doc(stem, fam, f"plump lineless {label} heart emoji shaded with the {ramp_desc}, a soft upper-left lobe bloom, a small specular pill, and a luminous ambient bounce along the bottom curve.")
+        return heart_doc(stem, fam, f"plump lineless {label} heart emoji shaded with the {ramp_desc}, and a luminous ambient bounce along the bottom curve.")
     return _e
 
 
-_plain("1fa77", "pink", "pink", "Pink Ramp from blush-cream highlight through bubblegum and raspberry to a lavender-pink bounce")
-_plain("1f9e1", "orange", "orange", "Orange Ramp from apricot highlight through tangerine and vermilion-orange to a coral-pink bounce")
-_plain("1f49b", "yellow", "yellow", "golden-yellow ramp from champagne highlight through sunny gold and amber to a peach bounce")
-_plain("1f49a", "green", "green", "Green Ramp from sunlit lime highlight through emerald and jade-teal to a mint-aqua bounce")
-_plain("1f499", "blue", "blue", "Blue Ramp from glacier-aqua highlight through sky-blue and cobalt to a periwinkle bounce")
-_plain("1fa75", "teal", "light blue", "Teal-Cyan Ramp from ice-mint highlight through turquoise and cerulean to a sky-periwinkle bounce")
-_plain("1f49c", "purple", "purple", "Purple Ramp from pastel-lilac highlight through amethyst and royal violet to an orchid bounce")
-_plain("1f90e", "brown", "brown", "Brown Ramp from honey-tan highlight through caramel and cinnamon to a dusty-rosewood bounce")
+_plain("1fa77", "pink", "pink", "Pink Ramp from blush-cream through bubblegum and raspberry to a lavender-pink bounce")
+_plain("1f9e1", "orange", "orange", "Orange Ramp from apricot through tangerine and vermilion-orange to a coral-pink bounce")
+_plain("1f49b", "yellow", "yellow", "golden-yellow ramp from champagne through sunny gold and amber to a peach bounce")
+_plain("1f49a", "green", "green", "Green Ramp from sunlit lime through emerald and jade-teal to a mint-aqua bounce")
+_plain("1f499", "blue", "blue", "Blue Ramp from glacier-aqua through sky-blue and cobalt to a periwinkle bounce")
+_plain("1fa75", "teal", "light blue", "Teal-Cyan Ramp from ice-mint through turquoise and cerulean to a sky-periwinkle bounce")
+_plain("1f49c", "purple", "purple", "Purple Ramp from pastel-lilac through amethyst and royal violet to an orchid bounce")
+_plain("1f90e", "brown", "brown", "Brown Ramp from honey-tan through caramel and cinnamon to a dusty-rosewood bounce")
 @emoji("1f5a4", "heart")
 def e_1f5a4():
     # a near-black heart vanishes on dark UI (#1E1F22): an inner periwinkle rim, clipped to the heart so it never haloes
     # on white, lights the lower-right edge away from the 315 deg key (spec 15.2 separation, applied to a dark object)
-    d = new("1f5a4", "plump lineless black heart emoji shaded with the Dark Slate Ramp from slate-lavender highlight through dusk-aubergine and plum-navy to a plum-violet bounce, a soft upper-left lobe bloom, a small specular pill, and a periwinkle inner rim light on the lower-right edge so it separates from dark backgrounds.")
+    d = new("1f5a4", "plump lineless black heart emoji shaded with the Dark Slate Ramp from slate-lavender through dusk-aubergine and plum-navy to a plum-violet bounce, a soft upper-left lobe bloom, a small specular pill, and a periwinkle inner rim light on the lower-right edge so it separates from dark backgrounds.")
     hd = Place().d(HEART_D)
     d.d("blur-soft", '<filter id="@blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.2" /></filter>')
     rim = (f'<path d="{hd}" transform="translate(-1.6 -1.8)" fill="none" stroke="#B3BCFF" stroke-opacity="0.5" stroke-width="5" '
@@ -1365,7 +1346,7 @@ def e_1f5a4():
     dd, xml = heart(d, "heart", "slate", extra_clipped="      " + rim)
     d.add(G("layer-heart", xml))
     return d
-_plain("1fa76", "grey", "grey", "cool steel-periwinkle ramp from pale chrome highlight through lavender-slate to an indigo-steel rim and sky-silver bounce")
+_plain("1fa76", "grey", "grey", "cool steel-periwinkle ramp from pale chrome through lavender-slate to an indigo-steel rim and sky-silver bounce")
 _plain("1f90d", "white", "white", "White Object Ramp with periwinkle-lavender shadow hems and a soft lavender bounce")
 
 
@@ -1446,6 +1427,9 @@ def ribbon_wrap(d, clip, cx, cy, w=13):
     return (f'<g clip-path="{clip}">{cast(vert)}<path d="{vert}" fill="url(#@band-v)" />{cast(horiz)}<path d="{horiz}" fill="url(#@band-h)" /></g>')
 
 
+SATIN = dict(GOLD, metal=False)   # ribbon, not metal
+
+
 def bow_xml(d, cx, cy):
     """Tied bow: two notched tails, two open loops that show their inside, and a knot that pinches them."""
     m = lambda k, pts: [(cx + k * x, cy + y) for x, y in pts]
@@ -1453,14 +1437,14 @@ def bow_xml(d, cx, cy):
     out = []
     for k, side in ((-1, "l"), (1, "r")):
         tail = f"M {C(k, 1, 2)} C {C(k, 8, 10, 11, 20, 13, 34)} L {C(k, 19.5, 28.5)} L {C(k, 27, 31)} C {C(k, 24, 18, 18, 8, 7, -1)} Z"
-        out += [shadow_path(d, tail, 1.0, 2.2, "#7A1038", 0.36), volume(d, f"tail-{side}", [f'<path d="{tail}" />'], GOLD, pbox(m(k, [(0, 0), (27, 34)])))]
+        out += [shadow_path(d, tail, 1.0, 2.2, "#7A1038", 0.36), volume(d, f"tail-{side}", [f'<path d="{tail}" />'], SATIN, pbox(m(k, [(0, 0), (27, 34)])))]
     for k, side in ((-1, "l"), (1, "r")):
         loop = f"M {C(k, 2, 0)} C {C(k, 10, -14, 24, -23, 33, -18)} C {C(k, 40, -13, 39, 4, 32, 8)} C {C(k, 24, 12, 11, 7, 2, 0)} Z"
         hole = f"M {C(k, 10, -1.5)} C {C(k, 16, -9, 25, -14.5, 30, -11.5)} C {C(k, 33.5, -8.5, 33, 0, 29.5, 2.5)} C {C(k, 25, 5, 16, 2.5, 10, -1.5)} Z"
-        out += [shadow_path(d, loop, 1.0, 2.2, "#7A1038", 0.36), volume(d, f"loop-{side}", [f'<path d="{loop}" />'], GOLD, pbox(m(k, [(2, -21), (38, 9)]))),
+        out += [shadow_path(d, loop, 1.0, 2.2, "#7A1038", 0.36), volume(d, f"loop-{side}", [f'<path d="{loop}" />'], SATIN, pbox(m(k, [(2, -21), (38, 9)]))),
                 f'<path d="{hole}" fill="#A84F1C" />', f'<path d="{hole}" transform="translate(0.8 1.4)" fill="#D9822B" fill-opacity="0.55" filter="url(#@blur-soft)" />']
     knot = round_poly([(cx - 7.4, cy - 7), (cx + 7.4, cy - 7), (cx + 8, cy + 7), (cx - 8, cy + 7)], 5)
-    out += [shadow_path(d, knot, 0.8, 1.8, "#7A1038", 0.36), volume(d, "knot", [f'<path d="{knot}" />'], GOLD, (cx - 8, cy - 7, 16, 14))]
+    out += [shadow_path(d, knot, 0.8, 1.8, "#7A1038", 0.36), volume(d, "knot", [f'<path d="{knot}" />'], SATIN, (cx - 8, cy - 7, 16, 14))]
     return out
 
 
@@ -1488,8 +1472,8 @@ def e_1f496():
 @emoji("1f497", "heart")
 def e_1f497():
     d = new("1f497", "growing heart: a plump lineless pink heart at the centre with two translucent larger pink heart halos swelling outward around it.")
-    outer = heart(d, "ring2", "pink", Place(1.02, 0, -0.5), with_spec=False, glow=False)[1]
-    mid = heart(d, "ring1", "pink", Place(0.88, 0, 1.5), with_spec=False, glow=False)[1]
+    outer = heart(d, "ring2", "pink", Place(1.02, 0, -0.5))[1]
+    mid = heart(d, "ring1", "pink", Place(0.88, 0, 1.5))[1]
     _, main = heart(d, "heart", "pink", Place(0.72, 0, 5))
     d.add(G("layer-halos", f'<g opacity="0.26">{outer}</g>', f'<g opacity="0.46">{mid}</g>'))
     d.add(G("layer-heart", main))
@@ -1551,33 +1535,25 @@ def e_1f495():
 
 @emoji("1f49f", "heart")
 def e_1f49f():
-    d = new("1f49f", "heart decoration: a satin violet rounded-square badge with a soft top bevel glow and a bold white plump heart pictogram.")
+    d = new("1f49f", "heart decoration: a satin violet rounded-square badge with a bold white plump heart pictogram.")
     blur_filters(d)
     badge = round_poly([(15, 15), (113, 15), (113, 113), (15, 113)], 22)
-    inset = round_poly([(17.6, 17.6), (110.4, 17.6), (110.4, 110.4), (17.6, 110.4)], 19.5)
-    d.d("bevel", '''<linearGradient id="@bevel" gradientUnits="userSpaceOnUse" x1="30" y1="15" x2="90" y2="113">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" />
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>''')
     d.d("glyph", '''<linearGradient id="@glyph" x1="25%" y1="0%" x2="75%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="100%" stop-color="#FFE4F4" />
     </linearGradient>''')
     pl = Place(0.52, 0, 2)
     hd = pl.d(HEART_D)
-    d.add(G("layer-badge", volume(d, "badge", [f'<path d="{badge}" />'], fam_ramp("purple"), (15, 15, 98, 98)),
-            f'<path d="{inset}" fill="none" stroke="url(#@bevel)" stroke-width="2.5" />'))
+    d.add(G("layer-badge", volume(d, "badge", [f'<path d="{badge}" />'], fam_ramp("purple"), (15, 15, 98, 98))))
     d.add(G("layer-pictogram", f'<path d="{hd}" transform="translate(0.8 1.8)" fill="#401C8C" fill-opacity="0.34" filter="url(#@blur-shadow)" />', f'<path d="{hd}" fill="url(#@glyph)" />'))
     return d
 
 
 @emoji("2763", "heart")
 def e_2763():
-    d = new("2763", "heart exclamation: a tall plump lineless red exclamation bar with a rounded tapering body whose dot is a small plump glossy red heart, shaded with the Red Ramp.")
+    d = new("2763", "heart exclamation: a tall plump lineless red exclamation bar with a rounded tapering body whose dot is a small plump red heart, shaded with the Red Ramp.")
     bar = "M 49 22 C 49 12 56 8 64 8 C 72 8 79 12 79 22 C 79 38 73 56 71 66 C 70.4 72 67.6 74 64 74 C 60.4 74 57.6 72 57 66 C 55 56 49 38 49 22 Z"
-    d.add(G("layer-bar", shadow_path(d, bar, 1.2, 2.0, "#9C1143", 0.22), volume(d, "bar", [f'<path d="{bar}" />'], fam_ramp("red"), (49, 8, 30, 66)),
-            '<ellipse cx="56.6" cy="22" rx="3.0" ry="9" transform="rotate(8 56.6 22)" fill="#FFFDF8" fill-opacity="0.45" filter="url(#@blur-soft)" />'))
+    d.add(G("layer-bar", shadow_path(d, bar, 1.2, 2.0, "#9C1143", 0.22), volume(d, "bar", [f'<path d="{bar}" />'], fam_ramp("red"), (49, 8, 30, 66))))
     blur_filters(d)
     _, xml = heart(d, "dot", "red", Place(0.42, 0, 35.5))
     d.add(G("layer-dot", xml))
@@ -1678,14 +1654,13 @@ def e_heart_mend():
 PAPER = dict(
     base=[(0, "#FFFFFF"), (30, "#FFF1F6"), (62, "#FFD4E6"), (88, "#F2A6C6"), (100, "#DE86B2")],
     bounce=[(0, "#E87DFF", 0.5), (46, "#E87DFF", 0.2), (100, "#E87DFF", 0)],
-    crown=[(0, "#FFFFFF", 0.7), (55, "#FFFFFF", 0.22), (100, "#FFFFFF", 0)],
     bry=40,
 )
 
 
 @emoji("1f48c", "heart")
 def e_1f48c():
-    d = new("1f48c", "love letter: a wide lineless blush-pink envelope with a lighter folded flap, soft lavender-rose fold shading, and a plump glossy red heart seal in the middle.")
+    d = new("1f48c", "love letter: a wide lineless blush-pink envelope with a lighter folded flap, soft lavender-rose fold shading, and a plump red heart seal in the middle.")
     blur_filters(d)
     body = round_poly([(10, 28), (118, 28), (118, 106), (10, 106)], 13)
     flap = round_poly([(10, 28), (118, 28), (64, 74)], [13, 13, 5])
@@ -1705,14 +1680,13 @@ def e_1f48c():
 LIPS = dict(
     base=[(0, "#FFB58A"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")],
     bounce=[(0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)],
-    crown=[(0, "#FFD4B8", 0.55), (55, "#FF8C7A", 0.2), (100, "#FF5454", 0)],
     bry=34,
 )
 
 
 @emoji("1f48b", "emotion")
 def e_1f48b():
-    d = new("1f48b", "kiss mark: plump lineless glossy red lips with a double cupid's-bow upper lip, a deep wine centre seam, a soft specular sheen on the lower lip, and a gentle tilt, shaded with the Red Ramp.")
+    d = new("1f48b", "kiss mark: plump lineless red lips with a double cupid's-bow upper lip, a deep wine centre seam, and a gentle tilt, shaded with the Red Ramp.")
     blur_filters(d)
     ang = 0  # symmetric lip print (the -12 deg tilt made one corner read pointed and the seam off-centre)
     upper = rot_d("M 10 70 C 22 54 40 44 54 50 C 59 52 61 56 64 56 C 67 56 69 52 74 50 C 88 44 106 54 118 70 C 100 80 82 82 64 82 C 46 82 28 80 10 70 Z", ang, (64, 72))
@@ -1722,9 +1696,7 @@ def e_1f48b():
             volume(d, "lower", [f'<path d="{lower}" />'], LIPS, (10, 70, 108, 42)),
             volume(d, "upper", [f'<path d="{upper}" />'], LIPS, (10, 44, 108, 38)),
             f'<path d="{seam}" fill="none" stroke="#6E1038" stroke-width="4.6" stroke-linecap="round" />',
-            f'<path d="{seam}" fill="none" stroke="#8C5978" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1.6)" filter="url(#@blur-ridge)" />',
-            f'<ellipse cx="{f(rot_pt((46, 92), ang, (64, 72))[0])}" cy="{f(rot_pt((46, 92), ang, (64, 72))[1])}" rx="11" ry="3.4" transform="rotate({ang - 10} {f(rot_pt((46, 92), ang, (64, 72))[0])} {f(rot_pt((46, 92), ang, (64, 72))[1])})" fill="#FFFDF8" fill-opacity="0.55" />',
-            f'<ellipse cx="{f(rot_pt((44, 58), ang, (64, 72))[0])}" cy="{f(rot_pt((44, 58), ang, (64, 72))[1])}" rx="8" ry="2.6" transform="rotate({ang - 24} {f(rot_pt((44, 58), ang, (64, 72))[0])} {f(rot_pt((44, 58), ang, (64, 72))[1])})" fill="#FFFDF8" fill-opacity="0.4" />'))
+            f'<path d="{seam}" fill="none" stroke="#8C5978" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1.6)" filter="url(#@blur-ridge)" />'))
     return d
 
 
@@ -1740,7 +1712,7 @@ def sshadow(doc, inner, color="#9C1143", op=0.24):
 
 @emoji("1f4af", "emotion")
 def e_1f4af():
-    d = new("1f4af", "hundred points: a bold tilted glossy red 100 with plump round-capped numerals shaded with the Red Ramp and two rounded underlines.")
+    d = new("1f4af", "hundred points: a bold tilted red 100 with plump round-capped numerals shaded with the Red Ramp and two rounded underlines.")
     blur_filters(d)
     parts = ['<path d="M 17 36 L 31 26 L 31 74" />', '<path d="M 59 26 A 13 24 0 1 0 59 74 A 13 24 0 1 0 59 26 Z" />',
              '<path d="M 95 26 A 13 24 0 1 0 95 74 A 13 24 0 1 0 95 26 Z" />']
@@ -1758,7 +1730,7 @@ def e_1f4af():
 
 @emoji("1f4a2", "emotion")
 def e_1f4a2():
-    d = new("1f4a2", "anger symbol: the manga popping-vein mark, four thick glossy red strokes, each bending through its own quadrant with the bend toward the centre, leaving an open cross between them, shaded with the Red Ramp and lit from the upper left.")
+    d = new("1f4a2", "anger symbol: the manga popping-vein mark, four thick red strokes, each bending through its own quadrant with the bend toward the centre, leaving an open cross between them, shaded with the Red Ramp and lit from the upper left.")
     veins = []
     for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
         p = [(64 + sx * (x - 64), 64 + sy * (y - 64)) for x, y in ((50, 17), (53, 42), (42, 53), (17, 50))]
@@ -1815,8 +1787,7 @@ def e_1f4ab():
     p0, p1 = ((64 + 52 * math.cos(a), 66 + 52 * math.sin(a)) for a in (a0, a1))
     swirl = f'd="M {pt(p0)} A 52 52 0 1 1 {pt(p1)}" fill="none" stroke-width="7.5" stroke-linecap="round"'
     d.add(G("layer-swirl", f'<path {swirl} stroke="url(#@swirl-g)" />', f'<path {swirl} stroke="url(#@swirl-end)" />'))
-    d.add(G("layer-star", f'<path d="{star}" fill="url(#@star-g)" />',
-            '<ellipse cx="52" cy="58" rx="6" ry="3.2" transform="rotate(-35 52 58)" fill="#FFFFFF" fill-opacity="0.8" />'))
+    d.add(G("layer-star", f'<path d="{star}" fill="url(#@star-g)" />'))
     d.add(G("layer-sparkles", sparkle(d, "sp1", 18, 100, 9), sparkle(d, "sp2", 112, 104, 8)))
     return d
 
@@ -1898,7 +1869,6 @@ def e_1faef():
 WIND = dict(
     base=[(0, "#FFFFFF"), (30, "#E9EBF6"), (62, "#B9C3E6"), (88, "#98A4D2"), (100, "#7E8CC4")],
     bounce=[(0, "#9CA8FF", 0.5), (50, "#B9B4F5", 0.2), (100, "#9CA8FF", 0)],
-    crown=[(0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)],
     bry=40,
 )
 
@@ -1945,7 +1915,7 @@ def bubble(d, name, ramp, shadow="#2D32A6", box=(10, 16, 108, 96), pts=BUBBLE_PT
 
 @emoji("1f4ac", "emotion")
 def e_1f4ac():
-    d = new("1f4ac", "speech balloon: a plump lineless sky-blue satin speech bubble with a rounded tail at the lower left and three glossy white dots.")
+    d = new("1f4ac", "speech balloon: a plump lineless sky-blue satin speech bubble with a rounded tail at the lower left and three white dots.")
     blur_filters(d)
     _, b = bubble(d, "bub", fam_ramp("blue"))
     d.d("dot", '''<linearGradient id="@dot" x1="30%" y1="0%" x2="70%" y2="100%">
@@ -1992,7 +1962,6 @@ def e_1f5ef():
 THOUGHT = dict(
     base=[(0, "#FFFFFF"), (30, "#F4F5FD"), (60, "#D8DDF1"), (86, "#B3BDE0"), (100, "#98A4D2")],
     bounce=[(0, "#9CA8FF", 0.6), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)],
-    crown=[(0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)],
     bry=40,
 )
 
@@ -2033,7 +2002,7 @@ def e_eye_bubble():
 
 @emoji("1f4a4", "emotion")
 def e_1f4a4():
-    d = new("1f4a4", "ZZZ: three plump glossy periwinkle-blue letter Zs growing in size up and to the right, shaded with the Blue Ramp and a soft periwinkle bounce.")
+    d = new("1f4a4", "ZZZ: three plump periwinkle-blue letter Zs growing in size up and to the right, shaded with the Blue Ramp and a soft periwinkle bounce.")
     # Three staggered Z's (small bottom-left, medium middle, large top-right) with >=8px clear air gaps between strokes
     zs = [(16, 95, 19, 17, 6.8), (37, 56, 25, 23, 8.6), (76, 15, 34, 32, 10.6)]
     paths = [f"M {x} {y} L {x + w} {y} L {x} {y + h} L {x + w} {y + h}" for x, y, w, h, sw in zs]

@@ -19,7 +19,7 @@ Digital communication lives inside fast, dense interfaces—chat bubbles, reacti
 ### The Six Foundational Pillars
 
 1. **Pure Geometric Discipline Over Organic Wobble:** Every hero face is built on an exact mathematical circle (`cx="64" cy="64" r="56"`). Every closed stroke is a precision rounded capsule; every container badge is a controlled superellipse; every secondary human head is a clean vertical oval (`rx/ry ≈ 0.81–0.83`). Form comes strictly from light, color temperature, and clean proportion—never from hand-drawn contour distortion.
-2. **Silky, Non-Aggressive Multi-Hue Volume:** We never darken a hue toward black or muddy gray, and we never suffocate shapes with harsh dark rim shading. A yellow face glides effortlessly from sunlit pale lemon (`#FFF29A`) through clear yellow (`#FFE75E`), honey gold (`#FFD53A`), and marigold (`#FFBC30`), reaching amber (`#FF9F2E` → `#FA8536`) only at the lower-right rim, with a soft gold bottom bounce (`#FFD04A`). This exact temperature-shifted logic governs every color family in the catalog.
+2. **Silky, Non-Aggressive Multi-Hue Volume:** We never darken a hue toward black or muddy gray, and we never suffocate shapes with harsh dark rim shading. A yellow face moves from clear yellow (`#FFE75E`) through honey gold (`#FFD53A`) and marigold (`#FFBC30`), reaching amber (`#FF9F2E` → `#FA8536`) only at the lower-right rim, with a soft gold bottom bounce (`#FFD04A`). This exact temperature-shifted logic governs every color family in the catalog.
 3. **Lineless Silhouettes with Whisper-Soft Internal Grounding:** Outer contour outlines and floating whole-emoji drop shadows are banned across all `3,972` glyphs (see §12.7–12.8). Shapes separate from both `#FFFFFF` light-mode and `#121212` dark-mode surfaces through calibrated perimeter color shifts (warm amber on yellow faces, cool periwinkle-lavender gradient hems on white objects). Internal features sit physically on their parent volumes via soft, warm chromatic contact shadows (`stdDeviation="1.6"` at `16%–22%` opacity, clipped to the receiving surface)—never hard jagged ledges or neutral gray drop shadows.
 4. **Warm Plum-Aubergine Ink (Zero Pure Black):** `#000000` is forbidden across the entire library. Eyebrows, closed eyes, closed mouths, and dark graphic accents are rooted in deep warm plum (`#3B1A2E` / `#26111F`); hero eye lenses and mouth cavities use the warmer cocoa-plum and wine ramps in §4.2. Hero curved lines (eyebrows, closed eyes, closed mouths) are constructed as closed rounded capsules with a **clipped, softly feathered dusty-plum upper-ridge sheen** (`#8C5978`, `stdDeviation="1.15"`), making every stroke read like smooth sculpted ceramic rather than a flat wire.
 5. **Context-Aware Detail Scaling (Hero Faces vs. Secondary Subjects):** Detail density must match focal role. When a face *is* the emoji (Smileys & Emotion), it earns full glossy eye lenses, translucent lower-crescent halos, dual specular catchlights, and plump sculpted mouths. When a face is *not* the main subject (Family, People, Professions, Scenes), the geometry deliberately simplifies: heads become more oval, eyes shed halos and catchlights to become clean minimal plum ovals, and mouths thin into refined strokes so multi-figure scenes stay serene and readable at `16px`.
@@ -86,19 +86,31 @@ Every glyph in Sillymoji sits inside one shared desert-studio cyclorama. Light d
 
 ### The Unified Three-Point Lighting Rig
 
-1. **Primary Key Light (`315°` Upper-Left, `35°` Frontal Elevation):** Sets the focal center of every primary radial gradient (`fx="44" fy="28"` on `128×128`), anchors the upper-left crown bloom (`cx="46" cy="27"`, `-24°`), drives the large upper-left oval catchlight on every hero eye and glossy drop, and pushes all grounding contact shadows subtly down-right (`+0px–1.2px` X, `+1.3px–1.8px` Y).
+1. **Primary Key Light (`315°` Upper-Left, `35°` Frontal Elevation):** Sets the focal center of every primary radial gradient (`fx="44" fy="28"` on `128×128`), anchors the shine on glass and metal (the material rule below), drives the large upper-left oval catchlight on every hero eye and glossy drop, and pushes all grounding contact shadows subtly down-right (`+0px–1.2px` X, `+1.3px–1.8px` Y).
 2. **Broad Frontal Warm Fill (`270°` Overhead):** Keeps the central expression zone bright, cheerful, and saturated—eliminating heavy mid-face terminator bands or aggressive dark shading rings.
 3. **Chromatic Ground Bounce (`180°` Bottom Rim / `135°` Secondary Specular):** A luminous floor reflection wrapping the bottom `16%–22%` contour of every volume (soft gold `#FFD04A` on yellow faces, hot rose `#FF78A8` on red hearts, periwinkle `#9CA8FF` on blue water, mint-aqua `#5CEAD4` on foliage) and generating the smaller lower-right circular bounce catchlight inside glossy eyes.
+
+### The Material Rule: Shine Belongs to Glass and Metal
+
+An upper-left shine is any pale hotspot, crown bloom, gloss ellipse, glare stroke, or top bevel glow. Only these surfaces carry one:
+
+* **Metal:** gold, silver, steel, tin, bronze, foil, cutlery.
+* **Glass, gems, and ice:** lenses, windows, screens, bulbs, bottles, drinking glasses, diamonds, ice cubes, soap bubbles, and the pearl in an oyster.
+* **Loose water:** tears, sweat, and free droplets keep their glints (Shader 3).
+
+Everything else is matte: faces, skin, hair, fur, food, fruit, cloth, paper, plastic, paint, ceramic, balls, badges, and flags. A matte volume starts at its *core* colour, darkens toward the lower right, and keeps its bottom bounce. Eye catchlights (Shader 2) and the ink ridge (Shader 4) are features, not shine, and stay.
+
+`scripts/lib/shine.py` holds the rule. `shines(ramp, stem)` decides by ramp name, with a list of coloured glass and metal emojis and a list of emojis that use a metal ramp only for its colour. `matte(stops)` removes the hotspot from a gradient. In the ramp tables of §4 the *Highlight* column is painted at the focal point only on surfaces that shine; flat accents (`flat=True`) still run highlight → core → falloff.
 
 ### The 9 Canonical Material Shaders
 
 #### Shader 1: Silky Matte-Satin Organic *(Hero Faces, Hearts, Hands, Fruits, Smooth Animals)*
 
-Built as a **3-pass pure-gradient clipped stack** (zero blur filters on the body silhouette):
+Built as a **2-pass pure-gradient clipped stack** (zero blur filters on the body silhouette):
 
-* **Pass A — Wide Directional Base Volume:** Single `gradientUnits="userSpaceOnUse"` radial gradient (`cx="52" cy="42" r="84" fx="44" fy="28"` on a `r=56` circle) transitioning smoothly through 6 calibrated multi-hue stops with zero aggressive dark outer wrap.
+* **Pass A — Wide Directional Base Volume:** Single `gradientUnits="userSpaceOnUse"` radial gradient (`cx="52" cy="42" r="84" fx="44" fy="28"` on a `r=56` circle) transitioning through 6 stops, the first two equal so no hotspot shows, with zero aggressive dark outer wrap.
 * **Pass B — Velvety Bottom Bounce:** Clipped radial ellipse at the bottom perimeter (`cx="66" cy="116" rx="46" ry="20"`) with a bounding-box gradient (`50% 50% r=50%`), peaking at `55%` on yellow and `65%–72%` in the other families' bounce hues, and fading cleanly to `0%` before colliding with lower facial features.
-* **Pass C — Soft Upper-Left Crown Bloom:** Clipped radial ellipse (`cx="46" cy="27" rx="30" ry="17" rotate(-24)`) with a bounding-box gradient, peaking at `70%` opacity on yellow in pale sunlit cream. Both glows must use bounding-box units: a user-space circle wider than its ellipse is cut off mid-fade and leaves a visible edge.
+* **No crown pass.** The bounce must use bounding-box units: a user-space circle wider than its ellipse is cut off mid-fade and leaves a visible edge.
 
 #### Shader 2: Wet Glossy Lens *(Hero Expressive & Friendly Eyes, Gems, Glass Orbs)*
 
@@ -135,15 +147,15 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 
 #### Shader 7: Matte Hardware & Molded Polymer *(Electronics, Cameras, Tools, Furniture, Vehicles)*
 
-* Clean `135°` linear face gradients paired with `2.0px–3.0px` rounded top-left chamfer highlights (`#FFFFFF` at `35%–50%` opacity) and hue-shifted deep crevices (`#2E1E3D` or `#5A658A`) along lower-right undersides. Screens always glow with soft sky or sunset gradients—never flat black.
+* Clean `135°` linear face gradients with hue-shifted deep crevices (`#2E1E3D` or `#5A658A`) along lower-right undersides. Screens always glow with soft sky or sunset gradients—never flat black.
 
 #### Shader 8: Brushed & Specular Metal *(Medals, Trophies, Keys, Swords, Coins, Utensils)*
 
-* High-contrast 4-stop diagonal `135°` linear gradients alternating champagne/pure-white specular bands, rich metallic core (`#FFCF38` gold / `#D4DDF2` silver), a crisp dark reflection band (`#A64E29` / `#5C678F`), and a warm peach or cool sky bounce edge.
+* High-contrast 4-stop diagonal `135°` linear gradients alternating champagne/pure-white specular bands, rich metallic core (`#FFCF38` gold / `#D4DDF2` silver), a crisp dark reflection band (`#A64E29` / `#5C678F`), and a warm peach or cool sky bounce edge. Round metal parts use the radial volume with its highlight stop, a crown bloom, and a soft glare stroke.
 
 #### Shader 9: Plush, Hair & Self-Lit Emissives
 
-* **Plush, Hair & Foliage:** Smooth scalloped lobes built from overlapping circular arcs (never spiky micro-tufts). Shade the overall volume with a `315°` directional radial gradient, cast a soft `16%–18%` chromatic forehead/seam shadow (`blur 0.9`), and add a single feathered upper-left curved sheen ribbon (`44%–45%` opacity, `blur 0.9`).
+* **Plush, Hair & Foliage:** Smooth scalloped lobes built from overlapping circular arcs (never spiky micro-tufts). Shade the overall volume with a `315°` directional radial gradient, cast a soft `16%–18%` chromatic forehead/seam shadow (`blur 0.9`). No sheen ribbon.
 * **Self-Lit Emissives (`🔥 ⭐ ⚡ 🪋`):** Invert luminance—bright `#FFFCE0` core radiating outward through `#FFE03D` and `#FF832B` to a hot translucent `#FF4545` / `#FF6BA6` edge, with zero dark drop shadow behind it and optional outer glow (`<= 28%` opacity) strictly inside `4..124`.
 
 ---
@@ -158,10 +170,7 @@ Source: `face` in `tokens/palette.json`, read through `scripts/lib/tokens.py`. T
 
 | Token | Hex | Stop / Opacity | Structural Role |
 | --- | --- | --- | --- |
-| `--face-crown` | `#FFFEF0` | `0%` (`0.70` opacity) | Soft upper-left crown bloom peak |
-| `--face-crown-mid` | `#FFFBD0` | `45%` (`0.34` opacity) | Crown bloom feathered falloff (ends in `#FFF3A0` at `0`) |
-| `--face-lemon` | `#FFF29A` | `0%` (base sphere) | Sunlit pale lemon upper-left focal dome |
-| `--face-yellow` | `#FFE75E` | `26%` (base sphere) | Clear yellow core |
+| `--face-yellow` | `#FFE75E` | `0%–26%` (base sphere) | Clear yellow core |
 | `--face-honey` | `#FFD53A` | `54%` (base sphere) | Honey-gold mid-curvature turn |
 | `--face-marigold` | `#FFBC30` | `76%` (base sphere) | Cheek & side marigold falloff |
 | `--face-amber` | `#FF9F2E` | `91%` (base sphere) | Lower-right amber transition |
@@ -215,7 +224,7 @@ White shapes (clouds, ghosts, standalone teeth, eyeballs, snowmen, rice, paper, 
 
 | Token | Hex | Role | Usage |
 | --- | --- | --- | --- |
-| `--white-spec` | `#FFFFFF` | Pure highlight | Specular crowns, upper teeth top, ceramic glints |
+| `--white-spec` | `#FFFFFF` | Pure highlight | Glare on glass and metal, upper teeth top |
 | `--white-lit` | `#FAF9FF` | Warm pearl lit face | Primary `0%` lit volume on white objects |
 | `--white-mid` | `#E9EBF6` | Soft alabaster body | Mid-tone (`52%` stop) |
 | `--white-hem` | `#C5CCE6` | Periwinkle shadow hem | Side/lower curvature (`86%` stop) guaranteeing white-on-white contrast |
@@ -336,7 +345,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 | **07** | **Activities** | `85` | `112px` Balls / `98px–114px` Gear | Matte-Satin Spheres + Brushed Metal + Bold Graphic Pills |
 | **08** | **Objects** | `268` | `45°` Diagonal Tools / `18°` Hardware | Matte Hardware + Glowing Screens + Brushed Metal + Glass |
 | **09** | **Symbols** | `224` | `98×98` Rounded Badges (`rx=22`) | Satin Badge Ramps + Rounded Geometric White Pictograms |
-| **10** | **Flags** | `270` | `116×84` Gently Waving Cloth | Official Heraldry + Shared Satin Wave Overlay + Periwinkle White Hem |
+| **10** | **Flags** | `270` | `116×84` Gently Waving Cloth | Official Heraldry + Shared Wave Shading + Periwinkle White Hem |
 |  | **Total Unicode 18.0** | **`3,972`** |  |  |
 
 ### Group-by-Group Production Directives
@@ -358,7 +367,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 * *Monarch Butterfly (`U+1FACC`, Emoji 18.0):* Symmetrical dynamic spread (`116 × 96`), Orange Ramp wing cells, deep warm plum venation (`#2B1324`), generous `4.5–5.5px` cream-white marginal spots.
 
 
-5. **Food & Drink (`132`):** `18°` tabletop tilt, crisp unblurred wet glaze speculars, zero cool-gray shadows on baked goods (always caramel/cinnamon `#BA7342` → `#854434`).
+5. **Food & Drink (`132`):** `18°` tabletop tilt, matte surfaces with glare only on glass and cutlery, zero cool-gray shadows on baked goods (always caramel/cinnamon `#BA7342` → `#854434`).
 * *Pickle (`U+1FADD`, Emoji 18.0):* Whole curved dill pickle along the `45°` diagonal axis (`112 × 112`) in brine-rich Green Ramp studded with 5–6 chunky dimensional warts (immediately distinct from sliced `🥒`).
 
 
@@ -373,8 +382,8 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 * *Net with Handle (`U+1FA8D`, Emoji 18.0):* `45°` honey-wood handle + bright coral/silver hoop + billowing translucent alabaster-mint mesh bag (`3–4` clean lattice curves, zero murky crosshatch).
 
 
-9. **Symbols (`224`):** All enclosed badges/keycaps share one `98 × 98` (`rx="22"`) satin-shaded tile with a `2.5px` inset top bevel glow (`#FFFFFF` `30%`), deepened lower lip, and bold `7.5–9.0px` rounded white pictograms. Round all triangle/octagon corners (`rx >= 8px`).
-10. **Flags (`270`):** One unified `116 × 84` (`rx="8"`) softly waving cloth silhouette (`±6px` gentle S-wave so heraldry stays undistorted at `16px`), overlaid with a shared translucent satin wave pass (`#FFFFFF` `22%` left crest, `#2B1840` `16%` right valley) plus a `1.5px` `#A7B2DB` (`24%`) inner hem so white flag edges never vanish on light backgrounds. Exact mesh math and heraldry rules are specified in Section 13.
+9. **Symbols (`224`):** All enclosed badges/keycaps share one `98 × 98` (`rx="22"`) satin-shaded tile with a deepened lower lip and bold `7.5–9.0px` rounded white pictograms. Round all triangle/octagon corners (`rx >= 8px`).
+10. **Flags (`270`):** One unified `116 × 84` (`rx="8"`) softly waving cloth silhouette (`±6px` gentle S-wave so heraldry stays undistorted at `16px`), overlaid with a shared translucent wave shading pass (`#2B1840` `16%` in the right valley) plus a `1.5px` `#A7B2DB` (`24%`) inner hem so white flag edges never vanish on light backgrounds. Exact mesh math and heraldry rules are specified in Section 13.
 
 ---
 
@@ -394,7 +403,7 @@ Eleven finalized production SVGs are the **original reference emojis**. They anc
 | **`1fae0.svg`** | `U+1FAE0` | **Deformation Anchor:** Melting Face. Honey-sphere crown liquefying into a glossy bottom puddle, mismatched sliding Tier-1 eyes, sagging smile | `6..122 × 9..120` (Puddle inside `6..122` clamp) |
 | **`1f35d.svg`** | `U+1F35D` | **Food Anchor:** Spaghetti. Tilted white plate with periwinkle hem, twirled golden strand nest, tomato sauce, meatball, basil, silver fork (§25, §26) | `8..119 × 24..117` (Zero bleed) |
 | **`1f3b8.svg`** | `U+1F3B8` | **Object Anchor:** Guitar. Diagonal figure-eight orange body, plum sound hole and rosette, fretted wood neck, steel pegs and strings (§20) | `15..111 × 10..116` (Zero bleed) |
-| **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), satin wave pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
+| **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), wave shading pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
 
 The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
 
@@ -405,7 +414,7 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f97a desc-1f97a">
   <title id="title-1f97a">Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor</title>
-  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky honey shading from a pale lemon crown through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
+  <desc id="desc-1f97a">Lineless circular yellow pleading face emoji with silky honey shading from clear yellow through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.</desc>
 
   <defs>
     
@@ -438,7 +447,7 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
 
     
     <radialGradient id="s1f97a-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -450,12 +459,6 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f97a-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     
@@ -496,7 +499,6 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
     <circle cx="64" cy="64" r="56" fill="url(#s1f97a-face-base)" />
     <g clip-path="url(#s1f97a-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f97a-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f97a-face-crown)" />
     </g>
   </g>
 
@@ -605,8 +607,8 @@ Every failure mode below was uncovered and resolved during v0.1.0 prototyping an
 
 | Anti-Pattern (REJECT) | Why It Fails Visually | Sillymoji v0.1.0 Standard (PASS) |
 | --- | --- | --- |
-| **Hard linear-gradient crown ellipse** | Cuts a visible geometric sticker seam across the forehead | Soft `userSpaceOnUse` **radial** crown bloom (`52%` → `0%`) with zero visible edge |
-| **Over-aggressive dark orange/red perimeter wrap** | Makes yellow smileys look sunburned, murky, or harsh | Single directional honey base (`#FFF29A` → `#FFD53A` → `#FFBC30` → `#FA8536`) with amber held to the lower-right rim + `55%` soft gold bottom bounce |
+| **Shine on a matte surface (crown bloom, gloss ellipse, glare stroke)** | Skin, food and cloth look like plastic | Matte volume from the core colour; shine only on glass and metal (§03) |
+| **Over-aggressive dark orange/red perimeter wrap** | Makes yellow smileys look sunburned, murky, or harsh | Single directional honey base (`#FFE75E` → `#FFD53A` → `#FFBC30` → `#FA8536`) with amber held to the lower-right rim + `55%` soft gold bottom bounce |
 | **Stroke gradients or floating wire highlights on diagonal curves** | Bounding-box gradients fade one tip pale and the other dark; unclipped thin lines look like pasted wires | Closed capsule `<path>` + **clipped feathered upper-ridge sheen** (`#8C5978`, `blur 1.15`) |
 | **Unblurred `+1px` colored shadow strokes** | Produces a jagged, dirty bottom ledge along brows and mouths | Soft `feGaussianBlur stdDeviation="1.6"` warm chromatic contact shadow (`16%–22%` opacity) |
 | **Pinched almond tips or curling ends on closed eyes** | Looks harsh or overly stylized compared to our plump rounded brows | Open-ended upward tubular arcs (`~4.7–5.8px` thick, `⌒`) differentiated by sleeker weight and wider symmetric span |
@@ -614,7 +616,7 @@ Every failure mode below was uncovered and resolved during v0.1.0 prototyping an
 | **Separate thumb-base disc / long folded thumb ending in a bulb (`✊`)** | Reads as a stuck-on circle; a long diagonal thumb with a round end reads as phallic | Thumb-pad is part of the palm contour; folded thumb is short and flat, ends at the middle finger, root melted in (§15.5 B) |
 | **Floating crease lines and knuckle ticks** | Look like seams or scratches on the skin | Seams only between two touching extended fingers (§15.5 D) |
 | **Pointing fist as a square block with horizontal bars (`☝️ 👆`)** | Reads as a box with a stick attached, not a hand | Palm view: staggered knuckle stubs plus thumb across; back view: knuckle row plus thumb tucked on the side (§15.5 C) |
-| **Crossing digits with sheen on the lower one (`🤞 🫰`)** | The lower digit's highlight paints through the upper one, so it looks translucent | Lower digit `sheen=False` (§15.5 D) |
+| **Crossing digits shaded through each other (`🤞 🫰`)** | The lower digit's shade stroke paints through the upper one, so it looks translucent | Tubular shade masked to the visible part of each digit (§15.5 D) |
 | **Two hands stacking fingers over each other (`🤲 🙌 👐`)** | Reads as a sixth finger or a tangle | Hands touch only at an edge; check that `ext` survives `placed()` (§15.5 A, E) |
 | **Water drawn as a straight-sided tub, or as separate strips with gaps (`🏊 🤽`)** | A tub reads as a container; gapped strips read as ribbons, not a body of water | One continuous, full-width body of water with the depth layers clipped inside it (§15.6) |
 | **Turban as a flat badge with straight diagonal bands** | The cloth looks pasted on, not wrapped round the head | Lower edge dips over the forehead; folds follow the same wrap curve with contact shadows; the sides roll into shade (§15.6) |
@@ -651,7 +653,7 @@ No SVG merges into `main` until it passes all eight gates:
 | **Phase 1 — Expressive Spine** | `172` Smileys & Emotion + `48` base Hands & Hearts | Complete facial module library, all 12 heart colorways, `palette.json`, `lint-svg.ts` | `100%` 8-gate pass across all smileys; locked master shaders |
 | **Phase 2 — Parametric People Engine** | `2,430` People & Body + `9` Components | Modular oval-head/Tier-4-eye/thin-smile & hand libraries in `scripts/people/` | Clean automated generation of all Fitzpatrick, gender, hair, and family sequences |
 | **Phase 3 — Living World & Objects** | `161` Animals & Nature, `132` Food & Drink, `85` Activities, `268` Objects | Full material shader library proven across glass, brushed metal, plush, botanicals, hardware | `16px` readability verified across all `646` non-face hero silhouettes |
-| **Phase 4 — Places, Symbols & Flags** | `221` Travel & Places, `224` Symbols, `270` Flags | Unified `98×98` badge master, unified `116×84` waving flag mesh + satin overlay | Zero light-mode edge disappearance on white flags/clouds/symbols |
+| **Phase 4 — Places, Symbols & Flags** | `221` Travel & Places, `224` Symbols, `270` Flags | Unified `98×98` badge master, unified `116×84` waving flag mesh + wave shading | Zero light-mode edge disappearance on white flags/clouds/symbols |
 | **Phase 5 — Mastering & v0.1.0 Ship** | Full `3,972` Unicode 18.0 catalog | `Sillymoji-COLRv1.ttf`, `Sillymoji-sbix.ttf`, `CBDT` tables, optimized web SVG bundle | Full-catalog optical contact sheet sweep & `COLRv1` parity sign-off |
 
 > **v0.1.0 status:** Every group is authored and lint-clean (`3,972` SVGs + `5` Emoji 19.0 staged in `preview/` and `6,732` Extended-set glyphs in `extended/`), the generator action items of §28 are implemented, and Phase 5 is built (§29): `Sillymoji-COLRv1.ttf`, `Sillymoji-sbix.ttf`, `Sillymoji-CBDT.ttf` and the web bundle. Remaining: manual QA gates 4–6 and 8 and the open items of §17. Full table in Section 11.2.
@@ -760,7 +762,7 @@ Review of `1f35d` (`layer-shadow` in `#4A2A66`) and `1f44d` (two stacked `#C9483
 
 Generators (`objlib.py`, `hands.py`) currently wrap every individual shape in a `<mask>` + three `128×128` `<rect>` fills and wrap every individual stroke in its own `<g id="layer-iNN">`. While visually valid in `resvg`, this creates `150+` groups and heavy mask stacks that slow down or degrade `COLRv1` compilation (`nanoemoji` must rasterize or heavily decompose luminance masks).
 
-* **Rule:** For any single-path part, paint the base gradient **directly** on the `<path fill="url(...)"/>` and clip its bounce/crown passes inside a single-child `<clipPath>` (matching `1f97a.svg`). *(Implemented in `symlib.lit()` for any single filled primitive: a one-child `<clipPath>` replaces the `<mask>`; the three gradient rects are kept inside the clipped group.)*
+* **Rule:** For any single-path part, paint the base gradient **directly** on the `<path fill="url(...)"/>` and clip its bounce pass inside a single-child `<clipPath>` (matching `1f97a.svg`). *(Implemented in `symlib.lit()` for any single filled primitive: a one-child `<clipPath>` replaces the `<mask>`; the gradient rects are kept inside the clipped group.)*
 * **Rule:** Reserve `<mask>` strictly for genuine multi-shape unions (§12.1) or stroked-path sheens.
 * **Rule:** Group repeated texture strokes (pasta strands, fur ticks, hatch lines) under one semantic `<g id="layer-pasta-strands">` rather than emitting one `<g>` wrapper per path.
 * **Complexity Budget:** Target `≤ 35` paths for standard objects/smileys and `≤ 70` total paths for dense multi-strand compositions (e.g., `🍝` spaghetti). Where seeded-random strands are used, prefer **24–36 well-spaced, bold strands** over `60+` overlapping hairlines so `COLRv1` font tables stay lean and `16px` clarity stays crisp.
@@ -779,7 +781,7 @@ All `270` flags use one mesh so the picker reads as a single material.
 | Wave | `y' = y − 6·sin(2π·(x − 6) / 116)` | One full period across the cloth: crest on the left, valley on the right (`±6px`). Applied to every stripe, cross, triangle, canton and border. **Emblems ride the wave without shearing:** discs, stars, crests and lettering go through `emblem.settle()`, which moves each one with the cloth and turns it by `0.45 ×` the local slope but keeps its shape. Before this, a mid-cloth disc (`🇯🇵`, `🇵🇼`) became a tilted egg. Subdivision flags use `settle()` in `gen_subdiv.py`, which also undoes the stretch from the source flag's aspect ratio; flags whose charge or lettering must follow the wave are listed in `KEEP_WAVE`. |
 | Resulting bounds | `x: 6..122`, `y: 22..106` | Inside the Section 02 *Horizontal / Wide Objects* keyline; the `116 × 84` figure in Section 06 is the bounding envelope including wave. |
 | Polygon density | Straight edges are densified to ≤ `2.0px` segments before warping | Warping a long straight segment would otherwise stay straight. |
-| Satin overlay | Horizontal gradient `x: 6 → 122`: `#FFFFFF` `10 %` (0 %) → `22 %` (14 %) → `0 %` (36 %), then `#2B1840` `0 %` (64 %) → `16 %` (86 %) → `8 %` (100 %) | Left crest catch-light, right valley shade. |
+| Wave shading | Horizontal gradient `x: 6 → 122`: `#2B1840` `0 %` (64 %) → `16 %` (86 %) → `8 %` (100 %) | Right valley shade; cloth has no catch-light. |
 | Bounce | Radial at `(64, 110)`, `r = 52`: periwinkle `#858FFF` `45 %` → `#9CA8FF` `18 %` → `0 %` | Chromatic ground bounce. |
 | Inner hem | `1.5px` stroke, `#A7B2DB` at `24 %`, inset `0.75px` | Keeps white fields from vanishing on white UI. |
 | Contact shadow | Cloth silhouette, `translate(1.2 1.8)`, `#7E88B5` `22 %`, `stdDeviation 1.6`, **clipped to `4..124`** | Cool-lavender shadow (never neutral grey), bleed-safe (§12.2). |
@@ -841,7 +843,7 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 
 ### 14.2 Expression Construction Rules
 
-* **Tilted expressions** (`🤣`; also the rotated smile of `🙃` and the head-shaking faces): rotate the *features group* only (eyes, brows, mouth, blush). If glossy eyes rotate with it, turn their catchlights back with `eye(tilt=…)`. `🤪` tilts only its mouth and tongue (`27°` to the left); its mismatched white eyes stay upright, with pupils pointing in opposite directions. The face base gradient, crown bloom and bounce stay **un-rotated** so the `315°` key light never moves. Liquids (tears) live in **world space** so they fall down-and-outward whatever the tilt.
+* **Tilted expressions** (`🤣`; also the rotated smile of `🙃` and the head-shaking faces): rotate the *features group* only (eyes, brows, mouth, blush). If glossy eyes rotate with it, turn their catchlights back with `eye(tilt=…)`. `🤪` tilts only its mouth and tongue (`27°` to the left); its mismatched white eyes stay upright, with pupils pointing in opposite directions. The face base gradient and bounce stay **un-rotated** so the `315°` key light never moves. Liquids (tears) live in **world space** so they fall down-and-outward whatever the tilt.
 * **Squeezed chevron eyes** (`🤣 😆 😝`): a single `>`/`<` stroke `≈7px` with round caps and joins, masked sheen (§12.1), `+1.7px` soft shadow.
 * **Brow omission is deliberate** on faces whose meaning is carried by the mouth or eyes alone. `🫤` (face with diagonal mouth) has **no eyebrows**: the lopsided mouth is the entire expression, and a lone raised brow made it read as `🤨`.
 * **Kiss mouths** (`😗 😘 😙 😚 😽`): one plum ink stroke with two lobes pushed to the right, from `kiss_d()` in `scripts/lib/mouths.py`. The lower lip is the smaller lobe, so it does not read as a digit 3. Never a ring or an open oval: those read as a gasp or a doughnut.
@@ -873,7 +875,7 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 
 * **Cat ears are part of the head silhouette.** Ear bases are tucked **inside** the head circle and the outer ear edge leaves the circle **tangentially**. A flat "shelf" where an ear meets the cheek is a rejection. Inner ear = pink gradient; whiskers = `2` strokes per side, `≥2.4px`, warm brown.
 * Monkey faces: brown plush ramp (Brown/Wood family), cream muzzle and eye patches, plum eyes with Tier-2 catchlights; hands are plump mitten hands with **unambiguous coverage** (eyes / ears / mouth). Finger seams run only between the touching fingers and stop at the palm's top edge, and there is no thumb crease (§15.5 D.15). The two hands touch only at an edge: `🙈`'s thumbs point outward, and `🙊`'s hands meet fingertip to fingertip over the mouth with the thumbs tucked, never crossing (§15.5 E.16).
-* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere/bounce/crown logic with their own colour family; white elements carry the periwinkle hem. `👺`'s long nose droops from between the eyes to a bulb beside the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its eyes are Tier-2 size.
+* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements carry the periwinkle hem. `👺`'s long nose droops from between the eyes to a bulb beside the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its eyes are Tier-2 size.
 
 ### 14.4 Hearts and Emotion Symbols
 
@@ -906,7 +908,7 @@ Hero faces get the full Tier-1/Tier-2 eye system. The moment a face becomes a **
 `1f3fe` and `1f3ff` skin, especially with dark hair, merge into dark UI backgrounds at `16px`. Rules:
 
 * **Rim light:** a soft periwinkle (`#A9B4FF`) rim around the dark-skin head and the hair (back hair included), `3.6px` expanded stroke, `opacity 0.8`, `blur 1.0`, **clipped to the safe rectangle** (§12.2). Lane B figures and hands rim their dark-skin parts the same way. Garments, wings and capes are **not** rimmed: they are identical in every tone, so a rim there only gave the dark-tone variants an outline (the old warm `#FFB58A` torso rim) and a bigger silhouette than their siblings.
-* **Hair sheen** on dark hair is raised (`+0.32` opacity, `×1.6` width), and the dark-hair ramp uses the lightened mid-tone (`#583754` / `#80627C` highlight).
+* **Dark hair** has no sheen ribbon. It separates by the rim glow and the lightened mid-tone (`#583754`), which is also where the hair volume starts.
 * Dark-skin silhouettes must still be shaded with the **sunset logic** (highlight → core → falloff → edge → rim bounce), not flat brown.
 * Fantasy complexions (zombie green, genie blue, fur) are additive ramps with the same five keys; they are **never** a Fitzpatrick substitute.
 
@@ -921,7 +923,7 @@ Review of generated `1f44d` (Thumbs Up) revealed four recurring defects in `hand
 * **No Global Fist Drop Shadow:** Remove whole-hand exterior drop shadows (§12.8); keep shadows strictly internal between digits and palm.
 * **Finger Proportions & Nails:** Finger width `15.5–18px` (`rx = 7.75–8.7`), lineless, zero fingernails except `💅`.
 * **Pinching hand (`🤏`):** finger tips close but not touching (`~3px` gap), remaining fingers curled away to a knuckle row (see §15.6).
-* **Pointing at viewer (`🫵`):** the arm comes in from the upper right out of a blue cuff and the index runs down-left toward the viewer. It widens from the knuckle into a domed pad (pad radius **≤ 1.5×** the knuckle radius) that is the nearest and largest element and breaks the outline of the hand. The thumb stands up to the side and the other three fingers are curled rolls, so the pose never reads as a plain fist at `16px`. The pad gets only a soft crown bloom (no white gloss blobs) and a weak bottom bounce. Never draw the finger hanging straight down (R17).
+* **Pointing at viewer (`🫵`):** the arm comes in from the upper right out of a blue cuff and the index runs down-left toward the viewer. It widens from the knuckle into a domed pad (pad radius **≤ 1.5×** the knuckle radius) that is the nearest and largest element and breaks the outline of the hand. The thumb stands up to the side and the other three fingers are curled rolls, so the pose never reads as a plain fist at `16px`. The pad gets a weak bottom bounce and no highlight. Never draw the finger hanging straight down (R17).
 * **Side hands (`🫱 🫲 🫳 🫴`)** are a flat open hand with the four fingers held together, rotated into place, with a cuff at the wrist: `🫱 🫲` palm side with the thumb on top, `🫳` back of the hand (no palm creases) drooping slightly, `🫴` palm up and slightly raised/cupped. Never an edge-on "mitten" lump with stacked lines. **Pushing hands (`🫷 🫸`)** are turned side-on: the forearm comes in from a cuff, the wrist bends up, the palm faces the direction of the push, and the other fingers step out behind the index.
 * **Two-tone handshakes:** both hands share scale and contrast; dark tones receive the rim light.
 
@@ -937,7 +939,7 @@ A full render review of every hand found the same handful of construction mistak
 4. **No separate thenar/thumb-base disc** (`ell(...)` on top of the palm). The palm contour supplies that volume (§15.3).
 5. **`ext` must survive re-placement.** Two-hand compositions copy parts through `placed()`/`xf_part()`, which must carry the `ext` flag; check two-hand glyphs (`🙌 👐 🤲 👏`) after any change to the hand kit.
 
-6a. **A digit's sheen only shows where that digit is visible (enforced in `render_skin`).** Each digit's highlight and shade strokes are masked to the digit minus every part drawn after it, with a feathered (`blur 1.8`) edge. Without this mask, the highlight of a finger or thumb that is `ext` (under the palm) painted straight through the palm, and the digit read as lying on top of the hand.
+6a. **A digit's shading only shows where that digit is visible (enforced in `render_skin`).** Each digit's shade stroke is masked to the digit minus every part drawn after it, with a feathered (`blur 1.8`) edge. Without this mask, the shading of a finger or thumb that is `ext` (under the palm) painted straight through the palm, and the digit read as lying on top of the hand.
 6b. **One continuous body gets one gradient.** If a body is split into several groups only for draw order (the heel of a side-on fist and the thumb pad drawn over the finger rolls, or `💪`'s arm and its fist), give them the same `Group(share=...)` key. They then share one gradient box, so the join shows no colour seam. That body's contact shadow lands only on the parts it actually covers (`shadow_on=`), never on its own other half. The smiley hands (`hand_v2`) use one gradient box for the whole hand for the same reason.
 
 **B. Thumbs**
@@ -959,8 +961,8 @@ A full render review of every hand found the same handful of construction mistak
 
 **D. Overlaps and shading**
 
-13. **Crossing digits (`🤞 🫰`):** the digit underneath shows its tubular shading only where it is visible. Every digit's sheen is masked to the digit minus every part drawn after it, so the crossing digit hides it and nothing reads as translucent; `sheen=False` is not needed for this.
-14. **Tubular shading is uniform.** Every limb and digit chain (fingers, thumbs, curled stubs and rolls, knuckle humps, arms, legs, sleeves) gets the same tube shader, whatever its legacy `sheen` flag: ONE continuous highlight stroke `0.4 r` toward the `315°` light (`width 0.42 r`, `opacity .34`, `blur .9`) and ONE continuous shade stroke `0.62 r` away (`width 0.7 r`, `opacity .3`, `blur 1.3`), following the chain's local normal and trimmed at the root and tip (`kit_lane_B.tubular()` / `render_skin`). A single path per chain cannot stack or dash at the joints of a subdivided chain, which is what used to cause red/white blotches. Exempt: melted roots (they must dissolve into the body) and bodies built with `as_body()` / `tube=False` (torsos, pelvises, necks, shoes, hair and manes). Lane A limbs use `lib_lane_A.tube_abs()` / `tube()` with the same numbers and the same colour derivation; hand-drawn one-off sheen lines on limbs are banned. Put no white gloss ellipses on skin, except the `💅` nail polish.
+13. **Crossing digits (`🤞 🫰`):** the digit underneath shows its tubular shading only where it is visible. Every digit's shade is masked to the digit minus every part drawn after it, so the crossing digit hides it and nothing reads as translucent.
+14. **Tubular shading is uniform.** Every limb and digit chain (fingers, thumbs, curled stubs and rolls, knuckle humps, arms, legs, sleeves) gets the same tube shader, whatever its legacy `sheen` flag: ONE continuous shade stroke `0.62 r` away from the `315°` light (`width 0.7 r`, `opacity .3`, `blur 1.3`; `.45` on `1F3FE` and `.6` on `1F3FF`, so fingers stay apart). Metal limbs (`🦾 🦿`) add ONE lit stroke `0.4 r` toward the light (`width 0.42 r`, `opacity .34`, `blur .9`), following the chain's local normal and trimmed at the root and tip (`kit_lane_B.tubular()` / `render_skin`). A single path per chain cannot stack or dash at the joints of a subdivided chain, which is what used to cause red/white blotches. Exempt: melted roots (they must dissolve into the body) and bodies built with `as_body()` / `tube=False` (torsos, pelvises, necks, shoes, hair and manes). Lane A limbs use `lib_lane_A.tube_abs()` / `tube()` with the same numbers and the same colour derivation; hand-drawn one-off sheen lines on limbs are banned. Put no white gloss ellipses on skin or nails.
 15. **Seams are only allowed between two touching digits.** That covers touching extended fingers, touching curled stubs in palm view (`seam_between()` / `stub_seams()`: from just below the knuckle dip down the valley, stopping above a folded thumb), the back-view knuckle grooves (C.11), stacked curled rolls (`🤏`) and fingers held together along an arch (`🫶`: three grooves following the arch over the top lobe, ending short of the tips). Floating creases on the palm and lines *across* a finger remain banned.
 
 **E. Compositions and props**
@@ -1024,7 +1026,7 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 * **`👯` and the `1f430` pairs** are two slim full-body standing figures, like every other activity figure, never two wide busts. Each person's arm uses their own sleeve and **their own skin tone**, and the inner hands clasp between them.
 * **Wrapped headwear (turbans):** the silhouette is wider than the skull. Its lower edge dips over the forehead, the near side sitting lower, the way a ring around a sphere looks from eye level. The fabric folds follow that same curve, each with a soft contact shadow under it and a lit ridge on top, and the sides roll into shade. A flat badge with straight diagonal bands is a reject.
 * **Cradling hands (`🤰 🫃 🫄`, `plump_hand()`):** fingers held together and drawn under the palm, one gradient wide enough that the fingertips never reach the red edge stop, one soft contact shadow on the belly, and no gloss blob or seam lines.
-* **Spread fingers carry no seams** (`👌`: the three raised fingers fan apart). A foreshortened finger (`🫵`) carries no knuckle crease, only the soft crown bloom on its pad.
+* **Spread fingers carry no seams** (`👌`: the three raised fingers fan apart). A foreshortened finger (`🫵`) carries no knuckle crease.
 * **Generic uniforms carry no national symbols** (an astronaut gets mission patches, not a flag).
 * **Gendered facial hair follows the gender:** a mustache or beard appears only on the `♂` variant (`🧞‍♂️`), never on the neutral or `♀` versions. Single gender-neutral stems such as `👲` (person with skullcap) have none.
 * **Prop shadows stay on the receiver:** a prop's contact shadow is clipped to the shirt (or to the hair, for crowns and halos) via `shadow(on=...)`, never spilling past the figure (§12.8).
@@ -1162,7 +1164,7 @@ All `224` Symbols are generated by `scripts/symbols/gen.py` (`python3 scripts/sy
 
 | Family | Construction |
 | --- | --- |
-| Badges and keycaps | One `98 × 98` / `rx 22` satin tile (Shader 1 volume, `30%` white top bevel crescent, deepened lower lip) carrying a **bold rounded white pictogram** (`8–14px` strokes, shadow in the tile's *deep* hue, bounce tinted by the tile's bounce hue). |
+| Badges and keycaps | One `98 × 98` / `rx 22` satin tile (Shader 1 volume, deepened lower lip) carrying a **bold rounded white pictogram** (`8–14px` strokes, shadow in the tile's *deep* hue, bounce tinted by the tile's bounce hue). |
 | Spheres (`🔴`–`⚪`, `⛔`, `☢️ ☣️`, prohibition discs) | `r = 56` three-pass sphere (`112 × 112` keyline). Prohibition signs place the plum ink pictogram (with white halo) **above** the red ring and slash (§23). |
 | Geometric tiles | Same tile at `98 / 76 / 56 / 38px` (`rx = 22.5%` of side); diamonds `110 / 66px` with `rx 11 / 8`; triangles `112` wide with `rx 12`. |
 | Free-standing marks (`❗ ❓ ⭕ ❌ ✔ ⚜ 🔱 ➰ ➿ 🫟`) | Same satin pour with no tile; white marks carry a subtle periwinkle hem; dark marks (`✔`, `⚫`) carry a lilac rim for dark UIs. |
@@ -1242,7 +1244,7 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 * **Balls** reuse the `r = 56` three-pass sphere with clipped flat ink markings so satin volume and bounce light stay unbroken.
 * **Awards** use brushed metal ramps (`gold`, `silver`, `bronze`) with outlined glyph numerals (§19.2).
 * **Events and games** are self-lit where glowing, with halos clamped inside `6..122`.
-* **Suits** `♠ ♣ ♟️` are dark plum with a lilac rim light for dark UIs; `♥ ♦` are glossy red.
+* **Suits** `♠ ♣ ♟️` are dark plum with a lilac rim light for dark UIs; `♥ ♦` are matte red.
 
 ### 21.2 Components
 
@@ -1317,8 +1319,8 @@ Split the whisker helper into `whiskers(g, cx, y, ln, spread, gap)` (fanning out
 | Glyph(s) | Fix |
 | --- | --- |
 | `🥻` | Front-view woman with hair bun, pink blouse with gold neckline, pleated skirt fan and draped pallu. |
-| `🩲` | Waistband stitch line and elastic highlight along curved leg openings. |
-| `🩰` | Pair of satin slippers with drawstring ribbons and toe-box sheen. |
+| `🩲` | Waistband stitch line along curved leg openings. |
+| `🩰` | Pair of satin slippers with drawstring ribbons. |
 | `🚼` `🚸` | Side-view crawling baby; two children holding hands over zebra stripes. |
 | `🌬️` | Puffed-cheek wind face blowing thick curling streams and leaves. |
 | `🧿` | Teardrop glass talisman with gold loop and concentric rings. |
@@ -1350,7 +1352,7 @@ All `132` Food & Drink glyphs are generated by `scripts/world/f_*.py` (`python3 
 
 * **Tabletop tilt, applied where it is free:** Round tops (plates, bowls, cups, pies, doughnuts, bagels, cookies) are ellipses with `ry ≈ 0.3–0.7 rx` and a visible front wall; whole fruits and vegetables stay front-orthographic.
 * **Baked goods use caramel / cinnamon shadows only** (`#854434`–`#6E2E2A`); zero cool grey on bread, pastry, pizza, or cookies.
-* **Wet glaze = hard specular:** Unblurred white ovals or streaks (`spec()` / `dot_spec()`), never blurred smudges.
+* **Food is matte:** no white ovals or streaks on fruit, glaze, sauce, or ceramic. Drinking glasses, jars, ice cubes, cans, and cutlery keep their glare (§03).
 * **Glass = Shader 2 caustics stack:** Liquid first, translucent `glassw` wall (`op 0.2–0.55`, periwinkle `#8FA6E8` hem) over it, then crisp white vertical streaks.
 * **Steam is periwinkle** (`#B8C4F0`), not white, so it survives light UI.
 * **Faces are never implied:** Avoid accidental ellipse-above-arc pairs in food glyphs.
@@ -1373,7 +1375,7 @@ Redrawn in place across `scripts/world/f_*.py`; all `132` Food & Drink files re-
 | --- | --- |
 | `🫔` Tamale | Cream masa log on three fanned green husk leaves, red sauce wave, single string tie (eliminates candy/corn-dog read). |
 | `🥠` Fortune cookie | Crescent half-moon with pointed upper corners, dark mouth, diagonal fold seam, and paper slip extending from opening. |
-| `🍢` Oden | Three tightly stacked pieces (triangle, spiral fish cake, glazed daikon round) sitting in an amber broth pool with hard speculars and a steam wisp. |
+| `🍢` Oden | Three tightly stacked pieces (triangle, spiral fish cake, glazed daikon round) sitting in an amber broth pool with a steam wisp. |
 | `🍝` Spaghetti | Seeded-random two-tone strands (varying width, length, sweep, and golden-to-cream tint) winding organically over a soft periwinkle plate shadow with **no solid filled base mound** (eliminates the "omelette" read), paired with marinara sauce, textured meatball, basil leaf, and the shared `fork_d()` four-tine silver fork twirling the nest. |
 | `🥗` `🍲` | Toppings enlarged `~40%` for `16px` legibility. |
 | `🥭` Mango | Asymmetric kidney silhouette with concave lower left, green-to-gold-to-red blush, dark stem scar. |
@@ -1455,7 +1457,7 @@ Non-finalized and non-RGI emojis live in three dedicated top-level directories o
 - **Animals & Nature redraws (`3`, supersede the wave notes above):** `1f395 1f3f6 2698` live in wave 15, drawn freestanding with the RGI plant kit (`scripts/world/animals/plant.py`). The entries for `1f395` and `1f3f6` are gone from the wave 5 table and font data.
 - **Objects redraws (`31`, supersede the wave notes above):** the office, phone, media and computer pictographs live in wave 16, drawn freestanding with the proportions of their RGI relatives. Their entries are gone from the wave 5 table and font data. Only the beam, tie, slur and phrase controls (`1d173`–`1d17a`) keep a pearl tablet.
   - Black/white pairs (`1f57f`/`1f57e`, `1f5aa`/`1f5ab`) use the `black` ramp with `dark_rim()` against `pearl`. Folders `1f5c0`/`1f5c1` are blue so they differ from RGI `1f4c1`/`1f4c2`.
-  - Musical Symbols are drawn without the gloss ellipse, except solid shapes large enough to hold it (`SOLID_MUSIC` in wave 10, the dots in wave 11).
+  - Musical Symbols are matte like every other symbol.
   - Staves, barlines and hairpins are drawn (`RULED` in wave 10) with strokes of at least `8px`; staff lines and thin barlines have edges on multiples of `8`, so they fill whole pixels at `16px`. Traced signs with thinner strokes get extra weight from `HEAVIER` and `MARK_WEIGHT`.
 - **Activities rules:**
   - Black chess, shatranj and draughts pieces use `plum` with a `#9C8CC4` hem and `dark_rim()`, like RGI `265f`; `chess_kit()` in wave 1 applies it to every piece.
@@ -1465,7 +1467,7 @@ Non-finalized and non-RGI emojis live in three dedicated top-level directories o
   - Symbols for Legacy Computing sprites (`1cc00`–`1cc96`) stay pixel art. Do not swap them for smooth drawings of the same object.
 - **Symbols rules (supersede the wave notes above):**
   - Alchemical and non-APL technical signs come from Noto Sans Symbols **Medium** (`SM` in the wave 5, 7 and 10 tables). Black closes their counters.
-  - `tablet()` has no gloss ellipse, and neither does lime, plum or navy art on a tablet. Arrows, keys and pictographs are freestanding; pearl tablets are left for OCR, tally, Kaktovik, SignWriting and the letterlike abbreviations.
+  - `tablet()` and the art on it are matte. Arrows, keys and pictographs are freestanding; pearl tablets are left for OCR, tally, Kaktovik, SignWriting and the letterlike abbreviations.
   - Single letters and numbers in badges go through `badge_line()` (wave 2), which holds one size and baseline per series.
   - Touching mosaic cells are merged by `union_d()` (wave 10). Never draw them as separate rects.
   - Silver signs and scissors use the `alloy` ramp, which holds on both `#FFFFFF` and `#1E1F22`. Do not use `plum`, `slate` or `navy` for a freestanding symbol.

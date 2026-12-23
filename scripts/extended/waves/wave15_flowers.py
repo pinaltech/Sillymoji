@@ -31,7 +31,6 @@ def _(g):
         p, c = -90 + i * 72, -54 + i * 72
         I(g, "M {} {} L {} {}".format(*map(f, (*polar(cx, cy, 13, c), *polar(cx, cy, 23.5, c)))), "#A01060", w=2.2, op=0.34)
         I(g, "M {} {} L {} {}".format(*map(f, (*polar(cx, cy, 13, p), *polar(cx, cy, 21, p)))), "#A01060", w=1.6, op=0.2)
-    HL(g, arc(cx, cy, 32, 196, 222), 4, 0.4)
     P(g, circ(cx, cy, 11), "yellow", sh=True, bbox=(cx - 11, cy - 11, cx + 11, cy + 11), gloss=True, crown=0.65)
 
 

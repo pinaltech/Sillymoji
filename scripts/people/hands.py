@@ -312,17 +312,6 @@ def motion_lines(lines, width=4.4, color=MOTION, op=0.92):
     return fn
 
 
-def knuckle_dots(pts, rx=4.6, ry=3.2, op=0.3, slot=0):
-    def fn(d, pl, tones):
-        S = SKIN[tones[slot]]
-        out = []
-        for (x, y) in pts:
-            c = pl(x, y)
-            out.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(rx))}" ry="{f(pl.r(ry))}" fill="{S["crown"]}" fill-opacity="{op}" filter="{d.filt(1.0)}" />')
-        return out
-    return fn
-
-
 def compose(*fns):
     fns = [g for g in fns if g]
 
@@ -872,16 +861,8 @@ def pose_point_viewer():
         Group([thumb, hand] + rolls, stub_seams(list(reversed(rolls))), tag="fist", shadow=False, share="viewer"),
         Group([chain(smooth([(-15, -26, 10.8), (-15, -14, 11.8), (-14.5, -1, 13.2), (-14, 9, 15.2)]), cast=True, sheen=False)],
               tag="point", bounce_k=0.25, shadow_k=1.25),
-    ], over=compose(pad_bloom((-19, 5)), cuff(-21, -74, 27, -52, tag="cuff")), extra_bbox=[(-21, -74), (27, -74)],
+    ], over=cuff(-21, -74, 27, -52, tag="cuff"), extra_bbox=[(-21, -74), (27, -74)],
         rot=38, box=(12, 12, 116, 116))
-
-
-def pad_bloom(c):
-    def fn(d, pl, tones):
-        x, y = pl(*c)
-        return [f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(pl.r(8.5))}" ry="{f(pl.r(7))}" transform="rotate(-26 {f(x)} {f(y)})" '
-                f'fill="{SKIN[tones[0]]["crown"]}" fill-opacity="0.42" filter="{d.filt(1.8)}" />']
-    return fn
 
 
 # --- closed ---
@@ -1033,8 +1014,6 @@ def pose_pray():
             dd = poly_d(rpts, close=True)
             xs, ys = [p[0] for p in rpts], [p[1] for p in rpts]
             out += solid(d, tag, dd, (min(xs), min(ys), max(xs), max(ys)), "blue", shadow=False)
-            p0, p1 = cp(-hw + 3.2, -hh + 2.4), cp(hw - 3.2, -hh + 2.4)
-            out.append(f'<path d="M {pt(p0)} L {pt(p1)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="{f(pl.r(2.0))}" stroke-linecap="round" />')
         return out
 
     return Pose([half(-1), half(1)], over=cuffs_over,
@@ -1170,11 +1149,9 @@ def pose_nail_polish():
         o = []
         for i in range(4):
             tx, ty = finger_tip(xs[i], FBY[i], tips[i], angs[i], 8.2)
-            # nest each glossy nail cleanly inside the fingertip silhouette (no floating cap sticking past tip)
+            # nest each nail cleanly inside the fingertip silhouette (no floating cap sticking past tip)
             c = pl(tx, ty + 1.4)
             o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(5.1))}" ry="{f(pl.r(6.2))}" transform="rotate({f(angs[i] + pl.rot)} {f(c[0])} {f(c[1])})" fill="{g}" />')
-            c2 = pl(tx - 1.5, ty - 0.6)
-            o.append(f'<ellipse cx="{f(c2[0])}" cy="{f(c2[1])}" rx="{f(pl.r(1.3))}" ry="{f(pl.r(2.4))}" transform="rotate({f(angs[i] + pl.rot + 14)} {f(c2[0])} {f(c2[1])})" fill="#FFFFFF" fill-opacity="0.82" />')
         # Sleek angled polish applicator brush touching the middle nail
         mx, my = finger_tip(xs[1], FBY[1], tips[1], angs[1], 8.2)
         b_tip = (mx - 1.0, my + 0.5)

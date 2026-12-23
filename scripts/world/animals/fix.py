@@ -344,7 +344,7 @@ def _(g):
         I(g, circ(x + 0.4, y + 0.5, 1.0), "#B02E6E", op=0.45)
 
 
-@sym("1fabc", "jellyfish: a translucent pink-lavender jellyfish with a glossy domed bell, softly clipped upper-left specular highlight, organic inner bell lobes, undulating scalloped rim and cohesive pink-lavender flowing tentacles")
+@sym("1fabc", "jellyfish: a translucent pink-lavender jellyfish with a domed bell, organic inner bell lobes, undulating scalloped rim and cohesive pink-lavender flowing tentacles")
 def _(g):
     # Cohesive translucent pink-lavender tentacles rooted cleanly up under the bell rim (visible on BOTH #FFFFFF and #1E1F22!)
     for i, x in enumerate((32, 43, 54, 64, 74, 85, 96)):
@@ -362,5 +362,3 @@ def _(g):
       "rose", sh=False, flat=True, op=0.42, clip=bell)
     for s in (-1, 1):
         I(g, ell(64 + s * 13, 44, 9.5, 5.5), "#FFE3EE", op=0.45, clip=bell)
-    # Specular highlight arc strictly inside AND clipped to the bell dome (zero floating highlight!)
-    I(g, "M 26 52 C 28 33 44 22 64 20", "#FFFFFF", w=4.0, op=0.62, clip=bell)

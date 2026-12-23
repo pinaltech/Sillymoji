@@ -8,7 +8,7 @@ from lib_lane_A import *
 # -------------------------------------------------------------------- absolute-coordinate helpers (scene props)
 def aradial(doc, name, ramp, x0, y0, x1, y1, grow=0.95):
     w, h = x1 - x0, y1 - y0
-    return doc.radial(name, x0 + 0.42 * w, y0 + 0.40 * h, max(w, h) * grow, shirt_stops(ramp_of(ramp)), fx=x0 + 0.18 * w, fy=y0 + 0.08 * h)
+    return doc.radial(name, x0 + 0.42 * w, y0 + 0.40 * h, max(w, h) * grow, shirt_stops(ramp_of(ramp)), fx=x0 + 0.18 * w, fy=y0 + 0.08 * h, shine=shines(ramp))
 
 
 def alinear(doc, name, ramp, x0, y0, x1, y1):
@@ -28,10 +28,6 @@ def abar(x1, y1, x2, y2, w, fill, extra=""):
     nx, ny = -math.sin(ang) * w / 2, math.cos(ang) * w / 2
     d = f"M {f(x1 + nx)} {f(y1 + ny)} L {f(x2 + nx)} {f(y2 + ny)} L {f(x2 - nx)} {f(y2 - ny)} L {f(x1 - nx)} {f(y1 - ny)} Z"
     return apath(d, fill, extra) + aell(x1, y1, w / 2, w / 2, fill, extra) + aell(x2, y2, w / 2, w / 2, fill, extra)
-
-
-def asheen(doc, d, color="#FFFFFF", w=1.6, op=0.5):
-    return apath(d, "none", f' stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-opacity="{op}" filter="{doc.blur(0.9)}"')
 
 
 def ashadow(doc, d, op=0.22, dy=1.6, std=1.6, color="#2D1236"):
@@ -60,7 +56,6 @@ def heart_abs(doc, name, x, y, r, ramp="red"):
          f"C {x + r * 0.95} {y - r * 1.15} {x + r * 1.5} {y - r * 0.1} {x} {y + r * 0.95} Z")
     out = ashadow(doc, d, 0.2, 1.0, 1.0)
     out += apath(d, aradial(doc, f"heart-{name}", ramp, x - r * 1.2, y - r, x + r * 1.2, y + r))
-    out += aell(x - r * 0.5, y - r * 0.32, r * 0.24, r * 0.16, "#FFFFFF", ' fill-opacity="0.55"')
     return out
 
 
@@ -139,7 +134,6 @@ def bed(doc, skin):
     qc = doc.clip("clip-quilt", f'<path d="{qd}" />')
     stripes = "".join(abar(x, 82, x - 8, 116, 5.4, "#FFD4E6", ' fill-opacity="0.35"') for x in (24, 44, 64, 84, 104))
     a.add("front", f'<g clip-path="{qc}">{stripes}</g>')
-    a.add("front", asheen(doc, "M 16 92 C 25 82 34 82 44 85", "#FFFFFF", 1.8, 0.5))
     a.add("front", apath("M 10 106 L 118 106 L 118 114 C 118 117 116 118 113 118 L 15 118 C 12 118 10 117 10 114 Z", aradial(doc, "foot", "brown", 10, 106, 118, 118)))
     return a
 
@@ -299,20 +293,19 @@ def feeding(doc, T, gender, bottle):
     a.add("front", apath(body, bg))
     teal = WARDROBE["teal"]
     a.add("front", f'<g clip-path="{clip}">' + stroke("M 76 90 C 74 102 64 110 50 112", 2.6, teal["deep"], f' stroke-opacity="0.4" filter="{doc.blur(0.9)}"')
-          + stroke("M 88 84 C 88 98 80 108 66 114", 2.6, teal["deep"], f' stroke-opacity="0.34" filter="{doc.blur(0.9)}"')
-          + stroke("M 42 103 C 54 99 64 100 74 94", 2.2, "#FFFFFF", f' stroke-opacity="0.6" filter="{doc.blur(0.9)}"') + "</g>")
+          + stroke("M 88 84 C 88 98 80 108 66 114", 2.6, teal["deep"], f' stroke-opacity="0.34" filter="{doc.blur(0.9)}"') + "</g>")
     bx, by = (93, 84) if bottle else (91.5, 83.5)
     a.add("front", on_adult(f'<circle cx="{bx - 1.5}" cy="{by + 1}" r="15.5" fill="{mix(SKIN[skin]["edge"], "#2D1236", 0.35)}" fill-opacity="0.55" filter="{doc.blur(1.8)}" />'))
     a.add("front", cradled_baby(doc, skin, bx, by, 14.5, 14 if bottle else 8))
     # fold of the blanket round the neck, then the near arm under the bundle with the hand round the legs
-    a.add("front", stroke("M 80 92 C 88 98 98 98 104 91", 7.0, bg) + stroke("M 81 90.4 C 89 95.6 97 95.6 102.5 90", 1.6, "#FFFFFF", f' stroke-opacity="0.55" filter="{doc.blur(0.6)}"'))
+    a.add("front", stroke("M 80 92 C 88 98 98 98 104 91", 7.0, bg))
     arm = "M 99 101 C 98 109 86 113 60 113.5"
     hg = doc.radial("cradle", 44, 108, 14, skin_stops(skin), fx=40, fy=103)
     a.add("front", f'<g clip-path="{clip}">' + stroke(arm, 13, "#2D1236", f' stroke-opacity="0.34" transform="translate(0 -2)" filter="{doc.blur(1.8)}"') + "</g>")
     for dy, ln in ((-4.6, 12.5), (-0.4, 14.5), (3.6, 12.5)):
         a.add("front", abar(56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, hg) + tube_abs(doc, 56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, ("skin", skin)))
     a.add("front", aell(56, 111.8, 6.2, 6.0, hg))
-    a.add("front", stroke(arm, 11.5, sleeve) + stroke("M 94 104.5 C 86 108 74 109.8 62 110", 2.2, w["highlight"], f' stroke-opacity="0.45" filter="{doc.blur(0.9)}"'))
+    a.add("front", stroke(arm, 11.5, sleeve))
     if bottle:
         # teat in the baby's mouth, the bottle tilted down to it, the other hand round its base
         ux, uy = -0.95, -0.31
@@ -334,7 +327,7 @@ def feeding(doc, T, gender, bottle):
             px, py = hx + t_ * -ux * 4.0, hy + t_ * -uy * 4.0
             q = (px - 1.0, py + 4.0, px - 1.0 + 0.3 * ln, py + 4.0 - 0.95 * ln)
             a.add("front", abar(*q, 4.2, hb) + tube_abs(doc, *q, 4.2, ("skin", skin)))
-        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve) + stroke("M 30.5 84 Q 32 95 41 92", 2.0, w["highlight"], f' stroke-opacity="0.45" filter="{doc.blur(0.9)}"'))
+        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve))
     return a
 
 
@@ -389,9 +382,8 @@ def hug(doc, T):
     arm = "M 84 91 C 68 99 52 98 41 88.5"
     items.append(finger_row(doc, "h2", sk2, 41, 88.5, -0.76, -0.65, 11.5))
     items.append(f'<path d="{arm}" fill="none" stroke="{ar2}" stroke-width="11" stroke-linecap="round" />')
-    hl, sh = tube_cols(B.shirt)
-    items.append(f'<path d="M 70 98.6 C 60 99.4 50 97 43 91.6" fill="none" stroke="{sh}" stroke-opacity="0.3" stroke-width="3.6" stroke-linecap="round" filter="{doc.blur(1.3)}" />'
-                 f'<path d="M 68 93.4 C 58 94.6 50 91.4 44 86.8" fill="none" stroke="{hl}" stroke-opacity="0.34" stroke-width="2.3" stroke-linecap="round" filter="{doc.blur(0.9)}" />')
+    sh = tube_shade(B.shirt)
+    items.append(f'<path d="M 70 98.6 C 60 99.4 50 97 43 91.6" fill="none" stroke="{sh}" stroke-opacity="0.3" stroke-width="3.6" stroke-linecap="round" filter="{doc.blur(1.3)}" />')
     return items
 
 
@@ -473,11 +465,9 @@ def register(REG, bust):
         )
         g = aradial(doc, "speak-sil", SILHOUETTE, 44, 14, 118, 120, 0.92)
         sc = doc.clip("clip-speak", f'<path d="{profile}" />')
-        crown = doc.radial("speak-crown", 74, 26, 26, [(0, "#FFFFFF", 0.34), (60, "#E6DBFF", 0.12), (100, "#9E8BCB", 0)])
         bounce = doc.radial("speak-bounce", 84, 120, 42, [(0, "#B89EFF", 0.45), (55, "#8E73D8", 0.16), (100, "#43307A", 0)])
         sil = (apath(profile, g) +
                f'<g clip-path="{sc}">'
-               f'<ellipse cx="76" cy="24" rx="26" ry="14" transform="rotate(-12 76 24)" fill="{crown}" />'
                f'<ellipse cx="84" cy="118" rx="42" ry="18" fill="{bounce}" />'
                f'</g>')
         return [sil, sound_waves(doc, 46, 62, (12, 23, 34), 31, direction=-1)]

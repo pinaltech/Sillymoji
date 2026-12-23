@@ -6,7 +6,7 @@ from reg import sym
 PAGE = "#A7B2DB"
 
 
-@sym("1f383", "jack-o-lantern: a glossy orange ribbed pumpkin with a green curled stem and a deeply framed glowing carved face of triangle eyes, a nose and a jagged grin")
+@sym("1f383", "jack-o-lantern: an orange ribbed pumpkin with a green curled stem and a deeply framed glowing carved face of triangle eyes, a nose and a jagged grin")
 def _(g):
     P(g, "M 55 40 C 59 28 57 20 61 12 Q 67 5 77 10 Q 80 13 76 16 C 70 20 71 30 75 40 Z", "green", sh=True)
     P(g, Shape().fill(ell(36, 72, 28, 38)).fill(ell(92, 72, 28, 38)).fill(ell(53, 72, 32, 42)).fill(ell(75, 72, 32, 42)), "orange", bbox=(8, 30, 120, 114), gloss=True, crown=0.7)
@@ -83,12 +83,11 @@ def _(g):
         P(g, spark_d(x, y, r_, r_ * 0.1), "yellow", bbox=(x - r_, y - r_, x + r_, y + r_), crown=0.8)
 
 
-@sym("1f388", "balloon: a glossy red balloon with a bright highlight, a small knot and a wavy pearl string")
+@sym("1f388", "balloon: a red balloon with a small knot and a wavy pearl string")
 def _(g):
     L(g, "M 64 106 C 50 112 78 116 62 126", 2.6, "steel", sh=False, flat=True)
     P(g, rpoly([(64, 96), (54, 111), (74, 111)], 3), "red", sh=True, flat=True)
     P(g, "M 64 102 C 20 90 14 4 64 4 C 114 4 108 90 64 102 Z", "red", bbox=(18, 4, 110, 102), gloss=True, crown=0.7)
-    HL(g, "M 38 36 C 38 24 46 16 56 14", 5, 0.8)
 
 
 @sym("1f389", "party popper: a yellow-and-orange striped cone at the lower left firing a burst of coloured confetti pieces and curly streamers toward the upper right")
@@ -161,7 +160,6 @@ def _(g):
         for y in range(yl + 16, 100, 22):
             I(g, f"M {x + 1.5} {y} Q {x + w / 2} {y + 4} {x + w - 1.5} {y}", "#0D696B", w=2.4, op=0.6)
             I(g, f"M {x + 2.5} {y + 3} Q {x + w / 2} {y + 7} {x + w - 2.5} {y + 3}", "#C8FFB0", w=1.6, op=0.6)
-        HL(g, f"M {x + 6} {yl + 8} V 88", 3, 0.35)
         a, h = math.degrees(math.atan2(yr - yl, w)), math.hypot(w, yr - yl) / 2
         g.xf = R(a, x + w / 2, (yl + yr) / 2)
         P(g, ell(x + w / 2, (yl + yr) / 2, h - 0.4, 6), "lime", sh=False, flat=True)
@@ -234,7 +232,7 @@ def _(g):
     HL(g, "M 34 62 C 36 50 44 44 54 42", 4, 0.8)
 
 
-@sym("1f9e7", "red envelope: a glossy red lucky-money envelope with a gold flap seam, a round gold emblem and thin gold border lines")
+@sym("1f9e7", "red envelope: a red lucky-money envelope with a gold flap seam, a round gold emblem and thin gold border lines")
 def _(g):
     P(g, rr(20, 8, 88, 112, 8), "red", bbox=(20, 8, 108, 120), gloss=True)
     P(g, "M 20 16 Q 20 8 28 8 H 100 Q 108 8 108 16 V 44 Q 64 74 20 44 Z", "red", sh=False, gloss=True, crown=0.8)
@@ -244,7 +242,7 @@ def _(g):
     I(g, Shape().stroke(rr(28, 18, 72, 94, 4), 1.8), "#FFCF38", op=0.7)
 
 
-@sym("1f380", "ribbon: a glossy pink bow with two loops, a round centre knot and two short tails with notched ends")
+@sym("1f380", "ribbon: a pink bow with two loops, a round centre knot and two short tails with notched ends")
 def _(g):
     P(g, "M 62 66 C 40 40 6 28 8 62 C 8 92 40 96 62 70 Z", "pink", bbox=(8, 40, 62, 94), gloss=True)
     P(g, "M 66 66 C 88 40 122 28 120 62 C 120 92 88 96 66 70 Z", "pink", bbox=(66, 40, 120, 94), gloss=True)
@@ -269,7 +267,6 @@ def _(g):
 def _(g):
     L(g, "M 64 70 C 30 40 40 6 64 6 C 88 6 98 40 64 70 L 40 118", 14, "red", bbox=(30, 4, 100, 118), sh=True)
     L(g, "M 64 70 L 88 118", 14, "red", sh=True)
-    HL(g, "M 52 22 C 44 34 48 48 58 58", 4, 0.6)
 
 
 @sym("1f39f", "admission tickets: two overlapping tickets, an orange one tilted behind a pink one, each with a dashed tear line, a pearl star and side notches")
@@ -391,4 +388,3 @@ def _(g):
     for x in (30, 43, 56, 69, 82, 95):
         strand(f"M {x} 68 C {x - 2} 86 {x - 10} 100 {x - 22} 114", lower)
     g.xf = None
-    HL(g, arc(58, 60, 41, 205, 250), 4, 0.5)

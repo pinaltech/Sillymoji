@@ -25,7 +25,7 @@ def indicator(g, letter):
 
 for _cp in T.RIS:
     _l = chr(0x41 + _cp - 0x1F1E6)
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a glossy blue rounded tile with a bold pearl capital {_l}")(lambda g, l=_l: indicator(g, l))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a blue rounded tile with a bold pearl capital {_l}")(lambda g, l=_l: indicator(g, l))
 
 
 def squared(g, text, ramp):
@@ -35,7 +35,7 @@ def squared(g, text, ramp):
 
 for _cp, _r in T.SQ_CJK.items():
     _t = T.badge_text(_cp)
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a glossy {_r} rounded square carrying {_t} in pearl")(lambda g, t=_t, r=_r: squared(g, t, r))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a {_r} rounded square carrying {_t} in pearl")(lambda g, t=_t, r=_r: squared(g, t, r))
 
 
 def phaistos(g, cp):

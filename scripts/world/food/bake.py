@@ -51,7 +51,6 @@ def _(g):
         P(g, cut, "crumb", sh=False, gloss=False, flat=True, bbox=(x, 36, x + 23, 72))
         I(g, f"M {x + 6} 73 C {x + 9} 64 {x + 14} 57 {x + 22} 50", "#854434", w=1.8, op=0.55)
         I(g, f"M {x} 72 C {x + 4} 60 {x + 12} 50 {x + 20} 43", "#FFE3A8", w=1.4, op=0.8)
-    I(g, "M 18 64 C 20 54 28 46 40 42", "#FFFFFF", w=3.2, op=0.55)
 
 
 @sym("1f950", "croissant: a golden flaky crescent croissant of overlapping buttery segments with caramel fold lines, the fat middle ringed by smaller tapering side segments curling to two tips")
@@ -90,10 +89,9 @@ def _(g):
         lt = lt + Shape().stroke(f"M {f(p0[0] + tx * o)} {f(p0[1] + ty * o)} Q {f(p1[0] + tx * o)} {f(p1[1] + ty * o)} {f(p2[0] + tx * o)} {f(p2[1] + ty * o)}", 1.4)
     soft(g, cr, "#854434", 0.55, 1.0, clip=body)
     I(g, lt, "#FFE3A8", op=0.55, clip=body)
-    I(g, "M 46 58 C 54 50 66 48 78 51", "#FFF4CC", w=3.4, op=0.7, clip=body)
 
 
-@sym("1f956", "baguette bread: a long golden baguette lying along the diagonal with five pale slanted scoring cuts, rounded tapered ends and a glossy crust")
+@sym("1f956", "baguette bread: a long golden baguette lying along the diagonal with five pale slanted scoring cuts, rounded tapered ends and a crust")
 def _(g):
     # long slim loaf along the diagonal: drawn horizontally (x -8..136 before rotation), tapered rounded ends
     g.xf = R(-42, 64, 64)
@@ -105,7 +103,6 @@ def _(g):
         P(g, cut, "crumb", sh=False, gloss=False, flat=True, bbox=(x - 12, 53, x + 15, 75))
         I(g, f"M {x - 8} 74 C {x - 4} 67 {x + 4} 61 {x + 12} 58", "#854434", w=1.6, op=0.55)
         I(g, f"M {x - 12} 72 C {x - 6} 62 {x + 4} 55 {x + 14} 53", "#FFE3A8", w=1.2, op=0.8)
-    I(g, "M 0 58 C 20 51 44 50 64 50", "#FFFFFF", w=2.6, op=0.5, clip=body)
     g.xf = None
 
 
@@ -130,7 +127,6 @@ def _(g):
         x, y = rnd.uniform(16, 112), rnd.uniform(44, 90)
         ch = ch + Shape().fill(ell(x, y, rnd.uniform(1.2, 3.6), rnd.uniform(0.9, 2.2))).tf(R(rnd.uniform(-40, 40), x, y))
     soft(g, ch, "#7A3A22", 0.65, 0.7, clip=top)
-    I(g, "M 16 64 C 18 54 26 47 38 44", "#FFFFFF", w=2.6, op=0.45, clip=top)
     g.xf = None
 
 
@@ -144,8 +140,6 @@ def _(g):
     L(g, catmull([(70, 52), (60, 70), (50, 86), (44, 98)]), W_, "crust", sh=True, bbox=(36, 44, 78, 106), gloss=True, crown=0.6)
     # arm B (over): from the left lobe down to rest on the belly at lower right
     L(g, catmull([(58, 52), (68, 70), (78, 86), (84, 98)]), W_, "crust", sh=True, bbox=(50, 44, 92, 106), gloss=True, crown=0.6)
-    for d in ("M 22 70 C 16 52 20 34 32 28", "M 90 30 C 100 26 108 32 110 44", "M 58 58 C 64 66 70 76 76 86"):
-        I(g, Shape().stroke(d, 2.8), "#FFF4CC", op=0.5)
     for x, y, a in ((14, 52, 20), (35, 28, -30), (101, 27, 30), (113, 62, -15), (50, 104, 20), (78, 105, -25), (27, 89, 45), (101, 89, -45), (55, 78, 10), (67, 68, -20)):
         I(g, Shape().fill(rr(x - 3, y - 2.2, 6, 4.4, 1.2)).tf(R(a, x, y)), "#FFFFFF", op=0.95)
 
@@ -160,13 +154,11 @@ def _(g):
     P(g, ell(64, 56, 18, 9), "toast", sh=False, flat=True, bbox=(46, 47, 82, 65), clip=hole)
     # torus roll: dark seam around the hole, light ridge around the crown of the ring
     soft(g, Shape().stroke(ell(64, 63, 21, 12.5), 4), "#854434", 0.45, 1.8)
-    soft(g, Shape().stroke(ell(64, 60, 37, 25), 6), "#FFE3A8", 0.45, 3)
     for x, y, a in ((28, 62, 20), (40, 44, -20), (60, 34, 40), (84, 38, 10), (100, 58, 60), (92, 80, -30), (70, 86, 20), (44, 84, 70), (24, 78, 0), (84, 66, 10), (46, 66, -40)):
         I(g, Shape().fill(ell(x, y, 3.6, 1.8)).tf(R(a, x, y)), "#FFF4CC", op=0.95)
-    I(g, "M 22 54 C 26 42 36 34 48 30", "#FFFFFF", w=3.2, op=0.55)
 
 
-@sym("1f95e", "pancakes: a stack of three fluffy golden pancakes with a yellow butter pat on top and glossy amber maple syrup running down the sides")
+@sym("1f95e", "pancakes: a stack of three fluffy golden pancakes with a yellow butter pat on top and amber maple syrup running down the sides")
 def _(g):
     plate(g, 64, 104, 58, 14)
 
@@ -181,23 +173,18 @@ def _(g):
     syr = ("M 22 46 C 20 36 40 31 64 32 C 88 31 108 36 106 46 C 106 52 102 56 98 58 L 98 72 C 98 77 91 77 91 72 L 91 59 "
            "C 82 61 72 62 66 62 L 66 82 C 66 87 59 87 59 82 L 59 61 C 50 61 42 59 36 57 L 36 66 C 36 71 29 71 29 66 L 29 54 C 24 52 22 49 22 46 Z")
     P(g, syr, "syrup", sh=False, bbox=(20, 31, 108, 87), gloss=True, crown=0.8)
-    spec(g, 40, 40, 9, 2.2, -6, 0.9)
-    for x, y0, y1 in ((95, 62, 70), (62.5, 66, 80), (32.5, 58, 64)):
-        I(g, f"M {x - 1.4} {y0} L {x - 1.4} {y1}", "#FFFFFF", w=1.6, op=0.7)
     # butter pat: tilted cube (front face + lighter top) with a small melt pool
     soft(g, ell(66, 40, 20, 5), "#FFE89A", 0.7, 1.6)
     P(g, "M 50 30 L 80 30 L 82 38 L 52 40 Z", "butter", sh=True, bbox=(50, 30, 82, 40), gloss=False, crown=0.4)
     P(g, "M 52 22 L 78 20 L 80 30 L 50 30 Z", "butter", sh=False, bbox=(50, 20, 80, 30), gloss=False, crown=0.9)
-    I(g, "M 54 23.5 L 74 22", "#FFFFFF", w=1.6, op=0.7)
 
 
-@sym("1f9c7", "waffle: a golden square waffle with a deep grid of square pockets, a yellow butter pat in the middle and glossy amber maple syrup pooling and dripping across the top")
+@sym("1f9c7", "waffle: a golden square waffle with a deep grid of square pockets, a yellow butter pat in the middle and amber maple syrup pooling and dripping across the top")
 def _(g):
     g.xf = R(-6, 64, 64)
     P(g, rr(16, 24, 96, 94, 16), "toast", sh=True, bbox=(16, 24, 112, 118), gloss=False, crown=0.3)
     top = rr(16, 20, 96, 92, 16)
     P(g, top, "crust", sh=False, bbox=(16, 20, 112, 112), gloss=False, crown=0.8)
-    I(g, "M 20 60 L 20 38 C 20 30 24 25 32 24", "#FFF4CC", w=2.6, op=0.6, clip=top)
     # 4x4 deep pockets: dark recessed floor, shadow under the upper/left lip, light on the lower/right inner wall
     pk, lip, lit = Shape(), Shape(), Shape()
     for j in range(4):
@@ -212,11 +199,8 @@ def _(g):
     # one glossy syrup pool upper-right that runs down a pocket column, butter cube off-centre upper-left
     syr = catmull([(60, 40), (68, 30), (84, 28), (98, 32), (104, 44), (98, 52), (100, 62), (93, 66), (92, 84), (88, 89), (84, 84), (84, 68), (74, 64), (66, 66), (60, 58), (62, 50)], closed=True)
     P(g, syr, "syrup", sh=False, bbox=(58, 26, 106, 90), gloss=False, crown=0.5, op=0.82)
-    I(g, "M 70 36 C 76 32 86 31 94 34", "#FFFFFF", w=2.2, op=0.75)
-    I(g, "M 87 70 L 87 82", "#FFFFFF", w=1.4, op=0.6)
     P(g, "M 34 44 L 58 42 L 60 50 L 36 53 Z", "butter", sh=True, bbox=(34, 42, 60, 53), gloss=False, crown=0.4)
     P(g, "M 36 36 L 56 34 L 58 42 L 34 44 Z", "butter", sh=False, bbox=(34, 34, 58, 44), gloss=False, crown=0.9)
-    I(g, "M 38 37.5 L 53 36", "#FFFFFF", w=1.5, op=0.7)
     g.xf = None
 
 
@@ -236,7 +220,6 @@ def _(g):
         I(g, Shape().fill(ell(x + rx * 0.2, y + ry * 0.22, rx * 0.78, ry * 0.7)), "#FFC83E", op=0.95, clip=clip)
     I(g, Shape().fill(ell(58, 50, 5.5, 3)).tf(R(-28, 58, 50)), "#E8A030", op=0.9, clip=top)
     I(g, "M 16 78 L 88 39", "#FFFBD0", w=2.4, op=0.85)
-    I(g, "M 14 90 L 14 100", "#FFFFFF", w=2.6, op=0.5)
 
 
 @sym("1f356", "meat on bone: a thick glazed roasted barrel of meat skewered on a pale bone whose rounded knobs stick out of both ends, tilted diagonally")
@@ -254,7 +237,6 @@ def _(g):
     for x in (52, 68, 82):
         I(g, f"M {x} 40 C {x + 5} 56 {x + 5} 72 {x} 90", "#4F1E26", w=2.4, op=0.35)
     g.xf = None
-    spec(g, 52, 42, 7.5, 2.8, -32, 0.8)
 
 
 @sym("1f357", "poultry leg: a crispy golden-brown fried drumstick with a plump teardrop of meat and a thin pale bone ending in two small knobs at the lower left")
@@ -288,7 +270,6 @@ def _(g):
         x, y = rnd.uniform(36, 94), rnd.uniform(20, 80)
         cr2.disc(x, y, rnd.uniform(1.0, 1.8))
     I(g, cr2, "#8A3A26", op=0.45, clip=body)
-    I(g, "M 38 40 C 40 28 50 20 62 18", "#FFF0C8", w=4, op=0.6, clip=body)
     g.xf = None
 
 
@@ -313,10 +294,9 @@ def _(g):
     for d in ("M 28 62 C 40 56 52 60 64 54 C 72 50 80 52 88 48", "M 36 80 C 48 74 58 78 70 72", "M 58 88 C 66 84 76 84 86 76", "M 30 72 C 34 70 40 70 44 66"):
         mv = mv + Shape().stroke(d, 2.6)
     soft(g, mv, "#FFE0E0", 0.6, 1.0, clip=lean)
-    spec(g, 40, 50, 6, 2.0, -25, 0.55)
 
 
-@sym("1f953", "bacon: two crinkled strips of crispy bacon lying diagonally, red-brown meat bands alternating with creamy fat stripes and glossy highlights")
+@sym("1f953", "bacon: two crinkled strips of crispy bacon lying diagonally, red-brown meat bands alternating with creamy fat stripes")
 def _(g):
     def strip(cx, cy, length, amp, ang, ph, n=40):
         """centreline + unit normals of a crinkled strip running along ang"""
@@ -350,4 +330,3 @@ def _(g):
         for i in range(4, len(cl) - 3, 8):
             x, y = cl[i]
             soft(g, ell(x, y, 5, 14), "#5A1030", 0.25, 2.5, clip=body)
-        I(g, catmull([(x - nx * 10, y - ny * 10) for (x, y), (nx, ny) in list(zip(cl, nr))[4:16]]), "#FFFFFF", w=2, op=0.5, clip=body)

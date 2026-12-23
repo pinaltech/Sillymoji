@@ -8,6 +8,7 @@ import math, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as _tok  # noqa: E402
+from shine import matte, shines  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_BASE = os.path.join(ROOT, "src", "regular", "02-people-body")
@@ -68,6 +69,8 @@ for _k, _s in SKIN.items():
 
 # the honey ramp keeps its amber in the last quarter, which the stock 0.92 radius pushes outside a hand
 SKIN[""].update(reach=0.74, bounce_k=0.5)
+# without a lit stroke, the darkest skin needs deeper shade to keep neighbouring fingers apart
+SKIN["fe"]["shade_op"], SKIN["ff"]["shade_op"] = 0.45, 0.6
 
 
 def palette(stops, bounce, shadow, shadow2, seam, lip, crown):
@@ -76,7 +79,7 @@ def palette(stops, bounce, shadow, shadow2, seam, lip, crown):
                 fall=stops[-2][1], shadow=shadow, shadow2=shadow2, seam=seam, lip=lip, crown=crown, palm=seam)
 
 
-METAL = palette([(0, "#FFFFFF"), (30, "#D4DDF2"), (62, "#AEBBDD"), (86, "#92A0C4"), (100, "#5C678F")], "#B8C8F5", "#5C678F", "#2E1E3D", "#6E7AA3", "#FFFFFF", "#FFFFFF")
+METAL = dict(palette([(0, "#FFFFFF"), (30, "#D4DDF2"), (62, "#AEBBDD"), (86, "#92A0C4"), (100, "#5C678F")], "#B8C8F5", "#5C678F", "#2E1E3D", "#6E7AA3", "#FFFFFF", "#FFFFFF"), metal=True)
 
 INK = "#3B1A2E"
 RIDGE = "#8C5978"
@@ -391,24 +394,23 @@ def as_body(part):
 
 def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), shadow_k=1.0, seams_on=True,
                 bounce_k=1.0, extra_over="", rim=False, shadow_mask=None, bbox=None, shadow_shape=None, seam_op=0.44, seam_lip=True):
-    """Shader 1: base volume + warm contact shadow + bottom bounce + crown bloom + tubular sheen + seam grooves.
+    """Shader 1: base volume + warm contact shadow + bottom bounce + tubular shade + seam grooves.
+    Metal palettes also get the crown bloom and the lit tubular stroke (scripts/lib/shine.py).
     bbox: optional gradient box shared by several groups that form one continuous body (palm + thumb pad), so their
     gradients line up and the join between them shows no colour seam.
     shadow_shape: optional SkinShape that casts the run's contact shadow instead of the whole shape (a limb whose melted
     root dissolves into the torso must not cast a shadow arc from that root)."""
     S = tone if isinstance(tone, dict) else SKIN[tone]
+    metal = S.get("metal", False)
     x0, y0, x1, y1 = bbox or shape.bbox
     w, h = x1 - x0, y1 - y0
     m = max(w, h)
     bounce_k *= S.get("bounce_k", 1.0)
     base = doc.rad(f"skin-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.52)}" cy="{f(y0 + h * 0.46)}" r="{f(m * S.get("reach", 0.92))}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.08)}"',
-                   skin_stops(tone))
+                   skin_stops(tone) if metal else matte(skin_stops(tone)))
     bcx, bcy, brx, bry = x0 + w * 0.5, y1 + h * 0.02, w * 0.66, h * 0.3
     bnc = doc.rad(f"bounce-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(bcx)} {f(bcy)}) scale({f(brx)} {f(bry)})"',
                   [(0, S["bounce"], 0.72 * bounce_k), (46, mix(S["bounce"], S["edge"], 0.4), 0.34 * bounce_k), (100, S["rim"], 0)])
-    ccx, ccy, crx, cry = x0 + w * 0.36, y0 + h * 0.16, w * 0.42, h * 0.22
-    crown = doc.rad(f"crown-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(ccx)} {f(ccy)}) rotate(-10) scale({f(crx)} {f(cry)})"',
-                    [(0, S["crown"], 0.55), (55, S["crown"], 0.2), (100, S["core"], 0)])
     sh1 = doc.filt(1.6)
     sh2 = doc.filt(0.9)
     fine = doc.filt(0.5)
@@ -428,7 +430,11 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     # overlays confined to the union silhouette
     ov = []
     ov.append(f'<rect x="{f(bcx - brx)}" y="{f(bcy - bry)}" width="{f(2 * brx)}" height="{f(2 * bry)}" fill="{bnc}" />')
-    ov.append(f'<rect x="{f(ccx - crx * 1.3)}" y="{f(ccy - crx * 1.3)}" width="{f(crx * 2.6)}" height="{f(crx * 2.6)}" fill="{crown}" />')
+    if metal:
+        ccx, ccy, crx, cry = x0 + w * 0.36, y0 + h * 0.16, w * 0.42, h * 0.22
+        crown = doc.rad(f"crown-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(ccx)} {f(ccy)}) rotate(-10) scale({f(crx)} {f(cry)})"',
+                        [(0, S["crown"], 0.55), (55, S["crown"], 0.2), (100, S["core"], 0)])
+        ov.append(f'<rect x="{f(ccx - crx * 1.3)}" y="{f(ccy - crx * 1.3)}" width="{f(crx * 2.6)}" height="{f(crx * 2.6)}" fill="{crown}" />')
     # Tubular sheen/shade strokes belong to ONE digit and may only show where that digit is visible.  A digit drawn
     # before the palm (ext) or under a later digit is covered by them; without this clip its highlight would paint
     # straight through the palm and the digit would read as lying on top of the hand.
@@ -489,13 +495,14 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         rm = sum(rs) / n
         dl = poly_d(lp) if len(lp) == 2 else cr_d(lp, closed=False)
         dsh = poly_d(sp) if len(sp) == 2 else cr_d(sp, closed=False)
-        lights.append(f'<path d="{dl}" stroke-width="{f(rm * 0.42)}" stroke-linejoin="round" />')
+        if metal:
+            lights.append(f'<path d="{dl}" stroke-width="{f(rm * 0.42)}" stroke-linejoin="round" />')
         shades.append(f'<path d="{dsh}" stroke-width="{f(rm * 0.7)}" stroke-linejoin="round" />')
     for vis, lights, shades in groups_ls:
         g = []
         # Use group opacity (not per-path stroke-opacity) so multi-segment curved chains never stack blotches at joints
         if shades:
-            g.append(f'<g filter="{soft}" fill="none" stroke="{S["rim"]}" opacity="0.3" stroke-linecap="round">{"".join(shades)}</g>')
+            g.append(f'<g filter="{soft}" fill="none" stroke="{S["rim"]}" opacity="{S.get("shade_op", 0.3)}" stroke-linecap="round">{"".join(shades)}</g>')
         if lights:
             g.append(f'<g filter="{sheenf}" fill="none" stroke="{S["crown"]}" opacity="0.34" stroke-linecap="round">{"".join(lights)}</g>')
         if g:
@@ -557,12 +564,14 @@ def rrect_pts(pl, x0, y0, x1, y1, r, n=6):
     return pts
 
 
-def solid(doc, tag, d, bbox, ramp, shadow=True, bounce=True, crown=True, opacity=1.0, shadow_k=1.0, stops=None, bounce_c=None, shadow_c=None, rk=0.85):
-    """Lit solid fill for any closed path d (world coords) using one of RAMPS."""
+def solid(doc, tag, d, bbox, ramp, shadow=True, bounce=True, crown=True, opacity=1.0, shadow_k=1.0, stops=None, bounce_c=None, shadow_c=None, rk=0.85, shine=None):
+    """Lit solid fill for any closed path d (world coords) using one of RAMPS. Only glass and metal show the hotspot and crown."""
+    shine = shines(ramp) if shine is None else shine
     x0, y0, x1, y1 = bbox
     w, h = x1 - x0, y1 - y0
     m = max(w, h)
     st = stops or RAMPS[ramp]
+    st = st if shine else matte(st)
     base = doc.rad(f"fill-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.55)}" cy="{f(y0 + h * 0.5)}" r="{f(m * rk)}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.1)}"', st)
     bc = bounce_c or RAMP_BOUNCE.get(ramp, "#FF6BA6")
     sc = shadow_c or RAMP_SHADOW.get(ramp, "#9C1143")
@@ -576,7 +585,7 @@ def solid(doc, tag, d, bbox, ramp, shadow=True, bounce=True, crown=True, opacity
         bnc = doc.rad(f"bnc-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(x0 + w * 0.5)} {f(y1 + h * 0.02)}) scale({f(w * 0.66)} {f(h * 0.3)})"',
                       [(0, bc, 0.6), (50, bc, 0.26), (100, bc, 0)])
         inner.append(f'<rect x="{f(x0 - 2)}" y="{f(y1 - h * 0.3)}" width="{f(w + 4)}" height="{f(h * 0.34 + 2)}" fill="{bnc}" />')
-    if crown:
+    if crown and shine:
         cr = doc.rad(f"crn-{tag}", f'gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({f(x0 + w * 0.34)} {f(y0 + h * 0.18)}) scale({f(w * 0.42)} {f(h * 0.22)})"',
                      [(0, "#FFFCE0", 0.5), (55, "#FFF49E", 0.16), (100, "#FFE03D", 0)])
         inner.append(f'<rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h * 0.6)}" fill="{cr}" />')

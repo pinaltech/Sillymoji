@@ -1,9 +1,8 @@
 {
   "_doc": "Locked Sillymoji swatches. Source: SILLYMOJI_DESIGN_SPEC_V1 sections 4.1-4.5. Skin ramps: highlight 0%, core 35%, falloff 80%, edge 100%, rimBounce. face/eye/mouth: [offset, hex, opacity?] stops, read through scripts/lib/tokens.py.",
   "face": {
-    "base": [[0, "#FFF29A"], [26, "#FFE75E"], [54, "#FFD53A"], [76, "#FFBC30"], [91, "#FF9F2E"], [100, "#FA8536"]],
+    "base": [[0, "#FFE75E"], [26, "#FFE75E"], [54, "#FFD53A"], [76, "#FFBC30"], [91, "#FF9F2E"], [100, "#FA8536"]],
     "bounce": [[0, "#FFD04A", 0.55], [50, "#FFC440", 0.26], [100, "#FFB733", 0]],
-    "crown": [[0, "#FFFEF0", 0.7], [45, "#FFFBD0", 0.34], [100, "#FFF3A0", 0]],
     "blush": "#FF5E8A",
     "blushMid": "#FF6B8A",
     "blushEnd": "#FF9F2E"

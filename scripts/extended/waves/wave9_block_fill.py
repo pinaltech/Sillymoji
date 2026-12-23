@@ -521,12 +521,12 @@ def mood_bolt_d(s=1.0, cx=64, cy=64):
     return rpoly([(cx + x * s, cy + y * s) for x, y in ((38, -54), (-48, 4), (-10, 14), (-38, 54), (48, -4), (10, -14))], 4 * s)
 
 
-@sym("1f5f0", "mood bubble: a glossy blue burst with uneven rounded spikes")
+@sym("1f5f0", "mood bubble: a blue burst with uneven rounded spikes")
 def _(g):
     P(g, mood_d(), "blue", gloss=True, crown=0.6)
 
 
-@sym("1f5f1", "lightning mood bubble: a glossy orange burst with uneven rounded spikes and a pearl lightning bolt inside")
+@sym("1f5f1", "lightning mood bubble: an orange burst with uneven rounded spikes and a pearl lightning bolt inside")
 def _(g):
     P(g, mood_d(), "orange", gloss=True, crown=0.6)
     P(g, mood_bolt_d(0.58), "pearl")

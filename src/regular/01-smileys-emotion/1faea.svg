@@ -9,7 +9,7 @@
       <stop offset="100%" stop-color="#F0761E" stop-opacity="0.5" />
     </radialGradient>
     <radialGradient id="s1faea-face-base" gradientUnits="userSpaceOnUse" cx="57.79" cy="46.66" r="77.02" fx="45.36" fy="24.86">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -21,18 +21,13 @@
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1faea-face-crown" gradientUnits="userSpaceOnUse" cx="55.71" cy="24.86" r="34.46">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1faea-clip-face"><path d="M 62 8.4 C 69.33 8.3 77.25 9.22 84 11.4 C 90.75 13.58 97.57 17.4 102.5 21.5 C 107.43 25.6 111.08 30.92 113.6 36 C 116.12 41.08 116.7 46.83 117.6 52 C 118.5 57.17 118.3 62.17 119 67 C 119.7 71.83 121.8 76.17 121.8 81 C 121.8 85.83 121.3 91.27 119 96 C 116.7 100.73 113.17 105.77 108 109.4 C 102.83 113.03 95.17 116.03 88 117.8 C 80.83 119.57 72.67 119.97 65 120 C 57.33 120.03 49.17 119.6 42 118 C 34.83 116.4 27.4 113.63 22 110.4 C 16.6 107.17 12.23 102.83 9.6 98.6 C 6.97 94.37 6.4 89.43 6.2 85 C 6 80.57 7.83 76.5 8.4 72 C 8.97 67.5 9 63.17 9.6 58 C 10.2 52.83 9.93 46.67 12 41 C 14.07 35.33 17.33 28.83 22 24 C 26.67 19.17 33.33 14.6 40 12 C 46.67 9.4 54.67 8.5 62 8.4 Z" /></clipPath>
     <filter id="s1faea-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s1faea-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
     <filter id="s1faea-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1faea-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1faea-puff-l" gradientUnits="userSpaceOnUse" cx="28" cy="89" r="22.5" fx="20.8" fy="81.12">
-      <stop offset="0%" stop-color="#FFF29A" stop-opacity="0.95" />
+      <stop offset="0%" stop-color="#FFDB48" stop-opacity="0.8" />
       <stop offset="38%" stop-color="#FFDB48" stop-opacity="0.8" />
       <stop offset="72%" stop-color="#FFA83C" stop-opacity="0.56" />
       <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0.04" />
@@ -43,7 +38,7 @@
       <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="s1faea-puff-r" gradientUnits="userSpaceOnUse" cx="99" cy="87" r="27" fx="90.36" fy="78">
-      <stop offset="0%" stop-color="#FFF29A" stop-opacity="0.76" />
+      <stop offset="0%" stop-color="#FFDB48" stop-opacity="0.64" />
       <stop offset="38%" stop-color="#FFDB48" stop-opacity="0.64" />
       <stop offset="72%" stop-color="#FFA83C" stop-opacity="0.56" />
       <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0.04" />
@@ -107,7 +102,6 @@
     <g fill="url(#s1faea-face-base)"><path d="M 62 8.4 C 69.33 8.3 77.25 9.22 84 11.4 C 90.75 13.58 97.57 17.4 102.5 21.5 C 107.43 25.6 111.08 30.92 113.6 36 C 116.12 41.08 116.7 46.83 117.6 52 C 118.5 57.17 118.3 62.17 119 67 C 119.7 71.83 121.8 76.17 121.8 81 C 121.8 85.83 121.3 91.27 119 96 C 116.7 100.73 113.17 105.77 108 109.4 C 102.83 113.03 95.17 116.03 88 117.8 C 80.83 119.57 72.67 119.97 65 120 C 57.33 120.03 49.17 119.6 42 118 C 34.83 116.4 27.4 113.63 22 110.4 C 16.6 107.17 12.23 102.83 9.6 98.6 C 6.97 94.37 6.4 89.43 6.2 85 C 6 80.57 7.83 76.5 8.4 72 C 8.97 67.5 9 63.17 9.6 58 C 10.2 52.83 9.93 46.67 12 41 C 14.07 35.33 17.33 28.83 22 24 C 26.67 19.17 33.33 14.6 40 12 C 46.67 9.4 54.67 8.5 62 8.4 Z" /></g>
     <g clip-path="url(#s1faea-clip-face)">
       <ellipse cx="64" cy="120.99" rx="51.79" ry="45.59" fill="url(#s1faea-face-bounce)" />
-      <ellipse cx="55.71" cy="24.86" rx="35.21" ry="17.84" transform="rotate(-10 55.71 24.86)" fill="url(#s1faea-face-crown)" />
     </g>
     <path d="M 62 8.4 C 69.33 8.3 77.25 9.22 84 11.4 C 90.75 13.58 97.57 17.4 102.5 21.5 C 107.43 25.6 111.08 30.92 113.6 36 C 116.12 41.08 116.7 46.83 117.6 52 C 118.5 57.17 118.3 62.17 119 67 C 119.7 71.83 121.8 76.17 121.8 81 C 121.8 85.83 121.3 91.27 119 96 C 116.7 100.73 113.17 105.77 108 109.4 C 102.83 113.03 95.17 116.03 88 117.8 C 80.83 119.57 72.67 119.97 65 120 C 57.33 120.03 49.17 119.6 42 118 C 34.83 116.4 27.4 113.63 22 110.4 C 16.6 107.17 12.23 102.83 9.6 98.6 C 6.97 94.37 6.4 89.43 6.2 85 C 6 80.57 7.83 76.5 8.4 72 C 8.97 67.5 9 63.17 9.6 58 C 10.2 52.83 9.93 46.67 12 41 C 14.07 35.33 17.33 28.83 22 24 C 26.67 19.17 33.33 14.6 40 12 C 46.67 9.4 54.67 8.5 62 8.4 Z" fill="url(#s1faea-rim)" />
   </g>

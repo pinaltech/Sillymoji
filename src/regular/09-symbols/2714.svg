@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2714 desc-2714">
   <title id="title-2714">Check mark (U+2714)</title>
-  <desc id="desc-2714">Sillymoji check mark: heavy glossy plum check mark</desc>
+  <desc id="desc-2714">Sillymoji check mark: heavy plum check mark</desc>
 
   <defs>
     <mask id="s2714-check-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 34 68 L 54 90 L 96 40" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s2714-check-base" gradientUnits="userSpaceOnUse" cx="61.05" cy="54.28" r="58.46" fx="49.2" fy="39.54"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
+    <radialGradient id="s2714-check-base" gradientUnits="userSpaceOnUse" cx="61.05" cy="54.28" r="58.46" fx="49.2" fy="39.54"><stop offset="0%" stop-color="#43283D" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
     <radialGradient id="s2714-check-bounce" gradientUnits="userSpaceOnUse" cx="65" cy="100.51" r="36.34"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2714-check-crown" gradientUnits="userSpaceOnUse" cx="52.36" cy="42.89" r="25.28"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
-    <filter id="s2714-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s2714-check-hem0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect x="0" y="0" width="128" height="128" fill="#FFFFFF" /><path d="M 34 68 L 54 90 L 96 40" fill="none" stroke="#020005" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <filter id="s2714-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s2714-drim-m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 34 68 L 54 90 L 96 40" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(-3 -3.4)" filter="url(#s2714-blur-11)"><path d="M 34 68 L 54 90 L 96 40" fill="none" stroke="#0A0006" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></g></mask>
   </defs>
 
   <g id="layer-check">
-    <g mask="url(#s2714-check-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2714-check-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2714-check-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2714-check-crown)" /><ellipse cx="49.2" cy="44.9" rx="13.43" ry="4.88" transform="rotate(-24 49.2 44.9)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2714-blur-11)" /><g mask="url(#s2714-check-hem0)"><rect x="0" y="0" width="128" height="128" fill="#B7A9D9" fill-opacity="0.38" /></g></g>
+    <g mask="url(#s2714-check-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2714-check-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2714-check-bounce)" /><g mask="url(#s2714-check-hem0)"><rect x="0" y="0" width="128" height="128" fill="#B7A9D9" fill-opacity="0.38" /></g></g>
   </g>
   <g id="layer-drim">
     <g mask="url(#s2714-drim-m)" opacity="0.55"><path d="M 34 68 L 54 90 L 96 40" fill="none" stroke="#B3BCFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></g>

@@ -55,7 +55,7 @@ def sedan(g, body, roof_sign=None, stripe=None, tall=0, bar=None):
         P(g, rr(64, 26, 12, 8, 3), "blue", sh=False, flat=True)
 
 
-@sym("1f697", "automobile: a glossy red sedan in left-facing side view with sky-glass windows, yellow headlight, red tail light and two dark wheels")
+@sym("1f697", "automobile: a red sedan in left-facing side view with sky-glass windows, yellow headlight, red tail light and two dark wheels")
 def _(g):
     sedan(g, "red")
 
@@ -577,14 +577,14 @@ def _(g):
         x1, y1 = arc_pt(64, 76, 48, a)
         I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", "#FF832B", w=5)
     P(g, rr(26, 88, 76, 18, 5), "slate")
-    P(g, "M 32 90 V 66 C 32 36 96 36 96 66 V 90 Z", "red", bbox=(32, 40, 96, 90), gloss=True, crown=0.7)
+    P(g, "M 32 90 V 66 C 32 36 96 36 96 66 V 90 Z", "red", bbox=(32, 40, 96, 90), gloss=True, crown=0.7, shine=True)
     HL(g, "M 42 78 V 62 Q 44 52 54 48", 4, 0.6)
 
 
 def lamp(g, cx, cy, ramp, on, r=11):
     if on:
         glow(g, cx, cy, r * 2.6, {"red": "#FF4545", "green": "#3BD466", "yellow": "#FFE03D"}[ramp], 0.5)
-        P(g, circ(cx, cy, r), ramp, sh=False, bbox=(cx - r, cy - r, cx + r, cy + r), gloss=True)
+        P(g, circ(cx, cy, r), ramp, sh=False, bbox=(cx - r, cy - r, cx + r, cy + r), gloss=True, shine=True)
     else:
         P(g, circ(cx, cy, r), {"red": "plum", "green": "plum", "yellow": "plum"}[ramp], sh=False, flat=True)
         I(g, circ(cx, cy, r), {"red": "#C9164B", "green": "#12A67C", "yellow": "#E38D1E"}[ramp], op=0.3)

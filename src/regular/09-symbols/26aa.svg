@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26aa desc-26aa">
   <title id="title-26aa">White circle (U+26AA)</title>
-  <desc id="desc-26aa">Sillymoji white circle: glossy satin white sphere filling the full circle keyline with a soft bottom bounce and upper-left bloom</desc>
+  <desc id="desc-26aa">Sillymoji white circle: satin white sphere filling the full circle keyline with a soft bottom bounce</desc>
 
   <defs>
     <clipPath id="s26aa-orb-mask"><circle cx="64" cy="64" r="55" /></clipPath>
-    <radialGradient id="s26aa-orb-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s26aa-orb-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s26aa-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s26aa-orb-crown" gradientUnits="userSpaceOnUse" cx="46.4" cy="27.7" r="35.2"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
     <clipPath id="s26aa-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s26aa-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s26aa-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
@@ -15,7 +14,7 @@
 
   <g id="layer-orb">
     <g clip-path="url(#s26aa-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s26aa-blur-16)" opacity="0.24"><circle cx="64" cy="64" r="55" fill="#CDD4EE" stroke="#CDD4EE" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s26aa-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26aa-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26aa-orb-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26aa-orb-crown)" /><ellipse cx="42" cy="31" rx="18.7" ry="7.25" transform="rotate(-24 42 31)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s26aa-blur-11)" /><circle cx="64" cy="64" r="55" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s26aa-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26aa-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26aa-orb-bounce)" /><circle cx="64" cy="64" r="55" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
   </g>
   <g id="layer-drim">
     <g mask="url(#s26aa-drim-m)" opacity="0.5"><circle cx="64" cy="64" r="55" fill="#7E8BC4" /></g>

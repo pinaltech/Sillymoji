@@ -86,7 +86,7 @@ def scaled(sh, sc, cx, cy, ox=0, oy=0):
     return sh.tf(mm(T(ox, oy), S(sc, sc, cx, cy)))
 
 
-@sym("2757", "free-standing glossy red exclamation mark with a tapered stem and a round dot")
+@sym("2757", "free-standing red exclamation mark with a tapered stem and a round dot")
 def _(g):
     lit(g, "mark", bang(), "red", shadow_op=0.28)
 
@@ -96,7 +96,7 @@ def _(g):
     lit(g, "mark", bang(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
 
 
-@sym("2753", "free-standing glossy red question mark with a round hook and dot")
+@sym("2753", "free-standing red question mark with a round hook and dot")
 def _(g):
     lit(g, "mark", quest(), "red", shadow_op=0.28)
 
@@ -106,13 +106,13 @@ def _(g):
     lit(g, "mark", quest(), "pearl", hem="#7E8BC4", shadow="#7E8BC4", shadow_op=0.5)   # deeper hem, held on #FFFFFF at 16px
 
 
-@sym("203c", "two free-standing glossy red exclamation marks side by side")
+@sym("203c", "two free-standing red exclamation marks side by side")
 def _(g):
     lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -23, 0), "red", shadow_op=0.28)
     lit(g, "mark-r", scaled(bang(), 0.8, 64, 64, 23, 0), "red", shadow_op=0.28)
 
 
-@sym("2049", "a glossy red exclamation mark beside a glossy red question mark")
+@sym("2049", "a red exclamation mark beside a red question mark")
 def _(g):
     lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -26, 0), "red", shadow_op=0.28)
     lit(g, "mark-r", scaled(quest(), 0.8, 64, 64, 22, 1.2), "red", shadow_op=0.28)
@@ -182,7 +182,7 @@ def _(g):
     lit(g, "fork", sh, "gold", shadow_op=0.3)
 
 
-@sym("1f4db", "glossy red tulip-shaped Japanese name badge with three rounded petals and a clean pearl-white label window inside")
+@sym("1f4db", "red tulip-shaped Japanese name badge with three rounded petals and a clean pearl-white label window inside")
 def _(g):
     # Iconic Japanese kindergarten tulip-shaped name badge (nafuda)
     tulip = (
@@ -213,7 +213,7 @@ def _(g):
         g.layers[i] = f'  <g clip-path="url(#{half})">\n{g.layers[i]}\n  </g>'
 
 
-@sym("2b55", "glossy hollow red ring")
+@sym("2b55", "hollow red ring")
 def _(g):
     lit(g, "ring", Shape().ring(64, 64, 47, 17), "red", bbox=(8, 8, 120, 120), shadow_op=0.28)
 
@@ -229,14 +229,14 @@ def _(g):
     lit(g, "check", Shape().stroke(check_d(64, 62, 1.55), 14), "blue", shadow_op=0.3)
 
 
-@sym("2714", "heavy glossy plum check mark")
+@sym("2714", "heavy plum check mark")
 def _(g):
     ck = Shape().stroke(check_d(64, 66, 2.0), 17)
     lit(g, "check", ck, "plum", shadow=None, hem="#B7A9D9")
     dark_rim(g, ck)   # the plum check vanished on #1E1F22 at 24/16px
 
 
-@sym("274c", "free-standing glossy red cross mark")
+@sym("274c", "free-standing red cross mark")
 def _(g):
     sh = Shape().line(30, 30, 98, 98, 19).line(98, 30, 30, 98, 19)
     lit(g, "cross", sh, "red", shadow_op=0.28)
@@ -255,7 +255,7 @@ def loop_pts(a, b, c, lo, hi, cx=64, cy=64, k=0.0, n=70, ky=1.0):
     return pts
 
 
-@sym("27b0", "free-standing glossy orange curly loop: a ribbon that rises, loops once and falls away")
+@sym("27b0", "free-standing orange curly loop: a ribbon that rises, loops once and falls away")
 def _(g):
     pts = loop_pts(15, 30, 26, -3.0, 3.0, cy=62)
     lit(g, "loop", Shape().stroke(catmull(pts), 11), "orange", shadow_op=0.28)
@@ -300,7 +300,7 @@ def _(g):
     badge(g, word("TM", 64, 64, 36, maxw=74, gap=4.0, grow=2.0), "slate")
 
 
-@sym("1fadf", "glossy purple paint splatter: a round blob throwing out uneven drips with bulbous ends, and flying droplets")
+@sym("1fadf", "purple paint splatter: a round blob throwing out uneven drips with bulbous ends, and flying droplets")
 def _(g):
     cx, cy = 62, 65
     sh = Shape().disc(cx, cy, 27)

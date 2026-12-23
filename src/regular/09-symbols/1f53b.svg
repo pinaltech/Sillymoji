@@ -1,19 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f53b desc-1f53b">
   <title id="title-1f53b">Red triangle pointed down (U+1F53B)</title>
-  <desc id="desc-1f53b">Sillymoji red triangle pointed down: glossy red downward triangle with rounded corners</desc>
+  <desc id="desc-1f53b">Sillymoji red triangle pointed down: red downward triangle with rounded corners</desc>
 
   <defs>
     <clipPath id="s1f53b-tri-mask"><path d="M 74.42 97.77 C 68.58 107.98 59.42 107.98 53.58 97.77 L 18.26 35.95 C 12.51 25.9 17.1 18 28.68 18 L 99.32 18 C 110.9 18 115.49 25.9 109.74 35.95 Z" /></clipPath>
-    <radialGradient id="s1f53b-tri-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="51.32" r="82.88" fx="41.6" fy="29.76"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f53b-tri-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="51.32" r="82.88" fx="41.6" fy="29.76"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s1f53b-tri-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="118.94" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f53b-tri-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="34.66" r="35.84"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f53b-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s1f53b-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s1f53b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-tri">
     <g clip-path="url(#s1f53b-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f53b-blur-16)" opacity="0.28"><path d="M 74.42 97.77 C 68.58 107.98 59.42 107.98 53.58 97.77 L 18.26 35.95 C 12.51 25.9 17.1 18 28.68 18 L 99.32 18 C 110.9 18 115.49 25.9 109.74 35.95 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s1f53b-tri-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f53b-tri-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f53b-tri-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f53b-tri-crown)" /><ellipse cx="41.6" cy="37.6" rx="19.04" ry="6.59" transform="rotate(-24 41.6 37.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f53b-blur-11)" /></g>
+    <g clip-path="url(#s1f53b-tri-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f53b-tri-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f53b-tri-bounce)" /></g>
   </g>
 </svg>

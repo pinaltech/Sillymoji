@@ -17,7 +17,7 @@ def house(g, wall="cream", roof="red", chim=True, door="wood"):
     P(g, circ(64, 44, 7), "glass", sh=False)
 
 
-@sym("1f3e0", "cozy house: cream walls, a glossy red gable roof, brick chimney, wooden arched door and two glass windows")
+@sym("1f3e0", "cozy house: cream walls, a red gable roof, brick chimney, wooden arched door and two glass windows")
 def _(g):
     house(g)
 
@@ -123,7 +123,7 @@ def _(g):
     P(g, rr(54, 100, 20, 16, 2), "glass", sh=False)
 
 
-@sym("1f3e9", "love hotel: a pink building with a big glossy red heart sign on top, lit windows and a door")
+@sym("1f3e9", "love hotel: a pink building with a big red heart sign on top, lit windows and a door")
 def _(g):
     P(g, rr(14, 40, 100, 76, 6), "pink", gloss=True)
     P(g, heart_d(64, 26, 22), "red", bbox=(40, 4, 88, 46), gloss=True)
@@ -328,7 +328,7 @@ def _(g):
         mast(x, 32, 66)
 
 
-@sym("1f9f1", "brick: a tall wall of glossy orange-red bricks in five offset rows set in pale mortar")
+@sym("1f9f1", "brick: a tall wall of orange-red bricks in five offset rows set in pale mortar")
 def _(g):
     P(g, rr(14, 8, 100, 112, 4), "pearl", hem=True)
     for ri in range(5):

@@ -53,7 +53,7 @@ def crescent_d(x0, y0, r0, x1, y1, r1):
     return arc(x0, y0, r0, base + a, base + 360 - a) + " " + arc(x1, y1, r1, base + 180 + b, base + 180 - b, move=False) + " Z"
 
 
-@sym("1f319", "crescent moon in glossy cream-gold")
+@sym("1f319", "crescent moon in cream-gold")
 def _(g):
     P(g, Shape().fill(crescent_d(62, 64, 50, 86, 53, 41), 5), "cream", bbox=(8, 10, 108, 118), crown=0.6)
     for cx, cy, r in ((26, 70, 6), (38, 95, 4.5), (31, 45, 4)):
@@ -142,7 +142,6 @@ def _(g):
     g.xf = R(-22, 64, 64)
     L(g, arc(64, 64, 58, 0, 180, ry=17), 9, "gold")
     g.xf = None
-    HL(g, arc(64, 64, 29, 200, 250), 3.2, 0.6)
 
 
 @sym("2b50", "glowing yellow five-pointed star with softly rounded tips")
@@ -184,7 +183,6 @@ def _(g):
                (56, 75, 40, 7, -39, "#FFFCE0", 0.6)))
     for x, y, r_ in ((26, 32, 2.6), (50, 24, 2), (84, 28, 2.4), (100, 56, 2), (34, 62, 1.8), (70, 100, 2.2), (96, 98, 2.8), (18, 84, 1.8), (60, 50, 1.6), (108, 36, 1.8)):
         I(g, Shape().disc(x, y, r_), "#FFFCE0")
-    HL(g, "M 22 20 Q 40 16 60 18", 3, 0.3)
 
 
 # ----------------------------------------------------------------- weather
@@ -274,7 +272,7 @@ def _(g):
         P(g, rr(x0, y - 5, w, 10, 5), "storm", hem=True, bbox=(x0, y - 5, x0 + w, y + 5), sh=False)
 
 
-@sym("1f300", "cyclone: a thick glossy blue spiral winding inward to a small centre")
+@sym("1f300", "cyclone: a thick blue spiral winding inward to a small centre")
 def _(g):
     pts = []
     for i in range(0, 100):
@@ -282,7 +280,6 @@ def _(g):
         r_ = 4 + 3.2 * t
         pts.append((64 + r_ * math.cos(t + 2.2), 64 + r_ * math.sin(t + 2.2)))
     L(g, catmull(pts), 11, "blue", bbox=(14, 14, 114, 114))
-    HL(g, catmull(pts[40:80]), 3, 0.45)
 
 
 @sym("1f308", "rainbow: six concentric bands red, orange, yellow, green, blue and purple rising from two small pearl clouds")

@@ -4,12 +4,11 @@
 
   <defs>
     <clipPath id="s1f5c6-p0-mask"><path d="M 16 20 C 16 17.76 17.76 16 20 16 L 108 16 C 110.24 16 112 17.76 112 20 L 112 108 C 112 110.24 110.24 112 108 112 L 20 112 C 17.76 112 16 110.24 16 108 Z" /></clipPath>
-    <radialGradient id="s1f5c6-p0-base" gradientUnits="userSpaceOnUse" cx="59.2" cy="48.64" r="71.04" fx="44.8" fy="27.52"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f5c6-p0-base" gradientUnits="userSpaceOnUse" cx="59.2" cy="48.64" r="71.04" fx="44.8" fy="27.52"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s1f5c6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.88" r="44.16"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f5c6-p0-crown" gradientUnits="userSpaceOnUse" cx="48.64" cy="32.32" r="30.72"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f5c6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5c6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5c6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5c6-p0-crown)" /><path d="M 16 20 C 16 17.76 17.76 16 20 16 L 108 16 C 110.24 16 112 17.76 112 20 L 112 108 C 112 110.24 110.24 112 108 112 L 20 112 C 17.76 112 16 110.24 16 108 Z" fill="none" stroke="#C9641E" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s1f5c6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5c6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5c6-p0-bounce)" /><path d="M 16 20 C 16 17.76 17.76 16 20 16 L 108 16 C 110.24 16 112 17.76 112 20 L 112 108 C 112 110.24 110.24 112 108 112 L 20 112 C 17.76 112 16 110.24 16 108 Z" fill="none" stroke="#C9641E" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
   </g>
 </svg>

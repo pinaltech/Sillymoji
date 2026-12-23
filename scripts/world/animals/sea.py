@@ -272,7 +272,6 @@ def _(g):
     P(g, Shape().fill(ell(62, 84, 15, 7)).tf(R(-20, 62, 84)), "navy", sh=True, bbox=(46, 74, 78, 94), gloss=True)
     eye_s(g, 29, 70, 3.4)
     I(g, "M 14 82 Q 22 90 34 88", INKC, w=2.4)
-    HL(g, "M 28 56 C 42 48 58 48 72 52", 3.6, 0.48)
 
 
 @sym("1f40b", "whale: a big blue whale in left-facing side view with a tapered tailstock, balanced flukes and an ice-blue grooved throat clipped cleanly inside the body")
@@ -293,7 +292,6 @@ def _(g):
     P(g, Shape().fill(ell(58, 85, 16, 7)).tf(R(-24, 58, 85)), "navy", sh=True, bbox=(42, 74, 74, 96), gloss=True)
     eye_s(g, 24, 68, 3.4)
     I(g, "M 10 82 Q 20 86 34 82", INKC, w=2.4)
-    HL(g, "M 26 54 C 42 46 60 46 76 52", 3.6, 0.48)
 
 
 @sym("1f42c", "dolphin: an arching leaping bottlenose dolphin in left-facing view with a rounded forehead melon, protruding beak, swept crescent dorsal fin, tapered tailstock and sky-blue belly")
@@ -319,7 +317,7 @@ def _(g):
     I(g, "M 13 48 Q 22 50 30 46", INKC, w=2.0)
 
 
-@sym("1facd", "orca: a sleek glossy charcoal-black and white orca in left-facing side view with a unified swept dorsal fin, tapered tailstock, downward paddle flipper, crisp eye patch and flank saddle")
+@sym("1facd", "orca: a sleek charcoal-black and white orca in left-facing side view with a unified swept dorsal fin, tapered tailstock, downward paddle flipper, crisp eye patch and flank saddle")
 def _(g):
     # Single CRISP unified orca silhouette: sleek torso + backward-swept dorsal fin (ZERO seam!) + tapered tailstock + gracefully swept flukes!
     orca_d = (
@@ -331,8 +329,6 @@ def _(g):
         "C 90 92 72 102 48 104 C 28 104 14 96 10 88 C 8 84 8 80 8 76 Z"
     )
     P(g, orca_d, RAMP_ORCA, sh=True, bbox=(8, 14, 120, 104), gloss=False, crown=0.58)
-    # Soft low-opacity 315-degree forehead sheen (NOT an opaque white dot!)
-    soft(g, Shape().stroke("M 22 54 C 32 47 46 46 56 48", 3.4), "#C6D4FF", 0.34, 1.2, clip=orca_d)
     # Iconic white lower belly sweeping smoothly up into classic rear flank saddle patch (ice-blue shaded bottom so crisp on #FFFFFF!)
     belly_flank = (
         "M 10 80 C 26 90 48 92 62 84 C 72 74 84 70 92 75 "
@@ -589,7 +585,6 @@ def _(g):
     P(g, ell(29, 45, 21, 20), "orange", sh=False, bbox=(16, 26, 50, 62), gloss=True, clip=body)
     I(g, "M 41 24 Q 54 42 45 60", "#C93B2B", w=1.8, op=0.45, clip=body)
     eye_s(g, 28, 40, 3.6)
-    HL(g, "M 34 32 C 52 24 72 28 84 42", 3.6, 0.52)
 
 
 @sym("1f991", "squid: a pink-purple squid with classic triangular arrow side fins, a rounded collar base, big glossy eyes and gracefully S-curved tapered tentacles")

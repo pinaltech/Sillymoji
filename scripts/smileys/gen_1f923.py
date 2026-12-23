@@ -79,9 +79,6 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128
     <radialGradient id="{P}-face-bounce" {T.GLOW_BOX}>
 {rows(T.FACE["bounce"])}
     </radialGradient>
-    <radialGradient id="{P}-face-crown" {T.GLOW_BOX}>
-{rows(T.FACE["crown"])}
-    </radialGradient>
     <radialGradient id="{P}-blush" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0 0) scale(12 8)">
       <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.42" />
       <stop offset="100%" stop-color="#FF5E8A" stop-opacity="0" />
@@ -107,7 +104,6 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128
     <circle cx="64" cy="64" r="56" fill="url(#{P}-face-base)" />
     <g clip-path="url(#{P}-clip-face)">
       <ellipse {T.BOUNCE_ELL} fill="url(#{P}-face-bounce)" />
-      <ellipse {T.CROWN_ELL} fill="url(#{P}-face-crown)" />
     </g>
   </g>
 

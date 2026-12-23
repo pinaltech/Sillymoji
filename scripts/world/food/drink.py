@@ -115,7 +115,6 @@ def _(g):
     I(g, "M 28 106 C 44 112 84 112 100 106", "#4E7A6A", w=2, op=0.4, clip=cup)
     P(g, ell(64, 40, 38, 9), "ceramic", sh=False, bbox=(26, 31, 102, 49), gloss=False, crown=0.9)
     P(g, ell(64, 41, 33, 6.8), "greentea", sh=False, bbox=(31, 34, 97, 48), gloss=False)
-    I(g, "M 34 52 L 38 102", "#FFFFFF", w=3, op=0.6)
 
 
 @sym("2615", "hot beverage: a white ceramic coffee cup with a curved handle on a saucer, filled with dark brown coffee with a lighter crema ring, and three curls of steam rising")
@@ -127,10 +126,9 @@ def _(g):
     P(g, ell(61, 50, 45, 12), "ceramic", sh=False, bbox=(16, 38, 106, 62), gloss=False, crown=0.9)
     P(g, ell(61, 51, 39, 9), "coffee", sh=False, bbox=(22, 42, 100, 60), gloss=False, crown=0.5)
     I(g, Shape().stroke(arc(61, 51, 24, 200, 340, ry=5), 2.4), "#E0A890", op=0.8)
-    I(g, "M 24 62 C 26 80 34 96 46 102", "#FFFFFF", w=3.2, op=0.6)
 
 
-@sym("1fad6", "teapot: a round teal ceramic teapot with a domed lid and ball knob, a curved spout on the left, a looped handle on the right, a cream band of dots and a soft glossy highlight")
+@sym("1fad6", "teapot: a round teal ceramic teapot with a domed lid and ball knob, a curved spout on the left, a looped handle on the right, a cream band of dots")
 def _(g):
     P(g, Shape().stroke("M 100 62 C 128 56 128 100 98 98", 9), "teal", sh=True, bbox=(96, 56, 124, 102), gloss=False, crown=0.5)
     # tapered S-spout rising from the lower left of the body
@@ -151,7 +149,6 @@ def _(g):
     P(g, ell(64, 58, 20, 6), "teal", sh=True, bbox=(44, 52, 84, 64), gloss=False)
     P(g, "M 46 58 C 46 46 54 42 64 42 C 74 42 82 46 82 58 Z", "teal", sh=True, bbox=(46, 42, 82, 58), gloss=True, crown=0.8)
     ball(g, 64, 39, 5.5, "gold", crown=0.6)
-    I(g, "M 32 76 C 34 68 40 62 48 60", "#FFFFFF", w=3.4, op=0.8)
 
 
 @sym("1f376", "sake: a white ceramic tokkuri sake flask with a narrow neck and a blue band standing behind a small white sake cup brimming with clear sake")
@@ -162,14 +159,12 @@ def _(g):
     P(g, rr(34, 4, 30, 8, 4), "ceramic", sh=False, bbox=(34, 4, 64, 12), gloss=False)
     I(g, "M 20 72 Q 34 64 48 72 Q 62 80 76 72", "#E6F0FF", w=3, op=0.85, clip=flask)
     I(g, "M 20 80 Q 34 72 48 80 Q 62 88 76 80", "#E6F0FF", w=2, op=0.6, clip=flask)
-    I(g, "M 28 56 C 30 46 36 40 42 36", "#FFFFFF", w=3, op=0.7)
     # white ochoko cup with a cobalt janome (bullseye) visible through the clear sake
     P(g, "M 66 78 L 118 78 C 118 102 108 116 92 116 C 76 116 66 102 66 78 Z", "ceramic", hem=True, sh=True, bbox=(66, 78, 118, 116), gloss=False, crown=0.8)
     P(g, ell(92, 78, 26, 7), "ceramic", sh=False, bbox=(66, 71, 118, 85), gloss=False, crown=0.9)
     I(g, Shape().stroke(ell(92, 79, 14, 3.6), 2.2), "#3A62C8", op=0.85)
     I(g, Shape().fill(ell(92, 79, 5, 1.4)), "#3A62C8", op=0.85)
     P(g, ell(92, 79, 22, 5), "glassw", sh=False, bbox=(70, 74, 114, 84), gloss=False, crown=0.4, op=0.45)
-    I(g, "M 72 96 C 76 108 84 112 90 113", "#FFFFFF", w=2, op=0.6)
 
 
 @sym("1f37e", "bottle with popping cork: a tilted dark green champagne bottle with a gold foil neck and a cream label, a cork flying off the top right ahead of four arcing jets of golden champagne and flying drops")
@@ -247,7 +242,6 @@ def _(g):
     I(g, "M 62.2 19 L 63.8 12.8", "#FFFFFF", w=4.8, op=0.95)
     I(g, "M 75 26 C 77 19 81 16 86 17", "#2F7A55", w=2.2)
     ball(g, 74, 30, 6.2, "tomato", crown=0.6)
-    spec(g, 72, 27.5, 2.0, 1.1, -30, 0.9)
     P(g, "M 78 14 C 90 4 110 10 116 28 Q 104 20 96 22 Q 86 16 78 14 Z", "pink", sh=True, bbox=(78, 6, 116, 28), gloss=True)
     I(g, "M 101 11 L 96 22 M 101 11 L 87 17 M 101 11 L 108 23", "#B02E6E", w=1.4, op=0.55)
     g.xf = R(-28, 30, 32)
@@ -364,7 +358,7 @@ def _(g):
         I(g, Shape().disc(x - 0.6, y - 0.8, 0.7), "#FFFFFF", op=0.9)
 
 
-@sym("1f9cb", "bubble tea: a clear plastic cup of creamy brown milk tea with a layer of glossy black tapioca pearls at the bottom, a sealed dome lid and a wide pink straw poking out")
+@sym("1f9cb", "bubble tea: a clear plastic cup of creamy brown milk tea with a layer of black tapioca pearls at the bottom, a sealed dome lid and a wide pink straw poking out")
 def _(g):
     P(g, "M 26 42 L 102 42 L 94 112 C 93 118 89 120 84 120 L 44 120 C 39 120 35 118 34 112 Z", "milktea", sh=False, bbox=(26, 42, 102, 120), gloss=False, crown=0.8)
     L(g, "M 72 42 L 64 102", 9.0, "pinkdrink", sh=False, flat=True, op=0.58)
@@ -374,7 +368,6 @@ def _(g):
     for x, y in pearls:
         x, y = x + rnd.uniform(-1.5, 1.5), y + rnd.uniform(-1.5, 1.5)
         ball(g, x, y, 6.2, "boba2", crown=0.6, sh=False)
-        dot_spec(g, x - 2, y - 2.2, 1.2, 0.85)
     P(g, "M 26 42 L 102 42 L 100 56 L 28 56 Z", "foam", sh=False, bbox=(26, 42, 102, 56), gloss=False, op=0.62)
     cbody = "M 22 38 L 106 38 L 96 112 C 95 118 91 122 86 122 L 42 122 C 37 122 33 118 32 112 Z"
     glass(g, cbody, 0.22, bbox=(22, 38, 106, 122))
@@ -404,7 +397,6 @@ def _(g):
     I(g, rpoly([(60, 74), (110, 58), (110, 86), (60, 102)], 2), "#F2DCC8", op=0.95)
     ball(g, 41, 82, 9.5, "orange", crown=0.6, sh=False)
     leaf2(g, 41, 72, 51, 67, 3.6, "leaf", sh=False, vein=False)
-    I(g, "M 28 48 L 28 100", "#FFFFFF", w=2.4, op=0.45)
     I(g, ell(70, 36, 4.6, 2), "#8F1245", op=0.75)
     L(g, "M 70 36 L 77 12 L 104 10", 5.4, "pinkdrink", sh=True, flat=False)
 
@@ -417,7 +409,6 @@ def _(g):
     I(g, "M 22 82 Q 64 96 106 82", "#E8B878", w=3, op=0.7)
     for x in (40, 58, 76, 94):
         I(g, f"M {x} 88 q 4 -6 8 0", "#E8B878", w=1.8, op=0.65)
-    I(g, "M 28 70 C 26 84 32 100 42 110", "#FFFFFF", w=3.2, op=0.55)
     # metal rim band around the mouth, yerba heaped above it
     P(g, ell(64, 44, 26, 7), "tin", sh=False, bbox=(38, 37, 90, 51), gloss=True, crown=0.9)
     P(g, "M 40 44 C 42 30 54 24 64 24 C 76 24 86 32 88 44 C 76 48 52 48 40 44 Z", "yerba", sh=True, bbox=(40, 24, 88, 48), gloss=False, crown=0.6)

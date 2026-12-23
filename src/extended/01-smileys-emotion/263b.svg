@@ -1,41 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263b desc-263b">
   <title id="title-263b">Black smiling face (U+263B)</title>
-  <desc id="desc-263b">Sillymoji black smiling face: black smiling face: a glossy plum-black ball with two yellow oval eyes and a wide yellow smile</desc>
+  <desc id="desc-263b">Sillymoji black smiling face: black smiling face: a plum-black ball with two yellow oval eyes and a wide yellow smile</desc>
 
   <defs>
     <clipPath id="s263b-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
-    <radialGradient id="s263b-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#6B5066" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
+    <radialGradient id="s263b-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#43283D" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
     <radialGradient id="s263b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s263b-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#BCB0BA" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B5066" stop-opacity="0" /></radialGradient>
     <filter id="s263b-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s263b-drm2" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s263b-blur-11)"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" fill="#0A0006" /></g></mask>
     <clipPath id="s263b-p2-mask"><path d="M 45 37.6 C 49.75 37.6 53.6 43.15 53.6 50 C 53.6 56.85 49.75 62.4 45 62.4 C 40.25 62.4 36.4 56.85 36.4 50 C 36.4 43.15 40.25 37.6 45 37.6 Z" /></clipPath>
     <linearGradient id="s263b-p2-base" gradientUnits="userSpaceOnUse" x1="36.4" y1="37.6" x2="53.6" y2="62.4"><stop offset="0%" stop-color="#FFF587" /><stop offset="45%" stop-color="#FFE03D" /><stop offset="100%" stop-color="#FFB326" /></linearGradient>
     <radialGradient id="s263b-p2-bounce" gradientUnits="userSpaceOnUse" cx="45" cy="63.14" r="11.41"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s263b-p2-crown" gradientUnits="userSpaceOnUse" cx="42.25" cy="41.82" r="7.94"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
     <clipPath id="s263b-p3-mask"><path d="M 83 37.6 C 87.75 37.6 91.6 43.15 91.6 50 C 91.6 56.85 87.75 62.4 83 62.4 C 78.25 62.4 74.4 56.85 74.4 50 C 74.4 43.15 78.25 37.6 83 37.6 Z" /></clipPath>
     <linearGradient id="s263b-p3-base" gradientUnits="userSpaceOnUse" x1="74.4" y1="37.6" x2="91.6" y2="62.4"><stop offset="0%" stop-color="#FFF587" /><stop offset="45%" stop-color="#FFE03D" /><stop offset="100%" stop-color="#FFB326" /></linearGradient>
     <radialGradient id="s263b-p3-bounce" gradientUnits="userSpaceOnUse" cx="83" cy="63.14" r="11.41"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s263b-p3-crown" gradientUnits="userSpaceOnUse" cx="80.25" cy="41.82" r="7.94"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
     <mask id="s263b-p4-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 32 74 Q 64 112 96 74" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s263b-p4-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="80.2" r="53.28" fx="49.6" fy="73.6"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s263b-p4-base" gradientUnits="userSpaceOnUse" cx="60.4" cy="80.2" r="53.28" fx="49.6" fy="73.6"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s263b-p4-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="100.9" r="33.12"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s263b-p4-crown" gradientUnits="userSpaceOnUse" cx="52.48" cy="75.1" r="23.04"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s263b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s263b-blur-11)" /></g>
+    <g clip-path="url(#s263b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p0-bounce)" /></g>
   </g>
   <g id="layer-drim2">
     <g mask="url(#s263b-drm2)" opacity="0.5"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" fill="#B3BCFF" /></g>
   </g>
   <g id="layer-p2">
-    <g clip-path="url(#s263b-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p2-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p2-crown)" /></g>
+    <g clip-path="url(#s263b-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p2-bounce)" /></g>
   </g>
   <g id="layer-p3">
-    <g clip-path="url(#s263b-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p3-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p3-crown)" /></g>
+    <g clip-path="url(#s263b-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p3-bounce)" /></g>
   </g>
   <g id="layer-p4">
-    <g mask="url(#s263b-p4-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p4-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p4-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p4-crown)" /><ellipse cx="49.6" cy="76" rx="12.24" ry="2.85" transform="rotate(-24 49.6 76)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s263b-blur-11)" /></g>
+    <g mask="url(#s263b-p4-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p4-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263b-p4-bounce)" /></g>
   </g>
 </svg>

@@ -196,9 +196,9 @@ def draw(g, cp, style, ramp, size, grow):
         outlined(g, T.outlined_char(cp))
 
 
-LOOK = {"bare": "a satin {r} glyph", "squared": "a pearl abbreviation on a glossy {r} rounded square", "term": "{r} terminal graphics on a plum terminal tablet",
-        "sqglyph": "a pearl character group on a glossy {r} rounded square", "ball": "a glossy {r} disc with bold pearl text",
-        "ball2": "a glossy {r} disc with a pearl inner ring and bold pearl text", "sq": "a glossy {r} rounded square with bold pearl text",
+LOOK = {"bare": "a satin {r} glyph", "squared": "a pearl abbreviation on a {r} rounded square", "term": "{r} terminal graphics on a plum terminal tablet",
+        "sqglyph": "a pearl character group on a {r} rounded square", "ball": "a {r} disc with bold pearl text",
+        "ball2": "a {r} disc with a pearl inner ring and bold pearl text", "sq": "a {r} rounded square with bold pearl text",
         "cells": "a lime block mosaic on a plum terminal tablet", "outlined": "a thick satin {r} outline of the character"}
 
 for _cp, _k, (_st, _r, _sz, _gr, _sub, _grp) in T.all_rows():

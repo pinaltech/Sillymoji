@@ -51,7 +51,7 @@ def defs_for(cp, used, body):
       <feGaussianBlur stdDeviation="1.6" />
     </filter>
     <radialGradient id="s{cp}-cloth-base" gradientUnits="userSpaceOnUse" cx="58" cy="46" r="84" fx="38" fy="30">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#FAF9FF" />
       <stop offset="30%" stop-color="#FAF9FF" />
       <stop offset="62%" stop-color="#E9EBF6" />
       <stop offset="88%" stop-color="#C5CCE6" />
@@ -71,10 +71,7 @@ def defs_for(cp, used, body):
       <stop offset="55%" stop-color="#9CA8FF" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="s{cp}-satin" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="122" y2="0">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10" />
-      <stop offset="14%" stop-color="#FFFFFF" stop-opacity="0.22" />
-      <stop offset="36%" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="s{cp}-wave" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="122" y2="0">
       <stop offset="64%" stop-color="#2B1840" stop-opacity="0" />
       <stop offset="86%" stop-color="#2B1840" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#2B1840" stop-opacity="0.08" />
@@ -109,7 +106,7 @@ def build(cp, title, desc, layers, used, base="pearl"):
   <g id="layer-cloth" clip-path="url(#s{cp}-clip-cloth)">
     <path d="{body}" fill="{basefill}" />
 {inner}    <path d="{body}" fill="url(#s{cp}-bounce)" />
-    <path d="{body}" fill="url(#s{cp}-satin)" />
+    <path d="{body}" fill="url(#s{cp}-wave)" />
     <path d="{hem}" fill="none" stroke="#A7B2DB" stroke-opacity="0.24" stroke-width="1.5" />
   </g>
 </svg>

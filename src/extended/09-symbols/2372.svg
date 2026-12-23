@@ -4,13 +4,11 @@
 
   <defs>
     <mask id="s2372-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 -124 200 -358Q159 -356 125.5 -341.5Q92 -327 51 -294V-369Q87 -400 129 -414Q171 -428 228 -428Q237 -428 245 -428L354 -599H402L551 -365Q594 -367 629 -381Q664 -395 705 -428V-354Q680 -333 653 -319.5Q626 -306 593 -300L705 -124H626L517 -294Q469 -295 434 -304.5Q399 -314 367 -327Q345 -336 323.5 -342.5Q302 -349 277 -353L130 -124ZM389 -396Q408 -389 427 -382.5Q446 -376 467 -372L378 -511L319 -418Q338 -414 355 -408.5Q372 -403 389 -396Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.54" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 8.51 117.06)" /></mask>
-    <radialGradient id="s2372-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#8CE6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s2372-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s2372-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2372-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#CBF4FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#8CE6FF" stop-opacity="0" /></radialGradient>
-    <filter id="s2372-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s2372-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2372-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2372-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2372-p0-crown)" /><ellipse cx="44" cy="34" rx="17" ry="6.7" transform="rotate(-24 44 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2372-blur-11)" /></g>
+    <g mask="url(#s2372-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2372-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2372-p0-bounce)" /></g>
   </g>
 </svg>

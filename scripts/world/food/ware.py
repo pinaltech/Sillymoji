@@ -16,7 +16,7 @@ def knife_d(cx, top, bot, w=20):
             f"L {f(cx + 4)} {f(bot - 4)} C {f(cx + 4)} {f(bot + 2)} {f(cx - 4)} {f(bot + 2)} {f(cx - 4)} {f(bot - 4)} L {f(cx - 4)} {f(top + 58)} C {f(cx - hw + 3)} {f(top + 54)} {f(cx - hw)} {f(top + 48)} {f(cx - hw)} {f(top + 40)} Z")
 
 
-@sym("1f962", "chopsticks: a pair of slim wooden chopsticks lying diagonally side by side, tapering to rounded tips at the lower left with glossy red lacquered upper ends and gold bands")
+@sym("1f962", "chopsticks: a pair of slim wooden chopsticks lying diagonally side by side, tapering to rounded tips at the lower left with red lacquered upper ends and gold bands")
 def _(g):
     # two straight tapered sticks, slightly splayed (tips together lower-left, lacquered ends upper-right), lacquered top third with a gold band
     for ang, cx in ((40, 58), (48, 70)):
@@ -26,7 +26,6 @@ def _(g):
         lac = f"M {cx - 4.4} 46 L {cx + 4.4} 46 L {cx + 5.2} 10 C {cx + 5.2} 7 {cx - 5.2} 7 {cx - 5.2} 10 Z"
         P(g, lac, "lacchop", sh=False, bbox=(cx - 5.2, 7, cx + 5.2, 46), gloss=False, crown=0.8)
         I(g, rr(cx - 4.6, 44, 9.2, 4, 1), "#FFCF38")
-        I(g, f"M {cx - 2} 14 L {cx - 1.4} 42", "#FFFFFF", w=1.6, op=0.6, clip=stick)
         g.xf = None
 
 
@@ -39,7 +38,6 @@ def _(g):
     P(g, ell(64, 69, 26, 23), "white", sh=False, bbox=(38, 46, 90, 92), gloss=False, flat=True, op=0.7)
     I(g, Shape().stroke(ell(64, 68, 33, 29.5), 2.6), "#3A62C8", op=0.85)
     I(g, Shape().stroke(ell(64, 68, 26.5, 23.5), 1.4), "#AEB8E2", op=0.9)
-    I(g, "M 44 56 C 48 50 54 47 60 46", "#FFFFFF", w=2.4, op=0.8)
 
 
 @sym("1f374", "fork and knife: a silver fork with four tines and a silver knife with a rounded blade standing upright side by side, with polished metal highlights")
@@ -84,7 +82,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1fad9", "jar: a clear glass preserving jar with a gingham cloth cover gathered over the lid with string, filled with glossy red jam and whole berries, a cream label with a red berry and a bright highlight")
+@sym("1fad9", "jar: a clear glass preserving jar with a gingham cloth cover gathered over the lid with string, filled with red jam and whole berries, a cream label with a red berry and a bright highlight")
 def _(g):
     jar = "M 32 40 L 96 40 C 100 46 104 52 104 62 L 104 104 C 104 114 98 120 88 120 L 40 120 C 30 120 24 114 24 104 L 24 62 C 24 52 28 46 32 40 Z"
     # jam fills only up to y=58: clear glass headspace above shows the jar is glass

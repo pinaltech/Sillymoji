@@ -2,7 +2,7 @@
 
 Builds on the Symbols kit (scripts/symbols/symlib.py, read-only here).  An emoji is a stack of
 *parts*; every part is a Shape poured through `lit()` with its own colour ramp (satin volume +
-bounce + crown bloom).  One unified contact shadow is generated per glyph from every part flagged
+bounce, plus a crown bloom on glass and metal).  One unified contact shadow is generated per glyph from every part flagged
 `sh=True` and inserted underneath (Spec 03 lighting rig, 12.2 bleed guard).
 
 Authoring is done upright in 128x128 space; `g.xf` (a matrix) is applied to every subsequent part so
@@ -71,7 +71,7 @@ def _xf_bbox(bb, xf):
     return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
-def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, crown=0.5, flat=False, name=None, op=1.0):
+def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, crown=0.5, flat=False, name=None, op=1.0, shine=None):
     """Pour a satin part."""
     shape = sh_of(d, r)
     if g.xf:
@@ -87,7 +87,7 @@ def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, cr
             bl = g.blur(1.6)
             g.layer(f"cs{g.k}", f'<g mask="url(#{g.i("cs-mask")})"><g transform="translate(1 1.8)" filter="url(#{bl})" opacity="0.22">{shape.render(rp["deep"], grow=0.6)}</g></g>')
         g.sh.append(shape)
-    lit(g, name, shape, ramp, bbox=bbox, shadow=None, gloss=gloss, hem=hem, crown=crown, flat=flat)
+    lit(g, name, shape, ramp, bbox=bbox, shadow=None, gloss=gloss, hem=hem, crown=crown, flat=flat, shine=shine)
     if op < 1.0:
         g.layers[-1] = g.layers[-1].replace(f'<g id="layer-{name}">', f'<g id="layer-{name}" opacity="{op}">', 1)
     if clip:
@@ -119,7 +119,7 @@ def I(g, d, color=INKC, w=None, r=0, op=1.0, name=None, clip=None):
 
 
 def HL(g, d, w=3.0, op=0.6, color="#FFFFFF", blur=0.9):
-    """Soft specular streak (stroke) - never a hard pasted line."""
+    """Soft streak. As a white glare it belongs on glass, gems and metal only (scripts/lib/shine.py)."""
     shape = Shape().stroke(d, w) if isinstance(d, str) else d
     if g.xf:
         shape = shape.tf(g.xf)

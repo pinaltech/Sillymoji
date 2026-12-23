@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fae0 desc-1fae0">
   <title id="title-1fae0">Melting Face (U+1FAE0)</title>
-  <desc id="desc-1fae0">Sillymoji melting face: a lineless honey-gold head whose lower half liquefies downward, sagging and widening into a glossy puddle at the bottom, with full glossy eyes sliding down at mismatched heights and a slightly distorted, sagging smile.</desc>
+  <desc id="desc-1fae0">Sillymoji melting face: a lineless honey-gold head whose lower half liquefies downward, sagging and widening into a puddle at the bottom, with full glossy eyes sliding down at mismatched heights and a slightly distorted, sagging smile.</desc>
 
   <defs>
     <radialGradient id="s1fae0-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1fae0-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1fae0-clip-face">
@@ -85,14 +79,11 @@
     <path d="M 64 9 C 71.33 9 79.67 10 86 13 C 92.33 16 98 21.33 102 27 C 106 32.67 108.33 40.5 110 47 C 111.67 53.5 112 60.17 112 66 C 112 71.83 109.83 77.5 110 82 C 110.17 86.5 111.33 89.83 113 93 C 114.67 96.17 118.5 98.17 120 101 C 121.5 103.83 122.83 107.25 122 110 C 121.17 112.75 118.67 115.83 115 117.5 C 111.33 119.17 105.5 119.83 100 120 C 94.5 120.17 88 118.42 82 118.5 C 76 118.58 70 120.5 64 120.5 C 58 120.5 52 118.58 46 118.5 C 40 118.42 33.5 120.17 28 120 C 22.5 119.83 16.58 119.17 13 117.5 C 9.42 115.83 7.33 112.75 6.5 110 C 5.67 107.25 6.58 103.83 8 101 C 9.42 98.17 13.33 96.17 15 93 C 16.67 89.83 17.83 86.5 18 82 C 18.17 77.5 16 71.83 16 66 C 16 60.17 16.33 53.5 18 47 C 19.67 40.5 22 32.67 26 27 C 30 21.33 35.67 16 42 13 C 48.33 10 56.67 9 64 9 Z" fill="url(#s1fae0-face-base)" />
     <g clip-path="url(#s1fae0-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1fae0-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1fae0-face-crown)" />
     </g>
   </g>
 
   <g id="layer-puddle">
     <g clip-path="url(#s1fae0-clip-face)"><ellipse cx="64" cy="99" rx="40" ry="5.5" fill="#C2661F" fill-opacity="0.2" filter="url(#s1fae0-blur-shadow)" /><ellipse cx="64" cy="112" rx="46" ry="6.6" fill="#FFFCE0" fill-opacity="0.26" filter="url(#s1fae0-blur-shadow)" /></g>
-    <ellipse cx="38" cy="112.5" rx="9" ry="1.7" fill="#FFFCE0" fill-opacity="0.55" />
-    <ellipse cx="94" cy="111" rx="6.5" ry="1.4" fill="#FFFCE0" fill-opacity="0.5" />
   </g>
 
   <g id="layer-eyes">

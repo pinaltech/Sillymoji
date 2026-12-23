@@ -8,6 +8,7 @@ import math, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
+from shine import matte  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "src", "regular", "01-smileys-emotion")
@@ -107,17 +108,14 @@ RAMPS = {
     "hot": dict(
         base=[(0, "#FFE9A8"), (26, "#FFB84A"), (56, "#FF6A3D"), (82, "#EE3F3A"), (94, "#D42A4A"), (100, "#B81F4C")],
         bounce=[(0, "#FF78A8", .72), (46, "#FF5C8D", .34), (100, "#E8402F", 0)],
-        crown=[(0, "#FFFCE0", .5), (55, "#FFD9A0", .18), (100, "#FFB84A", 0)],
         brow_shadow="#9C1143", mouth_shadow="#9C1143", halo_shadow="#B82E42", blush="#FF3F6B"),
     "cold": dict(
         base=[(0, "#E6FCFF"), (28, "#9BE8FF"), (58, "#4DB5FF"), (82, "#2F7DF2"), (94, "#4358D8"), (100, "#4C46BE")],
         bounce=[(0, "#858FFF", .72), (46, "#7B86F5", .34), (100, "#5C7AFF", 0)],
-        crown=[(0, "#FFFFFF", .6), (55, "#D4F6FF", .2), (100, "#9BE8FF", 0)],
         brow_shadow="#2D32A6", mouth_shadow="#2D32A6", halo_shadow="#2B62F0", blush="#FF7BC0"),
     "green": dict(
         base=[(0, "#F3FF9A"), (28, "#CDEE52"), (58, "#7FD25C"), (82, "#2FB574"), (94, "#1B9C7E"), (100, "#12807A")],
         bounce=[(0, "#5CEAD4", .66), (46, "#4DDCC4", .3), (100, "#3BD4A8", 0)],
-        crown=[(0, "#FCFFD6", .5), (55, "#E4F89A", .18), (100, "#CDEE52", 0)],
         brow_shadow="#0D696B", mouth_shadow="#0D696B", halo_shadow="#12A67C", blush="#FF8FA0"),
 }
 
@@ -213,9 +211,8 @@ class Doc:
     # -- sphere
     def sphere(self, clip_d=None, extra_clip=None):
         r = self.ramp
-        base = self.rad("face-base", T.SPHERE, r["base"])
+        base = self.rad("face-base", T.SPHERE, matte(r["base"]))
         bounce = self.rad("face-bounce", T.GLOW_BOX, r["bounce"], True)
-        crown = self.rad("face-crown", T.GLOW_BOX, r["crown"], True)
         if clip_d:
             clip = self.clip("clip-face", f'<path d="{clip_d}" />')
             shape = f'<path d="{clip_d}" fill="{base}" />'
@@ -224,7 +221,6 @@ class Doc:
             shape = f'<circle cx="64" cy="64" r="56" fill="{base}" />'
         return (f'  <g id="layer-face-sphere">\n    {shape}\n    <g clip-path="{clip}">\n'
                 f'      <ellipse {T.BOUNCE_ELL} fill="{bounce}" />\n'
-                f'      <ellipse {T.CROWN_ELL} fill="{crown}" />\n'
                 f'    </g>\n  </g>')
 
     # -- eyes
@@ -514,12 +510,9 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
     shadow_clip: clip ref of the surface the heart's shadow may fall on, for a heart that hangs over its edge."""
     H = "M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z"
     base = doc.rad("heart-base", 'gradientUnits="userSpaceOnUse" cx="56" cy="46" r="76" fx="42" fy="28"',
-                   [(0, "#FFB58A"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")])
+                   [(0, "#FF5454"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")])
     bounce = doc.rad("heart-bounce", 'gradientUnits="userSpaceOnUse" cx="64" cy="116" r="46"',
                      [(0, "#FF78A8", .72), (48, "#FF5C8D", .34), (100, "#D91E4D", 0)], True)
-    glow = doc.rad("heart-glow", 'gradientUnits="userSpaceOnUse" cx="37" cy="36" r="24"',
-                   [(0, "#FFD4B8", .62), (55, "#FF8C7A", .22), (100, "#FF5454", 0)], True)
-    spec = doc.lin("heart-spec", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFDF8", .58), (100, "#FFD8C4", .12)], True)
     cl = doc.clip(doc.uid("clip-heart-"), f'<path d="{H}" />')
     sh = doc.filt("blur-shadow")
     s = size / 107.0
@@ -530,9 +523,7 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
     else:
         cast = f'<g transform="{tf}">{cast}'
     return (cast + f'<path d="{H}" fill="{base}" />'
-            f'<g clip-path="{cl}"><ellipse cx="64" cy="112" rx="48" ry="26" fill="{bounce}" />'
-            f'<ellipse cx="37" cy="36" rx="22" ry="17" transform="rotate(-18 37 36)" fill="{glow}" />'
-            f'<ellipse cx="32.5" cy="34.5" rx="9.5" ry="5" transform="rotate(-34 32.5 34.5)" fill="{spec}" /></g></g>')
+            f'<g clip-path="{cl}"><ellipse cx="64" cy="112" rx="48" ry="26" fill="{bounce}" /></g></g>')
 
 
 # ---------------------------------------------------------------- hands (Shader 1 skin-family ramp)
@@ -544,7 +535,7 @@ def skin_solid(doc, shapes, bbox, creases=(), shadow=True, uid=None):
     w, h = x1 - x0, y1 - y0
     gid = doc.rad(uid or doc.uid("hand-"),
                   f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.5)}" cy="{f(y0 + h * 0.42)}" r="{f(max(w, h) * 0.74)}" fx="{f(x0 + w * 0.3)}" fy="{f(y0 + h * 0.12)}"',
-                  [(0, "#FFF29A"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FF9F2E"), (100, "#F0802E")])
+                  [(0, "#FFE24F"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FF9F2E"), (100, "#F0802E")])
     sh = doc.filt("blur-shadow")
     fine = doc.filt("blur-fine")
     o = []
@@ -600,12 +591,11 @@ def star_path(cx, cy, ro, ri, rot_deg=-90):
 def gold_star(doc, cx, cy, ro=16.5, ri=8.4, rotate=0.0):
     sh = doc.filt("blur-shadow")
     g = doc.rad(doc.uid("star-"), f'gradientUnits="userSpaceOnUse" cx="{f(cx - 2)}" cy="{f(cy - 2)}" r="{f(ro * 1.05)}" fx="{f(cx - 5)}" fy="{f(cy - 6)}"',
-                [(0, "#FFFCE0"), (34, "#FFD23A"), (72, "#FF9A1F"), (100, "#E8502A")])
+                [(0, "#FFD23A"), (34, "#FFD23A"), (72, "#FF9A1F"), (100, "#E8502A")])
     d = star_path(cx, cy, ro - 2.0, ri - 0.2)
     tf = f' transform="rotate({f(rotate)} {f(cx)} {f(cy)})"' if rotate else ""
     return (f'<g{tf}><path d="{d}" transform="translate(0.8 1.8)" fill="#B84434" fill-opacity="0.3" stroke="#B84434" stroke-opacity="0.3" stroke-width="4" stroke-linejoin="round" filter="{sh}" />'
-            f'<path d="{d}" fill="{g}" stroke="{g}" stroke-width="4" stroke-linejoin="round" />'
-            f'<ellipse cx="{f(cx - 4.2)}" cy="{f(cy - 4.6)}" rx="3" ry="1.5" transform="rotate(-38 {f(cx - 4.2)} {f(cy - 4.6)})" fill="#FFFFFF" fill-opacity="0.8" /></g>')
+            f'<path d="{d}" fill="{g}" stroke="{g}" stroke-width="4" stroke-linejoin="round" /></g>')
 
 
 def dollar_sign(doc, cx, cy, s=1.0):
@@ -729,29 +719,21 @@ def finger_d(p0, p1, r0, r1=None, bend=0.0):
             f"Q {pt(cb)} {pt(b0)} A {f(r0)} {f(r0)} 0 0 0 {pt(a0)} Z")
 
 
-def finger_part(p0, p1, r0, r1=None, bend=0.0, warm=0.3, cast=True, sdir=(0.7, 1.8), sop=0.28, sheen=True):
+def finger_part(p0, p1, r0, r1=None, bend=0.0, warm=0.3, cast=True, sdir=(0.7, 1.8), sop=0.28):
     """Build a hand_v2 part dict for a smooth tapered/curved finger."""
     r1 = r0 if r1 is None else r1
     d = finger_d(p0, p1, r0, r1, bend=bend)
     rm = max(r0, r1) + abs(bend)
     bb = (min(p0[0], p1[0]) - rm, min(p0[1], p1[1]) - rm, max(p0[0], p1[0]) + rm, max(p0[1], p1[1]) + rm)
-    sh_spec = None
-    if sheen:
-        # soft sunlit highlight tucked along the upper-left side of the finger
-        mx = p0[0] * 0.45 + p1[0] * 0.55 - 1.2
-        my = p0[1] * 0.45 + p1[1] * 0.55 - max(1.4, (r0 + r1) * 0.28)
-        ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
-        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-        sh_spec = (mx, my, max(2.8, L * 0.28), max(1.3, (r0 + r1) * 0.22), ang)
-    return dict(d=d, bbox=bb, warm=warm, cast=cast, sdir=sdir, sop=sop, sheen=sh_spec)
+    return dict(d=d, bbox=bb, warm=warm, cast=cast, sdir=sdir, sop=sop)
 
 
-def blob_part(pts, warm=0.35, cast=True, sdir=(0.8, 1.8), sop=0.26, sheen=None, tension=1.0):
+def blob_part(pts, warm=0.35, cast=True, sdir=(0.8, 1.8), sop=0.26, tension=1.0):
     """Build a hand_v2 part dict for a smooth closed Catmull-Rom palm/thumb silhouette."""
     d = cr_path(pts, closed=True, tension=tension)
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     bb = (min(xs), min(ys), max(xs), max(ys))
-    return dict(d=d, bbox=bb, warm=warm, cast=cast, sdir=sdir, sop=sop, sheen=sheen)
+    return dict(d=d, bbox=bb, warm=warm, cast=cast, sdir=sdir, sop=sop)
 
 
 HAND_EDGE = "#9A4312"
@@ -765,10 +747,9 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
     - Soft chromatic contact shadows clipped strictly to underlying hand parts (zero straight seam lines).
     - Face contact shadow clipped to clip-face (zero floating exterior drop halo)."""
     sh_blur = doc.filt("blur-shadow")
-    fine = doc.filt("blur-fine")
     ridge = doc.filt("blur-ridge")
-    ramp_cool = [(0, "#FFF29A"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FB9A2C"), (100, "#EE7C2C")]
-    ramp_warm = [(0, "#FFE56E"), (26, "#FFC93A"), (56, "#FBA02C"), (82, "#EC7A2C"), (100, "#D8602C")]
+    ramp_cool = [(0, "#FFE24F"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FB9A2C"), (100, "#EE7C2C")]
+    ramp_warm = [(0, "#FFC93A"), (26, "#FFC93A"), (56, "#FBA02C"), (82, "#EC7A2C"), (100, "#D8602C")]
 
     out = []
     # one gradient box for the whole hand (shared=True). Per-part boxes put a lit top on the palm right next to the
@@ -817,12 +798,5 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
             out.append(f'<g {ref}><path d="{d_path}" {edge} stroke-opacity="0.68" /></g>')
         # Main part fill
         out.append(f'<path d="{d_path}" fill="{gid}" />')
-        # Soft clipped crown sheen for plush cylindrical roundness
-        sh_spec = p.get("sheen")
-        if sh_spec:
-            scx, scy, srx, sry, srot = sh_spec
-            pcl = doc.clip(doc.uid("clip-hp-"), f'<path d="{d_path}" />')
-            tf = f' transform="rotate({f(srot)} {f(scx)} {f(scy)})"' if abs(srot) > 0.1 else ""
-            out.append(f'<g clip-path="{pcl}"><ellipse cx="{f(scx)}" cy="{f(scy)}" rx="{f(srx)}" ry="{f(sry)}"{tf} fill="#FFFCE0" fill-opacity="0.34" filter="{fine}" /></g>')
         drawn.append(d_path)
     return "\n    ".join(out)

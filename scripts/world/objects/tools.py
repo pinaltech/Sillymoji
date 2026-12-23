@@ -4,7 +4,7 @@ from objlib import *
 from reg import sym
 
 
-STEEL_DARK = dict(highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
+STEEL_DARK = dict(metal=True, highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
 
 
 def hammer_shape(g, ramp="steel", handle="wood", hem=False):
@@ -110,7 +110,7 @@ def _(g):
         g.xf = None
 
 
-@sym("1f4a3", "bomb: a glossy round dark violet bomb with a steel cap, a curved sand-coloured fuse and a bright yellow-orange spark")
+@sym("1f4a3", "bomb: a round dark violet bomb with a steel cap, a curved sand-coloured fuse and a bright yellow-orange spark")
 def _(g):
     glow(g, 100, 18, 22, "#FFB326", 0.5)
     L(g, "M 82 30 C 96 20 94 10 104 14", 5, "sand", sh=False)
@@ -126,7 +126,6 @@ def _(g):
     L(g, "M 22 22 C 24 54 26 80 34 94 C 48 102 74 104 106 106", 20, "orange", bbox=(4, 12, 120, 116), sh=True)
     for (x0, y0), (x1, y1) in (((13, 30), (31, 28)), ((14, 42), (32, 40)), ((96, 96), (98, 115)), ((84, 95), (86, 114))):
         I(g, f"M {x0} {y0} L {x1} {y1}", "#FFFFFF", w=4, op=0.9)
-    HL(g, "M 18 30 C 20 58 22 80 30 90", 4, 0.55)
 
 
 @sym("1f3f9", "bow and arrow: a curved wooden bow with a crisp periwinkle string and an arrow with a steel head and red feathers, pointing up and to the right")
@@ -258,7 +257,7 @@ def chain_strand(g, x, y0, n, steel, dark):
 
 @sym("26d3", "chains: two steel chains hanging side by side, each made of long links joined by links turned edge on")
 def _(g):
-    dark = dict(highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
+    dark = dict(metal=True, highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
     g.xf = R(10, 64, 64)
     chain_strand(g, 42, 6, 3, STEEL_DARK, dark)
     chain_strand(g, 86, 6, 3, STEEL_DARK, dark)
@@ -267,7 +266,7 @@ def _(g):
 
 @sym("26d3-200d-1f4a5", "broken chain: a steel chain pulled apart: its middle link has snapped into two jagged halves that fly away from each other in front of a big orange and yellow burst, with glowing sparks and metal splinters")
 def _(g):
-    dark = dict(highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
+    dark = dict(metal=True, highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
     import random
     rnd = random.Random(26)
 
@@ -367,7 +366,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f9eb", "petri dish: a shallow glass dish with a lid rim, pink agar inside with several round colonies in green and white and a glossy highlight")
+@sym("1f9eb", "petri dish: a shallow glass dish with a lid rim, pink agar inside with several round colonies in green and white and a highlight")
 def _(g):
     P(g, ell(64, 78, 56, 32), "glass", sh=True, bbox=(8, 46, 120, 110), crown=0.7)
     P(g, ell(64, 80, 46, 24), "rose", sh=False, flat=True)
@@ -436,13 +435,13 @@ def _(g):
     g.xf = None
 
 
-@sym("1fa78", "drop of blood: a glossy deep-red teardrop with a bright highlight at the upper left")
+@sym("1fa78", "drop of blood: a deep-red teardrop with a bright highlight at the upper left")
 def _(g):
     P(g, drop_d(64, 76, 36), "red", bbox=(28, 0, 100, 112), gloss=True, crown=0.7)
     HL(g, "M 44 84 Q 46 98 58 104", 4, 0.75)
 
 
-@sym("1f48a", "pill: a glossy red-and-pearl capsule lying diagonally beside a round pearl tablet with a score line")
+@sym("1f48a", "pill: a red-and-pearl capsule lying diagonally beside a round pearl tablet with a score line")
 def _(g):
     g.xf = R(-40, 56, 60)
     P(g, "M 14 44 H 56 V 80 H 14 C 4 80 4 44 14 44 Z".replace("M 14 44 H 56 V 80 H 14 C 4 80 4 44 14 44 Z", "M 24 44 H 62 V 80 H 24 C 4 80 4 44 24 44 Z"), "red", bbox=(6, 44, 62, 80), gloss=True)

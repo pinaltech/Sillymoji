@@ -19,7 +19,6 @@ def santa_hat(a):
     a.add("hat", clip_group(a, clip,
                             S(a, fold, deep, 4.2, 0.34, extra=f' transform="translate({f(-1.6 * a.s)} {f(1.6 * a.s)})" filter="{a.doc.blur(1.6)}"')
                             + S(a, "M -20 -16.6 Q 0 -13 20 -16.6", deep, 3.4, 0.4, extra=f' filter="{a.doc.blur(1.3)}"')))
-    a.add("hat", sheen_line(a, "M -13.6 -25.4 C -10 -31 -4 -33.4 2 -33.2", "#FFD4A3", 2.2, 0.55))
     a.add("hat", fluff(a, "sfur", fluff_row([(-20, -13), (-10.5, -11.9), (0, -11.5), (10.5, -11.9), (20, -13)], 4.2)))
     a.add("hat", fluff(a, "spom", fluff_ball(27.8, 0.6, 5.4)))
 
@@ -98,7 +97,6 @@ def mask_eyes(a, ramp, with_holes=True, hem=None):
     a.add("hat", f'<path d="{a.h(outer + holes)}" fill="{g}" fill-rule="evenodd" />')
     if hem:
         a.add("hat", f'<path d="{a.h(outer)}" fill="none" stroke="{hem}" stroke-opacity="0.58" stroke-width="{f(1.15 * a.s)}" stroke-linejoin="round" />')
-    a.add("hat", sheen_line(a, "M -13 -6.0 C -8.5 -7.6 -3.5 -7.8 1.5 -7.0", "#FFFFFF", 1.2, 0.44))
 
 
 def spec_hero(villain):
@@ -226,8 +224,6 @@ def genie_smoke(a):
          "C 16 67 28 62 26 54 C 25 50 24 47 24 44 Z")
     d = map_path(d, lambda x, y: (x, 44 + (y - 44) * 0.56))
     a.add("back", P(a, d, g))
-    sclip = a.doc.clip(f"clip-gsmoke-{a.u}", f'<path d="{a.h(d)}" />')
-    a.add("back", f'<g clip-path="{sclip}">' + sheen_line(a, "M -18 52 C -10 56 -6 60 -4 64", "#FFFFFF", 2.0, 0.55) + "</g>")
 
 
 def spec_genie(gender):

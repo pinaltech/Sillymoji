@@ -29,7 +29,6 @@ def _(g):
         cx, cy = arc_pt(64, 64, 52, a)
         I(g, pent(cx, cy, 17, a + 180), INKC, clip=BALL)
     I(g, pent(64, 64, 18, -90), INKC)
-    HL(g, arc(64, 64, 46, 200, 250), 4, 0.6)
 
 
 def stitches(g, d_pts, color="#E53650", n=7, tick=7, w=2.8, clip=None):
@@ -53,7 +52,6 @@ def _(g):
     ball(g, "pearl", hem=True)
     stitches(g, [(26, 18), (52, 42), (52, 86), (26, 110)], n=8, clip=BALL)
     stitches(g, [(102, 18), (76, 42), (76, 86), (102, 110)], n=8, clip=BALL)
-    HL(g, arc(64, 64, 46, 200, 250), 4, 0.6)
 
 
 @sym("1f94e", "softball: an optic-yellow sphere with two curved red-stitched seams")
@@ -68,7 +66,6 @@ def _(g):
     ball(g, "orange")
     for d in ("M 64 8 V 120", "M 8 64 H 120", "M 22 18 C 50 40 50 88 22 110", "M 106 18 C 78 40 78 88 106 110"):
         I(g, d, "#54222D", w=4.2, clip=BALL, op=0.9)
-    HL(g, arc(64, 64, 46, 205, 250), 4, 0.5)
 
 
 def oval_ball(g, rot, ramp, rx=56, ry=34):
@@ -103,7 +100,6 @@ def _(g):
     ball(g, "lime")
     I(g, "M 22 16 C 56 42 56 86 22 112", "#FFFFFF", w=6, op=0.95, clip=BALL)
     I(g, "M 106 16 C 72 42 72 86 106 112", "#FFFFFF", w=6, op=0.95, clip=BALL)
-    HL(g, arc(64, 64, 46, 200, 250), 4, 0.6)
 
 
 @sym("1f94f", "flying disc: a blue frisbee seen at a slant with a raised rim, a lighter inner ring and a pearl star-ring marking")
@@ -125,7 +121,7 @@ def pin(g, x, y, s=1.0):
     P(g, rr(x - 8 * s, y - 12 * s, 16 * s, 5 * s, 2 * s), "red", sh=False, flat=True)
 
 
-@sym("1f3b3", "bowling: a glossy purple bowling ball with three finger holes in front of two pearl pins with red neck stripes")
+@sym("1f3b3", "bowling: a purple bowling ball with three finger holes in front of two pearl pins with red neck stripes")
 def _(g):
     pin(g, 30, 52, 1.1)
     pin(g, 58, 42, 1.0)
@@ -178,7 +174,7 @@ def _(g):
     P(g, circ(98, 98, 14), "pearl", hem=True, bbox=(84, 84, 112, 112), gloss=True)
 
 
-@sym("1f94a", "boxing glove: a glossy red boxing glove with a rounded fist, a thumb folded across the side and a pearl cuff band with lace lines")
+@sym("1f94a", "boxing glove: a red boxing glove with a rounded fist, a thumb folded across the side and a pearl cuff band with lace lines")
 def _(g):
     fist = "M 44 100 C 43 90 37 78 37 56 C 35 24 48 8 74 8 C 102 8 118 26 116 50 C 114 72 99 82 95 100 Z"
     P(g, fist, "red", bbox=(36, 8, 116, 100), gloss=True, crown=0.7)
@@ -186,7 +182,6 @@ def _(g):
     I(g, "M 39.5 52 C 41 58 50 62 62 60.5", "#9C1143", w=2.4, op=0.45)
     P(g, rr(39, 92, 61, 27, 8), "pearl", hem=True, sh=True)
     I(g, "M 53 99 L 67 112 M 67 99 L 53 112 M 74 99 L 88 112 M 88 99 L 74 112", "#A7B2DB", w=2.4)
-    HL(g, "M 62 19 C 78 15 96 23 103 38", 4, 0.5)
 
 
 @sym("1f94b", "martial arts uniform: a white karate jacket with a wide collar band wrapped left over right and wide sleeves, tied with a knotted plum black belt")
@@ -248,7 +243,7 @@ def _(g):
     L(g, "M 110 110 H 26 Q 12 110 9 97", 6.5, "steel", hem=True, sh=True)
 
 
-@sym("1f3a3", "fishing pole: a wooden rod slanting up to the right with a steel reel, a fishing line dropping from the tip to a steel hook in the mouth of a glossy orange fish")
+@sym("1f3a3", "fishing pole: a wooden rod slanting up to the right with a steel reel, a fishing line dropping from the tip to a steel hook in the mouth of an orange fish")
 def _(g):
     L(g, "M 14 110 Q 56 54 96 14", 6.8, "wood", sh=True)
     P(g, circ(35, 88, 10), "steel", sh=True)
@@ -330,7 +325,6 @@ def _(g):
     # gooseneck handle: the stem is drawn after the stone so it visibly stands on the top, the grip arches over it
     P(g, "M 12 96 C 12 60 30 52 64 52 C 98 52 116 60 116 96 C 116 108 100 114 64 114 C 28 114 12 108 12 96 Z", "rock", bbox=(12, 52, 116, 114), gloss=True, crown=0.7)
     P(g, "M 12 96 C 14 108 30 112 64 112 C 98 112 114 108 116 96 V 100 C 112 112 98 118 64 118 C 30 118 16 112 12 100 Z", "storm", sh=False)
-    HL(g, "M 28 74 C 34 64 50 60 66 60", 4, 0.6)
     P(g, ell(64, 58, 16, 5), "slate", sh=False, flat=True)
     P(g, rr(57, 38, 14, 22, 4), "slate", sh=True)
     P(g, rr(34, 30, 60, 15, 7), "red", sh=True, gloss=True)
@@ -365,7 +359,7 @@ sym("1f396", "military medal: a red-and-pearl striped ribbon bar with a gold cla
 sym("1f3c5", "sports medal: a red and blue crossed ribbon above a round gold medal with a raised star")(lambda g: ribbon_medal(g, "gold", star=True))
 sym("1f947", "first place medal: a red and blue ribbon above a glossy gold medal with the number 1")(lambda g: ribbon_medal(g, "gold", "1"))
 sym("1f948", "second place medal: a red and blue ribbon above a glossy silver medal with the number 2")(lambda g: ribbon_medal(g, "silver", "2"))
-sym("1f949", "third place medal: a red and blue ribbon above a glossy bronze medal with the number 3")(lambda g: ribbon_medal(g, "bronze", "3"))
+sym("1f949", "third place medal: a red and blue ribbon above a bronze medal with the number 3")(lambda g: ribbon_medal(g, "bronze", "3"))
 
 
 @sym("1f3c6", "trophy: a glossy gold cup with a rolled rim, two curved handles, a raised pale star emblem, a short stem and a dark plum base block")

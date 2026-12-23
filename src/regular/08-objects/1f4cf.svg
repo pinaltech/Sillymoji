@@ -4,15 +4,13 @@
 
   <defs>
     <clipPath id="s1f4cf-p0-mask"><path d="M 2 48 C 2 44.64 4.64 42 8 42 L 120 42 C 123.36 42 126 44.64 126 48 L 126 80 C 126 83.36 123.36 86 120 86 L 8 86 C 4.64 86 2 83.36 2 80 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
-    <radialGradient id="s1f4cf-p0-base" gradientUnits="userSpaceOnUse" cx="57.66" cy="46.85" r="93.84" fx="38.64" fy="23.28"><stop offset="0%" stop-color="#FFF587" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s1f4cf-p0-base" gradientUnits="userSpaceOnUse" cx="57.66" cy="46.85" r="93.84" fx="38.64" fy="23.28"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s1f4cf-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="120.8" r="58.33"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4cf-p0-crown" gradientUnits="userSpaceOnUse" cx="43.71" cy="28.64" r="40.58"><stop offset="0%" stop-color="#FFFAC9" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF587" stop-opacity="0" /></radialGradient>
-    <filter id="s1f4cf-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="fit" transform="matrix(0.94 0 0 0.94 4.11 3.67)">
   <g id="layer-p0">
-    <g clip-path="url(#s1f4cf-p0-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f4cf-p0-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f4cf-p0-bounce)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f4cf-p0-crown)" /><ellipse cx="38.64" cy="31.85" rx="21.56" ry="7.09" transform="rotate(-24 38.64 31.85)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4cf-blur-11)" /></g>
+    <g clip-path="url(#s1f4cf-p0-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f4cf-p0-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f4cf-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
     <path d="M 12 42 V 58" fill="none" stroke="#54222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />

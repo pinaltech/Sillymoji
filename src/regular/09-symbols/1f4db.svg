@@ -1,27 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4db desc-1f4db">
   <title id="title-1f4db">Name badge (U+1F4DB)</title>
-  <desc id="desc-1f4db">Sillymoji name badge: glossy red tulip-shaped Japanese name badge with three rounded petals and a clean pearl-white label window inside</desc>
+  <desc id="desc-1f4db">Sillymoji name badge: red tulip-shaped Japanese name badge with three rounded petals and a clean pearl-white label window inside</desc>
 
   <defs>
     <clipPath id="s1f4db-badge-mask"><path d="M 64 18 C 70 18 76 34 81 42 C 83 45 86 44 89 39 C 94 31 99 20 104 22 C 110 24 113 42 112 62 C 111 88 94 110 64 110 C 34 110 17 88 16 62 C 15 42 18 24 24 22 C 29 20 34 31 39 39 C 42 44 45 45 47 42 C 52 34 58 18 64 18 Z" /></clipPath>
-    <radialGradient id="s1f4db-badge-base" gradientUnits="userSpaceOnUse" cx="59.2" cy="49.28" r="71.04" fx="44.8" fy="29.04"><stop offset="0%" stop-color="#FFB58A" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1f4db-badge-base" gradientUnits="userSpaceOnUse" cx="59.2" cy="49.28" r="71.04" fx="44.8" fy="29.04"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s1f4db-badge-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.76" r="44.16"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4db-badge-crown" gradientUnits="userSpaceOnUse" cx="48.64" cy="33.64" r="30.72"><stop offset="0%" stop-color="#FFDECA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFB58A" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f4db-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
     <filter id="s1f4db-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s1f4db-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <clipPath id="s1f4db-label-mask"><path d="M 32 69 C 32 63.96 35.96 60 41 60 L 87 60 C 92.04 60 96 63.96 96 69 L 96 80 C 96 85.04 92.04 89 87 89 L 41 89 C 35.96 89 32 85.04 32 80 Z" /></clipPath>
-    <radialGradient id="s1f4db-label-base" gradientUnits="userSpaceOnUse" cx="60.8" cy="69.86" r="47.36" fx="51.2" fy="63.48"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s1f4db-label-base" gradientUnits="userSpaceOnUse" cx="60.8" cy="69.86" r="47.36" fx="51.2" fy="63.48"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s1f4db-label-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="89.87" r="29.44"><stop offset="0%" stop-color="#FFA7C6" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFA7C6" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFA7C6" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4db-label-crown" gradientUnits="userSpaceOnUse" cx="53.76" cy="64.93" r="20.48"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-badge">
     <g clip-path="url(#s1f4db-clip-guard)"><g transform="translate(1 2)" filter="url(#s1f4db-blur-16)" opacity="0.28"><path d="M 64 18 C 70 18 76 34 81 42 C 83 45 86 44 89 39 C 94 31 99 20 104 22 C 110 24 113 42 112 62 C 111 88 94 110 64 110 C 34 110 17 88 16 62 C 15 42 18 24 24 22 C 29 20 34 31 39 39 C 42 44 45 45 47 42 C 52 34 58 18 64 18 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s1f4db-badge-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-badge-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-badge-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-badge-crown)" /><ellipse cx="44.8" cy="36.4" rx="16.32" ry="6.26" transform="rotate(-24 44.8 36.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4db-blur-11)" /></g>
+    <g clip-path="url(#s1f4db-badge-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-badge-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-badge-bounce)" /></g>
   </g>
   <g id="layer-label">
     <g clip-path="url(#s1f4db-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s1f4db-blur-16)" opacity="0.35"><path d="M 32 69 C 32 63.96 35.96 60 41 60 L 87 60 C 92.04 60 96 63.96 96 69 L 96 80 C 96 85.04 92.04 89 87 89 L 41 89 C 35.96 89 32 85.04 32 80 Z" fill="#9C1143" stroke="#9C1143" stroke-width="0.6" stroke-linejoin="round" /></g></g>
-    <g clip-path="url(#s1f4db-label-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-label-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-label-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-label-crown)" /></g>
+    <g clip-path="url(#s1f4db-label-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-label-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4db-label-bounce)" /></g>
   </g>
 </svg>

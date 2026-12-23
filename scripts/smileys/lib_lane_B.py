@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
+from shine import matte  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 
@@ -96,50 +97,43 @@ YELLOW = dict(T.FACE)
 ANGRY = dict(
     base=[(0, "#FFE56B"), (24, "#FFB32E"), (54, "#FF7A2B"), (80, "#F2483F"), (94, "#E0345A"), (100, "#C92A63")],
     bounce=[(0, "#FF6BA6", 0.72), (46, "#FF5C8D", 0.34), (100, "#FF5C5C", 0)],
-    crown=[(0, "#FFF2C4", 0.52), (55, "#FFD98A", 0.18), (100, "#FFB32E", 0)],
     bry=40,
 )
 RED_FACE = dict(
     base=[(0, "#FFB58A"), (26, "#FF6258"), (56, "#EE3148"), (84, "#C9164B"), (100, "#9C1143")],
     bounce=[(0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)],
-    crown=[(0, "#FFD8BC", 0.55), (55, "#FF9C86", 0.2), (100, "#FF5454", 0)],
     bry=40,
 )
 PURPLE_FACE = dict(
     base=[(0, "#F2D6FF"), (26, "#CB96FF"), (56, "#A062FF"), (84, "#7438E6"), (100, "#52279F")],
     bounce=[(0, "#DE6BFF", 0.72), (46, "#C85AF0", 0.34), (100, "#9E5CFF", 0)],
-    crown=[(0, "#F9ECFF", 0.55), (55, "#E6BAFF", 0.2), (100, "#CB96FF", 0)],
     bry=40,
 )
 WINE_FACE = dict(  # angry devil: deeper berry-violet
     base=[(0, "#EBC9FF"), (26, "#B678FF"), (56, "#8E4BEA"), (84, "#6428C4"), (100, "#431C86")],
     bounce=[(0, "#E070F5", 0.72), (46, "#C85AF0", 0.34), (100, "#8E4BEA", 0)],
-    crown=[(0, "#F4DDFF", 0.5), (55, "#D9A8FF", 0.2), (100, "#B678FF", 0)],
     bry=40,
 )
 GREEN_FACE = dict(
     base=[(0, "#C8FA75"), (28, "#6FE06A"), (58, "#3BD466"), (84, "#12A67C"), (100, "#0D696B")],
     bounce=[(0, "#5CEAD4", 0.7), (46, "#5CEAD4", 0.3), (100, "#12A67C", 0)],
-    crown=[(0, "#F0FFB8", 0.55), (55, "#C8FA75", 0.2), (100, "#3BD466", 0)],
     bry=40,
 )
 WHITE = dict(
     base=[(0, "#FFFFFF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")],
     bounce=[(0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)],
-    crown=[(0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)],
 )
 BROWN = dict(
     base=[(0, "#F2BE8A"), (30, "#BA7342"), (62, "#854434"), (86, "#6A3030"), (100, "#54222D")],
     bounce=[(0, "#B85E6B", 0.7), (46, "#B85E6B", 0.3), (100, "#B85E6B", 0)],
-    crown=[(0, "#FFE0BA", 0.5), (55, "#F2BE8A", 0.18), (100, "#BA7342", 0)],
     bry=40,
 )
 HONEY = dict(  # tan muzzle / face patch
     base=[(0, "#FFF1D6"), (30, "#FFD9A6"), (62, "#F2BE8A"), (88, "#DDA074"), (100, "#C98B63")],
     bounce=[(0, "#FF9DB0", 0.5), (50, "#FF9DB0", 0.2), (100, "#FF9DB0", 0)],
-    crown=[(0, "#FFFCE8", 0.55), (55, "#FFF1D6", 0.2), (100, "#FFD9A6", 0)],
 )
 SILVER = dict(
+    metal=True,
     base=[(0, "#FFFFFF"), (30, "#D4DDF2"), (62, "#B3BFDD"), (86, "#92A0C4"), (100, "#5C678F")],
     bounce=[(0, "#B8C8F5", 0.7), (46, "#B8C8F5", 0.3), (100, "#B8C8F5", 0)],
     crown=[(0, "#FFFFFF", 0.7), (55, "#FFFFFF", 0.25), (100, "#FFFFFF", 0)],
@@ -147,16 +141,15 @@ SILVER = dict(
 SLATE = dict(
     base=[(0, "#82759E"), (30, "#5E4E7C"), (58, "#4A3B61"), (84, "#2E1E3D"), (100, "#1E1129")],
     bounce=[(0, "#7A4E94", 0.72), (46, "#7A4E94", 0.32), (100, "#7A4E94", 0)],
-    crown=[(0, "#E6D7FF", 0.5), (55, "#B7A4D9", 0.18), (100, "#82759E", 0)],
     bry=40,
 )
 BLUE = dict(
     base=[(0, "#8CE6FF"), (30, "#2EA6FF"), (62, "#2B62F0"), (86, "#2D32A6"), (100, "#2D32A6")],
     bounce=[(0, "#858FFF", 0.7), (46, "#858FFF", 0.3), (100, "#858FFF", 0)],
-    crown=[(0, "#E0FBFF", 0.6), (55, "#B8F0FF", 0.2), (100, "#2EA6FF", 0)],
     bry=40,
 )
 GOLD = dict(
+    metal=True,
     base=[(0, "#FFFAD1"), (30, "#FFCF38"), (62, "#E38D1E"), (88, "#C46A22"), (100, "#A64E29")],
     bounce=[(0, "#FF8C6B", 0.7), (46, "#FF8C6B", 0.3), (100, "#FF8C6B", 0)],
     crown=[(0, "#FFFFF0", 0.6), (55, "#FFFAD1", 0.2), (100, "#FFCF38", 0)],
@@ -165,13 +158,11 @@ GOLD = dict(
 PINK = dict(
     base=[(0, "#FFD4E6"), (28, "#FF6EA6"), (60, "#DE3885"), (86, "#B72870"), (100, "#9C1E63")],
     bounce=[(0, "#E87DFF", 0.66), (46, "#E87DFF", 0.28), (100, "#E87DFF", 0)],
-    crown=[(0, "#FFF0F6", 0.55), (55, "#FFD4E6", 0.2), (100, "#FF6EA6", 0)],
     bry=40,
 )
 ORANGE = dict(
     base=[(0, "#FFE082"), (30, "#FF8C24"), (62, "#E8502A"), (86, "#C93C36"), (100, "#B82E42")],
     bounce=[(0, "#FF7388", 0.7), (46, "#FF7388", 0.3), (100, "#FF7388", 0)],
-    crown=[(0, "#FFF4C4", 0.55), (55, "#FFE082", 0.2), (100, "#FF8C24", 0)],
     bry=40,
 )
 
@@ -182,26 +173,38 @@ def _map(box, x, y):
     return bx + (x - 8) / 112 * bw, by + (y - 8) / 112 * bh
 
 
+def base_stops(ramp):
+    return stops(ramp["base"] if ramp.get("metal") else matte(ramp["base"]))
+
+
+def crown_glow(doc, name, ramp, box):
+    """Upper-left bloom, for metal ramps only (scripts/lib/shine.py)."""
+    if not ramp.get("metal"):
+        return ""
+    _, _, bw, bh = box
+    cx, cy = _map(box, 56, 24)
+    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(34 * (bw + bh) / 2 / 112)}">
+{stops(ramp["crown"])}
+    </radialGradient>''')
+    return (f'      <ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(34 * bw / 112)}" ry="{f(18 * bh / 112)}" transform="rotate(-10 {f(cx)} {f(cy)})" '
+            f'fill="url(#@{name}-crown)" />\n')
+
+
 def volume(doc, name, shapes, ramp, box, blur_ok=True):
-    """3-pass base/bounce/crown volume. shapes: list of svg shape elements (no fill)."""
+    """Base and bounce volume, plus a crown glow on metal. shapes: list of svg shape elements (no fill)."""
     bx, by, bw, bh = box
     S = (bw + bh) / 2 / 112
     cx, cy = _map(box, 58, 46)
     fx, fy = _map(box, 46, 24)
     base = f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(76 * S)}" fx="{f(fx)}" fy="{f(fy)}">
-{stops(ramp["base"])}
+{base_stops(ramp)}
     </radialGradient>'''
     bcx, bcy = _map(box, 64, 122)
     bounce = f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="{f(bcx)}" cy="{f(bcy)}" r="{f(44 * S)}">
 {stops(ramp["bounce"])}
     </radialGradient>'''
-    ccx, ccy = _map(box, 56, 24)
-    crown = f'''<radialGradient id="@{name}-crown" gradientUnits="userSpaceOnUse" cx="{f(ccx)}" cy="{f(ccy)}" r="{f(34 * S)}">
-{stops(ramp["crown"])}
-    </radialGradient>'''
     doc.d(f"{name}-base", base)
     doc.d(f"{name}-bounce", bounce)
-    doc.d(f"{name}-crown", crown)
     inner = "".join(shapes)
     if len(shapes) == 1:
         doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}">{inner}</clipPath>')
@@ -210,31 +213,25 @@ def volume(doc, name, shapes, ramp, box, blur_ok=True):
         doc.d(f"clip-{name}", f'<mask id="@clip-{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF">{inner}</g></mask>')
         clip = f'mask="url(#@clip-{name})"'
     bex, bey = _map(box, 64, 121)
-    cex, cey = _map(box, 56, 24)
     return f'''<g fill="url(#@{name}-base)">{inner}</g>
     <g {clip}>
       <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", 22) * bh / 112)}" fill="url(#@{name}-bounce)" />
-      <ellipse cx="{f(cex)}" cy="{f(cey)}" rx="{f(34 * bw / 112)}" ry="{f(18 * bh / 112)}" transform="rotate(-10 {f(cex)} {f(cey)})" fill="url(#@{name}-crown)" />
-    </g>'''
+{crown_glow(doc, name, ramp, box)}    </g>'''
 
 
 def face_sphere(doc, ramp=YELLOW, extra_clipped="", name="face"):
     """The anchor sphere, verbatim geometry of 1f97a (id 'face' => @face-base etc.)."""
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><circle cx="64" cy="64" r="56" /></clipPath>')
     doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" {T.SPHERE}>
-{stops(ramp["base"])}
+{base_stops(ramp)}
     </radialGradient>''')
     doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" {T.GLOW_BOX}>
 {stops(ramp["bounce"])}
-    </radialGradient>''')
-    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" {T.GLOW_BOX}>
-{stops(ramp["crown"])}
     </radialGradient>''')
     return f'''<g id="layer-face-sphere">
     <circle cx="64" cy="64" r="56" fill="url(#@{name}-base)" />
     <g clip-path="url(#@clip-{name})">
       <ellipse {T.BOUNCE_ELL} fill="url(#@{name}-bounce)" />
-      <ellipse {T.CROWN_ELL} fill="url(#@{name}-crown)" />
 {extra_clipped}
     </g>
   </g>'''
@@ -625,8 +622,8 @@ HEARTS = {
 }
 
 
-def heart(doc, name, fam, place=None, with_spec=True, glow=True, extra_clipped=""):
-    """Plump lineless heart: base volume + bounce + lobe glows + spec pill (2764 construction)."""
+def heart(doc, name, fam, place=None, extra_clipped=""):
+    """Plump lineless heart: base volume + bounce (2764 construction)."""
     pl = place or Place()
     fm = HEARTS[fam] if isinstance(fam, str) else fam
     d = pl.d(HEART_D)
@@ -638,7 +635,7 @@ def heart(doc, name, fam, place=None, with_spec=True, glow=True, extra_clipped="
     cx, cy = mp(56, 46)
     fx, fy = mp(42, 28)
     doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(76 * s)}" fx="{f(fx)}" fy="{f(fy)}">
-      <stop offset="0%" stop-color="{fm["hl"]}" />
+      <stop offset="0%" stop-color="{fm["core"]}" />
       <stop offset="26%" stop-color="{fm["core"]}" />
       <stop offset="56%" stop-color="{mix(fm["core"], fm["fall"], 0.48)}" />
       <stop offset="84%" stop-color="{fm["fall"]}" />
@@ -650,36 +647,11 @@ def heart(doc, name, fam, place=None, with_spec=True, glow=True, extra_clipped="
       <stop offset="48%" stop-color="{mix(fm["bounce"], fm["core"], 0.35)}" stop-opacity="0.34" />
       <stop offset="100%" stop-color="{fm["fall"]}" stop-opacity="0" />
     </radialGradient>''')
-    lx, ly = mp(37, 36)
-    rx_, ry_ = mp(89, 37)
-    gl = mix(fm["hl"], "#FFFFFF", 0.3)
-    doc.d(f"{name}-glow-l", f'''<radialGradient id="@{name}-glow-l" gradientUnits="userSpaceOnUse" cx="{f(lx)}" cy="{f(ly)}" r="{f(24 * s)}">
-      <stop offset="0%" stop-color="{gl}" stop-opacity="0.62" />
-      <stop offset="55%" stop-color="{mix(fm["hl"], fm["core"], 0.5)}" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="{fm["core"]}" stop-opacity="0" />
-    </radialGradient>''')
-    doc.d(f"{name}-glow-r", f'''<radialGradient id="@{name}-glow-r" gradientUnits="userSpaceOnUse" cx="{f(rx_)}" cy="{f(ry_)}" r="{f(20 * s)}">
-      <stop offset="0%" stop-color="{mix(fm["hl"], "#FFFFFF", 0.1)}" stop-opacity="0.42" />
-      <stop offset="55%" stop-color="{mix(fm["hl"], fm["core"], 0.6)}" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="{fm["core"]}" stop-opacity="0" />
-    </radialGradient>''')
-    doc.d(f"{name}-spec", f'''<linearGradient id="@{name}-spec" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.58" />
-      <stop offset="100%" stop-color="{mix(fm["hl"], "#FFFFFF", 0.5)}" stop-opacity="0.12" />
-    </linearGradient>''')
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><path d="{d}" /></clipPath>')
     ex, ey = mp(64, 112)
-    l1 = mp(37, 36)
-    l2 = mp(89, 37)
-    sp = mp(32.5, 34.5)
-    spec = f'<ellipse cx="{f(sp[0])}" cy="{f(sp[1])}" rx="{f(9.5 * s)}" ry="{f(5 * s)}" transform="rotate(-34 {f(sp[0])} {f(sp[1])})" fill="url(#@{name}-spec)" />' if with_spec else ""
-    glows = (f'<ellipse cx="{f(l1[0])}" cy="{f(l1[1])}" rx="{f(22 * s)}" ry="{f(17 * s)}" transform="rotate(-18 {f(l1[0])} {f(l1[1])})" fill="url(#@{name}-glow-l)" />\n'
-             f'      <ellipse cx="{f(l2[0])}" cy="{f(l2[1])}" rx="{f(18 * s)}" ry="{f(14 * s)}" transform="rotate(14 {f(l2[0])} {f(l2[1])})" fill="url(#@{name}-glow-r)" />') if glow else ""
     return d, f'''<path d="{d}" fill="url(#@{name}-base)" />
     <g clip-path="url(#@clip-{name})">
       <ellipse cx="{f(ex)}" cy="{f(ey)}" rx="{f(48 * s)}" ry="{f(26 * s)}" fill="url(#@{name}-bounce)" />
-      {glows}
-      {spec}
 {extra_clipped}
     </g>'''
 
@@ -700,40 +672,34 @@ import re as _re
 
 
 def fam_ramp(fam):
-    """Volume ramp (base/bounce/crown) from a heart family so any shape can reuse the family colours."""
+    """Volume ramp (base/bounce) from a heart family so any shape can reuse the family colours."""
     fm = HEARTS[fam] if isinstance(fam, str) else fam
     return dict(
         base=[(0, fm["hl"]), (26, fm["core"]), (56, mix(fm["core"], fm["fall"], 0.48)), (84, fm["fall"]), (100, fm["rim"])],
         bounce=[(0, fm["bounce"], 0.72), (48, mix(fm["bounce"], fm["core"], 0.35), 0.34), (100, fm["fall"], 0)],
-        crown=[(0, mix(fm["hl"], "#FFFFFF", 0.35), 0.55), (55, mix(fm["hl"], fm["core"], 0.5), 0.2), (100, fm["core"], 0)],
         bry=40,
     )
 
 
 def volume_masked(doc, name, mask_children, ramp, box, inside=""):
-    """3-pass volume clipped by an arbitrary white-filled/stroked mask (unions, strokes with round caps...)."""
+    """volume() clipped by an arbitrary white-filled/stroked mask (unions, strokes with round caps...)."""
     bx, by, bw, bh = box
     S = (bw + bh) / 2 / 112
     cx, cy = _map(box, 58, 46)
     fx, fy = _map(box, 46, 24)
     bcx, bcy = _map(box, 64, 122)
-    ccx, ccy = _map(box, 56, 24)
     doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(76 * S)}" fx="{f(fx)}" fy="{f(fy)}">
-{stops(ramp["base"])}
+{base_stops(ramp)}
     </radialGradient>''')
     doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="{f(bcx)}" cy="{f(bcy)}" r="{f(44 * S)}">
 {stops(ramp["bounce"])}
-    </radialGradient>''')
-    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" gradientUnits="userSpaceOnUse" cx="{f(ccx)}" cy="{f(ccy)}" r="{f(34 * S)}">
-{stops(ramp["crown"])}
     </radialGradient>''')
     doc.d(f"clip-{name}", f'<mask id="@clip-{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{mask_children}</mask>')
     bex, bey = _map(box, 64, 121)
     return f'''<g mask="url(#@clip-{name})">
       <rect x="0" y="0" width="128" height="128" fill="url(#@{name}-base)" />
       <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", 22) * bh / 112)}" fill="url(#@{name}-bounce)" />
-      <ellipse cx="{f(ccx)}" cy="{f(ccy)}" rx="{f(34 * bw / 112)}" ry="{f(18 * bh / 112)}" transform="rotate(-10 {f(ccx)} {f(ccy)})" fill="url(#@{name}-crown)" />
-{inside}
+{crown_glow(doc, name, ramp, box)}{inside}
     </g>'''
 
 

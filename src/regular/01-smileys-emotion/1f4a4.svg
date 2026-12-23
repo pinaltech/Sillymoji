@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4a4 desc-1f4a4">
   <title id="title-1f4a4">ZZZ (U+1F4A4)</title>
-  <desc id="desc-1f4a4">Sillymoji ZZZ: three plump glossy periwinkle-blue letter Zs growing in size up and to the right, shaded with the Blue Ramp and a soft periwinkle bounce.</desc>
+  <desc id="desc-1f4a4">Sillymoji ZZZ: three plump periwinkle-blue letter Zs growing in size up and to the right, shaded with the Blue Ramp and a soft periwinkle bounce.</desc>
 
   <defs>
     <filter id="s1f4a4-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -8,7 +8,7 @@
     <filter id="s1f4a4-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f4a4-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <radialGradient id="s1f4a4-zzz-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="45.32" r="73.96" fx="46.64" fy="23.71">
-      <stop offset="0%" stop-color="#8CE6FF" />
+      <stop offset="0%" stop-color="#2EA6FF" />
       <stop offset="26%" stop-color="#2EA6FF" />
       <stop offset="56%" stop-color="#2D85F8" />
       <stop offset="84%" stop-color="#2B62F0" />
@@ -19,11 +19,6 @@
       <stop offset="48%" stop-color="#6797FF" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#2B62F0" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f4a4-zzz-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="23.71" r="33.09">
-      <stop offset="0%" stop-color="#B4EFFF" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#5DC6FF" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#2EA6FF" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1f4a4-clip-zzz" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 16 95 L 35 95 L 16 112 L 35 112" fill="none" stroke="#FFFFFF" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 37 56 L 62 56 L 37 79 L 62 79" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 76 15 L 110 15 L 76 47 L 110 47" fill="none" stroke="#FFFFFF" stroke-width="10.6" stroke-linecap="round" stroke-linejoin="round" /></mask>
   </defs>
 
@@ -32,7 +27,6 @@
     <g mask="url(#s1f4a4-clip-zzz)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f4a4-zzz-base)" />
       <ellipse cx="64" cy="118.98" rx="48.21" ry="39.29" fill="url(#s1f4a4-zzz-bounce)" />
-      <ellipse cx="56.29" cy="23.71" rx="32.79" ry="17.68" transform="rotate(-10 56.29 23.71)" fill="url(#s1f4a4-zzz-crown)" />
 
     </g>
   </g>

@@ -14,7 +14,7 @@
     </radialGradient>
     <clipPath id="s1f573-clip-rim"><ellipse cx="64" cy="70" rx="54" ry="33" /></clipPath>
     <radialGradient id="s1f573-rim-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="59.39" r="59.04" fx="46.64" fy="46.43">
-      <stop offset="0%" stop-color="#FFD9A6" />
+      <stop offset="0%" stop-color="#E6A56A" />
       <stop offset="30%" stop-color="#E6A56A" />
       <stop offset="62%" stop-color="#BA7342" />
       <stop offset="86%" stop-color="#96553A" />
@@ -25,11 +25,6 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f573-rim-crown" gradientUnits="userSpaceOnUse" cx="56.29" cy="46.43" r="26.41">
-      <stop offset="0%" stop-color="#FFE9C4" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFD9A6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#E6A56A" stop-opacity="0" />
-    </radialGradient>
   </defs>
 
   <g id="layer-ground">
@@ -37,7 +32,6 @@
     <g fill="url(#s1f573-rim-base)"><ellipse cx="64" cy="70" rx="54" ry="33" /></g>
     <g clip-path="url(#s1f573-clip-rim)">
       <ellipse cx="64" cy="103.59" rx="48.21" ry="23.57" fill="url(#s1f573-rim-bounce)" />
-      <ellipse cx="56.29" cy="46.43" rx="32.79" ry="10.61" transform="rotate(-10 56.29 46.43)" fill="url(#s1f573-rim-crown)" />
     </g>
   </g>
 

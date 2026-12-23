@@ -9,6 +9,7 @@ First release.
 ### Emoji
 - **Unicode 18.0 RGI catalog (`src/regular/`, 3,972 SVGs):** every RGI emoji across the ten Unicode groups, drawn on a `128x128` grid with the locked honey-gold tokens in `tokens/palette.json`.
   - Every group is reviewed against `docs/QUALITY_RUBRIC.md` and drawn to stay readable at `16px` on light and dark backgrounds.
+  - Surfaces are matte, shaded by colour from the upper left. Only glass, metal, gems, ice, and water carry a shine.
   - Flags wave without distorting their emblems: discs, stars, crests, and lettering keep their true shape. Canada's maple leaf, the maps of Cyprus and Kosovo, and the Arabic lettering on Iraq and Saudi Arabia use real outlines.
   - Globes and the map of Japan use real coastlines.
   - Swimmers, golfers, and water polo players differ between the neutral, woman, and man versions.

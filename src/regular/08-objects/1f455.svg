@@ -4,14 +4,12 @@
 
   <defs>
     <clipPath id="s1f455-p0-mask"><path d="M 40 14 Q 64 30 88 14 L 120 34 L 108 62 L 94 54 V 114 H 34 V 54 L 20 62 L 8 34 Z" /></clipPath>
-    <radialGradient id="s1f455-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="48" r="82.88" fx="41.6" fy="26"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f455-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="48" r="82.88" fx="41.6" fy="26"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s1f455-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="51.52"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f455-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="31" r="35.84"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1f455-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f455-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-crown)" /><ellipse cx="41.6" cy="34" rx="19.04" ry="6.7" transform="rotate(-24 41.6 34)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f455-blur-11)" /></g>
+    <g clip-path="url(#s1f455-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
     <path d="M 42 15 Q 64 32 86 15" fill="none" stroke="#178CE0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />

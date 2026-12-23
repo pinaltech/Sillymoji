@@ -68,7 +68,7 @@ def _(g):
     lit(g, "cut", cut, "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
-@sym("27bf", "free-standing glossy orange double curly loop: a ribbon that swings through two clear round loops side by side")
+@sym("27bf", "free-standing orange double curly loop: a ribbon that swings through two clear round loops side by side")
 def _(g):
     pts = []
     n = 160

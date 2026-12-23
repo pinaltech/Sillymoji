@@ -1,23 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-24cd desc-24cd">
   <title id="title-24cd">Circled latin capital letter x (U+24CD)</title>
-  <desc id="desc-24cd">Sillymoji circled latin capital letter x: circled latin capital letter x: a glossy teal disc with bold pearl text</desc>
+  <desc id="desc-24cd">Sillymoji circled latin capital letter x: circled latin capital letter x: a teal disc with bold pearl text</desc>
 
   <defs>
     <clipPath id="s24cd-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
-    <radialGradient id="s24cd-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s24cd-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s24cd-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s24cd-p0-crown" gradientUnits="userSpaceOnUse" cx="46.08" cy="27.04" r="35.84"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
-    <filter id="s24cd-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s24cd-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M89 0Q69 0 59 -17Q49 -34 58 -51L215 -362Q218 -370 215 -378L63 -679Q54 -696 64 -713Q74 -730 94 -730H167Q193 -730 214.5 -716Q236 -702 246 -678L333 -469Q333 -468 334 -468Q335 -468 335 -469L422 -678Q432 -702 453.5 -716Q475 -730 501 -730H570Q589 -730 599.5 -713Q610 -696 601 -679L449 -378Q446 -370 449 -362L606 -51Q615 -34 604.5 -17Q594 0 575 0H498Q472 0 451 -14.5Q430 -29 420 -53L331 -271Q331 -272 330 -272Q329 -272 329 -271L240 -53Q230 -29 208.5 -14.5Q187 0 162 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="24.65" stroke-linejoin="round" transform="matrix(0.07 0 0 0.07 39.75 90.66)" /></mask>
     <linearGradient id="s24cd-p1-base" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="98" y2="98"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
     <radialGradient id="s24cd-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="100.04" r="31.28"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s24cd-p1-crown" gradientUnits="userSpaceOnUse" cx="53.12" cy="41.56" r="21.76"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s24cd-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p0-crown)" /><ellipse cx="41.6" cy="30.4" rx="19.04" ry="7.36" transform="rotate(-24 41.6 30.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s24cd-blur-11)" /></g>
+    <g clip-path="url(#s24cd-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p0-bounce)" /></g>
   </g>
   <g id="layer-p1">
-    <g mask="url(#s24cd-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p1-crown)" /></g>
+    <g mask="url(#s24cd-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s24cd-p1-bounce)" /></g>
   </g>
 </svg>

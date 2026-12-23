@@ -186,7 +186,7 @@ def run(filters):
             continue
         phrase, layers, base = fn()
         layers = emblem.settle(stem, layers)
-        flaglib.build(stem, f"Flag: {name} ({title_codes(stem)})", f"Sillymoji flag of {subject} emoji: {phrase}, with satin wave overlay and periwinkle hem.",
+        flaglib.build(stem, f"Flag: {name} ({title_codes(stem)})", f"Sillymoji flag of {subject} emoji: {phrase}, with soft wave shading and periwinkle hem.",
                       layers, keys_used(layers, base), base=base)
         n += 1
     print(f"wrote {n} of {len(CORE)} core flags")

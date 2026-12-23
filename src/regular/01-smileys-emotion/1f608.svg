@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f608-horn-l-base" gradientUnits="userSpaceOnUse" cx="27.64" cy="9.57" r="28.5" fx="22.93" fy="1.71">
-      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="0%" stop-color="#B06BFF" />
       <stop offset="30%" stop-color="#B06BFF" />
       <stop offset="62%" stop-color="#7A3DE6" />
       <stop offset="88%" stop-color="#4D24A8" />
@@ -15,14 +15,9 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f608-horn-l-crown" gradientUnits="userSpaceOnUse" cx="26.86" cy="1.71" r="12.75">
-      <stop offset="0%" stop-color="#F9ECFF" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#E6BAFF" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#B06BFF" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f608-clip-horn-l"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></clipPath>
     <radialGradient id="s1f608-horn-r-base" gradientUnits="userSpaceOnUse" cx="95.64" cy="9.57" r="28.5" fx="90.93" fy="1.71">
-      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="0%" stop-color="#B06BFF" />
       <stop offset="30%" stop-color="#B06BFF" />
       <stop offset="62%" stop-color="#7A3DE6" />
       <stop offset="88%" stop-color="#4D24A8" />
@@ -33,15 +28,10 @@
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f608-horn-r-crown" gradientUnits="userSpaceOnUse" cx="94.86" cy="1.71" r="12.75">
-      <stop offset="0%" stop-color="#F9ECFF" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#E6BAFF" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#B06BFF" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f608-clip-horn-r"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></clipPath>
     <clipPath id="s1f608-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f608-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#F2D6FF" />
+      <stop offset="0%" stop-color="#CB96FF" />
       <stop offset="26%" stop-color="#CB96FF" />
       <stop offset="56%" stop-color="#A062FF" />
       <stop offset="84%" stop-color="#7438E6" />
@@ -51,11 +41,6 @@
       <stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.72" />
       <stop offset="46%" stop-color="#C85AF0" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#9E5CFF" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="s1f608-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F9ECFF" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#E6BAFF" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#CB96FF" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="s1f608-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
@@ -120,12 +105,10 @@
     <g fill="url(#s1f608-horn-l-base)"><path d="M 20 38 C 8 26 8 8 20 -4 C 24 10 34 18 50 22 Z" /></g>
     <g clip-path="url(#s1f608-clip-horn-l)">
       <ellipse cx="30" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f608-horn-l-bounce)" />
-      <ellipse cx="26.86" cy="1.71" rx="13.36" ry="6.43" transform="rotate(-10 26.86 1.71)" fill="url(#s1f608-horn-l-crown)" />
     </g>
     <g fill="url(#s1f608-horn-r-base)"><path d="M 108 38 C 120 26 120 8 108 -4 C 104 10 94 18 78 22 Z" /></g>
     <g clip-path="url(#s1f608-clip-horn-r)">
       <ellipse cx="98" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f608-horn-r-bounce)" />
-      <ellipse cx="94.86" cy="1.71" rx="13.36" ry="6.43" transform="rotate(-10 94.86 1.71)" fill="url(#s1f608-horn-r-crown)" />
     </g>
   </g>
 
@@ -133,7 +116,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f608-face-base)" />
     <g clip-path="url(#s1f608-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f608-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f608-face-crown)" />
 
     </g>
   </g>

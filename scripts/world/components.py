@@ -39,7 +39,7 @@ for _stem, _key, _nm in (("1f3fb", "1f3fb", "light"), ("1f3fc", "1f3fc", "medium
             if k in ("1f3fe", "1f3ff"):
                 inner_rim(g, 0.5 if k == "1f3ff" else 0.38)
         return fn
-    sym(_stem, f"satin rounded-square swatch of the Fitzpatrick {_nm} skin tone, with a lit upper-left highlight, a richer lower rim and one uninterrupted surface")(_mk(_key))
+    sym(_stem, f"satin rounded-square swatch of the Fitzpatrick {_nm} skin tone, with a richer lower rim and one uninterrupted surface")(_mk(_key))
 
 
 # The four hair swatches share one bust seen from behind: the hair fills the tile and no blank face shows.
@@ -57,12 +57,10 @@ def _hair_mass(g, shape, ramp, bbox):
     P(g, shape, ramp, sh=False, gloss=False, bbox=bbox, crown=0.45, clip=TILE_D)
 
 
-def _strands(g, key, grooves, sheens, groove_color, groove_op, sheen_op):
+def _strands(g, grooves, groove_color, groove_op):
     """Grooves fan out from the crown and end in the notches of the hem."""
     for q in grooves:
         HL(g, Shape().fill(taper_d(*q, 0.5, 2.6)), op=groove_op, color=groove_color, blur=0.7)
-    for d, w, k in sheens:
-        HL(g, d, w, sheen_op * k, color=PAL["hair"][key]["sheen"])
 
 
 @sym("1f9b0", "red hair swatch: a pearl tile with long wavy copper-red hair seen from behind, falling over the shoulders in uneven soft locks")
@@ -74,13 +72,10 @@ def _(g):
             "C 33 100 28 97 29 92 C 30 86 35 81 34 73 C 33 65 32 60 33 52 C 34 33 44 22 63 21 Z")
     # the pale sheen colour as a bounce makes the hem look see-through over the shoulders
     _hair_mass(g, hair, dict(hair_ramp("red"), bounce=PAL["hair"]["red"]["mid"]), (29, 20, 99, 110))
-    _strands(g, "red",
-             [((58, 27), (40, 36), (52, 66), (37, 97)), ((61, 27), (50, 46), (63, 72), (48, 102)),
+    _strands(g, [((58, 27), (40, 36), (52, 66), (37, 97)), ((61, 27), (50, 46), (63, 72), (48, 102)),
               ((65, 27), (66, 50), (74, 78), (62, 106)), ((68, 28), (82, 46), (74, 74), (76, 103)),
               ((71, 30), (96, 42), (80, 72), (87, 98))],
-             [("M 39 51 C 40 44 43 39 47.5 35.5", 4, 1), ("M 60.5 44 C 60.5 54 62.5 63 62 73", 3, 0.6),
-              ("M 39.5 62 C 40 69 39.5 75 37 81", 2.8, 0.6), ("M 80 50 C 83 60 80 70 81 78", 2.4, 0.4)],
-             PAL["hair"]["red"]["core"], 0.5, 0.6)
+             PAL["hair"]["red"]["core"], 0.5)
 
 
 @sym("1f9b1", "curly hair swatch: a pearl tile with a full round cloud of chestnut curls seen from behind above the shoulders")
@@ -97,7 +92,7 @@ def _(g):
     for x, y, rad, turn in (
             (63, 31, 7, 1), (79, 36, 6.5, -1), (48, 37, 7, -1), (91, 48, 6.5, 1), (36, 51, 7, 1), (70, 49, 8, 1), (54, 53, 8, -1),
             (82, 59, 7.5, -1), (39, 68, 7.5, -1), (66, 67, 8, -1), (52, 74, 7, 1), (80, 75, 7, 1), (93, 66, 6, -1), (66, 83, 6.2, 1)):
-        # either way round, the outer turn leaves 180..290 deg (the lit side) open, and the sheen fills that gap
+        # either way round, the outer turn leaves 180..290 deg (the lit side) open
         a0 = 290 if turn > 0 else 180
         pts = []
         for k in range(17):
@@ -105,7 +100,6 @@ def _(g):
             a, q = math.radians(a0 + turn * sweep), rad * (1 - 0.6 * max(0, sweep - 190) / 260)
             pts.append((x + q * math.cos(a), y + q * math.sin(a)))
         HL(g, catmull(pts), 2.0, 0.55, color=h["core"], blur=0.5)
-        HL(g, arc(x, y, rad, 195, 275), 2.0, 0.6, color=h["sheen"], blur=0.6)
 
 
 @sym("1f9b3", "white hair swatch: a slate tile with a rounded silver-white bob seen from behind, the nape and shoulders showing below it")
@@ -116,15 +110,12 @@ def _(g):
     hair = ("M 64 21 C 86 21 97 36 98 55 C 99 67 99 74 95 81 C 92 87 86 90 80 90 C 76 93 70 94 65 92 "
             "C 59 94 52 93 48 90 C 42 90 36 87 33 81 C 29 74 29 67 30 55 C 31 36 42 21 64 21 Z")
     _hair_mass(g, hair, hair_ramp("silver"), (29, 20, 99, 96))
-    _strands(g, "silver",
-             [((59, 27), (38, 36), (36, 66), (48, 90)), ((63, 27), (56, 44), (58, 72), (65, 92)),
+    _strands(g, [((59, 27), (38, 36), (36, 66), (48, 90)), ((63, 27), (56, 44), (58, 72), (65, 92)),
               ((68, 27), (86, 38), (92, 66), (80, 90))],
-             [("M 36 51 C 37 44 39.5 39 43.5 35", 4.2, 1), ("M 50 52 C 49 60 50 68 52 76", 3, 0.75),
-              ("M 73 44 C 77 54 78 64 76 74", 2.8, 0.6)],
-             PAL["hair"]["silver"]["core"], 0.6, 0.9)
+             PAL["hair"]["silver"]["core"], 0.6)
 
 
-@sym("1f9b2", "bald swatch: a pearl tile with a smooth glossy bald head seen from behind, with ears, neck and shoulders in the sunset-yellow skin ramp")
+@sym("1f9b2", "bald swatch: a pearl tile with a smooth bald head seen from behind, with ears, neck and shoulders in the sunset-yellow skin ramp")
 def _(g):
     tile(g, "pearl", hem=True)
     sk = skin_ramp("yellow")
@@ -135,4 +126,3 @@ def _(g):
     # full, rounded base = the back of a skull; a tapered one reads as the chin of a blank face
     head = "M 64 23 C 84 23 94.5 36 94.5 54 C 94.5 68 91 78 84 84 C 79 88 72 89.5 64 89.5 C 56 89.5 49 88 44 84 C 37 78 33.5 68 33.5 54 C 33.5 36 44 23 64 23 Z"
     P(g, head, dict(sk, bounce=sk["falloff"]), sh=False, gloss=False, bbox=(33, 23, 95, 95), crown=0.8)
-    HL(g, "M 43.5 49 C 45 41 50 35 58 32", 4.4, 0.75)

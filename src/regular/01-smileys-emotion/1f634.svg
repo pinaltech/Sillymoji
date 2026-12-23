@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f634 desc-1f634">
   <title id="title-1f634">Sleeping Face (U+1F634)</title>
-  <desc id="desc-1f634">Sillymoji sleeping face on a lineless circular honey-gold sphere with peaceful downward closed-eye arcs, a tiny open mouth and glossy blue letter Zs drifting up from the head.</desc>
+  <desc id="desc-1f634">Sillymoji sleeping face on a lineless circular honey-gold sphere with peaceful downward closed-eye arcs, a tiny open mouth and blue letter Zs drifting up from the head.</desc>
 
   <defs>
     <radialGradient id="s1f634-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f634-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f634-clip-face">
@@ -73,7 +67,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f634-face-base)" />
     <g clip-path="url(#s1f634-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f634-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f634-face-crown)" />
     </g>
   </g>
 

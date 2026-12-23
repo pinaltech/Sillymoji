@@ -77,8 +77,7 @@ VERT = 'x1="50%" y1="0%" x2="50%" y2="100%"'
 
 def face_grads():
     return (rad("face-base", T.SPHERE, *T.FACE["base"]),
-            rad("face-bounce", T.GLOW_BOX, *T.FACE["bounce"]),
-            rad("face-crown", T.GLOW_BOX, *T.FACE["crown"]))
+            rad("face-bounce", T.GLOW_BOX, *T.FACE["bounce"]))
 
 
 def eye_base(mid, low):
@@ -111,7 +110,7 @@ def ell(cx, cy, rx, ry, attrs):
 def sphere(extra=(), outline=None):
     shape = f'<path d="{outline}" fill="url(#@face-base)" />' if outline else '<circle cx="64" cy="64" r="56" fill="url(#@face-base)" />'
     rows = [f'<ellipse {T.BOUNCE_ELL} fill="url(#@face-bounce)" />',
-            f'<ellipse {T.CROWN_ELL} fill="url(#@face-crown)" />', *extra]
+            *extra]
     return (f'  <g id="layer-face-sphere">\n    {shape}\n    <g clip-path="url(#@clip-face)">\n'
             + "".join(f"      {r}\n" for r in rows) + "    </g>\n  </g>")
 
@@ -355,7 +354,7 @@ def g_1f97a():
     brow_r = brow_l.moved("brow-r", flip)
     pout = Ink("mouth", [(55, 100.2), (64, 90.8), (73, 100.2)], 3.6, [(54.6, 97.9), (64, 88.6), (73.4, 97.9)], 2.9, 7.4, "#C2661F")
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 68.5, 15, 16.5), brow_l.clip(), brow_r.clip(), pout.clip()), blurs(SHADOW, RIDGE), join(*face_grads()), *big_eye_grads()]
-    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor", "Lineless circular yellow pleading face emoji with silky honey shading from a pale lemon crown through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
+    return svg("1f97a", "Pleading Face (U+1F97A) — Sillymoji v0.1.0 Anchor", "Lineless circular yellow pleading face emoji with silky honey shading from clear yellow through golden yellow to an amber lower-right rim, oversized glossy cocoa-plum eyes seated on soft translucent cream lower rims with amber lower glow and crisp dual catchlights, classic concave-up pleading eyebrows, and a small sculpted inverted-U frown.",
                defs, [sphere(), *big_eyes(68.5, 7.5, 2.6), ink_pair("layer-eyebrows", "brow", brow_l, brow_r), ink_mouth(pout)])
 
 
@@ -443,18 +442,12 @@ def g_2764():
     heart = ("M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 "
              "C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z")
     defs = [clips(("heart", f'<path d="{heart}" />')),
-            join(rad("heart-base", f'{USER} cx="56" cy="46" r="76" fx="42" fy="28"', (0, "#FFB58A"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")),
-                 rad("heart-bounce", f'{USER} cx="64" cy="116" r="46"', (0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)),
-                 rad("lobe-glow-l", f'{USER} cx="37" cy="36" r="24"', (0, "#FFD4B8", 0.62), (55, "#FF8C7A", 0.22), (100, "#FF5454", 0)),
-                 rad("lobe-glow-r", f'{USER} cx="89" cy="37" r="20"', (0, "#FFC7A8", 0.42), (55, "#FF7878", 0.14), (100, "#EE2B47", 0)),
-                 lin("spec-pill", 'x1="20%" y1="0%" x2="80%" y2="100%"', (0, "#FFFDF8", 0.58), (100, "#FFD8C4", 0.12)))]
+            join(rad("heart-base", f'{USER} cx="56" cy="46" r="76" fx="42" fy="28"', (0, "#FF5454"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")),
+                 rad("heart-bounce", f'{USER} cx="64" cy="116" r="46"', (0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)))]
     body = f'''  <g id="layer-heart">
     <path d="{heart}" fill="url(#@heart-base)" />
     <g clip-path="url(#@clip-heart)">
       <ellipse cx="64" cy="112" rx="48" ry="26" fill="url(#@heart-bounce)" />
-      <ellipse cx="37" cy="36" rx="22" ry="17" transform="rotate(-18 37 36)" fill="url(#@lobe-glow-l)" />
-      <ellipse cx="89" cy="37" rx="18" ry="14" transform="rotate(14 89 37)" fill="url(#@lobe-glow-r)" />
-      <ellipse cx="32.5" cy="34.5" rx="9.5" ry="5.0" transform="rotate(-34 32.5 34.5)" fill="url(#@spec-pill)" />
     </g>
   </g>'''
     return svg("2764", "Red Heart (U+2764)", "Sillymoji plump lineless red heart emoji shaded with our multi-hue Red Ramp from sunlit peach-coral highlight through vermilion and crimson-berry to a hot rose-pink bottom ambient bounce.", defs, [body])
@@ -468,9 +461,8 @@ def g_1f480():
     socket = lambda x, rot: f'<ellipse cx="{x}" cy="60" rx="13" ry="14.5" transform="rotate({rot} {x} 60)" />'
     defs = [clips(("skull", f'<path d="{skull}" />'), ("eye-l", socket(44, 8)), ("eye-r", socket(84, -8)), ("jaw", f'<path d="{jaw}" />')),
             blurs(SHADOW, ("soft", 3.2)),
-            "\n".join([rad("base", f'{USER} cx="58" cy="46" r="76" fx="46" fy="24"', (0, "#FFFFFF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")),
+            "\n".join([rad("base", f'{USER} cx="58" cy="46" r="76" fx="46" fy="24"', (0, "#FAF9FF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")),
                        rad("bounce", f'{USER} cx="64" cy="122" r="44"', (0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)),
-                       rad("crown", f'{USER} cx="56" cy="24" r="34"', (0, "#FFFFFF", 0.8), (55, "#FFFFFF", 0.28), (100, "#FFFFFF", 0)),
                        rad("cheek", f'{USER} cx="0" cy="0" r="1" gradientTransform="translate(26 84) scale(14 10)"', (0, "#FFC9DA", 0.34), (100, "#FFC9DA", 0)),
                        lin("socket", 'x1="46%" y1="0%" x2="54%" y2="100%"', *T.lens(46)),
                        rad("caustic-l", f'{USER} cx="44" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
@@ -480,7 +472,6 @@ def g_1f480():
     <path d="{skull}" fill="url(#@base)" />
     <g clip-path="url(#@clip-skull)">
       <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#@bounce)" />
-      <ellipse cx="56" cy="24" rx="34" ry="18" transform="rotate(-10 56 24)" fill="url(#@crown)" />
       <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
       <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
 

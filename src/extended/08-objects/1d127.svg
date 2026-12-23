@@ -4,13 +4,11 @@
 
   <defs>
     <clipPath id="s1d127-p0-mask"><path d="M 46.57 49.66 C 45.13 46.49 46.73 44 50.21 44 L 77.79 44 C 81.27 44 82.87 46.49 81.43 49.66 L 67.64 79.99 C 65.6 84.48 62.4 84.48 60.36 79.99 Z" /></clipPath>
-    <radialGradient id="s1d127-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="46.72" r="79.92" fx="44" fy="22.96"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d127-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="46.72" r="79.92" fx="44" fy="22.96"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d127-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1d127-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="28.36" r="34.56"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1d127-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1d127-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d127-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d127-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d127-p0-crown)" /><ellipse cx="44" cy="31.6" rx="17" ry="7.14" transform="rotate(-24 44 31.6)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1d127-blur-11)" /></g>
+    <g clip-path="url(#s1d127-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d127-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d127-p0-bounce)" /></g>
   </g>
 </svg>

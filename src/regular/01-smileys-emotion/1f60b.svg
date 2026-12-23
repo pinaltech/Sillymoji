@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f60b desc-1f60b">
   <title id="title-1f60b">Face Savoring Food (U+1F60B)</title>
-  <desc id="desc-1f60b">Sillymoji face savoring food on a lineless circular honey-gold sphere with happy upward closed-eye arcs, a contented closed smile and a glossy coral tongue poking out between the lips to one side.</desc>
+  <desc id="desc-1f60b">Sillymoji face savoring food on a lineless circular honey-gold sphere with happy upward closed-eye arcs, a contented closed smile and a coral tongue poking out between the lips to one side.</desc>
 
   <defs>
     <radialGradient id="s1f60b-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f60b-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f60b-clip-face">
@@ -91,7 +85,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f60b-face-base)" />
     <g clip-path="url(#s1f60b-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f60b-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f60b-face-crown)" />
     </g>
   </g>
 

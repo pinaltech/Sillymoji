@@ -4,12 +4,11 @@
 
   <defs>
     <mask id="s1d1e6-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M205 -60Q206 -121 214.5 -179Q223 -237 236 -289Q202 -298 165 -305Q128 -312 98 -315Q105 -340 117 -372.5Q129 -405 142 -436Q155 -467 164 -484Q196 -480 236.5 -472Q277 -464 313 -452Q291 -394 277.5 -326.5Q264 -259 264 -191Q264 -151 268.5 -112Q273 -73 283 -37L207 -2Q206 -16 205.5 -31Q205 -46 205 -60ZM17 -494Q20 -518 29.5 -550Q39 -582 50.5 -613.5Q62 -645 71 -667Q106 -665 151 -658.5Q196 -652 239 -645L164 -484Q129 -489 89 -491.5Q49 -494 17 -494Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.98" stroke-linejoin="round" transform="matrix(0.15 0 0 0.15 39.19 114.3)" /></mask>
-    <radialGradient id="s1d1e6-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#E6BAFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d1e6-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d1e6-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1d1e6-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="31" r="32"><stop offset="0%" stop-color="#F4E0FF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6BAFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d1e6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1e6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1e6-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1e6-p0-crown)" /></g>
+    <g mask="url(#s1d1e6-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d1e6-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d1e6-p0-bounce)" /></g>
   </g>
 </svg>

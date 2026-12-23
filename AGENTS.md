@@ -7,7 +7,7 @@ Sillymoji: geometric vector emoji set for Unicode 18.0 by Pinal Technologies. De
 - **Master specification:** `docs/SILLYMOJI_DESIGN_SPEC_V1.md` (~1,460 lines) is normative for grid, lighting, shaders, color ramps, anatomy, font compilation, and QA gates.
 - **Never read the spec whole.** List sections with `rg -n '^## ' docs/SILLYMOJI_DESIGN_SPEC_V1.md`, then read only the section you need:
   - `§02` grid, keylines, safe zones, camera rigs
-  - `§03` lighting rig (`315°` upper-left) and the 9 material shaders
+  - `§03` lighting rig (`315°` upper-left), the shine rule (glass and metal only) and the 9 material shaders
   - `§04` locked color ramps
   - `§05` & `§14` hero vs. secondary faces, eyes, eyebrows, mouths, tears, smileys
   - `§12` renderer compatibility (`resvg` / `COLRv1` / `picosvg` hygiene)
@@ -35,7 +35,7 @@ sillymoji/
 │   └── web-only/             # flags without a code point; web bundle only, never in a font (3 SVGs)
 ├── scripts/
 │   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
-│   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json)
+│   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json), shine.py (which surfaces shine)
 │   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, fast_*.py, uvs.py, parity.py, requirements.txt
 │   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, lib_lane_A/B.py
 │   ├── people/               # gen.py, core.py, hands.py, lane A/B builders
@@ -83,7 +83,7 @@ Every generator domain exposes a unified `python3 scripts/<domain>/gen.py` CLI s
 1. **Canvas & bleed:** `viewBox="0 0 128 128"`, live safe zone `8..120`, optical trim `4..124`. The `4px` perimeter (`< 4` and `> 124`), including all blur tails, must stay 100% transparent.
 2. **Colors:** Zero pure black (`#000000`, `black`, `rgb(0,0,0)`) and zero neutral gray (`S < 8%, L < 85%`). Master ink is warm plum `#3B1A2E`. White shapes separate on `#FFFFFF` via periwinkle hems (`#C5CCE6` / `#A7B2DB`).
 3. **Lineless & internal shadows:** No opaque outer contour strokes (§12.7) and no whole-emoji exterior drop shadows (§12.8). Grounding shadows are internal, warm, soft, and clipped to the receiving surface.
-4. **Lighting:** Fixed `315°` upper-left key light everywhere. When mirroring left/right poses, flip geometry only—never flip light direction or catchlights.
+4. **Lighting:** Fixed `315°` upper-left key light everywhere. When mirroring left/right poses, flip geometry only—never flip light direction or catchlights. Only glass, gems, metal, ice and loose water get an upper-left shine; everything else is matte (`scripts/lib/shine.py`).
 5. **ID & renderer hygiene:** Prefix every `<defs>` ID with the full file stem (`s<stem>-*`), no duplicate IDs, no broken `url(#...)` refs. Every `<filter>` declares `filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"`. Every `<clipPath>` has at most ONE drawable child (`resvg` XORs multiple children; use a `<mask>` for unions). Never use `<text>`, `<image>`, `<style>`, or `<use>` inside `<clipPath>`.
 6. **Faces:** Eyebrows always come in a pair (2 capsules) or not at all (`eyebrow-pair`). Never combine a lidded eye stroke (`sm-lid`) with eyebrows (`lid-with-brows`). Secondary faces (People/Family) use Tier-4 minimal plum ovals with no halos or catchlights.
 
@@ -97,7 +97,7 @@ Before writing SVG geometry, write a brief `<spatial_plan>` block covering:
 2. **Primary Landmarks & Coordinates:** Explicit `(x, y)` centers, radii, and bounding boxes for every major part.
 3. **Proportions & Clearances:** Explicit gaps, overlaps, and aspect ratios.
 4. **Z-Order Stack:** Back-to-front layer list, noting which layers cast contact shadows onto which receiving layers.
-5. **Lighting Direction:** Fixed `315°` upper-left key light, bottom bounce placement, and specular catchlights.
+5. **Lighting Direction:** Fixed `315°` upper-left key light, bottom bounce placement, and shine only on glass or metal.
 
 ### 2. Primitives & Boolean Composition First
 1. **Prefer primitives over freehand `<path>`:** Compose transformed `<circle>`, `<ellipse>`, `<rect rx="...">`, and `<polygon>` shapes instead of long multi-segment cubic Bézier strings.

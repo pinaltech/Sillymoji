@@ -137,7 +137,7 @@ def _(g):
     Z(g, s, "blue", bbox=(21, 21, 107, 107))
 
 
-@sym("1f6c8", "circled information: a glossy blue ball with a plump pearl lowercase i")
+@sym("1f6c8", "circled information: a blue ball with a plump pearl lowercase i")
 def _(g):
     ball(g, 64, 64, 56, "blue", sh=False, crown=0.6)
     P(g, circ(64, 34, 8.5), "pearl", sh=False, bbox=(55, 25, 73, 43), gloss=False, flat=True)
@@ -156,7 +156,7 @@ def _(g):
     Z(g, Shape().stroke(ell(64, 38, 20, 26), 12) + ln(64, 64, 64, 116, 13) + ln(28, 78, 100, 78, 13), "gold", bbox=(22, 6, 106, 122))
 
 
-@sym("262d", "hammer and sickle: a gold hammer and sickle crossed on a glossy red ball")
+@sym("262d", "hammer and sickle: a gold hammer and sickle crossed on a red ball")
 def _(g):
     ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
     blade = "M 58 22 C 88 22 104 44 98 66 C 92 90 62 98 40 84 L 45 76 C 62 84 80 76 84 60 C 88 44 78 30 58 22 Z"

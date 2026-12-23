@@ -1,23 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f49f desc-1f49f">
   <title id="title-1f49f">Heart Decoration (U+1F49F)</title>
-  <desc id="desc-1f49f">Sillymoji heart decoration: a satin violet rounded-square badge with a soft top bevel glow and a bold white plump heart pictogram.</desc>
+  <desc id="desc-1f49f">Sillymoji heart decoration: a satin violet rounded-square badge with a bold white plump heart pictogram.</desc>
 
   <defs>
     <filter id="s1f49f-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s1f49f-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
     <filter id="s1f49f-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f49f-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
-    <linearGradient id="s1f49f-bevel" gradientUnits="userSpaceOnUse" x1="30" y1="15" x2="90" y2="113">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" />
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>
     <linearGradient id="s1f49f-glyph" x1="25%" y1="0%" x2="75%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="100%" stop-color="#FFE4F4" />
     </linearGradient>
     <radialGradient id="s1f49f-badge-base" gradientUnits="userSpaceOnUse" cx="58.75" cy="48.25" r="66.5" fx="48.25" fy="29">
-      <stop offset="0%" stop-color="#E6BAFF" />
+      <stop offset="0%" stop-color="#9E5CFF" />
       <stop offset="26%" stop-color="#9E5CFF" />
       <stop offset="56%" stop-color="#8548ED" />
       <stop offset="84%" stop-color="#6A32D9" />
@@ -28,11 +23,6 @@
       <stop offset="48%" stop-color="#C866FF" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#6A32D9" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f49f-badge-crown" gradientUnits="userSpaceOnUse" cx="57" cy="29" r="29.75">
-      <stop offset="0%" stop-color="#EFD2FF" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#C28BFF" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#9E5CFF" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f49f-clip-badge"><path d="M 15 37 Q 15 15 37 15 L 91 15 Q 113 15 113 37 L 113 91 Q 113 113 91 113 L 37 113 Q 15 113 15 91 Z" /></clipPath>
   </defs>
 
@@ -40,9 +30,7 @@
     <g fill="url(#s1f49f-badge-base)"><path d="M 15 37 Q 15 15 37 15 L 91 15 Q 113 15 113 37 L 113 91 Q 113 113 91 113 L 37 113 Q 15 113 15 91 Z" /></g>
     <g clip-path="url(#s1f49f-clip-badge)">
       <ellipse cx="64" cy="113.88" rx="43.75" ry="35" fill="url(#s1f49f-badge-bounce)" />
-      <ellipse cx="57" cy="29" rx="29.75" ry="15.75" transform="rotate(-10 57 29)" fill="url(#s1f49f-badge-crown)" />
     </g>
-    <path d="M 17.6 37.1 Q 17.6 17.6 37.1 17.6 L 90.9 17.6 Q 110.4 17.6 110.4 37.1 L 110.4 90.9 Q 110.4 110.4 90.9 110.4 L 37.1 110.4 Q 17.6 110.4 17.6 90.9 Z" fill="none" stroke="url(#s1f49f-bevel)" stroke-width="2.5" />
   </g>
 
   <g id="layer-pictogram">

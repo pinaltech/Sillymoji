@@ -4,15 +4,12 @@
 
   <defs>
     <mask id="s1faae-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 36 42 C 36 16 48 8 64 8 C 80 8 92 16 92 42 Z" fill="#FFFFFF" /><path d="M 14 44 C 14 39.52 17.52 36 22 36 L 106 36 C 110.48 36 114 39.52 114 44 L 114 44 C 114 48.48 110.48 52 106 52 L 22 52 C 17.52 52 14 48.48 14 44 Z" fill="#FFFFFF" /><path d="M 19.5 50.5 C 19.5 47.98 21.48 46 24 46 L 24 46 C 26.52 46 28.5 47.98 28.5 50.5 L 28.5 113.5 C 28.5 116.02 26.52 118 24 118 L 24 118 C 21.48 118 19.5 116.02 19.5 113.5 Z" fill="#FFFFFF" /><path d="M 39.5 50.5 C 39.5 47.98 41.48 46 44 46 L 44 46 C 46.52 46 48.5 47.98 48.5 50.5 L 48.5 113.5 C 48.5 116.02 46.52 118 44 118 L 44 118 C 41.48 118 39.5 116.02 39.5 113.5 Z" fill="#FFFFFF" /><path d="M 59.5 50.5 C 59.5 47.98 61.48 46 64 46 L 64 46 C 66.52 46 68.5 47.98 68.5 50.5 L 68.5 113.5 C 68.5 116.02 66.52 118 64 118 L 64 118 C 61.48 118 59.5 116.02 59.5 113.5 Z" fill="#FFFFFF" /><path d="M 79.5 50.5 C 79.5 47.98 81.48 46 84 46 L 84 46 C 86.52 46 88.5 47.98 88.5 50.5 L 88.5 113.5 C 88.5 116.02 86.52 118 84 118 L 84 118 C 81.48 118 79.5 116.02 79.5 113.5 Z" fill="#FFFFFF" /><path d="M 99.5 50.5 C 99.5 47.98 101.48 46 104 46 L 104 46 C 106.52 46 108.5 47.98 108.5 50.5 L 108.5 113.5 C 108.5 116.02 106.52 118 104 118 L 104 118 C 101.48 118 99.5 116.02 99.5 113.5 Z" fill="#FFFFFF" /></mask>
-    <radialGradient id="s1faae-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="45.4" r="81.4" fx="44" fy="21.2"><stop offset="0%" stop-color="#FFE082" /><stop offset="26%" stop-color="#FF9A2A" /><stop offset="58%" stop-color="#F77A2A" /><stop offset="86%" stop-color="#F0602A" /><stop offset="100%" stop-color="#C3383D" /></radialGradient>
+    <radialGradient id="s1faae-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="45.4" r="81.4" fx="44" fy="21.2"><stop offset="0%" stop-color="#FF9A2A" /><stop offset="26%" stop-color="#FF9A2A" /><stop offset="58%" stop-color="#F77A2A" /><stop offset="86%" stop-color="#F0602A" /><stop offset="100%" stop-color="#C3383D" /></radialGradient>
     <radialGradient id="s1faae-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.3" r="50.6"><stop offset="0%" stop-color="#FF7388" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF7388" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF7388" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1faae-p0-crown" gradientUnits="userSpaceOnUse" cx="48" cy="26.7" r="35.2"><stop offset="0%" stop-color="#FFF1C7" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFE082" stop-opacity="0" /></radialGradient>
-    <filter id="s1faae-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s1faae-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1faae-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faae-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faae-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faae-p0-crown)" /><ellipse cx="44" cy="30" rx="17" ry="7.25" transform="rotate(-24 44 30)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1faae-blur-11)" /></g>
+    <g mask="url(#s1faae-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faae-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faae-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
     <path d="M 46 26 H 82 M 44 33 H 84" fill="none" stroke="#B82E42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
@@ -31,8 +28,5 @@
   </g>
   <g id="layer-i7">
     <path d="M 104 54 v 54" fill="none" stroke="#B82E42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
-  </g>
-  <g id="layer-hl8">
-    <g filter="url(#s1faae-blur-09)" opacity="0.55"><path d="M 48 16 Q 64 13 80 16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g>
   </g>
 </svg>

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f911 desc-1f911">
   <title id="title-1f911">Money-Mouth Face (U+1F911)</title>
-  <desc id="desc-1f911">Sillymoji money-mouth face on a lineless circular honey-gold sphere with glossy green dollar signs for eyes and a wide open grin with a green banknote hanging out of the mouth like a tongue.</desc>
+  <desc id="desc-1f911">Sillymoji money-mouth face on a lineless circular honey-gold sphere with green dollar signs for eyes and a wide open grin with a green banknote hanging out of the mouth like a tongue.</desc>
 
   <defs>
     <radialGradient id="s1f911-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f911-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f911-clip-face">
@@ -86,7 +80,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f911-face-base)" />
     <g clip-path="url(#s1f911-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f911-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f911-face-crown)" />
     </g>
   </g>
 

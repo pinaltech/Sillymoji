@@ -4,18 +4,17 @@
 
   <defs>
     <clipPath id="s131cb-p0-mask"><path d="M 12 38 C 12 23.44 23.44 12 38 12 L 90 12 C 104.56 12 116 23.44 116 38 L 116 90 C 116 104.56 104.56 116 90 116 L 38 116 C 23.44 116 12 104.56 12 90 Z" /></clipPath>
-    <radialGradient id="s131cb-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#6B7BE8" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
+    <radialGradient id="s131cb-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#3A3FB5" /><stop offset="26%" stop-color="#3A3FB5" /><stop offset="58%" stop-color="#2F3399" /><stop offset="86%" stop-color="#262A82" /><stop offset="100%" stop-color="#181A59" /></radialGradient>
     <radialGradient id="s131cb-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5C4AD0" stop-opacity="0.70" /><stop offset="50%" stop-color="#5C4AD0" stop-opacity="0.30" /><stop offset="100%" stop-color="#5C4AD0" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s131cb-p0-crown" gradientUnits="userSpaceOnUse" cx="47.36" cy="29.68" r="33.28"><stop offset="0%" stop-color="#BCC4F5" stop-opacity="0.5" /><stop offset="100%" stop-color="#6B7BE8" stop-opacity="0" /></radialGradient>
-    <filter id="s131cb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s131cb-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M216 0V-128Q216 -166 205 -194Q194 -222 159 -231L49 -259L140 -1001L243 -960Q269 -949 281 -921.5Q293 -894 293 -868V0ZM236 -17H273V-868Q273 -888 264.5 -910Q256 -932 234 -942L155 -973L69 -274L171 -246Q200 -238 213.5 -219.5Q227 -201 231.5 -179Q236 -157 236 -137Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="39.51" stroke-linejoin="round" transform="matrix(0.08 0 0 0.08 51.02 102)" /></mask>
     <radialGradient id="s131cb-p1-base" gradientUnits="userSpaceOnUse" cx="60.2" cy="51.84" r="56.24" fx="48.8" fy="35.12"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
     <radialGradient id="s131cb-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="104.28" r="34.96"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
     <radialGradient id="s131cb-p1-crown" gradientUnits="userSpaceOnUse" cx="51.84" cy="38.92" r="24.32"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
+    <filter id="s131cb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s131cb-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p0-crown)" /><ellipse cx="43.2" cy="32.8" rx="17.68" ry="6.92" transform="rotate(-24 43.2 32.8)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131cb-blur-11)" /></g>
+    <g clip-path="url(#s131cb-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p0-bounce)" /></g>
   </g>
   <g id="layer-p1">
     <g mask="url(#s131cb-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p1-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s131cb-p1-crown)" /><ellipse cx="48.8" cy="41.2" rx="12.92" ry="5.38" transform="rotate(-24 48.8 41.2)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s131cb-blur-11)" /></g>

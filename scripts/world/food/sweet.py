@@ -35,7 +35,6 @@ def _(g):
         P(g, tier, "softserve", hem="#B8B4D8", sh=True, bbox=(64 - rx, cy - ry - 3, 64 + rx, cy + ry + 3), gloss=False, crown=0.9)
         I(g, Shape().stroke(arc(64, cy + 2, rx * 0.86, 20, 160, ry=ry * 0.7), 1.8).tf(R(rot, 64, cy)), "#C8B8D8", op=0.6)
     P(g, "M 54 26 C 52 14 64 6 78 12 C 72 12 66 16 70 24 Z", "softserve", hem="#B8B4D8", sh=True, bbox=(52, 6, 78, 26), gloss=False, crown=0.8)
-    I(g, "M 38 58 C 44 52 52 50 60 50", "#FFFFFF", w=2.6, op=0.85)
 
 
 @sym("1f367", "shaved ice: a mound of white shaved ice in a glass dish on a short stem, drizzled with ribbons of pink, blue and yellow syrup, with a red spoon stuck in the side")
@@ -55,7 +54,6 @@ def _(g):
         x, y = rnd.uniform(18, 110), rnd.uniform(16, 72)
         gr.disc(x, y, rnd.uniform(0.8, 1.6))
     I(g, gr, "#FFFFFF", op=0.8, clip=dome)
-    I(g, "M 22 66 C 26 40 40 26 54 22", "#FFFFFF", w=3, op=0.7, clip=dome)
     # small red spoon stuck in at the upper right
     L(g, "M 88 36 L 112 12", 4, "tomato", sh=True, flat=False)
     P(g, Shape().fill(ell(86, 38, 6, 4.2)).tf(R(-45, 86, 38)), "tomato", sh=False, bbox=(80, 32, 92, 44), gloss=True)
@@ -82,15 +80,13 @@ def _(g):
     scoop(34, 58, 22, "choc")
     scoop(90, 58, 22, "mint")
     scoop(62, 44, 26, "strawice")
-    I(g, "M 44 34 C 50 26 60 22 70 22", "#FFFFFF", w=3.2, op=0.85)
     ball(g, 62, 18, 8, "tomato", crown=0.6)
     I(g, "M 64 11 C 66 6 70 4 74 5", "#2F7A55", w=2.4)
-    spec(g, 59, 14, 2.6, 1.4, -30, 0.9)
     glass_wall(g, "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z", "glassw", 0.36, bbox=(12, 62, 116, 120))
     I(g, "M 24 70 C 28 80 36 86 46 90", "#FFFFFF", w=3, op=0.85)
 
 
-@sym("1f369", "doughnut: a golden ring doughnut at a tilt with a thick glossy pink frosting layer with a wavy edge, scattered with multicoloured sprinkles around a shaded open central hole")
+@sym("1f369", "doughnut: a golden ring doughnut at a tilt with a thick pink frosting layer with a wavy edge, scattered with multicoloured sprinkles around a shaded open central hole")
 def _(g):
     # True transparent hole (eo=True) across cake and frosting, with the tilted inner cake wall shaded at the top of the opening
     hole_open = ell(64, 67, 16.5, 9.8)
@@ -104,7 +100,6 @@ def _(g):
     fr = "M 18 62 C 18 38 40 26 64 26 C 88 26 110 38 110 62 C 110 78 98 90 82 92 C 76 98 66 96 64 90 C 56 96 46 96 44 90 C 28 88 18 76 18 62 Z"
     P(g, Shape().fill(fr + " " + hole_top, eo=True), "pinkcake", sh=True, bbox=(18, 26, 110, 96), gloss=True, crown=0.75)
     sprinkles(g, [(34, 56), (46, 39), (62, 34), (80, 36), (94, 46), (98, 64), (88, 78), (66, 84), (42, 80), (30, 68), (82, 49), (46, 51)])
-    I(g, "M 26 54 C 30 44 40 36 52 32", "#FFFFFF", w=3.2, op=0.8)
 
 
 @sym("1f36a", "cookie: a round golden-baked chocolate chip cookie at a tilt with a slightly bumpy edge, dark chocolate chunks and a big three-scalloped bite taken out of the upper right")
@@ -135,10 +130,9 @@ def _(g):
     for x, y in ((36, 46), (60, 44), (74, 66), (46, 80), (70, 88), (96, 82), (25, 68), (52, 62)):
         pts = [(x + rnd.uniform(4, 7) * math.cos(math.radians(k * 72 + rnd.uniform(-15, 15))), y + rnd.uniform(3.5, 6) * math.sin(math.radians(k * 72 + rnd.uniform(-15, 15)))) for k in range(5)]
         P(g, rpoly(pts, 1.8), "choc", sh=True, bbox=(x - 8, y - 7, x + 8, y + 7), gloss=False, crown=0.9)
-    I(g, "M 22 56 C 26 44 36 36 48 32", "#FFF4CC", w=3, op=0.7, clip=top)
 
 
-@sym("1f382", "birthday cake: a two-tier pink and cream cake with glossy frosting drips, three striped candles with glowing flames and sprinkles, on a pale plate")
+@sym("1f382", "birthday cake: a two-tier pink and cream cake with frosting drips, three striped candles with glowing flames and sprinkles, on a pale plate")
 def _(g):
     P(g, ell(64, 112, 56, 9), "ceramic", hem=True, sh=True, bbox=(8, 103, 120, 121), gloss=False, crown=0.8)
     P(g, rr(12, 72, 104, 40, 12), "sponge", sh=True, bbox=(12, 72, 116, 112), gloss=True, crown=0.7)
@@ -152,7 +146,7 @@ def _(g):
     sprinkles(g, [(24, 104), (44, 106), (66, 104), (88, 106), (104, 102), (40, 64), (88, 56), (62, 58)])
 
 
-@sym("1f370", "shortcake: a slice of strawberry shortcake at a tilt with golden sponge layers separated by thick white whipped cream, a lit cream top plane and a glossy red strawberry with a green leaf on top")
+@sym("1f370", "shortcake: a slice of strawberry shortcake at a tilt with golden sponge layers separated by thick white whipped cream, a lit cream top plane and a red strawberry with a green leaf on top")
 def _(g):
     # wedge in 3/4: tip at left-front, back arc at the right; side face shows the layers
     H = 40
@@ -183,10 +177,9 @@ def _(g):
         P(g, leaf_d(82, 15, 82, 5, 4), "leaf", sh=False, flat=True, bbox=(76, 5, 88, 15))
         g.xf = None
     seeds(g, [(76, 24), (86, 26), (80, 32), (88, 34), (74, 32)], "#FFE866", 1.1, 1.7)
-    spec(g, 76, 20, 3, 1.5, -30, 0.85)
 
 
-@sym("1f9c1", "cupcake: a teal pleated paper liner holding a tall pink frosting swirl in three stacked curls with sprinkles and a glossy red cherry on top")
+@sym("1f9c1", "cupcake: a teal pleated paper liner holding a tall pink frosting swirl in three stacked curls with sprinkles and a red cherry on top")
 def _(g):
     P(g, rpoly([(24, 68), (104, 68), (94, 118), (34, 118)], 5), "teal", sh=True, bbox=(24, 68, 104, 118), gloss=False, crown=0.6)
     for k in range(7):
@@ -197,7 +190,6 @@ def _(g):
         P(g, ell(64, cy, rx, ry), "strawice", sh=True, bbox=(64 - rx, cy - ry, 64 + rx, cy + ry), gloss=True, crown=0.9)
         I(g, f"M {64 - rx + 6} {cy + 2} Q 64 {cy - 6} {64 + rx - 6} {cy + 2}", "#C94A86", w=1.8, op=0.4)
     ball(g, 64, 20, 9, "tomato", crown=0.6)
-    spec(g, 61, 16, 2.6, 1.4, -30, 0.9)
     I(g, "M 64 12 C 66 8 70 6 74 6", "#2F7A55", w=2.4)
     sprinkles(g, [(44, 62), (56, 70), (78, 66), (88, 72), (52, 48), (74, 44), (66, 32), (40, 74)])
 
@@ -237,10 +229,9 @@ def _(g):
         x = 64 + k * 16
         hl = hl + Shape().stroke(f"M {x + 10} 42 L {x - 14} 94", 1.6)
     I(g, hl, "#FFE3A8", op=0.7, clip=inner)
-    I(g, "M 18 62 C 22 52 32 44 46 40", "#FFF4CC", w=2.6, op=0.65)
 
 
-@sym("1f36b", "chocolate bar: a tilted milk chocolate bar of glossy raised squares with the lower half peeled out of a red wrapper with a silver foil lining")
+@sym("1f36b", "chocolate bar: a tilted milk chocolate bar of raised squares with the lower half peeled out of a red wrapper with a silver foil lining")
 def _(g):
     g.xf = mm(S(.82, .82, 64, 64), R(-24, 64, 64))
     P(g, rr(26, 8, 76, 112, 8), "choc", sh=True, bbox=(26, 8, 102, 120), gloss=False, crown=0.3)
@@ -256,7 +247,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f36c", "candy: a round pink swirl candy wrapped in a clear striped wrapper twisted into two fanned ends, tilted diagonally with a glossy highlight")
+@sym("1f36c", "candy: a round pink swirl candy wrapped in a clear striped wrapper twisted into two fanned ends, tilted diagonally")
 def _(g):
     g.xf = mm(S(.82, .82, 64, 64), R(-30, 64, 64))
     for sd in (-1, 1):
@@ -277,7 +268,6 @@ def _(g):
         sw = sw + Shape().fill(catmull(pts + pts2, closed=True))
     I(g, sw, "#FF4E8E", op=0.85, clip=circ(64, 64, 32))
     g.xf = None
-    spec(g, 52, 51, 6, 2.8, -45, 0.9)
 
 
 @sym("1f36d", "lollipop: a round pink and white spiral lollipop on a white stick tilted diagonally, with a blue ribbon bow tied below the candy")
@@ -292,23 +282,20 @@ def _(g):
     P(g, rpoly([(64, 82), (84, 74), (84, 94)], 3), "blue", sh=True, flat=True)
     P(g, circ(64, 83, 6), "blue", sh=False, flat=True)
     g.xf = None
-    spec(g, 52, 28, 7, 3, -42, 0.9)
 
 
-@sym("1f36e", "custard: a golden vanilla flan pudding with a dark glossy caramel cap dripping down its sides, a red cherry on top, resting on a pale plate")
+@sym("1f36e", "custard: a golden vanilla flan pudding with a dark caramel cap dripping down its sides, a red cherry on top, resting on a pale plate")
 def _(g):
     P(g, ell(64, 108, 56, 11), "ceramic", hem=True, sh=True, bbox=(8, 97, 120, 119), gloss=False, crown=0.8)
     # truncated cone (narrow flat top, wider base) with a flat caramel top running down in drips
     body = "M 34 50 L 94 50 L 106 104 C 106 112 22 112 22 104 Z"
     P(g, body, "pudding", sh=True, bbox=(22, 44, 106, 112), gloss=False, crown=0.8)
-    I(g, "M 30 64 L 26 98", "#FFFBC8", w=3, op=0.6, clip=body)
     car = "M 34 50 L 94 50 L 97 62 C 96 70 92 70 91 64 C 89 76 83 78 82 66 C 79 72 75 72 73 66 C 70 78 60 78 58 66 C 54 72 48 72 46 66 C 43 80 35 80 34 68 C 32 70 31 66 31 62 Z"
     P(g, car, "caramel", sh=True, bbox=(31, 44, 97, 80), gloss=True, crown=0.8)
     P(g, ell(64, 50, 30, 7), "caramel", sh=False, bbox=(34, 43, 94, 57), gloss=False, crown=0.95)
     I(g, "M 42 48 C 52 46 64 45 76 46", "#FFD27A", w=2.2, op=0.75)
     ball(g, 64, 40, 9, "tomato", crown=0.6)
     I(g, "M 64 33 C 66 28 70 26 76 27", "#2F7A55", w=2.4)
-    spec(g, 61, 36, 2.6, 1.4, -30, 0.9)
 
 
 @sym("1f36f", "honey pot: a round brown clay honey pot brim-full of golden honey that pours over the rim in long thick drips and pools at the foot, with a wooden dipper standing in it")
@@ -325,5 +312,3 @@ def _(g):
             "C 68 60 64 57 60 60 C 57 62 58 70 58 76 C 58 84 47 84 47 76 L 47 60 C 47 53 43 51 40 54 C 37 57 38 78 38 98 C 38 107 26 107 26 98 L 25 52 C 24 44 25 38 24 32 Z")
     P(g, flow, "honey", bbox=(22, 18, 106, 108), gloss=False, crown=0.9)
     P(g, ell(64, 27, 35, 6.4), "honey", sh=False, bbox=(29, 10, 99, 34), gloss=False, crown=0.9)
-    I(g, "M 31 56 V 94 M 74 62 V 88 M 52 62 V 74 M 98 46 V 59", "#FFF6C0", w=3, op=0.85)
-    I(g, "M 32 24.6 C 42 21.6 52 20.6 62 20.4", "#FFFDE0", w=2.6, op=0.85)

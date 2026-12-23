@@ -22,7 +22,7 @@ for _cp in T.NEG_LETTERS:
     def _nl(g, ch=chr(0x41 + (_cp - 0x1F170))):
         P(g, rr(8, 8, 112, 112, 26), "red", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
         P(g, text_shape(ch, 64, 64, 62, "cap", 2.2), "pearl", sh=False, bbox=(30, 28, 98, 100), gloss=False, flat=True)
-    sym(f"{_cp:x}", f"{N(_cp)}: a glossy red rounded square with a bold pearl capital letter, matching the blood-type squares")(_nl)
+    sym(f"{_cp:x}", f"{N(_cp)}: a red rounded square with a bold pearl capital letter, matching the blood-type squares")(_nl)
 
 # ------------------------------------------------------------------------------ 2. circled / squared / tortoise-shell CJK badges
 for _cp, _r, _k in T.CJK:
@@ -39,7 +39,7 @@ for _cp, _r, _k in T.CJK:
             P(g, rr(8, 8, 112, 112, 30), "honey", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             I(g, Shape().stroke("M 22 38 Q 16 38 16 44 V 84 Q 16 90 22 90", 4) + Shape().stroke("M 106 38 Q 112 38 112 44 V 84 Q 112 90 106 90", 4), "#6E3A26", op=0.75)
             kanji(g, ch, 64, 64, 58, "chessb", 1.6)
-    sym(f"{_cp:x}", f"{N(_cp)}: a {'glossy ' + _r + ' ball' if _k == 'circle' else 'glossy ' + _r + ' rounded square' if _k == 'square' else 'honey tortoise-shell tile with brackets'} carrying the character {T.cjk_char(_cp)}")(_cj)
+    sym(f"{_cp:x}", f"{N(_cp)}: a {'' + _r + ' ball' if _k == 'circle' else '' + _r + ' rounded square' if _k == 'square' else 'honey tortoise-shell tile with brackets'} carrying the character {T.cjk_char(_cp)}")(_cj)
 
 # ------------------------------------------------------------------------------ 3. more arcade sprites
 # Side profile pointing right, as in the code chart: front sight, barrel, trigger, stock dropping at the butt.
@@ -226,9 +226,9 @@ for _k, _cp in enumerate(T.CIRCLED_NUM):
     def _cn(g, k=_k):
         ball(g, 64, 64, 56, "blue", sh=False, crown=0.6)
         P(g, badge_line(str(k)), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
-    sym(f"{_cp:x}", f"{N(_cp)}: a glossy blue ball with the pearl numeral {_k}")(_cn)
+    sym(f"{_cp:x}", f"{N(_cp)}: a blue ball with the pearl numeral {_k}")(_cn)
 for _k, _cp in enumerate(T.NEG_NUM):
     def _nn(g, k=_k):
         ball(g, 64, 64, 56, "navy", sh=False, crown=0.6)
         P(g, text_shape(str(k), 64, 64, 44 if k < 10 else 36, "cap", 2.4), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
-    sym(f"{_cp:x}", f"{N(_cp)}: a glossy navy ball with the pearl numeral {_k}")(_nn)
+    sym(f"{_cp:x}", f"{N(_cp)}: a navy ball with the pearl numeral {_k}")(_nn)

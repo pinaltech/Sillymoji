@@ -158,7 +158,7 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ 2. hands, faces & figures
-@sym("263b", "black smiling face: a glossy plum-black ball with two yellow oval eyes and a wide yellow smile")
+@sym("263b", "black smiling face: a plum-black ball with two yellow oval eyes and a wide yellow smile")
 def _(g):
     ball(g, 64, 64, 56, "plum", sh=False, crown=0.5)
     dark_rim(g, circ(64, 64, 56), op=0.5)
@@ -167,14 +167,13 @@ def _(g):
     Z(g, strk("M 32 74 Q 64 112 96 74", 8), "yellow", bbox=(28, 70, 100, 100))
 
 
-@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow, a berry mouth line and a soft highlight on the lower lip")
+@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow, a berry mouth line")
 def _(g):
     # both lips share one gradient box so they read as one material; the wide round stroke softens the mouth corners
     box_ = (10, 34, 118, 106)
     P(g, "M 14 64 C 38 68 90 68 114 64 C 100 90 82 101 64 101 C 46 101 28 90 14 64 Z", "lips", sh=True, bbox=box_, r=8)
     P(g, "M 14 64 C 30 46 48 32 64 47 C 80 32 98 46 114 64 C 90 67 38 67 14 64 Z", "lips", sh=True, bbox=box_, r=8)
     I(g, "M 14 64.5 C 40 71 88 71 114 64.5", "#6E1038", w=2.8, op=0.75)
-    HL(g, "M 40 86 Q 50 91 62 91", 6, op=0.4, color="#FFE0EC", blur=1.4)
 
 
 def stick(g, kind):
@@ -187,7 +186,6 @@ def stick(g, kind):
     Z(g, body, "blue", bbox=(20, -14, 108, 120), gloss=False, crown=0.15)
     if kind == "dress":
         P(g, rpoly([(64, 36), (94, 97), (34, 97)], 7), "pink", sh=False, gloss=True)
-    HL(g, "M 57 17 Q 59 13 63 12", 3.4, op=0.6)
     g.xf = None
 
 

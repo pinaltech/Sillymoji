@@ -59,7 +59,6 @@ def _(g):
     # domed top bun
     P(g, "M 12 58 C 12 30 34 14 64 14 C 94 14 116 30 116 58 C 116 64 112 64 106 64 L 22 64 C 16 64 12 64 12 58 Z", "crust", bbox=(12, 14, 116, 64), gloss=True, crown=0.8)
     sesame(g, [(40, 34), (58, 26), (76, 32), (92, 42), (48, 48), (68, 44), (30, 50), (84, 54)])
-    I(g, "M 26 46 C 30 34 42 24 54 21", "#FFF4CC", w=3.4, op=0.6)
 
 
 @sym("1f35f", "french fries: a red cardboard carton at a tilt packed with two rows of golden crispy french fries of different lengths and angles with a pale curved stripe on the carton")
@@ -75,11 +74,9 @@ def _(g):
         # square-section fry: darker right side face, toasted cut tip
         I(g, rr(x + 2.2, top, 4.3, ln, 1.6), "#E08A1E", op=0.45, clip=fry)
         I(g, rr(x - 6.5, top, 13, 4, 2), "#D88A2A", op=0.55 if i % 2 else 0.35, clip=fry)
-        I(g, f"M {x - 3} {top + 6} L {x - 3} {top + 24}", "#FFFAD0", w=2.0, op=0.7)
         g.xf = None
     P(g, "M 20 60 L 108 60 C 110 60 112 62 111 65 L 100 114 C 99 117 97 118 94 118 L 34 118 C 31 118 29 117 28 114 L 17 65 C 16 62 18 60 20 60 Z", "redware", bbox=(16, 60, 112, 118), gloss=True, crown=0.7)
     P(g, "M 22 76 Q 64 92 106 76 L 102 96 Q 64 112 26 96 Z", fries_r, sh=False, flat=True, bbox=(22, 76, 106, 108))
-    I(g, "M 22 66 L 106 66", "#FFFFFF", w=3, op=0.4)
 
 
 @sym("1f355", "pizza: a triangular pizza slice with a thick golden crust on top, melted yellow cheese, three red pepperoni discs, green pepper bits and a basil leaf")
@@ -91,34 +88,28 @@ def _(g):
     I(g, "M 16 42 Q 64 33 112 42", "#E8402E", w=4, op=0.7, clip=slice_)
     crust = "M 8 38 C 6 28 26 20 64 20 C 102 20 122 28 120 38 C 120 46 110 44 64 40 C 18 44 8 46 8 38 Z"
     P(g, crust, "crust", bbox=(6, 20, 122, 46), gloss=False, crown=0.7)
-    I(g, "M 18 30 C 40 25 88 25 110 30", "#FFF4CC", w=2.6, op=0.6)
     # flat pepperoni discs (slight tilt) with a darker cupped rim
     for x, y, r in ((42, 54, 10), (78, 54, 10), (60, 80, 9)):
         P(g, ell(x, y, r, r * 0.86), "pepperoni", sh=True, bbox=(x - r, y - r, x + r, y + r), gloss=False, crown=0.5)
         I(g, Shape().stroke(ell(x, y, r * 0.8, r * 0.68), 1.4), "#8F1245", op=0.45)
         dots(g, [(x - 3, y - 1), (x + 3, y + 2), (x + 1, y - 4)], 1.2, "#8F1245", 0.5)
-        spec(g, x - 4, y - 4, 2.6, 1.1, -20, 0.6)
     for x, y in ((58, 50), (92, 46), (48, 70), (66, 96)):
         I(g, Shape().fill(rr(x - 3.4, y - 2.0, 6.8, 4.0, 2)).tf(R(x * 3, x, y)), "#2EB85A")
     P(g, leaf_d(75, 82, 91, 69, 6), "leaf", sh=False, flat=True)
-    I(g, "M 26 48 C 34 62 44 80 54 98", "#FFF6A8", w=2.6, op=0.5, clip=slice_)
 
 
-@sym("1f32d", "hot dog: a glossy brown sausage sticking out of both ends of a golden soft bun, topped with a wavy line of yellow mustard, tilted diagonally")
+@sym("1f32d", "hot dog: a brown sausage sticking out of both ends of a golden soft bun, topped with a wavy line of yellow mustard, tilted diagonally")
 def _(g):
     g.xf = R(-26, 64, 64)
     # split bun: one long rounded roll, the back half rising behind the sausage and the front half cradling it
     P(g, rr(12, 38, 104, 44, 22), "crust", bbox=(12, 38, 116, 82), gloss=False, crown=0.6)
-    I(g, "M 28 43 C 48 40.5 72 40.5 92 42", "#FFF4CC", w=2.4, op=0.6)
     # sausage: longer than the bun, reddish, rounded ends
     P(g, rr(3, 50, 122, 24, 12), "frank", bbox=(3, 50, 125, 74), gloss=False, crown=0.8)
-    I(g, "M 14 55 C 40 53 88 53 112 55", "#FFFFFF", w=2.4, op=0.4)
     # smooth wavy mustard line (no zigzag), sitting on the sausage
     wv = "M 18 62 " + " ".join(f"Q {f(24 + i * 12)} {56 if i % 2 == 0 else 68} {f(30 + i * 12)} 62" for i in range(8))
     I(g, wv, "#8A3A00", w=5.6, op=0.35)
     I(g, wv, "#FFD21F", w=4.4)
     P(g, "M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z", "crust", bbox=(9, 66, 119, 100), gloss=False, crown=0.6)
-    I(g, "M 20 77.5 C 44 82 84 82 108 77.5", "#FFF4CC", w=2.4, op=0.6)
     g.xf = None
 
 
@@ -233,11 +224,6 @@ def _(g):
         rot = 90 - deg
         tomatoes = tomatoes + Shape().fill(rr(x - w_ / 2, y - h_ / 2, w_, h_, 2.2)).tf(R(rot, x, y))
     P(g, tomatoes, "tomato", sh=True, bbox=(16, 32, 112, 86), gloss=False, crown=0.18)
-    for deg, rx_, ry_, _, _ in tomato_specs:
-        x, y = arc_pt(deg, rx_, ry_)
-        rot = 90 - deg
-        gx, gy = x - 1.6, y - 1.7
-        I(g, Shape().fill(ell(gx, gy, 2.1, 1.1)).tf(R(rot - 18, gx, gy)), "#FFFFFF", op=0.86)
 
     # Shredded cheddar cheese ribbons curving along the arch tangent
     cheese_shreds = Shape()
@@ -264,8 +250,6 @@ def _(g):
     front_d = "M 10 96 C 12 64 34 52 64 52 C 94 52 116 64 118 96 C 118 107 108 112 96 112 L 32 112 C 20 112 10 107 10 96 Z"
     P(g, front_d, shell_front, sh=False, bbox=(10, 52, 118, 112), gloss=False, crown=0.52)
 
-    # Warm sunlit upper-left tortilla rim bevel
-    I(g, "M 19 84 C 24 66 42 57 68 56", "#FFF8C2", w=3.0, op=0.68)
 
     # Organic toasted corn-tortilla blister speckles (caramel only, no cool gray)
     for x, y, rx_, ry_, a, op_ in (
@@ -313,7 +297,6 @@ def _(g):
     I(g, tom, "#FF4B3E", clip=cut)
     I(g, Shape().stroke(arc(104, 64, 9, 200, 470, ry=18), 1.6), "#D9A062", op=0.6)
     g.xf = None
-    I(g, "M 28 70 C 34 56 46 48 58 46", "#FFFFFF", w=3, op=0.5)
 
 
 @sym("1fad4", "tamale: a plump cream-yellow masa tamale log lying diagonally on an opened straw-coloured corn husk with lengthwise ribs, striped with red sauce, the husk tied with string at one end and fanning out beyond it")
@@ -400,7 +383,7 @@ def _(g):
     sesame(g, [(26, 72), (86, 76), (98, 94), (44, 98), (70, 62)])
 
 
-@sym("1f95a", "egg: a single plump sunlit pale-cream chicken egg with a smooth oval shell, subtle warm speckles, a soft periwinkle hem and a glossy highlight")
+@sym("1f95a", "egg: a single plump sunlit pale-cream chicken egg with a smooth oval shell, subtle warm speckles, a soft periwinkle hem")
 def _(g):
     E = "M 64 10 C 90 10 106 50 106 77 C 106 104 89 118 64 118 C 39 118 22 104 22 77 C 22 50 38 10 64 10 Z"
     import random
@@ -410,11 +393,9 @@ def _(g):
     for _ in range(22):
         sp.disc(rnd.uniform(34, 96), rnd.uniform(44, 108), rnd.uniform(0.6, 1.2))
     I(g, sp, "#B87A58", op=0.4, clip=E)
-    soft(g, ell(48, 46, 12, 20), "#FFFFFF", 0.55, 4, clip=E)
-    I(g, "M 36 68 C 36 52 44 36 56 26", "#FFFFFF", w=3.6, op=0.65)
 
 
-@sym("1f373", "cooking: a round frying pan with a raised steel rim, a dark non-stick base and a long wooden handle running to the lower right, a fried egg with a wobbly white and a glossy yolk lying well inside it")
+@sym("1f373", "cooking: a round frying pan with a raised steel rim, a dark non-stick base and a long wooden handle running to the lower right, a fried egg with a wobbly white and a yolk lying well inside it")
 def _(g):
     rot = R(38, 52, 56)
     g.xf = rot
@@ -432,7 +413,6 @@ def _(g):
     P(g, wh, "white", bbox=(27, 36, 79, 85), gloss=False, crown=0.8)
     I(g, Shape().stroke(wh, 1.8), "#E0A050", op=0.75)
     ball(g, 53, 60, 13, "yolk", crown=0.7)
-    spec(g, 48, 55, 4.2, 2.3, -40, 0.95)
 
 
 @sym("1f958", "shallow pan of food: a wide dark paella pan with a visible side wall, a bright steel rim and two riveted red loop handles, full of yellow saffron rice topped with orange shrimp, green peas, red pepper strips, a dark mussel and a lemon wedge")
@@ -484,7 +464,6 @@ def _(g):
         P(g, rr(x - 7, y - 4, 14, 8, 3), "carrot", sh=True, bbox=(x - 7, y - 4, x + 7, y + 4), gloss=True)
     P(g, ell(56, 64, 9, 5), "spud", sh=True, flat=True, bbox=(47, 59, 65, 69))
     dots(g, [(48, 56), (82, 64), (28, 62), (98, 58), (62, 58)], 2.4, "#3BD466")
-    I(g, "M 74 62 C 78 60 84 58 88 56", "#FFFFFF", w=1.6, op=0.5)
 
 
 @sym("1fad5", "fondue: a red enamel fondue pot on a small flame burner, filled with melted golden cheese, with a long fork dipping a cube of bread coated in dripping cheese")
@@ -500,7 +479,6 @@ def _(g):
     P(g, "M 24 48 L 104 48 C 104 82 90 92 64 92 C 38 92 24 82 24 48 Z", "redware", sh=True, bbox=(24, 48, 104, 92), gloss=True, crown=0.7)
     P(g, ell(64, 48, 40, 12), "redware", sh=False, bbox=(24, 36, 104, 60), gloss=False, crown=0.9)
     P(g, ell(64, 49, 35, 9), "cheese", sh=False, bbox=(29, 40, 99, 58), gloss=False)
-    I(g, "M 38 48 C 50 44 62 46 76 44", "#FFFBD0", w=2.4, op=0.9)
     L(g, "M 110 8 L 83 34", 3.6, "tin", sh=True, flat=True)
     cube = rr(70, 18, 24, 22, 5)
     P(g, cube, "crust", sh=True, bbox=(70, 18, 94, 40), gloss=False, crown=0.8)
@@ -513,14 +491,12 @@ def _(g):
 @sym("1f963", "bowl with spoon: a white ceramic bowl of milk and golden honey cereal rings seen at a tilt with a silver spoon holding a few rings resting on the right rim")
 def _(g):
     P(g, "M 12 54 L 116 54 C 116 96 96 116 64 116 C 32 116 12 96 12 54 Z", "bowlblue", sh=True, bbox=(12, 54, 116, 116), gloss=True, crown=0.7)
-    I(g, "M 14 66 C 40 74 88 74 114 66", "#FFFFFF", w=2.6, op=0.55)
     P(g, ell(64, 54, 52, 15), "ceramic", sh=False, bbox=(12, 39, 116, 69), gloss=False, crown=0.9)
     P(g, ell(64, 56, 45, 11), "milk", sh=False, bbox=(19, 45, 109, 67), flat=True)
     for x, y in ((40, 56), (56, 52), (74, 55), (90, 56), (48, 62), (66, 62), (82, 62), (30, 58), (62, 56)):
         P(g, Shape().fill(ring_d(x, y, 7.4, 3, 5, 2), eo=True), "honey", sh=False, bbox=(x - 8, y - 5, x + 8, y + 5), gloss=False, crown=0.8)
     L(g, "M 98 20 L 81 54", 5, "cutlery", sh=True, flat=False)
     P(g, ell(78, 58, 9, 6), "cutlery", sh=True, bbox=(69, 52, 87, 64), gloss=True)
-    I(g, "M 22 78 C 26 92 36 102 48 108", "#FFFFFF", w=3, op=0.5)
 
 
 @sym("1f957", "green salad: a white bowl heaped with ruffled green lettuce leaves, red cherry tomatoes, a round cucumber slice, purple onion and an orange carrot curl")
@@ -539,9 +515,7 @@ def _(g):
         P(g, frill(cx, cy, rx, ry), rp, sh=True, bbox=(cx - rx - 3, cy - ry - 3, cx + rx + 3, cy + 6), gloss=False, crown=0.6)
     # toppings, deliberately asymmetric (no face)
     ball(g, 32, 60, 11, "tomato", crown=0.6)
-    spec(g, 28, 56, 3, 1.5, -30, 0.9)
     ball(g, 80, 46, 9, "tomato", crown=0.6)
-    spec(g, 77, 43, 2.5, 1.2, -30, 0.9)
     cx, cy = 60, 50
     P(g, Shape().fill(ell(cx, cy, 13, 9)).tf(R(-20, cx, cy)), "cuke", sh=True, bbox=(cx - 13, cy - 13, cx + 13, cy + 13), gloss=False)
     I(g, Shape().fill(ell(cx, cy, 10, 6.6)).tf(R(-20, cx, cy)), "#E8FF9A")
@@ -580,7 +554,6 @@ def _(g):
         if i % 2 == 0:
             P(g, f"M {f(x0)} 70 L {f(x0 + 19.2)} 70 L {f(x1 + 14.4)} 120 L {f(x1)} 120 Z", "redware", sh=False, bbox=(16, 70, 112, 120), flat=True, op=0.95)
     P(g, rr(12, 66, 104, 11, 5), "redware", sh=True, bbox=(12, 66, 116, 77), gloss=True)
-    I(g, "M 20 71 L 108 71", "#FFFFFF", w=2.2, op=0.5)
 
 
 @sym("1f9c8", "butter: a solid block of golden butter on a pale dish, one thick pat sliced off and standing in front of it")
@@ -598,7 +571,6 @@ def _(g):
         P(g, poly_d(front), "butter", sh=False, bbox=(x, y, x + w, y + h), clip=body, crown=0.6)
         P(g, poly_d(side), "honey", sh=False, bbox=(x + w - 20, y - dy, x + w + dx + 20, y + h + 20), clip=body, op=0.55)
         P(g, poly_d(top), "buttertop", sh=False, flat=True, clip=body)
-        I(g, f"M {x + 3} {y + 1} L {x + w - 1} {y + 1}", "#FFFFFF", w=2, op=0.75)
     block(34, 48, 56, 24, 16, 40)
     I(g, "M 40 60 L 82 60 M 40 74 L 82 74", "#E0A02E", w=1.4, op=0.35)
     block(12, 74, 10, 26, 13, 32)

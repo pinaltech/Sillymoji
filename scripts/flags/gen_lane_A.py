@@ -1341,7 +1341,7 @@ def run(filters):
         desc, layers, base = FLAGS[stem]()
         layers = emblem.settle(stem, layers)
         title = f"Flag: {nm} ({title_codes(stem)})"
-        full = f"Sillymoji flag of {nm} emoji: a softly waving cloth with {desc}, with satin wave overlay and periwinkle hem."
+        full = f"Sillymoji flag of {nm} emoji: a softly waving cloth with {desc}, with soft wave shading and periwinkle hem."
         full = full.replace("&", "and")
         title = title.replace("&", "and")
         flaglib.build(stem, title, full, layers, keys_used(layers, base), base=base)

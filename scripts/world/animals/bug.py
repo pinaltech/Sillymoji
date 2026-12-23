@@ -36,7 +36,6 @@ def _(g):
     P(g, circ(72, 62, 36), "orange", bbox=(36, 26, 108, 98), gloss=True, crown=0.7)
     pts = [(72 + (2 + 1.5 * t) * math.cos(t * 0.8) * 2.2, 62 + (2 + 1.5 * t) * math.sin(t * 0.8) * 2.2) for t in range(2, 28)]
     I(g, catmull(pts), "#B82E42", w=3.6, op=0.85, clip=circle_d(72, 62, 35))
-    HL(g, arc(72, 62, 28, 200, 250), 4, 0.58)
 
 
 def _wing_paths(s):
@@ -171,7 +170,7 @@ def _(g):
     rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1fab2", "beetle: a top-view glossy metallic teal-green beetle with a clean navy pronotum shield, naturally posed jointed legs and antennae")
+@sym("1fab2", "beetle: a top-view metallic teal-green beetle with a clean navy pronotum shield, naturally posed jointed legs and antennae")
 def _(g):
     # Naturally posed 6 jointed legs: front pair forward/up, middle outward, hind back/down (fur_dark + rim for #1E1F22!)
     for s in (-1, 1):
@@ -188,14 +187,13 @@ def _(g):
     P(g, elytra, "teal", sh=True, bbox=(38, 48, 90, 114), gloss=True, crown=0.7)
     # Center elytra split strictly clipped inside elytra (zero bottom nub at y=114!)
     I(g, "M 64 51 V 111", "#0D5A5C", w=2.6, clip=elytra)
-    soft(g, Shape().stroke("M 50 66 C 48 80 52 94 57 101", 3.6), "#FFFFFF", 0.55, 0.9, clip=elytra)
     # Clean separate navy pronotum shield overlapping top of elytra smoothly
     pronotum = "M 40 52 C 41 38 51 34 64 34 C 77 34 87 38 88 52 C 78 56 50 56 40 52 Z"
     P(g, pronotum, "navy", sh=True, bbox=(40, 34, 88, 56), gloss=True, crown=0.65)
     rim_all(g, op=0.52, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f41e", "ladybug: a top-view ladybug with a glossy red domed shell split by a centre line and six black spots, shaded face eyes and six dark-mode-safe legs")
+@sym("1f41e", "ladybug: a top-view ladybug with a red domed shell split by a centre line and six black spots, shaded face eyes and six dark-mode-safe legs")
 def _(g):
     # Six jointed legs & antennae in fur_dark + rim_all so they pop cleanly on #1E1F22!
     for s in (-1, 1):
@@ -208,13 +206,12 @@ def _(g):
     for ex in (56, 72):
         I(g, Shape().disc(ex, 29, 3.6), "#FFFFFF")
         I(g, Shape().disc(ex, 28.5, 1.7), "#26111F")
-    # Glossy red domed shell with spots and subtle sheen pulled clear of the middle-left spot
+    # Red domed shell with spots pulled clear of the middle-left spot
     cl = ell(64, 76, 40, 40)
     P(g, cl, "red", bbox=(24, 36, 104, 116), gloss=True, crown=0.75)
     I(g, "M 64 38 V 116", "#26111F", w=3.4, clip=cl)
     for x, y, r_ in ((46, 60, 6), (82, 60, 6), (40, 82, 6.4), (88, 82, 6.4), (52, 102, 5), (76, 102, 5)):
         I(g, ell(x, y, r_, r_), "#26111F", clip=cl)
-    soft(g, Shape().stroke("M 38 56 C 42 48 50 43 58 41", 3.4), "#FFFFFF", 0.45, 0.9, clip=cl)
     rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
 
 
@@ -263,7 +260,6 @@ def _(g):
     # Subtle diagonal overlapping wing fold clipped strictly inside wings (cockroach wing overlap, not beetle split)
     I(g, "M 66 48 C 68 72 64 94 59 112", "#421814", w=2.0, op=0.62, clip=wings)
     I(g, "M 48 64 Q 64 68 80 64 M 46 80 Q 64 84 82 80 M 49 96 Q 64 100 79 96", "#421814", w=1.4, op=0.28, clip=wings)
-    soft(g, Shape().stroke("M 48 64 C 46 78 49 92 54 100", 3.2), "#FFE0C4", 0.4, 0.9, clip=wings)
     # Broad domed reddish-brown pronotum shield tucking over the head
     pronotum = "M 42 45 C 42 29 53 26 64 26 C 75 26 86 29 86 45 C 76 50 52 50 42 45 Z"
     P(g, pronotum, "wood", sh=True, bbox=(42, 26, 86, 50), gloss=True, crown=0.65)
@@ -468,15 +464,13 @@ def _(g):
         I(g, rd, "#B82B6B", w=2.2, op=0.45, clip=worm_body)
     # Smooth lighter clitellum saddle band strictly clipped inside worm_body (no chin bump!)
     P(g, Shape().fill(rr(38, 43, 14, 21, 5)).tf(R(40, 45, 53)), RAMP_CLITELLUM, sh=False, bbox=(35, 40, 56, 65), gloss=False, crown=0.48, clip=worm_body)
-    # Soft upper-left 315-degree cylindrical rim sheen along the curve
-    soft(g, Shape().stroke("M 26 31 Q 42 37 53 55 Q 64 76 80 88", 3.4), "#FFFFFF", 0.36, 1.1, clip=worm_body)
     # Eyes cleanly seated INSIDE the rounded head contour
     eye(g, 24, 38, 3.8)
     eye(g, 33, 36, 3.8)
     I(g, "M 22 46 Q 28 50 34 45", INKC, w=2.2)
 
 
-@sym("1f9a0", "microbe: a glossy green virus particle covered in evenly spaced lime spikes with round tips, some around the edge and some pointing at the viewer")
+@sym("1f9a0", "microbe: a green virus particle covered in evenly spaced lime spikes with round tips, some around the edge and some pointing at the viewer")
 def _(g):
     body = circ(64, 64, 37)
     for i in range(12):

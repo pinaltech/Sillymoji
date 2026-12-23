@@ -21,7 +21,7 @@ def envelope(g, x=8, y=30, w=112, h=76, ramp="pearl"):
 sym("2709", "envelope: a pearl envelope with a periwinkle hem, a V-shaped flap seam and two lower diagonal folds")(lambda g: envelope(g))
 
 
-LOCK_STEEL = dict(highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
+LOCK_STEEL = dict(metal=True, highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
 
 
 @sym("1f4e7", "e-mail: a pearl envelope with a periwinkle V flap and a blue at-sign badge on its lower right corner")
@@ -237,7 +237,6 @@ def _(g):
     # Matching pearl stripe band wrapping seamlessly across BOTH top and side faces of sleeve
     P(g, poly_d([(56, 41), (68, 34), (101, 55), (89, 62)]), "pearl", sh=False, flat=True, clip=top_sl)
     P(g, poly_d([(89, 62), (101, 55), (101, 79), (89, 86)]), "storm", sh=False, flat=True, clip=side_sl)
-    HL(g, "M 22 68 L 44 82", 2.6, 0.55)
 
 
 # ----------------------------------------------------------------- office
@@ -368,7 +367,7 @@ def _(g):
     P(g, rr(54, 12, 20, 6, 3), "slate", sh=False, flat=True)
 
 
-@sym("1f4cc", "pushpin: a red pin with a round glossy head and flat cap, a steel needle and a pale shadow disc, tilted to the right")
+@sym("1f4cc", "pushpin: a red pin with a round head and flat cap, a steel needle and a pale shadow disc, tilted to the right")
 def _(g):
     g.xf = R(35, 64, 64)
     L(g, "M 64 66 V 120", 5, "steel", sh=True)
@@ -378,14 +377,13 @@ def _(g):
     g.xf = None
 
 
-@sym("1f4cd", "round pushpin: a glossy red spherical round-head pushpin on a diagonal silver metal needle pointing down-left")
+@sym("1f4cd", "round pushpin: a red spherical round-head pushpin on a diagonal silver metal needle pointing down-left")
 def _(g):
     # Diagonal tapered silver metal pin needle pointing down-left
     P(g, "M 58 58 L 70 70 L 24 114 Q 20 116 20 112 Z", "steel", hem=True, sh=True, bbox=(20, 58, 70, 116), gloss=True)
     HL(g, "M 54 66 L 28 104", 2.2, 0.7)
     # Glossy red spherical round pushpin head
     P(g, circ(78, 44, 34), "red", bbox=(44, 10, 112, 78), gloss=True, crown=0.75)
-    HL(g, arc(78, 44, 24, 200, 250), 4.4, 0.75)
 
 
 def gem_clip(g, ramp, w=5.6, clip=None, sh=True, x=0, y=0):

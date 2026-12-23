@@ -222,7 +222,7 @@ def _text(stem, phrase):
     name = NAMES[stem]
     title = name[0].upper() + name[1:] + " (" + " ".join("U+" + p.upper() for p in stem.split("-")) + ")"
     subj = "flag of " + name[6:] if name.startswith("flag: ") else name
-    desc = f"Sillymoji {subj} emoji: {phrase}, with satin wave overlay and periwinkle hem."
+    desc = f"Sillymoji {subj} emoji: {phrase}, with soft wave shading and periwinkle hem."
     return html.escape(title, quote=False), html.escape(desc, quote=False)
 
 
@@ -240,7 +240,7 @@ def _cloth_group(cp, idx, body, layers, base, extra_shadow_clip=None):
     return f'''  <g id="layer-cloth{'' if idx == 0 else idx + 1}" clip-path="url(#{clipid})">
     <path d="{body}" fill="{basefill}" />
 {inner}    <path d="{body}" fill="url(#s{cp}-bounce)" />
-    <path d="{body}" fill="url(#s{cp}-satin)" />
+    <path d="{body}" fill="url(#s{cp}-wave)" />
     <path d="{body}" fill="none" stroke="#A7B2DB" stroke-opacity="0.24" stroke-width="3" />
   </g>
 '''
@@ -1584,7 +1584,7 @@ def _():
 
 
 # ---- 119  crossed flags
-@flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V, each with satin wave overlay and periwinkle hem")
+@flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V, each with soft wave shading and periwinkle hem")
 def _():
     # no poles (§13.4): the tilted hoist edges cross in an X at mid-height, so the cloths only overlap in a
     # thin wedge and both discs stay clear

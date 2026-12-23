@@ -9,7 +9,7 @@
     <filter id="s1f649-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <mask id="s1f649-skin-under" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><ellipse cx="64" cy="64" rx="46" ry="50" /><circle cx="22.5" cy="57" r="21" /><circle cx="105.5" cy="57" r="21" /></g></mask>
     <radialGradient id="s1f649-ear-l-base" gradientUnits="userSpaceOnUse" cx="20.25" cy="50.25" r="28.5" fx="15.75" fy="42">
-      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="0%" stop-color="#BA7342" />
       <stop offset="30%" stop-color="#BA7342" />
       <stop offset="62%" stop-color="#854434" />
       <stop offset="86%" stop-color="#6A3030" />
@@ -20,14 +20,9 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-ear-l-crown" gradientUnits="userSpaceOnUse" cx="19.5" cy="42" r="12.75">
-      <stop offset="0%" stop-color="#FFE0BA" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#F2BE8A" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#BA7342" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f649-clip-ear-l"><circle cx="22.5" cy="57" r="21" /></clipPath>
     <radialGradient id="s1f649-ear-in-l-base" gradientUnits="userSpaceOnUse" cx="20.93" cy="52.67" r="21.23" fx="17.77" fy="46.15">
-      <stop offset="0%" stop-color="#FFF1D6" />
+      <stop offset="0%" stop-color="#FFD9A6" />
       <stop offset="30%" stop-color="#FFD9A6" />
       <stop offset="62%" stop-color="#F2BE8A" />
       <stop offset="88%" stop-color="#DDA074" />
@@ -38,14 +33,9 @@
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-ear-in-l-crown" gradientUnits="userSpaceOnUse" cx="20.4" cy="46.15" r="9.5">
-      <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFF1D6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FFD9A6" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f649-clip-ear-in-l"><ellipse cx="22.5" cy="58" rx="14.7" ry="16.59" /></clipPath>
     <radialGradient id="s1f649-ear-r-base" gradientUnits="userSpaceOnUse" cx="103.25" cy="50.25" r="28.5" fx="98.75" fy="42">
-      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="0%" stop-color="#BA7342" />
       <stop offset="30%" stop-color="#BA7342" />
       <stop offset="62%" stop-color="#854434" />
       <stop offset="86%" stop-color="#6A3030" />
@@ -56,14 +46,9 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-ear-r-crown" gradientUnits="userSpaceOnUse" cx="102.5" cy="42" r="12.75">
-      <stop offset="0%" stop-color="#FFE0BA" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#F2BE8A" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#BA7342" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f649-clip-ear-r"><circle cx="105.5" cy="57" r="21" /></clipPath>
     <radialGradient id="s1f649-ear-in-r-base" gradientUnits="userSpaceOnUse" cx="103.92" cy="52.67" r="21.23" fx="100.77" fy="46.15">
-      <stop offset="0%" stop-color="#FFF1D6" />
+      <stop offset="0%" stop-color="#FFD9A6" />
       <stop offset="30%" stop-color="#FFD9A6" />
       <stop offset="62%" stop-color="#F2BE8A" />
       <stop offset="88%" stop-color="#DDA074" />
@@ -74,14 +59,9 @@
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-ear-in-r-crown" gradientUnits="userSpaceOnUse" cx="103.4" cy="46.15" r="9.5">
-      <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFF1D6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FFD9A6" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f649-clip-ear-in-r"><ellipse cx="105.5" cy="58" rx="14.7" ry="16.59" /></clipPath>
     <radialGradient id="s1f649-head-base" gradientUnits="userSpaceOnUse" cx="59.07" cy="47.93" r="65.14" fx="49.21" fy="28.29">
-      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="0%" stop-color="#BA7342" />
       <stop offset="30%" stop-color="#BA7342" />
       <stop offset="62%" stop-color="#854434" />
       <stop offset="86%" stop-color="#6A3030" />
@@ -92,14 +72,9 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-head-crown" gradientUnits="userSpaceOnUse" cx="57.43" cy="28.29" r="29.14">
-      <stop offset="0%" stop-color="#FFE0BA" stop-opacity="0.5" />
-      <stop offset="55%" stop-color="#F2BE8A" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#BA7342" stop-opacity="0" />
-    </radialGradient>
     <clipPath id="s1f649-clip-head"><ellipse cx="64" cy="64" rx="46" ry="50" /></clipPath>
     <radialGradient id="s1f649-patch-base" gradientUnits="userSpaceOnUse" cx="59.93" cy="63.41" r="49.2" fx="51.79" fy="49.86">
-      <stop offset="0%" stop-color="#FFF1D6" />
+      <stop offset="0%" stop-color="#FFD9A6" />
       <stop offset="30%" stop-color="#FFD9A6" />
       <stop offset="62%" stop-color="#F2BE8A" />
       <stop offset="88%" stop-color="#DDA074" />
@@ -109,11 +84,6 @@
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="s1f649-patch-crown" gradientUnits="userSpaceOnUse" cx="58.57" cy="49.86" r="22.01">
-      <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFF1D6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#FFD9A6" stop-opacity="0" />
     </radialGradient>
     <mask id="s1f649-clip-patch" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><ellipse cx="46" cy="60" rx="20" ry="20" /><ellipse cx="82" cy="60" rx="20" ry="20" /><ellipse cx="64" cy="86" rx="27" ry="23" /></g></mask>
     <linearGradient id="s1f649-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
@@ -150,7 +120,7 @@
     <clipPath id="s1f649-clip-r"><ellipse cx="82" cy="58" rx="9.4" ry="12.2" /></clipPath>
     <clipPath id="s1f649-clip-mouth"><path d="M 48.95 97.05 Q 64 112.1 79.05 97.05 A 2.9 2.9 0 0 0 74.95 92.95 Q 64 103.9 53.05 92.95 A 2.9 2.9 0 0 0 48.95 97.05 Z" /></clipPath>
     <radialGradient id="s1f649-hand-l-base" gradientUnits="userSpaceOnUse" cx="15.08" cy="52.85" r="29.34" fx="10.25" fy="44.73">
-      <stop offset="0%" stop-color="#FFD9A6" />
+      <stop offset="0%" stop-color="#E6A56A" />
       <stop offset="30%" stop-color="#E6A56A" />
       <stop offset="62%" stop-color="#BA7342" />
       <stop offset="86%" stop-color="#96553A" />
@@ -161,14 +131,9 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-hand-l-crown" gradientUnits="userSpaceOnUse" cx="14.28" cy="44.73" r="13.13">
-      <stop offset="0%" stop-color="#FFE9C4" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFD9A6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#E6A56A" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1f649-clip-hand-l" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g transform="translate(17.5 59.5) rotate(28) scale(0.94)"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#FFFFFF" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#FFFFFF" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#FFFFFF" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#FFFFFF" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#FFFFFF" /><path d="M 0 10 L 0 -1" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" /></g></mask>
     <radialGradient id="s1f649-hand-r-base" gradientUnits="userSpaceOnUse" cx="108.08" cy="52.85" r="29.34" fx="103.25" fy="44.73">
-      <stop offset="0%" stop-color="#FFD9A6" />
+      <stop offset="0%" stop-color="#E6A56A" />
       <stop offset="30%" stop-color="#E6A56A" />
       <stop offset="62%" stop-color="#BA7342" />
       <stop offset="86%" stop-color="#96553A" />
@@ -179,11 +144,6 @@
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f649-hand-r-crown" gradientUnits="userSpaceOnUse" cx="107.28" cy="44.73" r="13.13">
-      <stop offset="0%" stop-color="#FFE9C4" stop-opacity="0.55" />
-      <stop offset="55%" stop-color="#FFD9A6" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#E6A56A" stop-opacity="0" />
-    </radialGradient>
     <mask id="s1f649-clip-hand-r" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g transform="translate(110.5 59.5) rotate(-28) scale(0.94)"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#FFFFFF" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#FFFFFF" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#FFFFFF" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#FFFFFF" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#FFFFFF" /><path d="M 0 10 L 0 -1" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" /></g></mask>
   </defs>
 
@@ -192,27 +152,22 @@
     <g fill="url(#s1f649-ear-l-base)"><circle cx="22.5" cy="57" r="21" /></g>
     <g clip-path="url(#s1f649-clip-ear-l)">
       <ellipse cx="22.5" cy="78.38" rx="18.75" ry="15" fill="url(#s1f649-ear-l-bounce)" />
-      <ellipse cx="19.5" cy="42" rx="12.75" ry="6.75" transform="rotate(-10 19.5 42)" fill="url(#s1f649-ear-l-crown)" />
     </g>
     <g fill="url(#s1f649-ear-in-l-base)"><ellipse cx="22.5" cy="58" rx="14.7" ry="16.59" /></g>
     <g clip-path="url(#s1f649-clip-ear-in-l)">
       <ellipse cx="22.5" cy="74.89" rx="13.12" ry="6.52" fill="url(#s1f649-ear-in-l-bounce)" />
-      <ellipse cx="20.4" cy="46.15" rx="8.92" ry="5.33" transform="rotate(-10 20.4 46.15)" fill="url(#s1f649-ear-in-l-crown)" />
     </g>
     <g fill="url(#s1f649-ear-r-base)"><circle cx="105.5" cy="57" r="21" /></g>
     <g clip-path="url(#s1f649-clip-ear-r)">
       <ellipse cx="105.5" cy="78.38" rx="18.75" ry="15" fill="url(#s1f649-ear-r-bounce)" />
-      <ellipse cx="102.5" cy="42" rx="12.75" ry="6.75" transform="rotate(-10 102.5 42)" fill="url(#s1f649-ear-r-crown)" />
     </g>
     <g fill="url(#s1f649-ear-in-r-base)"><ellipse cx="105.5" cy="58" rx="14.7" ry="16.59" /></g>
     <g clip-path="url(#s1f649-clip-ear-in-r)">
       <ellipse cx="105.5" cy="74.89" rx="13.12" ry="6.52" fill="url(#s1f649-ear-in-r-bounce)" />
-      <ellipse cx="103.4" cy="46.15" rx="8.92" ry="5.33" transform="rotate(-10 103.4 46.15)" fill="url(#s1f649-ear-in-r-crown)" />
     </g>
     <g fill="url(#s1f649-head-base)"><ellipse cx="64" cy="64" rx="46" ry="50" /></g>
     <g clip-path="url(#s1f649-clip-head)">
       <ellipse cx="64" cy="114.89" rx="41.07" ry="35.71" fill="url(#s1f649-head-bounce)" />
-      <ellipse cx="57.43" cy="28.29" rx="27.93" ry="16.07" transform="rotate(-10 57.43 28.29)" fill="url(#s1f649-head-crown)" />
     </g>
     <path d="M 38 28 C 46 20 58 18 68 20" fill="none" stroke="#E8AA7C" stroke-opacity="0.44" stroke-width="3.4" stroke-linecap="round" filter="url(#s1f649-blur-soft)" />
   </g>
@@ -222,7 +177,6 @@
     <g fill="url(#s1f649-patch-base)"><ellipse cx="46" cy="60" rx="20" ry="20" /><ellipse cx="82" cy="60" rx="20" ry="20" /><ellipse cx="64" cy="86" rx="27" ry="23" /></g>
     <g mask="url(#s1f649-clip-patch)">
       <ellipse cx="64" cy="109.62" rx="33.93" ry="13.55" fill="url(#s1f649-patch-bounce)" />
-      <ellipse cx="58.57" cy="49.86" rx="23.07" ry="11.09" transform="rotate(-10 58.57 49.86)" fill="url(#s1f649-patch-crown)" />
     </g>
   </g>
 
@@ -261,7 +215,6 @@
     <g mask="url(#s1f649-clip-hand-l)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f649-hand-l-base)" />
       <ellipse cx="17.5" cy="80.55" rx="20.14" ry="14.77" fill="url(#s1f649-hand-l-bounce)" />
-      <ellipse cx="14.28" cy="44.73" rx="13.7" ry="6.65" transform="rotate(-10 14.28 44.73)" fill="url(#s1f649-hand-l-crown)" />
 <g transform="translate(17.5 59.5) rotate(28) scale(0.94)" fill="none" stroke="#54222D" stroke-opacity="0.55" stroke-width="1.28" stroke-linecap="round"><path d="M -6.4 -9 L -6.4 -3.5" /><path d="M 0 -13 L 0 -3.5" /><path d="M 6.4 -8 L 6.4 -3.5" /></g>
     </g>
     <g mask="url(#s1f649-skin-under)"><g filter="url(#s1f649-blur-shadow)"><g transform="translate(111.7 62.1) rotate(-28) scale(0.94)" fill-opacity="0.42" opacity="1"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="8" stroke-linecap="round" /></g></g></g>
@@ -269,7 +222,6 @@
     <g mask="url(#s1f649-clip-hand-r)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f649-hand-r-base)" />
       <ellipse cx="110.5" cy="80.55" rx="20.14" ry="14.77" fill="url(#s1f649-hand-r-bounce)" />
-      <ellipse cx="107.28" cy="44.73" rx="13.7" ry="6.65" transform="rotate(-10 107.28 44.73)" fill="url(#s1f649-hand-r-crown)" />
 <g transform="translate(110.5 59.5) rotate(-28) scale(0.94)" fill="none" stroke="#54222D" stroke-opacity="0.55" stroke-width="1.28" stroke-linecap="round"><path d="M -6.4 -9 L -6.4 -3.5" /><path d="M 0 -13 L 0 -3.5" /><path d="M 6.4 -8 L 6.4 -3.5" /></g>
     </g>
   </g>

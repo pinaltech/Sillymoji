@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f636-200d-1f32b-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f636-200d-1f32b-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f636-200d-1f32b-clip-face">
@@ -107,7 +101,7 @@
     </radialGradient>
 
     <radialGradient id="s1f636-200d-1f32b-cl-fh-l" gradientUnits="userSpaceOnUse" cx="34.48" cy="21.64" r="58.96" fx="23.76" fy="10.6">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#FAF9FF" />
       <stop offset="32%" stop-color="#FAF9FF" />
       <stop offset="62%" stop-color="#EAEBF7" />
       <stop offset="86%" stop-color="#CBD2EB" />
@@ -135,7 +129,7 @@
     </mask>
 
     <radialGradient id="s1f636-200d-1f32b-cl-tm-r" gradientUnits="userSpaceOnUse" cx="101.84" cy="34.24" r="31.68" fx="96.08" fy="25.6">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#FAF9FF" />
       <stop offset="32%" stop-color="#FAF9FF" />
       <stop offset="62%" stop-color="#EAEBF7" />
       <stop offset="86%" stop-color="#CBD2EB" />
@@ -163,7 +157,7 @@
     </mask>
 
     <radialGradient id="s1f636-200d-1f32b-cl-lo-m" gradientUnits="userSpaceOnUse" cx="56.92" cy="77.46" r="103.84" fx="38.04" fy="60.9">
-      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="0%" stop-color="#FAF9FF" />
       <stop offset="32%" stop-color="#FAF9FF" />
       <stop offset="62%" stop-color="#EAEBF7" />
       <stop offset="86%" stop-color="#CBD2EB" />
@@ -195,7 +189,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f636-200d-1f32b-face-base)" />
     <g clip-path="url(#s1f636-200d-1f32b-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f636-200d-1f32b-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f636-200d-1f32b-face-crown)" />
     </g>
   </g>
 

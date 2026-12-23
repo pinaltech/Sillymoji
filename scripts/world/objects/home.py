@@ -226,7 +226,6 @@ def _(g):
     P(g, rr(36, 28, 56, 90, 16), "pink", gloss=True)
     P(g, rr(36, 58, 56, 34, 4), "pearl", hem=True, sh=False)
     I(g, "M 46 70 H 82 M 46 80 H 72", "#DE3885", w=3)
-    HL(g, "M 44 40 V 104", 4, 0.5)
 
 
 @sym("1f9f7", "safety pin: a steel safety pin with a round coil at one end, a separate pin arm above the back arm and a wide clasp cap at the other, tilted diagonally")
@@ -286,7 +285,7 @@ def _(g):
 
 @sym("1faa3", "bucket: a blue bucket seen from slightly above, its open mouth showing the inside, a rolled rim, a gently tapering body with a curved base and a steel wire handle with a wooden grip standing up over it")
 def _(g):
-    wire = dict(highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
+    wire = dict(metal=True, highlight="#DCE4F8", core="#B8C6E8", falloff="#7987B0", deep="#4D5880", bounce="#9CA8FF")
     L(g, "M 14 44 C 16 0 112 0 114 44", 5, wire, hem=True, sh=False, flat=False)
     P(g, rr(50, 5.5, 28, 9.5, 4.7), "wood", sh=True, gloss=True)
     P(g, "M 12 42 L 26 108 C 28 116 44 121 64 121 C 84 121 100 116 102 108 L 116 42 Z", "blue", bbox=(12, 42, 116, 121), gloss=False, crown=0.6)
@@ -315,7 +314,6 @@ def _(g):
     P(g, panel, "mint_s", sh=False, bbox=(32, 40, 96, 100), gloss=False, crown=0.2, op=0.75)
     I(g, "M 33.5 71 C 38 79 50 81 64 81 C 78 81 90 79 94.5 71", "#FFFFFF", w=2.4, op=0.85)
     I(g, "M 33.5 63 C 38 55 50 53 64 53 C 78 53 90 55 94.5 63", "#2A8F7E", w=2, op=0.5)
-    I(g, "M 22 62 C 26 53 38 50 52 49", "#FFFFFF", w=3.6, op=0.85)
     g.xf = None
     suds = Shape()
     for x, y, r in ((20, 102, 10), (34, 108, 10.5), (49, 111, 8.5), (62, 112, 7.5), (76, 110, 9.5), (92, 106, 11), (107, 99, 9.5)):
@@ -342,7 +340,6 @@ def _(g):
     P(g, rr(14, 63.5, 34, 9, 4.5), "pearl", sh=False)
     for x in (21, 27, 33, 39):
         I(g, f"M {x} 65.5 V 70.5", "#7E8DC2", w=1.8, op=0.7)
-    HL(g, "M -8 62.5 H 8", 2.6, 0.8)
     P(g, rr(106, 60, 33, 5, 2), "pearl", hem=True, sh=False)
     for i in range(7):
         x = 107.5 + i * 4.35
@@ -473,7 +470,6 @@ def _(g):
     P(g, rr(41, 81, 4.4, 18, 0), "gold", sh=False, flat=True)
     P(g, rr(101, 81, 7, 18, 0), "fire", sh=False, bbox=(100, 81, 109, 99))
     P(g, "M 107 81 H 115 C 119 81 122 84 121 87 C 123 90 122 94 120 96 C 119 98 117 99 115 99 H 107 C 109 95 106 92 108 89 C 109 86 106 84 107 81 Z", "rock", sh=False, bbox=(106, 81, 122, 99), gloss=False)
-    I(g, "M 50 85 H 96", "#FFFFFF", w=3, op=0.95)
     g.xf = None
     glow(g, *apply(R(-20, 64, 90), 105, 90), 15, "#FF832B", 0.5)
 
@@ -543,9 +539,6 @@ def _(g):
     # Elongated carved stone ear on the right side of the head
     P(g, rr(74, 48, 12, 34, 4.5), "rock", sh=True)
     I(g, "M 79 55 V 75", "#3C3258", w=2.4, op=0.55)
-    # Soft stone highlights on forehead and nose ridge
-    HL(g, "M 38 20 C 50 18 64 18 74 21", 3.2, 0.45)
-    HL(g, "M 34 42 L 24 68", 2.8, 0.5)
 
 
 @sym("1faa7", "placard: a pearl rectangular protest sign with plum ruled text lines and a red exclamation stripe, mounted on a wooden stick")

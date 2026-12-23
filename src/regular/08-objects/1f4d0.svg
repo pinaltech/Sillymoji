@@ -4,10 +4,8 @@
 
   <defs>
     <mask id="s1f4d0-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 24.24 22.24 C 18.51 16.51 14 18.37 14 26.49 L 14 108 C 14 111.36 16.64 114 20 114 L 101.51 114 C 109.63 114 111.49 109.49 105.76 103.76 Z M 41.12 61.12 C 38.25 58.25 36 59.19 36 63.24 L 36 89 C 36 90.68 37.32 92 39 92 L 64.76 92 C 68.81 92 69.75 89.75 66.88 86.88 Z" fill-rule="evenodd" fill="#FFFFFF" /></mask>
-    <radialGradient id="s1f4d0-p0-base" gradientUnits="userSpaceOnUse" cx="59.9" cy="46.68" r="75.48" fx="44.6" fy="24.24"><stop offset="0%" stop-color="#C4FFFF" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f4d0-p0-base" gradientUnits="userSpaceOnUse" cx="59.9" cy="46.68" r="75.48" fx="44.6" fy="24.24"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s1f4d0-p0-bounce" gradientUnits="userSpaceOnUse" cx="65" cy="117.06" r="46.92"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f4d0-p0-crown" gradientUnits="userSpaceOnUse" cx="48.68" cy="29.34" r="32.64"><stop offset="0%" stop-color="#E4FFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#C4FFFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1f4d0-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <clipPath id="s1f4d0-ic2"><path d="M 24.24 22.24 C 18.51 16.51 14 18.37 14 26.49 L 14 108 C 14 111.36 16.64 114 20 114 L 101.51 114 C 109.63 114 111.49 109.49 105.76 103.76 Z" /></clipPath>
     <clipPath id="s1f4d0-ic3"><path d="M 24.24 22.24 C 18.51 16.51 14 18.37 14 26.49 L 14 108 C 14 111.36 16.64 114 20 114 L 101.51 114 C 109.63 114 111.49 109.49 105.76 103.76 Z" /></clipPath>
     <clipPath id="s1f4d0-ic4"><path d="M 24.24 22.24 C 18.51 16.51 14 18.37 14 26.49 L 14 108 C 14 111.36 16.64 114 20 114 L 101.51 114 C 109.63 114 111.49 109.49 105.76 103.76 Z" /></clipPath>
@@ -26,7 +24,7 @@
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1f4d0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4d0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4d0-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4d0-p0-crown)" /><ellipse cx="44.6" cy="32.4" rx="17.34" ry="6.81" transform="rotate(-24 44.6 32.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s1f4d0-blur-11)" /></g>
+    <g mask="url(#s1f4d0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4d0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4d0-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
     <g clip-path="url(#s1f4d0-ic2)"><path d="M 10 36 H 23" fill="none" stroke="#0D696B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /></g>

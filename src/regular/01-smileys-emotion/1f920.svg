@@ -4,7 +4,7 @@
 
   <defs>
     <radialGradient id="s1f920-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
-      <stop offset="0%" stop-color="#FFF29A" />
+      <stop offset="0%" stop-color="#FFE75E" />
       <stop offset="26%" stop-color="#FFE75E" />
       <stop offset="54%" stop-color="#FFD53A" />
       <stop offset="76%" stop-color="#FFBC30" />
@@ -16,12 +16,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f920-face-crown" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFEF0" stop-opacity="0.7" />
-      <stop offset="45%" stop-color="#FFFBD0" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFF3A0" stop-opacity="0" />
     </radialGradient>
 
     <clipPath id="s1f920-clip-face">
@@ -89,7 +83,7 @@
     </clipPath>
 
     <radialGradient id="s1f920-hat-body" gradientUnits="userSpaceOnUse" cx="52" cy="14" r="78" fx="40" fy="4">
-      <stop offset="0%" stop-color="#F8D29C" />
+      <stop offset="0%" stop-color="#DDA05C" />
       <stop offset="30%" stop-color="#DDA05C" />
       <stop offset="62%" stop-color="#BA7342" />
       <stop offset="86%" stop-color="#854434" />
@@ -113,7 +107,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f920-face-base)" />
     <g clip-path="url(#s1f920-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f920-face-bounce)" />
-      <ellipse cx="46" cy="27" rx="30" ry="17" transform="rotate(-24 46 27)" fill="url(#s1f920-face-crown)" />
     </g>
   </g>
 
@@ -144,7 +137,7 @@
   <g id="layer-hat">
     <g clip-path="url(#s1f920-clip-face-hat)"><path d="M 10 30 C 17 44 38 50 64 50 C 90 50 111 44 118 30 C 112 34 92 38 64 38 C 36 38 16 34 10 30 Z" transform="translate(1.2 5)" fill="#A64E29" fill-opacity="0.34" filter="url(#s1f920-blur-shadow)" /></g>
     <path d="M 30 41 C 27 25 33 9 49 7.5 Q 57 7 64 14 Q 71 7 79 7.5 C 95 9 101 25 98 41 Z" fill="url(#s1f920-hat-body)" />
-    <g clip-path="url(#s1f920-clip-hat-crown)"><rect x="26" y="27.5" width="76" height="14" fill="url(#s1f920-hat-band)" /><path d="M 26 27.8 L 102 27.8" stroke="#FFD9A0" stroke-opacity="0.7" stroke-width="1.4" /><path d="M 64 14 Q 60 24 62 31" fill="none" stroke="#854434" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" filter="url(#s1f920-blur-fine)" /><ellipse cx="42" cy="20" rx="9" ry="4.4" transform="rotate(-24 42 20)" fill="#FFF1D6" fill-opacity="0.42" filter="url(#s1f920-blur-shadow)" /></g>
+    <g clip-path="url(#s1f920-clip-hat-crown)"><rect x="26" y="27.5" width="76" height="14" fill="url(#s1f920-hat-band)" /><path d="M 26 27.8 L 102 27.8" stroke="#FFD9A0" stroke-opacity="0.7" stroke-width="1.4" /><path d="M 64 14 Q 60 24 62 31" fill="none" stroke="#854434" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" filter="url(#s1f920-blur-fine)" /></g>
     <path d="M 10 30 C 17 44 38 50 64 50 C 90 50 111 44 118 30 C 112 34 92 38 64 38 C 36 38 16 34 10 30 Z" fill="url(#s1f920-hat-body)" stroke="url(#s1f920-hat-body)" stroke-width="3.6" stroke-linejoin="round" />
     <path d="M 17 34 C 28 41 44 43 64 43" fill="none" stroke="#FFE9C2" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" filter="url(#s1f920-blur-fine)" />
     <path d="M 66 49 C 88 49 108 44 114 32" fill="none" stroke="#B85E6B" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round" filter="url(#s1f920-blur-fine)" />
