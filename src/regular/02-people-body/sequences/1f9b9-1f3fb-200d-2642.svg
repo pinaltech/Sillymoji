@@ -9,9 +9,10 @@
       <stop offset="74%" stop-color="#6A32D9" />
       <stop offset="100%" stop-color="#401C8C" />
     </radialGradient>
-    <linearGradient id="s1f9b9-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="76.52" x2="64" y2="90.82">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f9b9-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.23" x2="64" y2="87.96">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <radialGradient id="s1f9b9-1f3fb-200d-2642-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.48" cy="82.81" r="29.9" fx="53.93" fy="78.23">
       <stop offset="0%" stop-color="#82759E" />
@@ -101,8 +102,7 @@
   <g id="actor-a1">
     <path d="M 10.36 105.84 L 16.79 89.39 C 29.67 69.36 98.33 69.36 111.21 89.39 L 117.64 105.84 Q 118.36 118 106.2 118 Q 64 120.86 21.8 118 Q 9.64 118 10.36 105.84 Z" fill="url(#s1f9b9-1f3fb-200d-2642-cape-a1)" />
     <path d="M 16.79 104.41 L 16.79 100.66 C 16.79 94.27 35.68 79.38 64 79.38 C 92.32 79.38 111.21 94.27 111.21 100.66 L 111.21 104.41 Q 111.21 118 97.62 118 Q 64 120 30.38 118 Q 16.79 118 16.79 104.41 Z" fill="url(#s1f9b9-1f3fb-200d-2642-shirt-a1)" />
-    <ellipse cx="64" cy="78.66" rx="9.44" ry="6.29" fill="url(#s1f9b9-1f3fb-200d-2642-neck-a1)" />
-    <path d="M 53.13 77.95 L 64 87.96 L 74.87 77.95 Z" fill="url(#s1f9b9-1f3fb-200d-2642-neck-a1)" />
+    <path d="M 56.13 69.36 L 56.13 78.23 C 56.13 79.03 56.13 79.66 56.13 80.81 L 64 87.96 L 71.87 80.81 C 71.87 79.66 71.87 79.03 71.87 78.23 L 71.87 69.36 Z" fill="url(#s1f9b9-1f3fb-200d-2642-neck-a1)" />
     <path d="M 59.71 77.09 L 48.26 77.95 L 54.56 90.54 L 63.71 83.38 Z" fill="url(#s1f9b9-1f3fb-200d-2642-col-1-a1)" />
     <path d="M 68.29 77.09 L 79.74 77.95 L 73.44 90.54 L 64.29 83.38 Z" fill="url(#s1f9b9-1f3fb-200d-2642-col1-a1)" />
     <ellipse cx="64" cy="103.12" rx="11.16" ry="11.16" fill="url(#s1f9b9-1f3fb-200d-2642-emb-a1)" />

@@ -3,9 +3,10 @@
   <desc id="desc-1f9d1-1f3fb-200d-1f527">Sillymoji mechanic: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f9d1-1f3fb-200d-1f527-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.35" x2="64" y2="92.03">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f9d1-1f3fb-200d-1f527-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.04" x2="64" y2="89.29">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <clipPath id="s1f9d1-1f3fb-200d-1f527-clip-torso-a1">
       <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" />
@@ -110,8 +111,7 @@
   <g id="actor-a1">
     <path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-hair-dark-a1)" />
     <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-shirt-a1)" />
-    <ellipse cx="64" cy="80.41" rx="9.02" ry="6.02" fill="url(#s1f9d1-1f3fb-200d-1f527-neck-a1)" />
-    <path d="M 53.61 79.72 L 64 90.66 L 74.39 79.72 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-neck-a1)" />
+    <path d="M 56.48 71.52 L 56.48 79.99 C 56.48 80.76 56.48 81.36 56.48 82.46 L 64 90.66 L 71.52 82.46 C 71.52 81.36 71.52 80.76 71.52 79.99 L 71.52 71.52 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-neck-a1)" />
     <g clip-path="url(#s1f9d1-1f3fb-200d-1f527-clip-torso-a1)"><path d="M 60.99 90.66 L 67.01 90.66 L 67.01 123.47 L 60.99 123.47 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-zip-a1)" fill-opacity="0.8" /><path d="M 51.7 79.72 L 60.72 80.54 L 60.99 93.39 L 44.86 85.19 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-mcl-a1)" /><path d="M 76.3 79.72 L 67.28 80.54 L 67.01 93.39 L 83.14 85.19 Z" fill="url(#s1f9d1-1f3fb-200d-1f527-mcr-a1)" /></g>
     <ellipse cx="40.35" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f9d1-1f3fb-200d-1f527-ear-1f3fb)" />
     <ellipse cx="87.65" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f9d1-1f3fb-200d-1f527-ear-1f3fb)" />

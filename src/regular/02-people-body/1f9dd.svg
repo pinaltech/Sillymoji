@@ -8,9 +8,10 @@
       <stop offset="65%" stop-color="#FFA42F" />
       <stop offset="100%" stop-color="#F5803A" />
     </radialGradient>
-    <linearGradient id="s1f9dd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.32" x2="64" y2="91.35">
-      <stop offset="0%" stop-color="#FFCF45" />
-      <stop offset="100%" stop-color="#FEAE32" />
+    <linearGradient id="s1f9dd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.03" x2="64" y2="88.55">
+      <stop offset="0%" stop-color="#FB9334" />
+      <stop offset="45%" stop-color="#FFC035" />
+      <stop offset="100%" stop-color="#FFD64C" />
     </linearGradient>
     <radialGradient id="s1f9dd-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.53" cy="84.34" r="29.31" fx="54.13" fy="79.85">
       <stop offset="0%" stop-color="#FFFAD1" />
@@ -113,8 +114,7 @@
   <g id="actor-a1">
     <path d="M 35.95 45.06 C 36.65 21.92 47.87 11.54 64 11.54 C 80.13 11.54 91.35 21.92 92.05 45.06 C 92.89 59.09 94.02 70.31 91.21 78.03 C 87.84 84.34 78.03 86.44 64 86.44 C 49.97 86.44 40.16 84.34 36.79 78.03 C 33.98 70.31 35.11 59.09 35.95 45.06 Z" fill="url(#s1f9dd-hair-blonde-a1)" />
     <path d="M 20.03 108.18 L 20.03 103.97 C 20.03 96.82 37.62 80.13 64 80.13 C 90.38 80.13 107.97 96.82 107.97 103.97 L 107.97 108.18 Q 107.97 118 98.15 118 L 29.85 118 Q 20.03 118 20.03 108.18 Z" fill="url(#s1f9dd-shirt-a1)" />
-    <ellipse cx="64" cy="79.43" rx="9.26" ry="6.17" fill="url(#s1f9dd-neck-a1)" />
-    <path d="M 53.34 78.73 L 64 89.95 L 74.66 78.73 Z" fill="url(#s1f9dd-neck-a1)" />
+    <path d="M 56.29 70.31 L 56.29 79.01 C 56.29 79.79 56.29 80.41 56.29 81.53 L 64 89.95 L 71.71 81.53 C 71.71 80.41 71.71 79.79 71.71 79.01 L 71.71 70.31 Z" fill="url(#s1f9dd-neck-a1)" />
     <path d="M 59.79 78.73 L 48.57 79.57 L 54.74 91.91 L 63.72 84.9 Z" fill="url(#s1f9dd-col-1-a1)" />
     <path d="M 68.21 78.73 L 79.43 79.57 L 73.26 91.91 L 64.28 84.9 Z" fill="url(#s1f9dd-col1-a1)" />
     <g clip-path="url(#s1f9dd-clip-torso-a1)"><path d="M 13.51 123.61 L 13.51 106.78 C 44.36 112.39 83.64 112.39 114.49 106.78 L 114.49 123.61 Z" fill="url(#s1f9dd-etrim-a1)" /></g>

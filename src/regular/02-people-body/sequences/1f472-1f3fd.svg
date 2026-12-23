@@ -3,9 +3,10 @@
   <desc id="desc-1f472-1f3fd">Sillymoji person with skullcap: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f472-1f3fd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.85" x2="64" y2="91.69">
-      <stop offset="0%" stop-color="#B87451" />
-      <stop offset="100%" stop-color="#9E5744" />
+    <linearGradient id="s1f472-1f3fd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.54" x2="64" y2="88.92">
+      <stop offset="0%" stop-color="#8F4842" />
+      <stop offset="45%" stop-color="#AA6347" />
+      <stop offset="100%" stop-color="#BF7B55" />
     </linearGradient>
     <radialGradient id="s1f472-1f3fd-mand-a1" gradientUnits="userSpaceOnUse" cx="62.01" cy="84.77" r="23.68" fx="56.02" fy="80.34">
       <stop offset="0%" stop-color="#FFFAD1" />
@@ -103,8 +104,7 @@
 
   <g id="actor-a1">
     <path d="M 18.31 108.31 L 18.31 104.15 C 18.31 97.09 36.58 80.62 64 80.62 C 91.42 80.62 109.69 97.09 109.69 104.15 L 109.69 108.31 Q 109.69 118 100 118 L 28 118 Q 18.31 118 18.31 108.31 Z" fill="url(#s1f472-1f3fd-shirt-a1)" />
-    <ellipse cx="64" cy="79.92" rx="9.14" ry="6.09" fill="url(#s1f472-1f3fd-neck-a1)" />
-    <path d="M 53.48 79.23 L 64 88.92 L 74.52 79.23 Z" fill="url(#s1f472-1f3fd-neck-a1)" />
+    <path d="M 56.38 70.92 L 56.38 79.51 C 56.38 80.28 56.38 80.89 56.38 82 L 64 88.92 L 71.62 82 C 71.62 80.89 71.62 80.28 71.62 79.51 L 71.62 70.92 Z" fill="url(#s1f472-1f3fd-neck-a1)" />
     <g clip-path="url(#s1f472-1f3fd-clip-torso-a1)"><path d="M 52.09 79.23 L 61.23 79.78 L 61.23 93.08 Z M 75.91 79.23 L 66.77 79.78 L 66.77 93.08 Z" fill="url(#s1f472-1f3fd-mand-a1)" /></g>
     <ellipse cx="64" cy="97.23" rx="2.08" ry="2.08" fill="url(#s1f472-1f3fd-btn0-33-a1)" />
     <ellipse cx="64" cy="105.54" rx="2.08" ry="2.08" fill="url(#s1f472-1f3fd-btn0-39-a1)" />

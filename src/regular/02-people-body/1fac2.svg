@@ -64,9 +64,10 @@
     <clipPath id="s1fac2-clip-torso-a1">
       <path d="M 19.5 109 L 19.5 100.5 C 19.5 90.45 29.7 67 45 67 C 60.3 67 70.5 90.45 70.5 100.5 L 70.5 109 Q 70.5 116 63.5 116 L 26.5 116 Q 19.5 116 19.5 109 Z" />
     </clipPath>
-    <linearGradient id="s1fac2-neck-a1" gradientUnits="userSpaceOnUse" x1="45" y1="65" x2="45" y2="75">
-      <stop offset="0%" stop-color="#FFCF45" />
-      <stop offset="100%" stop-color="#FEAE32" />
+    <linearGradient id="s1fac2-neck-a1" gradientUnits="userSpaceOnUse" x1="45" y1="65.5" x2="45" y2="73">
+      <stop offset="0%" stop-color="#FB9334" />
+      <stop offset="45%" stop-color="#FFC035" />
+      <stop offset="100%" stop-color="#FFD64C" />
     </linearGradient>
     <radialGradient id="s1fac2-ear-yellow" cx="0.42" cy="0.35" r="0.65">
       <stop offset="0%" stop-color="#FFCF3C" />
@@ -112,9 +113,10 @@
     <clipPath id="s1fac2-clip-torso-a2">
       <path d="M 55.5 109 L 55.5 100.5 C 55.5 90.45 65.7 67 81 67 C 96.3 67 106.5 90.45 106.5 100.5 L 106.5 109 Q 106.5 116 99.5 116 L 62.5 116 Q 55.5 116 55.5 109 Z" />
     </clipPath>
-    <linearGradient id="s1fac2-neck-a2" gradientUnits="userSpaceOnUse" x1="81" y1="65" x2="81" y2="75">
-      <stop offset="0%" stop-color="#FFCF45" />
-      <stop offset="100%" stop-color="#FEAE32" />
+    <linearGradient id="s1fac2-neck-a2" gradientUnits="userSpaceOnUse" x1="81" y1="65.5" x2="81" y2="73">
+      <stop offset="0%" stop-color="#FB9334" />
+      <stop offset="45%" stop-color="#FFC035" />
+      <stop offset="100%" stop-color="#FFD64C" />
     </linearGradient>
     <radialGradient id="s1fac2-skin-a2" gradientUnits="userSpaceOnUse" cx="74.46" cy="40.82" r="27" fx="68.23" fy="32.36">
       <stop offset="0%" stop-color="#FFF29A" />
@@ -138,8 +140,8 @@
   <g id="actor-a1">
     <path d="M 29.57 38.59 C 33.2 22.49 42.47 16.75 53.76 18.94 C 65.05 21.14 71.49 29.93 68.83 46.22 C 67.51 56.15 66.77 64.16 63.76 69.17 C 60.54 73.13 53.39 73.27 43.57 71.36 C 33.75 69.45 27.17 66.65 25.67 61.77 C 24.76 55.99 27.07 48.29 29.57 38.59 Z" fill="url(#s1fac2-hair-dark-a1)" />
     <path d="M 19.5 109 L 19.5 100.5 C 19.5 90.45 29.7 67 45 67 C 60.3 67 70.5 90.45 70.5 100.5 L 70.5 109 Q 70.5 116 63.5 116 L 26.5 116 Q 19.5 116 19.5 109 Z" fill="url(#s1fac2-shirt-a1)" />
-    <g clip-path="url(#s1fac2-clip-torso-a1)"><ellipse cx="45" cy="68.7" rx="8.8" ry="5.2" fill="#1D4BB8" fill-opacity="0.34" /></g>
-    <ellipse cx="45" cy="66.9" rx="6.6" ry="4.4" fill="url(#s1fac2-neck-a1)" />
+    <g clip-path="url(#s1fac2-clip-torso-a1)"><ellipse cx="45" cy="68.5" rx="8.6" ry="5.4" fill="#1D4BB8" fill-opacity="0.34" /></g>
+    <path d="M 39.5 60 L 39.5 66.2 C 39.5 66.76 39.5 67.2 39.5 68 C 40.38 70.31 42.25 71.6 45 71.6 C 47.75 71.6 49.62 70.31 50.5 68 C 50.5 67.2 50.5 66.76 50.5 66.2 L 50.5 60 Z" fill="url(#s1fac2-neck-a1)" />
     <ellipse cx="31.07" cy="44.99" rx="3.5" ry="4.5" fill="url(#s1fac2-ear-yellow)" transform="rotate(11 31.07 44.99)" />
     <ellipse cx="65.04" cy="51.59" rx="3.5" ry="4.5" fill="url(#s1fac2-ear-yellow)" transform="rotate(11 65.04 51.59)" />
     <ellipse cx="48.43" cy="46.33" rx="17" ry="21" fill="url(#s1fac2-skin-a1)" transform="rotate(11 48.43 46.33)" />
@@ -161,8 +163,8 @@
   <g id="actor-a2">
     <path d="M 57.17 46.22 C 54.51 29.93 60.95 21.14 72.24 18.94 C 83.53 16.75 92.8 22.49 96.43 38.59 C 98.93 48.29 101.24 55.99 100.33 61.77 C 98.83 66.65 92.25 69.45 82.43 71.36 C 72.61 73.27 65.46 73.13 62.24 69.17 C 59.23 64.16 58.49 56.15 57.17 46.22 Z" fill="url(#s1fac2-hair-red-a2)" />
     <path d="M 55.5 109 L 55.5 100.5 C 55.5 90.45 65.7 67 81 67 C 96.3 67 106.5 90.45 106.5 100.5 L 106.5 109 Q 106.5 116 99.5 116 L 62.5 116 Q 55.5 116 55.5 109 Z" fill="url(#s1fac2-shirt-a2)" />
-    <g clip-path="url(#s1fac2-clip-torso-a2)"><ellipse cx="81" cy="68.7" rx="8.8" ry="5.2" fill="#B82E42" fill-opacity="0.34" /></g>
-    <ellipse cx="81" cy="66.9" rx="6.6" ry="4.4" fill="url(#s1fac2-neck-a2)" />
+    <g clip-path="url(#s1fac2-clip-torso-a2)"><ellipse cx="81" cy="68.5" rx="8.6" ry="5.4" fill="#B82E42" fill-opacity="0.34" /></g>
+    <path d="M 75.5 60 L 75.5 66.2 C 75.5 66.76 75.5 67.2 75.5 68 C 76.38 70.31 78.25 71.6 81 71.6 C 83.75 71.6 85.62 70.31 86.5 68 C 86.5 67.2 86.5 66.76 86.5 66.2 L 86.5 60 Z" fill="url(#s1fac2-neck-a2)" />
     <ellipse cx="60.96" cy="51.59" rx="3.5" ry="4.5" fill="url(#s1fac2-ear-yellow)" transform="rotate(-11 60.96 51.59)" />
     <ellipse cx="94.93" cy="44.99" rx="3.5" ry="4.5" fill="url(#s1fac2-ear-yellow)" transform="rotate(-11 94.93 44.99)" />
     <ellipse cx="77.57" cy="46.33" rx="17" ry="21" fill="url(#s1fac2-skin-a2)" transform="rotate(-11 77.57 46.33)" />

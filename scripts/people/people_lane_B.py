@@ -60,9 +60,12 @@ def pose_stand(F, arms=((-6, -3), (6, 3)), mouth="smile", brows=None, tilt=0.0, 
 BUST_NECK, BUST_BASE = 67.0, 118.0
 
 
-def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8.0):
-    """Shoulders to waist with a flat, round-cornered base (same contour as core.Actor.torso_d), sampled densely for blob()."""
+def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8.0, apex=None):
+    """Shoulders to waist with a flat, round-cornered base (same contour as core.Actor.torso_d), sampled densely for blob().
+    apex: x of the neck, where the shoulders peak; off-centre heads need it, or one shoulder falls away beside the neck."""
     pts = []
+    ax = cx if apex is None else apex
+    wl, wr = ax - (cx - hw), (cx + hw) - ax
 
     def bez(*p, n=9):
         for k in range(n):
@@ -70,8 +73,8 @@ def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8
             u = 1 - t
             pts.append(tuple(u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * d for a, b, c, d in zip(*p)))
     k = r * 0.45
-    bez((cx - hw, top + drop), (cx - hw, top + drop * 0.6), (cx - hw * 0.62, top), (cx, top))
-    bez((cx, top), (cx + hw * 0.62, top), (cx + hw, top + drop * 0.6), (cx + hw, top + drop))
+    bez((cx - hw, top + drop), (cx - hw, top + drop * 0.6), (ax - wl * 0.62, top), (ax, top))
+    bez((ax, top), (ax + wr * 0.62, top), (cx + hw, top + drop * 0.6), (cx + hw, top + drop))
     bez((cx + hw, top + drop), (cx + hw, top + drop + 6), (cx + hw, bottom - r - 6), (cx + hw, bottom - r), n=4)
     bez((cx + hw, bottom - r), (cx + hw, bottom - k), (cx + hw - k, bottom), (cx + hw - r, bottom), n=5)
     bez((cx + hw - r, bottom), (cx + hw - r - 12, bottom), (cx - hw + r + 12, bottom), (cx - hw + r, bottom), n=8)
@@ -80,12 +83,42 @@ def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8
     return blob(pts)
 
 
+def neck_column(F, cx, y0, s):
+    """The neck behind the shirt.  Where a shoulder falls away below the neckline, the straight side of the neck runs on
+    down to the shirt.  Dark tones also get a hidden core, so the rim light (spec 15.2) includes the neck."""
+    if F.tone in ("fe", "ff"):
+        F.seg("skin", as_body(chain([(cx, y0 - 4 * s, 5.0 * s), (cx, y0 + s, 5.0 * s)], sheen=False)))
+    w = R.C.NECK_W
+    F.prop(lambda doc, pl: [neck_path(F, doc, pl, cx, y0, s, f"M {-w} -7 L {-w} 9 L {w} 9 L {w} -7 Z")])
+
+
+def neck_path(F, doc, pl, cx, y0, s, d):
+    X, Y = pl(cx, y0)
+    k = s * pl.sc
+    fill = doc.linear("bust-neck", X, Y - 1.5 * k, X, Y + 6 * k, R.C.neck_stops(R.TONE_CP[F.tone] if F.tone else "yellow"))
+    return f'<path d="{R.C.map_path(d, lambda x, y: (X + x * k, Y + y * k), k, k)}" fill="{fill}" />'
+
+
+def bust_neck(F, cx, y0, s, ring=True):
+    """The neck and crew neckline of core.Actor for a bust built from segments; y0 = top of the shoulders."""
+    def fn(doc, pl):
+        X, Y = pl(cx, y0)
+        k = s * pl.sc
+        out = [neck_path(F, doc, pl, cx, y0, s, R.C.neck_d(0))]
+        if ring:
+            body = doc.mask("bust-collar", SkinShape([p for kind, m, ps in F.items if kind == "seg" and m == "shirt" for p in ps], pl).all_els("#FFFFFF"))
+            out.insert(0, f'<g mask="{body}"><ellipse cx="{f(X)}" cy="{f(Y + 1.5 * k)}" rx="{f(8.6 * k)}" ry="{f(5.4 * k)}" fill="{F.mats["shirt"]["shadow"]}" fill-opacity="0.34" /></g>')
+        return out
+    F.prop(fn)
+
+
 def bust(F, cy=42.0, hw=30.0, s=1.2, cx=64.0, **head):
     """Back hair, torso and neck; returns the callable that adds the head, so a pose can put arms behind or in front of it."""
     hw *= {"man": 1.0, "woman": 0.9, "person": 0.95}[F.gender]
     add_head = F.place_bust_head(cx, cy, s=s, **head)
-    F.seg("shirt", bust_torso(hw, top=cy + 25))
-    F.seg("skin", ell(cx, cy + 25.5, 8.2, 5.6))
+    neck_column(F, cx, cy + 25, s)
+    F.seg("shirt", bust_torso(hw, top=cy + 25, apex=cx))
+    bust_neck(F, cx, cy + 25, s)
     return add_head
 
 
@@ -601,6 +634,14 @@ def pose_steam(F):
     man = F.gender == "man"
     head = F.place_bust_head(64, 46, s=1.14, mouth="smile", eyes="closed", hat=None if man else towel_wrap, hide_hair=not man, top=0 if man else 11)
     F.seg("skin", bust_torso(27 if man else 28, top=69, bottom=111), ell(64, 70, 11 if man else 8, 6.5 if man else 6))
+    chest = F.items[-1][2]
+
+    def chin_shade(doc, pl):
+        x, y = pl(64, 70.5)
+        msk = doc.mask("chest-skin", SkinShape(chest, pl).all_els("#FFFFFF"))
+        col = R.C.neck_stops(R.TONE_CP[F.tone] if F.tone else "yellow")[0][1]
+        return [f'<g mask="{msk}"><ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(pl.r(10))}" ry="{f(pl.r(3.4))}" fill="{col}" fill-opacity="0.7" filter="{doc.filt(1.6)}" /></g>']
+    F.prop(chin_shade)
     rose = F.gender == "woman"
     F.mat("towel", custom_pal(TOWEL_ROSE if rose else TOWEL, "#E87DFF" if rose else "#9CA8FF", "#6E7CB2"))
     crease = "#C65A92" if rose else "#8E9DCE"
@@ -656,8 +697,9 @@ def pose_massage(F):
     """1f486: the client's bust with eyes closed; the masseur's two hands cup the temples smoothly from above-side,
     emerging from compact cuffs (shirt2) positioned cleanly beside the head (not giant antennas, spec 15.6)."""
     cx = 64
-    F.seg("skin", chain([(cx, 62, 6.6), (cx, 72, 7.0)], sheen=False))
+    neck_column(F, cx, 72, 0.96)
     F.seg("shirt", bust_blob(cx, 72, 115, 29))
+    bust_neck(F, cx, 72, 0.96)
     F.place_head(cx, 48, s=0.96, mouth="smile", eyes="closed", tilt=0)
     F.mat("cuff", ramp_pal("white"))
     for sg in (-1, 1):
@@ -729,10 +771,11 @@ def comb_prop(x, y, ang=-14, s=1.0):
 
 def pose_haircut(F):
     cx = 64
-    F.seg("skin", chain([(cx, 60, 6.4), (cx, 70, 6.8)], sheen=False))
+    neck_column(F, cx, 68, 0.95)
     cape_pal = custom_pal([(0, "#FAF9FF"), (35, "#DCE2F6"), (75, "#B0BCE2"), (100, "#8695C9")], "#9CA8FF", "#6E7CB2")
     F.mat("cape", cape_pal)
     F.seg("cape", blob([(cx - 22, 82), (cx - 12, 70), (cx, 68), (cx + 12, 70), (cx + 22, 82), (cx + 31, 108), (cx + 22, 114), (cx, 116), (cx - 22, 114), (cx - 31, 108)], cast=True, tension=0.8))
+    bust_neck(F, cx, 68, 0.95, ring=False)
     F.place_head(cx, 44, s=0.95, mouth="smile", eyes="open", tilt=-2)
     # Clean silver barber scissors snipping the side of the hair (clear of forehead!) + purple salon comb on left
     F.prop(comb_prop(27, 43, ang=-12, s=1.05), [(20, 26), (36, 60)])

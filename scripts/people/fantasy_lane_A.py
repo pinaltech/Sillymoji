@@ -242,8 +242,7 @@ def spec_genie(gender):
         a.bottom_override = 70
 
     def post(a):
-        k = a._neck_fill()
-        a.add("neck", E(a, 0, 21, 6.6, 4.4, k))
+        a.add("neck", a.neck())
         # bare chest + fuller vest (no flat red pancake!)
         a.add("torso", torso_overlay(a, "M -36 60 L -36 28 L 0 20 L 36 28 L 36 60 Z", rg(a, "gchest", {"highlight": SKIN["genie"]["highlight"], "core": SKIN["genie"]["core"], "falloff": SKIN["genie"]["falloff"], "deep": SKIN["genie"]["edge"]}, -36, 20, 36, 60)))
         a.add("outfit", torso_overlay(a, "M -36 60 L -36 28 L -12 21 L -3 21 L -9 44 L -6 60 Z M 36 60 L 36 28 L 12 21 L 3 21 L 9 44 L 6 60 Z", rg(a, "gvest", "red", -36, 20, 36, 60)))

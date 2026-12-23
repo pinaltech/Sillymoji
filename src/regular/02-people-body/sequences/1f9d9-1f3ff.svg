@@ -3,9 +3,10 @@
   <desc id="desc-1f9d9-1f3ff">Sillymoji mage: dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f9d9-1f3ff-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="83.96" x2="64" y2="95.7">
-      <stop offset="0%" stop-color="#572E2F" />
-      <stop offset="100%" stop-color="#411D28" />
+    <linearGradient id="s1f9d9-1f3ff-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.54" x2="64" y2="93.35">
+      <stop offset="0%" stop-color="#361624" />
+      <stop offset="45%" stop-color="#4B242C" />
+      <stop offset="100%" stop-color="#5D3230" />
     </linearGradient>
     <radialGradient id="s1f9d9-1f3ff-trim-a1" gradientUnits="userSpaceOnUse" cx="62.12" cy="101.1" r="37.92" fx="56.49" fy="88.32">
       <stop offset="0%" stop-color="#FFFAD1" />
@@ -118,8 +119,7 @@
   <g id="actor-a1">
     <g clip-path="url(#s1f9d9-1f3ff-clip-underhat-a1)"><g clip-path="url(#s1f9d9-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d9-1f3ff-blur-1)"><path d="M 40.52 56.96 C 41.11 37.59 50.5 28.9 64 28.9 C 77.5 28.9 86.89 37.59 87.48 56.96 C 88.18 68.7 89.12 78.09 86.77 84.54 C 83.96 89.83 75.74 91.59 64 91.59 C 52.26 91.59 44.04 89.83 41.23 84.54 C 38.88 78.09 39.82 68.7 40.52 56.96 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.23" stroke-linejoin="round" /><ellipse cx="64" cy="61.65" rx="19.96" ry="24.65" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.23" stroke-linejoin="round" /><path d="M 43.22 61.77 C 42.05 45.33 50.27 29.6 64 29.6 C 77.73 29.6 85.95 45.33 84.78 61.77 C 81.96 53.32 76.09 45.8 67.64 42.75 C 65.06 41.81 62 41.58 59.66 42.99 C 52.85 46.74 46.98 53.55 43.22 61.77 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.23" stroke-linejoin="round" /></g></g><path d="M 40.52 56.96 C 41.11 37.59 50.5 28.9 64 28.9 C 77.5 28.9 86.89 37.59 87.48 56.96 C 88.18 68.7 89.12 78.09 86.77 84.54 C 83.96 89.83 75.74 91.59 64 91.59 C 52.26 91.59 44.04 89.83 41.23 84.54 C 38.88 78.09 39.82 68.7 40.52 56.96 Z" fill="url(#s1f9d9-1f3ff-hair-dark-a1)" /></g>
     <path d="M 27.2 105.09 L 27.2 102.27 C 27.2 97.48 41.92 86.3 64 86.3 C 86.08 86.3 100.8 97.48 100.8 102.27 L 100.8 105.09 Q 100.8 118 87.89 118 Q 64 120.35 40.11 118 Q 27.2 118 27.2 105.09 Z" fill="url(#s1f9d9-1f3ff-shirt-a1)" />
-    <ellipse cx="64" cy="85.72" rx="7.75" ry="5.17" fill="url(#s1f9d9-1f3ff-neck-a1)" />
-    <path d="M 55.08 85.13 L 64 94.52 L 72.92 85.13 Z" fill="url(#s1f9d9-1f3ff-neck-a1)" />
+    <path d="M 57.54 78.09 L 57.54 85.37 C 57.54 86.02 57.54 86.54 57.54 87.48 L 64 94.52 L 70.46 87.48 C 70.46 86.54 70.46 86.02 70.46 85.37 L 70.46 78.09 Z" fill="url(#s1f9d9-1f3ff-neck-a1)" />
     <g clip-path="url(#s1f9d9-1f3ff-clip-torso-a1)"><path d="M 52.26 85.13 L 61.18 85.6 L 61.65 125.04 L 55.78 125.04 Z M 75.74 85.13 L 66.82 85.6 L 66.35 125.04 L 72.22 125.04 Z" fill="url(#s1f9d9-1f3ff-trim-a1)" /></g>
     <g clip-path="url(#s1f9d9-1f3ff-clip-torso-a1)"><path d="M 21.74 110.96 L 106.26 110.96 L 106.26 114.95 L 21.74 114.95 Z" fill="url(#s1f9d9-1f3ff-trim2-a1)" /></g>
     <ellipse cx="43.69" cy="64" rx="4.11" ry="5.28" fill="url(#s1f9d9-1f3ff-ear-1f3ff)" />

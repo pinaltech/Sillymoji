@@ -12,9 +12,10 @@
     <clipPath id="s1f468-1f3fc-200d-1f393-clip-torso-a1">
       <path d="M 19.45 108.55 L 19.45 104.5 C 19.45 97.61 37.27 81.55 64 81.55 C 90.73 81.55 108.55 97.61 108.55 104.5 L 108.55 108.55 Q 108.55 118 99.1 118 L 28.9 118 Q 19.45 118 19.45 108.55 Z" />
     </clipPath>
-    <linearGradient id="s1f468-1f3fc-200d-1f393-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.85" x2="64" y2="92.35">
-      <stop offset="0%" stop-color="#DB9977" />
-      <stop offset="100%" stop-color="#C57A62" />
+    <linearGradient id="s1f468-1f3fc-200d-1f393-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.53" x2="64" y2="89.65">
+      <stop offset="0%" stop-color="#B7695D" />
+      <stop offset="45%" stop-color="#CF8768" />
+      <stop offset="100%" stop-color="#E0A17D" />
     </linearGradient>
     <radialGradient id="s1f468-1f3fc-200d-1f393-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.62" cy="85.6" r="28.21" fx="54.5" fy="81.28">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -101,8 +102,7 @@
   <g id="actor-a1">
     <path d="M 19.45 108.55 L 19.45 104.5 C 19.45 97.61 37.27 81.55 64 81.55 C 90.73 81.55 108.55 97.61 108.55 104.5 L 108.55 108.55 Q 108.55 118 99.1 118 L 28.9 118 Q 19.45 118 19.45 108.55 Z" fill="url(#s1f468-1f3fc-200d-1f393-shirt-a1)" />
     <g clip-path="url(#s1f468-1f3fc-200d-1f393-clip-torso-a1)"><path d="M 52.39 78.85 L 64 100.45 L 75.61 78.85 Z" fill="url(#s1f468-1f3fc-200d-1f393-inner-a1)" /></g>
-    <ellipse cx="64" cy="80.88" rx="8.91" ry="5.94" fill="url(#s1f468-1f3fc-200d-1f393-neck-a1)" />
-    <path d="M 53.74 80.2 L 64 92.35 L 74.26 80.2 Z" fill="url(#s1f468-1f3fc-200d-1f393-neck-a1)" />
+    <path d="M 56.58 72.1 L 56.58 80.47 C 56.58 81.23 56.58 81.82 56.58 82.9 L 64 92.35 L 71.42 82.9 C 71.42 81.82 71.42 81.23 71.42 80.47 L 71.42 72.1 Z" fill="url(#s1f468-1f3fc-200d-1f393-neck-a1)" />
     <path d="M 59.95 80.2 L 49.15 81.01 L 55.09 92.89 L 63.73 86.14 Z" fill="url(#s1f468-1f3fc-200d-1f393-col-1-a1)" />
     <path d="M 68.05 80.2 L 78.85 81.01 L 72.91 92.89 L 64.27 86.14 Z" fill="url(#s1f468-1f3fc-200d-1f393-col1-a1)" />
     <ellipse cx="40.64" cy="55.9" rx="4.73" ry="6.08" fill="url(#s1f468-1f3fc-200d-1f393-ear-1f3fc)" />

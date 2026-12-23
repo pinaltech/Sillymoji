@@ -3,9 +3,10 @@
   <desc id="desc-1f468-1f3ff-200d-1f373">Sillymoji man cook: dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f468-1f3ff-200d-1f373-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.14" x2="64" y2="95.82">
-      <stop offset="0%" stop-color="#572E2F" />
-      <stop offset="100%" stop-color="#411D28" />
+    <linearGradient id="s1f468-1f3ff-200d-1f373-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.72" x2="64" y2="93.48">
+      <stop offset="0%" stop-color="#361624" />
+      <stop offset="45%" stop-color="#4B242C" />
+      <stop offset="100%" stop-color="#5D3230" />
     </linearGradient>
     <clipPath id="s1f468-1f3ff-200d-1f373-clip-torso-a1">
       <path d="M 25.47 109.83 L 25.47 106.32 C 25.47 100.37 40.88 86.48 64 86.48 C 87.12 86.48 102.53 100.37 102.53 106.32 L 102.53 109.83 Q 102.53 118 94.36 118 L 33.64 118 Q 25.47 118 25.47 109.83 Z" />
@@ -134,8 +135,7 @@
   <g id="actor-a1">
     <g clip-path="url(#s1f468-1f3ff-200d-1f373-clip-underhat-a1)"><g clip-path="url(#s1f468-1f3ff-200d-1f373-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f468-1f3ff-200d-1f373-blur-1)"><ellipse cx="64" cy="61.96" rx="19.85" ry="24.52" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.2" stroke-linejoin="round" /><path d="M 43.57 61.61 C 42.17 47.6 47.54 33.35 59.68 30.32 C 69.72 27.75 81.86 33.12 84.9 47.13 C 85.83 52.03 85.6 57.4 84.43 61.61 C 83.15 55.3 81.4 50.4 77.19 48.76 C 71.82 46.43 66.22 42.22 58.98 43.63 C 51.74 45.03 45.9 51.1 43.57 61.61 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.2" stroke-linejoin="round" /></g></g></g>
     <path d="M 25.47 109.83 L 25.47 106.32 C 25.47 100.37 40.88 86.48 64 86.48 C 87.12 86.48 102.53 100.37 102.53 106.32 L 102.53 109.83 Q 102.53 118 94.36 118 L 33.64 118 Q 25.47 118 25.47 109.83 Z" fill="url(#s1f468-1f3ff-200d-1f373-shirt-a1)" />
-    <ellipse cx="64" cy="85.89" rx="7.71" ry="5.14" fill="url(#s1f468-1f3ff-200d-1f373-neck-a1)" />
-    <path d="M 55.13 85.31 L 64 94.65 L 72.87 85.31 Z" fill="url(#s1f468-1f3ff-200d-1f373-neck-a1)" />
+    <path d="M 57.58 78.3 L 57.58 85.54 C 57.58 86.2 57.58 86.71 57.58 87.64 L 64 94.65 L 70.42 87.64 C 70.42 86.71 70.42 86.2 70.42 85.54 L 70.42 78.3 Z" fill="url(#s1f468-1f3ff-200d-1f373-neck-a1)" />
     <g clip-path="url(#s1f468-1f3ff-200d-1f373-clip-torso-a1)"><path d="M 53.49 85.31 L 74.51 85.31 L 64 101.65 Z" fill="#FF6EA6" /></g>
     <g clip-path="url(#s1f468-1f3ff-200d-1f373-clip-torso-a1)"><path d="M 53.96 96.98 L 53.96 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 74.04 96.98 L 74.04 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g>
     <ellipse cx="57.46" cy="103.99" rx="1.75" ry="1.75" fill="url(#s1f468-1f3ff-200d-1f373-cbt-136-a1)" />

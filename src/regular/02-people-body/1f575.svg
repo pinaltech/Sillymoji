@@ -12,9 +12,10 @@
     <clipPath id="s1f575-clip-torso-a1">
       <path d="M 22.71 108.78 L 22.71 104.83 C 22.71 98.11 39.23 82.44 64 82.44 C 88.77 82.44 105.29 98.11 105.29 104.83 L 105.29 108.78 Q 105.29 118 96.07 118 L 31.93 118 Q 22.71 118 22.71 108.78 Z" />
     </clipPath>
-    <linearGradient id="s1f575-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.8" x2="64" y2="92.98">
-      <stop offset="0%" stop-color="#FFCF45" />
-      <stop offset="100%" stop-color="#FEAE32" />
+    <linearGradient id="s1f575-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="80.46" x2="64" y2="90.34">
+      <stop offset="0%" stop-color="#FB9334" />
+      <stop offset="45%" stop-color="#FFC035" />
+      <stop offset="100%" stop-color="#FFD64C" />
     </linearGradient>
     <radialGradient id="s1f575-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.68" cy="86.39" r="27.53" fx="54.73" fy="82.18">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -135,8 +136,7 @@
     <path d="M 37.66 49.51 C 38.32 27.78 48.85 18.03 64 18.03 C 79.15 18.03 89.68 27.78 90.34 49.51 C 91.13 62.68 92.19 73.22 89.55 80.46 C 86.39 86.39 77.17 88.37 64 88.37 C 50.83 88.37 41.61 86.39 38.45 80.46 C 35.81 73.22 36.87 62.68 37.66 49.51 Z" fill="url(#s1f575-hair-dark-a1)" />
     <path d="M 22.71 108.78 L 22.71 104.83 C 22.71 98.11 39.23 82.44 64 82.44 C 88.77 82.44 105.29 98.11 105.29 104.83 L 105.29 108.78 Q 105.29 118 96.07 118 L 31.93 118 Q 22.71 118 22.71 108.78 Z" fill="url(#s1f575-shirt-a1)" />
     <g clip-path="url(#s1f575-clip-torso-a1)"><path d="M 52.67 79.8 L 64 100.88 L 75.33 79.8 Z" fill="url(#s1f575-inner-a1)" /></g>
-    <ellipse cx="64" cy="81.78" rx="8.69" ry="5.8" fill="url(#s1f575-neck-a1)" />
-    <path d="M 53.99 81.12 L 64 91.66 L 74.01 81.12 Z" fill="url(#s1f575-neck-a1)" />
+    <path d="M 56.76 73.22 L 56.76 81.39 C 56.76 82.12 56.76 82.7 56.76 83.76 L 64 91.66 L 71.24 83.76 C 71.24 82.7 71.24 82.12 71.24 81.39 L 71.24 73.22 Z" fill="url(#s1f575-neck-a1)" />
     <path d="M 60.05 81.12 L 49.51 81.91 L 55.31 93.5 L 63.74 86.92 Z" fill="url(#s1f575-col-1-a1)" />
     <path d="M 67.95 81.12 L 78.49 81.91 L 72.69 93.5 L 64.26 86.92 Z" fill="url(#s1f575-col1-a1)" />
     <path d="M 61.31 85.73 L 66.69 85.73 L 67.58 89.68 L 68.48 98.9 L 64 102.85 L 59.52 98.9 L 60.42 89.68 Z" fill="url(#s1f575-tie-a1)" />

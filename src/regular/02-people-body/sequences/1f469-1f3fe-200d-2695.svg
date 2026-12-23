@@ -24,9 +24,10 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <linearGradient id="s1f469-1f3fe-200d-2695-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="76.52" x2="64" y2="90.82">
-      <stop offset="0%" stop-color="#894D37" />
-      <stop offset="100%" stop-color="#6E3531" />
+    <linearGradient id="s1f469-1f3fe-200d-2695-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.23" x2="64" y2="87.96">
+      <stop offset="0%" stop-color="#602930" />
+      <stop offset="45%" stop-color="#793F32" />
+      <stop offset="100%" stop-color="#8F5239" />
     </linearGradient>
     <radialGradient id="s1f469-1f3fe-200d-2695-stetho-a1" gradientUnits="userSpaceOnUse" cx="75.72" cy="108.04" r="10.33" fx="73.11" fy="104.57">
       <stop offset="0%" stop-color="#FFFFFF" />
@@ -103,8 +104,7 @@
     <path d="M 33.96 42.19 C 34.96 19.73 47.26 9.43 64 9.43 C 80.74 9.43 93.32 19.73 94.18 42.19 C 95.33 64.36 98.19 82.24 92.75 96.54 C 88.75 106.7 78.45 109.56 64 109.56 C 49.55 109.56 39.25 106.7 35.25 96.54 C 29.81 82.24 32.67 64.36 33.96 42.19 Z" fill="url(#s1f469-1f3fe-200d-2695-hair-chestnut-a1)" />
     <path d="M 21.52 107.99 L 21.52 103.7 C 21.52 96.4 38.51 79.38 64 79.38 C 89.49 79.38 106.48 96.4 106.48 103.7 L 106.48 107.99 Q 106.48 118 96.47 118 L 31.53 118 Q 21.52 118 21.52 107.99 Z" fill="url(#s1f469-1f3fe-200d-2695-shirt-a1)" />
     <g clip-path="url(#s1f469-1f3fe-200d-2695-clip-torso-a1)"><path d="M 49.7 76.52 L 64 103.7 L 78.3 76.52 Z" fill="url(#s1f469-1f3fe-200d-2695-inner-a1)" /></g>
-    <ellipse cx="64" cy="78.66" rx="9.44" ry="6.29" fill="url(#s1f469-1f3fe-200d-2695-neck-a1)" />
-    <path d="M 53.13 77.95 L 64 93.68 L 74.87 77.95 Z" fill="url(#s1f469-1f3fe-200d-2695-neck-a1)" />
+    <path d="M 56.13 69.36 L 56.13 78.23 C 56.13 79.03 56.13 79.66 56.13 80.81 L 64 93.68 L 71.87 80.81 C 71.87 79.66 71.87 79.03 71.87 78.23 L 71.87 69.36 Z" fill="url(#s1f469-1f3fe-200d-2695-neck-a1)" />
     <g clip-path="url(#s1f469-1f3fe-200d-2695-clip-torso-a1)"><path d="M 50.27 77.95 L 41.11 78.81 L 55.42 101.55 L 63.14 103.7 Z" fill="url(#s1f469-1f3fe-200d-2695-lap-1-a1)" /></g>
     <g clip-path="url(#s1f469-1f3fe-200d-2695-clip-torso-a1)"><path d="M 50.27 77.95 L 63.14 103.7 L 61.71 103.7" fill="none" stroke="#A7B2DB" stroke-opacity="0.35" stroke-width="1.14" /></g>
     <g clip-path="url(#s1f469-1f3fe-200d-2695-clip-torso-a1)"><path d="M 77.73 77.95 L 86.89 78.81 L 72.58 101.55 L 64.86 103.7 Z" fill="url(#s1f469-1f3fe-200d-2695-lap1-a1)" /></g>

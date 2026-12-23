@@ -3,9 +3,10 @@
   <desc id="desc-1f9d9-1f3fb-200d-2642">Sillymoji man mage: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f9d9-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="83.96" x2="64" y2="95.7">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f9d9-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.54" x2="64" y2="93.35">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <radialGradient id="s1f9d9-1f3fb-200d-2642-trim-a1" gradientUnits="userSpaceOnUse" cx="62.12" cy="101.1" r="37.92" fx="56.49" fy="88.32">
       <stop offset="0%" stop-color="#FFFAD1" />
@@ -111,8 +112,7 @@
 
   <g id="actor-a1">
     <path d="M 25.26 105.09 L 25.26 102.27 C 25.26 97.48 40.76 86.3 64 86.3 C 87.24 86.3 102.74 97.48 102.74 102.27 L 102.74 105.09 Q 102.74 118 89.83 118 Q 64 120.35 38.17 118 Q 25.26 118 25.26 105.09 Z" fill="url(#s1f9d9-1f3fb-200d-2642-shirt-a1)" />
-    <ellipse cx="64" cy="85.72" rx="7.75" ry="5.17" fill="url(#s1f9d9-1f3fb-200d-2642-neck-a1)" />
-    <path d="M 55.08 85.13 L 64 94.52 L 72.92 85.13 Z" fill="url(#s1f9d9-1f3fb-200d-2642-neck-a1)" />
+    <path d="M 57.54 78.09 L 57.54 85.37 C 57.54 86.02 57.54 86.54 57.54 87.48 L 64 94.52 L 70.46 87.48 C 70.46 86.54 70.46 86.02 70.46 85.37 L 70.46 78.09 Z" fill="url(#s1f9d9-1f3fb-200d-2642-neck-a1)" />
     <g clip-path="url(#s1f9d9-1f3fb-200d-2642-clip-torso-a1)"><path d="M 52.26 85.13 L 61.18 85.6 L 61.65 125.04 L 55.78 125.04 Z M 75.74 85.13 L 66.82 85.6 L 66.35 125.04 L 72.22 125.04 Z" fill="url(#s1f9d9-1f3fb-200d-2642-trim-a1)" /></g>
     <g clip-path="url(#s1f9d9-1f3fb-200d-2642-clip-torso-a1)"><path d="M 21.74 110.96 L 106.26 110.96 L 106.26 114.95 L 21.74 114.95 Z" fill="url(#s1f9d9-1f3fb-200d-2642-trim2-a1)" /></g>
     <ellipse cx="43.69" cy="64" rx="4.11" ry="5.28" fill="url(#s1f9d9-1f3fb-200d-2642-ear-1f3fb)" />

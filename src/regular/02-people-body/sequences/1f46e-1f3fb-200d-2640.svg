@@ -12,9 +12,10 @@
     <clipPath id="s1f46e-1f3fb-200d-2640-clip-torso-a1">
       <path d="M 24.4 108.67 L 24.4 104.67 C 24.4 97.87 40.24 82 64 82 C 87.76 82 103.6 97.87 103.6 104.67 L 103.6 108.67 Q 103.6 118 94.27 118 L 33.73 118 Q 24.4 118 24.4 108.67 Z" />
     </clipPath>
-    <linearGradient id="s1f46e-1f3fb-200d-2640-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.33" x2="64" y2="92.67">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f46e-1f3fb-200d-2640-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="80" x2="64" y2="90">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <radialGradient id="s1f46e-1f3fb-200d-2640-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.65" cy="86" r="27.87" fx="54.61" fy="81.73">
       <stop offset="0%" stop-color="#8CE6FF" />
@@ -126,8 +127,7 @@
     <path d="M 36 47.33 C 36.93 26.4 48.4 16.8 64 16.8 C 79.6 16.8 91.33 26.4 92.13 47.33 C 93.2 68 95.87 84.67 90.8 98 C 87.07 107.47 77.47 110.13 64 110.13 C 50.53 110.13 40.93 107.47 37.2 98 C 32.13 84.67 34.8 68 36 47.33 Z" fill="url(#s1f46e-1f3fb-200d-2640-hair-chestnut-a1)" />
     <path d="M 24.4 108.67 L 24.4 104.67 C 24.4 97.87 40.24 82 64 82 C 87.76 82 103.6 97.87 103.6 104.67 L 103.6 108.67 Q 103.6 118 94.27 118 L 33.73 118 Q 24.4 118 24.4 108.67 Z" fill="url(#s1f46e-1f3fb-200d-2640-shirt-a1)" />
     <g clip-path="url(#s1f46e-1f3fb-200d-2640-clip-torso-a1)"><path d="M 52.53 79.33 L 64 98 L 75.47 79.33 Z" fill="url(#s1f46e-1f3fb-200d-2640-inner-a1)" /></g>
-    <ellipse cx="64" cy="81.33" rx="8.8" ry="5.87" fill="url(#s1f46e-1f3fb-200d-2640-neck-a1)" />
-    <path d="M 53.87 80.67 L 64 91.33 L 74.13 80.67 Z" fill="url(#s1f46e-1f3fb-200d-2640-neck-a1)" />
+    <path d="M 56.67 72.67 L 56.67 80.93 C 56.67 81.68 56.67 82.27 56.67 83.33 L 64 91.33 L 71.33 83.33 C 71.33 82.27 71.33 81.68 71.33 80.93 L 71.33 72.67 Z" fill="url(#s1f46e-1f3fb-200d-2640-neck-a1)" />
     <path d="M 60 80.67 L 49.33 81.47 L 55.2 93.2 L 63.73 86.53 Z" fill="url(#s1f46e-1f3fb-200d-2640-col-1-a1)" />
     <path d="M 68 80.67 L 78.67 81.47 L 72.8 93.2 L 64.27 86.53 Z" fill="url(#s1f46e-1f3fb-200d-2640-col1-a1)" />
     <path d="M 61.28 85.33 L 66.72 85.33 L 67.63 89.33 L 68.53 100 L 64 104 L 59.47 100 L 60.37 89.33 Z" fill="url(#s1f46e-1f3fb-200d-2640-tie-a1)" />

@@ -24,9 +24,10 @@
     <clipPath id="s1f469-1f3ff-200d-1f3eb-clip-torso-a1">
       <path d="M 26.04 109.05 L 26.04 105.22 C 26.04 98.7 41.22 83.49 64 83.49 C 86.78 83.49 101.96 98.7 101.96 105.22 L 101.96 109.05 Q 101.96 118 93.01 118 L 34.99 118 Q 26.04 118 26.04 109.05 Z" />
     </clipPath>
-    <linearGradient id="s1f469-1f3ff-200d-1f3eb-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="80.93" x2="64" y2="93.72">
-      <stop offset="0%" stop-color="#572E2F" />
-      <stop offset="100%" stop-color="#411D28" />
+    <linearGradient id="s1f469-1f3ff-200d-1f3eb-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="81.57" x2="64" y2="91.16">
+      <stop offset="0%" stop-color="#361624" />
+      <stop offset="45%" stop-color="#4B242C" />
+      <stop offset="100%" stop-color="#5D3230" />
     </linearGradient>
     <radialGradient id="s1f469-1f3ff-200d-1f3eb-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.75" cy="87.33" r="26.71" fx="55" fy="83.24">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -113,8 +114,7 @@
     <path d="M 104.64 44.25 L 110.27 44.25 M 107.46 41.44 L 107.46 47.07" fill="none" stroke="#FFFFFF" stroke-width="1.73" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.94" />
     <path d="M 26.04 109.05 L 26.04 105.22 C 26.04 98.7 41.22 83.49 64 83.49 C 86.78 83.49 101.96 98.7 101.96 105.22 L 101.96 109.05 Q 101.96 118 93.01 118 L 34.99 118 Q 26.04 118 26.04 109.05 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-shirt-a1)" />
     <g clip-path="url(#s1f469-1f3ff-200d-1f3eb-clip-torso-a1)"><path d="M 53.01 80.93 L 64 101.38 L 74.99 80.93 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-inner-a1)" /></g>
-    <ellipse cx="64" cy="82.85" rx="8.44" ry="5.62" fill="url(#s1f469-1f3ff-200d-1f3eb-neck-a1)" />
-    <path d="M 54.29 82.21 L 64 93.72 L 73.71 82.21 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-neck-a1)" />
+    <path d="M 56.97 74.54 L 56.97 82.47 C 56.97 83.18 56.97 83.75 56.97 84.77 L 64 93.72 L 71.03 84.77 C 71.03 83.75 71.03 83.18 71.03 82.47 L 71.03 74.54 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-neck-a1)" />
     <path d="M 60.17 82.21 L 49.94 82.98 L 55.56 94.23 L 63.74 87.84 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-col-1-a1)" />
     <path d="M 67.83 82.21 L 78.06 82.98 L 72.44 94.23 L 64.26 87.84 Z" fill="url(#s1f469-1f3ff-200d-1f3eb-col1-a1)" />
     <ellipse cx="41.89" cy="59.21" rx="4.47" ry="5.75" fill="url(#s1f469-1f3ff-200d-1f3eb-ear-1f3ff)" />

@@ -74,9 +74,10 @@
     <clipPath id="s1f9dc-1f3fd-200d-2642-clip-torso-a1">
       <path d="M 29.16 73.56 L 29.16 70.75 C 29.16 65.97 39.1 54.82 54 54.82 C 68.9 54.82 78.84 65.97 78.84 70.75 L 78.84 73.56 Q 78.84 80 72.4 80 L 35.6 80 Q 29.16 80 29.16 73.56 Z" />
     </clipPath>
-    <linearGradient id="s1f9dc-1f3fd-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="54" y1="52.98" x2="54" y2="62.18">
-      <stop offset="0%" stop-color="#B87451" />
-      <stop offset="100%" stop-color="#9E5744" />
+    <linearGradient id="s1f9dc-1f3fd-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="54" y1="53.44" x2="54" y2="60.34">
+      <stop offset="0%" stop-color="#8F4842" />
+      <stop offset="45%" stop-color="#AA6347" />
+      <stop offset="100%" stop-color="#BF7B55" />
     </linearGradient>
     <radialGradient id="s1f9dc-1f3fd-200d-2642-ear-1f3fd" cx="0.42" cy="0.35" r="0.65">
       <stop offset="0%" stop-color="#C58359" />
@@ -130,8 +131,8 @@
     <path d="M 69.1 65.4 L 78.1 74.4 L 83.9 68.6 L 74.9 59.6 Z" fill="url(#s1f9dc-1f3fd-200d-2642-shirt-a1)" /><ellipse cx="72" cy="62.5" rx="4.1" ry="4.1" fill="url(#s1f9dc-1f3fd-200d-2642-shirt-a1)" /><ellipse cx="81" cy="71.5" rx="4.1" ry="4.1" fill="url(#s1f9dc-1f3fd-200d-2642-shirt-a1)" />
     
     <path d="M 29.16 73.56 L 29.16 70.75 C 29.16 65.97 39.1 54.82 54 54.82 C 68.9 54.82 78.84 65.97 78.84 70.75 L 78.84 73.56 Q 78.84 80 72.4 80 L 35.6 80 Q 29.16 80 29.16 73.56 Z" fill="url(#s1f9dc-1f3fd-200d-2642-shirt-a1)" />
-    <g clip-path="url(#s1f9dc-1f3fd-200d-2642-clip-torso-a1)"><ellipse cx="54" cy="56.38" rx="8.1" ry="4.78" fill="#874142" fill-opacity="0.34" /></g>
-    <ellipse cx="54" cy="54.73" rx="6.07" ry="4.05" fill="url(#s1f9dc-1f3fd-200d-2642-neck-a1)" />
+    <g clip-path="url(#s1f9dc-1f3fd-200d-2642-clip-torso-a1)"><ellipse cx="54" cy="56.2" rx="7.91" ry="4.97" fill="#874142" fill-opacity="0.34" /></g>
+    <path d="M 48.94 48.38 L 48.94 54.08 C 48.94 54.6 48.94 55 48.94 55.74 C 49.75 57.87 51.47 59.05 54 59.05 C 56.53 59.05 58.25 57.87 59.06 55.74 C 59.06 55 59.06 54.6 59.06 54.08 L 59.06 48.38 Z" fill="url(#s1f9dc-1f3fd-200d-2642-neck-a1)" />
     <path d="M 31 74 C 42 79 66 79 77 74 L 77 82 C 66 86 42 86 31 82 Z" fill="url(#s1f9dc-1f3fd-200d-2642-waist)" fill-opacity="0.0" />
     <path d="M 40.0 60 C 46.0 66 52.0 66 54.0 62 C 56.0 66 62.0 66 68.0 60 C 62.0 70 46.0 70 40.0 60 Z" fill="#A65E44" fill-opacity="0.22" />
     <ellipse cx="38.08" cy="37.34" rx="3.22" ry="4.14" fill="url(#s1f9dc-1f3fd-200d-2642-ear-1f3fd)" />

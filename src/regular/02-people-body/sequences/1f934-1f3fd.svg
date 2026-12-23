@@ -9,9 +9,10 @@
       <stop offset="74%" stop-color="#6A32D9" />
       <stop offset="100%" stop-color="#401C8C" />
     </radialGradient>
-    <linearGradient id="s1f934-1f3fd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.33" x2="64" y2="92.67">
-      <stop offset="0%" stop-color="#B87451" />
-      <stop offset="100%" stop-color="#9E5744" />
+    <linearGradient id="s1f934-1f3fd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="80" x2="64" y2="90">
+      <stop offset="0%" stop-color="#8F4842" />
+      <stop offset="45%" stop-color="#AA6347" />
+      <stop offset="100%" stop-color="#BF7B55" />
     </linearGradient>
     <radialGradient id="s1f934-1f3fd-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.65" cy="86" r="27.87" fx="54.61" fy="81.73">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -155,8 +156,7 @@
   <g id="actor-a1">
     <path d="M 15.33 106.67 L 20 88.67 C 32 72.67 96 72.67 108 88.67 L 112.67 106.67 Q 113.33 118 102 118 Q 64 120.67 26 118 Q 14.67 118 15.33 106.67 Z" fill="url(#s1f934-1f3fd-cape-a1)" />
     <path d="M 20 105.33 L 20 101.83 C 20 95.88 37.6 82 64 82 C 90.4 82 108 95.88 108 101.83 L 108 105.33 Q 108 118 95.33 118 Q 64 119.87 32.67 118 Q 20 118 20 105.33 Z" fill="url(#s1f934-1f3fd-shirt-a1)" />
-    <ellipse cx="64" cy="81.33" rx="8.8" ry="5.87" fill="url(#s1f934-1f3fd-neck-a1)" />
-    <path d="M 53.87 80.67 L 64 91.33 L 74.13 80.67 Z" fill="url(#s1f934-1f3fd-neck-a1)" />
+    <path d="M 56.67 72.67 L 56.67 80.93 C 56.67 81.68 56.67 82.27 56.67 83.33 L 64 91.33 L 71.33 83.33 C 71.33 82.27 71.33 81.68 71.33 80.93 L 71.33 72.67 Z" fill="url(#s1f934-1f3fd-neck-a1)" />
     <path d="M 60 80.67 L 49.33 81.47 L 55.2 93.2 L 63.73 86.53 Z" fill="url(#s1f934-1f3fd-col-1-a1)" />
     <path d="M 68 80.67 L 78.67 81.47 L 72.8 93.2 L 64.27 86.53 Z" fill="url(#s1f934-1f3fd-col1-a1)" />
     <g clip-path="url(#s1f934-1f3fd-clip-torso-a1)"><path d="M 42.67 82.67 L 52 82 L 98.67 115.33 L 98.67 126 L 80 126 Z" fill="url(#s1f934-1f3fd-sash-a1)" /></g>

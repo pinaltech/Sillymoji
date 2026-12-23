@@ -3,9 +3,10 @@
   <desc id="desc-1f469-1f3fd-200d-2696">Sillymoji woman judge: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f469-1f3fd-200d-2696-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="76.52" x2="64" y2="90.82">
-      <stop offset="0%" stop-color="#B87451" />
-      <stop offset="100%" stop-color="#9E5744" />
+    <linearGradient id="s1f469-1f3fd-200d-2696-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.23" x2="64" y2="87.96">
+      <stop offset="0%" stop-color="#8F4842" />
+      <stop offset="45%" stop-color="#AA6347" />
+      <stop offset="100%" stop-color="#BF7B55" />
     </linearGradient>
     <radialGradient id="s1f469-1f3fd-200d-2696-jab-1-a1" gradientUnits="userSpaceOnUse" cx="61.94" cy="88.25" r="24.46" fx="55.76" fy="80.01">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -92,8 +93,7 @@
   <g id="actor-a1">
     <path d="M 33.96 42.19 C 34.96 19.73 47.26 9.43 64 9.43 C 80.74 9.43 93.32 19.73 94.18 42.19 C 95.33 64.36 98.19 82.24 92.75 96.54 C 88.75 106.7 78.45 109.56 64 109.56 C 49.55 109.56 39.25 106.7 35.25 96.54 C 29.81 82.24 32.67 64.36 33.96 42.19 Z" fill="url(#s1f469-1f3fd-200d-2696-hair-chestnut-a1)" />
     <path d="M 21.52 107.99 L 21.52 103.7 C 21.52 96.4 38.51 79.38 64 79.38 C 89.49 79.38 106.48 96.4 106.48 103.7 L 106.48 107.99 Q 106.48 118 96.47 118 L 31.53 118 Q 21.52 118 21.52 107.99 Z" fill="url(#s1f469-1f3fd-200d-2696-shirt-a1)" />
-    <ellipse cx="64" cy="78.66" rx="9.44" ry="6.29" fill="url(#s1f469-1f3fd-200d-2696-neck-a1)" />
-    <path d="M 53.13 77.95 L 64 90.82 L 74.87 77.95 Z" fill="url(#s1f469-1f3fd-200d-2696-neck-a1)" />
+    <path d="M 56.13 69.36 L 56.13 78.23 C 56.13 79.03 56.13 79.66 56.13 80.81 L 64 90.82 L 71.87 80.81 C 71.87 79.66 71.87 79.03 71.87 78.23 L 71.87 69.36 Z" fill="url(#s1f469-1f3fd-200d-2696-neck-a1)" />
     <path d="M 61.14 77.95 L 51.7 78.52 L 53.13 103.7 L 61.71 97.12 Z" fill="url(#s1f469-1f3fd-200d-2696-jab-1-a1)" />
     <path d="M 60.57 84.53 L 52.56 84.81 M 60.57 90.25 L 52.84 91.11 M 60.57 95.68 L 53.13 96.83" fill="none" stroke="#A7B2DB" stroke-width="1" stroke-opacity="0.8" />
     <path d="M 66.86 77.95 L 76.3 78.52 L 74.87 103.7 L 66.29 97.12 Z" fill="url(#s1f469-1f3fd-200d-2696-jab1-a1)" />

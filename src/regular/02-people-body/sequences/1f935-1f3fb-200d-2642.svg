@@ -12,9 +12,10 @@
     <clipPath id="s1f935-1f3fb-200d-2642-clip-torso-a1">
       <path d="M 16.79 107.99 L 16.79 103.7 C 16.79 96.4 35.68 79.38 64 79.38 C 92.32 79.38 111.21 96.4 111.21 103.7 L 111.21 107.99 Q 111.21 118 101.19 118 L 26.81 118 Q 16.79 118 16.79 107.99 Z" />
     </clipPath>
-    <linearGradient id="s1f935-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="76.52" x2="64" y2="90.82">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f935-1f3fb-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.23" x2="64" y2="87.96">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <radialGradient id="s1f935-1f3fb-200d-2642-col-1-a1" gradientUnits="userSpaceOnUse" cx="61.48" cy="83.67" r="29.9" fx="53.93" fy="79.09">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -107,8 +108,7 @@
   <g id="actor-a1">
     <path d="M 16.79 107.99 L 16.79 103.7 C 16.79 96.4 35.68 79.38 64 79.38 C 92.32 79.38 111.21 96.4 111.21 103.7 L 111.21 107.99 Q 111.21 118 101.19 118 L 26.81 118 Q 16.79 118 16.79 107.99 Z" fill="url(#s1f935-1f3fb-200d-2642-shirt-a1)" />
     <g clip-path="url(#s1f935-1f3fb-200d-2642-clip-torso-a1)"><path d="M 50.27 76.52 L 64 103.7 L 77.73 76.52 Z" fill="url(#s1f935-1f3fb-200d-2642-inner-a1)" /></g>
-    <ellipse cx="64" cy="78.66" rx="9.44" ry="6.29" fill="url(#s1f935-1f3fb-200d-2642-neck-a1)" />
-    <path d="M 53.13 77.95 L 64 89.39 L 74.87 77.95 Z" fill="url(#s1f935-1f3fb-200d-2642-neck-a1)" />
+    <path d="M 56.13 69.36 L 56.13 78.23 C 56.13 79.03 56.13 79.66 56.13 80.81 L 64 89.39 L 71.87 80.81 C 71.87 79.66 71.87 79.03 71.87 78.23 L 71.87 69.36 Z" fill="url(#s1f935-1f3fb-200d-2642-neck-a1)" />
     <path d="M 59.71 77.95 L 48.26 78.81 L 54.56 91.39 L 63.71 84.24 Z" fill="url(#s1f935-1f3fb-200d-2642-col-1-a1)" />
     <path d="M 68.29 77.95 L 79.74 78.81 L 73.44 91.39 L 64.29 84.24 Z" fill="url(#s1f935-1f3fb-200d-2642-col1-a1)" />
     <g clip-path="url(#s1f935-1f3fb-200d-2642-clip-torso-a1)"><path d="M 50.27 78.23 L 40.54 79.66 L 55.99 106.56 L 60.28 103.7 Z" fill="url(#s1f935-1f3fb-200d-2642-tl-1-a1)" /></g>

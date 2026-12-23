@@ -3,9 +3,10 @@
   <desc id="desc-1f468-1f3fb-200d-1f527">Sillymoji man mechanic: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f468-1f3fb-200d-1f527-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.35" x2="64" y2="92.03">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1f468-1f3fb-200d-1f527-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.04" x2="64" y2="89.29">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <clipPath id="s1f468-1f3fb-200d-1f527-clip-torso-a1">
       <path d="M 18.89 108.43 L 18.89 104.33 C 18.89 97.36 36.93 81.09 64 81.09 C 91.07 81.09 109.11 97.36 109.11 104.33 L 109.11 108.43 Q 109.11 118 99.54 118 L 28.46 118 Q 18.89 118 18.89 108.43 Z" />
@@ -109,8 +110,7 @@
 
   <g id="actor-a1">
     <path d="M 18.89 108.43 L 18.89 104.33 C 18.89 97.36 36.93 81.09 64 81.09 C 91.07 81.09 109.11 97.36 109.11 104.33 L 109.11 108.43 Q 109.11 118 99.54 118 L 28.46 118 Q 18.89 118 18.89 108.43 Z" fill="url(#s1f468-1f3fb-200d-1f527-shirt-a1)" />
-    <ellipse cx="64" cy="80.41" rx="9.02" ry="6.02" fill="url(#s1f468-1f3fb-200d-1f527-neck-a1)" />
-    <path d="M 53.61 79.72 L 64 90.66 L 74.39 79.72 Z" fill="url(#s1f468-1f3fb-200d-1f527-neck-a1)" />
+    <path d="M 56.48 71.52 L 56.48 79.99 C 56.48 80.76 56.48 81.36 56.48 82.46 L 64 90.66 L 71.52 82.46 C 71.52 81.36 71.52 80.76 71.52 79.99 L 71.52 71.52 Z" fill="url(#s1f468-1f3fb-200d-1f527-neck-a1)" />
     <g clip-path="url(#s1f468-1f3fb-200d-1f527-clip-torso-a1)"><path d="M 60.99 90.66 L 67.01 90.66 L 67.01 123.47 L 60.99 123.47 Z" fill="url(#s1f468-1f3fb-200d-1f527-zip-a1)" fill-opacity="0.8" /><path d="M 51.7 79.72 L 60.72 80.54 L 60.99 93.39 L 44.86 85.19 Z" fill="url(#s1f468-1f3fb-200d-1f527-mcl-a1)" /><path d="M 76.3 79.72 L 67.28 80.54 L 67.01 93.39 L 83.14 85.19 Z" fill="url(#s1f468-1f3fb-200d-1f527-mcr-a1)" /></g>
     <ellipse cx="40.35" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f468-1f3fb-200d-1f527-ear-1f3fb)" />
     <ellipse cx="87.65" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f468-1f3fb-200d-1f527-ear-1f3fb)" />

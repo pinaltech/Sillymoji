@@ -3,9 +3,10 @@
   <desc id="desc-1f468-200d-1f373">Sillymoji man cook emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
 
   <defs>
-    <linearGradient id="s1f468-200d-1f373-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.14" x2="64" y2="95.82">
-      <stop offset="0%" stop-color="#FFCF45" />
-      <stop offset="100%" stop-color="#FEAE32" />
+    <linearGradient id="s1f468-200d-1f373-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.72" x2="64" y2="93.48">
+      <stop offset="0%" stop-color="#FB9334" />
+      <stop offset="45%" stop-color="#FFC035" />
+      <stop offset="100%" stop-color="#FFD64C" />
     </linearGradient>
     <clipPath id="s1f468-200d-1f373-clip-torso-a1">
       <path d="M 25.47 109.83 L 25.47 106.32 C 25.47 100.37 40.88 86.48 64 86.48 C 87.12 86.48 102.53 100.37 102.53 106.32 L 102.53 109.83 Q 102.53 118 94.36 118 L 33.64 118 Q 25.47 118 25.47 109.83 Z" />
@@ -127,8 +128,7 @@
 
   <g id="actor-a1">
     <path d="M 25.47 109.83 L 25.47 106.32 C 25.47 100.37 40.88 86.48 64 86.48 C 87.12 86.48 102.53 100.37 102.53 106.32 L 102.53 109.83 Q 102.53 118 94.36 118 L 33.64 118 Q 25.47 118 25.47 109.83 Z" fill="url(#s1f468-200d-1f373-shirt-a1)" />
-    <ellipse cx="64" cy="85.89" rx="7.71" ry="5.14" fill="url(#s1f468-200d-1f373-neck-a1)" />
-    <path d="M 55.13 85.31 L 64 94.65 L 72.87 85.31 Z" fill="url(#s1f468-200d-1f373-neck-a1)" />
+    <path d="M 57.58 78.3 L 57.58 85.54 C 57.58 86.2 57.58 86.71 57.58 87.64 L 64 94.65 L 70.42 87.64 C 70.42 86.71 70.42 86.2 70.42 85.54 L 70.42 78.3 Z" fill="url(#s1f468-200d-1f373-neck-a1)" />
     <g clip-path="url(#s1f468-200d-1f373-clip-torso-a1)"><path d="M 53.49 85.31 L 74.51 85.31 L 64 101.65 Z" fill="#FF6EA6" /></g>
     <g clip-path="url(#s1f468-200d-1f373-clip-torso-a1)"><path d="M 53.96 96.98 L 53.96 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 74.04 96.98 L 74.04 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g>
     <ellipse cx="57.46" cy="103.99" rx="1.75" ry="1.75" fill="url(#s1f468-200d-1f373-cbt-136-a1)" />

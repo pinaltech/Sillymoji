@@ -15,9 +15,10 @@
     <filter id="s1f470-1f3fe-blur-0p9" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.9" />
     </filter>
-    <linearGradient id="s1f470-1f3fe-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.35" x2="64" y2="92.03">
-      <stop offset="0%" stop-color="#894D37" />
-      <stop offset="100%" stop-color="#6E3531" />
+    <linearGradient id="s1f470-1f3fe-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.04" x2="64" y2="89.29">
+      <stop offset="0%" stop-color="#602930" />
+      <stop offset="45%" stop-color="#793F32" />
+      <stop offset="100%" stop-color="#8F5239" />
     </linearGradient>
     <clipPath id="s1f470-1f3fe-clip-torso-a1">
       <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" />
@@ -116,7 +117,7 @@
     <path d="M 33.92 63.32 C 32.56 79.72 29.82 93.39 27.09 104.33" fill="none" stroke="#FFFFFF" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" filter="url(#s1f470-1f3fe-blur-0p9)" />
     <path d="M 94.08 63.32 C 95.44 79.72 98.18 93.39 100.91 104.33" fill="none" stroke="#9CA8D8" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" filter="url(#s1f470-1f3fe-blur-0p9)" />
     <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" fill="url(#s1f470-1f3fe-shirt-a1)" />
-    <ellipse cx="64" cy="81.64" rx="16.95" ry="8.75" fill="url(#s1f470-1f3fe-neck-a1)" />
+    <path d="M 56.48 71.52 L 56.48 77.81 C 56.48 80.1 53.28 81.36 47.32 83.08 C 49.99 87.78 55.66 90.38 64 90.38 C 72.34 90.38 78.01 87.78 80.68 83.08 C 74.72 81.36 71.52 80.1 71.52 77.81 L 71.52 71.52 Z" fill="url(#s1f470-1f3fe-neck-a1)" />
     <ellipse cx="64" cy="91.21" rx="17.23" ry="4.37" fill="#FFFFFF" fill-opacity="0.9" />
     <g clip-path="url(#s1f470-1f3fe-clip-torso-a1)"><path d="M 17.52 123.47 L 17.52 115.27 C 44.86 109.8 83.14 109.8 110.48 115.27 L 110.48 123.47 Z" fill="#FFFFFF" fill-opacity="0.5" /></g>
     <ellipse cx="40.35" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f470-1f3fe-ear-1f3fe)" />

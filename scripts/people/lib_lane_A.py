@@ -257,9 +257,7 @@ def lapels(a, ramp="white", depth=22.0, spread=17.0):
 
 def skin_vneck(a, depth=12.5):
     """Skin V under the chin for open collars (draw after torso & inner layers)."""
-    k = a._neck_fill()
-    a.add("neck", E(a, 0, 20.5, 6.6, 4.4, k))
-    a.add("neck", P(a, f"M -7.6 20 L 0 {20 + depth} L 7.6 20 Z", k))
+    a.add("neck", a.neck(dip=depth - 1, vee=True))
 
 
 def tie(a, ramp="red", y=21.0, ln=17.0, w=4.4):

@@ -330,7 +330,7 @@ def spec_astronaut():
     def post(a):
         ring = rg(a, "ring", "silver", -22, 14, 22, 30)
         a.add("torso", torso_overlay(a, "M -26 26 C -14 20 14 20 26 26 L 26 36 C 14 31 -14 31 -26 36 Z", ring))
-        a.add("neck", E(a, 0, 20.2, 12.6, 6.8, a._neck_fill()))
+        a.add("neck", a.neck(dip=6.0, flare=12.4))
         a.add("outfit", torso_overlay(a, "M -26 26 C -14 20 14 20 26 26 L 26 29 C 14 24 -14 24 -26 29 Z", "#FFFFFF", ' fill-opacity="0.35"'))
         # patches
         # generic mission patches (no national flag): gold-rimmed star badge on the left, blue round patch on the right
@@ -491,8 +491,7 @@ def spec_princess():
         a.hair, a.style = "blonde", "long"
 
     def post(a):
-        k = a._neck_fill()
-        a.add("neck", E(a, 0, 21.4, 12.4, 6.4, k))
+        a.add("neck", a.neck(dip=6.8, flare=12.2))
         a.add("outfit", E(a, 0, 28.6, 12.8, 3.4, "#FFD4E6", ' fill-opacity="0.9"'))
         for i in range(9):
             x = -10.6 + i * 2.65
@@ -605,8 +604,7 @@ def spec_veil(kind):
             collar_shirt(a, "white", 21)
             bowtie(a, "pink", 24.4)
         else:
-            k = a._neck_fill()
-            a.add("neck", E(a, 0, 21.4, 12.4, 6.4, k))
+            a.add("neck", a.neck(dip=6.8, flare=12.2))
             a.add("outfit", E(a, 0, 28.4, 12.6, 3.2, "#FFFFFF", ' fill-opacity="0.9"'))
             a.add("outfit", torso_overlay(a, "M -34 52 L -34 46 C -14 42 14 42 34 46 L 34 52 Z", "#FFFFFF", ' fill-opacity="0.5"'))
         # flower crown on the veil line

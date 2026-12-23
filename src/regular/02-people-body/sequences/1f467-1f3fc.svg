@@ -12,9 +12,10 @@
     <clipPath id="s1f467-1f3fc-clip-torso-a1">
       <path d="M 24.85 107.5 L 24.85 94.75 C 24.85 88.22 40.51 73 64 73 C 87.49 73 103.15 88.22 103.15 94.75 L 103.15 107.5 Q 103.15 118 92.65 118 L 35.35 118 Q 24.85 118 24.85 107.5 Z" />
     </clipPath>
-    <linearGradient id="s1f467-1f3fc-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="70" x2="64" y2="85">
-      <stop offset="0%" stop-color="#DB9977" />
-      <stop offset="100%" stop-color="#C57A62" />
+    <linearGradient id="s1f467-1f3fc-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="70.75" x2="64" y2="82">
+      <stop offset="0%" stop-color="#B7695D" />
+      <stop offset="45%" stop-color="#CF8768" />
+      <stop offset="100%" stop-color="#E0A17D" />
     </linearGradient>
     <radialGradient id="s1f467-1f3fc-ear-1f3fc" cx="0.42" cy="0.35" r="0.65">
       <stop offset="0%" stop-color="#E5A884" />
@@ -73,8 +74,8 @@
     <ellipse cx="91.26" cy="53.71" rx="8.74" ry="8.49" fill="url(#s1f467-1f3fc-hair-chestnut-a1)" />
     <ellipse cx="82.79" cy="51.14" rx="3.97" ry="3.86" fill="url(#s1f467-1f3fc-hairtie-a1)" />
     <path d="M 24.85 107.5 L 24.85 94.75 C 24.85 88.22 40.51 73 64 73 C 87.49 73 103.15 88.22 103.15 94.75 L 103.15 107.5 Q 103.15 118 92.65 118 L 35.35 118 Q 24.85 118 24.85 107.5 Z" fill="url(#s1f467-1f3fc-shirt-a1)" />
-    <g clip-path="url(#s1f467-1f3fc-clip-torso-a1)"><ellipse cx="64" cy="75.55" rx="13.2" ry="7.8" fill="#401C8C" fill-opacity="0.34" /></g>
-    <ellipse cx="64" cy="72.85" rx="9.9" ry="6.6" fill="url(#s1f467-1f3fc-neck-a1)" />
+    <g clip-path="url(#s1f467-1f3fc-clip-torso-a1)"><ellipse cx="64" cy="75.25" rx="12.9" ry="8.1" fill="#401C8C" fill-opacity="0.34" /></g>
+    <path d="M 55.75 62.5 L 55.75 71.8 C 55.75 72.64 55.75 73.3 55.75 74.5 C 57.07 77.97 59.88 79.9 64 79.9 C 68.12 79.9 70.93 77.97 72.25 74.5 C 72.25 73.3 72.25 72.64 72.25 71.8 L 72.25 62.5 Z" fill="url(#s1f467-1f3fc-neck-a1)" />
     <ellipse cx="43.88" cy="48.31" rx="3.97" ry="4.89" fill="url(#s1f467-1f3fc-ear-1f3fc)" />
     <ellipse cx="84.12" cy="48.31" rx="3.97" ry="4.89" fill="url(#s1f467-1f3fc-ear-1f3fc)" />
     <ellipse cx="64" cy="46" rx="22.5" ry="27" fill="url(#s1f467-1f3fc-skin-a1)" />

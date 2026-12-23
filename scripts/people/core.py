@@ -334,6 +334,25 @@ CLOUD = [(-17.6, 3.0, 6.0), (-19.2, -6.5, 8.2), (-16.0, -17.0, 8.8), (-8.2, -24.
          (16.2, -17.0, 8.8), (19.2, -6.5, 8.2), (17.6, 3.0, 6.0), (0, -13, 13.5)]
 
 
+NECK_W = 5.5
+
+
+def neck_d(y0, dip=4.6, flare=NECK_W, vee=False):
+    """Neck of a bust in body-local coords, y0 = top of the shoulders: straight sides from under the jaw into the neckline,
+    `dip` below the shoulders.  Only a wide open neckline flares: on a crew neck the flare leaves a skin-coloured tip beside the collar.  A closed oval here pinches in under the chin and reads as a ball."""
+    w, e = NECK_W, y0 + 1.0 + max(0.0, flare - 7.6) * 0.1
+    bow = "L 0 {b} L {r} {e}" if vee else "C {l8} {m} {l5} {b} 0 {b} C {r5} {b} {r8} {m} {r} {e}"
+    bow = bow.format(b=y0 + dip, m=y0 + dip * 0.72, e=e, r=flare, l8=-flare * 0.84, r8=flare * 0.84, l5=-flare * 0.5, r5=flare * 0.5)
+    k, s = w + (flare - w) * 0.35, 2.4 if flare > 8 else 0.8
+    return f"M {-w} {y0 - 7} L {-w} {y0 - s} C {-w} {y0 - s * 0.3} {-k} {y0 + 0.2} {-flare} {e} {bow} C {k} {y0 + 0.2} {w} {y0 - s * 0.3} {w} {y0 - s} L {w} {y0 - 7} Z"
+
+
+def neck_stops(skin):
+    """The jaw shades the neck: deepest under the chin, back to lit skin at the neckline."""
+    k = SKIN[skin]
+    return [(0, mix(k["falloff"], k["edge"], 0.75)), (45, mix(k["core"], k["falloff"], 0.9)), (100, mix(k["core"], k["falloff"], 0.4))]
+
+
 class Actor:
     """A parametric person.  See module docstring.
 
@@ -461,11 +480,10 @@ class Actor:
         return self.doc.radial(f"ear-{self.skin}", 0.42, 0.35, 0.65, stops, user=False)
 
     def _neck_fill(self):
-        k = SKIN[self.skin]
-        name = f"neck-{self.u}"
-        c1 = mix(k["core"], k["falloff"], 0.55)
-        c2 = mix(k["falloff"], k["edge"], 0.25)
-        return self.doc.linear(name, self.cx, self.Y(self.g["ry"] - 2), self.cx, self.Y(self.g["ry"] + 8), [(0, c1), (100, c2)])
+        return self.doc.linear(f"neck-{self.u}", self.cx, self.Y(self.g["ry"] - 1.5), self.cx, self.Y(self.g["ry"] + 6), neck_stops(self.skin))
+
+    def neck(self, **kw):
+        return f'<path d="{self.p(neck_d(self.g["ry"], **kw))}" fill="{self._neck_fill()}" />'
 
     def hair_fill(self, reach=34):
         c, fc = self.hp(-2, -9), self.hp(-6.5, -17)
@@ -576,14 +594,12 @@ class Actor:
         # torso + neck/collar
         self.parts["torso"].append(f'<path d="{self.p(tor)}" fill="{sh}" />')
         if self.collar == "crew":
-            collar = self.ell(0, y0 + 1.7, 8.8, 5.2, shirt_deep, ' fill-opacity="0.34"')
+            collar = self.ell(0, y0 + 1.5, 8.6, 5.4, shirt_deep, ' fill-opacity="0.34"')
             # clipped to the shirt: the ring is taller than the shoulder line and would show as a grey arc above it
             self.parts["neck"] += [f'<g clip-path="{self.torso_clip()}">{collar}</g>',
-                                   self.ell(0, y0 - 0.1, 6.6, 4.4, self._neck_fill())]
+                                   self.neck()]
         elif self.collar == "vneck":
-            self.parts["neck"] += [
-                self.ell(0, y0 + 0.5, 6.6, 4.4, self._neck_fill()),
-                f'<path d="{self.p(f"M -7.4 {y0 - 0.5} L 0 {y0 + 12.5} L 7.4 {y0 - 0.5} Z")}" fill="{self._neck_fill()}" />']
+            self.parts["neck"].append(self.neck(dip=12.5, vee=True))
         # ears + head + face
         hs = self._ear_fill()
         ex, ey, erx, ery = g["ear"]

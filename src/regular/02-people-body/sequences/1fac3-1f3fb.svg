@@ -73,9 +73,10 @@
     <filter id="s1fac3-1f3fb-blur-2p6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="2.6" />
     </filter>
-    <linearGradient id="s1fac3-1f3fb-neck-a1" gradientUnits="userSpaceOnUse" x1="69" y1="57.83" x2="69" y2="68.53">
-      <stop offset="0%" stop-color="#F7BAA0" />
-      <stop offset="100%" stop-color="#EA9A87" />
+    <linearGradient id="s1fac3-1f3fb-neck-a1" gradientUnits="userSpaceOnUse" x1="69" y1="58.37" x2="69" y2="66.39">
+      <stop offset="0%" stop-color="#DF877F" />
+      <stop offset="45%" stop-color="#F2A890" />
+      <stop offset="100%" stop-color="#F9C2A7" />
     </linearGradient>
     <filter id="s1fac3-1f3fb-blur-1p8" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.8" />

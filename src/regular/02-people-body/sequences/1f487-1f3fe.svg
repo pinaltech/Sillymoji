@@ -3,7 +3,7 @@
   <desc id="desc-1f487-1f3fe">Lineless Sillymoji person getting haircut: medium-dark skin tone emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
-    <radialGradient id="s1f487-1f3fe-skin-r1" gradientUnits="userSpaceOnUse" cx="60.77" cy="61.58" r="21.34" fx="57.51" fy="52.77">
+    <radialGradient id="s1f487-1f3fe-skin-r1" gradientUnits="userSpaceOnUse" cx="60.69" cy="63.32" r="13.11" fx="58.41" fy="57.9">
       <stop offset="0%" stop-color="#CC8E66" />
       <stop offset="35%" stop-color="#A1623F" />
       <stop offset="58%" stop-color="#8B4E38" />
@@ -11,12 +11,12 @@
       <stop offset="92%" stop-color="#662E30" />
       <stop offset="100%" stop-color="#592330" />
     </radialGradient>
-    <radialGradient id="s1f487-1f3fe-bounce-r1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60.5 74.58) scale(8.98 6.96)">
+    <radialGradient id="s1f487-1f3fe-bounce-r1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60.5 71.3) scale(6.27 4.27)">
       <stop offset="0%" stop-color="#B3586E" stop-opacity="0.72" />
       <stop offset="46%" stop-color="#8F4355" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#662E30" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f487-1f3fe-crown-r1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(58.6 54.62) rotate(-10) scale(5.71 5.1)">
+    <radialGradient id="s1f487-1f3fe-crown-r1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(59.17 59.04) rotate(-10) scale(3.99 3.14)">
       <stop offset="0%" stop-color="#E1BC99" stop-opacity="0.55" />
       <stop offset="55%" stop-color="#E1BC99" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#A1623F" stop-opacity="0" />
@@ -34,10 +34,15 @@
       <feGaussianBlur stdDeviation="1.3" />
     </filter>
     <mask id="s1f487-1f3fe-union-r1" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <path d="M 54.11 57.06 L 53.71 67.04 A 6.8 6.8 0 1 0 67.29 67.04 L 66.89 57.06 A 6.4 6.4 0 0 0 54.11 57.06 Z" fill="#FFFFFF" />
+      <path d="M 55.75 61.51 L 55.75 66.26 A 4.75 4.75 0 0 0 65.25 66.26 L 65.25 61.51 A 4.75 4.75 0 1 0 55.75 61.51 Z" fill="#FFFFFF" />
     </mask>
+    <linearGradient id="s1f487-1f3fe-bust-neck" gradientUnits="userSpaceOnUse" x1="60.5" y1="63.89" x2="60.5" y2="71.01">
+      <stop offset="0%" stop-color="#602930" />
+      <stop offset="45%" stop-color="#793F32" />
+      <stop offset="100%" stop-color="#8F5239" />
+    </linearGradient>
     <mask id="s1f487-1f3fe-under-2" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <path d="M 54.11 57.06 L 53.71 67.04 A 6.8 6.8 0 1 0 67.29 67.04 L 66.89 57.06 A 6.4 6.4 0 0 0 54.11 57.06 Z" fill="#FFFFFF" />
+      <path d="M 55.75 61.51 L 55.75 66.26 A 4.75 4.75 0 0 0 65.25 66.26 L 65.25 61.51 A 4.75 4.75 0 1 0 55.75 61.51 Z" fill="#FFFFFF" />
     </mask>
     <radialGradient id="s1f487-1f3fe-skin-r2" gradientUnits="userSpaceOnUse" cx="61.74" cy="87.39" r="57.04" fx="46.86" fy="69.15">
       <stop offset="0%" stop-color="#FAF9FF" />
@@ -159,13 +164,15 @@
   </defs>
 
   <g id="layer-figure">
-<g clip-path="url(#s1f487-1f3fe-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f487-1f3fe-blur-1)"><path d="M 54.11 57.06 L 53.71 67.04 A 6.8 6.8 0 1 0 67.29 67.04 L 66.89 57.06 A 6.4 6.4 0 0 0 54.11 57.06 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<path d="M 54.11 57.06 L 53.71 67.04 A 6.8 6.8 0 1 0 67.29 67.04 L 66.89 57.06 A 6.4 6.4 0 0 0 54.11 57.06 Z" fill="url(#s1f487-1f3fe-skin-r1)" />
-<g mask="url(#s1f487-1f3fe-union-r1)"><rect x="51.52" y="67.62" width="17.95" height="13.92" fill="url(#s1f487-1f3fe-bounce-r1)" /><rect x="51.17" y="47.2" width="14.85" height="14.85" fill="url(#s1f487-1f3fe-crown-r1)" /><g filter="url(#s1f487-1f3fe-blur-1p3)" fill="none" stroke="#662E30" opacity="0.3" stroke-linecap="round"><path d="M 64.47 59.11 L 64.72 66.51" stroke-width="4.62" stroke-linejoin="round" /></g><g filter="url(#s1f487-1f3fe-blur-0p9)" fill="none" stroke="#E1BC99" opacity="0.34" stroke-linecap="round"><path d="M 57.94 59.11 L 57.78 66.51" stroke-width="2.77" stroke-linejoin="round" /></g></g>
+<g clip-path="url(#s1f487-1f3fe-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f487-1f3fe-blur-1)"><path d="M 55.75 61.51 L 55.75 66.26 A 4.75 4.75 0 0 0 65.25 66.26 L 65.25 61.51 A 4.75 4.75 0 1 0 55.75 61.51 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
+<path d="M 55.75 61.51 L 55.75 66.26 A 4.75 4.75 0 0 0 65.25 66.26 L 65.25 61.51 A 4.75 4.75 0 1 0 55.75 61.51 Z" fill="url(#s1f487-1f3fe-skin-r1)" />
+<g mask="url(#s1f487-1f3fe-union-r1)"><rect x="54.23" y="67.02" width="12.54" height="8.55" fill="url(#s1f487-1f3fe-bounce-r1)" /><rect x="53.98" y="53.86" width="10.37" height="10.37" fill="url(#s1f487-1f3fe-crown-r1)" /></g>
+<path d="M 55.27 58.66 L 55.27 73.86 L 65.72 73.86 L 65.72 58.66 Z" fill="url(#s1f487-1f3fe-bust-neck)" />
 <g mask="url(#s1f487-1f3fe-under-2)"><g filter="url(#s1f487-1f3fe-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#6E7CB2" /></g><g filter="url(#s1f487-1f3fe-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#545683" /></g></g>
 <g mask="url(#s1f487-1f3fe-union-r2)"><g filter="url(#s1f487-1f3fe-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#6E7CB2" /></g></g>
 <path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="url(#s1f487-1f3fe-skin-r2)" />
 <g mask="url(#s1f487-1f3fe-union-r2)"><rect x="19.58" y="99.87" width="81.84" height="28.8" fill="url(#s1f487-1f3fe-bounce-r2)" /><rect x="17.97" y="39.14" width="67.7" height="67.7" fill="url(#s1f487-1f3fe-crown-r2)" /></g>
+<path d="M 55.27 58.66 L 55.27 64.55 C 55.27 65.08 55.27 65.5 55.27 66.26 C 56.11 68.46 57.89 69.68 60.5 69.68 C 63.11 69.68 64.89 68.46 65.72 66.26 C 65.72 65.5 65.72 65.08 65.72 64.55 L 65.72 58.66 Z" fill="url(#s1f487-1f3fe-bust-neck)" />
   <g id="actor-a1">
     <g clip-path="url(#s1f487-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f487-1f3fe-blur-1)"><path d="M 40.99 38.66 C 40.81 22.6 48.16 15.5 58.99 15.12 C 69.81 14.74 77.65 21.31 78.59 37.34 C 79.26 45.88 79.7 52.8 77.55 56.68 C 75.55 59.41 72.11 58.77 70.47 55.4 C 68.07 51.97 64.81 51.13 60.25 51.29 C 55.69 51.45 52.5 52.51 50.34 56.11 C 48.94 59.58 45.55 60.46 43.37 57.87 C 40.96 54.15 40.91 47.21 40.99 38.66 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.23" stroke-linejoin="round" /><ellipse cx="59.9" cy="41.32" rx="16.15" ry="19.95" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.23" stroke-linejoin="round" transform="rotate(-2 59.9 41.32)" /><path d="M 43.1 42 C 41.69 28.75 47.89 15.79 59 15.4 C 70.11 15.02 77.2 27.51 76.71 40.83 C 74.19 34.07 69.23 28.16 62.31 25.93 C 60.2 25.25 57.72 25.14 55.86 26.35 C 50.46 29.58 45.91 35.25 43.1 42 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.23" stroke-linejoin="round" /></g></g>
     <path d="M 40.99 38.66 C 40.81 22.6 48.16 15.5 58.99 15.12 C 69.81 14.74 77.65 21.31 78.59 37.34 C 79.26 45.88 79.7 52.8 77.55 56.68 C 75.55 59.41 72.11 58.77 70.47 55.4 C 68.07 51.97 64.81 51.13 60.25 51.29 C 55.69 51.45 52.5 52.51 50.34 56.11 C 48.94 59.58 45.55 60.46 43.37 57.87 C 40.96 54.15 40.91 47.21 40.99 38.66 Z" fill="url(#s1f487-1f3fe-hair-dark-a1)" />

@@ -84,9 +84,10 @@
       <stop offset="74%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <linearGradient id="s1f482-1f3fc-200d-2640-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="82" x2="64" y2="94.41">
-      <stop offset="0%" stop-color="#DB9977" />
-      <stop offset="100%" stop-color="#C57A62" />
+    <linearGradient id="s1f482-1f3fc-200d-2640-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="82.62" x2="64" y2="91.93">
+      <stop offset="0%" stop-color="#B7695D" />
+      <stop offset="45%" stop-color="#CF8768" />
+      <stop offset="100%" stop-color="#E0A17D" />
     </linearGradient>
     <radialGradient id="s1f482-1f3fc-200d-2640-ear-1f3fc" cx="0.42" cy="0.35" r="0.65">
       <stop offset="0%" stop-color="#E5A884" />
@@ -131,8 +132,8 @@
   <g id="actor-a1">
     <path d="M 37.93 52.21 C 38.8 32.72 49.48 23.78 64 23.78 C 78.52 23.78 89.45 32.72 90.19 52.21 C 91.19 71.45 93.67 86.97 88.95 99.38 C 85.48 108.19 76.54 110.68 64 110.68 C 51.46 110.68 42.52 108.19 39.05 99.38 C 34.33 86.97 36.81 71.45 37.93 52.21 Z" fill="url(#s1f482-1f3fc-200d-2640-hair-chestnut-a1)" />
     <path d="M 27.13 109.31 L 27.13 105.59 C 27.13 99.26 41.88 84.48 64 84.48 C 86.12 84.48 100.87 99.26 100.87 105.59 L 100.87 109.31 Q 100.87 118 92.18 118 L 35.82 118 Q 27.13 118 27.13 109.31 Z" fill="url(#s1f482-1f3fc-200d-2640-shirt-a1)" />
-    <g clip-path="url(#s1f482-1f3fc-200d-2640-clip-torso-a1)"><ellipse cx="64" cy="86.59" rx="10.92" ry="6.46" fill="#9C1143" fill-opacity="0.34" /></g>
-    <ellipse cx="64" cy="84.36" rx="8.19" ry="5.46" fill="url(#s1f482-1f3fc-200d-2640-neck-a1)" />
+    <g clip-path="url(#s1f482-1f3fc-200d-2640-clip-torso-a1)"><ellipse cx="64" cy="86.34" rx="10.68" ry="6.7" fill="#9C1143" fill-opacity="0.34" /></g>
+    <path d="M 57.17 75.79 L 57.17 83.49 C 57.17 84.18 57.17 84.73 57.17 85.72 C 58.26 88.59 60.59 90.19 64 90.19 C 67.41 90.19 69.74 88.59 70.83 85.72 C 70.83 84.73 70.83 84.18 70.83 83.49 L 70.83 75.79 Z" fill="url(#s1f482-1f3fc-200d-2640-neck-a1)" />
     <ellipse cx="57.05" cy="95.66" rx="1.86" ry="1.86" fill="url(#s1f482-1f3fc-200d-2640-btn-5-30-a1)" />
     <ellipse cx="57.05" cy="103.1" rx="1.86" ry="1.86" fill="url(#s1f482-1f3fc-200d-2640-btn-5-36-a1)" />
     <ellipse cx="57.05" cy="110.55" rx="1.86" ry="1.86" fill="url(#s1f482-1f3fc-200d-2640-btn-5-42-a1)" />
