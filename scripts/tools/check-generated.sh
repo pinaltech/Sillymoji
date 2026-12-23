@@ -7,6 +7,7 @@ python3 scripts/smileys/gen.py
 python3 scripts/people/gen.py
 python3 scripts/flags/gen.py
 python3 scripts/flags/gen.py --lane subdiv
+python3 scripts/flags/gen.py --lane web
 python3 scripts/symbols/gen.py
 python3 scripts/world/gen.py
 python3 scripts/preview/gen.py

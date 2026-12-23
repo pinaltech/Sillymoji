@@ -96,6 +96,7 @@ REGIONS = [
     ("mx", "agu:Aguascalientes;bcn:Baja California;bcs:Baja California Sur;cam:Campeche;chp:Chiapas;chh:Chihuahua;cmx:Mexico City;coa:Coahuila;col:Colima;dur:Durango;gua:Guanajuato;gro:Guerrero;hid:Hidalgo;mex:State of Mexico;mic:Michoacan;mor:Morelos;nay:Nayarit;nle:Nuevo Leon;oax:Oaxaca;pue:Puebla;que:Queretaro;roo:Quintana Roo;slp:San Luis Potosi;sin:Sinaloa;son:Sonora;tab:Tabasco;tam:Tamaulipas;ver:Veracruz;zac:Zacatecas;jal:Jalisco;tla:Tlaxcala"),
     ("se", "ab:Stockholm County;ac:Vasterbotten County;bd:Norrbotten County;c:Uppsala County;d:Sodermanland County;e:Ostergotland County;f:Jonkoping County;g:Kronoberg County;h:Kalmar County;i:Gotland County;k:Blekinge County;m:Skane County;n:Halland County;o:Vastra Gotaland County;s:Varmland County;t:Orebro County;u:Vastmanland County;w:Dalarna County;x:Gavleborg County;y:Vasternorrland County;z:Jamtland County"),
     ("no", "34:Innlandet;39:Vestfold;40:Telemark;56:Finnmark"),
+    ("pg", "nsb:Bougainville"),
 ]
 REG = [(prefix + code, name) for prefix, regions in REGIONS for code, name in (item.split(":", 1) for item in regions.split(";"))]
 

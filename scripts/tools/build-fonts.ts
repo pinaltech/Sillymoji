@@ -10,7 +10,7 @@
  * Needs `scripts/font/setup.sh` once (creates .venv with nanoemoji / picosvg / skia-pathops / resvg).
  *
  * Tracks
- *   web     master SVGs, whitespace-minified, + PNG strikes 32/64/128/256 rendered with resvg
+ *   web     master SVGs + web-only/, whitespace-minified, + PNG strikes 32/64/128/256 rendered with resvg
  *   colrv1  scripts/font/prep_colr.py (mask -> compound clipPath, blur -> layered expansion) -> nanoemoji glyf_colr_1; strict src/ RGI only
  *   extended  src/ + extended/ (Spec 27.2); text-default characters with a valid FE0F sequence are re-bound through cmap 14 (scripts/font/uvs.py)
  *   sbix    master SVGs straight to nanoemoji sbix, strikes 32/64/128/256
@@ -29,6 +29,7 @@ const SRC_DIR = "src/regular";
 const PREVIEW_DIR = "src/preview";
 const EXTENDED_DIR = "src/extended";
 const EXTENDED_PREVIEW_DIR = "src/extended-preview";
+const WEB_ONLY_DIR = "src/web-only"; // no code points, so these must never reach a font job
 const DIST_WEB = "dist/web";
 const DIST_FONTS = "dist/fonts";
 const STAGE = ".build";
@@ -150,7 +151,7 @@ async function main() {
   if (want("sbix")) jobs.push({ format: "sbix", out: join(DIST_FONTS, "Sillymoji-sbix.ttf"), files });
   if (want("cbdt")) jobs.push({ format: "cbdt", out: join(DIST_FONTS, "Sillymoji-CBDT.ttf"), files });
 
-  if (want("web")) await buildWeb(files);
+  if (want("web")) await buildWeb([...files, ...(await sources(WEB_ONLY_DIR))]);
   await buildFonts(jobs);
 }
 

@@ -17,6 +17,7 @@
     "build:world": "python3 scripts/world/gen.py",
     "refit:world": "python3 scripts/world/gen.py --refit",
     "build:subdivisions": "python3 scripts/flags/gen.py --lane subdiv",
+    "build:web-flags": "python3 scripts/flags/gen.py --lane web",
     "fetch:subdivisions": ".venv/bin/python scripts/flags/fetch_commons.py --trace",
     "build:extended": "python3 scripts/extended/gen.py",
     "refit:extended": "python3 scripts/extended/gen.py --refit",

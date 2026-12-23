@@ -1,7 +1,7 @@
-"""Unified Flags generator (group 10 + extended subdivision flags).
+"""Unified Flags generator (group 10, extended subdivision flags and web-only flags).
 
 usage: python3 scripts/flags/gen.py                      # all RGI flags (core + lane A + lane B + fix)
-       python3 scripts/flags/gen.py --lane core|A|B|fix|subdiv [args...]
+       python3 scripts/flags/gen.py --lane core|A|B|fix|subdiv|web [args...]
        python3 scripts/flags/gen.py 1f1ef-1f1f5 ...      # selected RGI stems (auto-routed by lane)
 """
 import os
@@ -38,8 +38,10 @@ def main(argv):
             run("gen_fix.py", rest)
         elif lane == "subdiv":
             run("gen_subdiv.py", rest)
+        elif lane == "web":
+            run("gen_web_only.py", rest)
         else:
-            sys.exit(f"unknown lane: {argv[1]} (expected core, A, B, fix, or subdiv)")
+            sys.exit(f"unknown lane: {argv[1]} (expected core, A, B, fix, subdiv, or web)")
         return
 
     if not argv:
