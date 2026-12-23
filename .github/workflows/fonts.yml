@@ -31,7 +31,11 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/font/requirements.txt
       - run: bun install --frozen-lockfile
+      # skia-python, the parity renderer, links against EGL and GL even for CPU rendering
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgl1
       - run: bun run setup:fonts
+      # fail here instead of after the font build
+      - run: .venv/bin/python -c "import skia"
       - uses: actions/cache/restore@v5
         with:
           path: .build/cache
