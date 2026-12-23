@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_lane_B import *  # noqa: F401,F403
 from lib_lane_B import _map, _unit  # noqa: F401
 from gen_anchors import render as render_anchor
+from mouths import kiss_d  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = {}
@@ -1183,11 +1184,11 @@ def e_1f63c():
 
 @emoji("1f63d", "cat")
 def e_1f63d():
-    d = new("1f63d", "kissing cat: a lineless circular honey-gold cat face with pink-lined ears, peaceful closed arched eyes, rosy cheeks, nose and whiskers, and a small puckered kissing mouth.")
+    d = new("1f63d", "kissing cat: a lineless circular honey-gold cat face with pink-lined ears, peaceful closed arched eyes, rosy cheeks, nose and whiskers, and a small plum kiss mouth puckered into two lobes.")
     s0 = len(d.layers)
     cat_head(d, blush_y=82)
     d.add(closed_arcs(d, y=-2, w=6.0, xl=40, xr=88, span=12.5, rise=9))
-    d.add(G("layer-mouth", cavity(d, "mouth", oval_d(64, 90, 5.6, 7.2), "")))
+    d.add(G("layer-mouth", ink_path(d, "mouth", kiss_d(64, 93, 0.95), 5.6, "#C2661F")))
     cat_fit(d, s0)
     return d
 

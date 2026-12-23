@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f618 desc-1f618">
   <title id="title-1f618">Face Blowing a Kiss (U+1F618)</title>
-  <desc id="desc-1f618">Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small puckered kiss mouth, soft cheek blush and a glossy red heart floating away.</desc>
+  <desc id="desc-1f618">Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small plum kiss mouth puckered into two lobes, soft cheek blush and a glossy red heart floating away.</desc>
 
   <defs>
     <radialGradient id="s1f618-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -78,17 +78,9 @@
       <feGaussianBlur stdDeviation="1.15" />
     </filter>
 
-    <radialGradient id="s1f618-lips" cx="38%" cy="30%" r="80%">
-      <stop offset="0%" stop-color="#FF9DB4" />
-      <stop offset="46%" stop-color="#F0507C" />
-      <stop offset="100%" stop-color="#B8325E" />
-    </radialGradient>
-
-    <linearGradient id="s1f618-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#35131F" />
-      <stop offset="55%" stop-color="#5C1D2C" />
-      <stop offset="100%" stop-color="#8A2C38" />
-    </linearGradient>
+    <mask id="s1f618-mask-ink-4" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 53.50 76.40 C 58.50 76.20 65.20 77.60 65.20 81.40 C 65.20 84.20 61.60 85.80 57.80 86.60 C 61.00 87.00 63.60 88.40 63.60 90.80 C 63.60 93.80 58.50 95.40 54.30 95.60" fill="none" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" />
+    </mask>
 
     <radialGradient id="s1f618-heart-base" gradientUnits="userSpaceOnUse" cx="56" cy="46" r="76" fx="42" fy="28">
       <stop offset="0%" stop-color="#FFB58A" />
@@ -115,7 +107,7 @@
       <stop offset="100%" stop-color="#FFD8C4" stop-opacity="0.12" />
     </linearGradient>
 
-    <clipPath id="s1f618-clip-heart-4">
+    <clipPath id="s1f618-clip-heart-5">
       <path d="M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z" />
     </clipPath>
   </defs>
@@ -148,10 +140,11 @@
   </g>
 
   <g id="layer-mouth">
-    <ellipse cx="59" cy="86" rx="9.2" ry="8.02" transform="translate(0.4 1.6)" fill="#C2661F" fill-opacity="0.24" filter="url(#s1f618-blur-shadow)" /><ellipse cx="59" cy="86" rx="9.2" ry="8.02" fill="url(#s1f618-lips)" /><ellipse cx="59" cy="86.3" rx="3.89" ry="3.42" fill="url(#s1f618-mouth-cavity)" /><ellipse cx="55.58" cy="81.75" rx="3.19" ry="1.3" transform="rotate(-14 55.58 81.75)" fill="#FFFFFF" fill-opacity="0.78" /><circle cx="64.19" cy="89.54" r="1.06" fill="#FFE3EA" fill-opacity="0.7" />
+    <path d="M 53.50 76.40 C 58.50 76.20 65.20 77.60 65.20 81.40 C 65.20 84.20 61.60 85.80 57.80 86.60 C 61.00 87.00 63.60 88.40 63.60 90.80 C 63.60 93.80 58.50 95.40 54.30 95.60" transform="translate(0 1.7)" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f618-blur-shadow)" />
+    <g mask="url(#s1f618-mask-ink-4)"><path d="M 53.50 76.40 C 58.50 76.20 65.20 77.60 65.20 81.40 C 65.20 84.20 61.60 85.80 57.80 86.60 C 61.00 87.00 63.60 88.40 63.60 90.80 C 63.60 93.80 58.50 95.40 54.30 95.60" fill="none" stroke="#3B1A2E" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 53.50 76.40 C 58.50 76.20 65.20 77.60 65.20 81.40 C 65.20 84.20 61.60 85.80 57.80 86.60 C 61.00 87.00 63.60 88.40 63.60 90.80 C 63.60 93.80 58.50 95.40 54.30 95.60" transform="translate(-0.9 -1.4)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.26" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f618-blur-ridge)" /></g>
   </g>
 
   <g id="layer-heart">
-    <g transform="translate(97 85) rotate(12) scale(0.31) translate(-64 -65)"><path d="M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z" transform="translate(1.6 2.4)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f618-blur-shadow)" /><path d="M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z" fill="url(#s1f618-heart-base)" /><g clip-path="url(#s1f618-clip-heart-4)"><ellipse cx="64" cy="112" rx="48" ry="26" fill="url(#s1f618-heart-bounce)" /><ellipse cx="37" cy="36" rx="22" ry="17" transform="rotate(-18 37 36)" fill="url(#s1f618-heart-glow)" /><ellipse cx="32.5" cy="34.5" rx="9.5" ry="5" transform="rotate(-34 32.5 34.5)" fill="url(#s1f618-heart-spec)" /></g></g>
+    <g transform="translate(97 85) rotate(12) scale(0.31) translate(-64 -65)"><path d="M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z" transform="translate(1.6 2.4)" fill="#C94563" fill-opacity="0.22" filter="url(#s1f618-blur-shadow)" /><path d="M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z" fill="url(#s1f618-heart-base)" /><g clip-path="url(#s1f618-clip-heart-5)"><ellipse cx="64" cy="112" rx="48" ry="26" fill="url(#s1f618-heart-bounce)" /><ellipse cx="37" cy="36" rx="22" ry="17" transform="rotate(-18 37 36)" fill="url(#s1f618-heart-glow)" /><ellipse cx="32.5" cy="34.5" rx="9.5" ry="5" transform="rotate(-34 32.5 34.5)" fill="url(#s1f618-heart-spec)" /></g></g>
   </g>
 </svg>

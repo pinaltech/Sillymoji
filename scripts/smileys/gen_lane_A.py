@@ -7,6 +7,7 @@ Usage:  python3 scripts/smileys/gen_lane_A.py            # all stems in lane_A.t
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_lane_A import *
+from mouths import kiss_d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANE = {}
@@ -321,17 +322,8 @@ def g_1f607():
 
 
 # ============================================================ face-affection
-def pucker(d, cx, cy, s=1.18):
-    """Small pursed kiss: plum cavity ringed by plump rosy lips with a lip highlight."""
-    sh = d.filt("blur-shadow")
-    lips = d.rad("lips", 'cx="38%" cy="30%" r="80%"', [(0, "#FF9DB4"), (46, "#F0507C"), (100, "#B8325E")])
-    cav = d.lin("mouth-cavity", 'x1="50%" y1="0%" x2="50%" y2="100%"', STOPS["cavity"])
-    rx, ry = 7.8 * s, 6.8 * s
-    return (f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" transform="translate(0.4 1.6)" fill="{d.ramp["mouth_shadow"]}" fill-opacity="0.24" filter="{sh}" />'
-            f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{lips}" />'
-            f'<ellipse cx="{f(cx)}" cy="{f(cy + 0.3)}" rx="{f(3.3 * s)}" ry="{f(2.9 * s)}" fill="{cav}" />'
-            f'<ellipse cx="{f(cx - 2.9 * s)}" cy="{f(cy - 3.6 * s)}" rx="{f(2.7 * s)}" ry="{f(1.1 * s)}" transform="rotate(-14 {f(cx - 2.9 * s)} {f(cy - 3.6 * s)})" fill="#FFFFFF" fill-opacity="0.78" />'
-            f'<circle cx="{f(cx + 4.4 * s)}" cy="{f(cy + 3 * s)}" r="{f(0.9 * s)}" fill="#FFE3EA" fill-opacity="0.7" />')
+def pucker(d, cx, cy, s=1.0):
+    return d.ink_path(kiss_d(cx, cy, s), r=2.9 * s)
 
 
 @reg("1f970")
@@ -368,7 +360,7 @@ def g_1f929():
 
 @reg("1f618")
 def g_1f618():
-    d = make("1f618", "Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small puckered kiss mouth, soft cheek blush and a glossy red heart floating away.")
+    d = make("1f618", "Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small plum kiss mouth puckered into two lobes, soft cheek blush and a glossy red heart floating away.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 74, 14, 10.5), d.blush(100, 74, 14, 10.5)))
     l = d.eye(42, 53, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
@@ -381,7 +373,7 @@ def g_1f618():
 
 @reg("1f617")
 def g_1f617():
-    d = make("1f617", "Sillymoji kissing face on a lineless circular honey-gold sphere with glossy plum eyes and a small plump puckered kiss mouth.")
+    d = make("1f617", "Sillymoji kissing face on a lineless circular honey-gold sphere with glossy plum eyes and a small plum kiss mouth puckered into two lobes.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *eyepair(d, y=52)))
     d.add(layer("layer-mouth", pucker(d, 64, 88)))
@@ -406,7 +398,7 @@ def closed_down_eye(d, cx, cy=53, w=22, h=13, r=3.4):
 
 @reg("1f61a")
 def g_1f61a():
-    d = make("1f61a", "Sillymoji kissing face with closed eyes on a lineless circular honey-gold sphere with relaxed downward closed-eye arcs, rosy cheek blush and a small puckered kiss mouth.")
+    d = make("1f61a", "Sillymoji kissing face with closed eyes on a lineless circular honey-gold sphere with relaxed downward closed-eye arcs, rosy cheek blush and a small plum kiss mouth puckered into two lobes.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(27, 76, 15, 11), d.blush(101, 76, 15, 11)))
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 42)}</g>', f'<g id="eye-right">{closed_down_eye(d, 86)}</g>'))
@@ -416,7 +408,7 @@ def g_1f61a():
 
 @reg("1f619")
 def g_1f619():
-    d = make("1f619", "Sillymoji kissing face with smiling eyes on a lineless circular honey-gold sphere with upward smiling eye arcs and a small puckered kiss mouth.")
+    d = make("1f619", "Sillymoji kissing face with smiling eyes on a lineless circular honey-gold sphere with upward smiling eye arcs and a small plum kiss mouth puckered into two lobes.")
     d.add(d.sphere())
     d.add(layer("layer-eyes", *arc_eyes(d, y=54.75)))
     d.add(layer("layer-mouth", pucker(d, 64, 88)))

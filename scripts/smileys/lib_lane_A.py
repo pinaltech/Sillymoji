@@ -369,6 +369,16 @@ class Doc:
                  f'<path d="{poly_d(pts, -1.4, -0.9)}" fill="none" stroke="{RIDGE}" stroke-opacity="0.58" stroke-width="{f(max(2.4, 0.78 * r))}" stroke-linecap="round" stroke-linejoin="round" filter="{rg}" /></g>')
         return "\n    ".join(o)
 
+    def ink_path(self, d, r=3.5, kind="mouth"):
+        """Curved ink that a single quadratic cannot describe (kiss mouths); d is in final coordinates."""
+        mk = self.clip(self.uid("mask-ink-"), f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="{f(2 * r)}" stroke-linecap="round" stroke-linejoin="round" />', kind="mask")
+        sh, rg = self.filt("blur-shadow"), self.filt("blur-ridge")
+        col = self.ramp["brow_shadow"] if kind == "brow" else self.ramp["mouth_shadow"]
+        stroke = 'stroke-linecap="round" stroke-linejoin="round"'
+        return (f'<path d="{d}" transform="translate(0 1.7)" fill="none" stroke="{col}" stroke-opacity="0.22" stroke-width="{f(2 * r + 0.2)}" {stroke} filter="{sh}" />\n    '
+                f'<g mask="{mk}"><path d="{d}" fill="none" stroke="{INK}" stroke-width="{f(2 * r)}" {stroke} />'
+                f'<path d="{d}" transform="translate(-0.9 -1.4)" fill="none" stroke="{RIDGE}" stroke-opacity="0.58" stroke-width="{f(max(2.0, 0.78 * r))}" {stroke} filter="{rg}" /></g>')
+
     def smooth_ink(self, pts, r=3.5, kind="mouth", T=True, samples=40):
         """Catmull-Rom through pts, sampled to a polyline, then polyline ink (wavy mouths)."""
         if T:

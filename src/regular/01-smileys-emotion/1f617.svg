@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f617 desc-1f617">
   <title id="title-1f617">Kissing Face (U+1F617)</title>
-  <desc id="desc-1f617">Sillymoji kissing face on a lineless circular honey-gold sphere with glossy plum eyes and a small plump puckered kiss mouth.</desc>
+  <desc id="desc-1f617">Sillymoji kissing face on a lineless circular honey-gold sphere with glossy plum eyes and a small plum kiss mouth puckered into two lobes.</desc>
 
   <defs>
     <radialGradient id="s1f617-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -72,17 +72,13 @@
       <ellipse cx="84" cy="52" rx="8.6" ry="11.6" />
     </clipPath>
 
-    <radialGradient id="s1f617-lips" cx="38%" cy="30%" r="80%">
-      <stop offset="0%" stop-color="#FF9DB4" />
-      <stop offset="46%" stop-color="#F0507C" />
-      <stop offset="100%" stop-color="#B8325E" />
-    </radialGradient>
+    <mask id="s1f617-mask-ink-5" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 58.50 78.40 C 63.50 78.20 70.20 79.60 70.20 83.40 C 70.20 86.20 66.60 87.80 62.80 88.60 C 66.00 89.00 68.60 90.40 68.60 92.80 C 68.60 95.80 63.50 97.40 59.30 97.60" fill="none" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" />
+    </mask>
 
-    <linearGradient id="s1f617-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#35131F" />
-      <stop offset="55%" stop-color="#5C1D2C" />
-      <stop offset="100%" stop-color="#8A2C38" />
-    </linearGradient>
+    <filter id="s1f617-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.15" />
+    </filter>
   </defs>
 
   <g id="layer-face-sphere">
@@ -111,6 +107,7 @@
   </g>
 
   <g id="layer-mouth">
-    <ellipse cx="64" cy="88" rx="9.2" ry="8.02" transform="translate(0.4 1.6)" fill="#C2661F" fill-opacity="0.24" filter="url(#s1f617-blur-shadow)" /><ellipse cx="64" cy="88" rx="9.2" ry="8.02" fill="url(#s1f617-lips)" /><ellipse cx="64" cy="88.3" rx="3.89" ry="3.42" fill="url(#s1f617-mouth-cavity)" /><ellipse cx="60.58" cy="83.75" rx="3.19" ry="1.3" transform="rotate(-14 60.58 83.75)" fill="#FFFFFF" fill-opacity="0.78" /><circle cx="69.19" cy="91.54" r="1.06" fill="#FFE3EA" fill-opacity="0.7" />
+    <path d="M 58.50 78.40 C 63.50 78.20 70.20 79.60 70.20 83.40 C 70.20 86.20 66.60 87.80 62.80 88.60 C 66.00 89.00 68.60 90.40 68.60 92.80 C 68.60 95.80 63.50 97.40 59.30 97.60" transform="translate(0 1.7)" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f617-blur-shadow)" />
+    <g mask="url(#s1f617-mask-ink-5)"><path d="M 58.50 78.40 C 63.50 78.20 70.20 79.60 70.20 83.40 C 70.20 86.20 66.60 87.80 62.80 88.60 C 66.00 89.00 68.60 90.40 68.60 92.80 C 68.60 95.80 63.50 97.40 59.30 97.60" fill="none" stroke="#3B1A2E" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 58.50 78.40 C 63.50 78.20 70.20 79.60 70.20 83.40 C 70.20 86.20 66.60 87.80 62.80 88.60 C 66.00 89.00 68.60 90.40 68.60 92.80 C 68.60 95.80 63.50 97.40 59.30 97.60" transform="translate(-0.9 -1.4)" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.26" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f617-blur-ridge)" /></g>
   </g>
 </svg>
