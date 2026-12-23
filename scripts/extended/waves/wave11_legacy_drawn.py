@@ -12,6 +12,7 @@ from waves.wave1_games import text_shape, kanji, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol
 from waves.wave4_tarot_arcade import sprite, SAUCER
 from waves.wave5_pictographs import tablet
+from waves.wave10_block_fill2 import bake
 from food.kit import ball
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -38,10 +39,14 @@ def adw(g, cp):
     bb = symlib.path_bbox(d)
     fx0, fy0, fx1, fy1 = T.ADW_CELL
     edge = 12
-    if bb[0] - fx0 < edge or fx1 - bb[2] < edge or bb[1] - fy0 < edge or fy1 - bb[3] < edge:
+    if cp not in T.ADW_WHOLE and (cp in T.ADW_KEEP or bb[0] - fx0 < edge or fx1 - bb[2] < edge or bb[1] - fy0 < edge or fy1 - bb[3] < edge):
         sx, sy = CW / (fx1 - fx0), CW / (fy1 - fy0)
         tf = mm(TR(CELL[0], CELL[1]), mm(S(sx, sy), TR(-fx0, -fy0)))
         Z(g, Shape()._add("fill", f'd="{d}"', bb, 0.8 / min(sx, sy), tf), "lime", bbox=CELL, gloss=False)
+    elif T.ADW_WHOLE.get(cp):
+        w, h = T.ADW_WHOLE[cp]
+        d = bake(d, lambda x: 64 + (x - (bb[0] + bb[2]) / 2) * w / (bb[2] - bb[0]), lambda y: 64 + (y - (bb[1] + bb[3]) / 2) * h / (bb[3] - bb[1]))
+        Z(g, Shape()._add("fill", f'd="{d}"', symlib.path_bbox(d), 0.8), "lime", bbox=CELL, gloss=False)
     else:
         Z(g, text_shape(chr(cp), 64, 64, 78, "box", 1.0), "lime", bbox=CELL, gloss=False)
 
@@ -55,27 +60,33 @@ MARK_WEIGHT = {0x1D166: 3.5, 0x1D1AD: 2, 0x1D18A: 3, 0x1D18B: 3, 0x1D1AB: 2, 0x1
 for _cp in T.MARKS:
     if _cp in T.CONTROLS or chr(_cp) not in symlib.GLYPHS:
         continue
+    if _cp in (0x1D16D, 0x1D17C):  # augmentation and staccato dots are small in the chart, not the large circle 1F7E3
+        sym(f"{_cp:x}", f"{T.name(_cp)}: a small satin purple music dot")(
+            lambda g: Z(g, Shape().disc(64, 64, 19), "purple", bbox=(45, 45, 83, 83), gloss=False))
+        continue
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple music mark")(
-        lambda g, cp=_cp: Z(g, Shape().fill(rr(56, 22, 8, 84, 1.5)) if cp == 0x1D165 else text_shape(chr(cp), 64, 64, 84, "box", 2.0 + MARK_WEIGHT.get(cp, 0)), "purple", bbox=(14, 14, 114, 114), gloss=cp in (0x1D16D, 0x1D17C)))
+        lambda g, cp=_cp: Z(g, Shape().fill(rr(56, 22, 8, 84, 1.5)) if cp == 0x1D165 else text_shape(chr(cp), 64, 64, 84, "box", 2.0 + MARK_WEIGHT.get(cp, 0)), "purple", bbox=(14, 14, 114, 114), gloss=False))
 
 
 def music_control(g, kind, begin):
     tablet(g)
     dx = 5 if begin else -5  # keeps the sign clear of the bracket
+    if kind != "beam":
+        dx = 7 if begin else -7  # the heavier arcs need more room
     if kind == "beam":
         sh = pol([(44, 38), (90, 28), (90, 41), (44, 51)], 1.5) + pol([(44, 42), (49, 42), (49, 90), (44, 90)], 1) + pol([(85, 32), (90, 32), (90, 81), (85, 81)], 1)
         for x, y in ((39.5, 90), (80.5, 81)):
             sh = sh + Shape().fill(ell(x, y, 10, 7.5)).tf(R(-20, x, y))
     elif kind == "tie":
-        sh = strk("M 38 72 Q 64 50 90 72", 7)
+        sh = strk("M 38 72 Q 64 50 90 72", 10)
     elif kind == "slur":
-        sh = strk("M 34 80 C 44 40 84 40 94 80", 7)
+        sh = strk("M 34 80 C 44 40 84 40 94 80", 10)
     else:
-        sh = strk("M 33 94 V 84 C 37 36 91 36 95 84 V 94", 6)
+        sh = strk("M 33 94 V 84 C 37 36 91 36 95 84 V 94", 10)
     Z(g, sh.tf(TR(dx, 0)), "purple", bbox=(24, 24, 104, 100), gloss=False)
     x = 22 if begin else 106
     d = 8 if begin else -8
-    Z(g, strk(f"M {x + d} 24 L {x} 24 L {x} 104 L {x + d} 104", 5), "blue", bbox=(14, 18, 114, 110))
+    Z(g, strk(f"M {x + d} 24 L {x} 24 L {x} 104 L {x + d} 104", 5 if kind == "beam" else 6.5), "blue", bbox=(14, 18, 114, 110))
 
 
 for _i, _k in enumerate(("beam", "beam", "tie", "tie", "slur", "slur", "phrase", "phrase")):
@@ -190,17 +201,20 @@ BOOM2 = ["#....##....#", ".#...##...#.", "..#......#..", "............", "....o.
          "............", "..#......#..", ".#...##...#.", "#....##....#"]
 BOOM3 = ["#....#.....#", "............", "..#.....#...", "............", "#.........#.", ".....o......", ".#.........#", "............",
          "...#.....#..", "............", "#.....#....#"]
-OLD_PC = ["..########..", "..#oooooo#..", "..#oooooo#..", "..#oooooo#..", "..#oooooo#..", "..#oooooo#..", "..########..", ".....##.....",
-          ".##########.", ".#e#e#e#e##.", ".##########."]
+OLD_PC = [
+    "...######...", "...#oooo#...", "...#oooo#...", "...#oooo#...", "...#oooo#...", "...#oooo#...", "...#oooo#...", "...######...",
+    "..########..", ".#e#e#e#e##.", "##e#e#e#e###", "############"]
+# the flat ramp starts at its highlight, so alloy would leave the barrel tip pale
+RAMPS["gunmetal"] = dict(highlight="#8E9CCB", core="#7482B8", falloff="#5F6DA3", deep="#3D477A", bounce="#8C9CFF")
 SPRITES = [
-    (0x1CC9E, TANK, {"#": "green", "o": "steel", "e": "plum"}, 0, False), (0x1CC9F, TANK, {"#": "green", "o": "steel", "e": "plum"}, 0, True),
-    (0x1CCA0, BOOSTER, {"#": "silver", "o": "red", "f": "yellow"}, 0, True), (0x1CCA1, BOOSTER, {"#": "silver", "o": "red", "f": "yellow"}, 0, False),
-    (0x1CCA2, COASTER, {"#": "red", "e": "steel", "y": "yellow"}, 0, True), (0x1CCA3, COASTER, {"#": "red", "e": "steel", "y": "yellow"}, 0, False),
-    (0x1CC48, BASSINET, {"#": "pink", "e": "silver"}, 0, False), (0x1CC49, BASSINET, {"#": "pink", "e": "silver"}, 0, True),
+    (0x1CC9E, TANK, {"#": "green", "o": "gunmetal", "e": "plum"}, 0, True), (0x1CC9F, TANK, {"#": "green", "o": "gunmetal", "e": "plum"}, 0, False),
+    (0x1CCA0, BOOSTER, {"#": "alloy", "o": "red", "f": "yellow"}, 0, True), (0x1CCA1, BOOSTER, {"#": "alloy", "o": "red", "f": "yellow"}, 0, False),
+    (0x1CCA2, COASTER, {"#": "red", "e": "alloy", "y": "yellow"}, 0, True), (0x1CCA3, COASTER, {"#": "red", "e": "alloy", "y": "yellow"}, 0, False),
+    (0x1CC48, BASSINET, {"#": "pink", "e": "alloy"}, 0, False), (0x1CC49, BASSINET, {"#": "pink", "e": "alloy"}, 0, True),
     (0x1CDF8, PLANE, {"#": "blue"}, 2, False), (0x1CDF9, PLANE, {"#": "blue"}, 3, False),
     (0x1CDFD, BOOM1, {"#": "orange", "o": "yellow"}, 0, False), (0x1CDFE, BOOM2, {"#": "orange", "o": "yellow"}, 0, False),
     (0x1CDFF, BOOM3, {"#": "orange", "o": "yellow"}, 0, False),
-    (0x1CEB2, OLD_PC, {"#": "silver", "o": "teal", "e": "slate"}, 0, False),
+    (0x1CEB2, OLD_PC, {"#": "alloy", "o": "teal", "e": "slate"}, 0, False),
 ]
 for _cp, _rows, _pal, _rot, _flip in SPRITES:
     sym(f"{_cp:x}", f"{T.name(_cp)}: a chunky pixel-art sprite in satin {_pal['#']} blocks")(
@@ -210,22 +224,45 @@ sym("1cdfa", f"{T.name(0x1CDFA)}: a small chunky pixel-art airplane in satin blu
 # ------------------------------------------------------------------------------ Unicode 17/18 legacy pictographs
 SNAKE = ["............", "......###...", ".....#e###..", ".....####...", "....##......", "...##.......", "...##.......", "....####....",
          ".......##...", ".......##...", "..#######...", ".######....."]
-NOSE = ["....##......", "....##......", "....###.....", ".....##.....", ".....###....", "......###...", "......####..", "..##.#####..",
-        "..########..", "...######..."]
+NOSE = [
+    "....####....", "....####....", "....####....", "....####....", "....####....", "...######...", ".##########.", "############",
+    "##ee####ee##", "##ee####ee##", ".##########.", "....####...."]
 FRAGILE = ["..########..", "..########..", "..###.####..", "...##.###...", "....#.##....", ".....##.....", ".....##.....", ".....##.....",
            ".....##.....", "....####....", "..########.."]
 OFFICE = ["...######...", "...#o##o#...", "...######...", "...#o##o#...", "...######...", "...#o##o#...", "...######...", "...#o##o#...",
           "...######...", "...##ee##...", "...##ee##..."]
-TREE = [".....##.....", "....####....", "...######...", "....####....", "..########..", ".##########.", "...######...", ".##########.",
-        "############", ".....ee.....", ".....ee.....", "....eeee...."]
+TREE = [
+    "....####....",
+    "..########..",
+    "..########..",
+    "############",
+    "############",
+    "############",
+    ".###.ee.###.",
+    "..ee.ee.ee..",
+    "...eeeeee...",
+    "....eeee....",
+    ".....ee.....",
+    ".....ee....."]
 APPLE = [".....e......", "......e##...", "...##e#.....", "..########..", ".##########.", ".####o#####.", ".##########.", ".##########.",
          "..########..", "...##..##..."]
-CHERRY = [".......ee...", "......e.e...", ".....e...e..", "....e....e..", "...e......e.", ".###.....e..", "##o##...###.", "#####..##o##",
-          ".###...#####", "........###."]
+CHERRY = [
+    "..........ee",
+    ".........ee.",
+    "........ee..",
+    ".......ee...",
+    "...###ee....",
+    ".########...",
+    ".#oo######..",
+    "##o#######..",
+    "##########..",
+    "##########..",
+    ".########...",
+    "...####....."]
 BERRY = [".....ee.....", "...eeeeee...", "..########..", ".##o###o###.", ".##########.", ".###o###o##.", "..########..", "...##o###...",
          "....####....", ".....##....."]
 for _cp, _rows, _pal in ((0x1CCFA, SNAKE, {"#": "green", "e": "yellow"}), (0x1CCFB, SAUCER, {"#": "purple", "o": "yellow"}),
-                         (0x1CCFC, NOSE, {"#": "orange"}), (0x1CEBA, FRAGILE, {"#": "blue"}), (0x1CEBB, OFFICE, {"#": "steel", "o": "yellow", "e": "brown"}),
+                         (0x1CCFC, NOSE, {"#": "orange", "e": "plum"}), (0x1CEBA, FRAGILE, {"#": "blue"}), (0x1CEBB, OFFICE, {"#": "alloy", "o": "yellow", "e": "brown"}),
                          (0x1CEBC, TREE, {"#": "green", "e": "brown"}), (0x1CEBD, APPLE, {"#": "red", "o": "pink", "e": "brown"}),
                          (0x1CEBE, CHERRY, {"#": "red", "o": "pink", "e": "green"}), (0x1CEBF, BERRY, {"#": "red", "o": "yellow", "e": "green"})):
     sym(f"{_cp:x}", f"{T.name(_cp)}: a chunky pixel-art sprite in satin {_pal['#']} blocks")(lambda g, rows=_rows, pal=_pal: sprite(g, rows, pal))
@@ -254,22 +291,57 @@ def sharp_shape(cx, cy, stems, s=1.0):
     return sh
 
 
-def arrow_mark(x, y, up):
+def arrow_head(x, y, up):
     d = -1 if up else 1
-    return ln(x, y - d * 2, x, y + d * 18, 7) + pol([(x - 10, y + d * 14), (x + 10, y + d * 14), (x, y + d * 28)], 1.5)
+    return pol([(x - 13, y), (x + 13, y), (x, y + d * 18)], 2)
+
+
+def arrow_sharp(stems, up):
+    """The arrow is the end of one stem: the right one pointing up, the left one pointing down (chart 1D1EF-1D1F2)."""
+    xs = [64 - 8 * (stems - 1) + 16 * i for i in range(stems)]
+    arrow = xs[-1] if up else xs[0]
+    top, bottom = (32, 110) if up else (18, 96)
+    if stems == 1:
+        top, bottom = (26, 112) if up else (16, 102)
+    mid = 70 if up else 58
+    sh = arrow_head(arrow, 28 if up else 100, up)
+    for x in xs:
+        y0, y1 = (26 if up and x == arrow else top), (102 if not up and x == arrow else bottom)
+        sh = sh + ln(x, y0, x, y1, 8.5)
+    w = 16 * (stems - 1) + 30
+    for dy in (-14, 14):
+        sh = sh + ln(64 - w / 2, mid + dy + 5, 64 + w / 2, mid + dy - 5, 10)
+    return sh
+
+
+def arrow_flat(pair, arrow):
+    """Flat bowls hung on one stem; an arrow is that stem's end."""
+    s = {"up": 1.25, "down": 1.15, None: 1.35}[arrow]
+    x = 64 if pair else 76
+    cy = {"up": 114 - 22 * s, "down": 86 - 22 * s, None: 64 + 11 * s}[arrow]
+    sh = flat_shape(x - 10 * s, cy, s, rev=True)
+    if pair:
+        sh = sh + flat_shape(x + 10 * s, cy, s)
+    if arrow == "up":
+        sh = sh + ln(x, 28, x, cy, 8 * s) + arrow_head(x, 28, True)
+    elif arrow == "down":
+        sh = sh + ln(x, cy, x, 100, 8 * s) + arrow_head(x, 100, False)
+    return sh
 
 
 def accidental(g, kind, arrow=None):
-    if kind == "half sharp":
-        sh, x_ar = sharp_shape(56, 60, 1), 84
+    if kind == "reversed flat and flat":
+        sh = arrow_flat(True, arrow)
+    elif arrow and kind == "reversed flat":
+        sh = arrow_flat(False, arrow)
+    elif arrow:
+        sh = arrow_sharp(1 if kind == "half sharp" else 3, arrow == "up")
+    elif kind == "half sharp":
+        sh = sharp_shape(56, 60, 1)
     elif kind == "one and a half sharp":
-        sh, x_ar = sharp_shape(50, 60, 3), 100
-    elif kind == "reversed flat":
-        sh, x_ar = flat_shape(60, 70, 1.0, rev=True), 92
+        sh = sharp_shape(50, 60, 3)
     else:
-        sh, x_ar = flat_shape(35, 70, 0.9, rev=True) + flat_shape(93, 70, 0.9), 104
-    if arrow:
-        sh = sh + arrow_mark(x_ar if kind != "reversed flat and flat" else 64, 34 if arrow == "up" else 92, arrow == "up")
+        sh = flat_shape(60, 70, 1.0, rev=True)
     Z(g, sh, "purple", bbox=PURPLE_BOX, gloss=False)
 
 
@@ -277,15 +349,21 @@ for _cp, _k, _a in ((0x1D1EB, "half sharp", None), (0x1D1EC, "one and a half sha
                     (0x1D1EE, "reversed flat and flat", None), (0x1D1EF, "half sharp", "up"), (0x1D1F0, "half sharp", "down"),
                     (0x1D1F1, "one and a half sharp", "up"), (0x1D1F2, "one and a half sharp", "down"), (0x1D1F3, "reversed flat", "up"),
                     (0x1D1F4, "reversed flat", "down"), (0x1D1F5, "reversed flat and flat", "up"), (0x1D1F6, "reversed flat and flat", "down")):
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple {_k}" + (f" with a small {_a} arrow" if _a else ""))(lambda g, k=_k, a=_a: accidental(g, k, a))
+    _look = "reversed flat and flat sharing one stem" if _k == "reversed flat and flat" else _k
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple {_look}" + (f", a stem ending in an arrowhead pointing {_a}" if _a else ""))(lambda g, k=_k, a=_a: accidental(g, k, a))
 
+# where the chart crosses each digit: foot, crossbar end, top flag, ascender, top bar, tail
+FIGURE_TICK = {"2": (84, 82, 84, 118), "4": (91, 66, 91, 106), "5": (83, 10, 83, 47), "6": (65, 12, 96, 43), "7": (57, 10, 57, 47), "9": (32, 82, 63, 116)}
 for _cp, _dg, _low in ((0x1D1F7, "2", False), (0x1D1F8, "4", False), (0x1D1F9, "5", False), (0x1D1FA, "6", False), (0x1D1FB, "7", False),
                        (0x1D1FC, "9", False), (0x1D1FD, "5", True), (0x1D1FE, "7", True)):
     def _fb(g, dg=_dg, low=_low):
-        Z(g, text_shape(dg, 64, 64, 94, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
-        y = 92 if low else 64
-        Z(g, ln(22, y + 17, 106, y - 17, 10), "blue", bbox=PURPLE_BOX, gloss=False)
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple figured-bass digit {_dg} crossed by a blue {'low ' if _low else ''}stroke")(_fb)
+        if low:
+            Z(g, text_shape(dg, 64, 64, 94, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
+            Z(g, ln(22, 109, 106, 75, 10), "blue", bbox=PURPLE_BOX, gloss=False)
+        else:
+            Z(g, text_shape(dg, 64, 64, 84, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
+            Z(g, ln(*FIGURE_TICK[dg], 11), "blue", bbox=PURPLE_BOX, gloss=False)
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple figured-bass digit {_dg} crossed by a {'blue low stroke' if _low else 'short blue stroke'}")(_fb)
 
 
 @sym("1d1ff", "musical symbol longa rest: a tall satin purple block spanning two spaces of a thin blue staff")
@@ -295,8 +373,8 @@ def _(g):
     Z(g, Shape().fill(rr(48, 36, 32, 48, 2)), "purple", bbox=PURPLE_BOX, gloss=False)
 
 
-sym("1d127", "musical symbol combining stress: a satin purple downward wedge accent")(
-    lambda g: Z(g, pol([(44, 44), (84, 44), (64, 88)], 4), "purple", bbox=PURPLE_BOX))
+sym("1d127", "musical symbol combining stress: a satin purple slanted accent stroke thickening as it rises to the right")(
+    lambda g: Z(g, pol([(32, 80), (84, 40), (96, 54), (39, 90)], 4), "purple", bbox=PURPLE_BOX, gloss=False))
 sym("1d128", "musical symbol combining unstress: a satin purple breve curve")(
     lambda g: Z(g, strk("M 38 44 C 40 92 88 92 90 44", 10), "purple", bbox=PURPLE_BOX))
 
@@ -314,22 +392,23 @@ def _(g):
 
 
 ASTRO = (14, 14, 114, 114)
-sym("1f777", "vesta form two: a satin red flame rising from a gold altar")(
-    lambda g: (Z(g, Shape().fill("M 64 18 C 80 36 84 50 74 66 C 70 56 66 54 64 46 C 60 56 54 60 54 66 C 44 50 50 34 64 18 Z"), "red", bbox=ASTRO),
-               Z(g, ln(34, 76, 94, 76, 9) + ln(42, 76, 42, 104, 8) + ln(86, 76, 86, 104, 8) + ln(36, 104, 92, 104, 8), "gold", bbox=ASTRO)))
-sym("1f778", "astraea form two: a satin teal balance beam on a stand with two hanging pans")(
-    lambda g: Z(g, ln(64, 22, 64, 104, 7) + ln(26, 38, 102, 38, 7) + ln(44, 104, 84, 104, 8) + strk("M 18 70 Q 30 86 42 70", 6)
-                + strk("M 86 70 Q 98 86 110 70", 6) + ln(30, 40, 22, 68, 3.5) + ln(30, 40, 38, 68, 3.5) + ln(98, 40, 90, 68, 3.5)
-                + ln(98, 40, 106, 68, 3.5), "teal", bbox=ASTRO))
-sym("1f779", "hygiea form two: a satin green snake coiled around a gold bowl stem")(
-    lambda g: (Z(g, strk("M 36 40 Q 64 70 92 40", 9) + ln(64, 56, 64, 100, 7) + ln(44, 104, 84, 104, 8), "gold", bbox=ASTRO),
-               Z(g, strk("M 52 96 C 92 84 36 70 76 56 C 92 50 84 30 70 28", 7), "green", bbox=ASTRO)))
-sym("1f77a", "parthenope form two: a satin blue fish below a gold five-point star")(
-    lambda g: (P(g, star_d(64, 34, 18, 0.45, 5, 1), "gold", sh=False, bbox=ASTRO, gloss=True),
-               Z(g, Shape().fill("M 24 80 C 40 60 70 60 86 80 C 70 100 40 100 24 80 Z") + pol([(84, 80), (106, 66), (106, 94)], 2), "blue", bbox=ASTRO)))
+sym("1f777", "vesta form two: a satin red square box with two outward curled horns on a short stem")(
+    lambda g: Z(g, strk(rr(32, 68, 64, 42, 2), 9) + ln(64, 68, 64, 42, 9) + strk("M 20 50 " + arc(42, 42, 22, 180, 360, move=False), 9)
+                + strk(arc(86, 42, 22, 180, 360) + " L 108 50", 9), "red", bbox=ASTRO))
+sym("1f778", "astraea form two: a satin teal barbed arc on a crossed stem that ends in a small ring")(
+    lambda g: Z(g, strk(arc(64, 58, 44, 180, 360), 9) + ln(20, 58, 33, 47, 8) + ln(108, 58, 95, 47, 8) + ln(64, 14, 64, 91, 9)
+                + ln(46, 76, 82, 76, 9) + Shape().ring(64, 102, 11, 8), "teal", bbox=ASTRO))
+sym("1f779", "hygiea form two: a satin green serpentine stroke with a six-point asterisk at the upper right")(
+    lambda g: Z(g, strk("M 20 42 C 20 28 30 20 43 20 C 56 20 64 29 64 41 C 64 54 52 58 41 62 C 28 67 22 73 22 83 C 22 93 30 99 39 99 "
+                        "C 49 99 50 91 56 85 C 61 79 68 76 76 76 C 88 76 96 83 96 92 C 96 102 86 105 76 108 C 66 111 59 112 56 118", 9)
+                + ln(78, 34, 112, 34, 8) + ln(86.5, 19.3, 103.5, 48.7, 8) + ln(103.5, 19.3, 86.5, 48.7, 8), "green", bbox=ASTRO))
+sym("1f77a", "parthenope form two: a satin blue lyre with curled arms, a round body and three strings")(
+    lambda g: Z(g, strk("M 17 29 C 16 20 22 15 29 15 C 37 15 42 20 42 28 C 42 46 24 56 24 76 C 24 98 42 114 64 114 C 86 114 104 98 104 76 "
+                        "C 104 56 86 46 86 28 C 86 20 91 15 99 15 C 106 15 112 20 111 29", 8.5)
+                + ln(42, 28, 86, 28, 8) + ln(28, 92, 100, 92, 8) + ln(50, 28, 50, 92, 6.5) + ln(64, 28, 64, 92, 6.5) + ln(78, 28, 78, 92, 6.5),
+                "blue", bbox=ASTRO))
 
 GEO = (12, 12, 116, 116)
-RAMPS["halfdisc"] = dict(highlight="#F4F5FD", core="#D5DBF2", falloff="#A7B2DB", deep="#7E8BC4", bounce="#9CA8FF")  # pearl fades into #FFFFFF at 16px
 
 
 def ring_bar(g):
@@ -346,10 +425,17 @@ sym("1f7f2", "double circle with double horizontal line: two satin orange rings 
     lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 30, 6) + ln(16, 56, 112, 56, 6) + ln(16, 72, 112, 72, 6), "orange", bbox=GEO))
 sym("1f7f3", "circled bottom right oblique half black circle: a satin orange ring around a disc whose lower right half is filled")(
     lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 26, 5) + Shape().fill(arc(64, 64, 26, -45, 135) + " Z"), "orange", bbox=GEO))
-sym("1f7f4", "left half white circle: a satin orange ring whose left half is filled pearl")(
-    lambda g: (P(g, arc(64, 64, 46, 90, 270) + " Z", "halfdisc", sh=False, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
-sym("1f7f5", "right half white circle: a satin orange ring whose right half is filled pearl")(
-    lambda g: (P(g, arc(64, 64, 46, -90, 90) + " Z", "halfdisc", sh=False, bbox=GEO), Z(g, Shape().ring(64, 64, 46, 8), "orange", bbox=GEO)))
+
+
+def half_disc(g, cx, a0):
+    d = arc(cx, 64, 46, a0, a0 + 180) + " Z"
+    P(g, d, "pearl", sh=False, bbox=GEO)
+    Z(g, strk(d, 9), "orange", bbox=GEO)
+
+
+# centred like the chart and the solid halves 25D6 25D7
+sym("1f7f4", "left half white circle: a pearl half disc with a satin orange outline, round side to the left")(lambda g: half_disc(g, 87, 90))
+sym("1f7f5", "right half white circle: a pearl half disc with a satin orange outline, round side to the right")(lambda g: half_disc(g, 41, -90))
 _CUBE_F = [(30, 50), (78, 50), (78, 98), (30, 98)]
 _CUBE_B = [(50, 30), (98, 30), (98, 78), (50, 78)]
 

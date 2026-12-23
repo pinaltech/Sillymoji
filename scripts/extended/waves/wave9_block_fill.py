@@ -5,7 +5,7 @@ Abstract marks (Roman weight signs, shadowed circles, crosses formee, half-circl
 outlines (SIL OFL, extract.py --target fonts5 -> font_data5.py); everything else is drawn."""
 import math
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, text_shape, rr_d
+from waves.wave1_games import INK, text_shape, rr_d, chess_paint, CHESS_FOOT, CHESS_SKIRT
 from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
 from waves.wave3_retro_xiangqi import box  # noqa: F401
 from waves.wave5_pictographs import tablet
@@ -32,22 +32,20 @@ for _cp, _f, _r, _st, _sz, _gr in T.ITEMS:
 
 # ------------------------------------------------------------------------------ shatranj ferz & alfil  U+1FA54-1FA57
 def shatranj(g, kind, white):
-    part, rim, ink = chess_kit(g, white)
-    plinth(part)
+    s = Shape().fill(CHESS_FOOT)
     if kind == "ferz":
-        part(neck_d(62, 11, 25), (41, 62, 87, 100))
-        part(rr(43, 58, 42, 9, 4.5), (43, 58, 85, 67))
-        part(circ(64, 34, 24), (40, 10, 88, 58))
-        I(g, ln(54, 24, 74, 44, 5) + ln(74, 24, 54, 44, 5), ink, op=0.85)
+        s.fill(CHESS_SKIRT).fill(rr(42, 55, 44, 12, 6)).disc(64, 33, 25)
+        ink = chess_paint(g, s, white)
+        I(g, ln(54, 23, 74, 43, 5.5) + ln(74, 23, 54, 43, 5.5), ink)
     else:
-        part(neck_d(56, 16, 26), (40, 56, 88, 100))
-        part(Shape().fill(taper_d((52, 40), (30, 50), (30, 94), (17, 90), 28, 12)).disc(17, 90, 6), (11, 30, 60, 100))
-        part(circ(66, 42, 26), (40, 16, 92, 68))
-        part(ell(88, 48, 17, 23), (71, 25, 105, 71))
-        I(g, strk("M 82 34 C 92 38 95 54 89 62", 3), ink, op=0.4)
-        P(g, "M 54 62 C 52 72 46 78 38 80 C 42 74 46 68 46 60 Z", "ivory", sh=False, hem=True, bbox=(30, 58, 48, 78), gloss=False)
+        s.fill("M 52 56 C 54 78 48 90 38 100 H 92 C 82 90 78 78 80 56 Z")
+        s.fill(taper_d((52, 40), (30, 50), (30, 94), (17, 90), 28, 12)).disc(17, 90, 6).disc(66, 42, 27).fill(ell(88, 48, 18, 24))
+        ink = chess_paint(g, s, white)
+        I(g, "M 82 26 C 70 36 68 58 82 71", ink, w=3.4, op=0.55)
+        tusk = "M 55 61 C 54 74 46 83 34 82 C 42 77 45 70 45 59 Z"
+        I(g, Shape().stroke(tusk, 4.0), "#8F6C3E", op=0.75)
+        I(g, tusk, "#FFFDF4")
         I(g, Shape().disc(58, 36, 3.6), ink)
-    rim()
 
 
 sym("1fa54", "a lineless ivory shatranj ferz: an orb marked with a saltire on a bell neck and round plinth, satin shaded")(lambda g: shatranj(g, "ferz", True))
@@ -57,37 +55,40 @@ sym("1fa57", "a lineless plum-black shatranj alfil: an elephant head with a curl
 
 
 # ------------------------------------------------------------------------------ airplanes & rounded triangle
-AIR_EDGE = "#4E5FB0"  # the default hem fades out on white at 16px
+# body ramp of the RGI airplane 2708, which holds on #FFFFFF at 16px
+RAMPS["airframe"] = dict(highlight="#E3EAFF", core="#AFC0F2", falloff="#7B90D8", deep="#4C5CA8", bounce="#9CA8FF")
 
 
 def airliner(g):
-    P(g, rpoly([(60, 98), (68, 98), (94, 112), (94, 118), (68, 114), (60, 114), (34, 118), (34, 112)], 3), "storm", hem=AIR_EDGE, sh=True, bbox=(34, 98, 94, 118), gloss=True)
+    P(g, rpoly([(60, 98), (68, 98), (94, 112), (94, 118), (68, 114), (60, 114), (34, 118), (34, 112)], 3), "airframe", sh=True, bbox=(34, 98, 94, 118), gloss=True)
     for x in (38, 90):
         P(g, rr(x - 6, 52, 12, 22, 6), "blue", sh=True, bbox=(x - 6, 52, x + 6, 74), gloss=True)
-    P(g, rpoly([(60, 44), (68, 44), (118, 78), (118, 88), (68, 72), (60, 72), (10, 88), (10, 78)], 3.5), "storm", hem=AIR_EDGE, sh=True, bbox=(10, 44, 118, 88), gloss=True)
-    P(g, rr(55, 6, 18, 112, 9), "pearl", hem=AIR_EDGE, sh=True, bbox=(55, 6, 73, 118), gloss=True)
+    P(g, rpoly([(60, 44), (68, 44), (118, 78), (118, 88), (68, 72), (60, 72), (10, 88), (10, 78)], 3.5), "airframe", sh=True, bbox=(10, 44, 118, 88), gloss=True)
+    P(g, rr(55, 6, 18, 112, 9), "airframe", sh=True, bbox=(55, 6, 73, 118), gloss=True)
     P(g, ell(64, 20, 5, 7), "glass", sh=False, bbox=(59, 13, 69, 27), gloss=True)
     P(g, rr(61, 100, 6, 18, 3), "blue", sh=False, bbox=(61, 100, 67, 118), gloss=True)
 
 
-sym("1f6e7", "a pearl airliner seen from above, nose up, with swept wings, blue engines and tail fin, and a glass cockpit")(airliner)
+sym("1f6e7", "a periwinkle airliner seen from above, nose up, with swept wings, blue engines and tail fin, and a glass cockpit")(airliner)
 
 
-@sym("1f6ea", "a pearl airliner seen from above heading to the upper right, with swept wings, blue engines and a glass cockpit")
+@sym("1f6ea", "a periwinkle airliner seen from above heading to the upper right, with swept wings, blue engines and a glass cockpit")
 def _(g):
     g.xf = mm(objlib.T(7.5, -8), mm(R(45, 64, 64), S(1.06, 1.06, 64, 64)))
     airliner(g)
     g.xf = None
 
 
-@sym("1f6e8", "a small red-and-pearl propeller plane seen from above, nose up, with a straight high wing and a slate propeller")
+@sym("1f6e8", "small airplane: a red single-engine propeller plane seen from above, nose up, with straight rounded wings, a tapered fuselage, a yellow spinner and a glass canopy")
 def _(g):
-    P(g, rr(38, 96, 52, 12, 6), "red", sh=True, bbox=(38, 96, 90, 108), gloss=True)
-    P(g, rpoly([(57, 16), (71, 16), (68, 110), (60, 110)], 5), "pearl", hem=True, sh=True, bbox=(57, 16, 71, 110), gloss=True)
-    P(g, rr(10, 36, 108, 18, 9), "red", sh=True, bbox=(10, 36, 118, 54), gloss=True)
-    P(g, ell(64, 30, 5, 5), "glass", sh=False, bbox=(59, 25, 69, 35), gloss=True)
-    P(g, rr(42, 9, 44, 7, 3.5), "slate", sh=True, bbox=(42, 9, 86, 16), gloss=True)
-    P(g, circ(64, 13, 5), "silver", sh=False, bbox=(59, 8, 69, 18), gloss=True)
+    P(g, ell(64, 17, 31, 4.5), "slate", sh=False)
+    sil = Shape().fill("M 64 16 C 75 16 80 28 79 46 L 70 110 Q 69 117 64 117 Q 59 117 58 110 L 49 46 C 48 28 53 16 64 16 Z")
+    sil.fill(rr(5, 41, 118, 25, 11)).fill(rr(36, 95, 56, 17, 8))
+    P(g, sil, "red", sh=True, bbox=(5, 16, 123, 117))
+    for x in (18, 102):
+        I(g, rr(x, 42, 8, 23, 1), "#FBFAFF")
+    P(g, "M 64 36 C 71 36 73 44 72 54 Q 71 62 64 62 Q 57 62 56 54 C 55 44 57 36 64 36 Z", "glass", sh=True, crown=0.8)
+    P(g, "M 64 7 C 70 9 73 15 73 21 H 55 C 55 15 58 9 64 7 Z", "yellow", sh=True)
 
 
 @sym("1f6c6", "a thick satin orange triangle outline with generously rounded corners")
@@ -135,33 +136,32 @@ objlib.DARK_RIM.update({"1f588": 0.85, "1f5b8": 0.5, "1f572": 0.5, "1f5a9": 0.75
 
 
 # ------------------------------------------------------------------------------ office & desk objects
-@sym("1f56e", "a closed red hardback book with a darker spine, a gold title label and pearl page edges")
+@sym("1f56e", "a closed red hardback book with a darker spine, pearl page edges at the right and a gold title label")
 def _(g):
-    P(g, rr(34, 16, 72, 104, 6), "pearl", hem=True, sh=True, bbox=(34, 16, 106, 120), gloss=False)
-    for y in (106, 111):
-        I(g, strk(f"M 40 {y} H 100", 1.6), "#9CA8D6", op=0.8)
-    P(g, rr(22, 8, 76, 106, 8), "red", sh=True, bbox=(22, 8, 98, 114), gloss=True)
-    P(g, rr(22, 8, 14, 106, 7), "brick", sh=False, bbox=(22, 8, 36, 114), gloss=False)
-    P(g, rr(46, 28, 40, 20, 4), "gold", sh=False, bbox=(46, 28, 86, 48), gloss=True)
-    I(g, strk("M 54 38 H 78", 3), "#8A1040", op=0.6)
+    P(g, rr(24, 8, 82, 112, 8), "red", gloss=True, bbox=(24, 8, 106, 120))
+    P(g, rr(24, 8, 17, 112, 8), "brick", sh=False, bbox=(24, 8, 41, 120))
+    I(g, "M 41 12 V 116", "#26111F", w=2.2, op=0.35)
+    P(g, rr(96, 13, 10, 102, 3), "pearl", sh=False, hem=BUBBLE_HEM)
+    P(g, rr(49, 28, 40, 24, 4), "gold", sh=False, bbox=(49, 28, 89, 52), shine=False)
+    I(g, strk("M 57 36 H 81 M 57 44 H 74", 3), "#8A1040", op=0.6)
 
 
-@sym("1f572", "no piracy: a pearl skull and crossbones on a plum disc, blocked by a red prohibition ring and slash")
+@sym("1f572", "no piracy: a pearl skull above crossed bones on a plum disc, blocked by a red prohibition ring and slash")
 def _(g):
     P(g, circ(64, 64, 50), "plum", sh=True, bbox=(14, 14, 114, 114), gloss=True)
-    g.xf = S(0.68, 0.68, 64, 58)
-    for a in (40, -40):
-        g.xf = mm(S(0.68, 0.68, 64, 58), R(a, 64, 80))
-        P(g, rr(10, 74, 108, 12, 6), "pearl", sh=False, bbox=(10, 74, 118, 86), gloss=True)
-        for x, y in ((12, 74), (12, 86), (116, 74), (116, 86)):
-            P(g, circ(x, y, 7), "pearl", sh=False, bbox=(x - 7, y - 7, x + 7, y + 7), gloss=True)
-    g.xf = S(0.68, 0.68, 64, 58)
-    P(g, "M 64 8 C 94 8 108 28 106 52 C 105 64 98 70 90 74 V 92 H 38 V 74 C 30 70 23 64 22 52 C 20 28 34 8 64 8 Z", "pearl", sh=True, bbox=(20, 8, 108, 92), gloss=True)
-    for x in (46, 82):
-        P(g, circ(x, 54, 11), "plum", sh=False, bbox=(x - 11, 43, x + 11, 65), gloss=False, flat=True)
-    P(g, "M 64 66 L 72 80 H 56 Z", "plum", sh=False, bbox=(56, 66, 72, 80), gloss=False, flat=True, r=1.5)
-    g.xf = None
-    Z(g, Shape().ring(64, 64, 50, 12) + ln(30, 30, 98, 98, 12), "red", bbox=(8, 8, 120, 120), sh=True)
+    bones = Shape()
+    for dy in (-7, 7):
+        bones = bones + ln(43, 96 + dy, 85, 96 - dy, 7)
+        for x, y in ((43, 96 + dy), (85, 96 - dy)):
+            bones.disc(x, y, 5.5)
+    P(g, bones, "pearl", sh=False, bbox=(37, 84, 91, 108), gloss=False)
+    skull = Shape().disc(64, 55, 27).fill(rr(50, 70, 28, 17, 6))
+    P(g, skull, "pearl", sh=True, bbox=(37, 28, 91, 87), gloss=False)
+    # the slash runs between the sockets, so both stay open
+    for x in (49, 79):
+        P(g, circ(x, 62, 8), "plum", sh=False, bbox=(x - 8, 54, x + 8, 70), gloss=False, flat=True)
+    P(g, "M 64 68 L 69 77 H 59 Z", "plum", sh=False, bbox=(59, 68, 69, 77), gloss=False, flat=True, r=1.5)
+    Z(g, Shape().ring(64, 64, 50, 12) + ln(30, 30, 98, 98, 8), "red", bbox=(8, 8, 120, 120), sh=True)
 
 
 @sym("1f581", "an open silver clamshell mobile phone with a glass screen above the hinge and a slate keypad below")
@@ -325,9 +325,9 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ notes, documents and pages  U+1F5C5-1F5D0
-def sheet(g, x, y, w, h, ramp, fold, lines):
+def sheet(g, x, y, w, h, ramp, fold, lines, firm=False):
     pearl = ramp == "pearl"
-    hem = True if pearl else "#C9641E"  # keeps stacked yellow sheets apart
+    hem = BUBBLE_HEM if firm else True if pearl else "#C9641E"  # keeps stacked yellow sheets apart
     ink = "#9CA8D6" if pearl else "#E8782A"
     if fold:
         k = 15
@@ -335,6 +335,12 @@ def sheet(g, x, y, w, h, ramp, fold, lines):
         P(g, rpoly([(x + w - k, y), (x + w - k, y + k), (x + w, y + k)], [1, 2.5, 1]), "storm" if pearl else "orange", sh=False, bbox=(x + w - k, y, x + w, y + k), gloss=False)
     else:
         P(g, rr(x, y, w, h, 4), ramp, hem=hem, sh=True, bbox=(x, y, x + w, y + h), gloss=False)
+    if firm:
+        # a blank page has no marks, so outline and lower-right band carry it on #FFFFFF at 16px
+        k = 15 if fold else 4
+        edge = rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4])
+        I(g, Shape().stroke(edge, 2.4), BUBBLE_HEM, op=0.65)
+        dark_rim(g, edge, op=0.6, k=(3.4, 3.8), color=BUBBLE_HEM)
     if lines:
         n = max(2, int((h - 24) // 11))
         s = Shape()
@@ -356,11 +362,12 @@ def paper(g, kind, form, lines):
     if stack:
         w, h = (84, 84) if kind == "note" else (68, 92)
     off = 11 if stack else 0
+    firm = ramp == "pearl" and not lines
     x0, y0 = (128 - w - 2 * off) / 2, (128 - h - 2 * off) / 2
     if stack:
         for k in (2, 1):
-            sheet(g, x0 + k * off, y0 + (2 - k) * off, w, h, ramp if ramp == "pearl" else f"noteback{k}", False, False)
-    sheet(g, x0, y0 + 2 * off, w, h, ramp, form == "fold", lines)
+            sheet(g, x0 + k * off, y0 + (2 - k) * off, w, h, ramp if ramp == "pearl" else f"noteback{k}", False, False, firm)
+    sheet(g, x0, y0 + 2 * off, w, h, ramp, form == "fold", lines, firm)
 
 
 _PAPER = [(0x1F5C5, "note", "fold", False), (0x1F5C6, "note", "flat", False), (0x1F5C7, "note", "stack", False),
@@ -544,7 +551,7 @@ for _cp, _w, _bx in ((0x1F5F4, "", False), (0x1F5F5, "", True), (0x1F5F6, "bold 
     def _bx_(g, src=_src, bx=_bx):
         if bx:
             box(g)
-            Z(g, text_shape(chr(src), 64, 64, 60, "box", 1.2), "red")
+            Z(g, text_shape(chr(src), 64, 64, 60, "box", 7.0 if src == 0x1F5F6 else 1.2), "red")
         else:
             Z(g, text_shape(chr(src), 64, 64, 96, "box", 1.4), "red")
     sym(f"{_cp:x}", (f"a pearl rounded checkbox with a slate-blue border and a {_w}red script X" if _bx else f"a {_w}satin red script X"))(_bx_)
@@ -558,7 +565,7 @@ def _(g):
 # ------------------------------------------------------------------------------ Misc Symbols Supplement: alchemy, radicals, Leibniz, geometry
 @sym("1ced2", "alchemical symbol for oil inverted: three satin gold rings, two above and one below")
 def _(g):
-    Z(g, Shape().ring(40, 44, 17, 8) + Shape().ring(88, 44, 17, 8) + Shape().ring(64, 88, 17, 8), "gold", bbox=(18, 22, 110, 110))
+    Z(g, Shape().ring(40, 44, 17, 8) + Shape().ring(88, 44, 17, 8) + Shape().ring(64, 88, 17, 8), "gold", bbox=(18, 22, 110, 110), shine=False)
 
 
 @sym("1ced3", "alchemical symbol for moon-jupiter: a purple crescent moon whose lower tip runs into a crossed bar")

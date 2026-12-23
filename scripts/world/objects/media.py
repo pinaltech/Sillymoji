@@ -418,7 +418,6 @@ def _(g):
     P(g, a, "green", sh=False, bbox=(8, 36, 76, 92), gloss=True)
 
 
-STEPPED_HANDSET = ("M 10 42 C 10 22 30 26 38 30 H 90 C 98 26 118 22 118 42 V 52 C 118 56 108 56 108 50 V 44 H 90 V 54 H 38 V 44 H 20 V 50 C 20 56 10 56 10 52 Z", (10, 22, 118, 56))
 
 
 def desk_phone(g, handset, bbox):

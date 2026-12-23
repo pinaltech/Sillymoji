@@ -79,7 +79,7 @@ def defs_for(cp, used, body):
 '''
     return d
 
-def build(cp, title, desc, layers, used, base="pearl"):
+def build(cp, title, desc, layers, used, base="pearl", hem_opacity=0.24):
     """layers: list of (kind, pts, fillkey|None, stroke(key,width)|None)"""
     body=path(rrect(X0,Y0,W,H,8)); hem=path(rrect(X0+.75,Y0+.75,W-1.5,H-1.5,7.25))
     inner=""
@@ -107,7 +107,7 @@ def build(cp, title, desc, layers, used, base="pearl"):
     <path d="{body}" fill="{basefill}" />
 {inner}    <path d="{body}" fill="url(#s{cp}-bounce)" />
     <path d="{body}" fill="url(#s{cp}-wave)" />
-    <path d="{hem}" fill="none" stroke="#A7B2DB" stroke-opacity="0.24" stroke-width="1.5" />
+    <path d="{hem}" fill="none" stroke="#A7B2DB" stroke-opacity="{hem_opacity}" stroke-width="1.5" />
   </g>
 </svg>
 '''

@@ -97,6 +97,19 @@ def _(g):
     I(g, Shape().stroke(rpoly([(64, 26), (84, 38), (92, 98), (36, 98), (44, 38)], 4), 3.2), "#F7CE9B", op=0.7)
 
 
+def shogi_turned(g, ramp, ink, op, hem=False):
+    """2616/2617 point down; the gradients stay lit from the upper left."""
+    turn = lambda pts: [(128 - x, 128 - y) for x, y in pts]
+    P(g, rpoly(turn(SHOGI), 7), ramp, hem=hem, sh=False, bbox=(22, 16, 106, 120), gloss=True)
+    I(g, Shape().stroke(rpoly(turn([(64, 26), (84, 38), (92, 98), (36, 98), (44, 38)]), 4), 3.2), ink, op=op)
+
+
+sym("26c9", "turned white shogi piece: a pale boxwood pentagonal shogi piece pointing down with a soft engraved inner outline")(
+    lambda g: shogi_turned(g, "sand", "#A8702E", 0.6, hem=True))
+sym("26ca", "turned black shogi piece: a dark-stained wooden pentagonal shogi piece pointing down with a pale engraved inner outline")(
+    lambda g: shogi_turned(g, "wood", "#F7CE9B", 0.7))
+
+
 # ------------------------------------------------------------------------------ music  U+266C-266F
 @sym("266c", "beamed sixteenth notes: two purple notes with tilted oval heads and straight stems joined by two thick sloping beams")
 def _(g):
@@ -151,9 +164,12 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ cultural / occult
-@sym("2625", "ankh: a plump gold ankh with an oval loop, a long stem and a crossbar")
+@sym("2625", "ankh: a plump gold ankh, its teardrop loop resting on a crossbar with flared arms above a flared stem")
 def _(g):
-    Z(g, Shape().stroke(ell(64, 38, 20, 26), 12) + ln(64, 64, 64, 116, 13) + ln(28, 78, 100, 78, 13), "gold", bbox=(22, 6, 106, 122))
+    loop = strk("M 64 70 C 52 60 39 48 39 32 C 39 18 49 11 64 11 C 79 11 89 18 89 32 C 89 48 76 60 64 70 Z", 12)
+    bar = pol([(20, 63), (57, 68), (71, 68), (108, 63), (108, 89), (71, 83), (57, 83), (20, 89)], 4)
+    stem = pol([(56, 76), (72, 76), (77, 119), (51, 119)], 4)
+    Z(g, loop + bar + stem, "gold", bbox=(20, 5, 108, 119))
 
 
 @sym("262d", "hammer and sickle: a gold hammer and sickle crossed on a red ball")
@@ -165,32 +181,47 @@ def _(g):
     P(g, Shape().fill(rr(27, 32, 38, 20, 4)).tf(R(-43, 46, 42)), "yellow", sh=True, bbox=(28, 24, 64, 60), gloss=False)
 
 
-def pentagram(g, ramp, inverted, ring_ramp):
+def pentagram(g, ramp, inverted):
     sgn = 1 if inverted else -1
-    pts = [(64 + 38 * math.cos(math.radians(90 * sgn + i * 72)), 66 + 38 * math.sin(math.radians(90 * sgn + i * 72))) for i in range(5)]
+    cy = 59 if inverted else 69
+    pts = [(64 + 53 * math.cos(math.radians(90 * sgn + i * 72)), cy + 53 * math.sin(math.radians(90 * sgn + i * 72))) for i in range(5)]
     order = [pts[i] for i in (0, 2, 4, 1, 3)]
-    Z(g, Shape().ring(64, 64, 50, 9), ring_ramp, bbox=(10, 10, 118, 118))
-    Z(g, Shape().stroke(poly_d(order), 9), ramp, bbox=(20, 20, 108, 112))
+    Z(g, Shape().stroke(poly_d(order), 10), ramp, bbox=(8, 8, 120, 120))
 
 
-sym("26e4", "pentagram: a plum-purple five-pointed pentagram drawn in thick satin lines inside a ring")(lambda g: pentagram(g, "purple", False, "purple"))
-sym("26e7", "inverted pentagram: a red five-pointed pentagram pointing down drawn in thick satin lines inside a ring")(lambda g: pentagram(g, "red", True, "red"))
+sym("26e4", "pentagram: a plum-purple five-pointed pentagram pointing up, drawn in thick satin lines")(lambda g: pentagram(g, "purple", False))
+sym("26e7", "inverted pentagram: a red five-pointed pentagram pointing down, drawn in thick satin lines")(lambda g: pentagram(g, "red", True))
 
 
-@sym("2624", "caduceus: a gold winged staff entwined by two green snakes")
+@sym("2624", "caduceus: a gold winged staff entwined by two green snakes whose heads face each other under the wings")
 def _(g):
     for sx in (-1, 1):
-        wing = f"M {64 + sx * 4} 30 C {64 + sx * 20} 20 {64 + sx * 42} 22 {64 + sx * 56} 34 C {64 + sx * 40} 34 {64 + sx * 30} 38 {64 + sx * 22} 46 C {64 + sx * 36} 44 {64 + sx * 44} 48 {64 + sx * 50} 54 C {64 + sx * 34} 54 {64 + sx * 20} 52 {64 + sx * 4} 48 Z"
-        P(g, wing, "gold", sh=False, bbox=(8, 20, 120, 56), gloss=True, r=2)
-    Z(g, ln(64, 22, 64, 116, 8), "gold", bbox=(60, 10, 68, 116))
+        wing = f"M {64 + sx * 4} 24 C {64 + sx * 20} 12 {64 + sx * 42} 12 {64 + sx * 57} 23 C {64 + sx * 42} 24 {64 + sx * 32} 27 {64 + sx * 24} 34 C {64 + sx * 36} 32 {64 + sx * 44} 35 {64 + sx * 50} 41 C {64 + sx * 34} 41 {64 + sx * 20} 40 {64 + sx * 4} 38 Z"
+        P(g, wing, "gold", sh=False, bbox=(7, 12, 121, 42), gloss=True, r=2)
+    Z(g, ln(64, 16, 64, 118, 8), "gold", bbox=(60, 12, 68, 122))
+    P(g, circ(64, 12, 7.5), "gold", sh=False, bbox=(56, 4, 72, 20), gloss=True)
+
+    def x(sx, v):
+        return 64 + sx * v
+
+    def body(sx):
+        return (strk(f"M {x(sx, -17)} 50 C {x(sx, -36)} 50 {x(sx, -34)} 67 {x(sx, 0)} 76 C {x(sx, 31)} 84 {x(sx, 29)} 96 {x(sx, 0)} 101", 9)
+                + strk(f"M {x(sx, 0)} 101 C {x(sx, -10)} 103.5 {x(sx, -13)} 108 {x(sx, -9)} 113", 6))
     for sx in (-1, 1):
-        Z(g, strk(f"M 64 110 C {64 - sx * 38} 100 {64 - sx * 36} 76 64 70 C {64 + sx * 36} 64 {64 + sx * 34} 48 {64 + sx * 8} 40", 8), "green", bbox=(22, 30, 106, 114))
-    P(g, circ(64, 14, 7), "gold", sh=False, bbox=(57, 7, 71, 21), gloss=True)
+        P(g, body(sx), "green", sh=True, bbox=(36, 45, 92, 116), gloss=False)
+    # the left snake passes in front at the upper crossing, the right one at the lower
+    P(g, strk("M 55 73 Q 64 76 73 79", 9), "green", sh=True, bbox=(36, 45, 92, 116), gloss=False)
+    P(g, strk("M 73 97.5 Q 67 100 56 102", 9), "green", sh=True, bbox=(36, 45, 92, 116), gloss=False)
+    for sx in (-1, 1):
+        head = (f"M {x(sx, -26)} 50 C {x(sx, -26)} 42 {x(sx, -17)} 41 {x(sx, -12)} 44 L {x(sx, -4)} 49 C {x(sx, -2)} 51 {x(sx, -3)} 53 {x(sx, -6)} 53.5 "
+                f"L {x(sx, -15)} 56 C {x(sx, -21)} 58 {x(sx, -26)} 55 {x(sx, -26)} 50 Z")
+        P(g, head, "green", sh=True, bbox=(38, 42, 90, 58), gloss=False)
+        I(g, Shape().disc(x(sx, -15), 48, 2.2), "#3B1A2E")
 
 
 # ------------------------------------------------------------------------------ gender / pairing  U+26A2-26A5
-def venus(cx, cy, r, stem, w=9):
-    return Shape().ring(cx, cy, r, w) + ln(cx, cy + r, cx, cy + r + stem, w) + ln(cx - 14, cy + r + stem * 0.55, cx + 14, cy + r + stem * 0.55, w)
+def venus(cx, cy, r, stem, w=9, bar=14):
+    return Shape().ring(cx, cy, r, w) + ln(cx, cy + r, cx, cy + r + stem, w) + ln(cx - bar, cy + r + stem * 0.55, cx + bar, cy + r + stem * 0.55, w)
 
 
 def mars(cx, cy, r, ln_, w=9, head=17):
@@ -203,7 +234,7 @@ def mars(cx, cy, r, ln_, w=9, head=17):
 
 @sym("26a2", "doubled female sign: two pink venus rings overlapping, each with its own stem and crossbar")
 def _(g):
-    Z(g, venus(46, 38, 20, 54) + venus(82, 38, 20, 54), "pink", bbox=(15, 15, 113, 117))
+    Z(g, venus(46, 38, 20, 54, bar=10) + venus(82, 38, 20, 54, bar=10), "pink", bbox=(15, 15, 113, 117))
 
 
 @sym("26a3", "doubled male sign: two blue mars rings side by side on a diagonal, each with a parallel arrow to the upper right")
@@ -275,9 +306,9 @@ def _(g):
     Z(g, s, "blue", bbox=(16, 8, 112, 120))
 
 
-@sym("2647", "pluto: a purple pluto sign with a ring held in an upturned bowl above a stem and a cross")
+@sym("2647", "pluto: the purple PL monogram, a P standing on the baseline bar of an L")
 def _(g):
-    Z(g, Shape().ring(64, 38, 13, 9) + strk("M 34 26 C 34 74 94 74 94 26", 9) + ln(64, 74, 64, 116, 9) + cross(64, 98, 16), "purple", bbox=(26, 14, 102, 122))
+    Z(g, ln(38, 17, 38, 110, 13) + strk("M 38 17 H 66 C 100 17 100 68 66 68 H 38", 13) + ln(38, 110, 94, 110, 13), "purple", bbox=(31, 10, 101, 117))
 
 
 @sym("263c", "white sun with rays: a gold sun drawn as a thick ring around a pale centre with twelve rounded rays")

@@ -9,7 +9,9 @@ from waves.wave4_tarot_arcade import sprite  # noqa: F401
 from waves.wave5_pictographs import tablet
 from waves.wave2_board_astro import badge_line
 from objlib import *  # noqa: F401,F403
-from reg import sym
+import animals.bird  # noqa: F401
+import animals.sea  # noqa: F401
+from reg import REG, sym
 import symlib
 from data import font_data3
 from data import wave7_table as T
@@ -29,7 +31,7 @@ for _cp, _r, _k in T.CJK:
     def _cj(g, cp=_cp, r=_r, k=_k):
         ch = T.cjk_char(cp)
         if k == "circle":
-            ball(g, 64, 64, 56, r, sh=False, crown=0.6)
+            ball(g, 64, 64, 56, r, sh=False, crown=0.6, **({"shine": False} if r == "gold" else {}))
             Z(g, Shape().ring(64, 64, 47, 3.4), "pearl", bbox=(14, 14, 114, 114), op=0.55)
             kanji(g, ch, 64, 64, 58, "pearl", 1.8)
         elif k == "square":
@@ -37,16 +39,19 @@ for _cp, _r, _k in T.CJK:
             kanji(g, ch, 64, 64, 70, "pearl", 1.8)
         else:
             P(g, rr(8, 8, 112, 112, 30), "honey", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-            I(g, Shape().stroke("M 22 38 Q 16 38 16 44 V 84 Q 16 90 22 90", 4) + Shape().stroke("M 106 38 Q 112 38 112 44 V 84 Q 112 90 106 90", 4), "#6E3A26", op=0.75)
+            I(g, Shape().stroke("M 29 28 L 18 39 V 89 L 29 100", 7.5) + Shape().stroke("M 99 28 L 110 39 V 89 L 99 100", 7.5), "#6E3A26")
             kanji(g, ch, 64, 64, 58, "chessb", 1.6)
     sym(f"{_cp:x}", f"{N(_cp)}: a {'' + _r + ' ball' if _k == 'circle' else '' + _r + ' rounded square' if _k == 'square' else 'honey tortoise-shell tile with brackets'} carrying the character {T.cjk_char(_cp)}")(_cj)
 
 # ------------------------------------------------------------------------------ 3. more arcade sprites
 # Side profile pointing right, as in the code chart: front sight, barrel, trigger, stock dropping at the butt.
 RIFLE = ["..........#.", "...#########", "ooo####oooo.", "oooo.##.....", "oooo..#.....", "oo.........."]
+# Matte mid values: the steel ramp's white hotspot erased the barrel on white.
+RIFLE_METAL = dict(highlight="#8E9AD0", core="#7480BC", falloff="#5A649E", deep="#3C447A", bounce="#9CA8FF")
+RIFLE_WOOD = dict(highlight="#C98A50", core="#B97640", falloff="#98592E", deep="#6E3A26", bounce="#C9704E")
 for _k, (_n, _r, _f) in enumerate((("left", 0, True), ("up", 3, False), ("right", 0, False), ("down", 1, False))):
-    sym(f"{0x1CC65 + _k:x}", f"{_n}-pointing rifle: a chunky pixel-art rifle in side profile, in satin steel and wood blocks")(
-        lambda g, r=_r, fl=_f: sprite(g, RIFLE, {"#": "steel", "o": "wood"}, r, fl))
+    sym(f"{0x1CC65 + _k:x}", f"{_n}-pointing rifle: a chunky pixel-art rifle in side profile, in periwinkle steel and wood blocks")(
+        lambda g, r=_r, fl=_f: sprite(g, RIFLE, {"#": RIFLE_METAL, "o": RIFLE_WOOD}, r, fl, cell=10))
 
 
 def rays(g, inward):
@@ -68,8 +73,12 @@ for _i, (_nm, _pat) in enumerate(T.GEO.items()):
         for row, c in enumerate(pat):
             y = 30 + row * 23
             for x in ((64,) if c == "1" else (44, 84)):
-                P(g, circ(x, y, 8), "gold", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), gloss=True)
+                P(g, circ(x, y, 8), "gold", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), shine=False)
     sym(f"{0x1CEE0 + _i:x}", f"geomantic figure {_nm}: four rows of gold dots, one or two per row, on a plum rounded tablet")(_geo)
+
+
+DOVE, DOLPHIN = REG["1f54a"][1], REG["1f42c"][1]
+RAMPS["tan"] = dict(highlight="#FFD9A8", core="#F2BE8A", falloff="#D9955E", deep="#BA7342", bounce="#FF8C6B")
 
 
 def star_(g, x, y, r=8):
@@ -82,8 +91,10 @@ def A_hebe(g):
 
 
 def A_iris(g):
-    for r_, c in ((38, "red"), (28, "yellow"), (18, "teal")):
-        Z(g, strk(arc(64, 90, r_, 180, 360), 8), c, bbox=(20, 40, 108, 96))
+    Z(g, ln(16, 95, 112, 95, 7), "pearl", bbox=(12, 91, 116, 99), gloss=False)
+    for r_, c in ((45, "red"), (35, "yellow"), (25, "teal")):
+        Z(g, strk(arc(64, 89, r_, 180, 360), 8), c, bbox=(14, 40, 114, 96))
+    star_(g, 64, 81, 13)
 
 
 def A_flora(g):
@@ -97,18 +108,23 @@ def A_flora(g):
 
 
 def A_metis(g):
-    P(g, "M 22 64 Q 64 28 106 64 Q 64 100 22 64 Z", "pearl", sh=False, bbox=(22, 36, 106, 92), gloss=False)
-    ball(g, 64, 64, 14, "teal", sh=False, crown=0.5)
-    P(g, circ(64, 64, 6), "plum", sh=False, bbox=(58, 58, 70, 70), flat=True)
+    star_(g, 64, 36, 15)
+    P(g, "M 20 82 Q 64 44 108 82 Q 64 120 20 82 Z", "pearl", sh=False, bbox=(20, 62, 108, 102), gloss=False)
+    ball(g, 64, 82, 14, "teal", sh=False, crown=0.5)
+    P(g, circ(64, 82, 6), "plum", sh=False, bbox=(58, 76, 70, 88), flat=True)
 
 
 def A_parthenope(g):
-    Z(g, strk("M 40 28 C 36 70 48 96 64 96 C 80 96 92 70 88 28", 8) + ln(64, 36, 64, 96, 5) + ln(52, 36, 52, 90, 3.5) + ln(76, 36, 76, 90, 3.5) + ln(40, 28, 88, 28, 7), "gold", bbox=(30, 20, 98, 104))
+    star_(g, 64, 29, 14)
+    Z(g, strk("M 46 111 C 70 96 86 84 86 70 C 86 58 74 50 64 46 C 54 50 42 58 42 70 C 42 84 58 96 82 111", 9), "teal", bbox=(36, 40, 92, 116), gloss=False)
 
 
 def A_victoria(g):
-    Z(g, strk(arc(64, 66, 32, 100, 440), 9), "green", bbox=(26, 28, 102, 104))
-    star_(g, 64, 66, 16)
+    for a, h in ((-64, 40), (64, 40), (0, 42)):
+        leaf = f"M 64 66 C {64 - 15} {66 - h * 0.3} {64 - 9} {66 - h * 0.75} 64 {66 - h} C {64 + 9} {66 - h * 0.75} {64 + 15} {66 - h * 0.3} 64 66 Z"
+        P(g, Shape().fill(leaf, 1.5).tf(R(a, 64, 66)), "green", sh=False, bbox=(22, 22, 106, 66), gloss=False)
+    Z(g, ln(64, 56, 64, 78, 7), "green", bbox=(58, 52, 70, 82))
+    star_(g, 64, 89, 29)
 
 
 def A_egeria(g):
@@ -117,10 +133,10 @@ def A_egeria(g):
 
 
 def A_irene(g):
-    Z(g, strk("M 28 92 C 50 84 76 70 98 40", 6), "green", bbox=(24, 36, 102, 96))
-    for x, y, a in ((50, 82, -40), (66, 72, 40), (80, 58, -40), (88, 48, 40)):
-        P(g, Shape().fill(ell(x, y, 10, 4.5)).tf(R(a, x, y)), "green", sh=False, bbox=(x - 12, y - 12, x + 12, y + 12), gloss=True)
-    star_(g, 38, 40, 10)
+    g.xf = (0.72, 0, 0, 0.72, 21.5, 35)
+    DOVE(g)
+    g.xf = None
+    star_(g, 30, 35, 15)
 
 
 def A_eunomia(g):
@@ -129,44 +145,53 @@ def A_eunomia(g):
 
 
 def A_psyche(g):
-    for sx in (-1, 1):
-        P(g, circ(64 + sx * 18, 48, 17), "purple", sh=False, bbox=(0, 0, 128, 128), gloss=True)
-        P(g, circ(64 + sx * 14, 80, 13), "pink", sh=False, bbox=(0, 0, 128, 128), gloss=True)
-    P(g, rr(60, 36, 8, 56, 4), "plum", sh=False, bbox=(60, 36, 68, 92), flat=True)
+    star_(g, 58, 31, 14)
+    wing = "M 25 104 C 18 76 30 57 55 62 C 68 50 82 43 94 49 C 112 58 110 82 103 104 Z"
+    P(g, wing, "purple", sh=True, bbox=(20, 46, 110, 104), gloss=False)
+    I(g, "M 30 101 Q 34 80 48 70 M 30 101 Q 58 68 90 58 M 30 101 Q 66 88 98 84", "#3D1C86", w=4, op=0.6, clip=wing)
+    for x, y, r, c in ((95, 60, 6.5, "yellow"), (101, 77, 5.5, "yellow"), (97, 93, 4.5, "yellow"), (68, 73, 8, "pink"), (50, 89, 6, "pink")):
+        P(g, circ(x, y, r), c, sh=False, bbox=(x - r, y - r, x + r, y + r), gloss=False)
 
 
 def A_thetis(g):
-    P(g, "M 24 82 C 30 40 70 24 100 40 C 84 40 72 50 70 62 C 66 82 46 94 24 82 Z", "teal", sh=True, bbox=(24, 24, 100, 94), gloss=True)
-    P(g, "M 62 36 L 72 16 L 80 40 Z", "teal", sh=False, bbox=(62, 16, 80, 40), gloss=True)
-    P(g, circ(46, 54, 3.4), "plum", sh=False, bbox=(42, 50, 50, 58), flat=True)
+    g.xf = (0.78, 0, 0, 0.78, 16, 7)
+    DOLPHIN(g)
+    g.xf = None
+    star_(g, 36, 92, 15)
 
 
 def A_melpomene(g):
-    P(g, "M 64 14 L 72 78 H 56 Z", "silver", sh=True, bbox=(56, 14, 72, 78), gloss=True)
-    Z(g, ln(44, 80, 84, 80, 9) + ln(64, 84, 64, 108, 8), "gold", bbox=(40, 74, 88, 112))
+    P(g, "M 64 14 L 72 62 H 56 Z", "silver", sh=True, bbox=(56, 14, 72, 62), gloss=True)
+    Z(g, ln(44, 65, 84, 65, 9) + ln(64, 68, 64, 81, 8), "gold", bbox=(40, 60, 88, 86))
+    star_(g, 64, 101, 15)
 
 
 def A_fortuna(g):
-    Z(g, Shape().ring(64, 64, 34, 8) + Shape().ring(64, 64, 8, 6) + ln(64, 30, 64, 98, 5) + ln(30, 64, 98, 64, 5) + ln(40, 40, 88, 88, 5) + ln(88, 40, 40, 88, 5), "gold", bbox=(22, 22, 106, 106))
+    star_(g, 64, 29, 14)
+    Z(g, Shape().ring(64, 77, 28, 8) + Shape().ring(64, 77, 7, 6) + ln(64, 49, 64, 105, 5) + ln(36, 77, 92, 77, 5) + ln(44, 57, 84, 97, 5) + ln(84, 57, 44, 97, 5),
+      "gold", bbox=(32, 45, 96, 109))
 
 
 def A_proserpina(g):
     ball(g, 64, 70, 30, "red", sh=True, crown=0.5)
     P(g, "M 50 42 L 54 30 L 60 38 L 64 28 L 68 38 L 74 30 L 78 42 Z", "red", sh=False, bbox=(50, 28, 78, 42), gloss=True, r=1)
-    P(g, circ(64, 70, 8), "yellow", sh=False, bbox=(56, 62, 72, 78), gloss=True)
+    star_(g, 64, 72, 16)
 
 
 def A_bellona(g):
-    Z(g, ln(44, 104, 44, 30, 6), "gold", bbox=(40, 26, 48, 108))
-    P(g, "M 44 14 L 54 36 H 34 Z", "silver", sh=True, bbox=(34, 14, 54, 36), gloss=True)
-    Z(g, strk("M 86 100 C 70 80 100 70 84 50 C 76 38 90 32 92 24", 6), "brown", bbox=(66, 20, 100, 104))
+    Z(g, ln(40, 104, 40, 30, 6), "gold", bbox=(36, 26, 44, 108))
+    P(g, "M 40 14 L 50 36 H 30 Z", "silver", sh=True, bbox=(30, 14, 50, 36), gloss=True)
+    Z(g, strk("M 80 78 C 66 62 98 54 80 40 C 70 30 90 26 90 18", 7), "tan", bbox=(66, 14, 100, 82))
+    star_(g, 89, 97, 15)
 
 
 def A_amphitrite(g):
-    for i in range(-3, 4):
-        a = math.radians(-90 + i * 24)
-        Z(g, ln(64, 98, 64 + 52 * math.cos(a), 98 + 52 * math.sin(a), 8), "pink", bbox=(8, 36, 120, 104))
-    P(g, rr(48, 94, 32, 12, 5), "pink", sh=False, bbox=(48, 94, 80, 106), gloss=True)
+    shell = ("M 52 106 C 28 100 14 80 16 52 Q 22 66 34 64 Q 34 78 48 76 Q 50 88 64 86 Q 78 88 80 76 Q 94 78 94 64 Q 106 66 112 52 "
+             "C 114 80 100 100 76 106 Z")
+    P(g, shell, "pink", sh=True, bbox=(14, 52, 114, 106), gloss=False)
+    I(g, "M 58 108 L 26 72 M 61 108 L 45 82 M 64 108 L 64 91 M 67 108 L 83 82 M 70 108 L 102 72", "#9C1E63", w=4, op=0.6, clip=shell)
+    P(g, rr(46, 102, 36, 11, 5), "pink", sh=True, bbox=(46, 102, 82, 113), gloss=False)
+    star_(g, 64, 56, 25)
 
 
 def A_leukothea(g):
@@ -185,6 +210,7 @@ for _i, _fn in enumerate(ASTER_FN):
     sym(f"{0x1CEC0 + _i:x}", f"historical asteroid symbol {T.ASTER[_i]}: a small emblem in satin colour on a night-blue rounded tablet")(_as)
 
 # ------------------------------------------------------------------------------ 5-8 + Linear B: font-based glyphs
+FLAT = (0x1F76C, 0x1F76E, 0x1F771, 0x237E, 0x2607, 0x2042)  # flat signs: no metal or glass hotspot
 for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
     def _fg(g, cp=_cp, r=_r, st=_st, sz=_sz, gr=_gr):
         if st == "term":
@@ -194,17 +220,20 @@ for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
             Z(g, Shape().ring(64, 64, 48, 2.6), "plum", bbox=(14, 14, 114, 114), op=0.35)
             P(g, text_shape(chr(cp), 64, 64, sz, "box", gr), "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
             return
-        Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare")
+        kw = {"shine": False} if cp in FLAT else {}
+        Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare", **kw)
     sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st == "term" else ""))(_fg)
 
 # ------------------------------------------------------------------------------ Mayan numerals U+1D2E0-1D2F3
 for _n in range(20):
     def _my(g, n=_n):
         P(g, rr(8, 8, 112, 112, 26), "sand", hem=False, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
-        if n == 0:
-            P(g, ell(64, 64, 38, 24), "brick", sh=False, bbox=(26, 40, 102, 88), gloss=True)
-            for dx in (-18, 0, 18):
-                I(g, Shape().stroke(f"M {64 + dx} 48 Q {64 + dx + 4} 64 {64 + dx} 80", 4), "#F7DC96", op=0.8)
+        if n == 0:  # chart form: a shell with a sagging lip and three ribs above it
+            P(g, ell(64, 64, 46, 32), "brick", sh=False, bbox=(18, 32, 110, 96), gloss=True)
+            lip = Shape().stroke("M 20 58 Q 64 94 108 58", 6)
+            for x, y in ((43, 70), (64, 75), (85, 70)):
+                lip.stroke(f"M {x} 37 L {x} {y}", 6)
+            I(g, lip, "#FFF3C9")
             return
         bars, dots = divmod(n, 5)
         rows = (1 if dots else 0) + bars

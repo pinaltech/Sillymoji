@@ -10,6 +10,10 @@ MUSIC_FONT = "/usr/share/fonts/noto/NotoMusic-Regular.ttf"
 MATH_FONT = "/usr/share/fonts/noto/NotoSansMath-Regular.ttf"
 CJK_FONT = "/usr/share/fonts/noto-cjk/NotoSansCJK-Black.ttc"
 ADW_CELL = (0, -965, 600, 285)  # Adwaita Mono full-block cell, y-down font units
+# Pieces of a larger picture whose ink stops short of the cell edge
+ADW_KEEP = (0x1CE03, 0x1CE04, 0x1CE0E, 0x1CE49, 0x1CE4A, 0x1CE4B, 0x1CE4D, 0x1CE4E, 0x1CE4F, 0x1FBCC)
+# Whole pictographs that touch the cell edge (the cell would double their width); value = drawn (w, h) per the chart, None = as in the font
+ADW_WHOLE = {0x1CC81: None, 0x1CC83: None, 0x1CDFB: (80, 61), 0x1CDFC: (80, 61)}
 
 _ADW = """
     1fbcc 1fbd0 1fbd1 1fbd2 1fbd3 1fbd4 1fbd5 1fbd6 1fbd7 1fbd8 1fbd9 1fbda

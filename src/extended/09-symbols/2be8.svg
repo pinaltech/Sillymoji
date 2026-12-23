@@ -4,13 +4,11 @@
 
   <defs>
     <mask id="s2be8-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M202 17 309 -301 51 -474H367L479 -813V-186Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16.6" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 32.07 111.95)" /></mask>
-    <radialGradient id="s2be8-p0-base" gradientUnits="userSpaceOnUse" cx="61.32" cy="47.68" r="75.48" fx="53.29" fy="25.24"><stop offset="0%" stop-color="#FFFAD1" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
+    <radialGradient id="s2be8-p0-base" gradientUnits="userSpaceOnUse" cx="61.32" cy="47.68" r="75.48" fx="53.29" fy="25.24"><stop offset="0%" stop-color="#FFCF38" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
     <radialGradient id="s2be8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="118.06" r="46.92"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s2be8-p0-crown" gradientUnits="userSpaceOnUse" cx="55.43" cy="30.34" r="32.64"><stop offset="0%" stop-color="#FFFDEA" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFAD1" stop-opacity="0" /></radialGradient>
-    <filter id="s2be8-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s2be8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2be8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2be8-p0-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2be8-p0-crown)" /><ellipse cx="53.29" cy="33.4" rx="9.11" ry="6.81" transform="rotate(-24 53.29 33.4)" fill="#FFFFFF" fill-opacity="0.26" filter="url(#s2be8-blur-11)" /></g>
+    <g mask="url(#s2be8-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2be8-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2be8-p0-bounce)" /></g>
   </g>
 </svg>

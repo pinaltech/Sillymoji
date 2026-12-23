@@ -31,9 +31,6 @@ HIEROGLYPHS = {
     0x131FA: "crescent moon", 0x13209: "hills", 0x13216: "water", 0x13250: "house", 0x1329B: "boat", 0x133E2: "harp",
 }
 
-# signs of a few long lines carry a heavier outline, so they survive at 16px; it would close the detail of the animals
-SPARSE = (0x13079, 0x1308B, 0x130A7, 0x130BB, 0x130C0, 0x13191, 0x13193, 0x131AD, 0x131CB, 0x131F6, 0x131FA, 0x13209, 0x13216, 0x13250)
-
 
 def name(cp):
     if cp in COINS_DRAWN:

@@ -3,9 +3,9 @@
   <desc id="desc-1cce1">Sillymoji outlined latin capital letter l: outlined latin capital letter l: a thick satin teal outline of the character</desc>
 
   <defs>
-    <mask id="s1cce1-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M133 0Q110 0 93 -17Q76 -34 76 -57V-673Q76 -696 93 -713Q110 -730 133 -730H195Q218 -730 234.5 -713Q251 -696 251 -673V-149Q251 -141 260 -141H503Q526 -141 543 -124Q560 -107 560 -84V-57Q560 -34 543 -17Q526 0 503 0Z" fill="none" stroke="#FFFFFF" stroke-width="63.88" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.11 0 0 0.11 29.15 104)" /></mask>
-    <radialGradient id="s1cce1-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
-    <radialGradient id="s1cce1-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <mask id="s1cce1-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 41 110 Q 38.14 110 36.03 107.89 Q 33.91 105.77 33.91 102.91 V 26.33 Q 33.91 23.47 36.03 21.36 Q 38.14 19.24 41 19.24 H 48.71 Q 51.57 19.24 53.62 21.36 Q 55.67 23.47 55.67 26.33 V 91.48 Q 55.67 92.47 56.79 92.47 H 87 Q 89.86 92.47 91.97 94.58 Q 94.09 96.7 94.09 99.56 V 102.91 Q 94.09 105.77 91.97 107.89 Q 89.86 110 87 110 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1cce1-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1cce1-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">

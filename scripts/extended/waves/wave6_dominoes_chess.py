@@ -2,7 +2,7 @@
 (U+1FA00-1FA53) and the I Ching 64 Hexagrams (U+4DC0-4DFF).  Everything is generated parametrically."""
 import math, unicodedata
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, chess_kit, chess_piece, plinth, rr_d
+from waves.wave1_games import INK, chess_paint, chess_shape, chess_union, knight_head, knight_marks, rr_d, CHESS_FOOT
 from waves.wave2_board_astro import Z, ln, strk, pol, crown_d  # noqa: F401
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -16,7 +16,10 @@ PIPXY = {0: [], 1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)
 
 def domino(g, a, b, vertical, back=False):
     g.xf = R(90, 64, 64) if vertical else None
-    P(g, rr(6, 26, 116, 76, 16), "cardback" if back else "pearl", hem=not back, sh=True, bbox=(6, 26, 122, 102), gloss=back, crown=0.5)
+    P(g, rr(6, 26, 116, 76, 16), "cardback" if back else "pearl", hem=False if back else "#7E8BC4", sh=True, bbox=(6, 26, 122, 102), gloss=back, crown=0.5)
+    if not back:
+        dark_rim(g, rr(6, 26, 116, 76, 16), op=0.7, color="#7E8BC4")
+        I(g, Shape().stroke(rr_d(6, 26, 116, 76, 16), 7), "#7E8BC4", op=0.6, clip=rr_d(6, 26, 116, 76, 16))
     if back:
         P(g, rr(14, 34, 100, 60, 10), "cardback", sh=False, bbox=(14, 34, 114, 94), gloss=True)
         I(g, Shape().stroke(rr_d(18, 38, 92, 52, 8), 2.4), "#DDE3F3", op=0.7)
@@ -66,39 +69,77 @@ def parse(cp):
     return col, piece.lower(), ang, n.lower()
 
 
+def equihopper_shape():
+    """Chart geometry: a bow tie with end plates, on plates as thick as the chess foot."""
+    s = Shape()
+    for m in (IDENT, S(-1, 1, 64, 64)):
+        s = s + Shape().fill(rpoly([(20, 27), (64, 57), (64, 71), (20, 101)], 4)).fill(rr(8, 20, 18, 88, 8)).tf(m)
+    return s.fill(rr(54, 46, 20, 36, 8))
+
+
+def upper_hem(g, s, col):
+    """lit() skips the hem on many-part and tight-cornered shapes, which sinks black pieces into #1E1F22."""
+    if col is False:
+        dark_rim(g, s, op=0.85, k=(-2.2, -2.2), color="#9C8CC4")
+
+
+def queen_knight(g, col):
+    """Chart form: a whole knight in front of a queen's coronet fanned above its ears."""
+    def at(a, r):
+        return (60 + r * math.cos(math.radians(a)), 62 + r * math.sin(math.radians(a)))
+    tips = (-154, -122, -90, -58, -26)
+    pts = [(72, 76), at(-160, 20)]
+    for i, a in enumerate(tips):
+        pts += [at(a - 3.5, 48), at(a + 3.5, 48)]
+        if i < 4:
+            pts.append(at(a + 16, 32))
+    pts += [at(-6, 32), (76, 84)]
+    crown = Shape().fill(rpoly(pts, 1.5))
+    for a in tips:
+        crown.disc(*at(a, 50), 6.4)
+    place = S(0.84, 0.84, 56, 101)
+    jaw = "C 50 58 61 56 58 63 C 52 74 42 84 40 100"    # one tangent through the jaw, no kink
+    head = Shape().fill(CHESS_FOOT) + knight_head(Shape(), jaw=jaw).tf(place)
+    chess_paint(g, crown, col, name="crown")
+    upper_hem(g, crown, col)
+    mid, blur = g.i("behind"), g.blur(1.6)
+    g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{crown.render("#FFFFFF")}</mask>')
+    shade = head.render("#8F6C3E" if col else "#1E1129", grow=2.0)
+    g.layer("contact", f'<g mask="url(#{mid})"><g transform="translate(1 1)" filter="url(#{blur})" opacity="{0.45 if col else 0.8}">{shade}</g></g>')
+    ink = chess_paint(g, head, col)
+    upper_hem(g, head, col)
+    g.xf = place
+    knight_marks(g, ink)
+
+
+def compound_knight(g, col, extra):
+    """Chart forms: the knight with a queen's coronet behind the head, or on a rook's or bishop's foot."""
+    if extra == "queen":
+        return queen_knight(g, col)
+    place = mm((1, 0, 0, 1, 0, -8), S(0.9, 0.9, 64, 100))
+    s = knight_head(Shape(), flare=extra == "rook").tf(place)
+    if extra == "rook":
+        s.fill(rr(32, 89, 64, 13, 5)).fill("M 27 99 H 101 V 119 H 85 V 111 H 72 V 119 H 56 V 111 H 43 V 119 H 27 Z", 3)
+    else:
+        s.fill(rr(36, 89, 56, 12, 5)).fill("M 16 107 C 31 96 52 107 64 99 C 76 107 97 96 112 107 Q 117 110 114 113 L 110 117 Q 108 119 105 117 "
+                                           "C 95 110 81 120 71 114 L 64 107 L 57 114 C 47 120 33 110 23 117 Q 20 119 18 117 L 14 113 Q 11 110 16 107 Z", 2)
+    ink = chess_paint(g, s, col)
+    if extra == "bishop":
+        upper_hem(g, s, col)
+    g.xf = place
+    knight_marks(g, ink)
+
+
 def fairy(g, col, piece, ang):
-    turn = R(ang, 64, 64) if ang else (1, 0, 0, 1, 0, 0)
-    if piece == "equihopper":       # chart geometry: a bow tie with end plates, an hourglass once rotated
+    turn = R(ang, 64, 64) if ang else None
+    if piece == "equihopper":
         g.xf = turn
-        part, rim, ink = chess_kit(g, col)
-        for m in (IDENT, S(-1, 1, 64, 64)):
-            part(Shape().fill(rpoly([(20, 28), (64, 58), (64, 70), (20, 100)], 4)).tf(m), (20, 28, 64, 100) if m is IDENT else (64, 28, 108, 100))
-            part(Shape().fill(rr(10, 20, 13, 88, 6)).tf(m), (10, 20, 23, 108) if m is IDENT else (105, 20, 118, 108))
-        part(rr(55, 46, 18, 36, 7), (55, 46, 73, 82))
-        rim()
-    elif "-" in piece:              # compound knights as in the chart: a queen's coronet behind the head, or a rook or bishop foot
-        extra = piece.split("-")[1]
-        part, rim, ink = chess_kit(g, col)
-        if extra == "queen":
-            s = Shape()
-            for a in (-160, -125, -90, -55, -20):
-                s = s + Shape().fill(rpoly([(74, 53), (106, 58.5), (106, 61.5), (74, 67)], 1.2)).tf(R(a, 60, 60))
-            part(s, (10, 10, 110, 60), gloss=False)
-            for a in (-160, -125, -90, -55, -20):
-                x, y = 60 + 48 * math.cos(math.radians(a)), 60 + 48 * math.sin(math.radians(a))
-                part(circ(x, y, 6), (x - 6, y - 6, x + 6, y + 6), sh=False)
-        elif extra == "rook":
-            part("M 26 100 H 102 V 118 H 86 V 110 H 74 V 118 H 54 V 110 H 42 V 118 H 26 Z", (26, 100, 102, 118), r=2)
-            part(rr(32, 92, 64, 10, 4), (32, 92, 96, 102))
-        else:
-            part(Shape().stroke("M 20 112 C 40 116 58 112 64 98 C 70 112 88 116 108 112", 10), (14, 98, 114, 118))
-            part(rr(36, 92, 56, 10, 5), (36, 92, 92, 102))
-        rim()
-        g.xf = S(0.86, 0.86, 64, 116) if extra == "queen" else mm((1, 0, 0, 1, 0, -7), S(0.88, 0.88, 64, 100))
-        chess_piece(g, "knight", col, base=extra == "queen")
+        chess_paint(g, equihopper_shape(), col)
+    elif "-" in piece:
+        compound_knight(g, col, piece.split("-")[1])
     else:
         g.xf = mm(turn, S(0.88, 0.88, 64, 64)) if ang % 90 else turn
-        chess_piece(g, piece, col)
+        chess_union(g, piece, col)
     g.xf = None
 
 
@@ -115,12 +156,12 @@ for _i, _p in enumerate(KW):
     bits = TRI[_p[1]] + TRI[_p[0]]          # lower trigram first (bottom -> top), then upper
 
     def _hx(g, bits=bits):
-        P(g, rr(8, 8, 112, 112, 26), "plum", sh=True, bbox=(8, 8, 120, 120), crown=0.45)
+        tile = rr(8, 4, 112, 112, 26)
+        P(g, tile, "plum", sh=True, bbox=(8, 4, 120, 116), crown=0.45)
+        I(g, Shape().stroke(tile, 5.0), "#9C8CC4", op=0.6, clip=tile)
+        dark_rim(g, tile)
         for i, yang in enumerate(bits):
-            y = 96 - i * 15.5
-            if yang:
-                P(g, rr(26, y - 5, 76, 10, 3.5), "gold", sh=False, bbox=(26, y - 5, 102, y + 5), gloss=True)
-            else:
-                for x in (26, 70):
-                    P(g, rr(x, y - 5, 32, 10, 3.5), "gold", sh=False, bbox=(x, y - 5, x + 32, y + 5), gloss=True)
+            y = 96 - i * 16          # top edges and height on the 8-unit grid: whole pixels at 16px
+            for x, w in ((24, 80),) if yang else ((24, 32), (72, 32)):
+                P(g, rr(x, y, w, 8, 2), "gold", sh=False, bbox=(x, y, x + w, y + 8), shine=False)
     sym(f"{0x4DC0 + _i:x}", f"{unicodedata.name(chr(0x4DC0 + _i)).lower()}: six gold bars, solid or broken, stacked on a plum rounded tablet")(_hx)

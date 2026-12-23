@@ -3,6 +3,7 @@ drawings that share proportions and materials with their RGI relatives (1f4fb, 1
 import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave2_board_astro import Z, ln, strk  # noqa: F401
+from waves.wave3_retro_xiangqi import CURVED_HANDSET
 from objlib import *  # noqa: F401,F403
 import objects.desk  # noqa: F401
 import objects.media  # noqa: F401
@@ -97,11 +98,10 @@ sym("1f56a", "right speaker with three sound waves: a steel speaker facing left 
 
 # ------------------------------------------------------------------------------ telephones
 def handset_shape():
-    """Upright receiver: the grip on the left, both cups facing right."""
-    s = Shape().stroke("M 50 26 C 32 44 32 84 50 102", 21)
-    for y, a in ((26, 18), (102, -18)):
-        s = s + Shape().fill(rr(40, y - 16, 42, 32, 11)).tf(R(a, 50, y))
-    return s
+    """Upright receiver: the grip on the left, both cups facing right. One outline, so the arc flows into the cups."""
+    return Shape().fill("M 26 64 C 26 43 31 25 40 13 C 45 7.5 51 7 58 9.5 L 79 16.5 C 86 19 88.5 23.5 86.5 30 L 82 44 C 80 50 74.5 52.5 68 50.5 "
+                        "L 57 46 C 50 45 46 51 46 64 C 46 77 50 83 57 82 L 68 77.5 C 74.5 75.5 80 78 82 84 L 86.5 98 C 88.5 104.5 86 109 79 111.5 "
+                        "L 58 118.5 C 51 121 45 120.5 40 115 C 31 103 26 85 26 64 Z")
 
 
 def handset(g, ramp="red", m=IDENT):
@@ -129,7 +129,7 @@ def _(g):
 def desk_phone(g, ramp, keys, hem=None):
     dark = ramp == "black"
     body = rpoly([(34, 50), (94, 50), (118, 100), (112, 116), (16, 116), (10, 100)], 9)
-    P(g, Shape().fill(rr(38, 36, 11, 22, 3)).fill(rr(79, 36, 11, 22, 3)), ramp, sh=False, hem=hem, gloss=False)
+    P(g, Shape().fill(rr(40, 32, 9, 24, 3)).fill(rr(79, 32, 9, 24, 3)), ramp, sh=False, hem=hem, gloss=False)
     P(g, body, ramp, sh=True, hem=hem, bbox=(10, 50, 118, 116), gloss=False)
     if dark:
         dark_rim(g, body, op=0.75)
@@ -139,8 +139,8 @@ def desk_phone(g, ramp, keys, hem=None):
             w = 11 + j * 1.6
             pad.fill(rr(64 + (i - 1.5) * (14 + j * 2) - w / 2, 63 + j * 15, w, 10.5, 3))
     P(g, pad, keys, sh=False, gloss=False)
-    hs = "M 8 38 C 8 16 28 18 38 22 H 90 C 100 18 120 16 120 38 V 47 C 120 53 108 53 108 46 V 42 H 90 V 52 H 38 V 42 H 20 V 46 C 20 53 8 53 8 47 Z"
-    P(g, hs, ramp, sh=True, hem=hem, bbox=(8, 17, 120, 52), gloss=False)
+    hs = sh_of(CURVED_HANDSET, 0).tf(T(0, -8))
+    P(g, hs, ramp, sh=True, hem=hem, bbox=(8, 15, 120, 52), gloss=False)
     if dark:
         dark_rim(g, hs, op=0.75)
 

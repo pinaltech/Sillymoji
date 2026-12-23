@@ -5,11 +5,13 @@ Arrows, Miscellaneous Symbols and Arrows, Geometric Shapes (+ Extended), Alchemi
 Outlines are SIL OFL Noto glyphs (extract.py --target fonts6 -> font_data6.py); the style of each glyph comes from its Unicode name
 (data/wave10_table.py).  Legacy Computing Supplement has no Noto coverage, so its block mosaics and outlined characters are drawn from
 their names; its pictographs are not covered yet (T.SKIPPED)."""
+import math
 import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji
 from waves.wave2_board_astro import Z, badge_line
 from waves.wave5_pictographs import tablet
+from waves import wave10_enclosed
 from food.kit import ball
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -25,12 +27,26 @@ for _ch, _g in font_data6.GLYPHS.items():
 CELL = (22, 22, 106, 106)  # terminal-tablet character cell; Legacy Computing art is placed by font cell, not by ink box
 
 
+def bake(d, fx, fy):
+    # a matrix() is printed with two decimals, which turns a 0.084 scale into 0.08
+    out, cmd, i = [], "", 0
+    for t in re.findall(r"[MLHVQCZ]|-?\d*\.?\d+", d):
+        if t.isalpha():
+            cmd, i = t, 0
+            out.append(t)
+        else:
+            x_axis = cmd == "H" or cmd != "V" and i % 2 == 0
+            out.append(symlib.f((fx if x_axis else fy)(float(t))))
+            i += 1
+    return " ".join(out)
+
+
 def cell_shape(ch, grow):
     adv, d = symlib.GLYPHS[ch]
     fx0, fy0, fx1, fy1 = T.LEGACY_CELL
     sc = (CELL[2] - CELL[0]) / (fx1 - fx0)
-    tf = mm(TR(CELL[0], CELL[1]), mm(S(sc), TR(-fx0, -fy0)))
-    return Shape()._add("fill", f'd="{d}"', symlib.path_bbox(d), grow / sc, tf)
+    d = bake(d, lambda x: CELL[0] + (x - fx0) * sc, lambda y: CELL[1] + (y - fy0) * sc)
+    return Shape()._add("fill", f'd="{d}"', symlib.path_bbox(d), grow)
 
 
 def badge(g, cp, style, ramp):
@@ -96,12 +112,23 @@ def cells(g, cp):
     Z(g, s, "lime", bbox=CELL, gloss=False)
 
 
+# O's bowl with a diagonal tail 15u wide: the font's tail closes up under the 9u stroke at the shared cap height
+OUTLINED_Q = ("M 58.27 35.41 Q 37.51 35.41 37.51 64.62 Q 37.51 93.84 58.27 93.84 Q 79.16 93.84 79.16 64.62 Q 79.16 35.41 58.27 35.41 Z "
+              "M 58.27 111.24 Q 38.63 111.24 27.25 98.87 Q 15.88 86.5 15.88 64.62 Q 15.88 42.74 27.25 30.37 Q 38.63 18 58.27 18 "
+              "Q 77.91 18 89.35 30.37 Q 100.79 42.74 100.79 64.62 Q 100.79 81.03 94.36 92.09 L 112 107 L 102.5 119 L 84.19 103.52 "
+              "Q 73.79 111.24 58.27 111.24 Z")
+
+
 def outlined(g, ch):
-    adv, d = symlib.GLYPHS[ch]
-    bb = symlib.path_bbox(d)
-    sc = 80 / max(bb[2] - bb[0], bb[3] - bb[1])
-    tf = mm(TR(64, 64), mm(S(sc), TR(-(bb[0] + bb[2]) / 2, -(bb[1] + bb[3]) / 2)))
-    Z(g, Shape()._add("stroke", f'd="{d}"', bb, 7 / sc, tf), "teal", bbox=(14, 14, 114, 114))
+    if ch == "Q":
+        d = OUTLINED_Q
+    else:
+        adv, d = symlib.GLYPHS[ch]
+        bb = symlib.path_bbox(d)
+        sc = 92 / 740  # one cap height for the series, baseline at font y = 0
+        mid = (bb[0] + bb[2]) / 2
+        d = bake(d, lambda x: 64 + (x - mid) * sc, lambda y: 110 + y * sc)
+    Z(g, Shape()._add("stroke", f'd="{d}"', symlib.path_bbox(d), 9), "blue", bbox=(14, 14, 114, 114))
 
 
 # Compact music signs big enough for the gloss ellipse; on every other one it lands as a hard-edged patch.
@@ -132,7 +159,15 @@ RULED = {
     0x1D125: bars((40, 12, 16, 104), (72, 12, 16, 104)), 0x1D126: Shape().stroke(rrect_d(44, 16, 40, 96, 1), 8),
     0x1D192: Shape().stroke("M 116 34 L 14 64 L 116 94", 8), 0x1D193: Shape().stroke("M 12 34 L 114 64 L 12 94", 8),
     0x1D1A0: bars((56, 12, 12, 104)), 0x1D1C1: bars((56, 12, 10, 104)), 0x1D1C2: bars((56, 29, 10, 70)),
+    # box lines and horizontal scan lines differ only by their place in the character cell
+    0x23B8: bars((24, 12, 8, 104)), 0x23B9: bars((96, 12, 8, 104)),
+    0x23BA: bars((16, 16, 96, 8)), 0x23BB: bars((16, 40, 96, 8)), 0x23BC: bars((16, 80, 96, 8)), 0x23BD: bars((16, 104, 96, 8)),
+    # a semibrevis rest hangs from the staff line, a minima rest stands on it
+    0x1D1C4: bars((16, 56, 96, 8), (56, 60, 16, 36)), 0x1D1C5: bars((16, 56, 96, 8), (56, 24, 16, 36)),
 }
+# the chart form is a dashed box; an oval replaces the placeholder words, which were unreadable
+_NULL = bars(*((x, y, 24, 8) for y in (16, 104) for x in (16, 52, 88)), *((x, y, 8, 24) for x in (16, 104) for y in (16, 52, 88)))
+RULED[0x1D159] = _NULL + Shape().stroke(ell(64, 64, 27, 19), 10).tf(R(-20, 64, 64))
 # extra outline weight for traced signs whose thin strokes drop below a pixel at 16px, limited by the smallest counter
 HEAVIER = {0x1D1B0: 4.5, 0x1D1B6: 4.5, 0x1D1B7: 4.5, 0x1D1BB: 3.5, 0x1D1BD: 3, 0x1D1BF: 3}
 HEAVIER.update({c: 3 for c in (0x1D115, 0x1D12C, 0x1D12D, 0x1D1B8, 0x1D1D2, 0x1D1DF, 0x1D1E8, 0x1D114, 0x1D183, 0x1D184, 0x1D1A6, 0x1D1A7,
@@ -146,18 +181,143 @@ def eight(cy, cx):
     return text_shape("8", cx, cy, 21, "cap", 0.4)
 
 
-OTTAVA = {0x1D11F: (0x1D11E, 78, 80, 18, 64), 0x1D120: (0x1D11E, 51, 76, 110, 66),
+# extra weight that brings hollow and squiggle arrows to one stem of about 7px
+ARROW_WEIGHT = {0x2B33: 1.4}
+ARROW_WEIGHT.update({c: 2.8 for c in range(0x2BB0, 0x2BB8)})
+ARROW_WEIGHT.update({c: 2.7 for c in (0x2B04, 0x21EE, 0x21EF, 0x21F3)})
+ARROW_WEIGHT.update({c: 2.2 for c in (0x21EA, 0x21EB, 0x21EC, 0x21ED, 0x21F0)})
+ARROW_WEIGHT.update({c: 1.8 for c in (0x21E6, 0x21E7, 0x21E8, 0x21E9, 0x2BB8)})
+ARROW_WEIGHT.update({c: 1.7 for c in (0x2B00, 0x2B01, 0x2B02, 0x2B03)})
+# size words count (spec 19.1): box size of the very small and small shapes
+SMALL = {0x2B1D: 38, 0x2B1E: 38, 0x2B29: 60, 0x2B2A: 62, 0x2B2B: 62, 0x2B51: 68, 0x2B52: 68}
+
+# Noto's open heads have a counter of about 8px; these are redrawn in font units with a 20px one
+_HEAD_L = "M361 -39 L51 -279 L361 -519 V-315 H961 V-243 H361 Z M291 -182 V-376 L165 -279 Z"
+_HEAD_R = "M651 -39 L961 -279 L651 -519 V-315 H51 V-243 H651 Z M721 -182 V-376 L847 -279 Z"
+_HEAD_LR = ("M361 -39 L51 -279 L361 -519 V-315 H849 V-519 L1159 -279 L849 -39 V-243 H361 Z "
+            "M291 -182 V-376 L165 -279 Z M919 -182 L1045 -279 L919 -376 Z")
+OPEN_HEADS = {0x21FD: _HEAD_L, 0x21FE: _HEAD_R, 0x21FF: _HEAD_LR}
+
+
+def outline_shape(parts, size, grow):
+    """text_shape for hand-edited outlines: (path, mirrored) contours box-fitted together."""
+    boxes = [symlib.path_bbox(d) for d, _ in parts]
+    x0, y0 = (min(b[i] for b in boxes) for i in (0, 1))
+    x1, y1 = (max(b[i] for b in boxes) for i in (2, 3))
+    sc = size / max(x1 - x0, y1 - y0)
+    tf = mm(TR(64, 64), mm(S(sc), TR(-(x0 + x1) / 2, -(y0 + y1) / 2)))
+    sh = Shape()
+    for (d, mirrored), bb in zip(parts, boxes):
+        sh._add("fill", f'd="{d}"', bb, grow / sc, mm(tf, (-1, 0, 0, 1, bb[0] + bb[2], 0)) if mirrored else tf)
+    return sh
+
+
+OTTAVA = {0x1D11F: (0x1D11E, 78, 80, 18, 64), 0x1D120: (0x1D11E, 53, 80, 110.75, 66),
           0x1D123: (0x1D122, 78, 80, 18, 60), 0x1D124: (0x1D122, 49, 80, 109, 66)}
 
 
 SPIRIT_SPLIT = 940  # font units: S and P sit to the right of this in U+1F747
 
 
+# flat signs and stars that borrow the gold ramp for colour only, so they take no metal hotspot
+MATTE = {0x1F73E, 0x2609, 0x268E, 0x2729, 0x272B, 0x272C, 0x272D, 0x272E, 0x2735, 0x2736, 0x2737, 0x2738, 0x2739, 0x2742, 0x2748,
+         0x1F7C0, 0x1F7C1, 0x1F7C3, 0x1F7C4, 0x1F7C5, 0x1F7D9, *range(0x1F7C7, 0x1F7D5),
+         0x269E, 0x26D6, 0x1F716, 0x1F736, 0x1F74E, 0x1F75E, 0x1F766, 0x2B51, 0x2B52, 0x2BEA, 0x2BEB}
+
+# ramp, size and grow that replace the name-based row in data/wave10_table.py
+TUNE = {c: {"ramp": "green"} for c in (0x2672, 0x267A, 0x267D)}
+TUNE[0x26E6] = {"ramp": "pink"}
+TUNE[0x1F73A] = {"ramp": "orange"}
+TUNE[0x26C6] = {"ramp": "blue"}
+# one ink height per size word; outlined members get enough grow to keep a 8-9px stroke, "own" shades the small shape itself
+for _ink, _grow, _cps in ((40, 1.2, (0x1F78C, 0x1F797, 0x1F79D)), (48, 1.2, (0x1F798, 0x1F79E)),
+                          (58, 1.2, (0x25B4, 0x25B8, 0x25BE, 0x25C2, 0x25E6)), (58, 2.3, (0x25B5, 0x25B9, 0x25BF, 0x25C3)),
+                          (72, 1.2, (0x1F799, 0x1F79F)), (72, 2.2, (0x26AC,)), (84, 1.2, (0x1F784, 0x1F78D))):
+    TUNE.update({c: {"size": _ink - _grow, "grow": _grow, "own": True} for c in _cps})
+# hairline outlines thickened to about 9px at the same outer size (base grow 1.2; grow adds that much to each stroke)
+for _add, _cps in ((4.0, (0x25AD, 0x25AF, 0x25B1)), (3.0, (0x25B3, 0x25B7, 0x25BD, 0x25C1, 0x25A1, 0x25A2)),
+                   (2.8, (0x25CB, 0x25E0, 0x25E1)), (2.5, (0x25BB, 0x25C5)), (2.2, (0x25C7,))):
+    TUNE.update({c: {"size": 96 - _add, "grow": 1.2 + _add} for c in _cps})
+TUNE[0x25EF] = {"size": 103, "grow": 5.2}
+
+# low quotation marks sit on a baseline at y=112 so they differ from their raised partners
+TUNE.update({c: {"size": 68, "bottom": 112, "own": True} for c in (0x1F678, 0x275F, 0x2760)})
+
+# traced signs whose strokes fall under a pixel at 16px; grow adds to each stroke, size gives the extent back
+for _c, _sz, _gr in ((0x2701, 98, 3.0), (0x2703, 98, 3.0)):
+    TUNE[_c] = {"size": _sz, "grow": _gr}
+
+
+def quilt_d(x0, w, cw, past=0.0):
+    """The chart's woven pinwheel, `cw` wide: per corner one band runs out to the edge and under at the centre, the other the
+    reverse.  Filled outlines, because round stroke caps would close the open ends."""
+    k, t, h = x0 + w / 2, 64 - w / 2, cw / 2
+    r, clear = t - k, w / 2 + 2 - past
+    out, inn = r + h, r - h
+    deg = lambda x, rad: math.degrees(math.acos(x / rad))
+    over_centre = (f"{symlib.arc(k, t, out, -deg(clear, out), 0)} L {t + h} 64 L {t - h} 64 L {t - h} {t} "
+                   f"{symlib.arc(k, t, inn, 0, -deg(clear, inn), move=False)} Z")
+    over_edge = (f"M {k - h} {x0 - past} L {k + h} {x0 - past} L {k + h} {k} {symlib.arc(t, k, inn, 180, deg(-clear, inn), move=False)} "
+                 f"L{symlib.arc(t, k, out, deg(-clear, out), 180)[1:]} Z")
+    return over_centre, over_edge
+
+
+def quilt(g, ramp, x0, w, core, **kw):
+    """Hollow bands with open ends; the font's double hairlines vanish."""
+    band, cut = Shape(), Shape()
+    for deg in (0, 90, 180, 270):
+        for d, c in zip(quilt_d(x0, w, w), quilt_d(x0, w, core, 1.0)):
+            band, cut = band + Shape().fill(d).tf(R(deg, 64, 64)), cut + Shape().fill(c).tf(R(deg, 64, 64))
+    Z(g, band, ramp, bbox=(x0, x0, 128 - x0, 128 - x0), **kw)
+    mid = g.i("hollow")
+    g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">'
+                  f'<rect width="128" height="128" fill="#FFFFFF" />{cut.render("#020005")}</mask>')
+    g.layers[-1] = f'<g mask="url(#{mid})">{g.layers[-1]}</g>'
+
+
+PENCILS = {0x270E: (-45, "lower"), 0x2710: (-135, "upper")}  # rotation from a tip-down pencil
+
+
+def pencil(g, deg):
+    g.xf = mm(R(deg, 64, 64), S(1.12, 1.12, 64, 64))
+    P(g, rr(52, 6, 24, 16, 7), "pink", sh=True)
+    P(g, rr(50, 20, 28, 12, 2), "steel", sh=True)
+    I(g, "M 50 24 H 78 M 50 28 H 78", "#5C678F", w=1.4, op=0.7)
+    P(g, rr(52, 30, 24, 64, 2), "green", sh=True, gloss=False)
+    I(g, "M 60 31 V 93 M 68 31 V 93", "#0D696B", w=1.6, op=0.55)
+    P(g, poly_d([(52, 94), (76, 94), (64, 122)]), "sand", sh=True)
+    P(g, poly_d([(59, 110.3), (69, 110.3), (64, 122)]), "plum", sh=False, flat=True)
+    g.xf = None
+
+
 def draw(g, cp, style, ramp, size, grow):
-    ch = chr(cp)
+    if wave10_enclosed.draw(g, cp, style, ramp):
+        return
+    ch, own = chr(cp), TUNE.get(cp, {}).get("own")
     if cp in OTTAVA:  # the font's 8 is too small and touches the clef
         clef, cy, h, y8, x8 = OTTAVA[cp]
         Z(g, text_shape(chr(clef), 64, cy, h, "box", 2.6 if clef == 0x1D11E else 1.0) + eight(y8, x8), ramp, bbox=(24, 8, 104, 120), gloss=False)
+        return
+    if cp in PENCILS:
+        pencil(g, PENCILS[cp][0])
+        return
+    if cp == 0x1F73A:
+        sh = Shape().ring(29, 64, 15, 12).ring(99, 64, 15, 12).fill(rr(40, 58, 48, 12, 1.5))
+        Z(g, sh, "orange", bbox=(7, 34, 121, 94), gloss=False)
+        return
+    if cp == 0x26C6:  # the font has about 40 hairline dashes
+        sh = Shape()
+        for y, xs in ((17, (45, 77, 109)), (53, (31, 63, 95)), (89, (45, 77, 109))):
+            for x in xs:
+                sh = sh.line(x, y, x - 13, y + 22, 10)
+        Z(g, sh, ramp, bbox=(14, 14, 114, 114), gloss=False, shine=False)
+        return
+    if cp == 0x1F668:
+        quilt(g, ramp, 8, 15, 4, gloss=False)
+        return
+    if cp == 0x1F669:
+        P(g, rr(8, 8, 112, 112, 3), ramp, sh=False, bbox=(8, 8, 120, 120))
+        quilt(g, "pearl", 10, 16, 5, gloss=False, flat=True)
         return
     if cp in RULED:
         Z(g, RULED[cp], ramp, bbox=(14, 14, 114, 114), gloss=False)
@@ -176,8 +336,20 @@ def draw(g, cp, style, ramp, size, grow):
             sh = sh._add("fill", f'd="{d}"', bb, 2.0 / k, mm(TR(64, cy), mm(S(k), TR(-(bb[0] + bb[2]) / 2, -(bb[1] + bb[3]) / 2))))
         Z(g, sh, ramp, bbox=(14, 14, 114, 114))
         return
+    if cp in OPEN_HEADS:
+        Z(g, outline_shape([(OPEN_HEADS[cp], False)], size, grow), ramp, bbox=(14, 14, 114, 114))
+        return
+    if cp == 0x2B49:  # Noto repeats 2B41's reverse tilde here
+        tilde, arrow = re.findall(r"M[^M]*", symlib.GLYPHS[ch][1])
+        Z(g, outline_shape([(tilde, True), (arrow, False)], size, grow), ramp, bbox=(14, 14, 114, 114))
+        return
     if style == "bare":
-        Z(g, text_shape(ch, 64, 64, size, "box", grow), ramp, bbox=(14, 14, 114, 114))
+        size = SMALL.get(cp, size)
+        half = size / 2 + 4 if cp in SMALL else 50
+        sh = text_shape(ch, 64, 64, size, "box", grow + ARROW_WEIGHT.get(cp, 0))
+        if "bottom" in TUNE.get(cp, {}):
+            sh = sh.tf((1, 0, 0, 1, 0, TUNE[cp]["bottom"] - sh.bbox()[3]))
+        Z(g, sh, ramp, bbox=None if own else (64 - half, 64 - half, 64 + half, 64 + half), shine=False if cp in MATTE else None)
     elif style == "squared":
         P(g, rr(8, 8, 112, 112, 26), ramp, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
         t = T.SQUARED[cp][0]
@@ -199,10 +371,17 @@ def draw(g, cp, style, ramp, size, grow):
 LOOK = {"bare": "a satin {r} glyph", "squared": "a pearl abbreviation on a {r} rounded square", "term": "{r} terminal graphics on a plum terminal tablet",
         "sqglyph": "a pearl character group on a {r} rounded square", "ball": "a {r} disc with bold pearl text",
         "ball2": "a {r} disc with a pearl inner ring and bold pearl text", "sq": "a {r} rounded square with bold pearl text",
+        "dingnum": "a {r} ring around a {r} sans-serif number", "dingneg": "a {r} disc with a pearl sans-serif number",
+        "sqnum": "a pearl disc with a {r} number on a {r} rounded square", "italic": "a {r} disc with a slanted pearl letter",
+        "xsq": "a {r} rounded square with a pearl P and four diagonal strokes from its corners",
         "cells": "a lime block mosaic on a plum terminal tablet", "outlined": "a thick satin {r} outline of the character"}
 
 for _cp, _k, (_st, _r, _sz, _gr, _sub, _grp) in T.all_rows():
-    if _k and chr(_cp) not in symlib.GLYPHS:
+    if _k and chr(_cp) not in symlib.GLYPHS or _cp in (0x26C9, 0x26CA):   # turned shogi pieces live in wave 2
         continue
-    sym(f"{_cp:x}", f"{T.name(_cp)}: " + LOOK[_st].format(r=_r))(
+    _t = TUNE.get(_cp, {})
+    _r, _sz, _gr = _t.get("ramp", _r), _t.get("size", _sz), _t.get("grow", _gr)
+    _look = (f"a green hexagonal pencil with a pink eraser, a steel ferrule and a sharpened wood tip, pointing {PENCILS[_cp][1]} right"
+             if _cp in PENCILS else LOOK[_st].format(r=_r))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: {_look}")(
         lambda g, cp=_cp, st=_st, r=_r, sz=_sz, gr=_gr: draw(g, cp, st, r, sz, gr))

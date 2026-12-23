@@ -107,10 +107,6 @@ sym("1dc07", f"{T.name(0x1DC07)}: a satin blue arch with three short bars across
 
 
 # ------------------------------------------------------------------------------ curved Leibnizian operators (Unicode 18.0)
-def lemn(y=64, r=15, dx=16):
-    return Shape().ring(64 - dx, y, r, W) + Shape().ring(64 + dx, y, r, W)
-
-
 def eight_open(top_open):
     loop_y, arm_y = (84, 70) if top_open else (44, 58)
     arms = strk(f"M 42 {40 if top_open else 88} C 44 {56 if top_open else 72} 60 {arm_y} 64 {arm_y}", W) + \
@@ -127,18 +123,74 @@ def wave(x0, x1, y, amp, humps):
     return strk(d, W)
 
 
+def traced(path, centre, k, balls=(), w=9):
+    """A chart curve in chart pixels: start point, then cubic triples (commas only group), with ball terminals."""
+    def at(x, y):
+        return 64 + (x - centre[0]) * k, 64 + (y - centre[1]) * k
+    n = [float(v) for v in path.replace(",", " ").split()]
+    q = [at(*n[i:i + 2]) for i in range(0, len(n), 2)]
+    d = f"M {q[0][0]:.2f} {q[0][1]:.2f}" + "".join(" C " + " ".join(f"{x:.2f} {y:.2f}" for x, y in q[i:i + 3]) for i in range(1, len(q), 3))
+    sh = strk(d, w)
+    for b in balls:
+        sh = sh + Shape().disc(*at(*b), 6.5)
+    return sh
+
+
+CONGRUENCE = ("188 396, 170 415 150 424 122 424, 85 424 60 395 60 345, 60 285 95 245 148 245, 195 245 230 275 258 312, "
+              "290 355 320 395 365 395, 400 395 425 365 425 318, 425 275 395 246 355 246, 310 246 278 280 255 318, "
+              "235 350 230 385 230 420, 230 490 258 535 308 537, 316 537 322 533 326 528")
+
+
+def congruence(bar):
+    centre, k = ((238, 339), 0.265) if bar else ((238, 392), 0.286)
+    # the barred form bows its tail further left, clear of the bar
+    path = CONGRUENCE.replace("235 350 230 385 230 420, 230 490 258 535", "230 352 212 385 212 420, 212 490 255 542") if bar else CONGRUENCE
+    sh = traced(path, centre, k, balls=[(326, 525)])
+    if bar:
+        x, y0, y1 = 64 + (260 - centre[0]) * k, 64 + (132 - centre[1]) * k, 64 + (505 - centre[1]) * k
+        sh = sh + ln(x, y0, x, y1, W)
+    return sh
+
+
+def coincidence():
+    k, c = 0.2745, (244, 318)
+    wave_ = traced("133 370, 105 362 89 340 89 305, 89 262 115 233 150 233, 192 233 215 272 245 312, 275 352 295 380 330 380, "
+                   "365 380 396 345 396 298, 396 265 382 242 360 236", c, k, balls=[(130, 370), (358, 240)])
+    x0, x1, y0, y1, base = (64 + (v - c[i]) * k for v, i in ((47, 0), (440, 0), (190, 1), (445, 1), (431, 1)))
+    return (wave_ + ln(x0, y0, x0, y1, W) + ln(x1, y0, x1, y1, W)
+            + ln(64 + (89 - c[0]) * k, base, 64 + (398 - c[0]) * k, base, W))
+
+
+def lazy_s_pair():
+    c, k = (246, 931), 0.29
+    upper = traced("120 892, 92 884 70 862 70 830, 70 785 95 757 135 757, 185 757 215 800 250 843, 280 880 305 906 345 906, "
+                   "390 906 420 870 420 825, 420 790 402 768 376 760", c, k, balls=[(117, 891), (374, 764)])
+    lower = traced("121 953, 90 972 72 997 72 1030, 72 1075 105 1106 150 1106, 195 1106 225 1070 260 1025, 290 985 310 955 345 955, "
+                   "390 955 418 985 418 1030, 418 1065 400 1090 370 1111", c, k)
+    return upper + lower
+
+
+def similarity():
+    c, k = (744, 935), 0.256
+    arches = traced("557 1003, 542 1012 537 1028 537 1045, 537 1080 570 1110 612 1110, 655 1110 683 1075 683 1030, "
+                    "683 990 655 950 630 905, 612 872 600 852 600 830, 600 795 630 770 668 770, 700 770 728 788 742 815, "
+                    "756 788 782 770 815 770, 855 770 885 800 885 840, 885 880 862 912 840 950, 815 992 802 1010 802 1035, "
+                    "802 1080 835 1110 875 1110, 915 1110 950 1080 950 1043, 950 1025 942 1012 928 1006", c, k, balls=[(556, 1001), (931, 1004)])
+    drop = traced("742 815, 738 850 736 880 741 915", c, k, balls=[(741, 915)])
+    return arches + drop
+
+
 CURVED = {
     0x1DB10: ("an infinity loop whose left loop is open", lambda: strk(arc(48, 64, 15, -150, 150), W) + Shape().ring(80, 64, 15, W)),
-    0x1DB11: ("an infinity loop with a tail hooking down from its centre", lambda: lemn() + strk("M 64 66 C 68 88 58 100 46 94", W)),
-    0x1DB12: ("an infinity loop with a hooked tail, crossed by a vertical bar", lambda: lemn() + strk("M 64 66 C 68 88 58 100 46 94", W) + ln(80, 26, 80, 104, W)),
+    0x1DB11: ("a looped curve with open curled ends, crossing itself and dropping into a tail", lambda: congruence(False)),
+    0x1DB12: ("a looped curve with open curled ends and a tail, crossed by a vertical bar", lambda: congruence(True)),
     0x1DB13: ("a figure eight whose upper loop opens into two arms", lambda: eight_open(True)),
     0x1DB14: ("a figure eight whose lower loop opens into two arms", lambda: eight_open(False)),
     0x1DB15: ("an open-topped figure eight crossed by a horizontal bar", lambda: eight_open(True) + ln(22, 70, 106, 70, W)),
     0x1DB16: ("an open-topped figure eight crossed by a horizontal and a vertical bar", lambda: eight_open(True) + ln(22, 70, 106, 70, W) + ln(64, 24, 64, 108, W)),
-    0x1DB17: ("a lazy-s wave over a base line between two vertical bars",
-              lambda: ln(24, 38, 24, 90, W) + ln(104, 38, 104, 90, W) + wave(36, 92, 58, 18, 1) + ln(36, 82, 92, 82, W)),
-    0x1DB18: ("an inverted lazy s stacked over a lazy s", lambda: wave(26, 102, 46, -22, 1) + wave(26, 102, 82, 22, 1)),
-    0x1DB19: ("a curly M of two looping arches", lambda: strk("M 24 94 C 18 70 32 40 48 50 C 58 58 54 82 64 82 C 74 82 70 58 80 50 C 96 40 110 70 104 94", W)),
+    0x1DB17: ("an inverted lazy s with curled ends over a base line between two vertical bars", coincidence),
+    0x1DB18: ("an inverted lazy s with curled ends stacked over a lazy s", lazy_s_pair),
+    0x1DB19: ("two looping arches meeting over a hanging drop, with curled feet", similarity),
     0x1DB1A: ("a double wave", lambda: wave(16, 112, 64, 24, 2)),
     0x1DB1B: ("a lazy s crossed by a vertical bar", lambda: strk("M 24 56 C 22 34 50 36 64 64 C 78 92 106 94 104 72", W) + ln(64, 24, 64, 104, W)),
     0x1DB1C: ("a long s crossed by a short bar", lambda: strk("M 84 28 C 76 14 58 20 60 42 L 66 88 C 68 108 54 114 44 102", W) + ln(48, 62, 80, 62, W)),

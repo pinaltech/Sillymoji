@@ -4,8 +4,12 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji
 from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
-from objects.media import STEPPED_HANDSET, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
+from objects.media import desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
 from reg import REG, sym
+
+# the handset of the RGI desk phone 260e
+CURVED_HANDSET = ("M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 "
+                  "C 88 45 84 43 78 43 H 50 C 44 43 40 45 37 50 C 35 54 32 58 24 59 C 16 60 8 58 8 47 Z")
 
 RAMPS["lips"] = dict(highlight="#FF9AA8", core="#FF4D6A", falloff="#D41F5C", deep="#8E1048", bounce="#FF8DA8")
 
@@ -25,12 +29,14 @@ def _(g):
     P(g, star_d(98, 36, 14, 0.5, 4, 2), "yellow", sh=False, bbox=(84, 22, 112, 50), gloss=True)
 
 
-@sym("23ff", "observer eye symbol: a pearl almond eye with a blue iris, plum pupil and a bright catchlight")
+@sym("23ff", "observer eye symbol: an eye in side view, two blue lids meeting at the left and a curved eyeball with a teal iris at the right")
 def _(g):
-    P(g, "M 6 64 Q 64 2 122 64 Q 64 126 6 64 Z", "pearl", hem=True, sh=False, bbox=(6, 20, 122, 108), gloss=False)
-    ball(g, 64, 64, 28, "blue", sh=False, crown=0.5)
-    P(g, circ(64, 64, 12), "plum", sh=False, bbox=(52, 52, 76, 76), gloss=False, flat=True)
-    P(g, circ(72, 56, 5), "pearl", sh=False, bbox=(67, 51, 77, 61), gloss=False, flat=True)
+    lens = "M 94 25 C 120 41 120 87 94 103 C 72 87 72 41 94 25 Z"
+    P(g, lens, "pearl", hem="#7E8BC4", sh=False, bbox=(77, 25, 114, 103), gloss=False)
+    P(g, ell(99, 64, 13, 24), "teal", sh=False, bbox=(86, 40, 112, 88), gloss=False, clip=lens)
+    P(g, ell(102, 64, 6, 13), "plum", sh=False, bbox=(96, 51, 108, 77), gloss=False, flat=True)
+    P(g, circ(97, 53, 4.5), "pearl", sh=False, bbox=(92, 48, 102, 58), gloss=False, flat=True)
+    Z(g, strk("M 110 18 L 14 64 L 110 110", 11), "blue", bbox=(8, 12, 116, 116), gloss=False)
 
 
 @sym("2325", "option key: a blue option-key glyph made of a bent line with a short bar at the top right")
@@ -38,12 +44,10 @@ def _(g):
     Z(g, strk("M 14 30 H 44 L 80 98 H 114", 12) + ln(70, 30, 114, 30, 12), "blue", bbox=(8, 24, 120, 104))
 
 
-@sym("2387", "alternative key: a blue key glyph with a line branching into two arrowed paths to the right")
+@sym("2387", "alternative key: a blue alternate-key glyph, a low bar stepping up to a high bar that ends in an open triangle, beside a separate low bar")
 def _(g):
-    s = strk("M 12 64 H 44 L 70 34 H 104", 11) + strk("M 44 64 L 70 94 H 104", 11)
-    for y in (34, 94):
-        s = s + strk(f"M 94 {y - 11} L 108 {y} L 94 {y + 11}", 9)
-    Z(g, s, "blue", bbox=(8, 20, 120, 108))
+    s = strk("M 13 99 H 39 L 66 52 H 82", 11) + strk("M 82 32 L 116 52 L 82 72 Z", 10) + ln(70, 99, 115, 99, 11)
+    Z(g, s, "blue", bbox=(7, 26, 121, 105), gloss=False)
 
 
 @sym("1f5b3", "old personal computer: a cream beige desktop case under a boxy CRT monitor showing a green prompt")
@@ -83,7 +87,7 @@ def _(g):
         P(g, circ(x, 101, 5), c, sh=False, bbox=(x - 5, 96, x + 5, 106), gloss=False)
     P(g, rr(78, 98, 28, 6, 3), "plum", sh=False, flat=True)
     g.xf = mm(T(0, -31), S(0.82, 0.82, 64, 112))
-    desk_phone(g, *STEPPED_HANDSET)
+    desk_phone(g, CURVED_HANDSET, (8, 23, 120, 60))
     g.xf = None
 
 
@@ -289,7 +293,7 @@ def _(g):
     I(g, ln(92, 75, 92, 85, 8) + Shape().dot(92, 100, 8))
 
 
-@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, a carrot nose, twig arms, a red scarf and a gold top hat")
+@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, a carrot nose, twig arms, a red scarf and a matte yellow top hat")
 def _(g):
     edge = "#B3BCFF"
     for x0, y0, x1, y1 in ((40, 82, 17, 67), (88, 82, 111, 67)):
@@ -299,8 +303,8 @@ def _(g):
         dark_rim(g, circ(64, y, r))
     P(g, rr(69, 68, 11, 23, 4), "red", bbox=(69, 68, 80, 91))
     P(g, rr(41, 63, 46, 11, 5.5), "red", bbox=(41, 63, 87, 74), gloss=True)
-    P(g, rr(42, 23, 44, 8, 4), "gold", bbox=(42, 23, 86, 31))
-    P(g, rr(49, 6, 30, 20, 4), "gold", bbox=(49, 6, 79, 26), gloss=True)
+    P(g, rr(42, 23, 44, 8, 4), "gold", bbox=(42, 23, 86, 31), shine=False)
+    P(g, rr(49, 6, 30, 20, 4), "gold", bbox=(49, 6, 79, 26), shine=False)
     P(g, rr(49, 19, 30, 5, 1.5), "red", sh=False)
     for x in (55, 73):
         P(g, circ(x, 43, 3.8), "pearl", sh=False, flat=True)
@@ -354,13 +358,16 @@ def _(g):
     g.xf = None
 
 
-@sym("1f54f", "bowl of Hygieia: a gold bowl on a short stem with a green snake rising out of it")
+@sym("1f54f", "bowl of Hygieia: a gold stemmed cup with a green snake wound round its stem, rising behind it and bending its head over the rim")
 def _(g):
-    Z(g, strk("M 64 70 C 40 60 90 46 64 34 C 52 28 52 14 66 14 H 76", 9), "green", bbox=(40, 10, 90, 72))
-    P(g, circ(74, 15, 4.5), "green", sh=False, bbox=(69, 10, 79, 20), gloss=True)
-    P(g, "M 12 68 H 116 C 112 100 90 110 64 110 C 38 110 16 100 12 68 Z", "gold", sh=True, bbox=(12, 68, 116, 110), gloss=True)
-    P(g, rr(52, 106, 24, 8, 3), "gold", sh=True, bbox=(52, 106, 76, 114), gloss=True)
-    P(g, rr(34, 112, 60, 8, 4), "gold", sh=True, bbox=(34, 112, 94, 120), gloss=True)
+    P(g, rr(51, 74, 12, 40, 5), "gold", sh=False, bbox=(51, 74, 63, 114), gloss=True)
+    P(g, rpoly([(10, 43), (104, 43), (63, 81), (51, 81)], [5, 5, 6, 6]), "gold", sh=True, bbox=(10, 43, 104, 81), gloss=True)
+    P(g, rpoly([(50, 106), (64, 106), (87, 120), (27, 120)], [2, 2, 5, 5]), "gold", sh=True, bbox=(27, 106, 87, 120), gloss=True)
+    snake = (strk("M 76 104 C 62 106 37 101 43 91 C 50 81 82 83 101 68 C 117 54 117 24 96 15 C 81 9 67 17 58 24", 10)
+             + pol([(75, 99), (86, 100), (96, 99.5), (85, 107), (75, 109)], [0.5, 3, 1.5, 4, 0.5]))
+    P(g, snake, "green", sh=True, bbox=(38, 10, 116, 106), gloss=False)
+    P(g, Shape().fill(ell(52, 28, 13, 9)).tf(R(-30, 52, 28)), "green", sh=True, bbox=(40, 18, 64, 38), gloss=False)
+    I(g, Shape().disc(52.5, 25.5, 2.8), "#3B1A2E")
 
 
 # ------------------------------------------------------------------------------ 5. checkboxes, flags & crosses
@@ -384,10 +391,10 @@ def _(g):
     Z(g, strk("M 36 66 L 56 86 L 96 36", 15), "green", bbox=(26, 26, 106, 96))
 
 
-@sym("237b", "not check mark: a green check mark struck through by a diagonal red slash")
+@sym("237b", "not check mark: a green check mark whose long arm is crossed out by a short red bar")
 def _(g):
-    Z(g, strk("M 18 66 L 46 96 L 108 24", 16), "green", bbox=(8, 14, 118, 106))
-    Z(g, ln(24, 112, 104, 16, 11), "red", bbox=(14, 6, 114, 122))
+    Z(g, strk("M 17 70 L 50 102 L 101 15", 15), "green", bbox=(8, 8, 110, 110))
+    Z(g, ln(55, 48, 109, 48, 12), "red", bbox=(48, 42, 116, 54))
 
 
 def flag(g, ramp, hem):

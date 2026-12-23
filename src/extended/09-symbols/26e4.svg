@@ -1,20 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-26e4 desc-26e4">
   <title id="title-26e4">Pentagram (U+26E4)</title>
-  <desc id="desc-26e4">Sillymoji pentagram: pentagram: a plum-purple five-pointed pentagram drawn in thick satin lines inside a ring</desc>
+  <desc id="desc-26e4">Sillymoji pentagram: pentagram: a plum-purple five-pointed pentagram pointing up, drawn in thick satin lines</desc>
 
   <defs>
-    <mask id="s26e4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="50" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s26e4-p0-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="46.72" r="79.92" fx="42.4" fy="22.96"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s26e4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <mask id="s26e4-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 28 L 86.34 96.74 L 27.86 54.26 L 100.14 54.26 L 41.66 96.74 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s26e4-p1-base" gradientUnits="userSpaceOnUse" cx="59.6" cy="51.28" r="68.08" fx="46.4" fy="31.04"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s26e4-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.76" r="42.32"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <mask id="s26e4-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 64 16 L 95.15 111.88 L 13.59 52.62 L 114.41 52.62 L 32.85 111.88 Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s26e4-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s26e4-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
     <g mask="url(#s26e4-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26e4-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e4-p0-bounce)" /></g>
-  </g>
-  <g id="layer-p1">
-    <g mask="url(#s26e4-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s26e4-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s26e4-p1-bounce)" /></g>
   </g>
 </svg>

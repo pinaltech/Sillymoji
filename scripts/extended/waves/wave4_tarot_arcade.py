@@ -7,6 +7,7 @@ from waves.wave2_board_astro import Z, ln, strk, pol, crescent_d, crown_d  # noq
 from waves.wave2_board_astro import crown_d  # noqa: F401,F811
 from waves.wave3_retro_xiangqi import *  # noqa: F401,F403
 from activities.game import jester
+from waves import hiero
 from objlib import *  # noqa: F401,F403
 from reg import sym
 import symlib
@@ -62,7 +63,8 @@ def _(g):
 @sym("1f10e", "share-alike: a pearl disc with a plum ring around a circular arrow")
 def _(g):
     disc_plate(g)
-    Z(g, strk(arc(64, 64, 24, -60, 228), 9) + arrowhead(50, 44, 0.77, -0.64, 18, 13), "plum", bbox=(34, 34, 94, 94), gloss=False, crown=0.15)
+    head = arc_pt(64, 64, 24, 195)
+    Z(g, strk(arc(64, 64, 24, 195, 480), 9) + arrowhead(*head, -0.26, 0.97, 18, 13), "plum", bbox=(34, 34, 94, 94), gloss=False, crown=0.15)
 
 
 @sym("1f10f", "non-commercial: a pearl disc with a plum ring around a dollar sign struck by a slash")
@@ -76,16 +78,17 @@ def _(g):
     Z(g, Shape().ring(64, 64, 48, 10) + text_shape("P", 64, 64, 54, "cap", 2.2), "blue", bbox=(12, 12, 116, 116))
 
 
-@sym("211e", "prescription: a bold green letter R with a slash across its leg")
+@sym("211e", "prescription: a bold green letter R whose long diagonal leg is crossed by a short stroke")
 def _(g):
-    Z(g, text_shape("R", 62, 62, 82, "cap", 2.4) + ln(66, 86, 104, 116, 11), "green", bbox=(14, 14, 116, 120))
+    r_ = strk("M 34 102 V 20 H 58 C 74 20 84 29 84 42 C 84 55 74 64 58 64 H 34", 13)
+    Z(g, r_ + ln(55, 64, 100, 113, 13) + ln(96, 82, 69, 107, 13), "green", bbox=(26, 12, 108, 120))
 
 
 # ------------------------------------------------------------------------------ 2. proto-emoji & East Asian classics
 @sym("3020", "postal mark face: a smiling yellow face wearing a red postal cap marked with the white postal sign")
 def _(g):
     ball(g, 64, 72, 48, "yellow", sh=False, crown=0.6)
-    P(g, "M 18 56 C 16 18 112 18 110 56 C 90 48 38 48 18 56 Z", "red", sh=True, bbox=(16, 18, 112, 58), gloss=True)
+    P(g, "M 14 58 C 10 8 118 8 114 58 Z", "red", sh=True, bbox=(14, 20, 114, 58), gloss=True)
     P(g, rr(14, 52, 100, 10, 5), "red", sh=True, bbox=(14, 52, 114, 62), gloss=True)
     I(g, ln(54, 34, 74, 34, 4).prims and (Shape().line(54, 32, 74, 32, 4) + Shape().line(56, 40, 72, 40, 4) + Shape().line(64, 40, 64, 48, 4)), "#FFFFFF")
     for x in (46, 82):
@@ -98,17 +101,20 @@ def _(g):
     Z(g, ln(22, 34, 106, 34, 14) + ln(30, 60, 98, 60, 14) + ln(64, 60, 64, 116, 14), "red", bbox=(14, 26, 114, 122))
 
 
-@sym("3004", "JIS mark: a blue ring around the letters JIS")
-def _(g):
-    Z(g, Shape().ring(64, 64, 48, 10), "blue", bbox=(12, 12, 116, 116))
-    Z(g, text_shape("JIS", 64, 64, 28, "cap", 1.8), "blue", bbox=(26, 46, 102, 82))
+# U+3004 outline from Noto Sans CJK JP Black (SIL OFL 1.1)
+symlib.GLYPHS["\u3004"] = (1000, "M697 -794V-595C697 -556 697 -465 611 -465C537 -465 525 -536 525 -554H474V-329C462 -335 448 -343 422 -343C357 -343 308 -294 308 -230C308 -182 332 -159 362 -125C385 -99 387 -86 387 -76C387 -41 363 -16 330 -16C252 -16 91 -168 91 -380C91 -606 274 -789 500 -789V-840C243 -840 40 -635 40 -380C40 -151 209 37 331 37C404 37 441 -19 441 -74C441 -115 421 -137 404 -154C373 -185 359 -203 359 -232C359 -259 382 -287 417 -287C463 -287 477 -250 474 -203H525C525 -448 525 -447 525 -447C546 -431 566 -417 607 -417C641 -417 684 -429 713 -463C742 -497 749 -532 749 -594V-703C850 -627 909 -513 909 -380C909 -158 728 29 500 29V80C754 80 960 -123 960 -380C960 -564 855 -721 697 -794Z")
 
 
-@sym("26fb", "Japanese bank: a gold coin with a square hole and a raised rim")
+@sym("3004", "Japanese industrial standard mark: a heavy blue broken circle with a stylised monogram running through it")
 def _(g):
-    P(g, circ(64, 64, 54), "gold", hem=False, sh=True, bbox=(10, 10, 118, 118), gloss=True)
-    Z(g, Shape().ring(64, 64, 44, 5), "yellow", bbox=(14, 14, 114, 114), op=0.8)
-    P(g, rr(44, 44, 40, 40, 5), "brown", sh=False, bbox=(44, 44, 84, 84), gloss=False, flat=True)
+    Z(g, text_shape("\u3004", 64, 64, 106, "box", 2.6), "blue", bbox=(8, 8, 120, 120))
+
+
+@sym("26fb", "Japanese bank map symbol: a thick gold weight shape, rounded top and bottom with a half-round notch in each side")
+def _(g):
+    fundo = ("M 16 36 C 18 19 38 14 64 14 C 90 14 110 19 112 36 C 97 39 89 50 89 64 C 89 78 97 89 112 92 "
+             "C 110 109 90 114 64 114 C 38 114 18 109 16 92 C 31 89 39 78 39 64 C 39 50 31 39 16 36 Z")
+    Z(g, strk(fundo, 12), "gold", bbox=(10, 8, 118, 120), shine=False)
 
 
 @sym("26fc", "headstone: a grey-blue rounded gravestone with a deeply engraved cross on a grassy mound")
@@ -122,10 +128,13 @@ def _(g):
 
 for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (prosperity)"), (0x1F262, "壽", "Shou (longevity)"), (0x1F263, "喜", "Xi (joy)"),
                      (0x1F264, "囍", "Shuangxi (double happiness)"), (0x1F265, "財", "Cai (wealth)")):
-    def _med(g, ch=_ch):
+    # dense characters keep their counters open only with a light grow (spec 19.2)
+    _fit = (64, 0.6) if _cp in (0x1F262, 0x1F263, 0x1F264) else (60, 1.8)
+
+    def _med(g, ch=_ch, fit=_fit):
         ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
         Z(g, Shape().ring(64, 64, 47, 4), "gold", bbox=(14, 14, 114, 114))
-        kanji(g, ch, 64, 64, 60, "gold", 1.8)
+        kanji(g, ch, 64, 64, fit[0], "gold", fit[1])
     sym(f"{_cp:x}", f"rounded symbol for {_n}: a red medallion with a thin gold ring and the gold character {_ch}")(_med)
 
 
@@ -134,14 +143,14 @@ for _cp, _n in ((0x13080, "eye of Horus"), (0x132F9, "ankh"), (0x131FC, "five-po
                 (0x1318F, "frog"), (0x13188, "lizard"), (0x13189, "turtle"), (0x1319D, "fish")):
     def _hi(g, ch=chr(_cp)):
         P(g, rr(12, 12, 104, 104, 26), "navy", hem=False, sh=True, bbox=(12, 12, 116, 116), gloss=True)
-        Z(g, text_shape(ch, 64, 64, 76, "box", 1.2), "gold", bbox=(26, 26, 102, 102))
+        hiero.sign(g, ord(ch))
     sym(f"{_cp:x}", f"egyptian hieroglyph {_n}: a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)
 
 
 # ------------------------------------------------------------------------------ 4. minor bodies
-@sym("26b3", "ceres: a green open arc like a sickle above a stem with a crossbar")
+@sym("26b3", "ceres: a green sickle whose hook curls over to the left and runs down into a stem with a crossbar")
 def _(g):
-    Z(g, strk(arc(60, 50, 30, 40, 320), 10) + ln(60, 80, 60, 116, 10) + ln(42, 100, 78, 100, 10), "green", bbox=(24, 14, 100, 122))
+    Z(g, strk(arc(64, 42, 29, 222, 450), 10) + ln(64, 71, 64, 116, 10) + ln(44, 96, 84, 96, 10), "green", bbox=(30, 8, 98, 122))
 
 
 @sym("26b4", "pallas: a teal diamond above a stem with a crossbar")
@@ -149,28 +158,30 @@ def _(g):
     Z(g, Shape().stroke(rpoly([(64, 8), (92, 38), (64, 68), (36, 38)], 3), 10) + ln(64, 68, 64, 118, 10) + ln(44, 96, 84, 96, 10), "teal", bbox=(26, 2, 102, 122))
 
 
-@sym("26b5", "juno: a pink six-armed star above a stem with a crossbar")
+@sym("26b5", "juno: a pink eight-armed star on a stem with a crossbar")
 def _(g):
-    s = Shape()
-    for a in (90, 30, -30):
-        s = s + ln(64 + 26 * math.cos(math.radians(a)), 38 + 26 * math.sin(math.radians(a)), 64 - 26 * math.cos(math.radians(a)), 38 - 26 * math.sin(math.radians(a)), 9)
-    Z(g, s + ln(64, 66, 64, 118, 10) + ln(44, 96, 84, 96, 10), "pink", bbox=(32, 6, 96, 122))
+    s = ln(64, 13, 64, 116, 10) + ln(37, 40, 91, 40, 10)
+    for a in (45, 135):
+        dx, dy = 27 * math.cos(math.radians(a)), 27 * math.sin(math.radians(a))
+        s = s + ln(64 - dx, 40 - dy, 64 + dx, 40 + dy, 10)
+    Z(g, s + ln(44, 96, 84, 96, 10), "pink", bbox=(32, 8, 96, 122))
 
 
-@sym("26b6", "vesta: an orange hearth cup with a stem and a crossbar")
+@sym("26b6", "vesta: an orange upright flame stroke over two nested chevrons with flat outer arms")
 def _(g):
-    Z(g, strk("M 32 18 V 42 Q 32 62 64 62 Q 96 62 96 42 V 18", 10) + ln(64, 62, 64, 118, 10) + ln(44, 98, 84, 98, 10), "orange", bbox=(24, 10, 104, 122))
+    s = ln(64, 17, 64, 52, 10) + strk("M 30 52 H 44 L 64 72 L 84 52 H 98", 10) + strk("M 15 82 H 40 L 64 106 L 88 82 H 113", 10)
+    Z(g, s, "orange", bbox=(10, 12, 118, 112))
 
 
 @sym("26b7", "chiron: a brown ring at the bottom of a stem with two angled arms")
 def _(g):
-    Z(g, Shape().ring(64, 98, 15, 9) + ln(64, 84, 64, 14, 10) + ln(64, 50, 94, 20, 10) + ln(64, 50, 94, 80, 10), "brown", bbox=(30, 6, 106, 120))
+    Z(g, Shape().ring(64, 98, 15, 9) + ln(64, 82, 64, 14, 10) + ln(64, 50, 94, 20, 10) + ln(64, 50, 94, 80, 10), "brown", bbox=(30, 6, 106, 120))
 
 
 @sym("26b8", "black moon lilith: a plum crescent above a stem with a crossbar")
 def _(g):
-    P(g, crescent_d(58, 36, 28, 78, 24), "purple", sh=False, bbox=(30, 8, 86, 64), gloss=True)
-    Z(g, ln(64, 66, 64, 118, 10) + ln(44, 96, 84, 96, 10), "purple", bbox=(38, 62, 90, 122))
+    moon = Shape().fill(crescent_d(64, 36, 28, 84, 24))
+    Z(g, moon + ln(64, 63, 64, 118, 10) + ln(44, 96, 84, 96, 10), "purple", bbox=(36, 8, 92, 122))
 
 
 for _cp, _n in ((0x2BF0, "eris"), (0x2BF2, "sedna")):
@@ -195,19 +206,20 @@ def _(g):
     Z(g, Shape().ring(34, 64, 22, 10) + Shape().ring(94, 64, 22, 10) + ln(50, 64, 78, 64, 10), "gold", bbox=(2, 32, 126, 96))
 
 
-@sym("26b2", "neuter: a teal ring with a stem running diagonally to the lower left")
+@sym("26b2", "neuter: a teal ring on a straight vertical stem")
 def _(g):
-    Z(g, Shape().ring(72, 48, 28, 10) + ln(52, 68, 20, 108, 10), "teal", bbox=(10, 12, 112, 116))
+    Z(g, Shape().ring(64, 44, 29, 11) + ln(64, 73, 64, 114, 11), "teal", bbox=(29, 9, 99, 120))
 
 
 @sym("2bd1", "uncertainty sign: an orange symbol of doubt")
 def _(g):
-    Z(g, text_shape("\u2bd1", 64, 64, 100, "box", 2.0), "orange", bbox=(14, 14, 114, 114))
+    frame = Shape().stroke(rpoly([(64, 10), (118, 64), (64, 118), (10, 64)], 3), 10)
+    Z(g, frame + text_shape("?", 64, 64, 52, "cap", 3.2), "orange", bbox=(5, 5, 123, 123))
 
 
-@sym("2621", "caution sign: a yellow dangerous-bend symbol")
+@sym("2621", "caution sign: a heavy orange dangerous-bend symbol")
 def _(g):
-    Z(g, text_shape("\u2621", 64, 64, 100, "box", 2.0), "yellow", bbox=(14, 14, 114, 114))
+    Z(g, strk("M 27 20 H 90 C 102 20 106 28 98 36 L 31 94 C 23 101 26 108 37 108 H 102", 14), "orange", bbox=(19, 12, 111, 116))
 
 
 @sym("2766", "floral heart: a rose floral heart fleuron")
@@ -524,12 +536,12 @@ MUSHROOM = ["...######...", ".##########.", "############", "###oo###oo##", ".##
 SNAKE_OPEN = [".##......##.", ".##......##.", ".###....###.", "..###..###..", "..########..", "..#e####e#..", "..########..", "..########..", "...######...", "....####....", ".....##.....", ".....##....."]
 SNAKE_CLOSED = ["....####....", "...######...", "..########..", "..#e####e#..", "..########..", "..########..", "...######...", "....####....", ".....##.....", ".....##....."]
 FISH = ["............", "....####....", "..########.#", ".##e#######.", ".##########.", "..########.#", "....####....", "............"]
-FISH_OPEN = ["............", "....####....", "..########.#", "..#e#######.", "..##########", "..#########.", "....####..#.", "............"]
+FISH_OPEN = ["....####....", "..########.#", ".##e#######.", "...########.", ".....######.", "...########.", "..########.#", "....####...."]
 BIRD = ["##........##", "###......###", ".###....###.", "..###..###..", "...######...", "..###o####..", "..########..", "...######...", "....#..#...."]
 PAL = lambda c: {"#": c, "o": "pearl", "e": "plum", "f": "yellow", "r": "red"}
 # U+1CC02-1CC04 in the code chart: one figure whose head leads in the named direction.
 STICK = [".....##.....", "....####....", "....####....", ".....##.....", "..########..", ".#...##...#.", ".....##.....", ".....##.....", "....#..#....", "...#....#...", "..#......#..", ".##......##."]
-RAMPS["bombblack"] = dict(highlight="#9488B4", core="#54456F", falloff="#3D2F54", deep="#2E1E3D", bounce="#8A5CA6")
+RAMPS["bombblack"] = dict(highlight="#A294C2", core="#6C5A8E", falloff="#584778", deep="#493964", bounce="#9868B4")
 
 
 def accent(ramp):

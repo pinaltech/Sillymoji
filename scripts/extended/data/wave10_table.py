@@ -116,7 +116,7 @@ def block(cp):
 
 
 # Noto Sans Symbols Black fills in the counters of these dense signs
-ITEMS = [(cp, "SM" if k == "SB" and (block(cp) == "alch" or block(cp) == "tech" and "apl" not in name(cp)) else k) for cp, k in INVENTORY]
+ITEMS = [(cp, "SM" if k == "SB" and (block(cp) == "alch" or block(cp) == "tech" and "apl" not in name(cp)) else k) for cp, k in INVENTORY if cp not in (0x261a, 0x261b)]  # the black indexes are hands (wave 14)
 
 SUB = {"misc": "misc-symbol", "ding": "dingbat", "orn": "ornament", "tech": "tech", "arrows": "arrow", "msa": "arrow", "geo": "geometric",
        "alch": "alchemy", "music": "music", "encl": "enclosed", "cjk": "cjk", "legacy": "legacy"}
@@ -129,8 +129,38 @@ SQUARED = {0x1F18B: ("IC", "red"), 0x1F18C: ("PA", "red"), 0x1F18D: ("SA", "red"
            0x1F1A2: ("22.2", "navy"), 0x1F1A6: ("HC", "teal"), 0x1F1AA: ("SHV", "purple")}
 
 
+# kana and hour squares whose ticks and characters weld when the Black outline is grown
+OPEN_SQUARES = {
+    0x3304, 0x3307, 0x330E, 0x330F, 0x3310, 0x3311, 0x3313, 0x3315, 0x3316, 0x3318, 0x3319, 0x331A,
+    0x331B, 0x331F, 0x3321, 0x3324, 0x3325, 0x3326, 0x332B, 0x332D, 0x332E, 0x3331, 0x3332, 0x3334,
+    0x333B, 0x333C, 0x333E, 0x3340, 0x334A, 0x334B, 0x334C, 0x334E, 0x3354, 0x3356, 0x3358, 0x3359,
+    0x335A, 0x335B, 0x335C, 0x335D, 0x335E, 0x335F, 0x3360, 0x3361, 0x3362, 0x3363, 0x3364, 0x3365,
+    0x3366, 0x3367, 0x3368, 0x3369, 0x336A, 0x336B, 0x336C, 0x336D, 0x336E, 0x336F, 0x3370,
+}
+
+
+# box sizes that give a series one scale; SVG matrices keep two decimals, so each is exact: 0.12 (full stop), 0.1 (parenthesized)
+SERIES_SIZE = {0x2491: 95.64, 0x2492: 91.32, 0x2498: 88.56, 0x249A: 94.68, 0x3229: 95, 0x323F: 95}
+
+
+# circled sans-serif digits, one teal family apart from the blue 2460 and navy 2776 series
+RESTYLED = {cp: ("dingnum" if cp < 0x278A else "dingneg", "teal") for cp in range(0x2780, 0x2794)}
+RESTYLED.update({0x1F10B: ("dingnum", "teal"), 0x1F10C: ("dingneg", "teal")})
+RESTYLED.update({cp: ("sqnum", "navy") for cp in range(0x3248, 0x3250)})
+RESTYLED.update({0x1F12B: ("italic", "teal"), 0x1F12C: ("italic", "teal"), 0x1F18A: ("xsq", "red")})
+
+
 def classify(cp):
     """(style, ramp, size, grow, sub, group) for one codepoint."""
+    st, ramp, size, grow, sub, group = _classify(cp)
+    st, ramp = RESTYLED.get(cp, (st, ramp))
+    if cp in OPEN_SQUARES:
+        grow = 0
+    size = SERIES_SIZE.get(cp, size)
+    return (st, ramp, size, grow, sub, group)
+
+
+def _classify(cp):
     n, b = name(cp), block(cp)
     if cp in SQUARED:
         return ("squared", SQUARED[cp][1], 0, 0, SUB[b], "Symbols")

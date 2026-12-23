@@ -8,7 +8,7 @@ MUS = N + "NotoMusic-Regular.ttf"
 ADW = "/usr/share/fonts/Adwaita/AdwaitaMono-Bold.ttf"
 MONO = N + "NotoSansMono-Black.ttf"
 
-# (codepoint, ramp) -> glyph on a pearl tablet                                           sub-group
+# (codepoint, ramp) -> freestanding glyph                                                 sub-group
 PICTO = [(0x1F6F2, "blue"), (0x1F6D3, "gold"), (0x1F6D4, "red"), (0x1F6C9, "blue"), (0x1F6CA, "pink"),
          (0x1F322, "blue"), (0x1F323, "orange"), (0x1F3F1, "teal"), (0x1F3F2, "navy")]
 # (text, ramp, size)
@@ -17,8 +17,8 @@ BADGES = {0x1F19B: ("3D", "purple", 62), 0x1F19D: ("2K", "blue", 62), 0x1F19E: (
           0x1F1A0: ("5.1", "navy", 66), 0x1F1A1: ("7.1", "navy", 66), 0x1F1A8: ("HI-RES", "purple", 84), 0x1F1A9: ("LOSSLESS", "teal", 78),
           0x1F19C: ("SS", "pink", 62)}
 # (codepoint, ramp, size, grow)  -> bare satin glyph
-STARS = [(0x2726, "yellow", 104, 3.0), (0x2727, "yellow", 104, 0.8), (0x2BE8, "gold", 100, 2.0), (0x2BE9, "gold", 100, 2.0), (0x272A, "orange", 100, 1.0),
-         (0x272F, "gold", 100, 1.5), (0x2730, "orange", 100, 0.8), (0x269D, "yellow", 100, 0.8), (0x273F, "pink", 100, 2.0), (0x2740, "rose", 100, 0.8),
+STARS = [(0x2726, "yellow", 104, 3.0), (0x2727, "yellow", 104, 4.5), (0x2BE8, "gold", 100, 2.0), (0x2BE9, "gold", 100, 2.0), (0x272A, "orange", 100, 1.0),
+         (0x272F, "gold", 100, 1.5), (0x2730, "orange", 100, 3.6), (0x269D, "yellow", 100, 0.8), (0x273F, "pink", 100, 2.0), (0x2740, "rose", 100, 0.8),
          (0x2741, "purple", 100, 1.0), (0x2745, "teal", 100, 1.0), (0x2746, "blue", 100, 1.0), (0x2756, "teal", 100, 1.5), (0x1F67E, "green", 100, 0.6)]
 OFFICE = [(0x1F5D8, "blue"),
           (0x1F5E4, "orange"), (0x1F5E5, "orange"), (0x1F5E6, "orange"), (0x1F5E7, "orange"), (0x1F66C, "red"), (0x1F66D, "red"),
@@ -26,7 +26,8 @@ OFFICE = [(0x1F5D8, "blue"),
 KEYS = [(0x2302, "red"), (0x2399, "blue"), (0x239A, "blue"), (0x2B7E, "blue"), (0x2B90, "blue"), (0x2388, "blue"), (0x23DA, "teal"), (0x1CC08, "lime"),
         (0x1CC10, "lime"), (0x1CC11, "lime"), (0x1CC15, "lime"), (0x1CC16, "lime")]
 TERMINAL = (0x1CC08, 0x1CC10, 0x1CC11, 0x1CC15, 0x1CC16)  # Legacy Computing art, same tablet as its block
-BARE = (0x2302, 0x2399, 0x239A, 0x2B7E, 0x2B90, 0x2388, 0x23DA, 0x1F6C9, 0x1F6CA, 0x1F5D8, 0x1F5E4, 0x1F5E5, 0x1F5E6, 0x1F5E7)
+BARE = (0x2302, 0x2399, 0x239A, 0x2B7E, 0x2B90, 0x2388, 0x23DA, 0x1F6C9, 0x1F6CA, 0x1F5D8, 0x1F5E4, 0x1F5E5, 0x1F5E6, 0x1F5E7,
+        0x1F322, 0x1F323, 0x1F3F1, 0x1F3F2, 0x1F66C, 0x1F66D, 0x1F66E, 0x1F66F, 0x1F6D3)
 TRI = [0x23F4, 0x23F5, 0x23F6, 0x23F7]
 MUSIC = [(0x1D11E, "purple", 108), (0x1D122, "purple", 100), (0x1D121, "purple", 100), (0x1D110, "blue", 90), (0x1D10B, "blue", 100), (0x1D10C, "blue", 100),
          (0x1D15D, "purple", 56), (0x1D15E, "purple", 96), (0x1D15F, "purple", 96), (0x1D160, "purple", 96), (0x1D161, "purple", 96)]

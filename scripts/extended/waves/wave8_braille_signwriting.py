@@ -2,14 +2,17 @@
 Kaktovik numerals, Japanese square tiles, OCR icons, Roman/runic/Egyptian/Anatolian pictographs, Tai Xuan Jing, Braille and SignWriting.
 Font glyph outlines (SIL OFL Noto fonts) come from extract_fonts4.py -> font_data4.py; everything else is drawn."""
 import math
+import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
 from waves.wave3_retro_xiangqi import bell
+from waves import hiero
 from waves.wave5_pictographs import tablet
 from objlib import *  # noqa: F401,F403
 from reg import sym
 import symlib
+from symlib import mm, S, T as TR
 from data import font_data4
 from data import wave8_table as T
 
@@ -17,6 +20,28 @@ symlib.GLYPHS.update(font_data4.GLYPHS)
 N = T.name_of
 
 # ------------------------------------------------------------------------------ font-based glyphs
+# Deep matte amber: the gold tile's bloom sat behind the white characters.
+MATTE_TILE = {0x337F: dict(highlight="#D9962F", core="#C07A1C", falloff="#9C5716", deep="#70401E", bounce="#E0935A")}
+# (line, fill_below): lighter where stripes, spokes or zigzag gaps would close
+ANA_FIT = {0x14400 + o: (5.2, 0.6) for o in (0x74, 0x10F, 0x13A, 0x143, 0xE3)}
+FLAT = (0x1F776, 0x1F7C2, 0x1F7C6, 0x2299)  # gold and amber used for their colour: no metal hotspot
+
+
+def nudged_shape(cp, size, grow):
+    """text_shape "box" for one glyph, with each contour moved by its SIGN_NUDGE offset before fitting."""
+    parts = []
+    for d, (dx, dy) in zip(re.findall(r"M[^M]+", symlib.GLYPHS[chr(cp)][1]), T.SIGN_NUDGE[cp], strict=True):
+        parts.append((d, symlib.path_bbox(d), (1, 0, 0, 1, dx, dy)))
+    x0, y0 = (min(bb[i] + m[4 + i] for _, bb, m in parts) for i in (0, 1))
+    x1, y1 = (max(bb[i + 2] + m[4 + i] for _, bb, m in parts) for i in (0, 1))
+    sc = size / max(x1 - x0, y1 - y0)
+    fit = mm(TR(64, 64), mm(S(sc), TR(-(x0 + x1) / 2, -(y0 + y1) / 2)))
+    sh = Shape()
+    for d, bb, m in parts:
+        sh._add("fill", f'd="{d}"', bb, grow / sc, mm(fit, m))
+    return sh
+
+
 for _cp, _f, _r, _st, _sz, _gr, _sub in T.ITEMS:
     if chr(_cp) not in font_data4.GLYPHS:
         continue
@@ -25,22 +50,24 @@ for _cp, _f, _r, _st, _sz, _gr, _sub in T.ITEMS:
         ch = chr(cp)
         if st == "tab":
             tablet(g)
-            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r, gloss=False, crown=0.15)  # a white bloom greys out thin dark ink
+            size, grow = T.SIGN_FIT.get(cp, (sz, gr))
+            sh = nudged_shape(cp, size, grow) if cp in T.SIGN_NUDGE else text_shape(ch, 64, 64, size, "box", grow)
+            Z(g, sh, r, gloss=False, crown=0.15)  # a white bloom greys out thin dark ink
         elif st == "tile":
-            P(g, rr(8, 8, 112, 112, 26), r, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
+            P(g, rr(8, 8, 112, 112, 26), MATTE_TILE.get(cp, r), sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             P(g, text_shape(ch, 64, 64, sz, "box", gr), "pearl", sh=False, bbox=(14, 14, 114, 114), gloss=False, flat=True)
         elif st == "egy":
             P(g, rr(12, 12, 104, 104, 26), "navy", sh=True, bbox=(12, 12, 116, 116), gloss=True)
-            Z(g, text_shape(ch, 64, 64, sz, "box", gr), "gold")
+            hiero.sign(g, cp)
         elif st == "rune":
             P(g, rr(12, 8, 104, 112, 30), "rock", sh=True, bbox=(12, 8, 116, 120), gloss=True)
             Z(g, text_shape(ch, 64, 64, sz, "box", gr), r)
         elif st == "disc":
             P(g, circ(64, 64, 56), "terra", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-            Z(g, Shape().ring(64, 64, 48, 2.6), "plum", bbox=(14, 14, 114, 114), op=0.35)
-            P(g, text_shape(ch, 64, 64, sz, "box", gr), r, sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
+            I(g, Shape().disc(64, 64, 49), "#FFC9A0", op=0.42)  # lighter field so the plum sign separates
+            P(g, hiero.thick(cp, 82, *ANA_FIT.get(cp, (6.6, 2.6)))[0], r, sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
         else:
-            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r)
+            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r, **({"shine": False} if cp in FLAT else {}))
     sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st in ("tab", "egy", "rune", "tile") else ""))(_fg)
 
 # ------------------------------------------------------------------------------ geometric targets, pies, squares, lozenge
@@ -70,25 +97,24 @@ def _(g):
     ball(g, 64, 64, 30, "blue", sh=False, crown=0.5)
 
 
-@sym("1f78b", "round target: a red ring with crosshair ticks and a red centre dot over a pearl disc")
+@sym("1f78b", "round target: two concentric red rings around a solid red dot on a pearl disc")
 def _(g):
     disc_base(g)
-    Z(g, Shape().ring(64, 64, 44, 9) + ln(64, 8, 64, 34, 8) + ln(64, 94, 64, 120, 8) + ln(8, 64, 34, 64, 8) + ln(94, 64, 120, 64, 8), "red", bbox=(4, 4, 124, 124))
-    P(g, circ(64, 64, 7), "red", sh=False, bbox=(57, 57, 71, 71), gloss=True)
+    Z(g, Shape().ring(64, 64, 45, 9) + Shape().ring(64, 64, 26, 9), "red", bbox=(14, 14, 114, 114))
+    P(g, circ(64, 64, 10), "red", sh=False, bbox=(54, 54, 74, 74), gloss=True)
 
 
-@sym("1f796", "square target: a red rounded-square ring with crosshair ticks and a red centre dot")
+@sym("1f796", "square target: two nested red square outlines around a solid red square on a pearl tile")
 def _(g):
     P(g, rr(14, 14, 100, 100, 18), "pearl", hem=True, sh=True, bbox=(14, 14, 114, 114), gloss=False)
-    Z(g, Shape().stroke(rr_d(21, 21, 86, 86, 12), 9) + ln(64, 8, 64, 34, 8) + ln(64, 94, 64, 120, 8) + ln(8, 64, 34, 64, 8) + ln(94, 64, 120, 64, 8), "red", bbox=(4, 4, 124, 124))
-    P(g, circ(64, 64, 7), "red", sh=False, bbox=(57, 57, 71, 71), gloss=True)
+    Z(g, Shape().stroke(rr_d(24, 24, 80, 80, 8), 9) + Shape().stroke(rr_d(42, 42, 44, 44, 4), 9), "red", bbox=(19, 19, 109, 109))
+    P(g, rr(55, 55, 18, 18, 2), "red", sh=False, bbox=(55, 55, 73, 73), gloss=True)
 
 
-@sym("1f79c", "diamond target: a red diamond ring with crosshair ticks and a red centre dot")
+@sym("1f79c", "diamond target: two nested red diamond outlines on a pearl diamond")
 def _(g):
     P(g, rpoly([(64, 8), (120, 64), (64, 120), (8, 64)], 10), "pearl", hem=True, sh=True, bbox=(8, 8, 120, 120), gloss=False)
-    Z(g, Shape().stroke(rpoly([(64, 26), (102, 64), (64, 102), (26, 64)], 6), 9) + ln(64, 8, 64, 22, 7) + ln(64, 106, 64, 120, 7) + ln(8, 64, 22, 64, 7) + ln(106, 64, 120, 64, 7), "red", bbox=(4, 4, 124, 124))
-    P(g, circ(64, 64, 7), "red", sh=False, bbox=(57, 57, 71, 71), gloss=True)
+    Z(g, Shape().stroke(rpoly([(64, 20), (108, 64), (64, 108), (20, 64)], 5), 9) + Shape().stroke(rpoly([(64, 42), (86, 64), (64, 86), (42, 64)], 4), 9), "red", bbox=(16, 16, 112, 112))
 
 
 for _cp, (_a0, _a1, _nm) in {0x25D0: (90, 270, "left half"), 0x25D1: (-90, 90, "right half"), 0x25D2: (0, 180, "lower half"), 0x25D3: (180, 360, "upper half"),
@@ -148,7 +174,7 @@ DIGRAMS = [(0, 2), (1, 2), (2, 0), (2, 1), (2, 2)]
 def txj_line(g, y, state):
     segs = {0: [(24, 104)], 1: [(24, 54), (74, 104)], 2: [(24, 44), (54, 74), (84, 104)]}[state]
     for x0, x1 in segs:
-        P(g, rr(x0, y - 6, x1 - x0, 12, 4), "gold", sh=False, bbox=(x0, y - 6, x1, y + 6), gloss=True)
+        P(g, rr(x0, y - 6, x1 - x0, 12, 4), "gold", sh=False, bbox=(x0, y - 6, x1, y + 6), shine=False)
 
 
 def txj(g, states):

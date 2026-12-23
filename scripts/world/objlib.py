@@ -175,10 +175,11 @@ def finish(g, shadow_op=0.2):
     return g
 
 
-def dark_rim(g, d, op=0.55, k=(3.0, 3.4), color="#B3BCFF"):
+def dark_rim(g, d, op=0.55, k=(3.0, 3.4), color="#B3BCFF", flood=False):
     """Lower-right inner rim for near-black objects (the 15.2 separation rule applied to objects): the band of
     the silhouette NOT covered by a copy of itself shifted up-left (k), feathered and filled periwinkle.  It lies inside
-    the object, so there is no halo on white UI, and it sits on the edge facing away from the 315 deg key light."""
+    the object, so there is no halo on white UI, and it sits on the edge facing away from the 315 deg key light.
+    flood paints a full rect through the mask: the font build loses the clip on some stroked glyph outlines."""
     shape = sh_of(d, 0) if not isinstance(d, Shape) else d
     if g.xf:
         shape = shape.tf(g.xf)
@@ -186,7 +187,8 @@ def dark_rim(g, d, op=0.55, k=(3.0, 3.4), color="#B3BCFF"):
     mid, b = g.i(f"drm{g.k}"), g.blur(1.1)
     g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{shape.render("#FFFFFF")}'
                   f'<g transform="translate({f(-k[0])} {f(-k[1])})" filter="url(#{b})">{shape.render("#0A0006")}</g></mask>')
-    g.layer(f"drim{g.k}", f'<g mask="url(#{mid})" opacity="{op}">{shape.render(color)}</g>')
+    paint = f'<rect x="0" y="0" width="128" height="128" fill="{color}" />' if flood else shape.render(color)
+    g.layer(f"drim{g.k}", f'<g mask="url(#{mid})" opacity="{op}">{paint}</g>')
 
 
 def write_to(g, out_dir):

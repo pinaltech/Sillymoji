@@ -7,7 +7,7 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "people"))
 import hands as H  # noqa: E402
 import reg  # noqa: E402
-from kit_lane_B import palette  # noqa: E402
+from kit_lane_B import palette, poly_d, rrect_pts, solid  # noqa: E402
 
 GLOVE = palette([(0, "#A78BC9"), (30, "#6B4F8A"), (58, "#4A3266"), (84, "#33204A"), (100, "#241335")],
                 "#9A5CB8", "#1E1129", "#1E1129", "#1B0E26", "#C3A9E6", "#CDB6EA")
@@ -23,8 +23,17 @@ def hand(stem, look, pose_fn, tone=""):
     reg.sym(stem, look)(fn)
 
 
+def sleeve(x0, y0, x1, y1, ramp):
+    """A cloth cuff: the gold ramp is only its colour, so it takes no metal hotspot."""
+    def fn(d, pl, tones):
+        pts = rrect_pts(pl, x0, y0, x1, y1, 7.0)
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return solid(d, "cuff", poly_d(pts, close=True), (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False, shine=False)
+    return fn
+
+
 def cuffed(parts, seams, mirror, rot, ramp, **kw):
-    return H.Pose([H.Group(parts, seams, **kw)], mirror=mirror, rot=rot, over=H.cuff(-29, 54, 29, 78, ramp), extra_bbox=[(-29, 78), (29, 78)])
+    return H.Pose([H.Group(parts, seams, **kw)], mirror=mirror, rot=rot, over=sleeve(-29, 54, 29, 78, ramp), extra_bbox=[(-29, 78), (29, 78)])
 
 
 def turned(pose, mirror=None, rot=None):
@@ -33,26 +42,29 @@ def turned(pose, mirror=None, rot=None):
     return pose
 
 
-def palm_index(mirror, rot):
-    parts, seams = H.point_hand("index", "palm", wrist=True)
-    return cuffed(parts, seams, mirror, rot, "blue", seam_op=0.58)
+def palm_index(mirror, rot, ramp="blue"):
+    parts, seams = H.point_hand("index", "palm", wrist=True, crease=False)
+    return cuffed(parts, seams, mirror, rot, ramp, seam_op=0.58)
 
 
 def back_index(point):
     mirror, rot = UP[point]
-    parts, seams = H.point_hand("index", "back")
+    parts, seams = H.point_hand("index", "back", flush_pinky=True)
     return cuffed(parts, seams, mirror, rot, "gold", seam_op=0.8)
 
 
-def side_index(point, ramp):
-    """Hand seen from the thumb side: the index runs along the back of the hand, the thumb lies on the near side and only
-    the curled middle finger shows past it on the palm side."""
-    mirror, rot = UP[point]
-    palm = H.blob([(-23, -4), (-25, 12), (-24, 30), (-22.5, 46), (-22, 58), (-22, 72), (22, 72), (22, 58), (22, 46), (25, 30), (25, 12), (20, -2), (8, -9), (-10, -10)], name="palm")
-    index = H.ext(H.chain([(-12, 6, 9.4), (-12, -49, 8.9)], cast=True))
-    curl = H.as_body(H.chain(H.smooth([(7, -7, 9.2), (16, -3, 10.4), (19, 7, 10.6), (13, 16, 9.4)], 4), cast=True))  # too bent for a tube highlight
-    thumb = H.melt(H.smooth([(-6, 40, 11), (-5, 24, 10.6), (0, 8, 9.8), (1, -6, 9.0)], 4), split=0.4)
-    return cuffed([index, palm, curl] + thumb, [], mirror, rot, ramp)
+def side_index(mirror, rot, ramp):
+    """The side-on fist of 1f91b/1f91c with its top finger roll straightened out into the pointing index: the other three
+    curled fingers step down the palm side and the short flat thumb lies along the index."""
+    heel, *rolls, front = H.side_fist_groups("fold", wrist=True)
+    rolls = [r for r in rolls if r.tag != "index"]
+    index = H.Group([H.chain([(-12, -1.5, 9.6), (73, -1.5, 8.6)], cast=True, sheen=True)], tag="index", share="fist", shadow_k=0.72)
+    front.parts[1:] = H.melt(H.smooth([(-20, 6, 9.4), (-10, -5.5, 9.4), (2, -9, 8.6), (13, -9, 7.6)], 5), split=0.4, sheen=False)
+    front.shadow_on = front.shadow_on + ("index",)
+    # the thumb lies lower than on a fist, so the pad's top corner comes down with it instead of poking out as a nib
+    front.parts[0].pts[7:11] = [(-44, 3), (-34, -3), (-23, -9.5), (-13, -12.5)]
+    return H.Pose([heel, *rolls, index, front], mirror=mirror, rot=rot, over=sleeve(-72, -2, -48, 52, ramp),
+                  extra_bbox=[(-72, -2), (-72, 52)])
 
 
 def back_thumb(mirror, rot):
@@ -76,21 +88,19 @@ def writing_left():
 
 
 def back_victory():
-    X, top, r = (-17.0, 0.5, 19.0, 29.8), (0, 0, -10, -3), (0, 0, 8.6, 7.4)
-    parts, _ = H.point_hand("index", "back")
+    X, top, r = (-17.0, -0.5, 15.5, 26.8), (0, -13, -10, -6.5), (0, 8.4, 8.4, 7.4)
+    parts, _ = H.point_hand("index", "back", flush_pinky=True)
     # keep the hand and its tucked thumb, swap the pointing finger and knuckles for a V
     body = [p for p in parts if p.name == "palm" or (p.kind == "chain" and len(p.pts) > 2)]
-    knuckles = []
-    for i in (2, 3):
-        k = H.ext(H.chain([(X[i], top[i], r[i]), (X[i], top[i] + 10, r[i])], cast=True, sheen=False))
+    middle, *knuckles = [H.ext(H.chain([(X[i], top[i] + 2.5, r[i]), (X[i], top[i] + 12, r[i])], cast=True, sheen=False)) for i in (1, 2, 3)]
+    for k in knuckles:
         k.over_ok = True
-        knuckles.append(k)
     raised = [H.finger(-16, 2, 58, -11, cast=True), H.finger(1, 0, 62, 8, cast=True)]
-    return cuffed(raised + knuckles[::-1] + body, H.stub_seams(knuckles, t0=0.1, t1=1.9), True, 0, "blue")
+    return cuffed(raised + knuckles[::-1] + body, H.stub_seams([middle] + knuckles, t0=0.1, t1=1.9), True, 0, "blue")
 
 
 hand("1f58e", "a yellow left hand writing with a violet pen that leaves a violet squiggle at the lower right", writing_left)
-hand("1f58f", "a yellow OK gesture turned upside down, thumb and index finger curled into a ring and three fingers pointing down", lambda: turned(H.pose_ok(), rot=177))
+hand("1f58f", "a yellow OK gesture turned on its side, thumb and index finger curled into a ring and three fingers fanned to the upper left", lambda: turned(H.pose_ok_loop(), rot=-40))
 hand("1f591", "an open yellow hand with the fingers splayed wide and the thumb on the right", lambda: turned(H.pose_splayed(), mirror=True))
 hand("1f592", "a yellow thumbs-up seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(True, 0))
 hand("1f593", "a yellow thumbs-down seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(False, 180))
@@ -101,9 +111,13 @@ for _s, _m, _r, _w in (("261c", True, -90, "left"), ("261e", False, 90, "right")
          lambda m=_m, r=_r: palm_index(m, r))
 
 _DIR = {"l": "left", "r": "right", "u": "up", "d": "down"}
+_SIDE = {"l": (True, 0), "r": (False, 0), "u": (False, -90), "d": (True, -90)}
 for _s, _p, _dark in (("1f598", "l", 0), ("1f599", "r", 0), ("1f59e", "u", 0), ("1f59f", "d", 0),
                       ("1f59a", "l", 1), ("1f59b", "r", 1), ("1f5a0", "u", 1), ("1f5a1", "d", 1)):
     hand(_s, f"a {'plum-gloved hand in a gold cuff' if _dark else 'yellow hand in a blue cuff'} seen from the thumb side, the index finger pointing {_DIR[_p]}",
-         lambda p=_p, c="gold" if _dark else "blue": side_index(p, c), GLOVE if _dark else "")
+         lambda p=_p, c="gold" if _dark else "blue": side_index(*_SIDE[p], c), GLOVE if _dark else "")
+for _s, _p in (("261a", "l"), ("261b", "r")):
+    hand(_s, f"the palm side of a plum-gloved hand in a gold cuff, thumb folded over the curled fingers and the index finger pointing {_DIR[_p]}",
+         lambda m=_p == "l", r=-90 if _p == "l" else 90: palm_index(m, r, "gold"), GLOVE)
 for _s, _p in (("1f59c", "l"), ("1f59d", "r"), ("1f5a2", "u"), ("1f5a3", "d")):
     hand(_s, f"the back of a plum-gloved hand in a gold cuff with the index finger pointing {_DIR[_p]}", lambda p=_p: back_index(p), GLOVE)

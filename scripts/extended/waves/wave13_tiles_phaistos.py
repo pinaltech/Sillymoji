@@ -52,7 +52,8 @@ for _cp in T.PHAISTOS:
 
 def control(g, cp):
     tablet(g, "plum")
-    Z(g, text_shape(chr(cp), 64, 64, 70, "box", 0.8), "lime", bbox=(14, 14, 114, 114), gloss=False)
+    size, grow = (88, 1.2) if cp <= 0x2420 else (70, 0.8)  # diagonal letter abbreviations need the whole tablet at 16px
+    Z(g, text_shape(chr(cp), 64, 64, size, "box", grow), "lime", bbox=(14, 14, 114, 114), gloss=False)
 
 
 for _cp in T.CONTROL:
@@ -88,25 +89,30 @@ sym("2427", f"{T.name(0x2427)}: a lime square checkerboard in a thin frame on a 
 sym("2428", f"{T.name(0x2428)}: a lime upright rectangular checkerboard in a thin frame on a plum terminal tablet")(lambda g: checker(g, 3, 5, 40, 26, 48, 76))
 
 
-@sym("2429", f"{T.name(0x2429)}: a lime medium-shade dot grid in a thin frame on a plum terminal tablet")
+@sym("2429", f"{T.name(0x2429)}: a lime medium-shade checkerboard of wide bricks on a plum terminal tablet")
 def _(g):
     tablet(g, "plum")
     s = Shape()
     for r in range(8):
-        for c in range(8):
-            if (r + c) % 2 == 0:
-                s = s.disc(33 + c * 8.9, 33 + r * 8.9, 2.6)
-    Z(g, s + Shape().stroke(rr(26, 26, 76, 76, 4), 3.5), "lime", bbox=(14, 14, 114, 114), gloss=False)
+        for c in range(r % 2, 4, 2):
+            s = s.fill(rr(22 + c * 21, 22 + r * 10.5, 21, 10.5, 1))
+    Z(g, s, "lime", bbox=(14, 14, 114, 114), gloss=False)
 
 
 # ------------------------------------------------------------------------------ Letterlike Symbols
+# the chart's script capitals are hairlines; the wide H and M are fitted smallest, so they need more
+SCRIPT_WEIGHT = {0x210B: 2.4, 0x2110: 1.6, 0x2112: 1.6, 0x211B: 1.6, 0x212C: 1.6, 0x2131: 1.6, 0x2133: 1.7}
+
+
 def letterlike(g, cp):
     r = T.TABLET.get(cp)
     if r:
         tablet(g)
         Z(g, text_shape(chr(cp), 64, 64, 76, "box", 1.6), r, bbox=(20, 20, 108, 108))
     else:
-        Z(g, text_shape(chr(cp), 64, 64, 92, "box", 1.6), T.letterlike_ramp(cp), bbox=(14, 14, 114, 114))
+        ramp = T.letterlike_ramp(cp)
+        grow = 1.6 + SCRIPT_WEIGHT.get(cp, 0)
+        Z(g, text_shape(chr(cp), 64, 64, 92, "box", grow), ramp, bbox=(14, 14, 114, 114), shine=False if ramp == "gold" else None)
 
 
 for _cp in T.LETTERLIKE:

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1d16d desc-1d16d">
   <title id="title-1d16d">Musical symbol combining augmentation dot (U+1D16D)</title>
-  <desc id="desc-1d16d">Sillymoji musical symbol combining augmentation dot: musical symbol combining augmentation dot: a satin purple music mark</desc>
+  <desc id="desc-1d16d">Sillymoji musical symbol combining augmentation dot: musical symbol combining augmentation dot: a small satin purple music dot</desc>
 
   <defs>
-    <mask id="s1d16d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M13.5 -245.5Q0 -260 0 -278Q0 -296 13.5 -310.5Q27 -325 47 -325Q67 -325 80.5 -310.5Q94 -296 94 -278Q94 -260 80.5 -245.5Q67 -231 47 -231Q27 -231 13.5 -245.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.24" stroke-linejoin="round" transform="matrix(0.89 0 0 0.89 22 312.43)" /></mask>
-    <radialGradient id="s1d16d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s1d16d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1d16d-p0-mask"><circle cx="64" cy="64" r="19" /></clipPath>
+    <radialGradient id="s1d16d-p0-base" gradientUnits="userSpaceOnUse" cx="62.1" cy="57.92" r="28.12" fx="56.4" fy="49.56"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d16d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="84.14" r="17.48"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d16d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d16d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d16d-p0-bounce)" /></g>
+    <g clip-path="url(#s1d16d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d16d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d16d-p0-bounce)" /></g>
   </g>
 </svg>

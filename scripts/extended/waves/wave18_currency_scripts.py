@@ -5,6 +5,7 @@ Outlines are SIL OFL Noto glyphs (extract.py --target fonts9 -> font_data9.py); 
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape
 from waves.wave2_board_astro import Z, ln, pol, strk
+from waves import hiero
 from waves.wave5_pictographs import tablet
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -79,7 +80,20 @@ def long_arrow(left, right, bar):
 
 for _cp, (_a, _b, _c) in T.SINGLE.items():
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin blue arrow")(lambda g, s=long_arrow(_a, _b, _c): Z(g, s, "blue", bbox=(8, 34, 120, 94), gloss=False))
-bare([c for c in T.ARROWS if c not in T.SINGLE], "blue", 102, 3.8, "arrow")
+bare([c for c in T.ARROWS if c not in T.SINGLE and c != 0x27FF], "blue", 102, 3.8, "arrow")
+
+
+def squiggle():
+    """Drawn: the font's six teeth fuse into a saw band at 24px."""
+    d, x, w, a = "M 13 64", 13.0, 15.4, 20
+    for i in range(5):
+        y = 64 - a if i % 2 == 0 else 64 + a
+        d += f" C {x + w * .36:.1f} {y} {x + w * .64:.1f} {y} {x + w:.1f} 64"
+        x += w
+    return Shape().stroke(d + " L 113 64", 11) + Shape().stroke("M 92 40 L 116 64 L 92 88", 11)
+
+
+sym("27ff", f"{T.name(0x27FF)}: a satin blue arrow with a wavy shaft")(lambda g: Z(g, squiggle(), "blue", bbox=(8, 34, 120, 94), gloss=False))
 
 # (size, centre y): punctuation and the short-twig staves would otherwise be blown up to the height of a full letter
 RUNE_FIT = {0x16EB: (24, 64), 0x16EC: (52, 64), 0x16ED: (40, 64), 0x16CC: (34, 48), 0x16CD: (40, 51), 0x16E7: (34, 80)}
@@ -90,14 +104,42 @@ for _cp in T.RUNES:
         Z(g, text_shape(chr(cp), 64, y, size, "box", 2.0), "yellow")
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin yellow rune on a rounded stone")(_rune)
 
-for _cp in T.RODS:
-    def _rod(g, cp=_cp):
+# Every rod edge sits on the 8px grid, so digits stay countable at 16px.
+# count -> (thickness, first edge, pitch) across the 80px span 24..104
+ROD_STACK = {1: (16, 56, 0), 2: (16, 40, 32), 3: (16, 32, 24), 4: (8, 24, 24), 5: (8, 24, 16)}
+# parallel rods under or beside the five-rod of 6-9 -> (thickness, far edge, pitch)
+ROD_UNDER = {1: (16, 104, 0), 2: (16, 104, 24), 3: (8, 104, 16), 4: (8, 104, 16)}
+
+
+def rods(tens, digit):
+    """(x, y, w, h) per rod: unit digits lie flat, tens digits are the same count stood upright."""
+    if digit <= 5:
+        t, first, pitch = ROD_STACK[digit]
+        flat = [(24, first + i * pitch, 80, t) for i in range(digit)]
+        return [(y, x, h, w) for x, y, w, h in flat] if tens else flat
+    n = digit - 5
+    if tens:  # five-rod on top, upright rods below it
+        t, first, pitch = ROD_STACK[n]
+        return [(24, 24, 80, 16)] + [(first + i * pitch, 40, t, 64) for i in range(n)]
+    t, edge, pitch = ROD_UNDER[n]
+    top = edge - t - (n - 1) * pitch
+    return [(56, 24, 16, top - 24)] + [(24, edge - t - i * pitch, 80, t) for i in range(n)]
+
+
+for _i, _cp in enumerate(T.RODS):
+    def _rod(g, tens=_i >= 9, digit=_i % 9 + 1):
         tablet(g)
-        Z(g, text_shape(chr(cp), 64, 64, 74, "box", 2.0), "navy", gloss=False, crown=0.15)
+        s = Shape()
+        for x, y, w, h in rods(tens, digit):
+            s = s + Shape().fill(rr(x, y, w, h, 3))
+        Z(g, s, "navy", bbox=(24, 24, 104, 104), gloss=False, crown=0.15)
     sym(f"{_cp:x}", f"{T.name(_cp)}: satin navy rods on a pearl tablet")(_rod)
 
 for _cp in T.HIEROGLYPHS:
     def _hi(g, cp=_cp):
         P(g, rr(12, 12, 104, 104, 26), "navy", sh=True, bbox=(12, 12, 116, 116), gloss=True)
-        Z(g, text_shape(chr(cp), 64, 64, 76, "box", 3.0 if cp in T.SPARSE else 1.2), "gold", bbox=(26, 26, 102, 102))
+        if cp in (0x13216, 0x13250):  # water and house signs: few long lines that already read
+            Z(g, text_shape(chr(cp), 64, 64, 76, "box", 3.0), "gold", bbox=(26, 26, 102, 102))
+        else:
+            hiero.sign(g, cp)
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)

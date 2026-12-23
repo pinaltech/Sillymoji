@@ -176,6 +176,7 @@ def ckey(hx):
 
 # layers that contain a hairline drawn round the source image rather than part of the design
 FRAMES = {("pl30", 2), ("fi19", 2)}
+PLUM_HEM = {"bevbr", "clrm"}      # cloths that are plum edge to edge need the stronger hem (spec 13.1)
 TAPER = {"fi19": 0.663}      # share of its height a streamer loses towards the fly
 
 
@@ -202,8 +203,10 @@ def traced_layers(code):
         if i == 0 and full:
             base = key
             continue
+        if ly.get("wave"):      # a panel or building that stays on the wave while the charges settle
+            polys = flaglib.Field(polys)
         if len(polys) == 1:
-            out.append((polys[0], key, None))
+            out.append((flaglib.Field(polys[0]) if isinstance(polys, flaglib.Field) else polys[0], key, None))
         else:
             out.append((polys, key, None, "m", ly.get("rule", "nonzero")))
     return out, (base or (out[0][1] if out else "pearl"))
@@ -223,10 +226,12 @@ JOINED = {
     "ke11": (0.51, 0.5, 0.39), "ke12": (0.5, 0.5, 0.38), "ke13": (0.485, 0.5, 0.21), "ke14": (0.5, 0.5, 0.45),
     "ke16": (0.5, 0.5, 0.35), "ke22": (0.5, 0.5, 0.38), "ke25": (0.5, 0.5, 0.4), "ke39": (0.5, 0.5, 0.28),
     "lk7": (0.615, 0.5, 0.345, 0.02), "ngba": (0.5, 0.5, 0.35, 0.6, 0), "phley": (0.5, 0.5, 0.27), "phsor": (0.5, 0.5, 0.32),
-    "uyfs": (0.51, 0.5, 0.38, 0.6, 0.15),
+    "uyfs": (0.51, 0.5, 0.38, 0.6, 0.15), "phdvo": (0.5, 0.6, 0.27), "phnuv": (0.5, 0.5, 0.37),
 }
 KEEP_BELOW = {"phapa": 0.78}      # lettering under the emblem, from this share of the height down, follows the wave
-KEEP_WAVE = {"canl", "hr20", "ltmr", "ltpn", "usca", "twila", "it62"}      # flags whose charge is built into the field and must follow the wave
+KEEP_WAVE = {"canl", "hr20", "ltmr", "ltpn", "usca", "twila", "it62",      # flags whose charge is built into the field and must follow the wave
+             "chvd", "ke04", "usmd", "ven"}
+ONE_PIECE = {"pkpb"}      # emblems wider than the cluster limit that must still settle as a whole
 
 
 def _near(a, b, gap):
@@ -319,7 +324,8 @@ def settle(code, layers, aspect):
             parts.append((i, [polys[k] for k in g], emblem.union([boxes[k] for k in g])))
     free = [k for k, (i, _, b) in enumerate(parts) if not _on_edge(b) and b[1] < Y0 + H * KEEP_BELOW.get(code, 1) and not isinstance(layers[i][0], flaglib.Field)]
     moved = {}
-    for g in _clusters([parts[k][2] for k in free], 1.2):
+    boxes = [parts[k][2] for k in free]
+    for g in [list(range(len(free)))] if code in ONE_PIECE else _clusters(boxes, 1.2):
         ks = [free[j] for j in g]
         x0, y0, x1, y1 = emblem.union([parts[k][2] for k in ks])
         c = ((x0 + x1) / 2, (y0 + y1) / 2)
@@ -328,7 +334,7 @@ def settle(code, layers, aspect):
         room = 2 * min(c[1] - Y0 - 3, Y0 + H - 3 - c[1]) / (y1 - y0)
         sy = min(s ** 0.5, max(1.0, room)) if s > 1 else s ** 0.5
         sx = sy / s
-        if (x1 - x0) * sx > 0.56 * W or all(_is_box(p) for k in ks for p in parts[k][1]):
+        if (x1 - x0) * sx > 0.56 * W and code not in ONE_PIECE or all(_is_box(p) for k in ks for p in parts[k][1]):
             continue
         for k in ks:
             pts = [[(c[0] + (x - c[0]) * sx, c[1] + (y - c[1]) * sy) for x, y in p] for p in parts[k][1]]
@@ -367,7 +373,7 @@ def build_one(code, name):
                 used.append(k)
     if bk != "pearl" and bk not in used:
         used.append(bk)
-    flaglib.build(stem, title, desc, L, used, base=bk)
+    flaglib.build(stem, title, desc, L, used, base=bk, hem_opacity=0.55 if code in PLUM_HEM else 0.24)
     return stem
 
 

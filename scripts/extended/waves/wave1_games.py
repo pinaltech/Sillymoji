@@ -32,6 +32,7 @@ RAMPS["cardred"] = dict(highlight="#FFB58A", core="#F0384A", falloff="#C21B4B", 
 RAMPS["cardblack"] = dict(highlight="#7A6692", core="#3E2E58", falloff="#2B1A40", deep="#1E1129", bounce="#7A4E94")
 RAMPS["cardback"] = dict(highlight="#8C9CFF", core="#4A5FE0", falloff="#2E3AA8", deep="#1B1F6E", bounce="#8A6BFF")
 RAMPS["alloy"] = dict(highlight="#C3CCEA", core="#8593C4", falloff="#5F6DA3", deep="#3D477A", bounce="#8C9CFF")  # silver that holds on #FFFFFF and #1E1F22
+RAMPS["kanjiamber"] = dict(highlight="#E07800", core="#D46A00", falloff="#C25A00", deep="#8A3A00", bounce="#FFB04A")
 INK = "#3B1A2E"
 
 
@@ -78,83 +79,68 @@ CHESS = [("king", True), ("queen", True), ("rook", True), ("bishop", True), ("kn
          ("king", False), ("queen", False), ("rook", False), ("bishop", False), ("knight", False)]
 
 
-def neck_d(top, w, foot):
-    """Turned body that keeps a real width under the collar, so the head never balances on a point."""
-    return (f"M {64 - w} {top} C {64 - w + 2} {(top + 100) / 2 + 4} {64 - foot + 9} 90 {64 - foot} 101 H {64 + foot} "
-            f"C {64 + foot - 9} 90 {64 + w - 2} {(top + 100) / 2 + 4} {64 + w} {top} Z")
+CHESS_FOOT = rr(28, 98, 72, 18, 8)
+CHESS_SKIRT = "M 50 58 C 52 78 46 90 36 100 H 92 C 82 90 76 78 78 58 Z"
+# per side: ramp, hem, rim options, ink
+CHESS_STYLE = {True: ("chessw", "#B8945C", dict(op=0.5, color="#A87C45", k=(2.4, 2.8)), INKC),
+               False: ("plum", "#B7A9D9", dict(op=0.7, k=(2.6, 3.0)), "#C9B8E8"),
+               "n": ("chessn", "#2E7A70", dict(op=0.5, color="#1F5C5A", k=(2.4, 2.8)), "#E6FFF8")}
 
 
-def chess_style(white):
-    """(ramp, hem, ink) per side; the black side shares the plum and lilac rim of the RGI pawn 265f."""
-    return {True: ("chessw", True, INKC), False: ("plum", "#9C8CC4", "#C9B8E8"), "n": ("chessn", False, "#E6FFF8")}[white]
+KNIGHT_JAW = "C 50 58 56 58 62 54 C 54 68 42 82 40 100"
 
 
-def chess_kit(g, white):
-    ramp, hem, ink = chess_style(white)
-    body = []
-
-    def part(d, bbox, r=0, sh=True, gloss=True):
-        P(g, d, ramp, r=r, sh=sh, hem=hem, bbox=bbox, gloss=gloss)
-        body.append(sh_of(d, r))
-
-    def rim():
-        if white is False:
-            u = body[0]
-            for s in body[1:]:
-                u = u + s
-            dark_rim(g, u, op=0.6, k=(2.2, 2.6))
-    return part, rim, ink
+def knight_head(s, jaw=KNIGHT_JAW, flare=True):
+    """Left-facing horse head and neck, to be set on a foot."""
+    s.fill(f"M 90 100 C 92 78 96 58 84 42 C 78 34 68 28 60 24 L 54 10 L 46 22 C 34 30 22 46 18 62 C 17 68 24 70 30 66 L 44 54 {jaw} Z", 5)
+    return s.fill("M 41 90 C 40 96 37 99 33 101 H 97 C 93 99 90 96 90 90 Z") if flare else s
 
 
-def plinth(part):
-    part(rr(26, 100, 76, 16, 8), (26, 100, 102, 116))
-    part(ell(64, 100, 34, 6), (30, 94, 98, 106), sh=False, gloss=False)
+def knight_marks(g, ink):
+    I(g, Shape().disc(50, 35, 3.4), ink)
+    I(g, "M 64 23 C 79 31 88 46 86 66", ink, w=3.4, op=0.4)
+    I(g, Shape().fill(ell(24, 61, 2.4, 1.7)), ink, op=0.8)
 
 
-def chess_piece(g, kind, white, base=True):
-    part, rim, ink = chess_kit(g, white)
-    if base:
-        plinth(part)
+def chess_shape(kind):
+    s = Shape().fill(CHESS_FOOT)
     if kind == "pawn":
-        part(neck_d(50, 11, 26), (40, 50, 88, 100))
-        part(rr(45, 45, 38, 10, 5), (45, 45, 83, 55))
-        part(circ(64, 30, 17), (47, 13, 81, 47))
+        s.fill(CHESS_SKIRT).disc(64, 30, 20).fill(rr(42, 48, 44, 12, 6))
     elif kind == "rook":
-        part("M 48 54 H 80 L 86 100 H 42 Z", (42, 54, 86, 100))
-        part(rr(44, 44, 40, 11, 4), (44, 44, 84, 55))
-        part("M 40 14 H 52 V 24 H 58 V 14 H 70 V 24 H 76 V 14 H 88 V 46 H 40 Z", (40, 14, 88, 46), r=2)
-        I(g, "M 50 34 L 78 34", ink, w=2.2, op=0.5)
+        s.fill("M 49 46 H 79 C 79 72 82 90 92 100 H 36 C 46 90 49 72 49 46 Z")
+        s.fill("M 38 15 H 50 V 26 H 58.5 V 15 H 69.5 V 26 H 78 V 15 H 90 V 46 H 38 Z", 2).fill(rr(43, 44, 42, 11, 5))
     elif kind == "bishop":
-        part(neck_d(62, 10, 24), (42, 62, 86, 100))
-        part(rr(44, 58, 40, 9, 4.5), (44, 58, 84, 67))
-        part(ell(64, 38, 17, 24), (47, 14, 81, 62))
-        part(circ(64, 11, 6), (58, 5, 70, 17))
-        I(g, "M 58 38 L 72 24", ink, w=4.2)
+        s.fill(CHESS_SKIRT).disc(64, 11, 6.5).fill(ell(64, 38, 18, 24)).fill(rr(42, 56, 44, 12, 6))
     elif kind == "queen":
-        part(neck_d(56, 12, 26), (40, 56, 88, 100))
-        part("M 38 22 L 46 56 H 82 L 90 22 L 77 40 L 64 18 L 51 40 Z", (38, 18, 90, 56), r=2)
-        part(rr(42, 52, 44, 9, 4.5), (42, 52, 86, 61))
-        for x, y in ((38, 20), (51, 14), (64, 10), (77, 14), (90, 20)):
-            if x in (51, 77):
-                part(ln_d(x, 14, x, 40, 3), (x - 2, 14, x + 2, 40), sh=False, gloss=False)
-            part(circ(x, y, 5.2), (x - 6, y - 6, x + 6, y + 6), sh=False)
+        s.fill(CHESS_SKIRT).fill(rr(39, 50, 50, 11, 5.5))
+        s.fill(rpoly([(47, 54), (27, 25), (33, 22), (42, 37), (45, 17), (50, 17), (55.5, 35), (61.5, 13), (66.5, 13), (72.5, 35), (78, 17), (83, 17), (86, 37), (95, 22), (101, 25), (81, 54)], 1.5))
+        for x, y in ((30, 23), (47, 16), (64, 12), (81, 16), (98, 23)):
+            s.disc(x, y, 6.2)
     elif kind == "king":
-        part(neck_d(52, 12, 26), (40, 52, 88, 100))
-        part(Shape().fill(rr(60, 4, 8, 26, 2.5)).fill(rr(51, 11, 26, 8, 2.5)), (51, 4, 77, 30))
-        part("M 40 50 C 36 32 48 26 64 26 C 80 26 92 32 88 50 Z", (36, 26, 92, 50))
-        part(rr(42, 48, 44, 9, 4.5), (42, 48, 86, 57))
-        I(g, "M 46 40 Q 64 32 82 40", ink, w=2.4, op=0.45)
-    else:  # knight: left-facing horse head
-        part("M 90 100 C 92 78 96 58 84 42 C 78 34 68 28 60 24 L 54 10 L 46 22 C 34 30 22 46 18 62 C 17 68 24 70 30 66 L 44 54 C 50 58 56 58 62 54 C 54 68 42 82 40 100 Z",
-             (17, 8, 96, 100), r=5)
-        I(g, Shape().disc(50, 35, 3.4), ink)
-        I(g, "M 64 23 C 79 31 88 46 86 66", ink, w=3.4, op=0.4)
-        I(g, Shape().fill(ell(24, 61, 2.4, 1.7)), ink, op=0.8)
-    rim()
+        s.fill(CHESS_SKIRT).fill(rr(39, 49, 50, 11, 5.5))
+        s.fill(rr(59.5, 5, 9, 27, 3)).fill(rr(50, 11, 28, 9, 3))
+        s.fill("M 48 53 C 47 45 39 43 39 36 C 39 28 51 26.5 64 26.5 C 77 26.5 89 28 89 36 C 89 43 81 45 80 53 Z")
+    else:
+        knight_head(s)
+    return s
 
 
-def ln_d(x0, y0, x1, y1, w):
-    return Shape().line(x0, y0, x1, y1, w)
+def chess_paint(g, s, white, name="piece"):
+    """Pour one piece silhouette, turned by g.xf so the light stays upper left; returns the side's ink."""
+    ramp, hem, rim, ink = CHESS_STYLE[white]
+    lit_s = s.tf(g.xf) if g.xf else s
+    symlib.lit(g, name, lit_s, ramp, bbox=lit_s.bbox(), shadow=None, hem=hem)
+    dark_rim(g, s, **rim)  # objlib.dark_rim applies g.xf itself
+    return ink
+
+
+def chess_union(g, kind, white):
+    """One silhouette per piece, on the foot of the RGI pawn 265f."""
+    ink = chess_paint(g, chess_shape(kind), white)
+    if kind == "bishop":
+        I(g, "M 58 38 L 72 24", ink, w=4.2)
+    elif kind == "knight":
+        knight_marks(g, ink)
 
 
 for _i, (_k, _w) in enumerate(CHESS):
@@ -162,9 +148,9 @@ for _i, (_k, _w) in enumerate(CHESS):
 
     def _mk(k=_k, w=_w):
         def b(g):
-            chess_piece(g, k, w)
+            chess_union(g, k, w)
         return b
-    sym(_stem, f"{'white' if _w else 'black'} chess {_k}: a lineless {'ivory' if _w else 'plum-black'} chess {_k} standing on a round plinth, satin shaded from the upper left")(_mk())
+    sym(_stem, f"{'white' if _w else 'black'} chess {_k}: a lineless {'ivory' if _w else 'plum-black'} chess {_k} standing on a flowing rounded base, satin shaded from the upper left")(_mk())
 
 
 # ------------------------------------------------------------------------------ playing cards
@@ -271,7 +257,7 @@ def circles_tile(g, n):
     tile(g)
     cols = ["blue", "green", "red"]
     pts = dots_layout(n)
-    r = 22 if n == 1 else (14 if n <= 3 else (11.5 if n <= 6 else 9.6))
+    r = 31 if n == 1 else 19 if n == 2 else (14 if n == 3 else (11.5 if n <= 6 else 9.6))
     for i, (x, y) in enumerate(pts):
         rp = cols[i % 3] if n > 1 else "blue"
         if n == 1:
@@ -300,7 +286,7 @@ def bamboo_tile(g, n):
            6: [(40, 34), (64, 34), (88, 34), (40, 86), (64, 86), (88, 86)], 7: [(64, 27), (40, 60), (64, 60), (88, 60), (40, 93), (64, 93), (88, 93)],
            8: [(37, 34), (55, 34, -24), (73, 34, 24), (91, 34), (37, 86), (55, 86, 24), (73, 86, -24), (91, 86)],
            9: [(40, 27), (64, 27), (88, 27), (40, 60), (64, 60), (88, 60), (40, 93), (64, 93), (88, 93)]}[n]
-    h, w = (24, 5) if n in (7, 9) else (38, 5) if n in (6, 8) else (32, 6) if n == 5 else (38, 6)
+    h, w = (24, 5) if n in (7, 9) else (38, 5) if n in (6, 8) else (36, 8.5) if n == 5 else (42, 9.5)
     for i, (x, y, *rot) in enumerate(lay):
         rp = "green"
         if (n in (5, 7) and i == (2 if n == 5 else 0)) or (n == 9 and i in (1, 4, 7)):
@@ -308,9 +294,10 @@ def bamboo_tile(g, n):
         if n == 9 and i in (0, 3, 6):
             rp = "blue"
         # cane with raised nodes: a plain capsule reads as a pill
-        s = Shape().fill(rr(x - w + 1.4, y - h / 2, 2 * w - 2.8, h, 2))
+        inset, node = (2.4, 6) if n <= 5 else (1.4, 4)
+        s = Shape().fill(rr(x - w + inset, y - h / 2, 2 * w - 2 * inset, h, 2))
         for k in (-1, 0, 1):
-            s.fill(rr(x - w, y + k * (h / 2 - 2) - 2, 2 * w, 4, 2))
+            s.fill(rr(x - w, y + k * (h / 2 - node / 2) - node / 2, 2 * w, node, node / 2))
         if rot:
             s = s.tf(R(rot[0], x, y))
         P(g, s, rp, sh=False, bbox=(x - w, y - h / 2, x + w, y + h / 2), gloss=False, crown=0.7)
@@ -344,7 +331,7 @@ for _n in range(9):
     MJ[0x1F007 + _n] = lambda g, n=_n + 1: characters_tile(g, n)
     MJ[0x1F010 + _n] = lambda g, n=_n + 1: bamboo_tile(g, n)
     MJ[0x1F019 + _n] = lambda g, n=_n + 1: circles_tile(g, n)
-for _i, (_c, _r) in enumerate((("梅", "cardred"), ("蘭", "green"), ("竹", "green"), ("菊", "gold"), ("春", "green"), ("夏", "cardred"), ("秋", "gold"), ("冬", "blue"))):
+for _i, (_c, _r) in enumerate((("梅", "cardred"), ("蘭", "green"), ("竹", "green"), ("菊", "kanjiamber"), ("春", "green"), ("夏", "cardred"), ("秋", "kanjiamber"), ("冬", "blue"))):
     MJ[0x1F022 + _i] = lambda g, c=_c, r=_r: (tile(g), kanji(g, c, 64, 60, 60, r, 0.8))
 
 
@@ -369,14 +356,14 @@ for _cp, _fn in MJ.items():
 # ------------------------------------------------------------------------------ classic dingbats
 @sym("2605", "black star: a plump rounded five-point gold star with satin shading")
 def _(g):
-    P(g, star_d(64, 66, 58, 0.5, 5, 7), "gold", sh=False, bbox=(6, 8, 122, 120), gloss=True, crown=0.7)
+    P(g, star_d(64, 66, 58, 0.5, 5, 7), "gold", sh=False, bbox=(6, 8, 122, 120), shine=False)
 
 
 @sym("2606", "white star: a five-point star drawn as a thick gold outline around a pearl centre")
 def _(g):
     d = star_d(64, 66, 54, 0.5, 5, 7)
     P(g, d, "pearl", sh=False, bbox=(8, 10, 120, 120), gloss=False)
-    P(g, Shape().stroke(d, 9), "gold", sh=False, bbox=(8, 10, 120, 120), gloss=True)
+    P(g, Shape().stroke(d, 9), "gold", sh=False, bbox=(8, 10, 120, 120), shine=False)
 
 
 @sym("2661", "white heart suit: a plump heart drawn as a thick rose outline around a pearl centre")
