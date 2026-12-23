@@ -83,7 +83,7 @@ def _(g):
         P(g, spark_d(x, y, r_, 1), "yellow", sh=False, flat=True)
 
 
-@sym("1f3ae", "video game controller: a slate gamepad with two grips, a pearl cross D-pad on the left, four coloured action buttons on the right, two thumbsticks below them and two small centre buttons")
+@sym("1f3ae", "video game controller: a slate gamepad with two grips, a pearl cross D-pad on the left, four coloured action buttons on the right, and two thumbsticks below them")
 def _(g):
     # shoulder humps with a slight centre dip and bumpers behind them; a flat top edge read as cropped by the canvas
     body = "M 28 36 C 42 29 54 33 64 35 C 74 33 86 29 100 36 C 118 42 124 78 116 102 C 110 116 94 116 88 101 C 85 95 78 93 64 93 C 50 93 43 95 40 101 C 34 116 18 116 12 102 C 4 78 10 42 28 36 Z"
@@ -95,8 +95,6 @@ def _(g):
     P(g, Shape().fill(rr(18, 51, 24, 8, 3)).fill(rr(26, 43, 8, 24, 3)), "pearl", sh=True)
     for x, y, c in ((95.5, 43, "yellow"), (95.5, 64, "green"), (85, 53.5, "blue"), (106, 53.5, "red")):
         P(g, circ(x, y, 6), c, sh=True, flat=False)
-    P(g, rr(55, 52, 7, 4, 2), "pearl", sh=False)
-    P(g, rr(66, 52, 7, 4, 2), "pearl", sh=False)
     # the dish is shaded opposite to the cap, dark at the upper left, so it reads as hollow
     for x in (48, 80):
         P(g, circ(x, 77, 11.5), "plum", sh=False, flat=True)
