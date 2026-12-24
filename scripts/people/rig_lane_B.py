@@ -144,6 +144,7 @@ class Figure:
         self.items = []
         self.head = None
         self.head_s = head_s
+        self.rim = True
         self.extra = []
 
     def mat(self, name, pal):
@@ -305,7 +306,7 @@ class Figure:
                     t = f' transform="rotate({f(htilt)} {f(hcx)} {f(hcy)})"' if abs(htilt) > 0.01 else ""
                     under_els.append(f'<ellipse cx="{f(hcx)}" cy="{f(hcy)}" rx="{f(17.5 * hs)}" ry="{f(21.5 * hs)}"{t} fill="#FFFFFF" />')
         flush()
-        if dark_rim_els:
+        if dark_rim_els and self.rim:
             guard = doc.clip("clip-fig-rimguard", '<rect x="5" y="5" width="118" height="118" />')
             rim_layer = (f'<g clip-path="{guard}"><g id="layer-fig-rim" opacity="0.72" filter="{doc.filt(1.0)}">'
                          + "".join(dark_rim_els) + "</g></g>")
@@ -389,7 +390,7 @@ class Figure:
             hf = a.hair_fill(reach=36 if style == "long" else 32)
             a.parts["back"] = [a.path(C.HAIR_PATHS[f"back_{style}"] if h.get("layer") else self._fullbody_back_hair(style, look), hf, head=True)]
         # Spec 15.2: soft #A9B4FF rim light on dark-skin heads/hair, clipped to safe rect (5..123)
-        if is_dark:
+        if is_dark and self.rim:
             import re as _re
             sw = f(max(3.0, 3.4 * a.s))
             def tint(xml, col):

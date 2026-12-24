@@ -741,6 +741,7 @@ def pose_steam(F):
 def pose_climb(F):
     """1f9d7: seen from the ground, side-on. The rock tapers and its strata fall away from the near corner as it rises; the climber
     is in profile with heavier legs and shoes toward the viewer, and the rope runs up to an anchor near the top."""
+    F.rim = False   # beside the pale rock the dark-skin rim light (spec 15.2) read as a blue aura
     holds = [((50, 17.5), 6.4, "red"), ((52.5, 52), 7.6, "green"), ((53, 102), 7.6, "orange"), ((58, 119), 8.4, "gold"),
              ((50, 77), 4.8, "purple"), ((49, 34), 3.2, "pink")]
     rock = [(-24, 122), (-27, 104), (-20, 84), (-19, 62), (-11, 42), (-10, 22), (-2, 4), (1, -12), (14, -19), (34, -20), (50, -16), (53, -2), (55, 14), (58, 30), (59, 46), (61, 64), (63, 80), (64, 98), (69, 114), (64, 126), (38, 129), (4, 128)]

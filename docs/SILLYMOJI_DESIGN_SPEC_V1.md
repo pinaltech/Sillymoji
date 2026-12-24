@@ -908,7 +908,7 @@ Hero faces get the full Tier-1/Tier-2 eye system. The moment a face becomes a **
 
 `1f3fe` and `1f3ff` skin, especially with dark hair, merge into dark UI backgrounds at `16px`. Rules:
 
-* **Rim light:** a soft periwinkle (`#A9B4FF`) rim around the dark-skin head and the hair (back hair included), `3.6px` expanded stroke, `opacity 0.8`, `blur 1.0`, **clipped to the safe rectangle** (§12.2). Lane B figures and hands rim their dark-skin parts the same way. Garments, wings and capes are **not** rimmed: they are identical in every tone, so a rim there only gave the dark-tone variants an outline (the old warm `#FFB58A` torso rim) and a bigger silhouette than their siblings.
+* **Rim light:** a soft periwinkle (`#A9B4FF`) rim around the dark-skin head and the hair (back hair included), `3.6px` expanded stroke, `opacity 0.8`, `blur 1.0`, **clipped to the safe rectangle** (§12.2). Lane B figures and hands rim their dark-skin parts the same way. Garments, wings and capes are **not** rimmed: they are identical in every tone, so a rim there only gave the dark-tone variants an outline (the old warm `#FFB58A` torso rim) and a bigger silhouette than their siblings. Exception: climbers (`1f9d7`) set `F.rim = False`, because beside the pale rock the rim read as a blue aura.
 * **Dark hair** has no sheen ribbon. It separates by the rim glow and the lightened mid-tone (`#583754`), which is also where the hair volume starts.
 * Dark-skin silhouettes must still be shaded with the **sunset logic** (highlight → core → falloff → edge → rim bounce), not flat brown.
 * Fantasy complexions (zombie green, genie blue, fur) are additive ramps with the same five keys; they are **never** a Fitzpatrick substitute.
