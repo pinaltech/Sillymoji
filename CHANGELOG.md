@@ -4,6 +4,11 @@ All notable changes to Sillymoji are recorded here.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
+### Emoji
+- **Climbers are seen from the side, looking up from the ground:** all 18 climbing emojis (`1f9d7`, every skin tone and gender) show the person in profile on a tall, thick rock wall that narrows toward the top, with hands and feet on coloured holds and a rope running up to an anchor.
+
 ## [0.1.0] - 2026-12-23
 
 First release.

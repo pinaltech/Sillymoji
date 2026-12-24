@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fa8536" alt="License: MIT"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-ffbc30" alt="Version: 0.1.0"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.1-ffbc30" alt="Version: 0.1.1"></a>
   <a href="docs/SILLYMOJI_DESIGN_SPEC_V1.md"><img src="https://img.shields.io/badge/Unicode-18.0-3b1a2e" alt="Unicode 18.0"></a>
 </p>
 

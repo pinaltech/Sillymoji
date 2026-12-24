@@ -739,39 +739,62 @@ def pose_steam(F):
 
 
 def pose_climb(F):
-    """1f9d7: spread against the rock face, which fills the glyph: both hands and both feet sit on coloured holds, and the rope runs
-    up from the harness."""
-    holds = [((30, 20), 8.6, "red"), ((99, 35), 8.6, "green"), ((32, 107), 8.4, "orange"), ((90.5, 112.5), 7.6, "gold"),
-             ((104, 80), 4.6, "purple"), ((22, 62), 4.6, "teal"), ((84, 17), 4.2, "pink")]
+    """1f9d7: seen from the ground, side-on. The rock tapers and its strata fall away from the near corner as it rises; the climber
+    is in profile with heavier legs and shoes toward the viewer, and the rope runs up to an anchor near the top."""
+    holds = [((50, 17.5), 6.4, "red"), ((52.5, 52), 7.6, "green"), ((53, 102), 7.6, "orange"), ((58, 119), 8.4, "gold"),
+             ((50, 77), 4.8, "purple"), ((49, 34), 3.2, "pink")]
+    rock = [(-24, 122), (-27, 104), (-20, 84), (-19, 62), (-11, 42), (-10, 22), (-2, 4), (1, -12), (14, -19), (34, -20), (50, -16), (53, -2), (55, 14), (58, 30), (59, 46), (61, 64), (63, 80), (64, 98), (69, 114), (64, 126), (38, 129), (4, 128)]
+    corner = [(35, 132), (38, 106), (34, 84), (38, 62), (35, 42), (39, 22), (36, 4), (38, -24)]
 
     def wall(doc, pl):
-        W = [pl(*p) for p in ((12, 22), (24, 9), (48, 12), (70, 6), (96, 10), (113, 22), (117, 46), (112, 70), (118, 96), (109, 118), (84, 123), (58, 120), (32, 123), (13, 112), (9, 86), (14, 60), (8, 40))]
+        W = [pl(*p) for p in rock]
         d = cr_d(W, True, 0.6)
         xs, ys = [p[0] for p in W], [p[1] for p in W]
-        out = solid(doc, "wall", d, (min(xs), min(ys), max(xs), max(ys)), None, stops=[(0, "#D3D8F0"), (38, "#A5AFD6"), (76, "#7682B4"), (100, "#535E92")],
-                    bounce_c="#9CA8FF", shadow_c="#3F4972", shadow=False)
+        bb = (min(xs), min(ys), max(xs), max(ys))
+        out = solid(doc, "wall", d, bb, None, stops=[(0, "#98A2CE"), (45, "#7C88BA"), (100, "#535E92")], bounce_c="#9CA8FF", shadow_c="#3F4972", shadow=False)
         clip = doc.clip("clip-wall-rock", f'<path d="{d}" />')
-        ln = lambda pts, col, op, w: f'<path d="{poly_d([pl(*p) for p in pts])}" fill="none" stroke="{col}" stroke-opacity="{op}" stroke-width="{f(pl.r(w))}" stroke-linecap="round" stroke-linejoin="round" />'
-        cracks = [[(8, 78), (24, 74), (32, 84), (28, 94)], [(118, 58), (106, 62), (98, 56)], [(52, 122), (56, 112), (50, 106)], [(60, 4), (54, 16), (44, 20)], [(118, 100), (106, 98)]]
-        out.append(f'<g clip-path="{clip}">' + "".join(ln(c, "#434E80", 0.45, 2.2) + ln([(x + 1.4, y + 1.6) for x, y in c], "#FFFFFF", 0.3, 1.4) for c in cracks) + "</g>")
+        lit = doc.lin("wall-lit", f'gradientUnits="userSpaceOnUse" x1="{f(bb[0])}" y1="{f(bb[1])}" x2="{f(pl(44, 0)[0])}" y2="{f(bb[3])}"',
+                      [(0, "#DCE0F5"), (45, "#B7C0E2"), (100, "#8D98C8")])
+        side = cr_d([pl(*p) for p in corner], False) + f" L {pt(pl(-40, -24))} L {pt(pl(-40, 132))} Z"
+        o = [f'<path d="{side}" fill="{lit}" />']
+        for x, y, xl, dl, xr, dr in ((36, 3, -8, 25, 60, 13), (39, 23, -16, 25, 62, 11), (35, 43, -22, 21, 64, 11), (38, 64, -28, 17, 66, 9), (34, 86, -32, 11, 68, 7), (38, 107, -34, 4, 74, 4)):
+            for ex, dy in ((xl, dl), (xr, dr)):
+                o.append(f'<path d="M {pt(pl(x, y))} L {pt(pl(ex, y + dy))}" fill="none" stroke="#434E80" stroke-opacity="0.42" stroke-width="{f(pl.r(1.2 + y * 0.012))}" stroke-linecap="round" />')
+        for c, r, _ in holds:
+            x, y = pl(c[0] + 1, c[1] + 2.4)
+            o.append(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(pl.r(r))}" ry="{f(pl.r(r * 0.85))}" fill="#2D3260" fill-opacity="0.4" filter="{doc.filt(1.2)}" />')
+        out.append(f'<g clip-path="{clip}">' + "".join(o) + "</g>")
         for i, (c, r, ramp) in enumerate(holds):
-            x, y = pl(*c)
-            out.append(f'<g clip-path="{clip}"><ellipse cx="{f(x + 1)}" cy="{f(y + 2.4)}" rx="{f(pl.r(r))}" ry="{f(pl.r(r * 0.85))}" fill="#2D3260" fill-opacity="0.4" filter="{doc.filt(1.2)}" /></g>')
             out += prop_circle(f"hold{i}", c, r, ramp)(doc, pl)
         return out
-    F.prop(wall, [(9, 6), (118, 123)])
-    F.prop(prop_line("rope", [(70, 7), (72, 30), (69, 56), (66, 82)], 2.8, "#E8502A", smooth=True), [])
-    hip, neck, head = (64, 80), (63, 54), (61, 34)
-    for hand_, elbow, sh in (((32, 25), (37, 47), (53, 60)), ((97, 41), (92, 61), (74, 60))):
-        F.seg("shirt", limb(sh, elbow, (hand_[0], hand_[1] + 4), r=(5.9, 5.4, 4.9)))
-        F.seg("skin", hand_part((hand_[0], hand_[1] + 3), 5.0))
-    F.seg("pants", pelvis_front(hip), limb((58, 84), (39, 85), (35, 98), r=(7.6, 6.8, 5.8)), limb((70, 84), (84, 94), (87, 106), r=(7.6, 6.8, 5.8)))
-    F.seg("shoe", chain([(36.5, 101, 4.9), (30, 102.5, 4.2)], cast=True, sheen=False), chain([(86, 109, 4.9), (92.5, 110.5, 4.2)], cast=True, sheen=False))
+    F.prop(wall, [(-25, -18), (66, 127)])
+
+    def climbing_shoe(ankle, toe, r):
+        c = chain([(ankle[0] + 1.5, ankle[1] + 2, r), (toe[0], toe[1], r * 0.8)], cast=True, sheen=False)
+        c.tube = False
+        return c
+
+    def sole(tag, heel, toe, r):
+        return prop_capsule(tag, heel, toe, r, "orange", bounce=False, crown=False)
+    hip, neck, head = (85, 81), (79, 53), (76, 33)
+    # a top rope, not a lead rope: hanging below the belt it read as a tail
+    F.prop(prop_solid("rope", [(47, -9), (49, -9), (81, 80), (77, 80)], "orange", bounce=False), [])
+    F.prop(prop_circle("anchor", (48, -9), 3.0, "gold", bounce=False), [])
+    F.seg("shirt", limb((76, 60), (61, 43), (54, 24), r=(5.6, 4.9, 4.2)))
+    F.seg("skin", hand_part((53.6, 23), 4.2))
+    F.seg("pants", limb((83, 84), (64, 80), (65, 95), r=(7.8, 7.0, 5.8)))
+    F.seg("shoe", climbing_shoe((65, 95), (55, 97), 5.2))
+    F.prop(sole("sole-far", (66, 101), (55, 100.6), 1.5), [])
+    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), limb((84, 85), (77, 101), (76, 113), r=(9.4, 8.4, 6.8)))
+    F.seg("shoe", climbing_shoe((75, 112), (62, 114), 6.4))
+    F.prop(sole("sole-near", (77, 119.4), (62, 118.4), 1.9), [(77, 121)])
     F.seg("skin", neck_part(neck, head))
-    F.seg("shirt", torso_chain(hip, neck, (14, 13, 12.4)))
-    F.prop(prop_line("harness", [(52.5, 84), (64, 86.5), (75.5, 84)], 4.0, "#3B2A4E", smooth=True), [])
-    F.prop(prop_circle("carabiner", (65, 86), 2.6, "gold", bounce=False), [])
-    F.place_head(head[0], head[1], look=-0.6, tilt=-6, mouth="smile")
+    F.seg("shirt", torso_chain(hip, neck, (12.6, 12.8, 12.8)))
+    F.prop(prop_line("harness", [(74, 86), (85, 88.5), (94, 85)], 4.0, "#3B2A4E", smooth=True), [])
+    F.prop(prop_circle("carabiner", (88, 87.6), 2.8, "gold", bounce=False), [])
+    F.place_head(head[0], head[1], look=-1.0, tilt=14, mouth="smile", s=0.74)
+    F.seg("shirt", limb((82, 61), (74, 74), (60, 58), r=(6.4, 5.8, 5.0)))
+    F.seg("skin", hand_part((59, 57), 4.9))
 
 
 def pose_massage(F):
