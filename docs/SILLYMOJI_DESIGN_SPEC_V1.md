@@ -142,7 +142,7 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 #### Shader 6: Flat Fractures *(Cracking Face, Broken Heart, Cracked Shell and Stone)*
 
 * **Shape:** a jagged fissure, widest at the edge or break it grows from and narrowing to a point inside the part. It starts past that edge and is clipped to the part, so its root is cut flush. Small cracks may be an even-width stroke (`🐣 🪦`).
-* **Colour:** one flat dark tone. Use plum ink `#3B1A2E` where the face features are plum ink (`1faeb`), otherwise the dark end of the part's own ramp. No gradient, no lit groove lip, no facet tint on the pieces.
+* **Colour:** one flat dark tone. Use plum ink `#3B1A2E` where the face features are plum ink (`1faeb`), otherwise the dark end of the part's own ramp. No gradient, no lit groove lip, no tint to set pieces apart.
 * **Exception:** hearts may show a pale edge along the main break (`💔 ❤️‍🩹`), where it stands for the cut face of a thick object. Hairline cracks that branch from the break have none.
 
 #### Shader 7: Matte Hardware & Molded Polymer *(Electronics, Cameras, Tools, Furniture, Vehicles)*
