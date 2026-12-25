@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f6e1 desc-1f6e1">
   <title id="title-1f6e1">Shield (U+1F6E1)</title>
-  <desc id="desc-1f6e1">Sillymoji shield: shield: a blue heater shield with a gold border, a pearl vertical band and a gold star on the boss</desc>
+  <desc id="desc-1f6e1">Sillymoji shield: shield: a blue heater shield with a riveted gold border, a pearl vertical band and a gold star at its centre</desc>
 
   <defs>
     <clipPath id="s1f6e1-p0-mask"><path d="M 14 18 Q 40 26 64 8 Q 88 26 114 18 V 62 C 114 92 90 110 64 122 C 38 110 14 92 14 62 Z" /></clipPath>
@@ -11,9 +11,9 @@
     <clipPath id="s1f6e1-p1-mask"><path d="M 24 28 Q 44 34 64 20 Q 84 34 104 28 V 62 C 104 86 84 102 64 112 C 44 102 24 86 24 62 Z" /></clipPath>
     <radialGradient id="s1f6e1-p1-base" gradientUnits="userSpaceOnUse" cx="60" cy="51.28" r="68.08" fx="48" fy="31.04"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f6e1-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.76" r="42.32"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f6e1-p2-mask"><path d="M 56 22 C 56 22 56 22 56 22 L 72 22 C 72 22 72 22 72 22 L 72 114 C 72 114 72 114 72 114 L 56 114 C 56 114 56 114 56 114 Z" /></clipPath>
-    <linearGradient id="s1f6e1-p2-base" gradientUnits="userSpaceOnUse" x1="56" y1="22" x2="72" y2="114"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
-    <radialGradient id="s1f6e1-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.76" r="42.32"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f6e1-p2-mask"><path d="M 56 14 C 56 14 56 14 56 14 L 72 14 C 72 14 72 14 72 14 L 72 118 C 72 118 72 118 72 118 L 56 118 C 56 118 56 118 56 118 Z" /></clipPath>
+    <linearGradient id="s1f6e1-p2-base" gradientUnits="userSpaceOnUse" x1="56" y1="14" x2="72" y2="118"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
+    <radialGradient id="s1f6e1-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.12" r="47.84"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f6e1-p2-cl"><path d="M 24 28 Q 44 34 64 20 Q 84 34 104 28 V 62 C 104 86 84 102 64 112 C 44 102 24 86 24 62 Z" /></clipPath>
     <filter id="s1f6e1-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f6e1-p3-mask"><path d="M 61.57 51.65 C 62.93 48.49 65.07 48.49 66.43 51.65 L 68.16 55.67 C 68.56 56.58 69.65 57.37 70.64 57.47 L 74.99 57.87 C 78.42 58.19 79.09 60.22 76.5 62.5 L 73.21 65.38 C 72.46 66.04 72.05 67.32 72.27 68.3 L 73.23 72.56 C 73.98 75.92 72.25 77.18 69.29 75.42 L 65.53 73.19 C 64.67 72.68 63.33 72.68 62.47 73.19 L 58.71 75.42 C 55.75 77.18 54.02 75.92 54.77 72.56 L 55.73 68.3 C 55.95 67.32 55.54 66.04 54.79 65.38 L 51.5 62.5 C 48.91 60.22 49.58 58.19 53.01 57.87 L 57.36 57.47 C 58.35 57.37 59.44 56.58 59.84 55.67 Z" /></clipPath>
@@ -37,5 +37,8 @@
   </g>
   <g id="layer-p3">
     <g clip-path="url(#s1f6e1-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e1-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e1-p3-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6e1-p3-crown)" /></g>
+  </g>
+  <g id="layer-i6">
+    <circle cx="64" cy="14.5" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="19" cy="24" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="109" cy="24" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="19" cy="62" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="109" cy="62" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="35" cy="96" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="93" cy="96" r="1.9" fill="#A64E29" opacity="0.55" /><circle cx="64" cy="117" r="1.9" fill="#A64E29" opacity="0.55" />
   </g>
 </svg>

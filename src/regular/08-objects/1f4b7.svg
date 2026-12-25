@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4b7 desc-1f4b7">
   <title id="title-1f4b7">Pound banknote (U+1F4B7)</title>
-  <desc id="desc-1f4b7">Sillymoji pound banknote: pound banknote: a purple banknote with a lighter inner border, a pearl medallion holding a plum pound sign and a pearl dot at each end</desc>
+  <desc id="desc-1f4b7">Sillymoji pound banknote: pound banknote: a purple banknote with a lighter inner border with an arc in each corner, a pearl medallion holding a plum pound sign and a pearl dot at each end</desc>
 
   <defs>
     <clipPath id="s1f4b7-p0-mask"><path d="M 6 40 C 6 35.52 9.52 32 14 32 L 114 32 C 118.48 32 122 35.52 122 40 L 122 88 C 122 92.48 118.48 96 114 96 L 14 96 C 9.52 96 6 92.48 6 88 Z" /></clipPath>
@@ -21,7 +21,7 @@
     <g clip-path="url(#s1f4b7-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4b7-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4b7-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
-    <path d="M 13 44 C 13 41.2 15.2 39 18 39 L 110 39 C 112.8 39 115 41.2 115 44 L 115 84 C 115 86.8 112.8 89 110 89 L 18 89 C 15.2 89 13 86.8 13 84 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+    <path d="M 13 44 C 13 41.2 15.2 39 18 39 L 110 39 C 112.8 39 115 41.2 115 44 L 115 84 C 115 86.8 112.8 89 110 89 L 18 89 C 15.2 89 13 86.8 13 84 Z M 24 39 C 24 45.1 19.1 50 13 50 M 24 89 C 24 82.9 19.1 78 13 78 M 104 39 C 104 45.1 108.9 50 115 50 M 104 89 C 104 82.9 108.9 78 115 78" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
   </g>
   <g id="layer-p2">
     <g clip-path="url(#s1f4b7-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f4b7-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f4b7-p2-bounce)" /><path d="M 64 45 C 74.49 45 83 53.51 83 64 C 83 74.49 74.49 83 64 83 C 53.51 83 45 74.49 45 64 C 45 53.51 53.51 45 64 45 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>

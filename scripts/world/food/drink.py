@@ -186,12 +186,13 @@ def _(g):
 def _(g):
     rot = R(30, 52, 76)
     g.xf = rot
-    P(g, "M 38 56 C 38 42 44 36 44 24 L 44 18 L 60 18 L 60 24 C 60 36 66 42 66 56 L 66 116 C 66 122 62 124 58 124 L 46 124 C 42 124 38 122 38 116 Z", "bottleg", sh=True, bbox=(38, 18, 66, 124), gloss=True, crown=0.7)
+    bottle = "M 38 56 C 38 42 44 36 44 24 L 44 18 L 60 18 L 60 24 C 60 36 66 42 66 56 L 66 116 C 66 122 62 124 58 124 L 46 124 C 42 124 38 122 38 116 Z"
+    P(g, bottle, "bottleg", sh=True, bbox=(38, 18, 66, 124), gloss=True, crown=0.7)
     P(g, rr(42, 14, 20, 32, 4), "foil", sh=False, bbox=(42, 14, 62, 46), gloss=True, crown=0.7)
     I(g, "M 43 60 L 43 116", "#FFFFFF", w=2.6, op=0.45)
-    P(g, rr(40, 74, 28, 30, 3), "cream2", sh=False, bbox=(40, 74, 68, 104), gloss=False)
+    P(g, "M 30 74 H 72 V 104 H 30 Z", "cream2", sh=False, bbox=(40, 74, 68, 104), gloss=False, clip=bottle)
     I(g, Shape().disc(54, 89, 5), "#E38D1E", op=0.9)
-    I(g, "M 40 78.5 L 68 78.5 M 40 99.5 L 68 99.5", "#E38D1E", w=1.5, op=0.7, clip=rr(40, 74, 28, 30, 3))
+    I(g, "M 30 78.5 H 72 M 30 99.5 H 72", "#E38D1E", w=1.5, op=0.7, clip=bottle)
     I(g, "M 42 40.5 L 62 40.5", "#A64E29", w=1.5, op=0.45, clip=rr(42, 14, 20, 32, 4))
     g.xf = None
     mx, my = apply(rot, 52, 14)                         # bottle mouth

@@ -4,7 +4,7 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji
 from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
-from objects.media import desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
+from objects.media import bell_moulding, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
 from reg import REG, sym
 
 # the handset of the RGI desk phone 260e
@@ -127,6 +127,7 @@ def bell(g, cx=64, cy=0, s=1.0):
     P(g, circ(64, 108, 12), "gold", sh=True, bbox=(52, 96, 76, 120), gloss=False)
     L(g, circle_d(64, 16, 6), 5, "gold", sh=False)
     P(g, "M 64 22 C 40 22 34 44 34 62 C 34 78 24 86 14 96 H 114 C 104 86 94 78 94 62 C 94 44 88 22 64 22 Z", "gold", bbox=(14, 22, 114, 96), gloss=True, crown=0.7)
+    bell_moulding(g)
     P(g, rr(10, 94, 108, 11, 5.5), "gold", sh=True)
     HL(g, "M 44 36 C 40 50 40 66 38 78", 4.5, 0.65)
     g.xf = None

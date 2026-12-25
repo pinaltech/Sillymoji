@@ -85,6 +85,7 @@ def right_speaker(g, waves):
     g.xf = mm(T(dx, 0), S(k, k, 64, 64))
     cone = [(90, 48), (66, 48), (38, 22), (38, 106), (66, 80), (90, 80)]
     P(g, rpoly(cone, 6), "steel", hem=EDGE, sh=True, bbox=(38, 22, 90, 106), gloss=False)
+    objects.media.rim_seam(g, rpoly(cone, 6), 44.5, "#5C678F")
     P(g, rr(66, 48, 26, 32, 5), "slate", sh=True, gloss=False)
     g.xf = None
     for i in range(waves):

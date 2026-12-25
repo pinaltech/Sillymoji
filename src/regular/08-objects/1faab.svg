@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1faab desc-1faab">
   <title id="title-1faab">Low battery (U+1FAAB)</title>
-  <desc id="desc-1faab">Sillymoji low battery: low battery: a dark violet cell with a pearl terminal cap and only one red charge bar left at the bottom</desc>
+  <desc id="desc-1faab">Sillymoji low battery: low battery: a dark violet cell with a steel terminal cap, a crimp seam below it, three empty level marks and only one red charge bar left at the bottom</desc>
 
   <defs>
     <clipPath id="s1faab-p0-mask"><path d="M 52 13 C 52 10.2 54.2 8 57 8 L 71 8 C 73.8 8 76 10.2 76 13 L 76 17 C 76 19.8 73.8 22 71 22 L 57 22 C 54.2 22 52 19.8 52 17 Z" /></clipPath>
@@ -11,9 +11,10 @@
     <clipPath id="s1faab-p1-mask"><path d="M 34 32 C 34 25.28 39.28 20 46 20 L 82 20 C 88.72 20 94 25.28 94 32 L 94 108 C 94 114.72 88.72 120 82 120 L 46 120 C 39.28 120 34 114.72 34 108 Z" /></clipPath>
     <radialGradient id="s1faab-p1-base" gradientUnits="userSpaceOnUse" cx="61" cy="54" r="74" fx="52" fy="32"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
     <radialGradient id="s1faab-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123" r="46"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1faab-p3-mask"><path d="M 42 96 C 42 92.64 44.64 90 48 90 L 80 90 C 83.36 90 86 92.64 86 96 L 86 106 C 86 109.36 83.36 112 80 112 L 48 112 C 44.64 112 42 109.36 42 106 Z" /></clipPath>
-    <radialGradient id="s1faab-p3-base" gradientUnits="userSpaceOnUse" cx="61.8" cy="97.48" r="32.56" fx="55.2" fy="92.64"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
-    <radialGradient id="s1faab-p3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.66" r="20.24"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1faab-ic4"><path d="M 34 32 C 34 25.28 39.28 20 46 20 L 82 20 C 88.72 20 94 25.28 94 32 L 94 108 C 94 114.72 88.72 120 82 120 L 46 120 C 39.28 120 34 114.72 34 108 Z" /></clipPath>
+    <clipPath id="s1faab-p4-mask"><path d="M 42 96 C 42 92.64 44.64 90 48 90 L 80 90 C 83.36 90 86 92.64 86 96 L 86 106 C 86 109.36 83.36 112 80 112 L 48 112 C 44.64 112 42 109.36 42 106 Z" /></clipPath>
+    <radialGradient id="s1faab-p4-base" gradientUnits="userSpaceOnUse" cx="61.8" cy="97.48" r="32.56" fx="55.2" fy="92.64"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
+    <radialGradient id="s1faab-p4-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.66" r="20.24"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
     <mask id="s1faab-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 52 13 C 52 10.2 54.2 8 57 8 L 71 8 C 73.8 8 76 10.2 76 13 L 76 17 C 76 19.8 73.8 22 71 22 L 57 22 C 54.2 22 52 19.8 52 17 Z" fill="#FFFFFF" /><path d="M 34 32 C 34 25.28 39.28 20 46 20 L 82 20 C 88.72 20 94 25.28 94 32 L 94 108 C 94 114.72 88.72 120 82 120 L 46 120 C 39.28 120 34 114.72 34 108 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -26,10 +27,13 @@
   <g id="layer-p1">
     <g clip-path="url(#s1faab-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p1-bounce)" /></g>
   </g>
-  <g id="layer-p3">
-    <g clip-path="url(#s1faab-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p3-bounce)" /></g>
+  <g id="layer-i4">
+    <g clip-path="url(#s1faab-ic4)"><path d="M 30 29 H 98" fill="none" stroke="#3C3258" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" /></g>
   </g>
-  <g id="layer-i5">
-    <path d="M 42 36 H 86 M 42 52 H 86 M 42 68 H 86" fill="none" stroke="#3C3258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+  <g id="layer-p4">
+    <g clip-path="url(#s1faab-p4-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p4-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faab-p4-bounce)" /></g>
+  </g>
+  <g id="layer-i6">
+    <path d="M 42 42 H 86 M 42 57 H 86 M 42 72 H 86" fill="none" stroke="#3C3258" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
   </g>
 </svg>

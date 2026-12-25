@@ -8,6 +8,7 @@ All notable changes to Sillymoji are recorded here.
 - **More detail on animals and nature:** 109 of the 161 emojis gain markings that belong to the subject, such as tabby stripes on the cats, quills on the hedgehog, wing bones on the bat, feather lines on the birds, veins on leaves, and gills on the mushroom. Outlines, poses, and colours stay the same.
 - **More detail on people:** 197 of the 390 base designs, in every skin tone, gain parts of their clothes and equipment: lapels, pockets, shoulder boards, and hat bands on uniforms, spokes on wheelchairs and bicycles, wing veins on the fairy, and arteries on the anatomical heart. Faces, skin, and bare hands gain no marks.
 - **More detail on 19 smileys and symbols:** horn ridges, a cracked skull, a stitched hat brim, an overlapping bandage, folds in steam and fog, and laces on the fight cloud's shoe. `1f976` has tooth lines like the other clenched mouths.
+- **More detail on objects:** 214 of the 268 emojis gain parts that the real thing has: pockets and hems on clothes, bindings on books, rings and holes on calendars, seams on instruments and devices, wood grain on tools, and five separate beads on every abacus rod. Colours, poses, and proportions stay the same.
 - **Tidier activities:** 67 of the 85 emojis are cleaned up or gain structure, such as tape that wraps the sticks, seams on the balls, woven ribbons on the medals, hanging garlands on the tree, paper scallops on the piñata, and a proper net on the lacrosse stick. Colours, poses, and proportions stay the same.
 - **More structure on travel and places:** 152 of the 221 emojis gain parts that the real thing has: roof tiles, brickwork and window bars on buildings, doors and full-length stripes on cars, buses, and trains, seams on planes and boats, shaded sides on mountains, and real coastlines on the world map. Colours, poses, and proportions stay the same.
 - **Neater food and drink:** 100 of the 132 emojis are tidied up or gain a little structure, such as evenly spread seeds, crumbs, and rice, a woven pie lattice, veins on the corn husk, pastry layers on the croissant, and a real lemon wedge in the paella. Colours, poses, and proportions stay the same.
@@ -17,6 +18,7 @@ All notable changes to Sillymoji are recorded here.
 - **Fixes:** the white cane runs through the hand, peaked caps have no see-through corners, hero collars are even, and `1f445` has clean lip corners.
 
 ### Extended set
+- **Speakers and bells:** the right-facing speakers and both bells carry the same seams as their regular versions.
 - **Cat sequences:** the astro cat has a neck, the dino cat's ears sit behind the hood's teeth, and four of the six carry the new tabby markings.
 
 ### Documentation

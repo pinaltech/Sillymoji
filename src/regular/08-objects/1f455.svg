@@ -1,20 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f455 desc-1f455">
   <title id="title-1f455">T-shirt (U+1F455)</title>
-  <desc id="desc-1f455">Sillymoji t-shirt: t-shirt: a teal short-sleeved shirt with a round collar band and shaded sleeves</desc>
+  <desc id="desc-1f455">Sillymoji t-shirt: t-shirt: a teal short-sleeved shirt with a round collar band and stitched hems on the sleeves and the bottom</desc>
 
   <defs>
     <clipPath id="s1f455-p0-mask"><path d="M 40 14 Q 64 30 88 14 L 120 34 L 108 62 L 94 54 V 114 H 34 V 54 L 20 62 L 8 34 Z" /></clipPath>
     <radialGradient id="s1f455-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="48" r="82.88" fx="41.6" fy="26"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s1f455-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="51.52"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f455-ic2"><path d="M 40 14 Q 64 30 88 14 L 120 34 L 108 62 L 94 54 V 114 H 34 V 54 L 20 62 L 8 34 Z" /></clipPath>
+    <clipPath id="s1f455-ic3"><path d="M 40 14 Q 64 30 88 14 L 120 34 L 108 62 L 94 54 V 114 H 34 V 54 L 20 62 L 8 34 Z" /></clipPath>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s1f455-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f455-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
-    <path d="M 42 15 Q 64 32 86 15" fill="none" stroke="#178CE0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+    <g clip-path="url(#s1f455-ic2)"><path d="M 42 15 Q 64 32 86 15" fill="none" stroke="#178CE0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /></g>
   </g>
   <g id="layer-i3">
-    <path d="M 34 54 L 22 60 M 94 54 L 106 60" fill="none" stroke="#1D4BB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
+    <g clip-path="url(#s1f455-ic3)"><path d="M 11 28.3 L 27 65.6 M 117 28.3 L 101 65.6 M 30 107.5 H 98" fill="none" stroke="#1D4BB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" /></g>
   </g>
 </svg>

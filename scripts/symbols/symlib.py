@@ -85,9 +85,10 @@ def _num(v):
 
 
 def path_bbox(d):
-    """Control-point bounding box. Supports M L H V Q C Z and their relative (lower-case) forms."""
+    """Control-point bounding box. Supports M L H V Q C A Z and their relative (lower-case) forms;
+    of an arc only the end point counts, so a bulging one still needs an explicit bbox."""
     xs, ys = [], []
-    toks = re.findall(r"[MLHVQCZmlhvqcz]|-?\d*\.?\d+(?:e-?\d+)?", d)
+    toks = re.findall(r"[MLHVQCAZmlhvqcaz]|-?\d*\.?\d+(?:e-?\d+)?", d)
     cur = (0.0, 0.0)
     start = (0.0, 0.0)
     i = 0
@@ -111,6 +112,9 @@ def path_bbox(d):
             x = num() + ox; cur = (x, cur[1]); xs.append(x); ys.append(cur[1])
         elif c == "V":
             y = num() + oy; cur = (cur[0], y); xs.append(cur[0]); ys.append(y)
+        elif c == "A":
+            i += 5
+            cur = (num() + ox, num() + oy); xs.append(cur[0]); ys.append(cur[1])
         else:
             k = {"M": 1, "L": 1, "Q": 2, "C": 3}[c]
             pts = []

@@ -3,12 +3,12 @@
   <desc id="desc-263d">Sillymoji first quarter moon: first quarter moon: a plump golden crescent bulging to the right with rounded horns and soft satin shading</desc>
 
   <defs>
-    <mask id="s263d-p0-mask" maskUnits="userSpaceOnUse" x="-7" y="-7" width="135" height="135"><path d="M 29.70 18.63 A 49.5 49.5 0 1 1 29.70 109.37 A 46.5 46.5 0 0 0 29.70 18.63 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /></mask>
+    <mask id="s263d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 29.70 18.63 A 49.5 49.5 0 1 1 29.70 109.37 A 46.5 46.5 0 0 0 29.70 18.63 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /></mask>
     <radialGradient id="s263d-p0-base" gradientUnits="userSpaceOnUse" cx="60.2" cy="47.36" r="76.96" fx="48.8" fy="24.48"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s263d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s263d-p0-mask)"><rect x="-7" y="-7" width="135" height="135" fill="url(#s263d-p0-base)" /><rect x="-7" y="-7" width="135" height="135" fill="url(#s263d-p0-bounce)" /></g>
+    <g mask="url(#s263d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263d-p0-bounce)" /></g>
   </g>
 </svg>

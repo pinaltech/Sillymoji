@@ -188,10 +188,11 @@ def _(g):
     L(g, catmull(pb[34:47]), 13.5, "pink", sh=False, flat=False, bbox=box)
     g.xf = None
 
-@sym("1fa8d", "net with handle: a honey-wood handle extending down-left from a silver ferrule to a coral hoop with a billowing mint-glass mesh bag of clipped white lattice curves")
+@sym("1fa8d", "net with handle: a grained wooden handle at the lower left, a silver ferrule, a pink hoop and a billowing pale blue bag of white crossing cords")
 def _(g):
     # Wooden handle extending cleanly downward-left outside the hoop and bag
     L(g, "M 16 112 L 54 74", 10, "wood", sh=True)
+    I(g, "M 14.4 111.4 L 54 71.8 M 17.4 113 L 57 73.4", RAMPS["wood"]["deep"], w=1, op=0.27)
     # Silver ferrule connecting handle to coral hoop
     g.xf = R(45, 54, 74)
     P(g, rr(48, 66, 12, 14, 3), "steel", sh=True)
@@ -215,18 +216,16 @@ def _(g):
 
 
 # ----------------------------------------------------------------- clothing
-@sym("1fa71", "one-piece swimsuit: a blue swimsuit in front view with two shoulder straps, a scooped neckline, a ruched waist band and strongly high-cut leg openings curving up to the hips, with a white side stripe")
+@sym("1fa71", "one-piece swimsuit: a blue swimsuit in front view with two shoulder straps, a scooped neckline, a ruched waist and strongly high-cut leg openings curving up to the hips, with a white stripe down each side")
 def _(g):
     d = "M 42 6 H 52 L 56 34 Q 64 44 72 34 L 76 6 H 86 L 92 42 C 94 56 90 64 96 76 C 98 90 86 104 72 114 H 56 C 42 104 30 90 32 76 C 38 64 34 56 36 42 Z"
     P(g, d, "blue", bbox=(30, 6, 98, 114), gloss=True, crown=0.7)
     I(g, "M 56 34 Q 64 44 72 34", "#E6FCFF", w=2.6, op=0.95)
-    for y in range(58, 76, 5):
-        I(g, f"M 48 {y} Q 64 {y + 6} 80 {y}", "#2D32A6", w=1.8, op=0.5, clip=d)
-    I(g, "M 38 50 C 36 66 38 76 46 90", "#FFFFFF", w=2.6, op=0.85, clip=d)
-    I(g, "M 90 50 C 92 66 90 76 82 90", "#FFFFFF", w=2.6, op=0.85, clip=d)
+    I(g, " ".join(f"M 42 {y} Q 64 {y + 7} 86 {y}" for y in (57, 63, 69)), "#2D32A6", w=1.6, op=0.4)
+    I(g, "M 32 42 C 42 50 43 62 41 75 C 40 83 38 90 32 100 M 96 42 C 86 50 85 62 87 75 C 88 83 90 90 96 100", "#FFFFFF", w=2.6, op=0.9, clip=d)
 
 
-@sym("1f45a", "woman's blouse: a lilac short-sleeved blouse with unified puffed sleeves, a smooth scalloped pearl collar, a centre button placket with pearl buttons and a gently fitted waist")
+@sym("1f45a", "woman's blouse: a lilac short-sleeved blouse with unified puffed sleeves, a smooth scalloped pearl collar, a pale centre placket with periwinkle buttons, a gently fitted waist and a seamed hem")
 def _(g):
     # Unified blouse silhouette combining puffed short sleeves seamlessly into fitted bodice
     blouse = ("M 42 18 Q 64 26 86 18 L 100 22 C 114 24 118 40 112 52 C 108 58 100 58 96 54 "
@@ -234,11 +233,11 @@ def _(g):
               "C 28 58 20 58 16 52 C 10 40 14 24 28 22 Z")
     P(g, blouse, "purple", bbox=(12, 18, 116, 118), gloss=True, crown=0.7)
     # Subtle sleeve gather creases
-    I(g, "M 32 54 Q 34 38 30 24 M 96 54 Q 94 38 98 24", "#5C249C", w=2.0, op=0.35, clip=blouse)
+    I(g, "M 32 54 Q 34 38 29 18 M 96 54 Q 94 38 99 18 M 26 107.5 Q 64 111.5 102 107.5", "#5C249C", w=2.0, op=0.35, clip=blouse)
     # Centre placket and pearl buttons
     P(g, rr(60, 32, 8, 84, 0), "storm", sh=False, flat=True, clip=blouse)
     for y in (46, 62, 78, 94):
-        I(g, Shape().disc(64, y, 2.6), "#FFFFFF")
+        I(g, Shape().disc(64, y, 2.4), "#7F8BBE")
     # Unified single-shape scalloped Peter Pan collar (hem traces outer silhouette only)
     collar = ("M 42 18 Q 64 26 86 18 L 90 26 C 88 34 80 38 74 34 C 70 38 66 36 64 32 "
               "C 62 36 58 38 54 34 C 48 38 40 34 38 26 Z")
@@ -256,8 +255,8 @@ def _(g):
              "C 115 71 115 82 113 93 C 96 93 84 95 72 97 C 54 101 28 101 10 95 Z")
     P(g, upper, "brown", bbox=(8, 43, 115, 100), sh=True, gloss=True)
     I(g, "M 82 47 Q 96 58 110 49 Q 94 50 82 47 Z", "#54222D")
-    I(g, "M 35 69.5 C 30 77 30 87 32 97", "#54222D", w=2.6)
-    I(g, "M 59 59 C 71 65 81 74 85 92", "#54222D", w=2.6)
+    I(g, "M 35 69.5 C 30 77 30 87 32 97", "#54222D", w=2.6, clip=upper)
+    I(g, "M 59 59 C 71 65 81 74 85 92", "#54222D", w=2.6, clip=upper)
     for x, y in ((61, 57), (67.5, 51), (74, 45.5)):
         I(g, f"M {x} {y} L {x + 9} {y + 9}", "#FFE3C7", w=3.4)
     sole = ("M 8.5 92.5 C 28 98.5 54 98.5 70 94.5 C 84 91.5 98 90 113.5 90 Q 116 90 115.8 92.5 L 114.8 102 Q 114.5 105 111.5 105 "
@@ -266,7 +265,7 @@ def _(g):
     I(g, "M 11 95 C 29 100 54 100 70.5 96 C 84 93 98 91.8 112 91.8", "#F2BE8A", w=2, op=0.85)
     g.place = T(3, -10)
 
-@sym("1f461", "woman's sandal: a sculpted tan wooden wedge sandal in side view with a dark sole, graceful pink toe and instep straps and a buckled ankle strap anchored into the heel and instep")
+@sym("1f461", "woman's sandal: a sculpted tan wooden wedge sandal with a few grain lines in side view with a dark sole, graceful pink toe and instep straps and a buckled ankle strap anchored into the heel and instep")
 def _(g):
     wedge = "M 10 86 C 18 82 40 82 60 78 C 80 74 96 66 112 58 L 114 104 Q 114 110 106 110 H 22 C 12 110 8 102 10 92 Z"
     # straps are drawn first so the wedge covers their ends
@@ -276,8 +275,9 @@ def _(g):
     L(g, "M 20 90 C 18 56 52 52 53 88", 9, "pink", sh=True, bbox=(14, 58, 58, 92))
     L(g, "M 59 88 C 52 46 90 36 95 74", 9, "pink", sh=True, bbox=(54, 46, 100, 90))
     P(g, wedge, "wood", bbox=(8, 58, 114, 110), gloss=True)
+    I(g, "M 4 94 C 40 92 76 88 118 76 M 4 98.5 C 44 97.5 80 95.5 118 88", RAMPS["wood"]["deep"], w=1.2, op=0.28, clip=wedge)
     I(g, "M 11 87 C 19 83 40 83 60 79 C 80 75 96 67 111 59.5", "#FFE3C7", w=3.2)
-    P(g, "M 12 100 H 114 V 106 Q 114 110 106 110 H 20 C 14 110 11 106 12 100 Z", "plum", sh=False, flat=True)
+    P(g, "M 4 100 H 120 V 114 H 4 Z", "plum", sh=False, flat=True, bbox=(8, 100, 114, 110), clip=wedge)
     P(g, rr(84, 44, 30, 9, 4), "pink", sh=True, gloss=True)
     P(g, rr(94, 42, 9, 13, 2.5), "gold", sh=True)
     I(g, rr(96.5, 45, 4, 7, 1), "#A64E29", op=0.6)
@@ -542,7 +542,7 @@ def pointe_shoe(g, cx, deg, ramp):
     P(g, body, ramp, bbox=(cx - 19, 40, cx + 19, 118), sh=True, gloss=True)
     P(g, f"M {x(0)} 46 C {x(11)} 46 {x(13)} 56 {x(12)} 64 C {x(11)} 76 {x(6)} 88 {x(0)} 93 C {x(-6)} 88 {x(-11)} 76 {x(-12)} 64 C {x(-13)} 56 {x(-11)} 46 {x(0)} 46 Z",
       "cream", sh=False, flat=True)
-    I(g, f"M {x(-10)} 105 Q {x(0)} 101 {x(10)} 105", "#9C1E63", w=2.2, op=0.6)
+    I(g, f"M {x(-18)} 107 Q {x(0)} 100 {x(18)} 107", "#9C1E63", w=2, op=0.5, clip=body)
     for s in (-1, 1):
         L(g, f"M {x(s * 15)} 72 C {x(s * 6)} 56 {x(-s * 12)} 46 {x(-s * 15)} 24 C {x(-s * 16)} 14 {x(-s * 8)} 10 {x(-s * 4)} 16", 5, "rose", sh=True)
     g.xf = None
@@ -562,7 +562,9 @@ def _(g):
              "C 84 86 50 102 16 110 C 12 111 8 109 8 104 Z")
     P(g, upper, "red", bbox=(6, 32, 116, 111), gloss=True, crown=0.7)
     P(g, "M 58 78 C 74 72 88 62 98 50 L 108 48 C 104 58 96 64 88 68 C 76 74 66 78 58 78 Z", "rose", sh=False, flat=True)
-    P(g, "M 12 108 C 46 100 80 87 107 68 L 108 70 C 84 90 48 106 14 113 Z", "plum", sh=True, flat=True)
+    sole = "M 12 108 C 46 100 80 87 107 68 L 108 70 C 84 90 48 106 14 113 Z"
+    P(g, sole, "plum", sh=True, flat=True)
+    dark_rim(g, sole, op=0.5, k=(1.1, 1.3))
     g.place = T(3, -19)
 
 
@@ -586,36 +588,38 @@ def _(g):
 @sym("1f97b", "sari: a draped saffron-orange and magenta sari garment with a scooped blouse neckline, crisp pleated skirt with a gold hem border and a diagonal draped pallu sash with gold trim")
 def _(g):
     # Trailing end of the draped pallu behind the left shoulder
-    P(g, "M 26 26 L 44 18 L 42 74 L 18 68 Z", "orange", sh=True, gloss=True)
-    I(g, "M 23 64 L 40 70", "#FFCF38", w=3.2)
+    tail = "M 26 26 L 44 18 L 42 74 L 18 68 Z"
+    P(g, tail, "orange", sh=True, gloss=True)
+    I(g, "M 12 62 L 48 71", "#FFCF38", w=3.2, clip=tail)
     # Fitted magenta-pink choli blouse with scooped neckline (garment only, no head/figure)
     blouse = "M 36 16 H 50 Q 64 28 78 16 H 92 L 106 34 L 96 48 L 88 42 V 54 H 40 V 42 L 32 48 L 22 34 Z"
     P(g, blouse, "pink", bbox=(22, 16, 106, 54), gloss=True)
-    I(g, "M 48 16 Q 64 30 80 16", "#FFCF38", w=3.0)
+    I(g, "M 47 12 L 50 16 Q 64 28 78 16 L 81 12", "#FFCF38", w=5, clip=blouse)
     # Flowing pleated saffron-orange sari skirt
-    skirt = "M 38 52 H 90 L 108 116 Q 64 120 20 116 Z"
-    P(g, skirt, "orange", bbox=(20, 52, 108, 120), gloss=True, crown=0.6)
+    # spec 12.10: the orange cloth ends 1.5px under the gold border
+    P(g, "M 38 52 H 90 L 105.5 107 Q 64 111 22.5 107 Z", "orange", bbox=(20, 52, 108, 120), gloss=True, crown=0.6)
+    folds = "M 0 52 H 128 V 105.5 Q 64 109.5 0 105.5 Z"
     for k in range(7):
-        I(g, f"M {44 + k * 6.6} 56 L {30 + k * 11.4} 114", "#B82E42", w=2.0, op=0.45, clip=skirt)
-        I(g, f"M {46.5 + k * 6.6} 56 L {33 + k * 11.4} 114", "#FFE082", w=1.4, op=0.5, clip=skirt)
+        I(g, f"M {44 + k * 6.6} 50 L {30 + k * 11.4} 116", "#B82E42", w=2.0, op=0.45, clip=folds)
+        I(g, f"M {46.5 + k * 6.6} 50 L {33 + k * 11.4} 116", "#FFE082", w=1.4, op=0.5, clip=folds)
     # Rich gold border along skirt hem
-    P(g, rr(18, 105, 92, 11, 2), "gold", sh=False, flat=True, clip=skirt)
+    P(g, "M 22.95 105.5 Q 64 109.5 105.05 105.5 L 108 116 Q 64 120 20 116 Z", "gold", sh=False, shine=False)
     # Diagonal draped pallu sash sweeping from right waist up over left shoulder
     pallu = "M 36 16 L 54 16 C 64 38 78 52 94 64 L 88 80 C 66 66 48 48 34 30 Z"
     P(g, pallu, "orange", sh=True, gloss=True, bbox=(34, 16, 94, 80))
-    I(g, "M 37 28 C 52 46 68 62 88 76", "#FFCF38", w=3.2, op=0.95)
-    I(g, "M 51 19 C 62 39 76 53 92 66", "#FFCF38", w=2.2, op=0.85)
+    I(g, "M 31 20 L 37 28 C 52 46 68 62 88 76 L 96 81.6", "#FFCF38", w=3.2, op=0.95, clip=pallu)
+    I(g, "M 47 11 L 51 19 C 62 39 76.5 52 93.2 65 L 98 69", "#FFCF38", w=2.2, op=0.85, clip=pallu)
 
 
-@sym("1fa72", "briefs: red underwear in front view with a pearl waistband carrying a stitched stripe, curved leg openings meeting a proper gusset width at the bottom, and clean front seams")
+@sym("1fa72", "briefs: red underwear in front view with a pearl waistband carrying a stitched stripe, curved leg openings with narrow bindings that meet a proper gusset width at the bottom, and two curved front seams from waistband to gusset")
 def _(g):
     d = "M 14 30 H 114 V 50 C 106 60 94 70 86 84 C 81 94 78 104 75 110 H 53 C 50 104 47 94 42 84 C 34 70 22 60 14 50 Z"
     P(g, d, "red", bbox=(14, 30, 114, 110), gloss=True, crown=0.7)
-    P(g, rr(12, 24, 104, 14, 5), "pearl", hem=True, sh=True)
-    I(g, "M 16 31 H 112", "#A7B2DB", w=1.8, op=0.9)
-    I(g, "M 32 46 C 40 62 48 78 54 96 M 96 46 C 88 62 80 78 74 96", "#9C1143", w=2, op=0.4)
-    I(g, "M 64 42 V 76", "#9C1143", w=1.8, op=0.4)
-    I(g, "M 22 54 C 36 66 48 82 54 104 M 106 54 C 92 66 80 82 74 104", "#FF9A8A", w=1.6, op=0.55)
+    I(g, "M 12 46 L 14 50 C 22 60 34 70 42 84 C 47 94 50 104 53 110 L 54 114 M 116 46 L 114 50 C 106 60 94 70 86 84 C 81 94 78 104 75 110 L 74 114", "#9C1143", w=6.4, op=0.3, clip=d)
+    I(g, "M 38 32 C 42 56 54 80 58.5 114 M 90 32 C 86 56 74 80 69.5 114", "#9C1143", w=1.8, op=0.4, clip=d)
+    band = rr(12, 24, 104, 14, 5)
+    P(g, band, "pearl", hem=True, sh=True)
+    I(g, "M 8 31 H 120", "#A7B2DB", w=1.8, op=0.9, clip=band)
 
 
 def lobes_d(discs):
@@ -661,7 +665,7 @@ def _(g):
 
 @sym("1f9ff", "nazar amulet: a teardrop-shaped glass talisman with a gold loop on top and concentric rings of deep blue, white, light blue and a black pupil with a bright highlight, with a rim light")
 def _(g):
-    L(g, circle_d(64, 10, 6), 4.6, "gold", sh=True)
+    L(g, circle_d(64, 10, 6), 4.6, "gold", sh=False)
     td = "M 64 14 C 100 44 112 72 98 96 C 90 112 76 120 64 120 C 52 120 38 112 30 96 C 16 72 28 44 64 14 Z"
     P(g, td, "navy", bbox=(18, 14, 110, 120), gloss=True, crown=0.7)
     P(g, circ(64, 78, 36), "pearl", sh=False, bbox=(28, 42, 100, 114))

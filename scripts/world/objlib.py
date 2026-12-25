@@ -144,9 +144,9 @@ def glow(g, cx, cy, r, color, op=0.5):
 # stems whose dark body vanishes on #1E1F22 get dark_rim() on their whole surface silhouette (the union of
 # every sh=True part) in finish(); value = rim opacity.  Chosen by the edge-contrast audit (>= 25% of the outer edge
 # below 1.9:1 against #1E1F22) and confirmed on the svg-loop plates.  Objects with only one dark part (2712, 1f576,
-# 1f45e, 1f9e4 ...) call dark_rim() on that part instead, so the rim never tints the light parts.
+# 1f460, 1f9e4 ...) call dark_rim() on that part instead, so the rim never tints the light parts.
 # stem: opacity, or (opacity, offset) for parts too narrow for the default offset
-DARK_RIM = {"1f6d7": 0.5, "1f39a": 0.5, "2328": 0.5, "1f39e": 0.5, "1f4fc": 0.5, "1f4df": 0.5, "1fa7b": 0.5, "1f5b2": 0.5, "1f3b9": 0.5, "1f39b": 0.5, "1f4f8": 0.5, "1f453": 0.5, "1f3a9": 0.5, "1f4f7": 0.5, "1f4f9": 0.5, "1f4f1": 0.5, "1f4f2": 0.5, "1f4a3": 0.5, "1f5a5": 0.5, "1f393": 0.5, "1f9ff": 0.5, "1f3ac": 0.5, "1f4d3": 0.5, "1f3a5": 0.5, "1f4fd": 0.5, "1f4bb": 0.5, "1f484": 0.5, "1fa7a": 0.5, "1fa92": 0.5, "1f399": 0.5, "1f3a4": 0.5, "1f460": 0.5, "1f52b": (0.5, (1.8, 2.1))}
+DARK_RIM = {"1f6d7": 0.5, "1f39a": 0.5, "2328": 0.5, "1f39e": 0.5, "1f4fc": 0.5, "1f4df": 0.5, "1fa7b": 0.5, "1f5b2": 0.5, "1f3b9": 0.5, "1f39b": 0.5, "1f4f8": 0.5, "1f453": (0.5, (1.8, 2.1)), "1f3a9": (0.5, (2.0, 2.3)), "1f4f7": 0.5, "1f4f9": 0.5, "1f4f1": 0.5, "1f4f2": 0.5, "1f4a3": 0.5, "1f5a5": 0.5, "1f393": 0.5, "1f9ff": 0.5, "1f3ac": 0.5, "1f3a5": 0.5, "1f4fd": (0.5, (2.0, 2.4)), "1f4bb": 0.5, "1f484": 0.5, "1fa7a": (0.5, (1.4, 1.7)), "1fa92": 0.5, "1f399": (0.5, (1.4, 1.7)), "1f3a4": (0.5, (2.0, 2.3)), "1f52b": (0.5, (1.8, 2.1))}
 
 
 def finish(g, shadow_op=0.2):

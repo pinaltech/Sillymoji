@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-260e desc-260e">
   <title id="title-260e">Telephone (U+260E)</title>
-  <desc id="desc-260e">Sillymoji telephone: telephone: a red desk telephone with a curved handset seated smoothly on twin cradle prongs, a round pearl rotary dial with holes and a wide base</desc>
+  <desc id="desc-260e">Sillymoji telephone: telephone: a red desk telephone with a curved handset seated smoothly on twin cradle prongs, a round pearl rotary dial with holes and a wide base; seams mark the handset cups and the foot of the base</desc>
 
   <defs>
     <clipPath id="s260e-p0-mask"><path d="M 40 43 C 40 41.32 41.32 40 43 40 L 46 40 C 47.68 40 49 41.32 49 43 L 49 57 C 49 58.68 47.68 60 46 60 L 43 60 C 41.32 60 40 58.68 40 57 Z" /></clipPath>
@@ -22,6 +22,8 @@
     <clipPath id="s260e-p14-mask"><path d="M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 C 88 45 84 43 78 43 H 50 C 44 43 40 45 37 50 C 35 54 32 58 24 59 C 16 60 8 58 8 47 Z" /></clipPath>
     <radialGradient id="s260e-p14-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="35.58" r="82.88" fx="41.6" fy="27.44"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s260e-p14-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="61.11" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
+    <clipPath id="s260e-ic17"><path d="M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 C 88 45 84 43 78 43 H 50 C 44 43 40 45 37 50 C 35 54 32 58 24 59 C 16 60 8 58 8 47 Z" /></clipPath>
+    <clipPath id="s260e-ic18"><path d="M 8 90 C 8 82.16 14.16 76 22 76 L 106 76 C 113.84 76 120 82.16 120 90 L 120 102 C 120 109.84 113.84 116 106 116 L 22 116 C 14.16 116 8 109.84 8 102 Z" /></clipPath>
     <mask id="s260e-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 90 C 8 82.16 14.16 76 22 76 L 106 76 C 113.84 76 120 82.16 120 90 L 120 102 C 120 109.84 113.84 116 106 116 L 22 116 C 14.16 116 8 109.84 8 102 Z" fill="#FFFFFF" /><path d="M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 C 88 45 84 43 78 43 H 50 C 44 43 40 45 37 50 C 35 54 32 58 24 59 C 16 60 8 58 8 47 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -72,5 +74,11 @@
   </g>
   <g id="layer-p14">
     <g clip-path="url(#s260e-p14-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s260e-p14-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s260e-p14-bounce)" /></g>
+  </g>
+  <g id="layer-i17">
+    <g clip-path="url(#s260e-ic17)"><path d="M 0 50 Q 20 53.5 40 50 M 128 50 Q 108 53.5 88 50" fill="none" stroke="#8F1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /></g>
+  </g>
+  <g id="layer-i18">
+    <g clip-path="url(#s260e-ic18)"><path d="M 0 110 H 128" fill="none" stroke="#8F1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /></g>
   </g>
 </svg>
