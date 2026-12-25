@@ -12,7 +12,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directories 1 to 6 and the letter scale fix are done and on `main`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
-- Directory 7, step 4: a contest, all five artists on the same nine designs. Next: pick the best version (or the original) per design and take it whole.
+- Directory 7, step 4 (workflow run `544bcd60`): a contest, all five artists on the same nine designs. Next: pick the best version (or the original) per design and take it whole.
 
 ## Directories
 
