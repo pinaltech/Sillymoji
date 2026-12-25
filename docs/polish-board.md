@@ -142,6 +142,7 @@ Only the two runs above. `land.sh d09` removes all d09 worktrees.
 4. Directories 15 to 19 are cut too: `python3 ../worktrees/tools/d15.py 15` (to 19), then `lanes.py` (17 and 18 are contests). `../worktrees/tools/extmap.py DIR` (with `.venv/bin/python`) maps extended designs to generator lines.
 5. Directories 20 and 21 are cut: `python3 ../worktrees/tools/d20.py 20` (or 21), then `lanes.py`. Directory 22: `python3 ../worktrees/tools/d22.py`. If `/tmp/o7.txt`, `o8` or `o9` are gone, the scripts rebuild them.
 6. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags); `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
+7. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
 
 The routine that works, per directory (NN):
 1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
