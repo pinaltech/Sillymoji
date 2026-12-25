@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 9 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 10, step 4:** five artists running.
+- **Directory 10, step 5:** all five lanes finished; my review.
 
 ## Directories
 
