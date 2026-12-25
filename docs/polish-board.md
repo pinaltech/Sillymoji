@@ -101,6 +101,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Decisions
 
+- d06: Peru keeps its state arms (Noto shows the plain civil flag) and Oman its 1/4 hoist band (a 2026 decree may widen it to 1/3; Commons disagrees). Both go in the report as doubtful.
 - d06: Caribbean Netherlands (`1f1e7-1f1f6`) stays the Dutch flag, its official one, although Noto shows Bonaire's.
 - d05: `26bd` keeps the pale edge around its dark rim patches; it holds the outline on dark.
 - 2026-12-25: `git status` was clean, so work goes on `main`.
