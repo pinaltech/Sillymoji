@@ -96,3 +96,7 @@ A second look. Most changes repair one fault in a shared pose or garment, so the
 - **Doubtful:** the finger shading on dark skin reaches every hand in those tones. To undo it, restore the `.45` and `.6` values and the 1.3 blur in `kit_lane_B.py`.
 - **Tool:** `review.py regen` now accepts designs that exist only with skin tones.
 
+
+## 11. `preview/02-people-body`: 0 of 1 design changed (2bb79e12)
+
+Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow and catchlights, only the gaze differs. The drawing stays. Both descriptions named a contact shadow that isn't there; they are corrected.

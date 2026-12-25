@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 10 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 11, step 4:** contest of five artists running. Then 12, 13, 14 the same way: pick the best version per design, take it whole.
+- Directories 1 to 11 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 12, step 4:** contest of five artists running. Then 13 and 14 the same way: pick the best version per design, take it whole.
 
 ## Directories
 
@@ -26,8 +26,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 8 | `regular/01-smileys-emotion` | 172 | done |
 | 9 | `regular/04-animals-nature` | 161 | done |
 | 10 | `regular/02-people-body` | 390 | done |
-| 11 | `preview/02-people-body` | 1 | in progress |
-| 12 | `preview/04-animals-nature` | 2 | todo |
+| 11 | `preview/02-people-body` | 1 | done |
+| 12 | `preview/04-animals-nature` | 2 | in progress |
 | 13 | `preview/05-food-drink` | 1 | todo |
 | 14 | `preview/06-travel-places` | 1 | todo |
 | 15 | `extended/01-smileys-emotion` | 13 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 11, lanes A to E, worktrees `../worktrees/sillymoji-d11-<lane>`, run `05ad6af9-aec9-42f1-9468-c65bb972f679`.
+Directory 12, lanes A to E, worktrees `../worktrees/sillymoji-d12-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -68,6 +68,7 @@ Directory 11, lanes A to E, worktrees `../worktrees/sillymoji-d11-<lane>`, run `
   in the same step (the agent files are found in the worktree's `.pi/agents`).
 - Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
 - The extended and symbols generators need `.venv/bin/python`. The extended generator takes about 30 seconds, the people generator many minutes.
+- Contests: `contest.sh ID DIR [SIZE]` puts base and all five versions side by side; `drop.sh ID` cleans up after a contest.
 - Launch text that works: "Polish lane L of DIR. Your full brief is in <notes>/dNN-L/brief.md: read it first and carry it out completely, following
   your agent instructions. Work only inside your own worktree (your working directory) and your notes folder. Work to the end without
   asking questions, commit to your branch, and finish with the report your instructions describe."
