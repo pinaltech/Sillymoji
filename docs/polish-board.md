@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 3 are done and on `main`.
-- Directory 4, step 4: five artists running (workflow run `785b6622`). Next is step 5, reviewing every changed design.
+- Directory 4, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d04-int` (`polish/d04-int`), nothing sent back. Shared fixes committed there: rims, `path_bbox()` reads arcs, extended horns and bells follow `1f508`/`1f514`. Running: `spec-reviewer` `d04-spec` (detached copy). Then paste, artwork for new rules, CHANGELOG, `land.sh d04`, report; then the letter scale fix, then directory 5.
 
 ## Directories
 
@@ -44,8 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 4, children `d04-A` to `d04-E`, worktrees `../worktrees/sillymoji-d04-<L>`, notes and briefs `../worktrees/notes/d04-<L>/`.
-A clothing and furniture (58), B desk (50), C media (51), D light, books, money and bathroom (55), E tools and the rest of the home (54).
+`d04-spec` only.
 
 ## Tools of mine, outside the repo
 
