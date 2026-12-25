@@ -30,29 +30,32 @@ def mexico():
 @fix("1f3f4-e0067-e0062-e0077-e006c-e0073-e007f", "Wales")
 def wales():
     cx, cy = P(0.5, 0.5)
-    K = 1.20
-    u = lambda x, y: (cx + x * K, cy + y * K + 3.5)
+    k = 0.178
+    u = lambda pts: [(cx + x * k, cy + y * k) for x, y in pts]
+    limb = lambda pts, w: line(u(pts), "red", w, True)
     L = [(rect(0, Y_MID(), 130, flaglib.Y0 + flaglib.H + 12), "green", None)]
-    wing = dens([u(-2, -4), u(-6, -18), u(0, -13), u(2, -24), u(6, -14), u(11, -22), u(12, -11), u(18, -15), u(14, -2)], 1.0)
-    L.append((wing, "red", ("red", 1.6)))
-    torso = cr([u(-8, -2), u(0, -5), u(9, -3), u(14, 3), u(8, 9), u(-3, 9), u(-9, 4), u(-8, -2), u(0, -5)], 8)
-    L.append((torso, "red", ("red", 3.0)))
-    L.append(line([u(-5, 0), u(-11, -5), u(-16, -10), u(-16, -16)], "red", 6.4, True))
-    L.append((dens([u(-15, -19), u(-22, -22), u(-31, -19), u(-32, -16.5), u(-25, -16.5), u(-19, -14), u(-15, -14.5)], 1.0), "red", ("red", 1.6)))
-    L.append((dens([u(-32, -16), u(-25, -14), u(-20, -12.4), u(-24, -13), u(-31, -14.4)], 1.0), "red", ("red", 1.0)))
-    L.append((dens([u(-17, -21), u(-13, -28), u(-14.4, -20)], 1.0), "red", ("red", 0.8)))
-    L.append((dens([u(-14, -20), u(-8, -25), u(-11, -18)], 1.0), "red", ("red", 0.8)))
-    L.append(line([u(11, 3), u(19, 8), u(26, 4), u(24, -4), u(30, -8), u(34, -4)], "red", 3.4, True))
-    L.append((dens([u(30, -8), u(35, -12), u(36, -5)], 1.0), "red", ("red", 1.0)))
-    for pts in ([(-6, 7), (-12, 8), (-16, 3)], [(-3, 8), (-7, 13), (-12, 14)], [(7, 8), (9, 14), (5, 17)], [(11, 6), (15, 12), (12, 16)]):
-        L.append(line([u(*p) for p in pts], "red", 3.0, True))
-    L.append(line([u(-31, -15.6), u(-35, -14), u(-37, -17)], "red", 1.4, True))
-    for x in (-6, -1, 4, 9):
-        L.append((dens([u(x, -5 + 0.2 * x), u(x + 2, -9 + 0.2 * x), u(x + 4, -5 + 0.2 * x)], 0.8), "red", ("red", 0.4)))
-    for tx, ty in ((2, -22), (9, -20), (-4, -16), (16, -14)):
-        L.append(line([u(2, -4), u(tx, ty)], "pearl", 0.5))
-    L.append((circ(*u(-23.2, -19.4), 1.0, 12), "pearl", None))
-    return ("a pearl-white upper half and an emerald-green lower half with a crimson-red dragon passant: a horned head with open jaws and forked tongue, a spined back, raised wing with struts, four clawed legs and a long tail ending in an arrow tip", L, "pearl")
+    # tail first: it curls up from the rump and ends in an arrow head
+    L.append(limb([(150, 20), (205, 14), (232, -14), (222, -44), (190, -48), (180, -28), (200, -16), (228, -32), (238, -72)], 2.8))
+    L.append(poly(u([(256, -128), (264, -52), (240, -70), (212, -62)]), "red", ("red", 0.8), 1.0))
+    trunk = [(-66, -120), (-52, -80), (-30, -40), (30, -20), (100, -18), (158, 0), (178, 26), (164, 48), (110, 42), (30, 50), (-50, 70), (-120, 66), (-150, 20), (-150, -30), (-130, -70), (-118, -100)]
+    L.append(poly(sm(u(trunk), 5), "red", ("red", 0.8)))
+    head = [(-212, -112), (-192, -126), (-160, -132), (-130, -142), (-100, -142), (-76, -166), (-56, -164), (-60, -140), (-52, -104), (-70, -84), (-118, -78), (-168, -86), (-172, -94), (-126, -100), (-176, -110), (-204, -106)]
+    L.append(poly(u(head), "red", ("red", 0.8), 1.0))
+    L.append(limb([(-140, -96), (-190, -94), (-226, -100)], 1.4))
+    L.append(poly(u([(-250, -122), (-218, -112), (-222, -84)]), "red", ("red", 0.6), 1.0))
+    wing = [(-60, 30), (-30, -30), (-18, -74), (36, -126), (104, -160), (94, -134), (98, -112), (146, -128), (200, -138), (168, -108), (154, -78), (158, -52), (156, -30), (122, -36), (90, -28), (70, -6), (62, 18), (30, 14), (0, 40)]
+    L.append(poly(u(wing), "red", ("red", 0.8), 1.0))
+    for tip in ((98, -112), (154, -78), (90, -28)):
+        L.append(line(u([(-8, -62), tip]), "wine", 1.0))
+    L.append(line(u([(-60, 34), (-30, -26), (-8, -62)]), "wine", 1.0))
+    leg = lambda pts, foot, w=4.2: [limb(pts, w), limb(foot, 2.6)]
+    L += leg([(-130, 14), (-190, 14), (-222, -10), (-226, -44)], [(-250, -60), (-228, -42), (-206, -64)])
+    L += [limb([(-228, -42), (-230, -70)], 2.2)]
+    L += leg([(-110, 50), (-130, 84), (-138, 130)], [(-186, 146), (-156, 134), (-124, 144)])
+    L += leg([(40, 44), (88, 78), (50, 126)], [(-6, 142), (26, 130), (58, 140)])
+    L += leg([(150, 30), (200, 66), (186, 128)], [(134, 144), (166, 132), (198, 142)])
+    L.append((circ(*u([(-134, -126)])[0], 0.9, 12), "pearl", None))
+    return ("a pearl-white upper half and an emerald-green lower half with a crimson-red dragon passant: an eared head with open jaws and arrow-tipped tongue, a raised scalloped wing, one forepaw lifted, clawed feet and a curling tail ending in an arrow tip", L, "pearl")
 
 
 def Y_MID():
@@ -62,22 +65,21 @@ def Y_MID():
 @fix("1f1f9-1f1f2", "Turkmenistan")
 def turkmenistan():
     X0, Y0, W, H = flaglib.X0, flaglib.Y0, flaglib.W, flaglib.H
-    g1 = (X0 + W * 0.09, X0 + W * 0.25)
-    octg = lambda x, y, r: [(x + r * math.cos(math.radians(22.5 + 45 * i)), y + r * math.sin(math.radians(22.5 + 45 * i))) for i in range(8)]
-    L = [(rect(g1[0], 0, g1[1], 130), "red", None)]
-    for fy in (0.2, 0.5, 0.8):
-        L.append((dens(octg((g1[0] + g1[1]) / 2, Y0 + H * fy, 6.2), 1.5), "wine", ("wine", 0.6)))
-        L.append((circ((g1[0] + g1[1]) / 2, Y0 + H * fy, 1.7, 16), "gold", None))
-    # Waxing white crescent opening upper-left (rotated -140 deg from +x)
-    xc, yc = X0 + W * 0.49, Y0 + H * 0.27
-    raw_c = flaglib.crescent((0, 0), 9.2, (3.2, 0), 7.6)
-    ca, sa = math.cos(math.radians(-140)), math.sin(math.radians(-140))
-    cres = [(xc + x * ca - y * sa, yc + x * sa + y * ca) for x, y in raw_c]
+    x0, x1 = X0 + W * 0.12, X0 + W * 0.30
+    mx = (x0 + x1) / 2
+    L = [(rect(x0, 0, x1, 130), "red", None)]
+    for i in range(5):
+        y = Y0 + H * (0.11 + 0.195 * i)
+        gul = [(-3.4, -5), (3.4, -5), (7, -2), (7, 2), (3.4, 5), (-3.4, 5), (-7, 2), (-7, -2)]
+        L.append((dens([(mx + a, y + b) for a, b in gul], 1.5), "wine", ("wine", 0.6)))
+        L.append((ell(mx, y, 2.4, 1.6), "gold", None))
+    xc, yc = X0 + W * 0.507, Y0 + H * 0.24
+    ca, sa = math.cos(math.radians(-145)), math.sin(math.radians(-145))
+    cres = [(xc + x * ca - y * sa, yc + x * sa + y * ca) for x, y in flaglib.crescent((0, 0), 9.0, (2.8, 0), 7.7)]
     L.append((dens(cres, 1.0), "pearl", ("pearl", 0.6)))
-    # Five white stars to the left of the crescent (between carpet stripe and crescent)
-    for sx, sy in ((41.8, 38.5), (41.8, 46.8), (48.0, 35.8), (48.0, 43.0), (48.0, 50.2)):
-        L.append((flaglib.star(sx, sy, 2.1, 0), "pearl", ("pearl", 0.4)))
-    return ("an emerald cloth with a crimson carpet band of wine-red guls near the hoist, and five small white stars beside an upper-left-opening white crescent in the upper field", L, "green")
+    for fx, fy in ((0.405, 0.105), (0.449, 0.142), (0.405, 0.178), (0.361, 0.214), (0.405, 0.251)):
+        L.append((flaglib.star(X0 + W * fx, Y0 + H * fy, 2.1, 0), "pearl", ("pearl", 0.4)))
+    return ("an emerald field with a crimson carpet band of five wine-red guls near the hoist, and five small white stars beside an upper-left-opening white crescent in the upper field", L, "green")
 
 
 def run(only):

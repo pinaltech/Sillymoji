@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import emblem
 import flaglib
 import heraldry
-from flaglib import X0, Y0, W, H, circ, crescent, dens, fx, fy, hband, rect, rrect, star, sun, tri, ujack, vband
+from flaglib import X0, Y0, W, H, circ, dens, fx, fy, hband, rect, star, sun, tri, ujack
 from gen_lane_A import keys_used, title_codes
 
 flaglib.GRAD["lapis"] = ["#2EA6FF", "#2B67F3", "#2D32A6"]
@@ -87,49 +87,36 @@ def _():
 
 @flag("1f1e6-1f1fa", "Australia")
 def _():
-    L = ujack(X0, Y0, W / 2, H / 2)
-    L.append((sun(fx(0.25), fy(0.76), 11, 7, 0.5), "pearl", ("pearl", 0.6)))
-    for x, y, r in [(0.76, 0.13, 5.4), (0.62, 0.44, 5.0), (0.90, 0.36, 5.0), (0.76, 0.85, 5.8)]:
-        L.append((sun(fx(x), fy(y), r, 7, 0.5), "pearl", ("pearl", 0.5)))
-    L.append((star(fx(0.83), fy(0.62), 2.7), "pearl", ("pearl", 0.4)))
-    return ("a softly waving cobalt-indigo cloth with a Union Flag canton, a large seven-pointed white Commonwealth Star and the white Southern Cross", L, "navy")
+    return ("a softly waving cobalt-indigo cloth with a Union Flag canton, a large seven-pointed white Commonwealth Star and the white Southern Cross", flaglib.australia_flag(), "navy")
 
 
 @flag("1f1f3-1f1ff", "New Zealand")
 def _():
     L = ujack(X0, Y0, W / 2, H / 2)
-    for x, y in [(0.76, 0.17), (0.62, 0.48), (0.90, 0.42), (0.76, 0.84)]:
-        L.append((star(fx(x), fy(y), 6.0), "red", ("pearl", 1.6)))
+    for x, y, r in [(0.75, 0.2, 6.4), (0.6345, 0.4325, 6.4), (0.849, 0.372, 5.8), (0.75, 0.8, 7.0)]:
+        L += [(star(fx(x), fy(y), r), "pearl", ("pearl", 0.6)), (star(fx(x), fy(y), r * 0.66), "red", None)]
     return "a softly waving cobalt-indigo cloth with a Union Flag canton and four crimson Southern Cross stars edged in pearl white", L, "navy"
 
 
 @flag("1f1ee-1f1f3", "India")
 def _():
-    r = 10.2
-    L = [hband(0, "saffron"), hband(2, "green"), (circ(CX, CY, r, 72), None, ("navy", 1.9)), (circ(CX, CY, 2.3, 24), "navy", None)]
+    r = 8.8
+    L = [hband(0, "saffron"), hband(2, "green"), (circ(CX, CY, r, 72), None, ("navy", 1.7)), (circ(CX, CY, 1.9, 24), "navy", None)]
     for i in range(24):
         a = math.radians(15 * i)
-        L.append(([(CX + 2.3 * math.cos(a), CY + 2.3 * math.sin(a)), (CX + r * math.cos(a), CY + r * math.sin(a))], None, ("navy", 0.9), "o"))
+        L.append(([(CX + 1.9 * math.cos(a), CY + 1.9 * math.sin(a)), (CX + r * math.cos(a), CY + r * math.sin(a))], None, ("navy", 0.75), "o"))
     return ("a softly waving cloth with saffron, pearl-white and emerald horizontal stripes and a cobalt-indigo twenty-four-spoke Ashoka Chakra wheel on the white band", L, "pearl")
 
 
 @flag("1f1f5-1f1f8", "Palestinian Territories", "the Palestinian Territories")
 def _():
     return ("a softly waving cloth with plum-ink, pearl-white and emerald horizontal stripes and a hoist-side coral-red triangle",
-            [hband(0, "ink"), hband(2, "green"), (dens([(0, 21.8), (41, 64), (0, 106.2)]), "red", None)], "pearl")
+            [hband(0, "ink"), hband(2, "green"), (dens([(0, 22.4), (X0 + W / 3, 64), (0, 105.6)]), "red", None)], "pearl")
 
 
 @flag("1f1fa-1f1f8", "United States", "the United States")
 def _():
-    sh = H / 13
-    L = [hband(i, "red", 13) for i in range(0, 13, 2)]
-    cw, ch = 46.4, 7 * sh
-    L.append((rect(0, 0, X0 + cw, Y0 + ch), "navy", None))
-    for r in range(5):
-        n = 3 if r % 2 == 0 else 2
-        for c in range(n):
-            L.append((star(X0 + cw * (0.2 + 0.3 * c + (0 if n == 3 else 0.15)), Y0 + ch * (0.14 + 0.18 * r), 3.6), "pearl", ("pearl", 0.5)))
-    return ("a softly waving cloth with seven coral-red stripes on pearl white, and a cobalt-indigo canton holding thirteen rounded white stars", L, "pearl")
+    return ("a softly waving cloth with seven coral-red stripes on pearl white, and a cobalt-indigo canton holding thirteen rounded white stars", flaglib.us_flag(), "pearl")
 
 
 @flag("1f1e8-1f1f3", "China")
@@ -152,22 +139,22 @@ def _():
 
 @flag("1f1ee-1f1f7", "Iran")
 def _():
-    L = [hband(0, "green"), hband(2, "red")] + heraldry.iran_emblem(CX, CY + 0.2, 0.94)
+    L = [hband(0, "green"), hband(2, "red")] + heraldry.iran_emblem(CX, CY + 0.3, 0.78)
     return ("a softly waving cloth with emerald, pearl-white and crimson-red horizontal stripes and the crimson tulip emblem of a central blade between paired crescents on the white band", L, "pearl")
 
 
 @flag("1f1f9-1f1fc", "Taiwan", "the Republic of China (Taiwan)")
 def _():
     sx, sy = X0 + W / 4, Y0 + H / 4
-    L = [(rect(0, 0, X0 + W / 2, Y0 + H / 2), "navy", None), (sun(sx, sy, 12.5, 12, 0.58), "pearl", ("pearl", 0.6)),
-         (circ(sx, sy, 6.4, 48), "navy", None), (circ(sx, sy, 4.7, 48), "pearl", None)]
+    L = [(rect(0, 0, X0 + W / 2, Y0 + H / 2), "navy", None), (sun(sx, sy, 13.2, 12, 0.6), "pearl", ("pearl", 0.6)),
+         (circ(sx, sy, 7.6, 48), "navy", None), (circ(sx, sy, 6.3, 48), "pearl", None)]
     return "a softly waving crimson-red cloth with a cobalt-indigo canton holding a twelve-rayed white sun", L, "red"
 
 
 @flag("1f1ee-1f1f1", "Israel")
 def _():
     L = [(rect(0, 34.5, 128, 46.5), "lapis", None), (rect(0, 81.5, 128, 93.5), "lapis", None)]
-    L += [(dens(tri(CX, CY, 22.5, r), 1.5), None, ("lapis", 4.6)) for r in (0, 180)]
+    L += [(dens(tri(CX, CY, 13.9, r), 1.5), None, ("lapis", 2.8)) for r in (0, 180)]
     return ("a softly waving pearl-white cloth with two cobalt-blue horizontal stripes and a cobalt Star of David at the center", L, "pearl")
 
 

@@ -2,7 +2,7 @@
 import math
 
 from arabic_data import ARABIC
-from flaglib import Field, circ, cr, crescent, dens, ell, star, sun
+from flaglib import Field, circ, clip, cr, crescent, dens, ell, fx, fy, hband, rect, shield_pts, star, sun
 
 
 def fill(cx, cy, pts, key, s=1.0, w=0.6, stroke=None, smooth=0, mirror=False):
@@ -158,18 +158,17 @@ def bosun_bird(cx, cy, s=1.0):
 
 
 def saladin_eagle(cx, cy, s=1.0):
-    half = [(0, -7), (3, -7), (5.6, -9.4), (9, -10.4), (11.6, -7.6), (12.4, -2), (11.8, 6.4), (10, 5), (9.4, 8.2), (7.8, 5.6), (6.8, 7), (5.6, 4), (5, 7.4), (3, 10.4), (0, 10.4)]
+    half = [(0, -7), (2.8, -7), (5, -8.2), (7.8, -9.6), (9.6, -7.4), (10.2, -2), (9.8, 6.4), (8.4, 5), (7.8, 8.2), (6.4, 5.6), (5.6, 7), (4.8, 4), (4.4, 7.4), (2.8, 10.4), (0, 10.4)]
     L = [fill(cx, cy, both(half), "gold", s, 0.8, "amber"),
          fill(cx, cy, [(-2.6, -7), (-3, -11), (-1, -13.4), (1.6, -13), (3, -10.6), (2.8, -7)], "gold", s, 0.8, "amber"),
-         fill(cx, cy, [(-2.6, -12), (-6, -10.4), (-5.4, -9.2), (-2.6, -9.8)], "amber", s, 0.5), dot(cx, cy, -0.8, -11.2, 0.7, "ink", s)]
+         fill(cx, cy, [(-2.6, -12.2), (-5.6, -11), (-5.2, -10), (-2.6, -10.2)], "amber", s, 0.5), dot(cx, cy, -0.8, -11.2, 0.8, "ink", s)]
     for sg in (-1, 1):
-        for x in (7.4, 9.8):
-            L.append(pen(cx, cy, [(sg * x, -5), (sg * x, 3.4)], "amber", 0.9, s))
+        L.append(pen(cx, cy, [(sg * 7, -5), (sg * 7, 3)], "amber", 1.2 / s, s))
     sh = [(-3.8, -4.6), (3.8, -4.6), (3.8, 2), (0, 6), (-3.8, 2)]
     for x0, x1, k in ((-3.8, -1.27, "red"), (-1.27, 1.27, "pearl"), (1.27, 3.8, "ink")):
         q = clipc([(x0, -5), (x1, -5), (x1, 7), (x0, 7)], sh)
         L.append((dens([(cx + x * s, cy + y * s) for x, y in q], 1.0), k, None))
-    L.append(fill(cx, cy, [(-7, 10.4), (7, 10.4), (6, 13), (-6, 13)], "amber", s, 0.9))
+    L.append(fill(cx, cy, [(-5.8, 10.4), (5.8, 10.4), (4.8, 13), (-4.8, 13)], "amber", s, 0.8))
     return L
 
 
@@ -195,20 +194,37 @@ def steppe_eagle(cx, cy, s=1.0):
     return [fill(cx, cy, both(half), "gold", s, 0.8), dot(cx, cy, -0.4, 0.4, 2.7, "gold", s), fill(cx, cy, [(-2, -1.6), (-5.6, 0.6), (-2, 1.8)], "gold", s, 0.6)]
 
 
-def ceylon_lion(cx, cy, s=1.0, key="gold", ground="wine", sword=True):
-    """Lion passant facing the hoist with a raised forepaw, holding a sword upright for Sri Lanka."""
+def ceylon_lion(cx, cy, s=1.0, key="gold", ground="wine"):
+    """Lion passant facing the hoist, its raised forepaw round the grip of an upright sword."""
     body = [(-16.4, -6.4), (-15, -9.4), (-12.4, -10.4), (-11, -13.4), (-7, -14), (-3.4, -12), (-1.4, -8), (3, -6.2), (9, -6.6), (13, -5), (14.6, -1.4),
             (13.8, 2.6), (16, 6), (14.8, 10), (15.2, 13.4), (17.4, 14.6), (17.4, 16.4), (11.8, 16.4), (11.6, 10.6), (12, 7.4), (9.4, 4.4), (7.6, 8.4), (5.4, 11.4),
             (6, 14), (7.8, 14.8), (7.8, 16.4), (2.4, 16.4), (2.2, 11), (4, 6.6), (3.6, 3.6), (-1.6, 4), (-3.6, 7), (-4.6, 13.4), (-2.8, 14.8), (-2.8, 16.4), (-8, 16.4),
-            (-7.6, 11), (-8.4, 6.4), (-10, 3.4), (-13, 3.4), (-17.4, 1.6), (-18.6, -1.4), (-16.4, -2.8), (-13, -0.8), (-12.6, -3.4), (-15.4, -4)]
-    L = []
-    if sword:
-        L += [fill(cx, cy, [(-19, -2), (-19.4, -15), (-18, -18.4), (-16.6, -15), (-17, -2)], key, s, 0.5), pen(cx, cy, [(-20.6, -2.6), (-15.4, -2.6)], key, 1.5, s, False)]
-    L += [pen(cx, cy, [(13.6, -4), (18.4, -5), (19, -9.6), (15.4, -12), (17, -15.6)], key, 1.9, s), dot(cx, cy, 17.4, -16.4, 1.9, key, s),
-          fill(cx, cy, body, key, s, 0.8)]
+            (-7.6, 11), (-8.8, 5.4), (-10.6, 1.6), (-11.6, -1.4), (-14.6, -1.6), (-15.2, -3), (-12.6, -3.8), (-15.6, -4.4)]
+    L = [fill(cx, cy, [(-21, 1.6), (-21.4, -12), (-20, -15.4), (-18.6, -12), (-19, 1.6)], key, s, 0.5), pen(cx, cy, [(-22.6, 1.6), (-17.4, 1.6)], key, 1.5, s, False),
+         pen(cx, cy, [(-20, 1.6), (-20, 8.4)], key, 1.5, s, False), dot(cx, cy, -20, 8.8, 1.3, key, s),
+         pen(cx, cy, [(-8.4, 2.6), (-14.4, 6.4), (-19.2, 4.7)], key, 3.8, s),
+         pen(cx, cy, [(13.6, -4), (18.4, -5), (19, -9.6), (15.4, -12), (17, -15.6)], key, 1.9, s), dot(cx, cy, 17.4, -16.4, 1.9, key, s),
+         fill(cx, cy, body, key, s, 0.8)]
     if ground:
         L += [pen(cx, cy, [(-9.6, -10.6), (-7, -7), (-6.6, -2.4), (-8.8, 1.6)], ground, 0.95, s), pen(cx, cy, [(-5.8, -11), (-3.2, -7), (-3, -2), (-5, 2.4)], ground, 0.95, s),
               dot(cx, cy, -13, -7.4, 0.8, ground, s)]
+    return L
+
+
+def spain_flag():
+    cx, cy = fx(0.31), fy(0.5)
+    sy = cy + 1.8
+    sp = shield_pts(cx, sy, 18, 21)
+    part = lambda x0, y0, x1, y1: dens(clip(sp, x0, y0, x1, y1), 1.5)
+    L = [hband(0, "red", 4), hband(3, "red", 4)]
+    for sg in (-1, 1):
+        L.append((rect(cx + sg * 13.4 - 1.9, cy - 10, cx + sg * 13.4 + 1.9, cy + 13, 1.5), "pearl", ("wine", 1.0)))
+        L.append((rect(cx + sg * 13.4 - 2.9, cy - 12.4, cx + sg * 13.4 + 2.9, cy - 10, 1.5), "red", ("wine", 0.7)))
+    L += [(part(0, 0, cx, sy), "red", None), (part(cx, 0, 130, sy), "pearl", None), (part(0, sy, cx, 130), "gold", None), (part(cx, sy, 130, 130), "red", None),
+          (part(cx - 6.8, sy, cx - 5.1, 130), "red", None), (part(cx - 3.4, sy, cx - 1.7, 130), "red", None),
+          (circ(cx, sy, 3.0, 24), "cobalt", None), (sp, None, ("wine", 1.4))]
+    crown = [(-6.2, -8), (-6.6, -14.6), (-3.3, -11.6), (0, -16), (3.3, -11.6), (6.6, -14.6), (6.2, -8)]
+    L.append((dens([(cx + x, cy + y) for x, y in crown], 1.5), "amber", ("wine", 0.9)))
     return L
 
 
@@ -222,7 +238,7 @@ def mexican_eagle(cx, cy, s=1.0):
         L.append((ell(cx + x * s, cy + y * s, rx * s, ry * s, a), "pine", ("pine", 0.4)))
     L += [dot(cx, cy, -6.8, 5.8, 1.1, "red", s), dot(cx, cy, 6.8, 5.8, 1.1, "red", s)]
     L += [
-        fill(cx, cy, [(-2, -4), (-6.4, -12), (-5.6, -17), (-2.6, -14.6), (-0.6, -17.4), (1.4, -13), (3, -5)], "brown", s, 0.7),
+        fill(cx, cy, [(-1, -3), (0.6, -10), (1.6, -17), (4, -14.4), (6, -18.4), (8, -13), (6, -4)], "brown", s, 0.7),
         fill(cx, cy, [(-4.6, -9.6), (-2.6, -10.8), (-0.4, -9), (1.4, -5), (5, -1.6), (10.4, 3), (13, 7), (9, 6.4), (5, 5.4), (0.6, 5.6), (-3, 3.4), (-4.8, -1), (-4.6, -5.4)], "amber", s, 0.7),
         fill(cx, cy, [(0, -3), (2.4, -11), (6.4, -17.6), (8, -13.8), (11.4, -15.4), (11.2, -11), (14.4, -11), (12.8, -7), (15, -5), (11, -2.4), (7, 0.6), (2.6, 1.4)], "amber", s, 0.8, "brown"),
         pen(cx, cy, [(4, -4), (8, -11.4)], "brown", 0.9, s), pen(cx, cy, [(5.4, -2.6), (11, -7.6)], "brown", 0.9, s),
@@ -256,29 +272,18 @@ def zimbabwe_bird(cx, cy, s=1.0):
 
 
 def bauhinia(cx, cy, s=1.0):
-    petal = [(-1, -1), (-5.4, -6), (-8, -11), (-7.4, -16.4), (-3.6, -20), (0.4, -21.4), (1.8, -19), (5, -16.6), (5.4, -11.4), (3, -6), (1, -1)]
-    L = []
+    petal = [(-0.6, -0.8), (-4.4, -3), (-7.4, -7.4), (-7.6, -13), (-4.6, -18.2), (0, -21), (5.2, -21.6), (4, -19), (4.4, -15.6), (6, -12), (5.4, -8), (2.4, -4.4), (0.8, -2)]
+    L = [dot(cx, cy, 0, 0, 1.6, "pearl", s)]
     for i in range(5):
         ca, sa = math.cos(math.radians(72 * i)), math.sin(math.radians(72 * i))
 
         def t(pts):
             return [(x * ca - y * sa, x * sa + y * ca) for x, y in pts]
-        L.append(fill(cx, cy, t(petal), "pearl", s, 0.5, smooth=4))
-        L.append(pen(cx, cy, t([(0, -2), (-3, -6), (-3, -11)]), "red", 0.9, s))
-        sx, sy = t([(-1.4, -13.6)])[0]
-        L.append((star(cx + sx * s, cy + sy * s, 2.8 * s, 72 * i), "red", ("red", 0.2)))
+        L.append(fill(cx, cy, t(petal), "pearl", s, 0.3, smooth=4))
+        L.append(pen(cx, cy, t([(-0.4, -3), (-3.2, -6.6), (-2.6, -11)]), "red", 0.8, s))
+        sx, sy = t([(-1.0, -13.4)])[0]
+        L.append((star(cx + sx * s, cy + sy * s, 2.5 * s, 72 * i), "red", ("red", 0.2)))
     return L
-
-
-def khanjar(cx, cy, s=1.0):
-    L = []
-    for sg in (-1, 1):
-        L += [pen(cx, cy, [(sg * -10, -8.6), (sg * -3, -5), (sg * 4, 0), (sg * 9.6, 5.4)], "pearl", 1.6, s), pen(cx, cy, [(sg * 5, 4.6), (sg * 8.4, 0.8)], "pearl", 1.5, s, False)]
-    sheath = [(-2.6, -2), (2.6, -2), (2.4, 3.4), (3, 7.4), (5.8, 8.4), (6.4, 11), (3.4, 12.4), (0, 11), (-2, 6.6)]
-    hilt = [(-3.2, -11.6), (3.2, -11.6), (2.8, -9.4), (1.5, -8.6), (1.7, -5.4), (3.2, -4), (3.2, -2.4), (-3.2, -2.4), (-3.2, -4), (-1.7, -5.4), (-1.5, -8.6), (-2.8, -9.4)]
-    for k, w in (("red", 2.6), ("pearl", 0.4)):   # red halo keeps the dagger apart from the swords behind it
-        L += [fill(cx, cy, sheath, k, s, w), fill(cx, cy, hilt, k, s, w)]
-    return L + [pen(cx, cy, [(-2.2, -0.4), (2.2, -0.4)], "red", 0.9, s, False)]
 
 
 def afghan_emblem(cx, cy, s=1.0):
@@ -297,7 +302,7 @@ def afghan_emblem(cx, cy, s=1.0):
     for sg in (-1, 1):
         L.append(fill(cx, cy, [(sg * 8.4, -6), (sg * 11.6, -6), (sg * 11.6, 10), (sg * 8.4, 10)], "pearl", s, 0.6))
         L.append(dot(cx, cy, sg * 10, -7.4, 2.1, "pearl", s))
-    L.append(fill(cx, cy, [(-9, 0), (9, 0), (9, 10), (-9, 10)], "pearl", s, 0.6))
+    L.append(fill(cx, cy, [(-9, 0), (9, 0), (9, 11.4), (-9, 11.4)], "pearl", s, 0.6))
     L.append(fill(cx, cy, [(-4.4, 10), (-4.4, 5), (-3, 2.8), (0, 1.4), (3, 2.8), (4.4, 5), (4.4, 10)], "red", s, 0))
     L.append(fill(cx, cy, [(-13, 11), (13, 11), (13, 14), (-13, 14)], "pearl", s, 1.0))
     return L
@@ -449,7 +454,7 @@ def ecuador_arms(cx, cy, s=1.0):
     L.append(fill(cx, cy, both(wing), "ink", s, 0.3))
     L.append(dot(cx, cy, 0, -16, 2.6, "ink", s, 0.8))
     L.append(pen(cx, cy, [(-2.6, -12.8), (2.6, -12.8)], "pearl", 1.7, s, False))
-    L.append(fill(cx, cy, [(-1.8, -17.2), (-5, -15.6), (-1.8, -14.4)], "gold", s, 0.4))
+    L.append(fill(cx, cy, [(-1.8, -17.2), (-5, -15.6), (-1.8, -14.4)], "amber", s, 0.4))
     return L
 
 
@@ -466,7 +471,7 @@ def ram(cx, cy, s=1.0):
 def nutmeg(cx, cy, s=1.0):
     pod = [(-4, -10), (1.4, -6.6), (5.6, -1.4), (6, 3.6), (3.4, 7.6), (-1, 8.8), (-5, 6.6), (-6.4, 2), (-5.8, -3.6)]
     mace = [(0.4, -4.4), (3.8, -0.6), (4.6, 3.4), (2.6, 6.4), (-0.8, 6.8), (1, 3.6), (1.2, 0)]
-    return [fill(cx, cy, pod, "gold", s, 1.2, "amber"), fill(cx, cy, mace, "red", s, 1.0, "red", smooth=4)]
+    return [fill(cx, cy, pod, "gold", s, 1.2, "amber", smooth=4), fill(cx, cy, mace, "red", s, 1.0, "red", smooth=4)]
 
 
 def haiti_arms(cx, cy, s=1.0):
@@ -490,13 +495,18 @@ def haiti_arms(cx, cy, s=1.0):
 
 
 def iran_emblem(cx, cy, s=1.0):
-    L = [fill(cx, cy, [(0, -8), (1.7, -4.6), (1.3, 9.6), (0, 11.8), (-1.3, 9.6), (-1.7, -4.6)], "red", s, 0.4)]
+    # outlines follow the official construction: two crescents a side, the inner pair crossing the foot of the sword
+    k = 12 * s
+
+    def crescent_pair(sg, back, front):
+        pts = [cr([(cx + sg * x * k, cy + y * k) for x, y in edge], 8) for edge in (back, front)]
+        return (dens(pts[0] + pts[1], 1.2), "red", ("red", 0.3))
+    L = [fill(cx, cy, [(0, -9.8), (1.45, -8.5), (1.45, -1), (1, 10.6), (0, 12), (-1, 10.6), (-1.45, -1), (-1.45, -8.5)], "red", s, 0.3)]
     for sg in (-1, 1):
-        inner = [(1.6, 10.8), (5.4, 8.6), (7.4, 3.6), (6.8, -2.4), (3.4, -6.6), (4.6, -1.6), (4.6, 3), (3.4, 7)]
-        outer = [(2.6, 11.8), (8.4, 10), (12, 4.6), (12.2, -2), (8.6, -7.8), (5.2, -9.4), (8.6, -4.4), (9.6, 1), (8.4, 6), (5.6, 9.4)]
-        for half in (inner, outer):
-            L.append(fill(cx, cy, [(sg * x, y) for x, y in half], "red", s, 0.4))
-    L.append(pen(cx, cy, [(-2.8, -12.4), (-1.4, -10.4), (0, -12.2), (1.4, -10.4), (2.8, -12.4)], "red", 1.3, s, False))
+        L.append(crescent_pair(sg, [(0.4, -0.775), (0.82, -0.54), (1.015, -0.02), (0.9, 0.4), (0.6, 0.67)], [(0.6, 0.67), (0.77, 0.32), (0.79, -0.15), (0.67, -0.52), (0.4, -0.775)]))
+        L.append(crescent_pair(sg, [(0.334, -0.75), (0.58, -0.45), (0.656, -0.05), (0.55, 0.4), (0.25, 0.75), (-0.1, 0.91), (-0.55, 0.84)],
+                               [(-0.55, 0.84), (-0.1, 0.77), (0.25, 0.53), (0.44, 0.2), (0.49, -0.12), (0.45, -0.45), (0.334, -0.75)]))
+    L.append(pen(cx, cy, [(-2.7, -12.2), (-1.5, -10.8), (0, -11.8), (1.5, -10.8), (2.7, -12.2)], "red", 1.2, s))
     return L
 
 
@@ -557,16 +567,18 @@ def rifle_and_hoe(cx, cy, s=1.0, key="ink"):
 def salvador_arms(cx, cy, s=1.0):
     L = []
     for sg in (-1, 1):
-        L.append(pen(cx, cy, [(sg * 3, 15.4), (sg * 11, 12), (sg * 14.8, 4), (sg * 13.6, -5), (sg * 9, -10.6)], "green", 1.4, s))
-        for x, y, a in ((6.6, 15.2, 14), (13, 10.6, -40), (16.4, 3, -76), (15.4, -5.4, -108), (11.4, -11.6, -134), (10.8, 7.6, -66), (11.2, -0.6, -98)):
-            L.append((ell(cx + sg * x * s, cy + y * s, 3.0 * s, 1.35 * s, sg * a), "green", ("green", 0.3)))
-    tri = [(0, -13), (12.4, 9), (-12.4, 9)]
-    L.append(fill(cx, cy, tri, "pearl", s, 1.8, "gold"))
-    L.append(pen(cx, cy, [(0, 0), (0, -7)], "amber", 1.1, s, False))
-    L.append(fill(cx, cy, [(-2.4, -5.6), (-1.6, -8.6), (0.8, -9.4), (2.8, -7.8), (1, -7.6), (2.2, -5.6)], "red", s, 0.4))
-    for x, h in ((-6.8, 4), (6.8, 4), (-3.6, 6), (3.6, 6), (0, 5.2)):
-        L.append(fill(cx, cy, [(x - 2.8, 5), (x - 0.7, 5 - h), (x + 0.7, 5 - h), (x + 2.8, 5)], "green", s, 0.4))
-    L.append(fill(cx, cy, [(-9.6, 5), (9.6, 5), (11, 8), (-11, 8)], "cobalt", s, 0.5))
+        def at(a, r):
+            return (sg * r * math.sin(math.radians(a)), r * math.cos(math.radians(a)))
+        L.append(pen(cx, cy, [at(a, 8.7) for a in range(8, 145, 17)], "green", 1.2 / s, s))
+        for a in range(22, 150, 25):
+            x, y = at(a + 4, 9.6)
+            L.append((ell(cx + x * s, cy + y * s, 2.0 * s, 0.9 * s, sg * (-a - 40)), "green", ("green", 0.3)))
+    tri = [(0, -6.8), (5.8, 3.9), (-5.8, 3.9)]
+    L.append(fill(cx, cy, tri, "pearl", s, 0))
+    L.append(fill(cx, cy, [(-4.4, 1.4), (-2.6, -0.8), (-1.4, 0.6), (0, -1.1), (1.4, 0.6), (2.6, -0.8), (4.4, 1.4), (4.6, 2), (-4.6, 2)], "green", s, 0))
+    L.append(fill(cx, cy, [(-4.7, 1.9), (4.7, 1.9), (5.8, 3.9), (-5.8, 3.9)], "cobalt", s, 0))
+    L.append(fill(cx, cy, [(-1.1, -1.8), (-0.9, -3.2), (0.1, -4), (1.1, -3.1), (1.1, -1.8)], "red", s, 0.3))
+    L.append(fill(cx, cy, tri, None, s, 1.3, "gold"))
     return L
 
 

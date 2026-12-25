@@ -120,13 +120,13 @@ def sun(cx,cy,R,n,ratio,rot=0):
         r=R if i%2==0 else R*ratio; a=math.radians(rot+180/n*i)
         p.append((cx+r*math.sin(a), cy-r*math.cos(a)))
     return dens(p,1.2)
-def crescent(c1,r1,c2,r2,n=90):
-    A_=[(math.atan2(y-c1[1],x-c1[0]),(x,y)) for x,y in [(c1[0]+r1*math.cos(2*math.pi*i/n),c1[1]+r1*math.sin(2*math.pi*i/n)) for i in range(n)]]
-    keep=[p for a,p in A_ if math.dist(p,c2)>=r2]
-    keep.sort(key=lambda p: math.atan2(p[1]-c1[1],p[0]-c1[0]) % (2*math.pi))
-    B=[(x,y) for x,y in [(c2[0]+r2*math.cos(2*math.pi*i/n),c2[1]+r2*math.sin(2*math.pi*i/n)) for i in range(n)] if math.dist((x,y),c1)<=r1]
-    B.sort(key=lambda p: -(math.atan2(p[1]-c2[1],p[0]-c2[0]) % (2*math.pi)))
-    return keep+B
+def crescent(c1,r1,c2,r2,n=72):
+    """Both arcs run between the exact points where the circles cross, so the two horns end alike."""
+    dx,dy=c2[0]-c1[0],c2[1]-c1[1]; d=math.hypot(dx,dy); g=math.atan2(dy,dx)
+    a=(r1*r1-r2*r2+d*d)/(2*d); h=math.sqrt(r1*r1-a*a)
+    t1,t2=math.atan2(h,a),math.atan2(h,a-d)
+    arc=lambda c,r,a0,a1:[(c[0]+r*math.cos(g+a0+(a1-a0)*i/n), c[1]+r*math.sin(g+a0+(a1-a0)*i/n)) for i in range(n+1)]
+    return arc(c1,r1,t1,2*math.pi-t1)+arc(c2,r2,2*math.pi-t2,t2)
 
 def clip(poly,x0,y0,x1,y1):
     def cl(P,inside,inter):
@@ -191,3 +191,71 @@ def cr(pts,n=8):
             t_=k/n
             out.append(tuple(0.5*((2*p1[j])+(-p0[j]+p2[j])*t_+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t_**2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t_**3) for j in (0,1)))
     out.append(pts[-1]); return out
+
+def shield_pts(cx, cy, w, h, n=7):
+    """Heater shield: flat top, straight sides to half height, curved point."""
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    ys = y0 + 0.50 * h
+    right = []
+    for i in range(n + 1):
+        t = i / n
+        right.append(((1 - t) ** 2 * x1 + 2 * (1 - t) * t * x1 + t * t * cx,
+                      (1 - t) ** 2 * ys + 2 * (1 - t) * t * (ys + 0.34 * h) + t * t * y1))
+    left = [(2 * cx - x, y) for x, y in right[::-1]]
+    return dens([(x0, y0), (x1, y0)] + right + left, 1.5)
+
+
+# Flags that are one and the same in reality. Every stem takes its layers here (Spain: heraldry.spain_flag) and is written by
+# build(): the lane B writer draws the hem slightly differently, so sharing the layers alone does not give the same pixels.
+TWINS = {
+    "1f1eb-1f1f7", "1f1ec-1f1eb", "1f1ec-1f1f5", "1f1e8-1f1f5", "1f1f2-1f1eb", "1f1f7-1f1ea", "1f1fe-1f1f9",
+    "1f1f3-1f1f1", "1f1e7-1f1f6",
+    "1f1f3-1f1f4", "1f1f8-1f1ef", "1f1e7-1f1fb",
+    "1f1ea-1f1f8", "1f1ea-1f1e6",
+    "1f1e6-1f1fa", "1f1ed-1f1f2",
+    "1f1fa-1f1f8", "1f1fa-1f1f2",
+}
+
+
+def france_flag():
+    return [vband(0, "cobalt"), vband(2, "red")]
+
+
+def netherlands_flag():
+    return [hband(0, "red"), hband(2, "cobalt")]
+
+
+def norway_flag():
+    cx, cy = fx(8 / 22), fy(0.5)
+    return [layer for w, key in ((18, "pearl"), (9, "cobalt"))
+            for layer in ((rect(0, cy - w / 2, 130, cy + w / 2), key, None), (rect(cx - w / 2, 0, cx + w / 2, 130), key, None))]
+
+
+def australia_flag():
+    L = ujack(X0, Y0, W / 2, H / 2)
+    L.append((sun(fx(0.25), fy(0.75), 11, 7, 0.5), "pearl", ("pearl", 0.6)))
+    for x, y in [(0.75, 1 / 6), (0.625, 0.4375), (0.861, 0.371), (0.75, 5 / 6)]:
+        L.append((sun(fx(x), fy(y), 5.3, 7, 0.5), "pearl", ("pearl", 0.5)))
+    L.append((star(fx(0.80), fy(0.542), 2.9), "pearl", ("pearl", 0.4)))
+    return L
+
+
+def us_flag():
+    L = [hband(i, "red", 13) for i in range(0, 13, 2)]
+    cw, ch = 46.4, 7 * H / 13
+    L.append((rect(0, 0, X0 + cw, Y0 + ch), "navy", None))
+    for r in range(5):
+        n = 3 if r % 2 == 0 else 2
+        for c in range(n):
+            L.append((star(X0 + cw * (0.22 + 0.28 * c + (0 if n == 3 else 0.14)), Y0 + ch * (0.17 + 0.165 * r), 3.5), "pearl", ("pearl", 0.5)))
+    return L
+
+
+def bands_beside_triangle(ax, top, bottom):
+    """Two half bands that stop just under a hoist triangle with its apex at `ax`: running on to the hoist they show there as a hairline."""
+    cy, over = Y0 + H / 2, 14
+    a, e = ax - 2.6, X0 + W + over
+    rise = (a - X0 + over) * (H / 2) / (ax - X0)
+    # the top band runs 0.8px under the bottom one, or the white base shows between them
+    half = lambda sg, y: dens([(a, y), (X0 - over, cy + sg * rise), (X0 - over, cy + sg * (H / 2 + over)), (e, cy + sg * (H / 2 + over)), (e, y)], 4)
+    return [(half(sg, y), key, None) for sg, y, key in ((-1, cy + 0.8, top), (1, cy, bottom)) if key]
