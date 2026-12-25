@@ -10,7 +10,10 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 8 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 9, step 3/4:** all five lanes finished (107 designs changed); step 5, my review.
+- **Directory 9, step 6/7.** The five lanes (107 designs, 3 of them text only) are reviewed, approved and merged in `../worktrees/sillymoji-d09-int`
+  (branch `polish/d09-int`, merge 8ba3c3bb). Regen of world, preview and extended is clean; outside the directory only `1ceca` moved (looks right).
+  - Running there: `d09-F`, run `8cb61f60-0fd5-4eaa-b925-4d1e64402a1e` (belly hairline in `quad.py`, `1f994 1f432 1f40d 1f40c 1f41b`, `blush(clip=)`, one look over all mammals and faces), notes `../worktrees/notes/d09-F/`.
+  - `spec-reviewer` for d09, run `db556259-406b-4606-892b-c82ddaa3a250`, in `sillymoji-d09-spec`.
 
 ## Directories
 
@@ -44,7 +47,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run `503c6298-0d9e-4ba1-86ce-cb9ca3a394f6`, children A `f0447a5b`, B `b92c0c0c`, C `5a945d54`, D `4f5d34bb`, E `5947a26d`.
+Only the two runs above. `land.sh d09` removes all d09 worktrees.
 
 ## Tools of mine, outside the repo
 
@@ -86,6 +89,8 @@ Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run `5
 - Letters and digits stay as they are: their size is fixed in the symbols directory.
 - Shadows and blushes are clipped to the surface they fall on: a blur that leaks onto the background is invisible to lint. Scan for soft paint outside the silhouette (`python3 /home/julia/Work/PinalTech/worktrees/tools/leak.py DIR` does it).
 - A contact shadow is a dark shade of the surface's own colour (Shader 4), never orange on violet, red, white or brown.
+- A cool rim belongs on the dark part only, never over gold, red, white or pink parts of the same subject, and not on parts under about 8px.
+- A stalk, antenna, tuft or tail starts behind the body it grows from; rings and bands on it run edge to edge.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
