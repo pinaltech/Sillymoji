@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f401 desc-1f401">
   <title id="title-1f401">Mouse (U+1F401)</title>
-  <desc id="desc-1f401">Sillymoji mouse: mouse: a full-scale soft grey mouse in left-facing side view with unified tapered snout, solidly attached pink nose, two big round pink-inner ears, pink paws and curved tail</desc>
+  <desc id="desc-1f401">Sillymoji mouse: mouse: a full-scale soft grey mouse in left-facing side view with unified tapered snout, solidly attached pink nose, two big round pink-inner ears, pink paws with toe lines, a haunch line and a curved tail</desc>
 
   <defs>
     <mask id="s1f401-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 94 84 C 118 84 118 46 102 44 C 94 44 92 54 99 56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></mask>
@@ -34,6 +34,8 @@
     <clipPath id="s1f401-p17-mask"><path d="M 82 97 C 87.8 97 92.5 99.24 92.5 102 C 92.5 104.76 87.8 107 82 107 C 76.2 107 71.5 104.76 71.5 102 C 71.5 99.24 76.2 97 82 97 Z" /></clipPath>
     <radialGradient id="s1f401-p17-base" gradientUnits="userSpaceOnUse" cx="80.9" cy="100.4" r="16.28" fx="77.6" fy="98.2"><stop offset="0%" stop-color="#FF6EA6" /><stop offset="26%" stop-color="#FF6EA6" /><stop offset="58%" stop-color="#ED5094" /><stop offset="86%" stop-color="#DE3885" /><stop offset="100%" stop-color="#A9236A" /></radialGradient>
     <radialGradient id="s1f401-p17-bounce" gradientUnits="userSpaceOnUse" cx="82" cy="107.3" r="10.12"><stop offset="0%" stop-color="#E87DFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#E87DFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#E87DFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f401-ic20"><path d="M 38 97.2 C 42.69 97.2 46.5 99.35 46.5 102 C 46.5 104.65 42.69 106.8 38 106.8 C 33.31 106.8 29.5 104.65 29.5 102 C 29.5 99.35 33.31 97.2 38 97.2 Z" /></clipPath>
+    <clipPath id="s1f401-ic21"><path d="M 82 97 C 87.8 97 92.5 99.24 92.5 102 C 92.5 104.76 87.8 107 82 107 C 76.2 107 71.5 104.76 71.5 102 C 71.5 99.24 76.2 97 82 97 Z" /></clipPath>
     <mask id="s1f401-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 94 84 C 118 84 118 46 102 44 C 94 44 92 54 99 56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M 14 82 C 14 73 26 62 42 54 C 56 44 82 46 96 62 C 104 74 102 92 88 98 C 68 104 42 102 26 94 C 18 90 14 86 14 82 Z" fill="#FFFFFF" /><path d="M 49 33.5 C 57.01 33.5 63.5 39.99 63.5 48 C 63.5 56.01 57.01 62.5 49 62.5 C 40.99 62.5 34.5 56.01 34.5 48 C 34.5 39.99 40.99 33.5 49 33.5 Z" fill="#FFFFFF" /><path d="M 38 97.2 C 42.69 97.2 46.5 99.35 46.5 102 C 46.5 104.65 42.69 106.8 38 106.8 C 33.31 106.8 29.5 104.65 29.5 102 C 29.5 99.35 33.31 97.2 38 97.2 Z" fill="#FFFFFF" /><path d="M 82 97 C 87.8 97 92.5 99.24 92.5 102 C 92.5 104.76 87.8 107 82 107 C 76.2 107 71.5 104.76 71.5 102 C 71.5 99.24 76.2 97 82 97 Z" fill="#FFFFFF" /></mask>
   </defs>
 
@@ -93,5 +95,14 @@
   </g>
   <g id="layer-p17">
     <g clip-path="url(#s1f401-p17-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f401-p17-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f401-p17-bounce)" /></g>
+  </g>
+  <g id="layer-i20">
+    <g clip-path="url(#s1f401-ic20)"><path d="M 33 101.4 L 32.4 103.8 M 36.6 101.8 L 36.2 104.8" fill="none" stroke="#9C1650" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" /></g>
+  </g>
+  <g id="layer-i21">
+    <g clip-path="url(#s1f401-ic21)"><path d="M 75.6 101.4 L 75 104 M 79.4 101.8 L 79 105" fill="none" stroke="#9C1650" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" /></g>
+  </g>
+  <g id="layer-i22">
+    <path d="M 74 93 C 67 84 72 72 85 71" fill="none" stroke="#5D6896" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
   </g>
 </svg>

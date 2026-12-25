@@ -42,20 +42,22 @@ def _(g):
     g.xf = None
 
 
-@sym("1f431-200d-1f680", "astro cat: the orange cat face inside a round pearl space helmet with a navy lining, above a pearl suit with a red collar ring")
+@sym("1f431-200d-1f680", "astro cat: the orange cat face and furry neck inside a round pearl space helmet with a navy lining, above a pearl suit with a red collar ring")
 def _(g):
     P(g, "M 14 121 C 14 103 32 94 64 94 C 96 94 114 103 114 121 Z", "pearl", hem=True, sh=True, bbox=(14, 94, 114, 121))
     P(g, rr(32, 102, 64, 13, 6.5), "red", sh=True, bbox=(32, 102, 96, 115))
     P(g, circ(64, 58, 51), "pearl", hem=True, sh=True, bbox=(13, 7, 115, 109), gloss=False)
     P(g, circ(64, 58, 44.5), "navy", sh=False, bbox=(19, 13, 109, 103), crown=0.3)
-    small_cat(g, 0.66, 0, -3)
+    neck = "M 51 76 C 51 88 48 95 40 104 H 88 C 80 95 77 88 77 76 Z"
+    P(g, neck, "orange", sh=False, clip=circ(64, 58, 44.5), bbox=(40, 60, 88, 112), crown=0.3)
+    small_cat(g, 0.62, 0, -7)
     HL(g, arc(64, 58, 39, 192, 236), 5, 0.75)
     HL(g, arc(64, 58, 39, 22, 44), 3.4, 0.45)
     P(g, rr(8, 48, 10, 22, 5), "steel", sh=True, bbox=(8, 48, 18, 70))
     P(g, rr(110, 48, 10, 22, 5), "steel", sh=True, bbox=(110, 48, 120, 70))
 
 
-@sym("1f431-200d-1f409", "dino cat: the orange cat face looking out of a green dinosaur hood with orange back spikes, bulging eyes and a row of pearl teeth")
+@sym("1f431-200d-1f409", "dino cat: the orange cat face looking out of a green dinosaur hood with orange back spikes, bulging eyes and a row of pearl teeth overlapping the cat's ears")
 def _(g):
     for x, y, a in ((64, 17, 0), (34, 24, -34), (94, 24, 34)):
         P(g, Shape().fill(rpoly([(x - 11, y + 8), (x, y - 11), (x + 11, y + 8)], 3)).tf(R(a, x, y)), "orange", sh=True, bbox=(x - 12, y - 12, x + 12, y + 12))
@@ -64,10 +66,10 @@ def _(g):
     opening = "M 64 42 C 92 42 106 56 106 80 C 106 104 90 114 64 114 C 38 114 22 104 22 80 C 22 56 36 42 64 42 Z"
     I(g, opening, "#0D696B")
     teeth = Shape()
-    for x, y, a in ((31, 58, -38), (42, 49, -20), (55, 45, -6), (73, 45, 6), (86, 49, 20), (97, 58, 38)):
-        teeth = teeth + Shape().fill(rpoly([(x - 6, y - 3), (x + 6, y - 3), (x, y + 10)], 1.6)).tf(R(a, x, y))
+    for x, y, a, ln in ((31, 58, -38, 10), (42, 49, -20, 14), (55, 45, -6, 10), (73, 45, 6, 10), (86, 49, 20, 14), (97, 58, 38, 10)):
+        teeth = teeth + Shape().fill(rpoly([(x - 6, y - 3), (x + 6, y - 3), (x, y + ln)], 1.6)).tf(R(a, x, y))
+    small_cat(g, 0.66, 0, 17)
     P(g, teeth, "pearl", sh=False, bbox=(24, 42, 104, 70), flat=True)
-    small_cat(g, 0.68, 0, 16)
     for x in (40, 88):
         P(g, circ(x, 25, 8), "pearl", sh=False, bbox=(x - 8, 17, x + 8, 33), flat=True)
         I(g, ell(x, 26, 3.4, 5.4), INKC)

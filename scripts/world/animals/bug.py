@@ -15,7 +15,7 @@ def _taper_tube(pts, w0, w1):
     return ribbon_d(pts, w0, w1)
 
 
-@sym("1f40c", "snail: a brown-orange spiral shell on a warm butter-tan body in left-facing side view, with two bounded eye stalks and a smiling head")
+@sym("1f40c", "snail: a brown-orange spiral shell with fine growth lines on a warm butter-tan body in left-facing side view, with two bounded eye stalks and a smiling head")
 def _(g):
     # Unified warm butter-tan body + raised neck (reads crisply on #FFFFFF, zero neck seam)
     body = (
@@ -24,6 +24,7 @@ def _(g):
         .fill("M 14 96 C 10 78 13 65 23 61 C 30 62 32 76 31 88 Z")
     )
     P(g, body, RAMP_SNAIL_BODY, sh=True, bbox=(10, 60, 114, 108), gloss=False, crown=0.55)
+    I(g, "M 22 99.6 Q 62 102.4 105 98.6", "#A8683A", w=1.8, op=0.5)
     # Eye stalks with bounded light-mode-safe white_fur eye globes
     for x, dx in ((16, -3.5), (25, 3.5)):
         L(g, f"M {f(x)} 66 L {f(x + dx)} 48", 3.6, RAMP_SNAIL_BODY, sh=False, flat=True)
@@ -33,6 +34,12 @@ def _(g):
     I(g, "M 15 80 Q 21 85 27 80", INKC, w=2.1)
     # Glossy spiral orange shell
     P(g, circ(72, 62, 36), "orange", bbox=(36, 26, 108, 98), gloss=True, crown=0.7)
+    growth = []
+    for t in (2.4, 3.05, 3.7, 4.35, 5.0, 5.65):
+        a, r0 = 0.8 * t, (2 + 1.5 * t) * 2.2
+        (x0, y0), (cx, cy), (x1, y1) = ((72 + r_ * math.cos(a + da), 62 + r_ * math.sin(a + da)) for r_, da in ((37, -0.08), ((37 + r0) / 2, 0.14), (r0, 0)))
+        growth.append(f"M {f(x0)} {f(y0)} Q {f(cx)} {f(cy)} {f(x1)} {f(y1)}")
+    I(g, " ".join(growth), "#C8431F", w=1.7, op=0.5, clip=circle_d(72, 62, 36))
     pts = [(72 + (2 + 1.5 * t) * math.cos(t * 0.8) * 2.2, 62 + (2 + 1.5 * t) * math.sin(t * 0.8) * 2.2) for t in range(2, 28)]
     I(g, catmull(pts), "#B82E42", w=3.6, op=0.85, clip=circle_d(72, 62, 35))
 
@@ -53,15 +60,19 @@ def fore(g, s, ramp):
     P(g, Shape().fill(_wing_paths(s)[0]), ramp, sh=True, bbox=(4, 6, 124, 66), gloss=True, crown=0.6)
 
 
-@sym("1f98b", "butterfly: a front-view butterfly with large blue upper wings and violet lower wings with clipped pearl spots, a slim body and two curled antennae")
+@sym("1f98b", "butterfly: a front-view butterfly with large blue upper wings and violet lower wings with tone-on-tone veins and clipped pearl spots, a slim body and two curled antennae")
 def _(g):
     wing4(g, "blue", "purple")
     # Wing spots moved strictly inside wing silhouettes and clipped so ZERO pixels spill outside!
     for s in (-1, 1):
         up, lo = _wing_paths(s)
+        for ex, ey in ((36, 68), (38, 88), (26, 100), (13, 98)):
+            I(g, ribbon_d([(64 + s * 6, 66), (64 + s * ex * 0.55, 66 + (ey - 66) * 0.42), (64 + s * ex, ey)], 2.4, 0.9), "#4A16B0", op=0.42, clip=lo)
         for dx, y, r_ in ((22, 85, 4.8), (33, 76, 3.2)):
             I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=lo)
         fore(g, s, "blue")
+        for ex, ey in ((21, 24), (39, 20), (50, 30), (50, 44), (38, 55)):
+            I(g, ribbon_d([(64 + s * 6, 59), (64 + s * ex * 0.55, 59 + (ey - 59) * 0.42), (64 + s * ex, ey)], 2.6, 0.9), "#0F3FB8", op=0.45, clip=up)
         for dx, y, r_ in ((24, 38, 5.4), (40, 36, 3.8), (34, 48, 3.0)):
             I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=up)
     # Dark-mode-safe body and antennae with cool lavender rim
@@ -103,7 +114,7 @@ def _(g):
     rim_all(g, op=0.45, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f41b", "bug: a green caterpillar arching in left-facing side view made of five round segments with a smiling head, bright orange-tipped antennae, red cheeks and cleanly spaced orange feet")
+@sym("1f41b", "bug: a green caterpillar arching in left-facing side view made of five round segments with dark green side spots and a smiling head, bright orange-tipped antennae, red cheeks and cleanly spaced orange feet")
 def _(g):
     # Cleanly spaced pairs of tiny orange feet tucked strictly behind body segments 2-5 (zero legs under head!)
     for x, y in ((54, 72), (70, 68), (86, 74), (100, 86)):
@@ -111,6 +122,7 @@ def _(g):
             L(g, f"M {f(x + dx)} {f(y + 10)} L {f(x + dx)} {f(y + 20)}", 4.4, "orange", sh=False, flat=True)
     for i, (x, y) in enumerate(((100, 86), (86, 74), (70, 68), (54, 72))):
         P(g, circ(x, y, 15), "lime" if i % 2 else "green", sh=True, bbox=(x - 15, y - 15, x + 15, y + 15), gloss=True)
+        I(g, Shape().fill(ell(x + 6.4, y - 4.4, 2.7, 3.5)).fill(ell(x + 7.4, y + 4.4, 1.7, 2.2)), "#0D7F5E", op=0.6)
     P(g, circ(34, 76, 20), "lime", sh=True, bbox=(14, 56, 54, 96), gloss=True, crown=0.7)
     for dx in (-5, 5):
         eye(g, 30 + dx * 1.6, 72, 5)
@@ -122,13 +134,15 @@ def _(g):
         P(g, circ(ax, ay, 3.6), "orange", sh=False, bbox=(ax - 4, ay - 4, ax + 4, ay + 4), gloss=True)
 
 
-@sym("1f41c", "ant: a warm copper-brown ant in left-facing side view with three body segments, elbowed antennae and six jointed legs originating cleanly from the thorax")
+@sym("1f41c", "ant: a warm copper-brown ant in left-facing side view with three body segments, a banded abdomen, elbowed antennae and six jointed legs originating cleanly from the thorax")
 def _(g):
     # Far-side 3 jointed legs originating from thorax (x=58..70, y=79), readable warm-brown on #1E1F22
     for d in ("M 59 80 L 46 90 L 38 104", "M 64 81 L 60 95 L 56 107", "M 70 80 L 82 91 L 89 105"):
         L(g, d, 4.6, RAMP_ANT_FAR, sh=False, flat=True)
     # Three glossy copper-brown ant segments: abdomen, thorax, head
     P(g, ell(97, 75, 22, 19), "brown", bbox=(75, 56, 119, 94), gloss=True)
+    for x in (89, 99, 108):
+        I(g, f"M {x} 54 Q {x + 7} 75 {x} 96", "#5E2C20", w=2.2, op=0.5, clip=ell(97, 75, 22, 19))
     for d in ("M 60 80 L 48 94 L 44 109", "M 65 82 L 66 96 L 67 110", "M 69 80 L 86 94 L 96 108"):
         L(g, d, 4.8, "brown", sh=False, flat=True)
     P(g, ell(64, 76, 13, 11), "brown", bbox=(51, 65, 77, 87), gloss=True)
@@ -168,7 +182,7 @@ def _(g):
     rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1fab2", "beetle: a top-view metallic teal-green beetle with a clean navy pronotum shield, naturally posed jointed legs and antennae")
+@sym("1fab2", "beetle: a top-view metallic teal-green beetle with grooved wing covers, a clean navy pronotum shield, naturally posed jointed legs and antennae")
 def _(g):
     # Naturally posed 6 jointed legs: front pair forward/up, middle outward, hind back/down (fur_dark + rim for #1E1F22!)
     for s in (-1, 1):
@@ -185,6 +199,9 @@ def _(g):
     P(g, elytra, "teal", sh=True, bbox=(38, 48, 90, 114), gloss=True, crown=0.7)
     # Center elytra split strictly clipped inside elytra (zero bottom nub at y=114!)
     I(g, "M 64 51 V 111", "#0D5A5C", w=2.6, clip=elytra)
+    for s in (-1, 1):
+        I(g, f"M {64 + s * 8.6} 56 C {64 + s * 10.4} 76 {64 + s * 9} 94 {64 + s * 4.6} 105", "#0E7391", w=1.8, op=0.5, clip=elytra)
+        I(g, f"M {64 + s * 16.4} 56 C {64 + s * 17.6} 74 {64 + s * 15.8} 90 {64 + s * 10.4} 102", "#0E7391", w=1.8, op=0.5, clip=elytra)
     # Clean separate navy pronotum shield overlapping top of elytra smoothly
     pronotum = "M 40 52 C 41 38 51 34 64 34 C 77 34 87 38 88 52 C 78 56 50 56 40 52 Z"
     P(g, pronotum, "navy", sh=True, bbox=(40, 34, 88, 56), gloss=True, crown=0.65)
@@ -213,7 +230,7 @@ def _(g):
     rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f997", "cricket: a green cricket in left-facing side view with a signature high-kneed jumping hind leg, jointed front/middle legs, long curved antennae and veined wing")
+@sym("1f997", "cricket: a green cricket in left-facing side view with a signature high-kneed jumping hind leg with a barred thigh, a segmented abdomen, jointed front/middle legs, long curved antennae and veined wing")
 def _(g):
     # Long sweeping antennae
     L(g, "M 36 56 Q 20 28 8 22 M 42 54 Q 40 26 28 12", 3.4, "green", sh=False, flat=True)
@@ -224,6 +241,8 @@ def _(g):
     L(g, "M 62 84 L 60 97 L 66 109", 5.0, "green", sh=False, flat=True)
     # Body & folded wing with soft clipped veins
     P(g, ell(70, 74, 38, 17.5), "green", bbox=(32, 56, 108, 92), gloss=True)
+    for x in (66, 77, 88, 98):
+        I(g, f"M {x} 72 Q {x + 4} 82 {x - 1} 94", "#0D696B", w=1.8, op=0.42, clip=ell(70, 74, 38, 17.5))
     wd = ell(78, 67, 29, 9.5)
     g.xf = R(-7, 78, 67)
     P(g, wd, "leaf", sh=True, bbox=(49, 57, 107, 77), gloss=True)
@@ -236,6 +255,9 @@ def _(g):
     femur = _taper_tube([(70, 78), (82, 60), (94, 43)], 9.5, 5.2)
     tibia = _taper_tube([(94, 43), (102, 76), (109, 106), (116, 110)], 5.8, 4.8)
     P(g, Shape().fill(femur).fill(tibia), "leaf", sh=True, bbox=(66, 40, 114, 110), gloss=True, crown=0.65)
+    for k in range(4):
+        x, y = 75.4 + k * 4.4, 72.6 - k * 6.2
+        I(g, f"M {f(x - 5)} {f(y - 1)} L {f(x + 5)} {f(y + 2.4)}", "#0D7F5E", w=1.7, op=0.5, clip=femur)
 
 
 @sym("1fab3", "cockroach: a top-view reddish-brown cockroach with long whip-like antennae, domed pronotum shield, elongated overlapping wings, rear cerci and naturally posed spined legs")
@@ -245,6 +267,8 @@ def _(g):
         L(g, f"M {64 + s * 16} 44 L {64 + s * 34} 34 L {64 + s * 42} 22", 4.8, "brown", sh=False, flat=True)
         L(g, f"M {64 + s * 20} 64 L {64 + s * 40} 64 L {64 + s * 48} 78", 4.8, "brown", sh=False, flat=True)
         L(g, f"M {64 + s * 18} 84 L {64 + s * 38} 96 L {64 + s * 44} 114", 4.8, "brown", sh=False, flat=True)
+        for x, y, dx, dy in ((36.6, 30, 4.2, 1.4), (39.4, 25.8, 4.2, 1.4), (42.6, 68.6, 4.8, -1), (45.6, 73.8, 4.4, -0.8), (40.2, 102.4, 5, 0), (42.2, 108.4, 5, 0)):
+            I(g, f"M {f(64 + s * (x + 1.2))} {y} l {f(s * (dx - 0.8))} {dy}", "#8F5036", w=1.9)
         # Long slender whip-like cockroach antennae sweeping wide inside safe zone
         L(g, f"M {64 + s * 6} 26 C {64 + s * 16} 10 {64 + s * 36} 8 {64 + s * 50} 18", 3.0, "wood", sh=False, flat=True)
         # Signature rear cerci prongs at abdomen tail
@@ -315,7 +339,7 @@ def _(g):
         I(g, Shape().disc(x - 1.5, y - 1.5, 1.5), "#FFFFFF", op=0.94)
 
 
-@sym("1f982", "scorpion: an orange-brown scorpion seen from above with open pincer claws, cleanly fanned legs, segmented body and a wide arched tail with poised stinger")
+@sym("1f982", "scorpion: an orange-brown scorpion seen from above with open pincer claws, cleanly fanned legs, segmented body with plate edges and a wide arched tail with poised stinger")
 def _(g):
     # Cleanly fanned 8 jointed legs with distinct well-spaced foot endpoints (zero clumping or tail tangling!)
     left_legs = [
@@ -369,6 +393,7 @@ def _(g):
     P(g, ell(64, 61, 17, 19), "orange", sh=True, bbox=(47, 42, 81, 80), gloss=True, crown=0.68)
     for k, (rx, ry, y) in enumerate(((14.5, 6.8, 82), (12.5, 6.5, 90), (10.5, 6.2, 98), (8.6, 5.8, 105))):
         P(g, ell(64, y, rx, ry), "orange", sh=(k == 0), bbox=(64 - rx, y - ry, 64 + rx, y + ry), gloss=False, crown=0.6)
+        I(g, arc(64, y, rx - 1, 200, 340, ry=ry - 1), "#B93A1C", w=1.8, op=0.55, clip=ell(64, y, rx - 0.6, ry - 0.6))
     for s in (-1, 1):
         I(g, Shape().disc(64 + s * 6, 52, 2.4), INKC)
 

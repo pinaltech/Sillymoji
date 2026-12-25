@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f424 desc-1f424">
   <title id="title-1f424">Baby chick (U+1F424)</title>
-  <desc id="desc-1f424">Sillymoji baby chick: baby chick: a round fluffy yellow chick in left-facing side view with a small orange beak, a tuft on its head, a small wing and thin orange legs</desc>
+  <desc id="desc-1f424">Sillymoji baby chick: baby chick: a round fluffy yellow chick in left-facing side view with a small orange beak, a tuft on its head, a small feathered wing, and thin orange legs</desc>
 
   <defs>
     <mask id="s1f424-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 59 94 L 59 108" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></mask>
@@ -29,6 +29,7 @@
     <clipPath id="s1f424-p11-mask"><path d="M 78 65 C 85.73 65 92 69.03 92 74 C 92 78.97 85.73 83 78 83 C 70.27 83 64 78.97 64 74 C 64 69.03 70.27 65 78 65 Z" transform="matrix(0.91 -0.41 0.41 0.91 -23.36 38.12)" /></clipPath>
     <radialGradient id="s1f424-p11-base" gradientUnits="userSpaceOnUse" cx="76.35" cy="69.55" r="24.35" fx="71.42" fy="63.42"><stop offset="0%" stop-color="#FFCF38" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
     <radialGradient id="s1f424-p11-bounce" gradientUnits="userSpaceOnUse" cx="78" cy="88.75" r="15.13"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f424-ic14"><path d="M 78 65 C 85.73 65 92 69.03 92 74 C 92 78.97 85.73 83 78 83 C 70.27 83 64 78.97 64 74 C 64 69.03 70.27 65 78 65 Z" transform="matrix(0.91 -0.41 0.41 0.91 -23.36 38.12)" /></clipPath>
     <mask id="s1f424-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 68 30 C 87.88 30 104 46.12 104 66 C 104 85.88 87.88 102 68 102 C 48.12 102 32 85.88 32 66 C 32 46.12 48.12 30 68 30 Z" fill="#FFFFFF" /><path d="M 34 65.46 C 34 63.52 32.57 62.54 30.76 63.22 L 23.99 65.75 C 20.64 67.01 20.64 68.99 23.99 70.25 L 30.76 72.78 C 32.57 73.46 34 72.48 34 70.54 Z" fill="#FFFFFF" /><path d="M 78 65 C 85.73 65 92 69.03 92 74 C 92 78.97 85.73 83 78 83 C 70.27 83 64 78.97 64 74 C 64 69.03 70.27 65 78 65 Z" fill="#FFFFFF" transform="matrix(0.91 -0.41 0.41 0.91 -23.36 38.12)" /></mask>
   </defs>
 
@@ -70,5 +71,8 @@
   </g>
   <g id="layer-p11">
     <g clip-path="url(#s1f424-p11-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f424-p11-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f424-p11-bounce)" /></g>
+  </g>
+  <g id="layer-i14">
+    <g clip-path="url(#s1f424-ic14)"><path d="M 73.8 70.76 Q 83.65 70.07 96.2 73.82 Q 84.11 66.77 73.8 70.76 Z M 71.84 74.72 Q 82.71 75.45 95.36 79.4 Q 83.37 72.19 71.84 74.72 Z M 72.96 78.5 Q 79.46 80.63 90.04 83.9 Q 80.46 77.45 72.96 78.5 Z" fill="#B86A14" transform="matrix(0.91 -0.41 0.41 0.91 -23.36 38.12)" opacity="0.6" /></g>
   </g>
 </svg>
