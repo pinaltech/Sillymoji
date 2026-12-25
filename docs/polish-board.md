@@ -10,7 +10,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 and 2 are done and on `main`.
-- Directory 3, step 4: five artists running. Next is step 5, reviewing every changed design.
+- Directory 4 lanes are cut in `../worktrees/tools/d04.py` (rerun for fresh lessons, then `lanes.py d04.json`).
+- Directory 3, step 4: five artists running (workflow run `c0a24945`). Next is step 5, reviewing every changed design.
 
 ## Directories
 
