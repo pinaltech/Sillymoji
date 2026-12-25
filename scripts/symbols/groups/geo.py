@@ -76,12 +76,14 @@ def _(g):
 @sym("1f518", "pearl radio button: a hemmed white sphere holding a blue sphere")
 def _(g):
     sphere(g, "pearl", r=55, name="orb", hem="#7E8BC4")
+    edge_band(g, "white", Shape().disc(64, 64, 55))
     lit(g, "core", Shape().disc(64, 64, 31), "blue", bbox=(33, 33, 95, 95), shadow_op=0.3)
 
 
 @sym("1f533", "pearl-white square button with a plum square in the middle")
 def _(g):
     tile(g, "pearl", hem="#7E8BC4")
+    edge_band(g, "white", shape_rrect(15, 15, 98, 98, 22))
     lit(g, "core", Shape().rrect(37, 37, 54, 54, 9), "plum", shadow=None, gloss=False)
 
 

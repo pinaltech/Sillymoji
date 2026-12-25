@@ -40,8 +40,8 @@ def _(g):
 
 
 def curve_up():
-    sh = Shape().stroke("M 30 94 H 58 " + arc(58, 70, 24, 90, 0, move=False) + " V 52", 8.5)
-    return sh + head_at(82, 30, -90, hl=22, hw=19, r=8.5)
+    sh = Shape().stroke("M 30.5 94 H 58 " + arc(58, 70, 24, 90, 0, move=False) + " V 52", 9)
+    return sh + head_at(82, 30, -90, hl=23, hw=20, r=9)
 
 
 @sym("2934", "blue badge with a white arrow that runs right then curves up to point upward")

@@ -26,13 +26,13 @@ def _(g):
     import math
     for a in range(3):
         a_ = math.radians(90 + 60 * a)
-        sh.line(64 + 24 * math.cos(a_), 64 + 24 * math.sin(a_), 64 - 24 * math.cos(a_), 64 - 24 * math.sin(a_), 12)
+        sh.line(64 + 21.8 * math.cos(a_), 64 + 21.8 * math.sin(a_), 64 - 21.8 * math.cos(a_), 64 - 21.8 * math.sin(a_), 12)
     txt(g, "blue", sh)
 
 
 @sym("1f51f", "blue keycap tile with the bold white numerals 10")
 def _(g):
-    txt(g, "blue", Shape().glyphs("10", 64, 64, 40, grow=3.2, track=0.02))
+    txt(g, "blue", Shape().glyphs("10", 64, 64, 40, grow=3.2, track=-0.045))
 
 
 # ----------------------------------------------------------------- input buttons
@@ -43,12 +43,14 @@ def two_rows(a, b, size, ramp="blue", y1=45, y2=83, gap=3.2):
 sym("1f520", "blue tile with the white capital letters AB over CD for uppercase input")(two_rows("AB", "CD", 25))
 sym("1f521", "blue tile with the white lowercase letters ab over cd for lowercase input")(two_rows("ab", "cd", 27, gap=3.8))
 sym("1f522", "blue tile with the white numerals 12 over 34 for number input")(two_rows("12", "34", 25))
-sym("1f523", "blue tile with the white marks 〒 ♪ over % & for symbol input")(two_rows("〒♪", "%&", 25))
+sym("1f523", "blue tile with the white marks 〒 ♪ over % & for symbol input")(
+    # the note is drawn much thinner than the other three marks, and the counters of % and & close up when thickened
+    lambda g: txt(g, "blue", word("〒", 52.2, 45, 25, grow=1.6) + word("♪", 81.2, 44.8, 24.5, grow=2.2) + word("%&", 64, 83, 25.3, gap=3.4, grow=1.3)))
 
 
 @sym("1f524", "blue tile with the white lowercase letters abc for letter input")
 def _(g):
-    txt(g, "blue", word("abc", 64, 64, 36, maxw=84, grow=2.0))
+    txt(g, "blue", word("abc", 64, 62, 36, maxw=84, grow=2.0))
 
 
 def wide(ramp, text, cap, gap=3.0, grow=2.2, maxw=82, tall=1.0):
@@ -62,14 +64,14 @@ def big(ramp, word, size, grow=3.2, track=0.0):
 sym("1f170", "red blood-type tile with a huge white letter A")(big("red", "A", 56))
 sym("1f171", "red blood-type tile with a huge white letter B")(big("red", "B", 56))
 sym("1f17e", "red blood-type tile with a huge white letter O")(big("red", "O", 56))
-sym("1f18e", "red blood-type tile with the large white letters AB")(big("red", "AB", 44))
+sym("1f18e", "red blood-type tile with the large white letters AB")(big("red", "AB", 44, track=0.026))
 sym("1f17f", "blue tile with a huge white letter P for parking")(big("blue", "P", 56))
 sym("1f191", "red tile with the bold white letters CL for clear")(wide("red", "CL", 40, gap=4.0, grow=3.0))
 sym("1f192", "blue tile with the bold white word COOL")(wide("blue", "COOL", 24, gap=3.0, grow=1.6, maxw=83, tall=1.6))
 sym("1f193", "green tile with the bold white word FREE")(wide("green", "FREE", 26, gap=3.4, grow=1.6, maxw=81, tall=1.5))
 sym("1f194", "purple tile with the large white letters ID")(big("purple", "ID", 42))
-sym("1f195", "orange tile with the bold white word NEW")(wide("orange", "NEW", 28, gap=3.0, grow=1.6, maxw=84))
-sym("1f196", "pink-red tile with the large white letters NG")(wide("red", "NG", 42, gap=4.0, grow=2.8))
+sym("1f195", "orange tile with the bold white word NEW")(wide("orange", "NEW", 28, gap=3.0, grow=1.6, maxw=84, tall=1.18))
+sym("1f196", "red tile with the large white letters NG")(wide("red", "NG", 42, gap=4.0, grow=2.8))
 sym("1f197", "blue tile with the large white letters OK")(wide("blue", "OK", 42, gap=4.0, grow=2.8))
 sym("1f198", "red tile with the bold white letters SOS")(wide("red", "SOS", 32, gap=3.2, grow=2.0, maxw=84))
 sym("1f199", "blue tile with the bold white letters UP and an exclamation mark")(wide("blue", "UP!", 34, gap=3.8, grow=1.8))
@@ -78,8 +80,8 @@ sym("1f19a", "orange tile with the large white letters VS")(big("orange", "VS", 
 
 @sym("2139", "blue tile with a white lowercase i: a round dot over a rounded stem")
 def _(g):
-    sh = Shape().disc(64, 34, 8.5).rrect(55, 50, 18, 46, 8)
-    sh.rrect(46, 50, 18, 12, 3.5)
+    sh = Shape().disc(64, 34, 8.5)
+    sh.fill(rpoly([(46, 50), (73, 50), (73, 90), (55, 90), (55, 62), (46, 62)], [5, 8, 0, 0, 0, 5]))
     sh.rrect(46, 84, 36, 12, 5)
     txt(g, "blue", sh)
 
@@ -110,15 +112,20 @@ def himitsu():
     return sh.stroke("M 63.5 59.5 L 61.8 69.5", RING_W).stroke("M 88 60 L 90 67", RING_W)
 
 
-def kanji(ch, ramp, size=62):
-    return lambda g: txt(g, ramp, Shape().glyphs(ch, 64, 64, size, mode="box", grow=0.9))
+DENSE = "有指得割無禁空営満"  # openings under 4px: not thickened, so that they stay open
+
+
+def kanji(ch, ramp, size=60.9):
+    grow = 0 if ch in DENSE else 0.9
+    return lambda g: txt(g, ramp, Shape().glyphs(ch, 64, 64, size - grow, mode="box", grow=grow))
 
 
 def ringed(sh):
     return lambda g: txt(g, "red", sh + Shape().ring(64, 64, 39.5, 5))
 
 
-for _stem, _ch, _ramp, _nm in (("1f201", "ココ", "blue", "the katakana koko"), ("1f202", "サ", "blue", "the katakana sa"),
+sym("1f201", "blue tile with the katakana koko in bold white rounded strokes")(wide("blue", "ココ", 36, gap=7.5, grow=1.2, maxw=74, tall=1.1))
+for _stem, _ch, _ramp, _nm in (("1f202", "サ", "blue", "the katakana sa"),
                                ("1f237", "月", "orange", "the kanji for moon or month"), ("1f236", "有", "orange", "the kanji for having"),
                                ("1f22f", "指", "green", "the kanji for pointing"), ("1f250", "得", "red", "the kanji for gain"),
                                ("1f239", "割", "orange", "the kanji for discount"), ("1f21a", "無", "orange", "the kanji for nothing"),
@@ -126,6 +133,6 @@ for _stem, _ch, _ramp, _nm in (("1f201", "ココ", "blue", "the katakana koko"),
                                ("1f238", "申", "orange", "the kanji for apply"), ("1f234", "合", "green", "the kanji for pass"),
                                ("1f233", "空", "blue", "the kanji for empty"), ("1f23a", "営", "orange", "the kanji for operating"),
                                ("1f235", "満", "red", "the kanji for full")):
-    sym(_stem, f"{_ramp} tile with {_nm} in bold white rounded strokes")(kanji(_ch, _ramp, size=(60 if len(_ch) == 1 else 66)))
+    sym(_stem, f"{_ramp} tile with {_nm} in bold white rounded strokes")(kanji(_ch, _ramp))
 sym("3297", "red tile with a white ring around the kanji for congratulations")(ringed(iwai()))
 sym("3299", "red tile with a white ring around the kanji for secret")(ringed(himitsu()))

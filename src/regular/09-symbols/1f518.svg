@@ -6,6 +6,8 @@
     <clipPath id="s1f518-orb-mask"><circle cx="64" cy="64" r="55" /></clipPath>
     <radialGradient id="s1f518-orb-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s1f518-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <filter id="s1f518-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s1f518-drim-m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="55" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s1f518-blur-11)"><circle cx="64" cy="64" r="55" fill="#0A0006" /></g></mask>
     <clipPath id="s1f518-core-mask"><circle cx="64" cy="64" r="31" /></clipPath>
     <radialGradient id="s1f518-core-base" gradientUnits="userSpaceOnUse" cx="60.9" cy="54.08" r="45.88" fx="51.6" fy="40.44"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f518-core-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="96.86" r="28.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
@@ -15,6 +17,9 @@
 
   <g id="layer-orb">
     <g clip-path="url(#s1f518-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f518-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f518-orb-bounce)" /><circle cx="64" cy="64" r="55" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-drim">
+    <g mask="url(#s1f518-drim-m)" opacity="0.5"><circle cx="64" cy="64" r="55" fill="#7E8BC4" /></g>
   </g>
   <g id="layer-core">
     <g clip-path="url(#s1f518-clip-guard)"><g transform="translate(1 1.6)" filter="url(#s1f518-blur-16)" opacity="0.3"><circle cx="64" cy="64" r="31" fill="#2D32A6" stroke="#2D32A6" stroke-width="0.6" stroke-linejoin="round" /></g></g>

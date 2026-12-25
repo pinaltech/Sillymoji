@@ -35,13 +35,6 @@ def tri_round(cx, cy, R_, ang, r=8):
     return rpoly(pts, r)
 
 
-def cross_d(cx, cy, a, b, r=2):
-    """Plus sign with arm half-length a and half-thickness b."""
-    pts = [(cx - b, cy - a), (cx + b, cy - a), (cx + b, cy - b), (cx + a, cy - b), (cx + a, cy + b), (cx + b, cy + b),
-           (cx + b, cy + a), (cx - b, cy + a), (cx - b, cy + b), (cx - a, cy + b), (cx - a, cy - b), (cx - b, cy - b)]
-    return rpoly(pts, r)
-
-
 def man(cx, top, s=1.0):
     sh = Shape()
     sh.disc(cx, top + 7.5 * s, 7.4 * s)
@@ -57,7 +50,7 @@ def man(cx, top, s=1.0):
 def woman(cx, top, s=1.0):
     sh = Shape()
     sh.disc(cx, top + 7.5 * s, 7.4 * s)
-    sh.fill(rpoly([(cx - 5 * s, top + 18 * s), (cx + 5 * s, top + 18 * s), (cx + 15 * s, top + 44 * s), (cx - 15 * s, top + 44 * s)], 4 * s))
+    sh.fill(rpoly([(cx - 5 * s, top + 18 * s), (cx + 5 * s, top + 18 * s), (cx + 13.2 * s, top + 44 * s), (cx - 13.2 * s, top + 44 * s)], 4 * s))
     sh.stroke(f"M {f(cx - 11.5 * s)} {f(top + 22 * s)} L {f(cx - 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
     sh.stroke(f"M {f(cx + 11.5 * s)} {f(top + 22 * s)} L {f(cx + 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
     sh.stroke(f"M {f(cx - 4.6 * s)} {f(top + 39 * s)} L {f(cx - 4.6 * s)} {f(top + 59 * s)}", 6.4 * s)

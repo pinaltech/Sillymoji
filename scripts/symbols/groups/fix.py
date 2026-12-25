@@ -31,6 +31,16 @@ def _clip(subj, clip, op):
     return [[(x / sc, y / sc) for x, y in pl] for pl in res]
 
 
+def carve(g, name, shape):
+    # clipped a little wider than the white pictogram under it: on the same edge, the white shows through as a hairline
+    mid = g.i(f"{name}-in")
+    g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{g.surf[-1][0].render("#FFFFFF", grow=0.6)}</mask>')
+    lit(g, name, shape, "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
+    head, body = g.layers[-1].split("\n", 1)
+    body = body.rsplit("\n", 1)[0].strip()
+    g.layers[-1] = f'{head}\n    <g mask="url(#{mid})">{body}</g>\n  </g>'
+
+
 @sym("2623", "orange sphere with the plum biohazard sign: three interlocking crescents with narrow gaps at their tips, a small central hole and a ring threaded through all three")
 def _(g):
     import pyclipper
@@ -61,13 +71,13 @@ def _(g):
 def _(g):
     tile(g, "blue")
     pict(g, "pict", Shape().rrect(34, 27, 60, 74, 9), "blue")
-    cut = Shape().line(44, 30.5, 44, 97.5, 3.4)
+    cut = Shape().line(44, 24, 44, 104, 3.4)
     cut.ring(70, 55, 14, 4).stroke(arc(70, 55, 6, -90, 270, ry=14) + " Z", 3.4).line(56, 55, 84, 55, 3.4)
     cut.line(59, 80, 81, 80, 4.6).line(63, 89.5, 77, 89.5, 4.6)
-    lit(g, "cut", cut, "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
+    carve(g, "cut", cut)
 
 
-@sym("27bf", "free-standing orange double curly loop: a ribbon that swings through two clear round loops side by side")
+@sym("27bf", "free-standing orange double curly loop: a ribbon that swings through two clear teardrop loops side by side")
 def _(g):
     pts = []
     n = 160
@@ -90,23 +100,23 @@ def _(g):
     sh = Shape().disc(41, 47, 14.5)
     sh.stroke("M 40 31 C 40 26 47 25 48 30", 4.2)
     sh.fill("M 50 53 C 62 50 74 47 84 50 C 97 54 101 66 96 76 C 92 84 82 84 76 78 C 68 74 60 74 54 74 C 46 70 44 58 50 53 Z", r=2)
-    sh.stroke("M 53 66 L 49 92 H 42", 9)
+    sh.stroke("M 51 62 L 48.5 92 H 42", 9)
     sh.stroke("M 86 74 L 74 92 H 98", 9)
     tile(g, "blue")
     pict(g, "pict", sh, "blue")
-    lit(g, "diaper", Shape().stroke("M 74 48.5 C 70 58 71 68 77 77", 3.2), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
+    carve(g, "diaper", Shape().stroke("M 75 45 C 69.5 58 69.5 67 74.9 79.3", 3.2))
 
 
 @sym("1f6b8", "yellow badge with two plum children of different heights walking hand in hand across a white crosswalk, school bag on the taller one")
 def _(g):
     tile(g, "yellow")
     road = Shape()
-    for x in (19, 43, 67, 91):
+    for x in (22.5, 44.5, 66.5, 88.5):
         road.fill(rpoly([(x + 6, 85), (x + 17, 85), (x + 15, 105), (x, 105)], 2))
     lit(g, "zebra", road, "pearl", shadow="#E8782A", shadow_op=0.35, gloss=False, flat=True)
-    tall = Shape().disc(75, 32, 10)
-    tall.stroke("M 76 50 L 79 65", 14)
-    tall.stroke("M 77 68 L 70 80 L 66 96", 8.5).stroke("M 81 68 L 87 80 L 96 92", 8.5)
+    tall = Shape().disc(75, 31, 10)
+    tall.stroke("M 76 50 L 78.8 64.5", 14)
+    tall.stroke("M 76.8 64 L 70 80 L 66 96", 8.5).stroke("M 80.9 64.2 L 87 80 L 96 92", 8.5)
     tall.stroke("M 73 49 L 66 62 L 57 65", 6.4).stroke("M 80 49 L 87 59 L 93 63", 6.4)
     tall.rrect(84, 45, 12, 18, 5)
     small = Shape().disc(41, 47, 9)

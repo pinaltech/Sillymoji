@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2795 desc-2795">
   <title id="title-2795">Plus (U+2795)</title>
-  <desc id="desc-2795">Sillymoji plus: green badge with a bold white plus</desc>
+  <desc id="desc-2795">Sillymoji plus: green badge with a bold white plus with rounded ends</desc>
 
   <defs>
     <clipPath id="s2795-tile-mask"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
@@ -8,9 +8,9 @@
     <radialGradient id="s2795-tile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.94" r="45.08"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
     <clipPath id="s2795-tile-clip"><path d="M 15 37 C 15 24.68 24.68 15 37 15 L 91 15 C 103.32 15 113 24.68 113 37 L 113 91 C 113 103.32 103.32 113 91 113 L 37 113 C 24.68 113 15 103.32 15 91 Z" /></clipPath>
     <linearGradient id="s2795-tile-lip" gradientUnits="userSpaceOnUse" x1="0" y1="91.44" x2="0" y2="113"><stop offset="0%" stop-color="#0D696B" stop-opacity="0" /><stop offset="100%" stop-color="#0D696B" stop-opacity="0.42" /></linearGradient>
-    <mask id="s2795-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 55.5 36 C 55.5 34.32 56.82 33 58.5 33 L 69.5 33 C 71.18 33 72.5 34.32 72.5 36 L 72.5 52.5 C 72.5 54.18 73.82 55.5 75.5 55.5 L 92 55.5 C 93.68 55.5 95 56.82 95 58.5 L 95 69.5 C 95 71.18 93.68 72.5 92 72.5 L 75.5 72.5 C 73.82 72.5 72.5 73.82 72.5 75.5 L 72.5 92 C 72.5 93.68 71.18 95 69.5 95 L 58.5 95 C 56.82 95 55.5 93.68 55.5 92 L 55.5 75.5 C 55.5 73.82 54.18 72.5 52.5 72.5 L 36 72.5 C 34.32 72.5 33 71.18 33 69.5 L 33 58.5 C 33 56.82 34.32 55.5 36 55.5 L 52.5 55.5 C 54.18 55.5 55.5 54.18 55.5 52.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" /></mask>
-    <radialGradient id="s2795-pict-base" gradientUnits="userSpaceOnUse" cx="60.75" cy="53.6" r="48.1" fx="51" fy="39.3"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
-    <radialGradient id="s2795-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="98.45" r="29.9"><stop offset="0%" stop-color="#95F1E3" stop-opacity="0.70" /><stop offset="50%" stop-color="#95F1E3" stop-opacity="0.30" /><stop offset="100%" stop-color="#95F1E3" stop-opacity="0" /></radialGradient>
+    <mask id="s2795-pict-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 38.5 64 L 89.5 64" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /><path d="M 64 38.5 L 64 89.5" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <radialGradient id="s2795-pict-base" gradientUnits="userSpaceOnUse" cx="60.6" cy="53.12" r="50.32" fx="50.4" fy="38.16"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
+    <radialGradient id="s2795-pict-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="100.04" r="31.28"><stop offset="0%" stop-color="#95F1E3" stop-opacity="0.70" /><stop offset="50%" stop-color="#95F1E3" stop-opacity="0.30" /><stop offset="100%" stop-color="#95F1E3" stop-opacity="0" /></radialGradient>
     <filter id="s2795-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s2795-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
   </defs>
@@ -22,7 +22,7 @@
     <g clip-path="url(#s2795-tile-clip)"><path d="M 0 0 H 128 V 128 H 0 Z M 17 32 C 17 20.52 26.02 11.5 37.5 11.5 L 90.5 11.5 C 101.98 11.5 111 20.52 111 32 L 111 89 C 111 100.48 101.98 109.5 90.5 109.5 L 37.5 109.5 C 26.02 109.5 17 100.48 17 89 Z" fill-rule="evenodd" fill="url(#s2795-tile-lip)" /></g>
   </g>
   <g id="layer-pict">
-    <g clip-path="url(#s2795-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s2795-blur-16)" opacity="0.4"><path d="M 55.5 36 C 55.5 34.32 56.82 33 58.5 33 L 69.5 33 C 71.18 33 72.5 34.32 72.5 36 L 72.5 52.5 C 72.5 54.18 73.82 55.5 75.5 55.5 L 92 55.5 C 93.68 55.5 95 56.82 95 58.5 L 95 69.5 C 95 71.18 93.68 72.5 92 72.5 L 75.5 72.5 C 73.82 72.5 72.5 73.82 72.5 75.5 L 72.5 92 C 72.5 93.68 71.18 95 69.5 95 L 58.5 95 C 56.82 95 55.5 93.68 55.5 92 L 55.5 75.5 C 55.5 73.82 54.18 72.5 52.5 72.5 L 36 72.5 C 34.32 72.5 33 71.18 33 69.5 L 33 58.5 C 33 56.82 34.32 55.5 36 55.5 L 52.5 55.5 C 54.18 55.5 55.5 54.18 55.5 52.5 Z" fill="#0D696B" stroke="#0D696B" stroke-width="3.6" stroke-linejoin="round" /></g></g>
+    <g clip-path="url(#s2795-clip-guard)"><g transform="translate(0.9 1.7)" filter="url(#s2795-blur-16)" opacity="0.4"><path d="M 38.5 64 L 89.5 64" fill="none" stroke="#0D696B" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 64 38.5 L 64 89.5" fill="none" stroke="#0D696B" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round" /></g></g>
     <g mask="url(#s2795-pict-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2795-pict-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2795-pict-bounce)" /></g>
   </g>
 </svg>

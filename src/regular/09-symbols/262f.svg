@@ -3,9 +3,11 @@
   <desc id="desc-262f">Sillymoji yin yang: pearl sphere split into a plum yin half and a pearl yang half, each with a dot of the other colour</desc>
 
   <defs>
-    <clipPath id="s262f-orb-mask"><circle cx="64" cy="64" r="55" /></clipPath>
+    <clipPath id="s262f-orb-mask"><path d="M 64 9 C 94.38 9 119 33.62 119 64 C 119 94.38 94.38 119 64 119 C 34.45 119 10.5 94.38 10.5 64 C 10.5 33.62 34.45 9 64 9 Z" /></clipPath>
     <radialGradient id="s262f-orb-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s262f-orb-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
+    <filter id="s262f-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <mask id="s262f-drim-m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="55" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s262f-blur-11)"><circle cx="64" cy="64" r="55" fill="#0A0006" /></g></mask>
     <clipPath id="s262f-yin-mask"><path d="M 64 9 C 33.62 9 9 33.62 9 64 C 9 94.38 33.62 119 64 119 C 48.81 119 36.5 106.69 36.5 91.5 C 36.5 76.31 48.81 64 64 64 C 79.19 64 91.5 51.69 91.5 36.5 C 91.5 21.31 79.19 9 64 9 Z" /></clipPath>
     <radialGradient id="s262f-yin-base" gradientUnits="userSpaceOnUse" cx="58.5" cy="46.4" r="81.4" fx="42" fy="22.2"><stop offset="0%" stop-color="#43283D" /><stop offset="26%" stop-color="#43283D" /><stop offset="58%" stop-color="#3F2035" /><stop offset="86%" stop-color="#3B1A2E" /><stop offset="100%" stop-color="#2A1322" /></radialGradient>
     <radialGradient id="s262f-yin-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122.3" r="50.6"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
@@ -18,10 +20,16 @@
   </defs>
 
   <g id="layer-orb">
-    <g clip-path="url(#s262f-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262f-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262f-orb-bounce)" /><circle cx="64" cy="64" r="55" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s262f-orb-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262f-orb-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262f-orb-bounce)" /><path d="M 64 9 C 94.38 9 119 33.62 119 64 C 119 94.38 94.38 119 64 119 C 34.45 119 10.5 94.38 10.5 64 C 10.5 33.62 34.45 9 64 9 Z" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+  </g>
+  <g id="layer-drim">
+    <g mask="url(#s262f-drim-m)" opacity="0.5"><circle cx="64" cy="64" r="55" fill="#7E8BC4" /></g>
   </g>
   <g id="layer-yin">
     <g clip-path="url(#s262f-yin-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262f-yin-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262f-yin-bounce)" /></g>
+  </g>
+  <g id="layer-yin-hem">
+    <g clip-path="url(#s262f-yin-mask)"><path d="M 64 119 C 40.88 119 20.23 104.54 12.32 82.81 C 4.41 61.08 10.93 36.73 28.65 21.87 C 46.36 7.01 71.48 4.81 91.5 16.37" fill="none" stroke="#9C8CC4" stroke-width="3" stroke-opacity="0.38" /></g>
   </g>
   <g id="layer-dot-light">
     <g clip-path="url(#s262f-dot-light-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s262f-dot-light-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s262f-dot-light-bounce)" /></g>

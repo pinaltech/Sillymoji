@@ -6,16 +6,6 @@ from pics import *
 from reg import sym
 
 
-def fontmark(ch, cx=64, cy=64, size=58, grow=2.0):
-    return Shape().glyphs(ch, cx, cy, size, mode="box", grow=grow)
-
-
-def triangle_outline(cx, cy, R_, ang):
-    pts = [(cx + R_ * math.cos(math.radians(ang + 120 * i)), cy + R_ * math.sin(math.radians(ang + 120 * i))) for i in range(3)]
-    return poly_d(pts)
-
-
-
 def blue_badge(g, shape, ramp="blue", op=0.4):
     tile(g, ramp)
     pict(g, "pict", shape, ramp, op=op)
@@ -31,11 +21,12 @@ def _(g):
 
 @sym("1f6ae", "blue badge with a white person dropping a piece of litter into an open bin")
 def _(g):
-    sh = Shape().disc(46, 34, 9.5)
+    sh = Shape().disc(46, 32.5, 9.5)
     sh.stroke("M 45.5 52 L 41 68", 15)
-    sh.stroke("M 40 70 L 32 98", 9.5).stroke("M 43 70 L 49 82 L 50 98", 9.5)
-    sh.stroke("M 41 52 L 30 70", 7.5)
-    sh.stroke("M 49 50 L 62 57 L 75 50", 7.5)
+    sh.stroke("M 38.4 67.2 L 32 98", 9.5).stroke("M 43 70 L 49 82 L 50 98", 9.5)
+    # arms start where their outer edge is tangent to the round shoulder
+    sh.stroke("M 42.5 49.7 L 28 68.5", 7.5)
+    sh.stroke("M 47.3 48.7 L 62 57 L 75 50", 7.5)
     sh.fill(rpoly([(83, 53), (93, 57), (89, 67), (79, 63)], 2))
     sh.fill(rpoly([(68, 75), (102, 75), (97, 101), (73, 101)], 4))
     blue_badge(g, sh)
@@ -43,14 +34,14 @@ def _(g):
 
 def tap_shape(ox=0, oy=0, s=1.0):
     sh = Shape()
-    sh.stroke(f"M {f(ox + 36 * s)} {f(oy + 44 * s)} H {f(ox + 72 * s)} Q {f(ox + 84 * s)} {f(oy + 44 * s)} {f(ox + 84 * s)} {f(oy + 56 * s)} V {f(oy + 60 * s)}", 9 * s)
+    sh.stroke(f"M {f(ox + 36 * s)} {f(oy + 44 * s)} H {f(ox + 72 * s)} Q {f(ox + 84 * s)} {f(oy + 44 * s)} {f(ox + 84 * s)} {f(oy + 56 * s)} V {f(oy + 58.5 * s)}", 9 * s)
     sh.stroke(f"M {f(ox + 54 * s)} {f(oy + 44 * s)} V {f(oy + 34 * s)}", 7 * s)
     sh.stroke(f"M {f(ox + 44 * s)} {f(oy + 33 * s)} H {f(ox + 64 * s)}", 7 * s)
-    sh.fill(drop_d(ox + 84 * s, oy + 82 * s, 8 * s))
+    sh.fill(drop_d(ox + 84 * s, oy + 83 * s, 8 * s))
     return sh
 
 
-@sym("1f6b0", "blue badge with a white tap pouring a glossy water drop")
+@sym("1f6b0", "blue badge with a white tap and a water drop falling from it toward a basin line")
 def _(g):
     sh = tap_shape(1.5, -1)
     sh.stroke("M 34 97 H 94", 6)
@@ -67,7 +58,7 @@ def wheelchair(cx=64, cy=64, s=1.0):
     sh.disc(52, 31, 7.5)
     sh.stroke("M 52 44 V 66 H 76 L 84 88", 8)
     sh.stroke("M 52 54 H 70", 7)
-    sh.stroke(arc(52, 78, 19, -5, 235), 7.5)
+    sh.stroke(arc(52, 78, 19, 12, 235), 7.5)
     return sh.tf(mm(T(cx - 64 + 6, cy - 64 + 1), S(s, s, 64, 64)))
 
 
@@ -101,36 +92,29 @@ def _(g):
 
 @sym("1f6c4", "blue badge with a solid white suitcase riding a conveyor belt line")
 def _(g):
-    sh = suitcase(64, 60, 50, 36, solid=True)
+    sh = suitcase(64, 63.5, 56, 40, solid=True)
     sh.stroke("M 30 92 H 98", 7)
     blue_badge(g, sh)
 
 
-@sym("1f6c5", "blue badge with a solid white suitcase and a round key-lock cut-out")
+@sym("1f6c5", "blue badge with a solid white suitcase and a blue keyhole cut into it")
 def _(g):
-    sh = suitcase(64, 70, 58, 42, solid=True)
-    key = circle_d(64, 66, 6.5) + " " + rpoly([(61, 70), (67, 70), (68.5, 84), (59.5, 84)], 1.5)
-    blue_badge(g, sh)
-    # keyhole as a plum ink cut so the suitcase stays one solid white mass
-    ink(g, "lock", Shape().fill(key), shadow=None)
+    blue_badge(g, suitcase(64, 69, 64, 46, solid=True))
+    key = circle_d(64, 63.5, 7) + " " + rpoly([(60.8, 68), (67.2, 68), (68.8, 82), (59.2, 82)], 1.5)
+    lit(g, "lock", Shape().fill(key), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
 # ----------------------------------------------------------------- warning
-def prohibit(g, inner=None, text=None, ring="red", auto_center=True, slash_w=11.5):
-    sphere(g, "pearl", r=54, name="disc", hem="#7E8BC4")
+def prohibit(g, inner=None, auto_center=True):
+    # the disc ends under the ring: at the ring's own radius it shows as a pale hairline around the red (spec 12.10)
+    lit(g, "disc", Shape().disc(64, 64, 51), "pearl", bbox=(10, 10, 118, 118))
     # the icon sits on the disc and the red ring + slash is drawn IN FRONT of it (the prohibition blocks the icon)
     if inner is not None:
         c = center(inner, 64, 64, 1.0) if auto_center else inner
         lit(g, "ink", c, "plum", shadow=None, gloss=False, crown=0.15, flat=True, hem=False)
     sh = Shape().ring(64, 64, 48, 11.5)
-    sh.line(64 - 33.9, 64 - 33.9, 64 + 33.9, 64 + 33.9, slash_w)
-    lit(g, "ring", sh, ring, bbox=(8, 8, 120, 120), shadow_op=0.28)
-
-
-def prohibit_ring_only(g, inner):
-    sphere(g, "pearl", r=54, name="disc", hem="#7E8BC4")
-    ink(g, "ink", inner)
-    lit(g, "ring", Shape().ring(64, 64, 47.5, 12.5), "red", bbox=(8, 8, 120, 120), shadow_op=0.28)
+    sh.line(64 - 33.9, 64 - 33.9, 64 + 33.9, 64 + 33.9, 11.5)
+    lit(g, "ring", sh, "red", bbox=(8, 8, 120, 120), shadow_op=0.28)
 
 
 @sym("26a0", "rounded yellow warning triangle with a bold plum exclamation mark")
@@ -157,27 +141,28 @@ def _(g):
     sh = Shape()
     sh.ring(44, 72, 12, 5.5).ring(84, 72, 12, 5.5)
     sh.stroke("M 44 72 L 58 52 H 76 L 84 72 M 58 52 L 66 72 H 44", 5)
-    sh.stroke("M 76 52 L 72 43 H 80", 5).stroke("M 52 46 H 62", 5)
+    sh.stroke("M 76 52 L 72 43 H 80", 5).stroke("M 58 52 L 56 45 M 51 45 H 61", 5)
     prohibit(g, sh)
 
 
 @sym("1f6ad", "no-smoking sign: plum cigarette with smoke under a red ring and slash")
 def _(g):
-    sh = Shape().rrect(32, 61, 14, 11, 3.5).rrect(50, 61, 31, 11, 3.5).rrect(84.5, 61, 6.5, 11, 2.5)
-    sh.stroke("M 87.5 57.5 C 87.5 51.5 79.5 50.5 79.5 44.5 C 79.5 39.5 86.5 38.5 84.5 34.5", 4.6)
+    sh = Shape().rrect(34.5, 61, 14, 11, 3.5).rrect(52, 61, 31.5, 11, 3.5).rrect(87, 61, 6.5, 11, 2.5)
+    sh.stroke("M 90 57 C 90 51 82 50.5 82 44.5 C 82 39.5 87.5 39.5 87.5 34", 4.6)
     prohibit(g, sh, auto_center=False)
 
 
 @sym("1f6af", "no-littering sign: plum figure tossing litter toward a bin under a red ring and slash")
 def _(g):
     # the figure stands above the slash and the bin sits below it, so the slash hides neither
-    sh = Shape().disc(81, 33, 5.6)
+    sh = Shape().disc(81, 32.6, 5.6)
     sh.rrect(76, 41, 11.5, 17, 4.5)
-    sh.stroke("M 85.5 44.5 L 91 56", 4.4)
+    sh.stroke("M 84.8 45.3 L 91 56", 4.4)
     sh.stroke("M 78 44 L 66 47", 4.4)
-    sh.stroke("M 79 55 L 78 67", 5).stroke("M 84.6 55 L 87.5 72", 5)
-    sh.fill(rpoly([(55, 38), (60.5, 40), (58.5, 45.5), (53, 43.5)], 1.2))
-    sh.fill(rpoly([(43.5, 55.5), (48.5, 58.5), (45.5, 63.5), (40.5, 60.5)], 1.2))
+    sh.stroke("M 79 55 L 78 66", 5).stroke("M 84.6 55 L 87.5 71", 5)
+    sh = sh.tf(S(0.93, None, 84, 52))
+    sh.fill(rpoly([(56.5, 38), (62, 40), (60, 45.5), (54.5, 43.5)], 1.2))
+    sh.fill(rpoly([(42.5, 55.5), (47.5, 58.5), (44.5, 63.5), (39.5, 60.5)], 1.2))
     sh.fill(rpoly([(33.5, 69.5), (58.5, 69.5), (55, 91), (37, 91)], 2.6))
     prohibit(g, sh, auto_center=False)
 
@@ -186,10 +171,10 @@ def _(g):
 def _(g):
     sh = Shape()
     # faucet positioned so valve, spout and falling water drop stay cleanly clear of the diagonal slash
-    sh.stroke("M 38 40 H 75 Q 86 40 86 50 V 51.5", 7.8)
-    sh.stroke("M 57 40 V 31.5", 6.0)
-    sh.stroke("M 48 30.5 H 66", 6.0)
-    sh.fill(drop_d(86, 66.5, 6.8))
+    sh.stroke("M 39 40 H 76.5 Q 87.5 40 87.5 47.5", 7.8)
+    sh.stroke("M 58.5 40 V 31.5", 6.0)
+    sh.stroke("M 49.5 30.5 H 67.5", 6.0)
+    sh.fill(drop_d(87.5, 67.5, 6.4))
     prohibit(g, sh, auto_center=False)
 
 
@@ -198,11 +183,11 @@ def _(g):
     # the leaning torso runs across the slash, so chest and hips both stay visible
     sh = Shape().disc(71, 31, 8.5)
     sh.stroke("M 67 49 L 61 69", 15.5)
-    sh.stroke("M 69 48 L 78 60 L 88 66", 7.5)
-    sh.stroke("M 64 48 L 52 56 L 47 68", 7.5)
+    sh.stroke("M 70.2 46.6 L 78 60 L 88 66", 7.5)
+    sh.stroke("M 64.8 45.7 L 52 56 L 47 68", 7.5)
     sh.stroke("M 63 70 L 70 82 L 73 98", 10)
-    sh.stroke("M 59 71 L 54 85 L 45 95", 10)
-    prohibit(g, sh, auto_center=False)
+    sh.stroke("M 58.4 68.1 L 54 85 L 45 95", 10)
+    prohibit(g, sh.tf(S(0.93, None, 65, 72)), auto_center=False)
 
 
 @sym("1f4f5", "no-mobile-phones sign: plum phone under a red ring and slash")
@@ -213,19 +198,21 @@ def _(g):
 
 @sym("1f51e", "no-one-under-eighteen sign: plum numerals 18 inside a red ring and slash")
 def _(g):
-    prohibit(g, Shape().glyphs("18", 64, 64, 38, grow=2.5, track=0.04), slash_w=10.0)
+    prohibit(g, Shape().glyphs("18", 64, 64, 38, grow=2.5, track=0.04))
 
 
 @sym("2622", "yellow sphere with a bold plum radiation trefoil")
 def _(g):
     sphere(g, "yellow")
-    sh = Shape().disc(64, 64, 8.5)
+    # official ratios: disc R, blades from 1.5R to 5R with edges at +-30 deg; the path is inset by e, which the rounding stroke adds back
+    u, e = 9.3, 1.5
+    ro, ri = 5 * u - e, 1.5 * u + e
+    ho, hi = (30 - math.degrees(math.asin(e / r)) for r in (ro, ri))
+    sh = Shape().disc(64, 64, u)
     for a in (-90, 30, 150):
-        x0, y0 = arc_pt(64, 64, 45, a - 30)
-        x1, y1 = arc_pt(64, 64, 45, a + 30)
-        x2, y2 = arc_pt(64, 64, 17, a + 30)
-        d = arc(64, 64, 45, a - 30, a + 30) + f" L {f(x2)} {f(y2)} " + arc(64, 64, 17, a + 30, a - 30, move=False) + " Z"
-        sh.fill(d, r=3)
+        x2, y2 = arc_pt(64, 64, ri, a + hi)
+        d = arc(64, 64, ro, a - ho, a + ho) + f" L {f(x2)} {f(y2)} " + arc(64, 64, ri, a + hi, a - hi, move=False) + " Z"
+        sh.fill(d, r=2 * e)
     ink(g, "mark", sh)
 
 
@@ -235,11 +222,11 @@ def _(g):
     # gentle peaked sanctuary roof
     sh.stroke("M 29 52 L 64 30 L 99 52", 8.5)
     # kneeling figure in side profile facing right, hands raised in prayer
-    sh.disc(67.5, 55.5, 7.0)
+    sh.disc(68.5, 54.5, 7.0)
     sh.stroke("M 51 83 L 59.5 66.5", 11.5)
     sh.stroke("M 61 69 L 71 76 L 81 67", 6.5)
-    sh.stroke("M 51 84 L 68 93.5 H 46", 8.5)
-    tile(g, "purple"); pict(g, "pict", sh, "purple")
+    sh.stroke("M 51 84 L 68 93.5 H 46", 8.5).fill("M 51 83 L 68 93.5 H 45.25 V 83 Z")
+    tile(g, "purple"); pict(g, "pict", sh.tf(T(0, 1.6)), "purple")
 
 
 @sym("269b", "teal badge with a white atom: one upright orbit crossed by two tilted ones around a round nucleus")
@@ -272,7 +259,7 @@ def triangle_outline(cx, cy, R_, ang):
     return poly_d(pts)
 
 
-@sym("2721", "blue badge with a white six-pointed star of David drawn as two interlaced triangles")
+@sym("2721", "blue badge with a white six-pointed star of David made of two overlapping triangles")
 def _(g):
     sh = Shape().stroke(triangle_outline(64, 64, 33, -90), 6.5).stroke(triangle_outline(64, 64, 33, 90), 6.5)
     tile(g, "blue"); pict(g, "pict", sh, "blue")
@@ -280,19 +267,21 @@ def _(g):
 
 @sym("2638", "orange badge with a white dharma wheel: ring, hub and eight spokes")
 def _(g):
-    sh = Shape().ring(64, 64, 31, 6.5).disc(64, 64, 8.5)
+    sh = Shape().ring(64, 64, 31, 6.5).disc(64, 64, 10)
     for i in range(8):
         a = math.radians(45 * i)
-        sh.line(64 + 9 * math.cos(a), 64 + 9 * math.sin(a), 64 + 37.5 * math.cos(a), 64 + 37.5 * math.sin(a), 5.5)
-        sh.dot(64 + 38.0 * math.cos(a), 64 + 38.0 * math.sin(a), 6.0)
+        sh.line(64, 64, 64 + 38.25 * math.cos(a), 64 + 38.25 * math.sin(a), 5.5)
     tile(g, "orange"); pict(g, "pict", sh, "orange")
 
 
 @sym("262f", "pearl sphere split into a plum yin half and a pearl yang half, each with a dot of the other colour")
 def _(g):
-    sphere(g, "pearl", r=55, name="orb", hem="#7E8BC4")
+    # the pearl disc stops 1.5px short under the plum half, or it shows as a pale hairline on #1E1F22
+    lit(g, "orb", Shape().fill(arc(64, 64, 55, -90, 90) + " " + arc(64, 64, 53.5, 90, 270, move=False, ry=55) + " Z"), "pearl", bbox=(9, 9, 119, 119), hem="#7E8BC4")
+    dark_rim(g, Shape().disc(64, 64, 55), op=0.5, color="#7E8BC4")
     dark = (arc(64, 64, 55, -90, -270) + " " + arc(64, 91.5, 27.5, 90, 270, move=False) + " " + arc(64, 36.5, 27.5, 90, -90, move=False) + " Z")
     lit(g, "yin", Shape().fill(dark), "plum", bbox=(9, 9, 119, 119), shadow=None, gloss=True)
+    g.layer("yin-hem", f'<g clip-path="url(#{g.i("yin-mask")})"><path d="{arc(64, 64, 55, 90, 300)}" fill="none" stroke="#9C8CC4" stroke-width="3" stroke-opacity="0.38" /></g>')
     lit(g, "dot-light", Shape().disc(64, 36.5, 8), "pearl", shadow=None, gloss=False)
     lit(g, "dot-dark", Shape().disc(64, 91.5, 8), "plum", shadow=None, gloss=False)
 
@@ -314,19 +303,19 @@ def _(g):
     R1, r2, d = 33.0, 28.0, 12.0
     a = (R1 * R1 - r2 * r2 + d * d) / (2 * d)
     h = math.sqrt(R1 * R1 - a * a)
-    c1x, c2x = 56.0, 56.0 + d
+    c1x, c2x = 57.1, 57.1 + d
     px = c1x + a
     ang1 = math.degrees(math.atan2(h, a))
     ang2 = math.degrees(math.atan2(h, px - c2x))
     cres = (arc(c1x, 64, R1, -ang1, -(360 - ang1)) + " " + arc(c2x, 64, r2, ang2, 360 - ang2, move=False) + " Z")
-    sh = Shape().fill(cres, r=2).fill(star5(90, 64, 13, k=0.46), r=3)
+    sh = Shape().fill(cres, r=2).fill(star5(91.1, 64, 13, k=0.46), r=3)
     tile(g, "green"); pict(g, "pict", sh, "green")
 
 
 @sym("262e", "teal badge with a white peace symbol: ring, vertical bar and two downward spokes")
 def _(g):
     sh = Shape().ring(64, 64, 33, 7).line(64, 31, 64, 97, 7)
-    sh.line(64, 64, 64 - 23.5, 64 + 23.5, 7).line(64, 64, 64 + 23.5, 64 + 23.5, 7)
+    sh.line(64, 64, 64 - 22.5, 64 + 22.5, 7).line(64, 64, 64 + 22.5, 64 + 22.5, 7)
     tile(g, "teal"); pict(g, "pict", sh, "teal")
 
 
@@ -352,60 +341,105 @@ def _(g):
     sh = Shape().fill("M 64 23 C 70 31 71.5 38 70 48 L 67 72 H 61 L 58 48 C 56.5 38 58 31 64 23 Z", r=2)
     sh.ring(64, 56, 16.5, 5)
     sh.line(64, 72, 64, 88, 5.5)
-    sword = Shape().fill("M 36 29 C 20 50 24 78 53.5 86.5 L 55 83 C 38 75 32 54 36 29 Z", r=2.5)
+    sword = Shape().fill("M 36 29 C 20 50 26.8 74 52.4 85.4 L 53.6 82.6 C 38 75.7 32 54 36 29 Z", r=2.5)
     sword.stroke("M 53 84 C 62 88 70 93 76 101", 5.5)
     badge = sh + sword + sword.tf(S(-1, 1, 64, 0))
     tile(g, "orange"); pict(g, "pict", badge, "orange")
 
 
 # ----------------------------------------------------------------- zodiac
-ZODIAC = {"2648": "♈", "2649": "♉", "264a": "♊", "264b": "♋", "264c": "♌", "264d": "♍", "264e": "♎",
-          "264f": "♏", "2650": "♐", "2651": "♑", "2652": "♒", "2653": "♓", "26ce": "⛎"}
+# One series: every sign is drawn as line work with the same stroke and round ends, about 63px across and centred on the tile.
+# The font outlines have blunt ends and strokes from 8 to 15px, so none is used.
+ZW = 9
+
+
+def zodiac(sh, sc=1.0, dy=0.0):
+    # dy: center() measures curve control points, which lie outside the ink on a sign with a curl at one end
+    return center(sh, 64, 64 + dy, sc)
+
+
+def aries():
+    sh = Shape().line(64, 54, 64, 88, ZW)
+    return zodiac(sh.stroke(arc(50.5, 54, 13.5, 0, -270), ZW).stroke(arc(77.5, 54, 13.5, 180, 450), ZW))
+
+
+def taurus():
+    return zodiac(Shape().ring(64, 77, 14.5, ZW).stroke("M 37 36.5 C 49 36.5 48 61.5 64 61.5 C 80 61.5 79 36.5 91 36.5", ZW))
+
+
+def gemini():
+    sh = Shape().stroke("M 38 36.5 Q 64 45.5 90 36.5", ZW).stroke("M 38 91.5 Q 64 82.5 90 91.5", ZW)
+    return zodiac(sh.line(53, 43, 53, 85, ZW).line(75, 43, 75, 85, ZW))
+
+
+def cancer():
+    half = Shape().ring(47, 54, 9.5, ZW).stroke("M 42.25 45.77 C 52 40.1 74 37.5 91 46", ZW)
+    return zodiac(half + half.tf(R(180)))
 
 
 def leo():
-    sh = Shape().ring(49, 71, 9, 7.5)
-    return sh.stroke("M 55.5 64.5 C 50 56 44 50 44 43 C 44 34 52 28.5 62 28.5 C 73 28.5 80 35 80 44 C 80 56 70 72 70 86 C 70 94 78 99 87 93", 8)
+    sc = 0.84
+    w = ZW / sc
+    sh = Shape().ring(48.5, 72, 10.5, w)
+    return zodiac(sh.stroke("M 56 64.5 C 50 56 44 50 44 43 C 44 34 52 28.5 62 28.5 C 73 28.5 81 35 81 44 C 81 56 73 72 73 86 C 73 94 81 99 90 93", w), sc, dy=1.4)
 
 
 def virgo():
-    sh = Shape().stroke("M 30 36 C 35 36 37 39 37 44 V 88", 7.5)
-    sh.stroke("M 37 45 C 38 33 53 33 53 45 V 88", 7.5)
-    sh.stroke("M 53 45 C 54 33 69 33 69 45 V 82 C 69 92 78 98 90 98", 7.5)
-    return sh.stroke("M 69 56 C 74 44 90 46 90 60 C 90 76 76 86 60 97", 7.5)
+    sc = 0.92
+    w = ZW / sc
+    sh = Shape().stroke("M 29 36 C 33.4 36 37 39.6 37 44 V 84.5", w)
+    sh.stroke("M 37 46 C 37 32.7 53 32.7 53 46 V 84.5", w)
+    sh.stroke("M 53 46 C 53 32.7 69 32.7 69 46 V 82 C 69 92 78 98 90 98", w)
+    return zodiac(sh.stroke("M 69 56 C 74 44 90 46 90 60 C 90 76 76 86 62 95.7", w), sc, dy=-1.4)
+
+
+def libra():
+    return zodiac(Shape().stroke("M 37 71 H 56 " + arc(64, 56, 17, 118.07, 421.93, move=False) + " H 91", ZW).line(37, 87, 91, 87, ZW))
+
+
+def scorpio():
+    sc = 0.9
+    w = ZW / sc
+    sh = Shape().stroke("M 29 36 C 33.4 36 37 39.6 37 44 V 88", w)
+    sh.stroke("M 37 46 C 37 32.7 53 32.7 53 46 V 88", w)
+    sh.stroke("M 53 46 C 53 32.7 69 32.7 69 46 V 79 C 69 87 74 90 82 90 H 88", w)
+    return zodiac(sh + head_at(100, 90, 0, hl=16, hw=12, r=7), sc, dy=-1.3)
+
+
+def sagittarius():
+    return zodiac(Shape().line(37, 91, 90, 38, ZW).stroke("M 62 37 H 91 V 66", ZW).line(41, 62, 66, 87, ZW))
+
+
+def capricorn():
+    sc = 0.9
+    w = ZW / sc
+    sh = Shape().stroke("M 31 37 C 39 35 45 41 45 50 V 77", w)
+    sh.stroke("M 45 58 C 45 43 50 34 59 34 C 67 34 70 41 70 50 V 75 C 70 87 63 94 51 94", w)
+    return zodiac(sh.ring(81, 75, 11, w), sc)
 
 
 def aquarius():
     sh = Shape()
     for y in (50, 78):
-        sh.stroke(f"M 32 {y + 7} L 45 {y - 7} L 56 {y + 7} L 69 {y - 7} L 80 {y + 7} L 93 {y - 7}", 9)
-    return sh
+        sh.poly([(35, y + 7), (46.5, y - 7), (58, y + 7), (69.5, y - 7), (81, y + 7), (92.5, y - 7)], close=False, w=ZW)
+    return zodiac(sh)
 
 
-def scorpio():
-    sh = Shape().stroke("M 30 36 C 35 36 37 39 37 44 V 88", 8.8)
-    sh.stroke("M 37 45 C 38 33 53 33 53 45 V 88", 8.8)
-    sh.stroke("M 53 45 C 54 33 69 33 69 45 V 79 C 69 87 74 90 82 90 H 88", 8.8)
-    return center(sh + head_at(100, 90, 0, hl=16, hw=12, r=7), sc=0.9)
+def pisces():
+    return zodiac(Shape().stroke("M 41 36.5 Q 65 64 41 91.5", ZW).stroke("M 87 36.5 Q 63 64 87 91.5", ZW).line(37, 64, 91, 64, ZW))
 
 
-def sagittarius():
-    sh = Shape().stroke("M 38 90 L 88 40", 11).stroke("M 61 38 H 90 V 67", 11)
-    return center(sh.stroke("M 41 62 L 66 87", 11))
+def ophiuchus():
+    sh = Shape().stroke("M 50.5 36.5 V 78 " + arc(64, 78, 13.5, 180, 0, move=False) + " V 36.5", ZW)
+    return zodiac(sh.stroke("M 37 64 C 46 50 55 56 64 61 C 73 66 82 72 91 58", ZW))
 
 
-def capricorn():
-    sh = Shape().stroke("M 31 37 C 39 35 45 41 45 50 V 77", 8.8)
-    sh.stroke("M 45 52 C 46 41 51 34 59 34 C 67 34 70 41 70 50 V 75 C 70 87 63 94 51 94", 8.8)
-    return center(sh.ring(81, 75, 11, 8.8), sc=0.9)
-
-
-# drawn here because their font outlines clog or nick when thickened
-ZODIAC_DRAWN = {"♌": leo, "♍": virgo, "♒": aquarius, "♏": scorpio, "♐": sagittarius, "♑": capricorn}
-for _stem, _ch in ZODIAC.items():
-    def _mk(ch):
+for _stem, _sign in (("2648", aries), ("2649", taurus), ("264a", gemini), ("264b", cancer), ("264c", leo), ("264d", virgo),
+                     ("264e", libra), ("264f", scorpio), ("2650", sagittarius), ("2651", capricorn), ("2652", aquarius),
+                     ("2653", pisces), ("26ce", ophiuchus)):
+    def _mk(sign):
         def fn(g):
             tile(g, "purple")
-            pict(g, "pict", ZODIAC_DRAWN[ch]() if ch in ZODIAC_DRAWN else fontmark(ch, 64, 64, 56, 3.0), "purple")
+            pict(g, "pict", sign(), "purple")
         return fn
-    sym(_stem, "violet badge with the white zodiac glyph in bold rounded line work")(_mk(_ch))
+    sym(_stem, "violet badge with the white zodiac glyph in bold rounded line work")(_mk(_sign))

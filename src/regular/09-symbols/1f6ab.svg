@@ -3,7 +3,7 @@
   <desc id="desc-1f6ab">Sillymoji prohibited: pearl disc ringed in red with a diagonal red slash across it</desc>
 
   <defs>
-    <clipPath id="s1f6ab-disc-mask"><circle cx="64" cy="64" r="54" /></clipPath>
+    <clipPath id="s1f6ab-disc-mask"><circle cx="64" cy="64" r="51" /></clipPath>
     <radialGradient id="s1f6ab-disc-base" gradientUnits="userSpaceOnUse" cx="58.6" cy="46.72" r="79.92" fx="42.4" fy="22.96"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s1f6ab-disc-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.24" r="49.68"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
     <mask id="s1f6ab-ring-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><circle cx="64" cy="64" r="48" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 30.1 30.1 L 97.9 97.9" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" /></mask>
@@ -13,7 +13,7 @@
   </defs>
 
   <g id="layer-disc">
-    <g clip-path="url(#s1f6ab-disc-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6ab-disc-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6ab-disc-bounce)" /><circle cx="64" cy="64" r="54" fill="none" stroke="#7E8BC4" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s1f6ab-disc-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f6ab-disc-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f6ab-disc-bounce)" /></g>
   </g>
   <g id="layer-ring">
     <g clip-path="url(#s1f6ab-disc-mask)"><g transform="translate(1 1.6)" filter="url(#s1f6ab-blur-16)" opacity="0.28"><circle cx="64" cy="64" r="48" fill="none" stroke="#9C1143" stroke-width="12.1" stroke-linecap="round" stroke-linejoin="round" /><path d="M 30.1 30.1 L 97.9 97.9" fill="none" stroke="#9C1143" stroke-width="12.1" stroke-linecap="round" stroke-linejoin="round" /></g></g>

@@ -10,15 +10,17 @@ def fontmark(ch, cx=64, cy=64, size=58, grow=2.0, mode="box"):
     return Shape().glyphs(ch, cx, cy, size, mode=mode, grow=grow)
 
 
-def badge(g, sh, ramp, op=0.4):
+def badge(g, sh, ramp, op=0.4, bbox=None):
     slate_tile(g) if ramp == "slate" else tile(g, ramp)
-    pict(g, "pict", sh, ramp, op=op)
+    pict(g, "pict", sh, ramp, op=op, bbox=bbox)
 
 
 # ----------------------------------------------------------------- gender
 @sym("2640", "pink badge with the white female sign: ring over a cross")
 def _(g):
-    badge(g, fontmark("♀", 64, 64, 66, 2.6), "pink")
+    # same stroke and round ends as the male sign
+    sh = Shape().ring(64, 51.5, 18.5, 12.5).line(64, 70, 64, 95, 12.5).line(52.5, 86.25, 75.5, 86.25, 12.5)
+    badge(g, center(sh), "pink")
 
 
 @sym("2642", "blue badge with the white male sign: ring with an arrow at the upper right")
@@ -34,7 +36,7 @@ def _(g):
     for s in (-1, 1):
         sh.line(64 + s * 10, 54, 64 + s * 31, 33, 7).stroke(f"M {64 + s * 19} 31.5 H {64 + s * 32.5} V 45", 7)
     sh.line(41, 53, 53, 41, 6)
-    badge(g, sh, "purple")
+    badge(g, sh.tf(T(0, 0.4)), "purple")
 
 
 # ----------------------------------------------------------------- math
@@ -43,19 +45,19 @@ def _(g):
     badge(g, Shape().line(40, 40, 88, 88, 14).line(88, 40, 40, 88, 14), "slate")
 
 
-@sym("2795", "green badge with a bold white plus")
+@sym("2795", "green badge with a bold white plus with rounded ends")
 def _(g):
-    badge(g, Shape().fill(cross_d(64, 64, 31, 8.5, 3), r=3), "green")
+    badge(g, Shape().line(38.5, 64, 89.5, 64, 17).line(64, 38.5, 64, 89.5, 17), "green")
 
 
 @sym("2796", "orange badge with a bold white minus bar")
 def _(g):
-    badge(g, Shape().rrect(30, 54.5, 68, 19, 9.5), "orange")
+    badge(g, Shape().rrect(30, 55.5, 68, 17, 8.5), "orange")
 
 
 @sym("2797", "blue badge with a white division sign: a bar between two dots")
 def _(g):
-    badge(g, Shape().rrect(30, 56, 68, 16, 8).disc(64, 36, 9.5).disc(64, 92, 9.5), "blue")
+    badge(g, Shape().rrect(30, 55.5, 68, 17, 8.5).disc(64, 36, 9.5).disc(64, 92, 9.5), "blue", bbox=(30, 26.5, 98, 128))   # the bounce would tint the lower dot only
 
 
 @sym("1f7f0", "teal badge with two stacked white equals bars")
@@ -74,14 +76,15 @@ def _(g):
 
 
 # ----------------------------------------------------------------- punctuation
-def bang(cx=64, top=12):
-    sh = Shape().fill(rpoly([(cx - 7, top + 5), (cx + 7, top + 5), (cx + 2.5, top + 68), (cx - 2.5, top + 68)], 3), r=10)
+# bang() and quest() share the cap line, the dot, the baseline and the 11px gap above the dot
+def bang(cx=64, top=9.5):
+    sh = Shape().fill(rpoly([(cx - 7, top + 5), (cx + 7, top + 5), (cx + 2.5, top + 71), (cx - 2.5, top + 71)], 3), r=10)
     return sh.disc(cx, top + 98, 11)
 
 
-def quest(cx=64, top=10, stem=70, dot=94, dot_r=10.5):
-    sh = Shape().stroke(arc(cx, top + 32, 24, 168, 450) + f" V {f(top + stem)}", 16)
-    return sh.disc(cx, top + dot, dot_r)
+def quest(cx=64, top=9.5):
+    sh = Shape().stroke(arc(cx, top + 32, 24, 168, 450) + f" V {f(top + 68)}", 16)
+    return sh.disc(cx, top + 98, 11)
 
 
 def scaled(sh, sc, cx, cy, ox=0, oy=0):
@@ -118,15 +121,16 @@ def _(g):
 
 @sym("2049", "a red exclamation mark beside a red question mark")
 def _(g):
-    lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -26, 0), "red", shadow_op=0.28)
-    # same top and dot as bang(), so the pair shares a cap line and a baseline
-    lit(g, "mark-r", scaled(quest(top=12, stem=72, dot=98, dot_r=11), 0.8, 64, 64, 22, 0), "red", shadow_op=0.28)
+    lit(g, "mark-l", scaled(bang(), 0.8, 64, 64, -32, 0), "red", shadow_op=0.28)
+    lit(g, "mark-r", scaled(quest(), 0.8, 64, 64, 16, 0), "red", shadow_op=0.28)
 
 
 @sym("3030", "purple badge with a bold white wavy dash")
 def _(g):
-    sh = Shape().stroke("M 30 66 C 36 46 47 46 53 64 C 59 82 70 82 76 64 C 82 46 92 46 98 62", 11.5)
-    badge(g, sh, "purple")
+    # arcs wide enough to keep a round inside at this stroke, mirrored about the badge centre
+    crests = [arc(64 + dx, 64 + s * 1.4, 9.8, s * 90 - 66 * d, s * 90 + 66 * d)
+              for dx, s, d in ((-22.7, -1, 1), (0, 1, -1), (22.7, -1, 1))]
+    badge(g, Shape().stroke("M 29.9 64 " + " ".join(c.replace("M", "L") for c in crests) + " L 98.1 64", 11.5), "purple")
 
 
 # ----------------------------------------------------------------- currency
@@ -134,7 +138,7 @@ def _(g):
 def _(g):
     top = Shape().stroke("M 67 36 H 79 " + arc(79, 46, 10, -90, 0, move=False) + " V 48", 6.5) + head_at(89, 60, 90, hl=15, hw=12, r=6)
     sh = word("$", 43, 43, 28, grow=0.8) + word("¥", 85, 84, 27, grow=0.8) + top + top.tf(R(180))
-    badge(g, sh, "green")
+    badge(g, sh.tf(T(0, 0.4)), "green")
 
 
 @sym("1f4b2", "green badge with a large bold white dollar sign")
@@ -143,6 +147,21 @@ def _(g):
 
 
 # ----------------------------------------------------------------- other symbols
+def _grown(polys, d):
+    import pyclipper
+    sc = 1000
+    off = pyclipper.PyclipperOffset(2, 20)
+    for pl in polys:
+        off.AddPath([(round(x * sc), round(y * sc)) for x, y in pl], pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
+    # drops the vertices within 0.012px of a straight run, which otherwise double the file
+    return [[(x / sc, y / sc) for x, y in pl] for pl in pyclipper.CleanPolygons(off.Execute(d * sc), 12)]
+
+
+def _filleted(polys, r):
+    """Every inner corner tighter than r becomes an arc of radius r; outer edges stay where they are."""
+    return _grown(_grown(polys, r), -r)
+
+
 def _serpent(pts, widths, n=12):
     """Tapered round-ended band along a Catmull-Rom path, one width per control point."""
     mid, rad = [], []
@@ -175,30 +194,24 @@ def _(g):
     def box(x0, y0, x1, y1):
         return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
-    rod = [[(64 + 3.4 * math.cos(math.pi * k / 8), (26 if k > 8 else 103) + 3.4 * math.sin(math.pi * k / 8)) for k in range(17)]]
-    rod = _clip(rod, [[(64 + 5.6 * math.cos(2 * math.pi * k / 48), 23.5 + 5.6 * math.sin(2 * math.pi * k / 48)) for k in range(48)]], pyclipper.CT_UNION)
+    rod = [[(64 + 3.4 * math.cos(math.pi * k / 8), y + 3.4 * math.sin(math.pi * k / 8))
+            for y, ks in ((101.5, range(9)), (26, range(8, 17))) for k in ks]]
+    rod = _clip(rod, [[(64 + 5.6 * math.cos(2 * math.pi * k / 48), 25 + 5.6 * math.sin(2 * math.pi * k / 48)) for k in range(48)]], pyclipper.CT_UNION)
     body = [_serpent([(78, 46.5), (66, 41.5), (52, 43.5), (46, 52.5), (52, 60.5), (64, 65), (77, 69.5), (82, 77.5), (76, 84.5), (64, 88),
                       (53, 91.5), (51, 97.5), (56, 102)],
                      [8, 8.6, 9.4, 10, 10.2, 10.2, 10.2, 10, 9.4, 8.4, 7, 5, 2.6])]
     head = [(80 + 10 * math.cos(t) * c - 7 * math.sin(t) * s_, 48 + 10 * math.cos(t) * s_ + 7 * math.sin(t) * c)
             for c, s_ in [(math.cos(math.radians(14)), math.sin(math.radians(14)))] for t in [2 * math.pi * k / 48 for k in range(48)]]
-    snake = _clip(body, [head], pyclipper.CT_UNION)
-
-    def grown(polys, d):
-        sc = 1000
-        off = pyclipper.PyclipperOffset()
-        for pl in polys:
-            off.AddPath([(round(x * sc), round(y * sc)) for x, y in pl], pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
-        return [[(x / sc, y / sc) for x, y in pl] for pl in off.Execute(d * sc)]
+    snake = _filleted(_clip(body, [head], pyclipper.CT_UNION), 2.4)
 
     # the gap is cut from whichever of the two passes behind at each crossing
-    front = _clip(grown(snake, 2.2), [box(30, 32.5, 100, 52.5), box(30, 76.5, 100, 98.5)], pyclipper.CT_INTERSECTION)
-    behind = _clip(grown(rod, 2.2), [box(30, 54.5, 100, 76.5)], pyclipper.CT_INTERSECTION)
+    front = _clip(_grown(snake, 2.2), [box(30, 32.5, 100, 52.5), box(30, 76.5, 100, 98.5)], pyclipper.CT_INTERSECTION)
+    behind = _clip(_grown(rod, 2.2), [box(30, 54.5, 100, 76.5)], pyclipper.CT_INTERSECTION)
     rod = _clip(rod, front, pyclipper.CT_DIFFERENCE)
     snake = _clip(snake, behind, pyclipper.CT_DIFFERENCE)
     snake = _clip(snake, [[(82 + 2.3 * math.cos(2 * math.pi * k / 24), 46 + 2.3 * math.sin(2 * math.pi * k / 24)) for k in range(24)]],
                  pyclipper.CT_DIFFERENCE)
-    badge(g, Shape().fill(" ".join(poly_d(p) for p in rod + snake)), "teal")
+    badge(g, Shape().fill(" ".join(poly_d([(x, y + 1.9) for x, y in p]) for p in rod + snake)), "teal")   # centred in the badge's height
 
 
 @sym("267b", "green badge with the white recycling symbol: three bent arrows chasing in a triangle")
@@ -212,7 +225,7 @@ def _(g):
            at(*P2, 1, 8.5, -12), at(*P2, 1, 8.5, -6), (4.5, -21), (-4.5, -21), at(*P1, -1, 12, -6)]
     sh = Shape()
     for a in (0, 120, 240):
-        sh = sh + Shape().fill(rpoly([(64 + x * k, 67 + y * k) for x, y in out], [2.4, 3, 3, 0.8, 2, 2, 2, 0.8, 1, 1, 2.4])).tf(R(a, 64, 67))
+        sh = sh + Shape().fill(rpoly([(64 + x * k, 65 + y * k) for x, y in out], [2.4, 3, 3, 0.8, 2, 2, 2, 0.8, 1, 1, 2.4])).tf(R(a, 64, 65))
     badge(g, sh, "green")
 
 
@@ -230,7 +243,7 @@ def _(g):
 @sym("1f531", "free-standing glossy gold trident with three barbed prongs")
 def _(g):
     sh = Shape()
-    sh.stroke("M 64 34 V 108", 9)
+    sh.stroke("M 64 26 V 108", 9)
     sh.stroke("M 38 36 V 56 C 38 72 50 78 64 78 C 78 78 90 72 90 56 V 36", 8.5)
     for cx, y in ((38, 22), (64, 14), (90, 22)):
         sh.fill(rpoly([(cx, y - 5), (cx + 8, y + 15), (cx - 8, y + 15)], 3), r=4)
@@ -275,13 +288,14 @@ def _(g):
 
 @sym("2705", "green badge with a bold white check mark")
 def _(g):
-    badge(g, Shape().stroke(check_d(64, 62, 1.55), 14), "green")
+    badge(g, Shape().stroke(check_d(63.5, 64, 1.55), 14), "green")
 
 
 @sym("2611", "pearl-white badge with a periwinkle hem and a bold blue check mark")
 def _(g):
     tile(g, "pearl", name="tile", hem="#7E8BC4")
-    lit(g, "check", Shape().stroke(check_d(64, 62, 1.55), 14), "blue", shadow_op=0.3)
+    dark_rim(g, shape_rrect(15, 15, 98, 98, 22), op=0.5, color="#7E8BC4")
+    lit(g, "check", Shape().stroke(check_d(63.5, 64, 1.55), 14), "blue", shadow_op=0.3)
 
 
 @sym("2714", "heavy plum check mark")
@@ -357,8 +371,16 @@ def _(g):
 
 @sym("1fadf", "purple paint splatter: a round blob throwing out uneven drips with bulbous ends, and flying droplets")
 def _(g):
+    import pyclipper
     cx, cy = 62, 65
-    sh = Shape().disc(cx, cy, 27)
+
+    def circle(x, y, r, n=72):
+        return [arc_pt(x, y, r, 360 * k / n) for k in range(n)]
+
+    def quad(a, b, c, n=14):
+        return [tuple((1 - t) ** 2 * a[i] + 2 * t * (1 - t) * b[i] + t * t * c[i] for i in (0, 1)) for t in [k / n for k in range(n + 1)]]
+
+    parts = [circle(cx, cy, 27)]
     # angle, reach of the bulb centre, bulb radius; each drip leaves the blob along its tangent so there is no kink
     for a, reach, r in ((-100, 44, 6.5), (-52, 39, 8), (-12, 46, 5.5), (28, 39, 7), (68, 43, 8), (112, 38, 5.5), (150, 44, 7.5),
                         (-158, 40, 6)):
@@ -367,9 +389,9 @@ def _(g):
         bx, by = arc_pt(0, 0, 27, 29)
         kx = bx + (by - nk) * math.tan(math.radians(29))
         P = [apply(m, x, y) for x, y in ((bx, -by), (kx, -nk), (reach, -nk), (reach, nk), (kx, nk), (bx, by))]
-        p = [f"{f(x)} {f(y)}" for x, y in P]
-        sh.fill(f"M {p[0]} Q {p[1]} {p[2]} L {p[3]} Q {p[4]} {p[5]} Z")
-        sh.disc(*apply(m, reach, 0), r)
+        parts += [quad(*P[:3]) + quad(*P[3:]), circle(*apply(m, reach, 0), r)]
+    # wet paint has no creases where a drip meets its bulb or its neighbour
+    sh = Shape().fill(" ".join(poly_d(p) for p in _filleted(_clip(parts, [], pyclipper.CT_UNION), 4)))
     for a, d, r in ((-76, 50, 4), (-32, 57, 5.5), (8, 55, 3.5), (47, 56, 5), (131, 54, 5), (-128, 51, 5.5)):
         sh.disc(*arc_pt(cx, cy, d, a), r)
     lit(g, "splat", sh, "purple", shadow_op=0.28)
