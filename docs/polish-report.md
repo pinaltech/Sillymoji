@@ -83,3 +83,16 @@ A second look. The number is high because a few repeated faults ran through whol
 - **Tried and dropped:** a rim on the flamingo's bill, strands in the zebra's mane, a rim on the boar's crest, a pink blush on the caterpillar (it looked dirty on lime, so it has none now).
 - **Spec:** §22.2 (cool rim on dark parts only, swan), §12.8 (which parts receive shadows), two shortenings. Rejected: a range for eye size, rings on horns, petal creases, belly recipes, which existing rules already cover.
 - **Doubtful:** the monarch, the swan's water and the small mouth lines on cow, deer, giraffe and kangaroo are the most noticeable changes.
+
+## 10. `regular/02-people-body`: 209 of 390 designs changed, in every skin tone (a82933a4, spec a6a0fe52)
+
+A second look. Most changes repair one fault in a shared pose or garment, so they appear in every gender and tone. 86 more designs got only a corrected description.
+
+- **Changed:** softer finger shading on the two darkest skin tones, where it read as dark slots; no pale scratch beside finger lines; no coloured hairline around hems, vests, belts, aprons and soles; upper arms run into the shirt (`1f930 1f931 1f37c`); hips stay under the hem; stethoscope, laptop, palette, microphone and bridal neckline are drawn properly; the groom (`1f470-200d-2642`) has lapels like `1f935`.
+- **Wrong before:** the footprints (`1f463`) had left and right swapped, and long hair covered the partner's eye and lips in the kiss between two women.
+- **Kept:** plain busts, most bare hands, the walkers, `1f646 1f937 1f938 1f9cf`.
+- **Tried and dropped:** a snow track under the skis, opacity alone against the dark slots, a square sideburn on `1fac3`.
+- **Spec:** §12.10 (trims fill the outline), §15.6 (garment parts along the outline, no hair across a kiss), §15.7 (also for busts; hips measured against the hem), R15 (no pale edge lines on skin). Six repeated passages in §15 are gone. I corrected the shade values for dark skin in §15.5 rule 14 myself, to match the approved drawing.
+- **Doubtful:** the finger shading on dark skin reaches every hand in those tones. To undo it, restore the `.45` and `.6` values and the 1.3 blur in `kit_lane_B.py`.
+- **Tool:** `review.py regen` now accepts designs that exist only with skin tones.
+
