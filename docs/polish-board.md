@@ -10,8 +10,9 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 5 and the letter scale fix are done and on `main`.
+- Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
 - Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
-- Directory 6, step 4: five artists running. Next is step 5, reviewing every changed design against `../worktrees/ref-flags/`.
+- Directory 6, step 4: five artists running (workflow run `ed64cf52`). Next is step 5, reviewing every changed design against `../worktrees/ref-flags/`.
 
 ## Directories
 
