@@ -12,7 +12,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directories 1 to 5 and the letter scale fix are done and on `main`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
 - Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
-- Directory 6, step 4: five artists running (workflow run `ed64cf52`). Next is step 5, reviewing every changed design against `../worktrees/ref-flags/`.
+- Directory 6, step 6/7: five lanes (132 flags) reviewed against the references, approved and merged in `../worktrees/sillymoji-d06-int` (`polish/d06-int`). Running: follow-up `d06-F` there (applies all `shared.md` requests: identical flags share one function, curved shields, Iran, Mexico, Hong Kong, Chagos and so on) and `spec-reviewer` `d06-spec` (detached copy).
 
 ## Directories
 
@@ -46,8 +46,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 6, children `d06-A` to `d06-E`, 54 flags each, worktrees `../worktrees/sillymoji-d06-<L>`, notes and briefs `../worktrees/notes/d06-<L>/`.
-A and B `gen_lane_A.py`, C and D `gen_lane_B.py`, E core, fix and the tail of both, plus a consistency look at the whole directory.
+`d06-F` and `d06-spec`, see above.
 
 ## Tools of mine, outside the repo
 
@@ -102,6 +101,7 @@ A and B `gen_lane_A.py`, C and D `gen_lane_B.py`, E core, fix and the tail of bo
 
 ## Decisions
 
+- d06: Caribbean Netherlands (`1f1e7-1f1f6`) stays the Dutch flag, its official one, although Noto shows Bonaire's.
 - d05: `26bd` keeps the pale edge around its dark rim patches; it holds the outline on dark.
 - 2026-12-25: `git status` was clean, so work goes on `main`.
 - 2026-12-25: setup done. Both agents start with the right model, and `restart_self` is available.
