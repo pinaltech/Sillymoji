@@ -1,33 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3c8 desc-1f3c8">
   <title id="title-1f3c8">American football (U+1F3C8)</title>
-  <desc id="desc-1f3c8">Sillymoji american football: american football: a brown pointed-oval ball tilted diagonally with two pearl bands near the ends and a row of pearl laces in the middle</desc>
+  <desc id="desc-1f3c8">Sillymoji american football: american football: a brown pointed-oval ball tilted diagonally with two pearl bands near the ends and a row of pearl laces closing the dark seam that runs from tip to tip</desc>
 
   <defs>
     <clipPath id="s1f3c8-p0-mask"><path d="M 7 61.5 C 43 25 85 25 121 61.5 Q 123 64 121 66.5 C 85 103 43 103 7 66.5 Q 5 64 7 61.5 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
     <radialGradient id="s1f3c8-p0-base" gradientUnits="userSpaceOnUse" cx="57.41" cy="44.97" r="97.48" fx="37.65" fy="18.79"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
     <radialGradient id="s1f3c8-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="127.05" r="60.6"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f3c8-ic2"><path d="M 7 61.5 C 43 25 85 25 121 61.5 Q 123 64 121 66.5 C 85 103 43 103 7 66.5 Q 5 64 7 61.5 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
+    <clipPath id="s1f3c8-ic3"><path d="M 7 61.5 C 43 25 85 25 121 61.5 Q 123 64 121 66.5 C 85 103 43 103 7 66.5 Q 5 64 7 61.5 Z" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" /></clipPath>
   </defs>
 
   <g id="layer-p0">
     <g clip-path="url(#s1f3c8-p0-mask)"><rect x="-11" y="-6" width="150" height="140" fill="url(#s1f3c8-p0-base)" /><rect x="-11" y="-6" width="150" height="140" fill="url(#s1f3c8-p0-bounce)" /></g>
   </g>
   <g id="layer-i2">
-    <g clip-path="url(#s1f3c8-ic2)"><path d="M 34 26 Q 26 64 34 102 M 94 26 Q 102 64 94 102" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.95" /></g>
+    <g clip-path="url(#s1f3c8-ic2)"><path d="M 4 64 H 124" fill="none" stroke="#54222D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.5" /></g>
   </g>
   <g id="layer-i3">
-    <path d="M 46 64 H 82" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+    <g clip-path="url(#s1f3c8-ic3)"><path d="M 34 26 Q 26 64 34 102 M 94 26 Q 102 64 94 102" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" opacity="0.95" /></g>
   </g>
   <g id="layer-i4">
-    <path d="M 52 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+    <path d="M 46 64 H 82" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
   </g>
   <g id="layer-i5">
-    <path d="M 60 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+    <path d="M 52 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
   </g>
   <g id="layer-i6">
-    <path d="M 68 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+    <path d="M 60 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
   </g>
   <g id="layer-i7">
+    <path d="M 68 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
+  </g>
+  <g id="layer-i8">
     <path d="M 76 56 V 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.82 -0.57 0.57 0.82 -25.13 48.28)" />
   </g>
 </svg>

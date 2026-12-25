@@ -302,9 +302,10 @@ def _(g):
 def _(g):
     g.xf = R(-32, 48, 66)
     L(g, "M 48 74 V 88", 6, "red", sh=False)
-    P(g, rr(42, 84, 12, 37, 5), "pearl", hem=True, sh=True)
-    for y in (91, 100, 109):
-        I(g, f"M 43.5 {y} L 52.5 {y + 3}", "#A7B2DB", w=1.8, op=0.8)
+    grip = "M 43 84 H 53 Q 54 84 54 85 V 116 A 5 5 0 0 1 49 121 H 47 A 5 5 0 0 1 42 116 V 85 Q 42 84 43 84 Z"
+    P(g, grip, "pearl", hem=True, sh=True, bbox=(42, 84, 54, 121))
+    for y in (90, 99, 108):
+        I(g, f"M 39 {y} L 57 {y + 7}", "#A7B2DB", w=1.8, op=0.85, clip=grip)
     head = ell(48, 42, 24, 31)
     for k in (-2, -1, 0, 1, 2):
         I(g, f"M {48 + k * 7.5} 10 V 74", "#A7B2DB", w=2.0, op=0.95, clip=head)
@@ -321,7 +322,18 @@ def _(g):
     g.xf = None
 
 
-@sym("1fa85", "pinata: a left-facing donkey pinata made of layered fringed paper bands in pink, yellow, teal and orange over its body, head, ears and legs, with a pale mouth patch, a glossy eye, a tail tassel and a rope tied to a stick above")
+def scallops(y, n=6, h=2.8):
+    # lower edge of a paper band: rounded tabs of one width hanging from the band's wave (its x is linear in t)
+    def wave(x):
+        t = ((x - 34) % 40) / 40
+        return y + 16 * t * (1 - t)
+
+    w = 40 / n
+    xs = [34 + k * w for k in range(2 * n + 1)]
+    return f"M 34 {f(wave(34))} " + " ".join(f"C {f(a)} {f(wave(a) + h * 4 / 3)} {f(b)} {f(wave(b) + h * 4 / 3)} {f(b)} {f(wave(b))}" for a, b in zip(xs, xs[1:]))
+
+
+@sym("1fa85", "pinata: a left-facing donkey pinata with overlapping paper bands in pink, yellow, teal, orange and purple around its body, each with a scalloped fringe along its lower edge, plain bands on its head and legs, orange ears, a pale mouth patch, a glossy eye, a banded tail and a rope tied to a stick above")
 def _(g):
     L(g, "M 68 8 H 116", 5, "wood", sh=True)
     L(g, "M 88 8 V 44", 3, "steel", sh=False, flat=True)
@@ -332,41 +344,43 @@ def _(g):
         for k in range(4):
             I(g, f"M {x - 8} {84 + k * 7} h 16", "#FFE03D" if k % 2 else "#29D4E8", w=2.8, clip=leg)
     L(g, "M 104 58 C 118 58 122 70 117 86", 9, "orange", sh=True, bbox=(100, 54, 124, 90))
-    I(g, "M 113 78 L 122 80", "#FFE03D", w=2.8)
+    # flat ends on the tail's own edges
+    I(g, poly_d([(114.6, 74.6), (123.4, 76.4), (122.6, 80), (113.8, 78)]), "#FFE03D")
     body = ell(74, 64, 36, 26)
     P(g, body, "pink", bbox=(38, 38, 110, 90), gloss=True)
     for k, c in enumerate(("yellow", "teal", "orange", "purple", "yellow")):
         y = 46 + k * 9
-        P(g, f"M 34 {y} Q 54 {y + 8} 74 {y} Q 94 {y + 8} 114 {y} V {y + 8} Q 94 {y + 16} 74 {y + 8} Q 54 {y + 16} 34 {y + 8} Z", c, sh=False, clip=body, flat=True)
+        # each band starts at the fringe of the one above and runs on under the next
+        P(g, f"{scallops(y)} V {y + 17} H 34 Z", c, sh=False, clip=body, flat=True, bbox=(34, y, 114, y + 16))
     head = "M 34 56 C 22 36 28 16 44 14 C 58 14 62 28 56 40 C 50 50 44 56 34 56 Z"
     for x, rot in ((44, -14), (54, 12)):
         P(g, Shape().fill(ell(x, 10, 5.6, 14)).tf(R(rot, x, 18)), "orange", sh=True, gloss=True)
     P(g, head, "pink", sh=True, bbox=(24, 12, 62, 58), gloss=True)
     for k, c in enumerate(("yellow", "teal")):
-        P(g, f"M 28 {26 + k * 12} Q 42 {32 + k * 12} 58 {26 + k * 12} V {32 + k * 12} Q 42 {38 + k * 12} 28 {32 + k * 12} Z", c, sh=False, clip=head, flat=True)
+        P(g, f"M 22 {23 + k * 12} Q 42 {35 + k * 12} 64 {23 + k * 12} V {29 + k * 12} Q 42 {41 + k * 12} 22 {29 + k * 12} Z", c, sh=False, clip=head, flat=True)
     P(g, ell(28, 49, 11, 9), "cream", sh=True, flat=False)
     eye_s(g, 38, 30, 3.6)
     I(g, Shape().disc(23, 47, 2), "#26111F")
 
 
-@sym("1f9f5", "thread: a wooden spool with round discs top and bottom and a hole ring, tightly wound with red thread in visible rows, a loose thread end hanging off the side and a steel needle threaded and stuck in the thread")
+@sym("1f9f5", "thread: a wooden spool with a rimmed disc at each end and a hole in the top, tightly wound with rows of red thread, and a steel needle stuck in the winding whose thread hangs off the side")
 def _(g):
-    P(g, rr(32, 22, 64, 84, 6), "red", bbox=(32, 22, 96, 106), gloss=True)
-    for y in range(26, 104, 6):
-        I(g, f"M 34 {y} Q 64 {y + 4} 94 {y}", "#9C1143", w=1.8, op=0.5)
-        I(g, f"M 34 {y + 2.4} Q 64 {y + 6.4} 94 {y + 2.4}", "#FF9A8A", w=1.2, op=0.45)
-    P(g, rr(22, 8, 84, 15, 6), "wood", sh=True, gloss=True)
-    P(g, rr(22, 105, 84, 15, 6), "wood", sh=True, gloss=True)
-    I(g, ell(64, 15, 9, 3.2), "#6E3A26", op=0.8)
+    winding = rr(32, 22, 64, 84, 6)
+    P(g, winding, "red", bbox=(32, 22, 96, 106), gloss=True)
+    I(g, " ".join(f"M 30 {y} Q 64 {y + 4.4} 98 {y}" for y in range(26, 102, 6)), "#9C1143", w=1.8, op=0.5, clip=winding)
+    for y in (8, 105):
+        P(g, rr(22, y, 84, 15, 6), "wood", sh=True, gloss=True)
+        # the edge between the flat face of the disc and its rim
+        I(g, f"M 20 {y + 7.6} Q 64 {y + 12.4} 108 {y + 7.6}", RAMPS["wood"]["deep"], w=1.4, op=0.4, clip=rr(22, y, 84, 15, 6))
+    I(g, ell(64, 13, 8.5, 2.6), "#6E3A26", op=0.8)
     # one thread: out of the needle eye, across the winding, over the side and hanging free
+    I(g, "M 58.6 48 C 41 40.4 33.6 72.4 49.6 88.4 C 63.6 101.4 81.6 86.4 97.6 84.4", "#7A0E2E", w=3.8, op=0.55, clip=winding)
+    I(g, ell(77.4, 81.4, 4, 2), "#7A0E2E", op=0.8)
     g.xf = R(-30, 72, 72)
-    L(g, "M 72 36 V 82", 5, "steel", hem=True, sh=True)
-    I(g, ell(72, 42, 1.4, 4), "#5C678F")
+    P(g, f"M 69.5 36 {arc(72, 36, 2.5, 180, 360, move=False)} L 73.3 81.4 Q 72 83.4 70.7 81.4 Z", "steel", hem=True, sh=True)
+    I(g, ell(72, 41, 1.3, 4), "#5C678F")
     g.xf = None
-    I(g, ell(78, 80, 4, 2), "#7A0E2E", op=0.7)
-    thread = "M 56 44.3 C 38 38 32 70 48 86 C 62 99 80 84 96 82 C 110 81 116 90 112 98 C 108 106 118 108 115 117"
-    I(g, "M 56 46.5 C 40 41 34 72 50 88 C 63 99 78 88 92 85", "#7A0E2E", w=4.6, op=0.6)
-    I(g, thread, "#FF6B68", w=3.8)
+    I(g, "M 56.6 45.4 C 38 38 32 70 48 86 C 62 99 80 84 96 82 C 110 81 116 90 112 98 C 108 106 118 108 115 117", "#FF6B68", w=3.8)
 
 
 @sym("1f391", "moon viewing: a large golden full moon with soft craters behind a pyramid of six pearl rice dumplings on a wooden stand, with tall feathery tan pampas grass plumes drooping from arching stems at the left")
@@ -378,17 +392,17 @@ def _(g):
         I(g, ell(x, y, r_, r_ * 0.9), "#D98A3A", op=0.3)
     # susuki: arching stems, each ending in long tassels that all sweep left and droop, like a horse tail
     def tassel(shape, c, w):
-        pts = [bez(*c, i / 24) for i in range(25)]
+        pts = [bez(*c, i / 24) for i in range(25)]  # drawn 0.6 slimmer and grown back with round joins, so tips are not cut square
         left, right = [], []
         for i, (x, y) in enumerate(pts):
             (x0, y0), (x1, y1) = pts[max(0, i - 1)], pts[min(24, i + 1)]
             ln = math.hypot(x1 - x0, y1 - y0)
-            h = (1.6 + (w - 1.6) * math.sin(math.pi * (i / 24) ** 0.75)) / 2
+            h = (1.6 + (w - 1.6) * math.sin(math.pi * (i / 24) ** 0.75)) / 2 - 0.6
             left.append((x - (y1 - y0) / ln * h, y + (x1 - x0) / ln * h))
             right.append((x + (y1 - y0) / ln * h, y - (x1 - x0) / ln * h))
-        shape.fill(poly_d(left + right[::-1]))
+        shape.fill(poly_d(left + right[::-1]), 1.2)
 
-    for stem, (tx, ty), k in ((((34, 119), (34, 80), (30, 42), (42, 22)), (42, 22), 1.0), (((24, 119), (24, 100), (18, 80), (28, 68)), (28, 68), 0.82)):
+    for stem, (tx, ty), k in ((((34, 119), (34, 80), (30.6, 46), (39.6, 27)), (42, 22), 1.0), (((24, 119), (24, 100), (19, 84), (26, 72)), (28, 68), 0.82)):
         L(g, "M {} {} C {} {} {} {} {} {}".format(*(v for pt in stem for v in pt)), 3.8, "wood", sh=False, flat=True)
         for tone, strands in ((0, (((-4, -18), (-26, -18), (-38, 2), 6.4), ((-4, -8), (-18, -6), (-26, 22), 6.4), ((-2, 0), (-8, 10), (-9, 36), 5.6))),
                               (1, (((-6, -13), (-24, -12), (-34, 13), 6), ((-3, -4), (-13, 3), (-18, 32), 6), ((2, -12), (-8, -20), (-21, -17), 5)))):
@@ -422,12 +436,11 @@ def _(g):
         P(g, Shape().fill(sector).tf(R(rot)), ramp, sh=False, clip=cl, bbox=(8, 8, 120, 120), gloss=True)
     for rot, col in ((0, "#1D46B8"), (120, "#D49312"), (240, "#8F9CC9")):
         g.xf = R(rot)
-        I(g, "M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 94 54 108 78", col, w=2.4, op=0.65, clip=panel)
+        I(g, "M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 92 56 104 88", col, w=2.4, op=0.65, clip=panel)
         g.xf = None
-    for rot in (0, 120, 240):
-        g.xf = R(rot)
-        I(g, seam, "#5C678F", w=2.8, op=0.85, clip=cl)
-        g.xf = None
+    # one path, so the three seams don't add up to a dark dot where they meet
+    ends = [(apply(R(rot), *c0), apply(R(rot), *top)) for rot in (0, 120, 240)]
+    I(g, " ".join(f"M 64 64 Q {f(q[0])} {f(q[1])} {f(e[0])} {f(e[1])}" for q, e in ends), "#5C678F", w=2.8, op=0.85, clip=cl)
 
 
 @sym("1faa2", "knot: a thick sand-coloured rope tied in a loose overhand knot whose strands pass over and under each other, with broad twist grooves and two ends bound in red whipping")
@@ -476,28 +489,23 @@ def _(g):
         ln = math.hypot(x1 - x0, y1 - y0)
         return (x1 - x0) / ln, (y1 - y0) / ln
 
-    def rope(a, b, clip=None):
-        I(g, line(pts[a:b + 1]), "#A8672E", w=W_, clip=clip)
-        I(g, line(pts[a:b + 1], -0.8, -1.1), "#DDA455", w=W_ - 3.4, clip=clip)
-        I(g, line(pts[a:b + 1], -1.6, -2.3), "#FBDC9A", w=W_ * 0.34, clip=clip)
-        s = 9.0
-        while s < arc_len[-1] - 6:
-            i = next(n for n, v in enumerate(arc_len) if v >= s)
-            if a <= i <= b:
-                (x, y), (ux, uy) = pts[i], normal(i)
-                nx, ny = -uy, ux
-                h = W_ / 2 - 2.2
-                I(g, f"M {f(x - nx * h - ux * 3)} {f(y - ny * h - uy * 3)} Q {f(x + ux * 1.5)} {f(y + uy * 1.5)} {f(x + nx * h + ux * 3)} {f(y + ny * h + uy * 3)}",
-                  "#A8672E", w=2.4, op=0.6, clip=clip)
-            s += 12.5
+    def rope(spans, marks, reach):
+        for (a, b), dx, dy, w, c in zip(spans, (0, -0.8, -1.6), (0, -1.1, -2.3), (W_, W_ - 3.4, W_ * 0.34), ("#A8672E", "#DDA455", "#FBDC9A")):
+            I(g, line(pts, dx, dy), c, w=w) if (a, b) == (0, len(pts) - 1) else I(g, outline(a, b, w, dx, dy), c)
+        twist = []
+        for i in marks:
+            (x, y), (ux, uy) = pts[i], normal(i)
+            nx, ny = -uy, ux
+            h = W_ / 2 - 0.6
+            twist.append(f"M {f(x - nx * h - ux * 3.6)} {f(y - ny * h - uy * 3.6)} Q {f(x + ux * 1.8)} {f(y + uy * 1.8)} {f(x + nx * h + ux * 3.6)} {f(y + ny * h + uy * 3.6)}")
+        I(g, " ".join(twist), "#A8672E", w=2.4, op=0.6, clip=outline(*reach, W_ - 0.6))
 
-    def outline(a, b):
+    def outline(a, b, w, dx=0, dy=0):
         left, right = [], []
         for n in range(a, b + 1):
             (x, y), (ux, uy) = pts[n], normal(n)
-            h = W_ / 2 + 0.2
-            left.append((x - uy * h, y + ux * h))
-            right.append((x + uy * h, y - ux * h))
+            left.append((x + dx - uy * w / 2, y + dy + ux * w / 2))
+            right.append((x + dx + uy * w / 2, y + dy - ux * w / 2))
         return poly_d(left + right[::-1])
 
     def span(i, reach):
@@ -505,18 +513,24 @@ def _(g):
         b = next((n for n, v in enumerate(arc_len) if v >= arc_len[i] + reach), len(pts) - 1)
         return a, b
 
-    rope(0, len(pts) - 1)
-    for i in over:
+    marks = [next(n for n, v in enumerate(arc_len) if v >= 9 + 12.5 * k) for k in range(int((arc_len[-1] - 15) / 12.5) + 1)]
+    # Each repaint ends its dark layer first and its light one last, so each end lands on its own colour and leaves no seam.
+    # The order keeps one repaint from running into the crossing or the shadow of another.
+    repaint = {i: [span(i, reach) for reach in (18, 23, 29)] for i in (over[0], over[2], over[1])}
+    near = {i: [m for m in marks if m in range(*span(i, 35))] for i in repaint}
+    rope([(0, len(pts) - 1)] * 3, [m for m in marks if not any(m in v for v in near.values())], (0, len(pts) - 1))
+    for i, spans in repaint.items():
         under = next(h[0] + h[1] - i for h in hits if i in h[:2])
         a, b = span(i, 11)
-        soft(g, Shape().stroke(line(pts[a:b + 1], 0.8, 1.2), W_ + 5), "#5A2E1E", 0.55, 1.6, clip=outline(*span(under, 15)))
-        # repaint the whole neighbourhood through the over strand's outline, so no stroke ends show
-        rope(*span(i, 24), clip=outline(a, b))
+        soft(g, Shape().stroke(line(pts[a:b + 1], 0.8, 1.2), W_ + 5), "#5A2E1E", 0.55, 1.6, clip=outline(*span(under, 26), W_ - 0.6))
+        rope(spans, near[i], span(i, 41))
     for i, way in ((0, 1), (len(pts) - 1, -1)):
         n = next(n for n, v in enumerate(arc_len) if v >= abs((0 if way > 0 else arc_len[-1]) - 6))
         (x, y), (ux, uy) = pts[n], normal(n)
-        h = W_ / 2 - 0.4
-        L(g, f"M {f(x + uy * h)} {f(y - ux * h)} L {f(x - uy * h)} {f(y + ux * h)}", 5.4, "red", sh=False, flat=True)
+        h = W_ / 2 + 0.7
+        at = lambda u, v: (x + ux * u - uy * v, y + uy * u + ux * v)
+        P(g, rpoly([at(-3.6, -h), at(3.6, -h), at(3.6, h), at(-3.6, h)], 1.6), "red", sh=False, flat=True)
+        I(g, " ".join("M {} {} L {} {}".format(*map(f, (*at(u, -h), *at(u, h)))) for u in (-1.2, 1.2)), "#9C1143", w=0.9, op=0.45, clip=rpoly([at(-3.6, -h), at(3.6, -h), at(3.6, h), at(-3.6, h)], 1.6))
 
 
 def pointe_shoe(g, cx, deg, ramp):
@@ -552,21 +566,17 @@ def _(g):
     g.place = T(3, -19)
 
 
-@sym("1f94d", "lacrosse: a long wooden shaft ending in a red oval scoop head strung with a wide pearl mesh of thick crossing cords, and a lime rubber ball beside it, tilted diagonally")
+@sym("1f94d", "lacrosse: a long wooden shaft with lengthwise grain ending in a red oval scoop head strung with a wide diamond mesh of crossing cords, and a lime rubber ball beside it, tilted diagonally")
 def _(g):
     g.xf = R(-30, 64, 68)
-    P(g, rr(59, 60, 10, 62, 5), "wood", sh=True)
+    shaft = rr(59, 60, 10, 62, 5)
+    P(g, shaft, "wood", sh=True)
+    I(g, "M 61.9 60 V 124 M 65.2 60 V 124", RAMPS["wood"]["deep"], w=1, op=0.3, clip=shaft)
     # shield head: wide scoop at the top narrowing to the throat on the shaft, strung with a diamond mesh;
     # the old oval with lines through one centre read as a spoked wheel
     head = "M 64 62 C 52 56 42 42 42 24 C 42 10 52 4 64 4 C 76 4 86 10 86 24 C 86 42 76 56 64 62 Z"
-    P(g, head, "pearl", sh=False, flat=True, op=0.35)
-    # Cords run at 45 degrees, one full direction above the other, so the weave keeps the same order everywhere.
-    for sg in (-1, 1):
-        for k in range(-5, 6):
-            x0 = 64 + k * 11
-            d = f"M {x0 - sg * 40} -6 L {x0 + sg * 40} 74"
-            I(g, d, "#92A0C4", w=3.6, op=0.9, clip=head)
-            I(g, d, "#FFFFFF", w=1.8, clip=head)
+    # one net: both directions in one path and one colour, so the crossings merge; coarser and diagonal where 1f3f8 is square; the start height keeps cords from grazing the rim
+    I(g, " ".join(f"M {64 + k * 14 - sg * 42} -11 L {64 + k * 14 + sg * 42} 109" for sg in (-1, 1) for k in range(-6, 7)), "#92A0C4", w=2.2, clip=head)
     socket = "M 54 56 Q 59 63 58 70 V 74 Q 58 78 62 78 H 66 Q 70 78 70 74 V 70 Q 69 63 74 56 Z"
     P(g, Shape().stroke(head, 7.5).fill(socket), "red", sh=True, bbox=(38, 0, 90, 78))
     g.xf = None

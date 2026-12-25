@@ -17,9 +17,7 @@
     <clipPath id="s1f3d0-ic4"><path d="M 64 64 Q 52 34 64 8 C 84.01 8 102.49 18.67 112.5 36 C 122.5 53.33 122.5 74.67 112.5 92 Q 95.98 68.61 64 64 Z" transform="matrix(1 0 0 1 0 0)" /></clipPath>
     <clipPath id="s1f3d0-ic5"><path d="M 64 64 Q 52 34 64 8 C 84.01 8 102.49 18.67 112.5 36 C 122.5 53.33 122.5 74.67 112.5 92 Q 95.98 68.61 64 64 Z" transform="matrix(-0.5 0.87 -0.87 -0.5 151.43 40.57)" /></clipPath>
     <clipPath id="s1f3d0-ic6"><path d="M 64 64 Q 52 34 64 8 C 84.01 8 102.49 18.67 112.5 36 C 122.5 53.33 122.5 74.67 112.5 92 Q 95.98 68.61 64 64 Z" transform="matrix(-0.5 -0.87 0.87 -0.5 40.57 151.43)" /></clipPath>
-    <clipPath id="s1f3d0-ic7"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" transform="matrix(1 0 0 1 0 0)" /></clipPath>
-    <clipPath id="s1f3d0-ic8"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" transform="matrix(-0.5 0.87 -0.87 -0.5 151.43 40.57)" /></clipPath>
-    <clipPath id="s1f3d0-ic9"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" transform="matrix(-0.5 -0.87 0.87 -0.5 40.57 151.43)" /></clipPath>
+    <clipPath id="s1f3d0-ic7"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
   </defs>
 
   <g id="layer-p0">
@@ -32,21 +30,15 @@
     <g clip-path="url(#s1f3d0-p2-cl)"><g clip-path="url(#s1f3d0-p2-mask)"><rect x="0" y="0" width="128" height="150" fill="url(#s1f3d0-p2-base)" /><rect x="0" y="0" width="128" height="150" fill="url(#s1f3d0-p2-bounce)" /></g></g>
   </g>
   <g id="layer-i4">
-    <g clip-path="url(#s1f3d0-ic4)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 94 54 108 78" fill="none" stroke="#1D46B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" /></g>
+    <g clip-path="url(#s1f3d0-ic4)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 92 56 104 88" fill="none" stroke="#1D46B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" /></g>
   </g>
   <g id="layer-i5">
-    <g clip-path="url(#s1f3d0-ic5)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 94 54 108 78" fill="none" stroke="#D49312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 0.87 -0.87 -0.5 151.43 40.57)" opacity="0.65" /></g>
+    <g clip-path="url(#s1f3d0-ic5)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 92 56 104 88" fill="none" stroke="#D49312" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 0.87 -0.87 -0.5 151.43 40.57)" opacity="0.65" /></g>
   </g>
   <g id="layer-i6">
-    <g clip-path="url(#s1f3d0-ic6)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 94 54 108 78" fill="none" stroke="#8F9CC9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 -0.87 0.87 -0.5 40.57 151.43)" opacity="0.65" /></g>
+    <g clip-path="url(#s1f3d0-ic6)"><path d="M 82 4 C 72 30 76 50 88 74 M 102 10 C 90 32 92 56 104 88" fill="none" stroke="#8F9CC9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 -0.87 0.87 -0.5 40.57 151.43)" opacity="0.65" /></g>
   </g>
   <g id="layer-i7">
-    <g clip-path="url(#s1f3d0-ic7)"><path d="M 64 64 Q 52 34 64 6" fill="none" stroke="#5C678F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
-  </g>
-  <g id="layer-i8">
-    <g clip-path="url(#s1f3d0-ic8)"><path d="M 64 64 Q 52 34 64 6" fill="none" stroke="#5C678F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 0.87 -0.87 -0.5 151.43 40.57)" opacity="0.85" /></g>
-  </g>
-  <g id="layer-i9">
-    <g clip-path="url(#s1f3d0-ic9)"><path d="M 64 64 Q 52 34 64 6" fill="none" stroke="#5C678F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.5 -0.87 0.87 -0.5 40.57 151.43)" opacity="0.85" /></g>
+    <g clip-path="url(#s1f3d0-ic7)"><path d="M 64 64 Q 52 34 64 6 M 64 64 Q 95.98 68.61 114.23 93 M 64 64 Q 44.02 89.39 13.77 93" fill="none" stroke="#5C678F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" /></g>
   </g>
 </svg>
