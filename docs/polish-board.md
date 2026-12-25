@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 11 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 12, step 7:** picked vulture C and orchid D, committed in `../worktrees/sillymoji-d12-int`. A `spec-reviewer` judges the one proposal (shadows of pale parts on dark ones, §12.8). Then paste, land, directory 13.
+- Directories 1 to 12 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 13, step 4:** contest of five artists running. Then 14 the same way.
 
 ## Directories
 
@@ -27,8 +27,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 9 | `regular/04-animals-nature` | 161 | done |
 | 10 | `regular/02-people-body` | 390 | done |
 | 11 | `preview/02-people-body` | 1 | done |
-| 12 | `preview/04-animals-nature` | 2 | in progress |
-| 13 | `preview/05-food-drink` | 1 | todo |
+| 12 | `preview/04-animals-nature` | 2 | done |
+| 13 | `preview/05-food-drink` | 1 | in progress |
 | 14 | `preview/06-travel-places` | 1 | todo |
 | 15 | `extended/01-smileys-emotion` | 13 | todo |
 | 16 | `extended/02-people-body` | 29 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer` in `sillymoji-d12-spec`.
+Directory 13, lanes A to E, worktrees `../worktrees/sillymoji-d13-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -68,7 +68,7 @@ Only the `spec-reviewer` in `sillymoji-d12-spec`.
   in the same step (the agent files are found in the worktree's `.pi/agents`).
 - Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
 - The extended and symbols generators need `.venv/bin/python`. The extended generator takes about 30 seconds, the people generator many minutes.
-- Contests: `contest.sh ID DIR [SIZE]` puts base and all five versions side by side; `drop.sh ID` cleans up after a contest.
+- Contests: `pick.py ID FILE STEM=LANE ...` builds the integration worktree from the winning functions; `contest.sh ID DIR [SIZE]` puts base and all five versions side by side; `drop.sh ID` cleans up after a contest.
 - Launch text that works: "Polish lane L of DIR. Your full brief is in <notes>/dNN-L/brief.md: read it first and carry it out completely, following
   your agent instructions. Work only inside your own worktree (your working directory) and your notes folder. Work to the end without
   asking questions, commit to your branch, and finish with the report your instructions describe."
@@ -92,6 +92,7 @@ Only the `spec-reviewer` in `sillymoji-d12-spec`.
 - A contact shadow is a dark shade of the surface's own colour (Shader 4), never orange on violet, red, white or brown.
 - A cool rim belongs on the dark part only, never over gold, red, white or pink parts of the same subject, and not on parts under about 8px.
 - A stalk, antenna, tuft or tail starts behind the body it grows from; rings and bands on it run edge to edge.
+- A contact shadow is never lighter than its surface: a white part on a dark one gets `shadow=` in `P()`/`L()` with the `deep` of the surface (§12.8).
 - A trim, hem or sole along an outline fills the outline itself, and the part under it ends short (§12.10); insetting the trim leaves a dark hairline.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
@@ -103,6 +104,7 @@ Only the `spec-reviewer` in `sillymoji-d12-spec`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d12: §12.8 (a contact shadow is never lighter than its surface; `shadow=` in `objlib.P()`), two shortenings.
 - d10: §12.10 (a trim fills the outline), §15.6 (garment parts along the outline, kiss), §15.7 (busts too, hips against the hem), R15 (skin), §15.5 rule 14 shade values, §15 shortened. Rejected: recipes for soles and shirts, thumb shadow, heart shadow.
 - d09: §22.2 (cool rim only on dark parts, swan), §12.8 (`sh=True` on parts that receive shadows), §21.1 and R22 shortened. Rejected: eye-size range for faces, rings on horns, petal creases, belly recipes in §12.10.
 - d08: §5.4b (sweat roots), §12.8 (blushes and shadows clipped), §12.7 (opaque cloud hem), §07 (anchor halos locked), Shader 4 (shadow in the surface's own colour), Shader 5 shortened, §14.4 anger symbol and fight cloud. Rejected: translucent shade in §12.10, monkey hands, cracked hearts.
@@ -111,10 +113,14 @@ Only the `spec-reviewer` in `sillymoji-d12-spec`.
 ## Revisit list
 
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
+- Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
+  `1f371` (`nori`), `1f3ef` (teal roofs, `rock` base), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 ## For later directories
 
+- Glowing shadows of pale parts (§12.8), use `shadow=`: d18 `26fe` (saucer, cup, handle on `slate`; keep it light on the saucer), d19 `26eb` (walls in `tier()`: `slate` roofs, `rock` base),
+  d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
 - d16 `extended/02-people-body`: the dark hands (`1f59a` to `1f59d`, `1f5a0` to `1f5a3`) carry a lavender glow outline all round, while the regular set dropped such glows. Try the narrow inner rim of §20 instead.
 - d19 `extended/06-travel-places`: bring vehicles (`26cd 26d0 26df 1f6f1 1f6f2`), planes (`1f6e6` to `1f6ea`), towers (`26eb 1f6d4`), lighthouse `26ef`, headstone `26fc` and moons in line with their polished regular siblings (door nets, full-length stripes, roof tiles, seams).
 - d15 `extended/01-smileys-emotion`: bubbles `1f5e9 1f5ea 1f5eb 1f5ec 1f5ed 1f5ee` mirror the regular ones; check after d08.

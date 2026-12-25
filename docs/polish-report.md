@@ -100,3 +100,10 @@ A second look. Most changes repair one fault in a shared pose or garment, so the
 ## 11. `preview/02-people-body`: 0 of 1 design changed (2bb79e12)
 
 Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow and catchlights, only the gaze differs. The drawing stays. Both descriptions named a contact shadow that isn't there; they are corrected.
+
+## 12. `preview/04-animals-nature`: 2 of 2 designs changed (f1d4d7ca, spec 50f75de3)
+
+- **How:** five artists drew both alone; I took one artist's vulture and another's orchid, the versions with the fewest marks.
+- **Vulture (`1faca`):** a scalloped row of wing feathers with seams that end in the notches, one clean ruff, feet that grip the branch, wrinkles on the bare neck, tail seams, bark lines.
+- **Orchid (`1facb`):** tapered veins that grow out of the centre, ribs in the leaves, a crease in bud and sepals.
+- **Spec:** all five artists found the same gap on their own: a white part on a dark one cast a pale glow instead of a shadow. §12.8 now says a contact shadow is never lighter than its surface, and `objlib.P()` has a `shadow=` option for it. The reviewer found about 20 older glyphs with that glow; they are on the list for the final round.
