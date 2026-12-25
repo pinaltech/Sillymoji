@@ -12,6 +12,8 @@ for _l in open(os.path.join(HERE, "worklist.txt")):
     reg.WORK[_p[0]] = dict(name=_p[1], group=_p[2], sub=_p[3])
 from animals.kit import *          # noqa: E402  (objlib kit + animals helpers)
 from food.drink import glass    # noqa: E402
+from animals.bird import ticks  # noqa: E402
+from animals.plant import taper  # noqa: E402
 from reg import sym          # noqa: E402
 
 RAMPS["orchid"] = dict(highlight="#FFF4FC", core="#F7BDEF", falloff="#D872D0", deep="#A02E9A", bounce="#E87DFF")
@@ -55,22 +57,27 @@ def _(g):
 
 
 # ------------------------------------------------------------------ Animals & Nature: ORCHID
-@sym("1facb", "orchid: a pink-and-lilac moth orchid bloom seen from the front with a rounded dorsal sepal, two broad veined wing petals and two lower sepals around a magenta three-lobed lip with a golden throat and pale column, on an arching green stem with a small bud and two strap leaves")
+@sym("1facb", "orchid: a pink-and-lilac moth orchid bloom seen from the front with a rounded dorsal sepal, two broad veined wing petals and two creased lower sepals around a magenta three-lobed lip with a golden throat and pale column, on a green stem with a small bud on an arching side stalk and two broad leaves with a midrib")
 def _(g):
-    P(g, "M 63 123 C 46 127 22 121 13 109 C 9 103 13 98 20 99 C 40 101 56 108 63 123 Z", "leaf", sh=True, bbox=(10, 98, 64, 125))
-    P(g, "M 65 123 C 82 127 106 123 115 112 C 119 106 115 101 108 102 C 88 103 72 109 65 123 Z", "leaf", sh=True, bbox=(64, 101, 118, 125))
-    L(g, "M 67 104 C 84 104 100 98 106 84", 3.8, "green", sh=False, flat=True)
+    for d, rib, bb in (
+            ("M 63 123 C 46 127 22 121 13 109 C 9 103 13 98 20 99 C 40 101 56 108 63 123 Z", "M 63 123 C 52 114 38 108.5 23 106.5", (10, 98, 64, 125)),
+            ("M 65 123 C 82 127 106 123 115 112 C 119 106 115 101 108 102 C 88 103 72 109 65 123 Z", "M 65 123 C 76 115 90 110.5 105 109", (64, 101, 118, 125))):
+        P(g, d, "leaf", sh=True, bbox=bb)
+        I(g, rib, "#0D696B", w=2.0, op=0.45, clip=d)
+    L(g, "M 67 104 C 84 104 100 98 106 84", 3.8, "green", sh=False, flat=True, bbox=(40, 60, 108, 140))
     L(g, "M 64 122 C 62 108 68 100 67 84", 5.4, "green", sh=True, flat=False)
     P(g, Shape().fill(ell(108, 78, 7, 9.5)).tf(R(20, 108, 78)), "orchid", sh=True, bbox=(100, 68, 116, 88), gloss=True)
+    I(g, taper(105.2, 86, 109.6, 72.4, 1.8, -1.4), "#A02E9A", op=0.32)
     P(g, ell(64, 27, 13, 21), "orchid", sh=True, bbox=(51, 6, 77, 48), crown=0.7)
+    I(g, taper(64, 44, 64, 14, 2.8), "#C2489F", op=0.36)
     for s in (-1, 1):
         P(g, Shape().fill(ell(64 + s * 18, 76, 11.5, 20)).tf(R(-s * 34, 64 + s * 18, 76)), "orchid", sh=True, bbox=(64 + s * 18 - 16, 56, 64 + s * 18 + 16, 96), crown=0.7)
+        I(g, taper(64 + s * 9, 62.5, 64 + s * 25.4, 87, 2.8, s * 0.4), "#C2489F", op=0.36)
     for s in (-1, 1):
         cx = 64 + s * 27
         P(g, Shape().fill(ell(cx, 47, 28, 20)).tf(R(s * 12, cx, 47)), "orchid", sh=True, bbox=(cx - 28, 26, cx + 28, 68), crown=0.7)
-        for d in (f"M {64 + s * 15} 50 Q {64 + s * 28} 41 {64 + s * 42} 41", f"M {64 + s * 16} 54 Q {64 + s * 30} 50 {64 + s * 45} 51", f"M {64 + s * 17} 58 Q {64 + s * 28} 59 {64 + s * 38} 60"):
-            I(g, d, "#C2489F", w=1.8, op=0.32)
-    I(g, "M 64 18 L 64 34", "#C2489F", w=1.8, op=0.28)
+        veins = ((5, 54.5, 42, 39.6, 2.2), (6, 55.6, 47.5, 51, 1.2), (8, 58, 40, 62, -0.6))
+        I(g, " ".join(taper(64 + s * x0, y0, 64 + s * x1, y1, 2.8, -s * bow) for x0, y0, x1, y1, bow in veins), "#C2489F", op=0.42)
     I(g, ell(64, 58, 9, 8), "#B01C74")
     for s in (-1, 1):
         P(g, Shape().fill(ell(64 + s * 10, 64, 7, 11)).tf(R(s * 38, 64 + s * 10, 64)), "magenta", sh=True, bbox=(64 + s * 10 - 10, 53, 64 + s * 10 + 10, 75), crown=0.5)
@@ -80,28 +87,48 @@ def _(g):
 
 
 # ------------------------------------------------------------------ Animals & Nature: VULTURE
-@sym("1faca", "vulture: a hunched dark-plumed vulture in left-facing side view perched on a branch, with a small bald pink head slung low on a bare neck, a long ivory beak hooked at the dark tip, a pale feather ruff, a folded wing with layered feather tips and curled talons")
+@sym("1faca", "vulture: a hunched dark-plumed vulture in left-facing side view perched on a branch, with a small bald pink head slung low on a bare wrinkled neck, a long ivory beak hooked at the dark tip, a pale feather ruff, a folded wing with a scalloped covert row and layered feather tips, a short tail and yellow toes with dark claws curled over the bark")
 def _(g):
     g.xf = (1, 0, 0, 1, 0, -9)
-    P(g, "M 84 84 L 106 84 C 110 96 114 108 114 115 C 113 120 107 120 104 118 C 101 121 96 121 94 118 C 91 120 86 119 85 115 Z", "plume", sh=True, bbox=(84, 84, 114, 120), crown=0.4)
-    P(g, Shape().stroke("M 13 109 C 40 104 88 107 115 103", 9), "wood", sh=True, bbox=(8, 98, 120, 114), crown=0.6)
+    plum = "#1E1129"
+
+    def lay(d, ramp, shade, on, op=0.3, **kw):
+        # P() casts in the part's own deep hue, which glows orange or white on the plum plumage
+        soft(g, sh_of(d).tf((1, 0, 0, 1, 1, 1.8)), shade, op, 1.6, clip=on)
+        P(g, d, ramp, sh=False, **kw)
+        g.sh.append(sh_of(d).tf(g.xf))
+
+    tail = "M 84 84 L 106 84 C 110 96 114 108 114 115 C 113 120 107 120 104 118 C 101 121 96 121 94 118 C 91 120 86 119 85 115 Z"
+    P(g, tail, "plume", sh=True, bbox=(84, 84, 114, 120), crown=0.4)
+    ticks(g, [((93, 100), (94, 109), (94, 118.6)), ((101, 100), (103.4, 109), (104, 118.6))], plum, 0.55, w=1.8, clip=tail)
+    branch = ribbon_d(bez_pts((13, 109), (40, 104), (88, 107), (115, 103)), 9, 9)
+    lay(branch, "wood", plum, tail, bbox=(8, 98, 120, 114), crown=0.6)
+    ticks(g, [((11, 108), (28, 105.4), (50, 104.6)), ((22, 110.4), (44, 107.6), (70, 107.6)), ((88, 107.2), (102, 106.8), (117, 104.2))], "#7A3E26", 0.4, w=1.3, clip=branch)
     for x in (57, 79):
-        L(g, f"M {x} 84 L {x} 102", 6, "gold", sh=False, flat=True)
-    body = "M 48 60 C 48 40 62 28 79 29 C 98 30 110 52 111 76 C 111 92 100 100 84 100 C 64 100 48 84 48 60 Z"
+        L(g, f"M {x} 80 L {x} 102", 6, "gold", sh=True, bbox=(x - 5, 70, x + 5, 116))
+    body = "M 48 60 C 48 40 62 28 79 29 C 98 30 105.6 47 108.4 67 C 111.2 88 103 100 84 100 C 64 100 48 84 48 60 Z"
     P(g, body, "plume", sh=True, bbox=(48, 29, 111, 100), crown=0.7)
-    wing = ("M 66 46 C 80 38 98 48 106 68 C 111 82 114 98 109 104 C 104 106 99 100 97 95 C 98 102 94 106 89 102 "
+    wing = ("M 66 46 C 80 38 98 48 106 68 C 111 82 114 102 107.4 104.4 C 103 105.6 99 100 97 95 C 98 102 94 106 89 102 "
             "C 85 99 83 95 82 91 C 81 96 76 97 72 92 C 63 82 56 54 66 46 Z")
     P(g, wing, "plumel", sh=True, bbox=(60, 42, 112, 105), gloss=False, crown=0.6)
-    for d in ("M 88 62 Q 98 76 101 93", "M 78 64 Q 87 77 90 93", "M 70 66 Q 74 78 79 87"):
-        I(g, d, "#2E1E3D", w=2.0, op=0.4)
-    P(g, taper_d((37, 42), (46, 42), (50, 50), (58, 60), 13, 18), "baldskin", sh=True, bbox=(32, 34, 66, 70), crown=0.6)
-    ruff = Shape().stroke("M 62 40 Q 60 54 50 63", 11)
-    for x, y, a, ln in ((65, 38, -28, 9), (68, 46, 4, 11), (67, 55, 34, 12), (61, 63, 62, 12), (52, 68, 92, 10)):
-        ruff = ruff + Shape().fill(ell(x, y, ln, 6.2)).tf(R(a, x, y))
-    P(g, ruff, "pearl", sh=True, hem=True, bbox=(42, 30, 80, 80), crown=0.6)
+    ticks(g, [((72, 62), (76, 78), (82, 91.6)), ((84, 60), (93, 76), (97, 95.6))], "#2E1E3D", 0.5, w=2.0, clip=wing)
+    covert = "M 60 40 L 112 40 L 112 74 C 108 80 101 79 98.4 73.4 C 96.4 79.6 88.6 80.4 85.4 74.2 C 83 79.6 75.4 79.4 73 72 C 68 74 62 72 60 66 Z"
+    soft(g, sh_of(covert).tf((1, 0, 0, 1, 0.6, 1.8)), plum, 0.4, 1.4, clip=wing)
+    P(g, covert, "plumel", sh=False, bbox=(60, 42, 112, 88), clip=wing)
+    neck = taper_d((37, 42), (46, 42), (50, 50), (58, 60), 13, 18)
+    P(g, neck, "baldskin", sh=True, bbox=(32, 34, 66, 70), crown=0.6)
+    ticks(g, [((51.6, 38), (50.6, 46.6), (43.4, 53)), ((55, 40), (53, 48.6), (45.4, 55.6))], "#8A3050", 0.4, w=1.3, clip=neck)
+    ruff = ("M 57 40 C 57.6 36 61.5 31.4 67.2 30.9 C 74.4 30.4 76 36.4 70.2 40.6 C 76 40.4 79.4 43.5 79.1 47 C 78.7 50.5 75 51.8 71.6 51.4 "
+            "C 77 55.5 79.4 60.5 76.5 63.2 C 73.8 65.8 69 63.8 66.2 61.2 C 69.5 66 71 72.5 67.4 74.4 C 64 75.8 60 72 58 68.6 "
+            "C 58.4 73.5 56 78.4 52 78.4 C 47.4 78.4 45.6 72.5 45.2 68 C 44.8 64 44.6 60.8 46.6 58.6 C 52 53.5 56 47 57 40 Z")
+    lay(ruff, "pearl", plum, body, op=0.4, bbox=(42, 30, 80, 80), crown=0.6)
+    # hem and clefts share one opaque tint: a translucent hem=True edge doubles up where a cleft crosses it
+    I(g, ruff, "#D2D9EF", w=3.2, clip=ruff)
+    I(g, " ".join(taper(*c, 3.2) for c in ((70.4, 40.6, 62, 42.6), (71.8, 51.4, 61.6, 49.6), (66.4, 61.4, 58, 55), (58, 69, 53.4, 60.6))), "#D2D9EF", clip=ruff)
     P(g, circ(36, 41, 13), "baldskin", sh=True, bbox=(23, 28, 49, 54), crown=0.7)
     beak = "M 30 35 C 18 33 9 38 8 48 C 7.5 54 9 59 12.5 61 C 15 59 14 54 17 52 C 21 50 27 52 31 49 C 34 45 34 38 30 35 Z"
     P(g, beak, "sand", sh=True, bbox=(8, 34, 33, 61), crown=0.6)
+    I(g, taper(33.4, 45.4, 18.4, 48.2, 1.4, -0.5), "#7A3E26", op=0.5, clip=beak)
     I(g, ell(9, 58, 9, 8), "#54407A", op=0.9, clip=beak)
     I(g, ell(21, 41.5, 2.4, 1.4), "#7A3E26", op=0.8)
     I(g, Shape().disc(38.5, 38, 4.0), "#FFE03D")
@@ -110,8 +137,10 @@ def _(g):
     for x in (57, 79):
         toes = Shape()
         for dx in (-5.7, 0, 5.7):
-            toes.stroke(f"M {x + dx} 102.5 L {x + dx} 109", 4.2)
-        P(g, toes, "gold", sh=True, bbox=(x - 8, 100, x + 8, 112))
+            toes.stroke(f"M {x} 101.4 Q {x + dx} 101.4 {x + dx} 104.6 L {x + dx} 109", 4.2)
+        lay(toes, "gold", "#7A3E26", branch, bbox=(x - 8, 100, x + 8, 112))
+        for dx in (-5.7, 0, 5.7):
+            I(g, Shape().disc(x + dx, 109.7, 1.3), INKC)
 
 
 # ------------------------------------------------------------------ Travel & Places: INUKSHUK

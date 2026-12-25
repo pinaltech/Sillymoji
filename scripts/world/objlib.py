@@ -72,8 +72,8 @@ def _xf_bbox(bb, xf):
     return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
-def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, crown=0.5, flat=False, name=None, op=1.0, shine=None):
-    """Pour a satin part."""
+def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, crown=0.5, flat=False, name=None, op=1.0, shine=None, shadow="auto"):
+    """Pour a satin part. `shadow` recolours its contact shadow (spec 12.8); None casts nothing but still receives."""
     shape = sh_of(d, r)
     if g.xf:
         shape = shape.tf(g.xf)
@@ -82,11 +82,11 @@ def P(g, d, ramp, r=0, sh=True, gloss=False, hem=False, bbox=None, clip=None, cr
     name = name or f"p{g.k}"
     g.k += 1
     if sh:
-        if g.sh:  # spec 12.8: contact shadow only onto layers already drawn; clipped to the glyph silhouette in finish()
+        if g.sh and shadow:  # spec 12.8: contact shadow only onto layers already drawn; clipped to the glyph silhouette in finish()
             rp = RAMPS[ramp] if isinstance(ramp, str) else ramp
             g.k += 1
             bl = g.blur(1.6)
-            g.layer(f"cs{g.k}", f'<g mask="url(#{g.i("cs-mask")})"><g transform="translate(1 1.8)" filter="url(#{bl})" opacity="0.22">{shape.render(rp["deep"], grow=0.6)}</g></g>')
+            g.layer(f"cs{g.k}", f'<g mask="url(#{g.i("cs-mask")})"><g transform="translate(1 1.8)" filter="url(#{bl})" opacity="0.22">{shape.render(rp["deep"] if shadow == "auto" else shadow, grow=0.6)}</g></g>')
         g.sh.append(shape)
     lit(g, name, shape, ramp, bbox=bbox, shadow=None, gloss=gloss, hem=hem, crown=crown, flat=flat, shine=shine)
     if op < 1.0:

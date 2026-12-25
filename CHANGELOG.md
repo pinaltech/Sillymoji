@@ -24,6 +24,9 @@ All notable changes to Sillymoji are recorded here.
 - **No visible edge in the bottom glow:** hearts, bubbles, clouds, and creatures fade smoothly where a curved line used to show.
 - **Fixes:** the white cane runs through the hand, peaked caps have no see-through corners, hero collars are even, and `1f445` has clean lip corners.
 
+### Preview set
+- **Finished vulture and orchid:** the vulture has layered wing feathers and feet that hold the branch, and the orchid has veins that grow out of the centre and ribs in its leaves.
+
 ### Extended set
 - **Speakers and bells:** the right-facing speakers and both bells carry the same seams as their regular versions.
 - **Cat sequences:** the astro cat has a neck, the dino cat's ears sit behind the hood's teeth, and four of the six carry the new tabby markings.
