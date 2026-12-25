@@ -11,7 +11,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - Directories 1 to 4 and the letter scale fix are done and on `main`.
 - Directory 6 lanes are cut in `../worktrees/tools/d06.py` (rerun, then `lanes.py d06.json`). Reference flags from the installed Noto font are in `../worktrees/ref-flags/<stem>.png`; `../worktrees/tools/noto_flags.py STEMFILE` extracts them.
-- Directory 5, step 4: five artists running (workflow run `af7e223a`). Next is step 5, reviewing every changed design.
+- Directory 5, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d05-int` (`polish/d05-int`), shared requests applied. Running: `spec-reviewer` `d05-spec` (detached copy). Then paste, CHANGELOG, `land.sh d05`, report, directory 6. The standing part of the reviewer's task is in `../worktrees/tools/spec_task.txt`.
 
 ## Directories
 
@@ -45,8 +45,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 5, children `d05-A` to `d05-E`, worktrees `../worktrees/sillymoji-d05-<L>`, notes and briefs `../worktrees/notes/d05-<L>/`.
-A pictogram and prohibition signs, `fix.py` (27), B arrows and media (46), C misc marks (38), D letter tiles (52), E faith, hazard, zodiac and geometric shapes.
+`d05-spec` only.
 
 ## Tools of mine, outside the repo
 
@@ -92,6 +91,7 @@ A pictogram and prohibition signs, `fix.py` (27), B arrows and media (46), C mis
 
 ## For later directories
 
+- d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
 - d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
