@@ -9,9 +9,9 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directory 1, step 5/6. Reviewed all lanes: B, D, E approved. Sent back: A `1f9c1` (tangled grooves), `1f36d` (rim crescents), run `5bee95a5`; C `1f356` (blank meat), run `cac5a08a`. Everything else in A and C is approved.
-- Integration worktree `../worktrees/sillymoji-d01-int`, branch `polish/d01-int`: B, D, E merged, plus the approved `leaf2()` and `plate()` fixes in `food/kit.py` (committed, looked at). Still to merge: A and C, then regen the directory because of `kit.py`.
-- `spec-reviewer` launched for d01 (label `d01-spec`), input `../worktrees/notes/d01-spec/proposals.md`.
+- Directory 1, step 7: all five lanes merged in `../worktrees/sillymoji-d01-int` (`polish/d01-int`), 103 SVGs changed, lint clean, regen clean, whole set looked at. Waiting for `spec-reviewer` run `3561650b` (input `../worktrees/notes/d01-spec/proposals.md`).
+- After its verdicts: paste the accepted texts, commit in the repository's style, fast-forward `main`, clean up.
+- Directory 2 lanes are cut: `../worktrees/tools/d02.py` writes `d02.json`. Rerun it just before the launch so the briefs get the newest lessons, then `lanes.py d02.json`.
 
 ## Directories
 
@@ -45,9 +45,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 1, one workflow run `78ef7966-9501-40f3-a490-7b986c59b6fb` with five children, labels `d01-A` to `d01-E`, base 698a006a+board commit.
-Worktrees `../worktrees/sillymoji-d01-<L>`, branches `polish/d01-<L>`, notes and briefs `../worktrees/notes/d01-<L>/`.
-A fruit+sweet (34), B veg+ware (27), C bake+asian (30), D meal (21), E drink (20).
+Only `spec-reviewer` `3561650b`. The d01 artists are done.
 
 ## Tools of mine, outside the repo
 
