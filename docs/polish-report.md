@@ -26,3 +26,15 @@ What the polish job in `docs/polish-prompt.md` changed, directory by directory.
 - **Spec:** accepted R12 (bands on a stick end in a clean cut), R22 (ball seams), §12.9 (crossing translucent strokes), §12.10 (trims along an outline), §20.4 (paired X marks read as eyes), §20.1 (`clip=` and `g.xf`). Rejected: ribbon bow recipe, rim formula, marks in rings, repainted strands, puck rim.
 - **Doubtful:** the scallops on `1fa85` and the coarser net on `1f94d` are the most noticeable changes.
 
+## 4. `regular/08-objects`: 216 of 268 designs changed (77aa6e50, spec b865ec35; the commit title says 214)
+
+- **Changed:** real pockets on the jeans (`1f456`), hems and seams on clothes, gold bands and page edges on books, rings through holes on calendars, a proper hoop on the drum (`1f941`), five separate beads per abacus rod (`1f9ee`), rim seams on every horn, wood grain on handles, a level liquid in the test tube (`1f9ea`), three fingers and two thumbs on the hamsa (`1faac`). Rims on dark objects no longer tint red, gold and white parts.
+- **Extended:** `1f568 1f569 1f56a 1f56d 1fbfa` follow their regular siblings.
+- **Tried and dropped:** engraved lines on banknotes, a toe seam on `1f45f`, feather barbs on `1f3f9`, a switch on `1f3a4`, shortened ribs on `1fa7b`.
+- **Spec:** accepted R22 (clothes and bags), R12 (labels and book bands), R13 (liquids stay level), §20 (rims stay off light parts and under a third of a part). Rejected: recipes for back panels, binder rings, drum hoops, horn rims and wood grain, eyeball holes.
+- **Doubtful:** the red bands on the boomerang (`1fa83`), the flower on `1f4d4` and the screen hills on `1f5a5` are the additions most likely to be noticed.
+
+### Letters and digits in the whole set (e9adb352)
+
+A rounding error drew outlined letters up to 20% too large or too small and about 1px off centre. The fix reaches 76 regular and about 1,500 extended glyphs. I looked at all regular ones and at 180 extended ones, including the 120 that change most. To undo it, revert that commit.
+

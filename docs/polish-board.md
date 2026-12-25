@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 3 are done and on `main`.
-- Directory 4, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d04-int` (`polish/d04-int`), nothing sent back. Shared fixes committed there: rims, `path_bbox()` reads arcs, extended horns and bells follow `1f508`/`1f514`. Running: `spec-reviewer` `d04-spec` (run 1f89a7a9, detached copy). Meanwhile I tune the letter scale fix in `../worktrees/sillymoji-let` (`polish/let`, on top of d04-int). Then paste, artwork for new rules, CHANGELOG, `land.sh d04`, report; then the letter scale fix, then directory 5.
+- Directories 1 to 4 and the letter scale fix are done and on `main`.
+- Directory 5, step 4: five artists running. Next is step 5, reviewing every changed design.
 
 ## Directories
 
@@ -19,8 +19,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 1 | `regular/05-food-drink` | 132 | done |
 | 2 | `regular/06-travel-places` | 221 | done |
 | 3 | `regular/07-activities` | 85 | done |
-| 4 | `regular/08-objects` | 268 | in progress |
-| 5 | `regular/09-symbols` | 224 | todo |
+| 4 | `regular/08-objects` | 268 | done |
+| 5 | `regular/09-symbols` | 224 | in progress |
 | 6 | `regular/10-flags` | 270 | todo |
 | 7 | `regular/03-components` | 9 | todo |
 | 8 | `regular/01-smileys-emotion` | 172 | todo |
@@ -44,7 +44,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d04-spec` only.
+Directory 5, children `d05-A` to `d05-E`, worktrees `../worktrees/sillymoji-d05-<L>`, notes and briefs `../worktrees/notes/d05-<L>/`.
+A pictogram and prohibition signs, `fix.py` (27), B arrows and media (46), C misc marks (38), D letter tiles (52), E faith, hazard, zodiac and geometric shapes.
 
 ## Tools of mine, outside the repo
 
@@ -85,11 +86,11 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - d03: R12 (tape and grips on a stick), R22 (balls), §12.9 (crossing translucent strokes share one path), §12.10 (trims and caps are not exempt), §20.4 (paired X marks), §20.1 (`clip=` follows `g.xf`). Rejected: bows, rim formula, marks in rings, repainted strands.
 
+- d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
+
 ## For later directories
 
-- §12.10 fringes to fix: `1f3bd` (d03, armhole trim), `1f458` (d04, white cuffs), `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
-- d04 `08-objects`, to follow the new R12: `1f941` (hoop should follow the head's front edge, `media.py`), `1f526` (grip lines, `light.py`), `1f52d` (gold rings, slight curve, `tools.py`).
-- **Letter scale fix:** done, tuned and looked at, committed on `polish/let` (worktree `../worktrees/sillymoji-let`, on top of the unsquashed d04-int). After d04 lands: make a branch from `main`, `git apply ../worktrees/tools/letter-scale.patch` (scripts only, already tuned), regenerate symbols, world, extended, extended-preview, preview, compare with `polish/let`, commit as `fix(symbols)` with a CHANGELOG line, fast-forward, remove the worktree and branch. Then cut the d05 lanes.
+- §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
 - d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
 ## Decisions
