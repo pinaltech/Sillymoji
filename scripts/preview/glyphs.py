@@ -28,31 +28,45 @@ RAMPS["ruby"] = dict(highlight="#FFB0B8", core="#F0304E", falloff="#B0124A", dee
 
 
 # ------------------------------------------------------------------ Food & Drink: ORNATE BOTTLE
-@sym("1fa7f", "ornate bottle: an upright round-bellied glass apothecary bottle standing on a golden foot, with a wooden cork in a golden lip, a narrow neck with a golden scalloped collar, filled with violet elixir and decorated with golden filigree scrolls around a faceted ruby")
+@sym("1fa7f", "ornate bottle: an upright round-bellied glass apothecary bottle standing on a golden foot with a grooved base, with a wooden cork in a golden lip, a narrow neck with a golden scalloped collar, filled with violet elixir and decorated with golden filigree scrolls around a faceted ruby in a golden setting")
 def _(g):
     body = ("M 54 26 L 74 26 L 74 48 C 92 53 102 67 101 84 C 100 104 84 117 64 117 "
             "C 44 117 28 104 27 84 C 26 67 36 53 54 48 Z")
     bb = (26, 26, 102, 117)
+    glass_deep, elixir_deep, gold_deep = RAMPS["glass"]["deep"], RAMPS["elixir"]["deep"], RAMPS["gold"]["deep"]
     P(g, "M 48 108 L 80 108 L 88 122 L 40 122 Z", "gold", sh=True, r=3.5, bbox=(40, 108, 88, 122), gloss=True)
+    I(g, "M 30 119.7 H 98", gold_deep, w=1.4, op=0.42, clip="M 46 108 L 82 108 L 90 122 L 38 122 Z")
     P(g, "M 52 6 L 76 6 L 74 26 L 54 26 Z", "wood", sh=True, bbox=(52, 6, 76, 26), r=3, shine=False)
-    P(g, body, "glass", sh=True, hem=True, bbox=bb, crown=0.4, gloss=False)
+    P(g, body, "glass", sh=True, bbox=bb, crown=0.4, gloss=False, shadow=gold_deep)
     P(g, rr(14, 68, 100, 58, 0), "elixir", sh=False, bbox=(27, 62, 101, 117), clip=body, crown=0.6)
-    I(g, ell(64, 68, 36, 4.2), "#D9B8FF", clip=body)
-    for x, y, r_ in ((44, 75, 1.8), (83, 75.5, 2.2)):
+    I(g, ell(64, 68, 34.4, 4.2), "#D9B8FF", clip=body)
+    # drawn here and not with hem=True, which the liquid would cover
+    I(g, body, "#A7B2DB", w=3, op=0.38, clip=body)
+    for x, y, r_ in ((73.5, 110, 1.4), (69, 107.4, 2)):
         I(g, Shape().disc(x, y, r_), "#E9D6FF", op=0.75)
-    for s in (-1, 1):
-        scroll = (Shape()
-                  .stroke(f"M {64 + s * 12} 87 C {64 + s * 17} 76 {64 + s * 32} 77 {64 + s * 31.5} 88 C {64 + s * 31} 95 {64 + s * 22} 95 {64 + s * 22.5} 88.5", 3.6)
-                  .stroke(f"M {64 + s * 12} 96 C {64 + s * 15} 106 {64 + s * 25} 107 {64 + s * 27} 101", 3.6))
+    scrolls = [(Shape()
+                .stroke(f"M {64 + s * 9} 91 C {64 + s * 14} 76 {64 + s * 32} 76 {64 + s * 31.5} 88 C {64 + s * 31} 95 {64 + s * 22} 95 {64 + s * 22.5} 88.5", 3.6)
+                .stroke(f"M {64 + s * 11} 92 C {64 + s * 13} 106 {64 + s * 24} 107 {64 + s * 25.8} 101", 3.6)) for s in (-1, 1)]
+    for scroll in scrolls:
+        soft(g, scroll.tf((1, 0, 0, 1, 0.8, 1.4)), elixir_deep, 0.4, 1.1, clip=body)
         P(g, scroll, "yellow", sh=False, flat=True)
-    P(g, circ(64, 90, 14), "gold", sh=True, bbox=(50, 76, 78, 104), gloss=True)
-    P(g, rpoly([(64, 79.5), (73.5, 85), (73.5, 95), (64, 100.5), (54.5, 95), (54.5, 85)], 3), "ruby", sh=False, bbox=(54, 79, 74, 101), gloss=False)
-    I(g, rpoly([(64, 82.5), (70.5, 86.5), (64, 90), (57.5, 86.5)], 1.2), "#FFB0B8", op=0.75)
+    P(g, circ(64, 90, 14), "gold", sh=True, bbox=(50, 76, 78, 104), gloss=True, shadow=elixir_deep)
+    hexa = [(64, 79.5), (73.5, 85), (73.5, 95), (64, 100.5), (54.5, 95), (54.5, 85)]
+    ruby = rpoly(hexa, 3)
+    I(g, ruby, gold_deep, w=2.2, op=0.4)
+    P(g, ruby, "ruby", sh=False, bbox=(54, 79, 74, 101), gloss=False)
+    table = [(64 + (x - 64) * 0.54, 90 + (y - 90) * 0.54) for x, y in hexa]
+    for k, tint, op in ((5, "#FFB0B8", 0.6), (0, "#FFB0B8", 0.3), (4, "#FFB0B8", 0.12), (1, "#6E0A3A", 0.18), (3, "#6E0A3A", 0.22), (2, "#6E0A3A", 0.42)):
+        j = (k + 1) % 6
+        I(g, poly_d([hexa[k], hexa[j], table[j], table[k]]), tint, op=op, clip=ruby)
+    I(g, poly_d(table), "#FF5A74", op=0.4)
+    soft(g, Shape().disc(54.5, 50.5, 5).disc(64, 50.5, 5).disc(73.5, 50.5, 5).tf((1, 0, 0, 1, 1, 1.8)), glass_deep, 0.3, 1.6, clip=body)
     for x in (54.5, 64, 73.5):
-        P(g, circ(x, 50.5, 5), "gold", sh=True, bbox=(x - 5, 45, x + 5, 56))
+        P(g, circ(x, 50.5, 5), "gold", sh=False, bbox=(x - 5, 45, x + 5, 56))
+        g.sh.append(sh_of(circ(x, 50.5, 5)))
     P(g, rr(48, 42, 32, 8.5, 4.2), "gold", sh=True, bbox=(48, 42, 80, 50.5), gloss=True)
-    P(g, rr(46, 21, 36, 9, 4.5), "gold", sh=True, bbox=(46, 21, 82, 30), gloss=True)
-    HL(g, "M 34 66 C 37 61 41 58 46 56", 3.6, 0.85)
+    P(g, rr(46, 21, 36, 9, 4.5), "gold", sh=True, bbox=(46, 21, 82, 30), gloss=True, shadow=glass_deep)
+    soft(g, Shape().stroke("M 36.8 63.3 C 39.2 60.4 42.6 58.4 47 56.7", 3.2), "#FFFFFF", 0.85, 0.9, clip=body)
     HL(g, "M 59 33.5 L 59 39", 2.8, 0.8)
 
 

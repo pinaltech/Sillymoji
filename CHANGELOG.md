@@ -26,6 +26,7 @@ All notable changes to Sillymoji are recorded here.
 
 ### Preview set
 - **Finished vulture and orchid:** the vulture has layered wing feathers and feet that hold the branch, and the orchid has veins that grow out of the centre and ribs in its leaves.
+- **Clearer potion bottle:** the glass runs all the way round, the ruby is properly cut, and two bubbles that looked like eyes have moved.
 
 ### Extended set
 - **Speakers and bells:** the right-facing speakers and both bells carry the same seams as their regular versions.
