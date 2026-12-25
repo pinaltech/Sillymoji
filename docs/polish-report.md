@@ -119,3 +119,10 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - Five artists, one inukshuk (`1f6da`), and five nearly equal answers; I took the calmest.
 - **Changed:** each stone has a lit top and a shaded side like the rock `1faa8`, casts a shadow on the stone it rests on, and two cracks start at an edge instead of five floating strokes.
 - **Spec:** a rule for loose stones was rejected, because existing rules cover it. One sentence in Shader 6 read as if it forbade such planes and is now precise.
+
+## 15. `extended/01-smileys-emotion`: 10 of 13 designs changed (6ac3d889, spec 10ae24c3)
+
+- **Changed:** `1f5e9` and `1f5ee` are exact mirrors of `1f5e8` and `1f5ef`; pearl bubbles have the soft edge of the regular ones instead of a drawn line; the tails of `1f5ea` and `1f5eb` are pointed like `1f4ac`; `2661` and `1f394` have the lobes and cleft of the red heart; the bolt on `1f5f1` casts a dark shadow; the black skull `1f571` has the crack of `1f480` and a narrow rim.
+- **Kept:** `1f5f0 1f5f2 263b`.
+- **Spec:** §14.4 names the two extended hearts, §27.2 has two lines less. Rejected: a tail recipe, a rim limit for one glyph.
+- **Doubtful:** `1f394` and `2661` change their outline the most.
