@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 13 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 14, step 4:** contest of five artists running.
+- **Directory 14, step 7:** picked inukshuk E, committed in `../worktrees/sillymoji-d14-int`. A `spec-reviewer` judges the stone rule. Then paste, land, directory 15.
 
 ## Directories
 
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 14, lanes A to E, worktrees `../worktrees/sillymoji-d14-<lane>`, run `72207fb9-14c5-4524-8207-efbd604782ae`.
+Only the `spec-reviewer` in `sillymoji-d14-spec`.
 
 ## Tools of mine, outside the repo
 
