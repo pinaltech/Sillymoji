@@ -44,7 +44,9 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d01-F` follow-up artist in `../worktrees/sillymoji-d01-int`, notes `../worktrees/notes/d01-F/`.
+Directory 2, workflow run `089b7e99-1a2f-4c88-bca5-64ff7bb33849`, five children `d02-A` to `d02-E` (child run ids via `subagent_status`).
+Worktrees `../worktrees/sillymoji-d02-<L>`, branches `polish/d02-<L>`, notes and briefs `../worktrees/notes/d02-<L>/`.
+A buildings (28), B road vehicles (28), C rail, planes, signals, water and air (47), D places (39), E sky and time (79, of which 24 clocks).
 
 ## Tools of mine, outside the repo
 
