@@ -150,14 +150,14 @@
 
 <g id="layer-eyebrows">
     <g id="brow-left">
-    <path d="M 26 32.7 Q 40 36.7 55 49.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="8" stroke-linecap="round" filter="url(#s1f47f-blur-shadow)" />
+    <path d="M 26 32.7 Q 40 36.7 55 49.7" fill="none" stroke="#401C8C" stroke-opacity="0.22" stroke-width="8" stroke-linecap="round" filter="url(#s1f47f-blur-shadow)" />
     <g clip-path="url(#s1f47f-clip-brow-l)">
       <path d="M 24.96 34.65 Q 38.15 38.42 52.51 50.87 A 3.8 3.8 0 0 0 57.49 45.13 Q 41.85 31.58 27.04 27.35 A 3.8 3.8 0 0 0 24.96 34.65 Z" fill="#3B1A2E" />
       <path d="M 27.04 29.23 Q 41.04 33.23 56.04 46.23" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.04" stroke-linecap="round" filter="url(#s1f47f-blur-ridge)" />
     </g>
   </g>
     <g id="brow-right">
-    <path d="M 102 32.7 Q 88 36.7 73 49.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="8" stroke-linecap="round" filter="url(#s1f47f-blur-shadow)" />
+    <path d="M 102 32.7 Q 88 36.7 73 49.7" fill="none" stroke="#401C8C" stroke-opacity="0.22" stroke-width="8" stroke-linecap="round" filter="url(#s1f47f-blur-shadow)" />
     <g clip-path="url(#s1f47f-clip-brow-r)">
       <path d="M 100.96 27.35 Q 86.15 31.58 70.51 45.13 A 3.8 3.8 0 0 0 75.49 50.87 Q 89.85 38.42 103.04 34.65 A 3.8 3.8 0 0 0 100.96 27.35 Z" fill="#3B1A2E" />
       <path d="M 100.96 29.23 Q 86.96 33.23 71.96 46.23" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.04" stroke-linecap="round" filter="url(#s1f47f-blur-ridge)" />
@@ -166,7 +166,7 @@
   </g>
 
 <g id="layer-mouth">
-    <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f47f-blur-shadow)" />
+    <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" transform="translate(0 1.4)" fill="#401C8C" fill-opacity="0.16" filter="url(#s1f47f-blur-shadow)" />
     <path d="M 38 100 C 38 85 49 78 64 78 C 79 78 90 85 90 100 C 80 94 48 94 38 100 Z" fill="url(#s1f47f-mouth-cavity)" />
     <g clip-path="url(#s1f47f-clip-mouth)">
       <path d="M 30 93 C 44 84.5 84 84.5 98 93 L 98 96 C 84 87.5 44 87.5 30 96 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f47f-blur-soft)" />

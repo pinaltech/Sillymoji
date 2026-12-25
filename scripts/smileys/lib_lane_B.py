@@ -103,16 +103,19 @@ RED_FACE = dict(
     base=[(0, "#FFB58A"), (26, "#FF6258"), (56, "#EE3148"), (84, "#C9164B"), (100, "#9C1143")],
     bounce=[(0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)],
     bry=40,
+    brow_shadow="#9C1143", mouth_shadow="#9C1143",
 )
 PURPLE_FACE = dict(
     base=[(0, "#F2D6FF"), (26, "#CB96FF"), (56, "#A062FF"), (84, "#7438E6"), (100, "#52279F")],
     bounce=[(0, "#DE6BFF", 0.72), (46, "#C85AF0", 0.34), (100, "#9E5CFF", 0)],
     bry=40,
+    brow_shadow="#401C8C", mouth_shadow="#401C8C",
 )
 WINE_FACE = dict(  # angry devil: deeper berry-violet
     base=[(0, "#EBC9FF"), (26, "#B678FF"), (56, "#8E4BEA"), (84, "#6428C4"), (100, "#431C86")],
     bounce=[(0, "#E070F5", 0.72), (46, "#C85AF0", 0.34), (100, "#8E4BEA", 0)],
     bry=40,
+    brow_shadow="#401C8C", mouth_shadow="#401C8C",
 )
 GREEN_FACE = dict(
     base=[(0, "#C8FA75"), (28, "#6FE06A"), (58, "#3BD466"), (84, "#12A67C"), (100, "#0D696B")],
@@ -122,11 +125,13 @@ GREEN_FACE = dict(
 WHITE = dict(
     base=[(0, "#FFFFFF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")],
     bounce=[(0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)],
+    brow_shadow="#7E8BC4", mouth_shadow="#7E8BC4",
 )
 BROWN = dict(
     base=[(0, "#F2BE8A"), (30, "#BA7342"), (62, "#854434"), (86, "#6A3030"), (100, "#54222D")],
     bounce=[(0, "#B85E6B", 0.7), (46, "#B85E6B", 0.3), (100, "#B85E6B", 0)],
     bry=40,
+    brow_shadow="#54222D", mouth_shadow="#54222D",
 )
 HONEY = dict(  # tan muzzle / face patch
     base=[(0, "#FFF1D6"), (30, "#FFD9A6"), (62, "#F2BE8A"), (88, "#DDA074"), (100, "#C98B63")],
@@ -187,7 +192,7 @@ def crown_glow(doc, name, ramp, box):
         return ""
     _, _, bw, bh = box
     cx, cy = _map(box, 56, 24)
-    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(34 * (bw + bh) / 2 / 112)}">
+    doc.d(f"{name}-crown", f'''<radialGradient id="@{name}-crown" {T.GLOW_BOX}>
 {stops(ramp["crown"])}
     </radialGradient>''')
     return (f'      <ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(34 * bw / 112)}" ry="{f(18 * bh / 112)}" transform="rotate(-10 {f(cx)} {f(cy)})" '
@@ -303,9 +308,9 @@ def drop_path(T, d, L, r):
     return (f"M {pt(T)} C {pt(c1)} {pt(hl)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} C {pt(hr)} {pt(c2)} {pt(T)} Z"), C
 
 
-def liquid_defs(doc):
-    doc.d("liquid", '''<linearGradient id="@liquid" x1="22%" y1="0%" x2="72%" y2="100%">
-      <stop offset="0%" stop-color="#B0F3FF" stop-opacity="0.96" />
+def liquid_defs(doc, root="#B0F3FF"):
+    doc.d("liquid", f'''<linearGradient id="@liquid" x1="22%" y1="0%" x2="72%" y2="100%">
+      <stop offset="0%" stop-color="{root}" stop-opacity="0.96" />
       <stop offset="32%" stop-color="#3DBBFF" stop-opacity="0.95" />
       <stop offset="72%" stop-color="#2B6AF0" stop-opacity="0.94" />
       <stop offset="100%" stop-color="#3C46C9" stop-opacity="0.96" />
@@ -358,9 +363,9 @@ def cheek_stream_path(p0, p1, p2, w0, r, n=28):
     return "M " + " L ".join(f"{f(x)} {f(y)}" for x, y in pts) + " Z"
 
 
-def liquid_stream(doc, p0, p1, p2, w0=1.5, r=5.4, side=-1, shadow_color="#C94563"):
+def liquid_stream(doc, p0, p1, p2, w0=1.5, r=5.4, side=-1, shadow_color="#C94563", root="#B0F3FF"):
     """Shader 3 cheek tear: shadow + one liquid volume + bead glint. side=-1 glint leans toward the face centre-right."""
-    liquid_defs(doc)
+    liquid_defs(doc, root)
     blur_filters(doc)
     p = cheek_stream_path(p0, p1, p2, w0, r)
     gx, gy = p2[0] - side * r * 0.34, p2[1] - r * 0.34

@@ -131,10 +131,10 @@
     <path d="M 40 105 C 40 85 50 76 64 76 C 78 76 88 85 88 105 C 78 101.4 50 101.4 40 105 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f627-blur-shadow)" />
     <path d="M 40 105 C 40 85 50 76 64 76 C 78 76 88 85 88 105 C 78 101.4 50 101.4 40 105 Z" fill="url(#s1f627-mouth-cavity)" />
     <g clip-path="url(#s1f627-clip-mouth)">
-      <path d="M 44 87 C 54 83 74 83 84 87 L 84 90 C 74 86 54 86 44 90 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f627-blur-soft)" />
-      <path d="M 44 83 C 50 77 78 77 84 83 L 83 87 C 74 83 54 83 45 87 Z" fill="url(#s1f627-teeth)" />
+      <path d="M 30 91 C 44 82.2 84 82.2 98 91 L 98 94 C 84 85.2 44 85.2 30 94 Z" fill="#2A0E18" fill-opacity="0.32" filter="url(#s1f627-blur-soft)" />
+      <path d="M 30 70 L 98 70 L 98 91 C 84 82.2 44 82.2 30 91 Z" fill="url(#s1f627-teeth)" />
       <path d="M 51 98.71 C 51 91.26 77 91.26 77 98.71 Q 64 97.49 51 98.71 Z" fill="url(#s1f627-tongue)" />
-      <path d="M 64 93.34 Q 64.4 95.3 64 96.9" fill="none" stroke="#DB4A55" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+      <path d="M 64 94.02 Q 64.4 95.3 64 96.9" fill="none" stroke="#DB4A55" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
       <path d="M 40 105 C 40 85 50 76 64 76 C 78 76 88 85 88 105 C 78 101.4 50 101.4 40 105 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>

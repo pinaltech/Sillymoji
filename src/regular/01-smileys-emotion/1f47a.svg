@@ -55,8 +55,9 @@
       <stop offset="62%" stop-color="#FFD53A" />
       <stop offset="100%" stop-color="#FF9F2E" />
     </radialGradient>
-    <clipPath id="s1f47a-clip-mouth"><path d="M 42.13 112.38 Q 67.16 96.62 93.11 110.53 A 4 4 0 0 0 96.89 103.47 Q 66.84 87.38 37.87 105.62 A 4 4 0 0 0 42.13 112.38 Z" /></clipPath>
+    <clipPath id="s1f47a-clip-mouth"><path d="M 44.2 111.84 Q 67.16 96.69 90.52 109.98 A 4 4 0 0 0 94.48 103.02 Q 66.84 87.31 39.8 105.16 A 4 4 0 0 0 44.2 111.84 Z" /></clipPath>
     <linearGradient id="s1f47a-nose-edge" gradientUnits="userSpaceOnUse" x1="68" y1="52" x2="48" y2="82"><stop offset="0%" stop-color="#8A0F3C" stop-opacity="0" /><stop offset="100%" stop-color="#8A0F3C" stop-opacity="0.9" /></linearGradient>
+    <mask id="s1f47a-clip-nose-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"><path d="M 55.51 58.83 L 21.07 90.73 A 4.6 4.6 0 0 0 26.05 98.31 L 69.02 79.45 A 12.5 12.5 0 1 0 55.51 58.83 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g></mask>
     <radialGradient id="s1f47a-nose-base" gradientUnits="userSpaceOnUse" cx="46.36" cy="63.34" r="42.41" fx="39.07" fy="52.14">
       <stop offset="0%" stop-color="#FF7A62" />
       <stop offset="26%" stop-color="#FF7A62" />
@@ -69,7 +70,7 @@
       <stop offset="46%" stop-color="#FF78A8" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF78A8" stop-opacity="0" />
     </radialGradient>
-    <mask id="s1f47a-clip-nose" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><path d="M 55.53 58.8 L 19.88 91.62 A 4.6 4.6 0 0 0 24.88 99.2 L 69.11 79.41 A 12.5 12.5 0 1 0 55.53 58.8 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g></mask>
+    <mask id="s1f47a-clip-nose" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="#FFFFFF"><path d="M 55.51 58.83 L 21.07 90.73 A 4.6 4.6 0 0 0 26.05 98.31 L 69.02 79.45 A 12.5 12.5 0 1 0 55.51 58.83 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g></mask>
     <radialGradient id="s1f47a-tengu-brow-l-base" gradientUnits="userSpaceOnUse" cx="31.32" cy="29.55" r="29.52" fx="25.96" fy="22.29">
       <stop offset="0%" stop-color="#FAF9FF" />
       <stop offset="24%" stop-color="#FAF9FF" />
@@ -114,16 +115,16 @@
   </g>
 
   <g id="layer-mouth">
-    <path d="M 40 110.7 Q 67 93.7 95 108.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="8.4" stroke-linecap="round" filter="url(#s1f47a-blur-shadow)" />
+    <g clip-path="url(#s1f47a-clip-face)"><path d="M 42 110.2 Q 67 93.7 92.5 108.2" fill="none" stroke="#7A1038" stroke-opacity="0.22" stroke-width="8.4" stroke-linecap="round" filter="url(#s1f47a-blur-shadow)" />
     <g clip-path="url(#s1f47a-clip-mouth)">
-      <path d="M 42.13 112.38 Q 67.16 96.62 93.11 110.53 A 4 4 0 0 0 96.89 103.47 Q 66.84 87.38 37.87 105.62 A 4 4 0 0 0 42.13 112.38 Z" fill="#3B1A2E" />
-      <path d="M 39.92 106.84 Q 66.92 89.84 94.92 104.84" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.2" stroke-linecap="round" filter="url(#s1f47a-blur-ridge)" />
-    </g>
+      <path d="M 44.2 111.84 Q 67.16 96.69 90.52 109.98 A 4 4 0 0 0 94.48 103.02 Q 66.84 87.31 39.8 105.16 A 4 4 0 0 0 44.2 111.84 Z" fill="#3B1A2E" />
+      <path d="M 41.91 106.34 Q 66.91 89.84 92.41 104.34" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.2" stroke-linecap="round" filter="url(#s1f47a-blur-ridge)" />
+    </g></g>
   </g>
 
   <g id="layer-nose">
-    <g clip-path="url(#s1f47a-clip-face)"><g transform="translate(3 6)" fill="#5A0E2E" fill-opacity="0.42" filter="url(#s1f47a-blur-shadow)"><path d="M 55.53 58.8 L 19.88 91.62 A 4.6 4.6 0 0 0 24.88 99.2 L 69.11 79.41 A 12.5 12.5 0 1 0 55.53 58.8 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g></g>
-    <g fill="none" stroke="url(#s1f47a-nose-edge)" stroke-width="3"><path d="M 55.53 58.8 L 19.88 91.62 A 4.6 4.6 0 0 0 24.88 99.2 L 69.11 79.41 A 12.5 12.5 0 1 0 55.53 58.8 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g>
+    <g clip-path="url(#s1f47a-clip-face)"><g transform="translate(3 6)" fill="#5A0E2E" opacity="0.42" filter="url(#s1f47a-blur-shadow)"><path d="M 55.51 58.83 L 21.07 90.73 A 4.6 4.6 0 0 0 26.05 98.31 L 69.02 79.45 A 12.5 12.5 0 1 0 55.51 58.83 Z" /><path d="M 59 48 Q 64 45 69 48 L 75 68 L 53 67 Z" /><circle cx="72" cy="72" r="9" /></g></g>
+    <rect width="128" height="128" fill="url(#s1f47a-nose-edge)" mask="url(#s1f47a-clip-nose-edge)" />
     <g mask="url(#s1f47a-clip-nose)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f47a-nose-base)" />
       <ellipse cx="50" cy="101.51" rx="30.36" ry="20.36" fill="url(#s1f47a-nose-bounce)" />
@@ -138,12 +139,12 @@
     <g clip-path="url(#s1f47a-clip-tengu-brow-l)">
       <ellipse cx="34" cy="54.33" rx="22.32" ry="11.23" fill="url(#s1f47a-tengu-brow-l-bounce)" />
     </g>
-    <g clip-path="url(#s1f47a-clip-tengu-brow-l)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 16.78 29.6 Q 36.7 29.65 52 45 Q 37.3 28.35 16.82 27.6 Z" /><path d="M 27.1 21.15 Q 40.07 29.48 50.5 41 Q 40.93 28.52 28.1 19.65 Z" /></g>
+    <g clip-path="url(#s1f47a-clip-tengu-brow-l)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 16.78 29.6 Q 36.7 29.65 52 45 Q 37.3 28.35 16.82 27.6 Z" /><path d="M 25.4 20.05 Q 40.07 29.49 50.5 41 Q 40.93 28.51 26.4 18.55 Z" /></g>
     <g clip-path="url(#s1f47a-clip-face)"><path d="M 71 47 C 79 29 95 19 119 17 C 112 23 111 26 111 29 C 115 30 117 31 119 34 C 104 34 89 40 77 51 C 72 54 69 51 71 47 Z" transform="translate(0.8 2.6)" fill="#7A1038" fill-opacity="0.4" filter="url(#s1f47a-blur-shadow)" /></g>
     <g fill="url(#s1f47a-tengu-brow-r-base)"><path d="M 71 47 C 79 29 95 19 119 17 C 112 23 111 26 111 29 C 115 30 117 31 119 34 C 104 34 89 40 77 51 C 72 54 69 51 71 47 Z" /></g>
     <g clip-path="url(#s1f47a-clip-tengu-brow-r)">
       <ellipse cx="94" cy="54.33" rx="22.32" ry="11.23" fill="url(#s1f47a-tengu-brow-r-bounce)" />
     </g>
-    <g clip-path="url(#s1f47a-clip-tengu-brow-r)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 111.22 29.6 Q 91.3 29.65 76 45 Q 90.7 28.35 111.18 27.6 Z" /><path d="M 100.9 21.15 Q 87.93 29.48 77.5 41 Q 87.07 28.52 99.9 19.65 Z" /></g>
+    <g clip-path="url(#s1f47a-clip-tengu-brow-r)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 111.22 29.6 Q 91.3 29.65 76 45 Q 90.7 28.35 111.18 27.6 Z" /><path d="M 102.6 20.05 Q 87.93 29.49 77.5 41 Q 87.07 28.51 101.6 18.55 Z" /></g>
   </g>
 </svg>

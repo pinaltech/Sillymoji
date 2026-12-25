@@ -136,17 +136,17 @@
 
   
   <g id="layer-tears">
-    <path d="M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.6 51.8 85.4 41.8 85.8 C 31.8 86.2 26.8 78.6 27.6 72.4 Z" transform="translate(0.4 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#s1f979-blur-shadow)" />
-    <path d="M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.6 76.2 85.4 86.2 85.8 C 96.2 86.2 101.2 78.6 100.4 72.4 Z" transform="translate(-0.4 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#s1f979-blur-shadow)" />
+    <path d="M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.8 51.8 86.0 41.8 86.4 C 31.8 86.8 26.8 78.8 27.6 72.4 Z" transform="translate(0.4 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#s1f979-blur-shadow)" />
+    <path d="M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.8 76.2 86.0 86.2 86.4 C 96.2 86.8 101.2 78.8 100.4 72.4 Z" transform="translate(-0.4 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#s1f979-blur-shadow)" />
 
     <g id="tear-left">
-      <path d="M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.6 51.8 85.4 41.8 85.8 C 31.8 86.2 26.8 78.6 27.6 72.4 Z" fill="url(#s1f979-tear-brim)" />
+      <path d="M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.8 51.8 86.0 41.8 86.4 C 31.8 86.8 26.8 78.8 27.6 72.4 Z" fill="url(#s1f979-tear-brim)" />
       <path d="M 32.2 79.4 Q 38.5 83.2 46.2 81.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2.2" stroke-linecap="round" />
       <circle cx="50.4" cy="79.2" r="1.4" fill="#FFFDF8" fill-opacity="0.86" />
     </g>
 
     <g id="tear-right">
-      <path d="M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.6 76.2 85.4 86.2 85.8 C 96.2 86.2 101.2 78.6 100.4 72.4 Z" fill="url(#s1f979-tear-brim)" />
+      <path d="M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.8 76.2 86.0 86.2 86.4 C 96.2 86.8 101.2 78.8 100.4 72.4 Z" fill="url(#s1f979-tear-brim)" />
       <path d="M 78.0 81.8 Q 85.5 83.2 91.8 79.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2.2" stroke-linecap="round" />
       <circle cx="95.4" cy="77.4" r="1.4" fill="#FFFDF8" fill-opacity="0.86" />
     </g>

@@ -160,14 +160,14 @@
 
 <g id="layer-eyebrows">
     <g id="brow-left">
-    <path d="M 26 32.7 Q 40 36.7 55 49.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="9.8" stroke-linecap="round" filter="url(#s1f479-blur-shadow)" />
+    <path d="M 26 32.7 Q 40 36.7 55 49.7" fill="none" stroke="#7A1038" stroke-opacity="0.22" stroke-width="9.8" stroke-linecap="round" filter="url(#s1f479-blur-shadow)" />
     <g clip-path="url(#s1f479-clip-brow-l)">
       <path d="M 24.71 35.52 Q 37.71 39.23 51.92 51.55 A 4.7 4.7 0 0 0 58.08 44.45 Q 42.29 30.77 27.29 26.48 A 4.7 4.7 0 0 0 24.71 35.52 Z" fill="#3B1A2E" />
       <path d="M 27.28 28.81 Q 41.28 32.81 56.28 45.81" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.76" stroke-linecap="round" filter="url(#s1f479-blur-ridge)" />
     </g>
   </g>
     <g id="brow-right">
-    <path d="M 102 32.7 Q 88 36.7 73 49.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="9.8" stroke-linecap="round" filter="url(#s1f479-blur-shadow)" />
+    <path d="M 102 32.7 Q 88 36.7 73 49.7" fill="none" stroke="#7A1038" stroke-opacity="0.22" stroke-width="9.8" stroke-linecap="round" filter="url(#s1f479-blur-shadow)" />
     <g clip-path="url(#s1f479-clip-brow-r)">
       <path d="M 100.71 26.48 Q 85.71 30.77 69.92 44.45 A 4.7 4.7 0 0 0 76.08 51.55 Q 90.29 39.23 103.29 35.52 A 4.7 4.7 0 0 0 100.71 26.48 Z" fill="#3B1A2E" />
       <path d="M 100.72 28.81 Q 86.72 32.81 71.72 45.81" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.76" stroke-linecap="round" filter="url(#s1f479-blur-ridge)" />
@@ -176,11 +176,11 @@
   </g>
 
 <g id="layer-mouth">
-    <path d="M 28 86 C 40 90 52 90 64 90 C 76 90 88 90 100 86 C 100 104 84 114 64 114 C 44 114 28 104 28 86 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f479-blur-shadow)" />
+    <path d="M 28 86 C 40 90 52 90 64 90 C 76 90 88 90 100 86 C 100 104 84 114 64 114 C 44 114 28 104 28 86 Z" transform="translate(0 1.4)" fill="#7A1038" fill-opacity="0.16" filter="url(#s1f479-blur-shadow)" />
     <path d="M 28 86 C 40 90 52 90 64 90 C 76 90 88 90 100 86 C 100 104 84 114 64 114 C 44 114 28 104 28 86 Z" fill="url(#s1f479-mouth-cavity)" />
     <g clip-path="url(#s1f479-clip-mouth)">
       <ellipse cx="64" cy="114" rx="15" ry="8.5" fill="url(#s1f479-tongue)" />
-      <path d="M 36.79 89.84 Q 36 88 37.99 88.17 L 46.01 88.83 Q 48 89 47.16 90.82 L 42.84 100.18 Q 42 102 41.21 100.16 Z" fill="url(#s1f479-teeth)" /><path d="M 80.84 90.82 Q 80 89 81.99 88.83 L 90.01 88.17 Q 92 88 91.21 89.84 L 86.79 100.16 Q 86 102 85.16 100.18 Z" fill="url(#s1f479-teeth)" /><path d="M 52.62 110.52 Q 52 112 53.6 112 L 60.4 112 Q 62 112 61.38 110.52 L 57.62 101.48 Q 57 100 56.38 101.48 Z" fill="url(#s1f479-teeth)" /><path d="M 66.62 110.52 Q 66 112 67.6 112 L 74.4 112 Q 76 112 75.38 110.52 L 71.62 101.48 Q 71 100 70.38 101.48 Z" fill="url(#s1f479-teeth)" />
+      <path d="M 36.79 89.84 Q 36 88 37.99 88.17 L 46.01 88.83 Q 48 89 47.16 90.82 L 42.84 100.18 Q 42 102 41.21 100.16 Z" fill="url(#s1f479-teeth)" /><path d="M 80.84 90.82 Q 80 89 81.99 88.83 L 90.01 88.17 Q 92 88 91.21 89.84 L 86.79 100.16 Q 86 102 85.16 100.18 Z" fill="url(#s1f479-teeth)" /><path d="M 50.12 116.52 Q 49.5 118 51.1 118 L 62.9 118 Q 64.5 118 63.88 116.52 L 57.62 101.48 Q 57 100 56.38 101.48 Z" fill="url(#s1f479-teeth)" /><path d="M 64.12 116.52 Q 63.5 118 65.1 118 L 76.9 118 Q 78.5 118 77.88 116.52 L 71.62 101.48 Q 71 100 70.38 101.48 Z" fill="url(#s1f479-teeth)" />
       <path d="M 28 86 C 40 90 52 90 64 90 C 76 90 88 90 100 86 C 100 104 84 114 64 114 C 44 114 28 104 28 86 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>

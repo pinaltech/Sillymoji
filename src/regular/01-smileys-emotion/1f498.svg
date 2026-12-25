@@ -42,7 +42,7 @@
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f498-clip-shaft-back"><path d="M 110.07 22.51 Q 112.62 25.34 109.79 27.88 L 66.39 66.96 Q 63.57 69.5 61.03 66.68 L 61.03 66.68 Q 58.48 63.85 61.31 61.31 L 104.71 22.23 Q 107.53 19.69 110.07 22.51 Z" /></clipPath>
-    <radialGradient id="s1f498-shaft-back-crown" gradientUnits="userSpaceOnUse" cx="81.24" cy="24.56" r="17.68">
+    <radialGradient id="s1f498-shaft-back-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFF0" stop-opacity="0.6" />
       <stop offset="55%" stop-color="#FFFAD1" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FFCF38" stop-opacity="0" />
@@ -60,6 +60,11 @@
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f498-clip-heart"><path d="M 59 109.83 C 56.5 109.83 54.01 108.5 51.36 106.4 C 35.13 93.53 17.27 79.33 17.27 58.35 C 17.27 43.92 28.27 34.17 41.22 34.17 C 49.33 34.17 55.49 38.3 59 44.23 C 62.51 38.3 68.67 34.17 76.78 34.17 C 89.73 34.17 100.73 43.92 100.73 58.35 C 100.73 79.33 82.87 93.53 66.64 106.4 C 63.99 108.5 61.5 109.83 59 109.83 Z" /></clipPath>
+    <radialGradient id="s1f498-bruise">
+      <stop offset="50%" stop-color="#8E0F3C" stop-opacity="0.5" />
+      <stop offset="76%" stop-color="#8E0F3C" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#8E0F3C" stop-opacity="0" />
+    </radialGradient>
     <filter id="s1f498-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <filter id="s1f498-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
     <filter id="s1f498-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
@@ -77,7 +82,7 @@
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f498-clip-shaft-front"><path d="M 65.49 62.66 Q 68.03 65.49 65.21 68.03 L 38.15 92.38 Q 35.33 94.93 32.79 92.1 L 32.79 92.1 Q 30.25 89.28 33.07 86.74 L 60.12 62.38 Q 62.94 59.84 65.49 62.66 Z" /></clipPath>
-    <radialGradient id="s1f498-shaft-front-crown" gradientUnits="userSpaceOnUse" cx="45.99" cy="62.6" r="12.97">
+    <radialGradient id="s1f498-shaft-front-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFF0" stop-opacity="0.6" />
       <stop offset="55%" stop-color="#FFFAD1" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FFCF38" stop-opacity="0" />
@@ -95,7 +100,7 @@
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f498-clip-head"><path d="M 48.02 92.71 Q 50.4 93.73 47.92 94.5 L 23.38 102.05 Q 20.9 102.81 21.92 100.42 L 31.99 76.8 Q 33.01 74.41 33.78 76.9 L 36.8 86.66 Q 37.25 88.09 38.63 88.68 Z" /></clipPath>
-    <radialGradient id="s1f498-head-crown" gradientUnits="userSpaceOnUse" cx="33.26" cy="77.04" r="10">
+    <radialGradient id="s1f498-head-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFF0" stop-opacity="0.6" />
       <stop offset="55%" stop-color="#FFFAD1" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FFCF38" stop-opacity="0" />
@@ -128,7 +133,7 @@
   </g>
 
   <g id="layer-wound">
-    <ellipse cx="67.2" cy="61.2" rx="9" ry="7" transform="rotate(48 67.2 61.2)" fill="#8E0F3C" fill-opacity="0.5" filter="url(#s1f498-blur-shadow)" />
+    <ellipse cx="67.2" cy="61.2" rx="12" ry="10" transform="rotate(48 67.2 61.2)" fill="url(#s1f498-bruise)" />
     <path d="M 69.83 58.1 Q 70.87 58.7 71.32 59.81 L 72.18 61.93 Q 72.63 63.04 72.31 64.2 L 72.16 64.75 Q 71.84 65.9 70.64 65.94 L 70.56 65.95 Q 69.36 65.99 68.3 66.55 L 68.23 66.58 Q 67.17 67.15 66.5 66.15 L 65.35 64.47 Q 64.67 63.48 63.66 62.83 L 62.53 62.11 Q 61.52 61.47 61.99 60.36 L 62.39 59.42 Q 62.81 58.42 62.66 57.35 L 62.66 57.35 Q 62.5 56.28 63.57 56.11 L 64.6 55.94 Q 65.79 55.74 66.82 56.35 Z" transform="translate(0.9 1.3)" fill="#FF9A9A" fill-opacity="0.75" />
     <path d="M 69.83 58.1 Q 70.87 58.7 71.32 59.81 L 72.18 61.93 Q 72.63 63.04 72.31 64.2 L 72.16 64.75 Q 71.84 65.9 70.64 65.94 L 70.56 65.95 Q 69.36 65.99 68.3 66.55 L 68.23 66.58 Q 67.17 67.15 66.5 66.15 L 65.35 64.47 Q 64.67 63.48 63.66 62.83 L 62.53 62.11 Q 61.52 61.47 61.99 60.36 L 62.39 59.42 Q 62.81 58.42 62.66 57.35 L 62.66 57.35 Q 62.5 56.28 63.57 56.11 L 64.6 55.94 Q 65.79 55.74 66.82 56.35 Z" fill="#5A0A2C" />
   </g>

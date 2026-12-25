@@ -99,7 +99,7 @@
   </g>
 
   <g id="layer-banknote">
-    <path d="M 48 84.5 L 80 84.5 L 80 113 Q 80 117 76 117 L 52 117 Q 48 117 48 113 Z" transform="translate(1 2) rotate(-5 64 84.5)" fill="#0D696B" fill-opacity="0.3" filter="url(#s1f911-blur-shadow)" />
+    <g clip-path="url(#s1f911-clip-face)"><path d="M 48 84.5 L 80 84.5 L 80 113 Q 80 117 76 117 L 52 117 Q 48 117 48 113 Z" transform="translate(1 2) rotate(-5 64 84.5)" fill="#0D696B" fill-opacity="0.3" filter="url(#s1f911-blur-shadow)" /></g>
     <g transform="rotate(-5 64 84.5)"><path d="M 48 84.5 L 80 84.5 L 80 113 Q 80 117 76 117 L 52 117 Q 48 117 48 113 Z" fill="url(#s1f911-bill-body)" /><path d="M 51.6 84.5 L 51.6 113.4 L 76.4 113.4 L 76.4 84.5" fill="none" stroke="#E4FFC8" stroke-opacity="0.7" stroke-width="1.6" stroke-linejoin="round" /><ellipse cx="64" cy="102" rx="7" ry="7.8" fill="#E4FFC8" fill-opacity="0.85" /><path d="M 67 99.7 C 66.4 97.3 61 97.4 61 99.9 C 61 102.4 67 101.6 67 104.1 C 67 106.6 61.6 106.7 61 104.3 M 64 96.5 L 64 107.5" fill="none" stroke="#0D696B" stroke-width="1.5" stroke-linecap="round" /><g clip-path="url(#s1f911-clip-mouth-tongue-4)" transform="rotate(5 64 84.5)"><g transform="rotate(-5 64 84.5)"><path d="M 48 84.5 L 80 84.5 L 80 113 Q 80 117 76 117 L 52 117 Q 48 117 48 113 Z" fill="url(#s1f911-throat-bill)" /></g></g></g>
   </g>
 </svg>

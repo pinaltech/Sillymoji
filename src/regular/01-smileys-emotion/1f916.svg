@@ -28,7 +28,9 @@
       <stop offset="100%" stop-color="#4A3B61" />
     </linearGradient>
     <clipPath id="s1f916-clip-scr"><path d="M 29 62 Q 29 47 44 47 L 84 47 Q 99 47 99 62 L 99 68 Q 99 83 84 83 L 44 83 Q 29 83 29 68 Z" /></clipPath>
-    <radialGradient id="s1f916-stem-base" gradientUnits="userSpaceOnUse" cx="63.64" cy="26.11" r="8.41" fx="62.91" fy="22.57">
+    <clipPath id="s1f916-clip-ear-l"><ellipse cx="13" cy="74" rx="7.5" ry="13" /></clipPath>
+    <clipPath id="s1f916-clip-ear-r"><ellipse cx="115" cy="74" rx="7.5" ry="13" /></clipPath>
+    <radialGradient id="s1f916-stem-base" gradientUnits="userSpaceOnUse" cx="63.64" cy="21.54" r="13.84" fx="62.91" fy="14.86">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="30%" stop-color="#D4DDF2" />
       <stop offset="62%" stop-color="#B3BFDD" />
@@ -40,8 +42,8 @@
       <stop offset="46%" stop-color="#B8C8F5" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f916-clip-stem"><rect x="60.6" y="20" width="6.8" height="18" rx="3.4" /></clipPath>
-    <radialGradient id="s1f916-stem-crown" gradientUnits="userSpaceOnUse" cx="63.51" cy="22.57" r="3.76">
+    <clipPath id="s1f916-clip-stem"><rect x="60.6" y="14" width="6.8" height="24" rx="3.4" /></clipPath>
+    <radialGradient id="s1f916-stem-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
       <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.25" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
@@ -59,7 +61,7 @@
       <stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f916-clip-head"><rect x="14" y="34" width="100" height="80" rx="26" /></clipPath>
-    <radialGradient id="s1f916-head-crown" gradientUnits="userSpaceOnUse" cx="56.86" cy="45.43" r="27.32">
+    <radialGradient id="s1f916-head-crown" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
       <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.25" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
@@ -101,14 +103,14 @@
   <g id="layer-fit" transform="translate(0 3.5) scale(1)">
 <g id="layer-ears">
     <ellipse cx="13" cy="74" rx="7.5" ry="13" fill="url(#s1f916-bezel)" /><ellipse cx="115" cy="74" rx="7.5" ry="13" fill="url(#s1f916-bezel)" />
-    <path d="M 10.4 65 Q 8.4 74 10.4 83 M 117.6 65 Q 119.6 74 117.6 83" fill="none" stroke="#2E1E3D" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round" />
+    <g fill="none" stroke="#2E1E3D" stroke-opacity="0.6" stroke-width="1.6"><path clip-path="url(#s1f916-clip-ear-l)" d="M 11 59 Q 7.8 74 11 89" /><path clip-path="url(#s1f916-clip-ear-r)" d="M 117 59 Q 120.2 74 117 89" /></g>
   </g>
 
 <g id="layer-antenna">
-    <g fill="url(#s1f916-stem-base)"><rect x="60.6" y="20" width="6.8" height="18" rx="3.4" /></g>
+    <g fill="url(#s1f916-stem-base)"><rect x="60.6" y="14" width="6.8" height="24" rx="3.4" /></g>
     <g clip-path="url(#s1f916-clip-stem)">
-      <ellipse cx="64" cy="38.16" rx="3.04" ry="5.46" fill="url(#s1f916-stem-bounce)" />
-      <ellipse cx="63.51" cy="22.57" rx="2.06" ry="2.89" transform="rotate(-10 63.51 22.57)" fill="url(#s1f916-stem-crown)" />
+      <ellipse cx="64" cy="44.3" rx="3.04" ry="10.32" fill="url(#s1f916-stem-bounce)" />
+      <ellipse cx="63.51" cy="14.86" rx="2.06" ry="5.46" transform="rotate(-10 63.51 14.86)" fill="url(#s1f916-stem-crown)" />
     </g>
     <circle cx="64" cy="14.5" r="9.5" fill="#FF4F86" fill-opacity="0.24" filter="url(#s1f916-blur-shadow)" /><circle cx="64" cy="13.5" r="8.5" fill="url(#s1f916-orb)" />
     <ellipse cx="60.6" cy="10.2" rx="2.8" ry="1.8" transform="rotate(-30 60.6 10.2)" fill="#FFFFFF" fill-opacity="0.85" />
@@ -151,7 +153,7 @@
 
 <g id="layer-mouth">
     <path d="M 42 99 Q 42 93 48 93 L 80 93 Q 86 93 86 99 L 86 99 Q 86 105 80 105 L 48 105 Q 42 105 42 99 Z" fill="url(#s1f916-grille)" />
-    <g stroke="#B8C8F5" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"><path d="M 51 96.5 L 51 101.5 M 60 96.5 L 60 101.5 M 68 96.5 L 68 101.5 M 77 96.5 L 77 101.5" /></g>
+    <g stroke="#B8C8F5" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"><path d="M 50.5 96.5 L 50.5 101.5 M 59.5 96.5 L 59.5 101.5 M 68.5 96.5 L 68.5 101.5 M 77.5 96.5 L 77.5 101.5" /></g>
   </g>
   </g>
 </svg>

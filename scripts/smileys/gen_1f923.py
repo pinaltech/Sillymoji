@@ -45,7 +45,7 @@ def stream(p0,p1,p2,w0,r,n=28):
     pts=L+cap+R[::-1]
     return "M "+" L ".join(f"{f(x)} {f(y)}" for x,y in pts)+" Z", p2
 # tears slip out from under the squeezed lids and stream outward-down off the cheeks (world space)
-d1,C1=stream((tL[0]+1,tL[1]-1),(tL[0]-10,tL[1]+1),(tL[0]-15,tL[1]+13),1.5,5.6)
+d1,C1=stream((tL[0]+1,tL[1]-1),(tL[0]-10,tL[1]+1),(tL[0]-13.2,tL[1]+12.5),1.5,5.6)
 d2,C2=stream((tR[0]-1,tR[1]-1),(tR[0]+10,tR[1]+1),(tR[0]+16,tR[1]+14),1.5,5.6)
 drops=[d1,d2]
 dots=[]

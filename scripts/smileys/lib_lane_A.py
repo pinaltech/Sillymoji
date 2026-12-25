@@ -479,9 +479,11 @@ def drop_path(T, d, L, r):
     return (f"M {pt(T)} C {pt(c1)} {pt(hl)} {pt(pl_)} A {f(r)} {f(r)} 0 0 0 {pt(pr)} C {pt(hr)} {pt(c2)} {pt(T)} Z"), C
 
 
-def liquid(doc, paths, glints=(), tint="water"):
+def liquid(doc, paths, glints=(), tint="water", temple=0):
     """Shader 3 liquid: warm cast shadow + one top-lit volume gradient per drop + glints.
-    paths: list of d strings, glints: list of (cx, cy, rx, ry, rot)."""
+    paths: list of d strings, glints: list of (cx, cy, rx, ry, rot).
+    temple: the first n paths are sweat that starts outside the face. The liquid is cut at the outline too, not only its
+    shadow, and those streams start in solid blue: a pale root on white looks like a bite out of the face."""
     sh = doc.filt("blur-shadow")
     if tint == "water":
         stops = [(0, "#B0F3FF", .96), (34, "#3DBBFF", .95), (78, "#2B6AF0", .94), (100, "#3C46C9", .96)]
@@ -490,19 +492,20 @@ def liquid(doc, paths, glints=(), tint="water"):
     out = []
     body = "".join(f'<path d="{d}" />' for d in paths)
     cast = f'<g fill="#C94563" fill-opacity="0.22" filter="{sh}" transform="translate(1.2 1.8)">{body}</g>'
-    out.append(f'<g clip-path="{doc.ref("clip-face")}">{cast}</g>' if "clip-face" in doc.names else cast)
-    for d in paths:
+    out.append(f'<g clip-path="{doc.ref("clip-face")}">{cast}</g>' if "clip-face" in doc.names and not temple else cast)
+    for i, d in enumerate(paths):
         xs, ys = [], []
         for cmd, nums in parse_path(d):
             if cmd in "MLCQ":
                 xs += nums[0::2]
                 ys += nums[1::2]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-        gid = doc.lin(doc.uid("liq-"), f'gradientUnits="userSpaceOnUse" x1="{f(x0 + (x1 - x0) * 0.2)}" y1="{f(y0)}" x2="{f(x0 + (x1 - x0) * 0.8)}" y2="{f(y1 + (y1 - y0) * 0.2)}"', stops, True)
+        gid = doc.lin(doc.uid("liq-"), f'gradientUnits="userSpaceOnUse" x1="{f(x0 + (x1 - x0) * 0.2)}" y1="{f(y0)}" x2="{f(x0 + (x1 - x0) * 0.8)}" y2="{f(y1 + (y1 - y0) * 0.2)}"', [(0, *stops[1][1:])] + stops[1:] if i < temple else stops, True)
         out.append(f'<path d="{d}" fill="{gid}" />')
     for cx, cy, rx, ry, a in glints:
         out.append(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" transform="rotate({f(a)} {f(cx)} {f(cy)})" fill="#FFFFFF" fill-opacity="0.88" />')
-    return "\n    ".join(out)
+    xml = "\n    ".join(out)
+    return f'<g clip-path="{doc.ref("clip-face")}">{xml}</g>' if temple else xml
 
 
 def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
@@ -669,7 +672,10 @@ def cloud_puffs(doc, puffs, shadow_clip=None):
     sh = doc.filt("blur-shadow")
     body = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in puffs)
     hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.2)}" />' for x, y, r in puffs)
-    return "\n    ".join([f'<g fill="#7E88B5" fill-opacity="0.26" filter="{sh}" transform="translate(0.8 2)">{body}</g>',
+    cast = f'<g fill="#7E88B5" fill-opacity="0.26" filter="{sh}" transform="translate(0.8 2)">{body}</g>'
+    if shadow_clip:
+        cast = f'<g clip-path="{shadow_clip}">{cast}</g>'
+    return "\n    ".join([cast,
                           f'<g fill="#C5CCE6">{hem}</g>', f'<g fill="{gid}">{body}</g>'])
 
 

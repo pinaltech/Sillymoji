@@ -330,8 +330,8 @@ def g_1f979():
     brow_l = Ink("brow-l", [(26.5, 44), (38.5, 41.8), (46.2, 32.8)], 3.4, [(26.5, 41.9), (38, 39.7), (45.2, 31)], 2.8, 7.0)
     brow_r = brow_l.moved("brow-r", flip)
     smile = Ink("mouth", [(53.5, 95.5), (64, 104.5), (74.5, 95.5)], 3.5, [(53.8, 93.7), (64, 102.5), (74.2, 93.7)], 2.8, 7.2, "#C2661F")
-    tear_l = "M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.6 51.8 85.4 41.8 85.8 C 31.8 86.2 26.8 78.6 27.6 72.4 Z"
-    tear_r = "M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.6 76.2 85.4 86.2 85.8 C 96.2 86.2 101.2 78.6 100.4 72.4 Z"
+    tear_l = "M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.8 51.8 86.0 41.8 86.4 C 31.8 86.8 26.8 78.8 27.6 72.4 Z"
+    tear_r = "M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.8 76.2 86.0 86.2 86.4 C 96.2 86.8 101.2 78.8 100.4 72.4 Z"
     halo, lens = big_eye_grads()
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 66.5, 15, 16.5), brow_l.clip(), brow_r.clip(), smile.clip()), blurs(SHADOW, RIDGE),
             join(*face_grads(), rad("blush", 'cx="50%" cy="50%" r="50%"', *T.blush(0.32, 56, 0.14))),
@@ -463,7 +463,6 @@ def g_1f480():
             blurs(SHADOW, ("soft", 3.2)),
             "\n".join([rad("base", f'{USER} cx="58" cy="46" r="76" fx="46" fy="24"', (0, "#FAF9FF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")),
                        rad("bounce", T.GLOW_BOX, (0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)),
-                       rad("cheek", f'{USER} cx="0" cy="0" r="1" gradientTransform="translate(26 84) scale(14 10)"', (0, "#FFC9DA", 0.34), (100, "#FFC9DA", 0)),
                        lin("socket", 'x1="46%" y1="0%" x2="54%" y2="100%"', *T.lens(46)),
                        rad("caustic-l", f'{USER} cx="44" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
                        rad("caustic-r", f'{USER} cx="84" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
@@ -472,8 +471,6 @@ def g_1f480():
     <path d="{skull}" fill="url(#@base)" />
     <g clip-path="url(#@clip-skull)">
       <ellipse cx="64" cy="121" rx="50" ry="34" fill="url(#@bounce)" />
-      <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
-      <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
 
       <path d="M 97.4 18.6 L 90.4 26 L 93.8 32.2 L 87.2 41.5 L 91.8 32.4 L 88.2 25.6 L 95.8 17.2 Z" fill="#7E88B5" fill-opacity="0.85" />
 
@@ -488,11 +485,11 @@ def g_1f480():
       <ellipse cx="44" cy="60" rx="13" ry="14.5" transform="rotate(8 44 60)" fill="url(#@socket)" />
       <ellipse cx="84" cy="60" rx="13" ry="14.5" transform="rotate(-8 84 60)" fill="url(#@socket)" />
       <g clip-path="url(#@clip-eye-l)">
-        <ellipse cx="44" cy="70" rx="11" ry="7" fill="url(#@caustic-l)" />
+        <ellipse cx="44" cy="70" rx="11" ry="10" fill="url(#@caustic-l)" />
         <rect x="28" y="44" width="34" height="34" fill="url(#@vignette)" />
       </g>
       <g clip-path="url(#@clip-eye-r)">
-        <ellipse cx="84" cy="70" rx="11" ry="7" fill="url(#@caustic-r)" />
+        <ellipse cx="84" cy="70" rx="11" ry="10" fill="url(#@caustic-r)" />
         <rect x="66" y="44" width="34" height="34" fill="url(#@vignette)" />
       </g>
 
@@ -505,10 +502,7 @@ def g_1f480():
         <rect x="34" y="97" width="60" height="3" fill="#7E88B5" fill-opacity="0.22" filter="url(#@blur-shadow)" />
       </g>
       <g stroke="#3B1A2E" stroke-opacity="0.88" stroke-width="2.6" stroke-linecap="round" fill="none">
-        <path d="M 44 103 L 84 103" />
-        <path d="M 54 103 L 54 112" />
-        <path d="M 64 103 L 64 112" />
-        <path d="M 74 103 L 74 112" />
+        <path d="M 44 103 L 84 103 M 54 103 L 54 112 M 64 103 L 64 112 M 74 103 L 74 112" />
       </g>
     </g>
   </g>'''

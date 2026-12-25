@@ -88,7 +88,7 @@
 
   <g id="layer-cheeks" clip-path="url(#s1faea-clip-face)"><ellipse cx="25" cy="92" rx="15" ry="11" fill="url(#s1faea-blush)" /><ellipse cx="104" cy="90" rx="15" ry="11" fill="url(#s1faea-blush)" /></g>
 
-  <g id="layer-eyes">
+  <g clip-path="url(#s1faea-clip-face)"><g id="layer-eyes">
     <g id="eye-l">
       <circle cx="43" cy="58.4" r="25.6" fill="#C8741C" fill-opacity="0.16" filter="url(#s1faea-blur-shadow)" />
       <circle cx="43" cy="57" r="25" fill="url(#s1faea-sclera-l)" />
@@ -105,9 +105,9 @@
       <ellipse cx="92.04" cy="57.22" rx="1.96" ry="2.5" transform="rotate(-20 92.04 57.22)" fill="url(#s1faea-catchlight)" />
       <circle cx="96.36" cy="64.86" r="1.35" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
-  </g>
+  </g></g>
 
-  <g id="layer-eyebrows">
+  <g clip-path="url(#s1faea-clip-face)"><g id="layer-eyebrows">
     <path d="M 25 29.7 Q 42 14.7 61 26.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="6.4" stroke-linecap="round" filter="url(#s1faea-blur-shadow)" />
     <g clip-path="url(#s1faea-clip-brow-l)">
       <path d="M 26.98 30.25 Q 42.3 16.74 59.4 27.54 A 3 3 0 0 0 62.6 22.46 Q 41.7 9.26 23.02 25.75 A 3 3 0 0 0 26.98 30.25 Z" fill="#3B1A2E" />
@@ -118,7 +118,7 @@
       <path d="M 80.65 47.26 Q 90.22 40.3 101.67 46.47 A 2.8 2.8 0 0 0 104.33 41.53 Q 89.78 33.7 77.35 42.74 A 2.8 2.8 0 0 0 80.65 47.26 Z" fill="#3B1A2E" />
       <path d="M 78.94 43.49 Q 89.94 35.49 102.94 42.49" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.24" stroke-linecap="round" filter="url(#s1faea-blur-ridge)" />
     </g>
-  </g>
+  </g></g>
 
   <g id="layer-mouth">
     <path d="M 49 101 C 53 93 59 93 63 98 C 67 103 74 101 79 93" transform="translate(0 1.7)" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1faea-blur-shadow)" />

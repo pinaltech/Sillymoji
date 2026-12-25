@@ -49,11 +49,15 @@
     </clipPath>
 
     <linearGradient id="s1f607-halo-gold" gradientUnits="userSpaceOnUse" x1="40" y1="5" x2="88" y2="20">
-      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="0%" stop-color="#FFE98F" />
       <stop offset="38%" stop-color="#FFCF38" />
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#FF8C6B" />
     </linearGradient>
+
+    <clipPath id="s1f607-clip-head-halo">
+      <circle cx="64" cy="71.5" r="51.5" />
+    </clipPath>
   </defs>
 
   <g id="layer-head" transform="translate(64 71.5) scale(0.92) translate(-64 -64)">
@@ -89,8 +93,8 @@
   </g>
 
   <g id="layer-halo">
-    <ellipse cx="64" cy="16.8" rx="25" ry="5.8" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.6" filter="url(#s1f607-blur-shadow)" />
-    <ellipse cx="64" cy="15" rx="25" ry="5.8" fill="none" stroke="url(#s1f607-halo-gold)" stroke-width="6" />
-    <path d="M 43.5 12.8 Q 52 8.8 64 9.1" fill="none" stroke="#FFFCE0" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" />
+    <g clip-path="url(#s1f607-clip-head-halo)"><ellipse cx="64" cy="16.8" rx="25" ry="5.8" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.6" filter="url(#s1f607-blur-shadow)" /></g>
+    <path d="M 36 15 A 28 8.8 0 0 1 92 15 A 28 8.8 0 0 1 36 15 Z M 42 15 A 22 3.2 0 0 0 86 15 A 22 3.2 0 0 0 42 15 Z" fill="url(#s1f607-halo-gold)" />
+    <path d="M 42.5 12 Q 52 8.6 64 9.1" fill="none" stroke="#FFFCE0" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" />
   </g>
 </svg>

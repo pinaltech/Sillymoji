@@ -19,7 +19,7 @@
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f48b-clip-lower"><path d="M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></clipPath>
+    <clipPath id="s1f48b-clip-lower"><path d="M 10 70 C 28 77 46 78 64 78 C 82 78 100 77 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></clipPath>
     <radialGradient id="s1f48b-upper-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="56.89" r="49.54" fx="46.64" fy="49.43">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
@@ -36,7 +36,7 @@
   </defs>
 
   <g id="layer-lips">
-    <g fill="url(#s1f48b-lower-base)"><path d="M 10 70 C 28 80 46 82 64 82 C 82 82 100 80 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></g>
+    <g fill="url(#s1f48b-lower-base)"><path d="M 10 70 C 28 77 46 78 64 78 C 82 78 100 77 118 70 C 108 98 90 112 64 112 C 38 112 20 98 10 70 Z" /></g>
     <g clip-path="url(#s1f48b-clip-lower)">
       <ellipse cx="64" cy="112.38" rx="48.21" ry="12.75" fill="url(#s1f48b-lower-bounce)" />
     </g>
@@ -44,7 +44,7 @@
     <g clip-path="url(#s1f48b-clip-upper)">
       <ellipse cx="64" cy="82.34" rx="48.21" ry="11.54" fill="url(#s1f48b-upper-bounce)" />
     </g>
-    <path d="M 17 71 C 32 81 48 83 64 83 C 80 83 96 81 111 71" fill="none" stroke="#6E1038" stroke-width="4.6" stroke-linecap="round" />
-    <path d="M 17 71 C 32 81 48 83 64 83 C 80 83 96 81 111 71" fill="none" stroke="#8C5978" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1.6)" filter="url(#s1f48b-blur-ridge)" />
+    <path d="M 11 70.6 C 30 79.4 47 80.7 64 80.7 C 81 80.7 98 79.4 117 70.6 C 98 83.6 81 85.3 64 85.3 C 47 85.3 30 83.6 11 70.6 Z" fill="#6E1038" />
+    <path d="M 32 78.4 C 43 80.8 53 81.6 64 81.6 C 75 81.6 85 80.8 96 78.4" fill="none" stroke="#8C5978" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" filter="url(#s1f48b-blur-ridge)" />
   </g>
 </svg>

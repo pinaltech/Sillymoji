@@ -32,7 +32,7 @@
     </radialGradient>
 
     <clipPath id="s1f637-clip-face">
-      <circle cx="64" cy="64" r="56" />
+      <path d="M 8.9 74 A 56 56 0 1 1 119.1 74 L 117.58 74 A 54.5 54.5 0 0 1 94.51 109.16 L 95.35 110.4 A 56 56 0 0 1 32.65 110.4 L 33.49 109.16 A 54.5 54.5 0 0 1 10.42 74 Z" />
     </clipPath>
 
     <clipPath id="s1f637-clip-halo-1">
@@ -115,12 +115,12 @@
   <g id="layer-head" transform="translate(64 64) scale(0.92) translate(-64 -64)">
 
   <g id="layer-mask-straps">
-    <path d="M 26 85 C -6 90 -8 54 24 55" fill="none" stroke="#2B62F0" stroke-opacity="0.2" stroke-width="4.6" stroke-linecap="round" filter="url(#s1f637-blur-shadow)" transform="translate(1.0 1.6)" /><path d="M 26 85 C -6 90 -8 54 24 55" fill="none" stroke="url(#s1f637-mask-loop)" stroke-width="4" stroke-linecap="round" />
-    <path d="M 102 85 C 134 90 136 54 104 55" fill="none" stroke="#2B62F0" stroke-opacity="0.2" stroke-width="4.6" stroke-linecap="round" filter="url(#s1f637-blur-shadow)" transform="translate(-1.0 1.6)" /><path d="M 102 85 C 134 90 136 54 104 55" fill="none" stroke="url(#s1f637-mask-loop)" stroke-width="4" stroke-linecap="round" />
+    <path d="M 26 85 C -6 90 -8 54 24 55" fill="none" stroke="url(#s1f637-mask-loop)" stroke-width="4" stroke-linecap="round" />
+    <path d="M 102 85 C 134 90 136 54 104 55" fill="none" stroke="url(#s1f637-mask-loop)" stroke-width="4" stroke-linecap="round" />
   </g>
 
   <g id="layer-face-sphere">
-    <circle cx="64" cy="64" r="56" fill="url(#s1f637-face-base)" />
+    <path d="M 8.9 74 A 56 56 0 1 1 119.1 74 L 117.58 74 A 54.5 54.5 0 0 1 94.51 109.16 L 95.35 110.4 A 56 56 0 0 1 32.65 110.4 L 33.49 109.16 A 54.5 54.5 0 0 1 10.42 74 Z" fill="url(#s1f637-face-base)" />
     <g clip-path="url(#s1f637-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f637-face-bounce)" />
     </g>

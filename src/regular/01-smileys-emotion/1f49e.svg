@@ -3,6 +3,10 @@
   <desc id="desc-1f49e">Sillymoji revolving hearts: a large pink heart and a smaller red heart tilted toward each other, circling inside two glowing curved orbit trails.</desc>
 
   <defs>
+    <filter id="s1f49e-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <filter id="s1f49e-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
+    <filter id="s1f49e-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
+    <filter id="s1f49e-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <linearGradient id="s1f49e-orb1-fade" gradientUnits="userSpaceOnUse" x1="13.95" y1="83.14" x2="96.37" y2="25.27">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
       <stop offset="45%" stop-color="#FFFFFF" stop-opacity="1" />
@@ -65,22 +69,18 @@
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f49e-clip-heart-s"><path d="M 77.13 105.53 C 75.58 105.14 74.23 103.93 72.91 102.21 C 64.82 91.69 55.91 80.09 59.16 67.04 C 61.4 58.06 69.75 53.7 77.81 55.71 C 82.85 56.97 86.04 60.5 87.31 64.73 C 90.41 61.59 94.88 59.97 99.93 61.23 C 107.98 63.24 113.31 71.01 111.07 79.98 C 107.82 93.03 94.51 99.09 82.42 104.58 C 80.44 105.48 78.69 105.92 77.13 105.53 Z" /></clipPath>
-    <filter id="s1f49e-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s1f49e-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
-    <filter id="s1f49e-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s1f49e-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
   </defs>
 
   <g id="layer-orbit">
     <g mask="url(#s1f49e-clip-orb1)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f49e-orb1-base)" />
       <ellipse cx="64" cy="102.69" rx="48.21" ry="27.4" fill="url(#s1f49e-orb1-bounce)" />
-
+<path d="M 55.22 85.61 C 53.27 85.96 51.13 85.26 48.76 83.98 C 34.29 76.15 18.35 67.5 15.45 51.07 C 13.46 39.78 20.72 30.63 30.86 28.84 C 37.21 27.72 42.6 30.11 46.17 34.26 C 48.1 29.14 52.35 25.05 58.7 23.93 C 68.84 22.14 78.79 28.26 80.78 39.55 C 83.68 55.98 71.66 69.56 60.73 81.87 C 58.95 83.89 57.18 85.27 55.22 85.61 Z" transform="translate(0 0)" fill="#8E1048" fill-opacity="0.6" filter="url(#s1f49e-blur-shadow)" />
     </g>
     <g mask="url(#s1f49e-clip-orb2)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f49e-orb2-base)" />
       <ellipse cx="64" cy="103.42" rx="48.21" ry="27.4" fill="url(#s1f49e-orb2-bounce)" />
-
+<path d="M 77.13 105.53 C 75.58 105.14 74.23 103.93 72.91 102.21 C 64.82 91.69 55.91 80.09 59.16 67.04 C 61.4 58.06 69.75 53.7 77.81 55.71 C 82.85 56.97 86.04 60.5 87.31 64.73 C 90.41 61.59 94.88 59.97 99.93 61.23 C 107.98 63.24 113.31 71.01 111.07 79.98 C 107.82 93.03 94.51 99.09 82.42 104.58 C 80.44 105.48 78.69 105.92 77.13 105.53 Z" transform="translate(0 0)" fill="#8E1048" fill-opacity="0.6" filter="url(#s1f49e-blur-shadow)" />
     </g>
   </g>
 

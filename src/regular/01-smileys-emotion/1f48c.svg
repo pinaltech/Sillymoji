@@ -45,11 +45,11 @@
     <g clip-path="url(#s1f48c-clip-env)">
       <ellipse cx="64" cy="106.7" rx="48.21" ry="27.86" fill="url(#s1f48c-env-bounce)" />
     </g>
-    <g clip-path="url(#s1f48c-clip-env)"><path d="M 12 104 L 52 68 M 116 104 L 76 68" fill="none" stroke="#DE86B2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" /></g>
+    <g clip-path="url(#s1f48c-clip-env)"><path d="M 8 107.6 L 52 68 M 120 107.6 L 76 68" fill="none" stroke="#B85A92" stroke-opacity="0.27" stroke-width="2.2" /></g>
   </g>
 
   <g id="layer-flap">
-    <path d="M 19.9 36.43 Q 10 28 23 28 L 105 28 Q 118 28 108.1 36.43 L 67.81 70.76 Q 64 74 60.19 70.76 Z" transform="translate(0.6 2.4)" fill="#9C1E63" fill-opacity="0.3" filter="url(#s1f48c-blur-shadow)" />
+    <g clip-path="url(#s1f48c-clip-env)"><path d="M 19.9 36.43 Q 10 28 23 28 L 105 28 Q 118 28 108.1 36.43 L 67.81 70.76 Q 64 74 60.19 70.76 Z" transform="translate(0.6 2.4)" fill="#9C1E63" fill-opacity="0.3" filter="url(#s1f48c-blur-shadow)" /></g>
     <path d="M 19.9 36.43 Q 10 28 23 28 L 105 28 Q 118 28 108.1 36.43 L 67.81 70.76 Q 64 74 60.19 70.76 Z" fill="url(#s1f48c-flap)" />
   </g>
 

@@ -36,7 +36,7 @@
     <radialGradient id="s1f921-blush" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.7" />
       <stop offset="56%" stop-color="#FF6B8A" stop-opacity="0.31" />
-      <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FF6B8A" stop-opacity="0" />
     </radialGradient>
     <clipPath id="s1f921-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
     <radialGradient id="s1f921-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -155,14 +155,14 @@
 
 <g id="layer-eyebrows">
     <g id="brow-left">
-    <path d="M 27 33.7 Q 40 19.7 53 31.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1f921-blur-shadow)" />
+    <path d="M 27 33.7 Q 40 19.7 53 31.7" fill="none" stroke="#7E8BC4" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1f921-blur-shadow)" />
     <g clip-path="url(#s1f921-clip-brow-l)">
       <path d="M 29.42 34.25 Q 40.18 22.66 50.76 32.42 A 3.3 3.3 0 0 0 55.24 27.58 Q 39.82 13.34 24.58 29.75 A 3.3 3.3 0 0 0 29.42 34.25 Z" fill="#3B1A2E" />
       <path d="M 26.86 30.22 Q 39.86 16.22 52.86 28.22" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.64" stroke-linecap="round" filter="url(#s1f921-blur-ridge)" />
     </g>
   </g>
     <g id="brow-right">
-    <path d="M 101 33.7 Q 88 19.7 75 31.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1f921-blur-shadow)" />
+    <path d="M 101 33.7 Q 88 19.7 75 31.7" fill="none" stroke="#7E8BC4" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1f921-blur-shadow)" />
     <g clip-path="url(#s1f921-clip-brow-r)">
       <path d="M 103.42 29.75 Q 88.18 13.34 72.76 27.58 A 3.3 3.3 0 0 0 77.24 32.42 Q 87.82 22.66 98.58 34.25 A 3.3 3.3 0 0 0 103.42 29.75 Z" fill="#3B1A2E" />
       <path d="M 101.14 30.22 Q 88.14 16.22 75.14 28.22" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.64" stroke-linecap="round" filter="url(#s1f921-blur-ridge)" />
