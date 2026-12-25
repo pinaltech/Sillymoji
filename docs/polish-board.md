@@ -9,9 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 and 2 are done and on `main`.
-- Directory 4 lanes are cut in `../worktrees/tools/d04.py` (rerun for fresh lessons, then `lanes.py d04.json`).
-- Directory 3, step 7: all artwork is merged and approved in `../worktrees/sillymoji-d03-int` (67 SVGs changed, lint clean). Waiting only for `spec-reviewer` `d03-spec` (run 0b7f81c3). Then paste, any artwork it calls for, CHANGELOG, `land.sh d03`, report, directory 4.
+- Directories 1 to 3 are done and on `main`.
+- Directory 4, step 4: five artists running. Next is step 5, reviewing every changed design.
 
 ## Directories
 
@@ -19,8 +18,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 |--:|:--|--:|:--|
 | 1 | `regular/05-food-drink` | 132 | done |
 | 2 | `regular/06-travel-places` | 221 | done |
-| 3 | `regular/07-activities` | 85 | in progress |
-| 4 | `regular/08-objects` | 268 | todo |
+| 3 | `regular/07-activities` | 85 | done |
+| 4 | `regular/08-objects` | 268 | in progress |
 | 5 | `regular/09-symbols` | 224 | todo |
 | 6 | `regular/10-flags` | 270 | todo |
 | 7 | `regular/03-components` | 9 | todo |
@@ -45,7 +44,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only `d03-spec`.
+Directory 4, children `d04-A` to `d04-E`, worktrees `../worktrees/sillymoji-d04-<L>`, notes and briefs `../worktrees/notes/d04-<L>/`.
+A clothing and furniture (58), B desk (50), C media (51), D light, books, money and bathroom (55), E tools and the rest of the home (54).
 
 ## Tools of mine, outside the repo
 
@@ -79,9 +79,12 @@ Only `d03-spec`.
 
 ## Revisit list
 
-None yet.
+- d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
+- d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 - d02: R22 (seams end at an edge or another seam, clipped), R17 (no window crosses on mosque, synagogue, temple, shrine), §20.4 (full-length livery stripes; roof signs before the body), §20.1 (scenic cards), §20 (`dark_rim` offset on small parts), §12.10 (no dark fringe around a light part), §06 row 05, about 60 stale paths. Rejected: lamps clear of stripes, spokes, building surfaces recipe, mountains recipe.
+
+- d03: R12 (tape and grips on a stick), R22 (balls), §12.9 (crossing translucent strokes share one path), §12.10 (trims and caps are not exempt), §20.4 (paired X marks), §20.1 (`clip=` follows `g.xf`). Rejected: bows, rim formula, marks in rings, repainted strands.
 
 ## For later directories
 

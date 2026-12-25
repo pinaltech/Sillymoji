@@ -18,3 +18,11 @@ What the polish job in `docs/polish-prompt.md` changed, directory by directory.
 - **Spec:** accepted R17 (no window crosses on mosques, synagogues, temples, shrines), R22 (seams end at an edge), full-length livery stripes, scenic cards, small rims, new §12.10 (no dark fringe), about 60 stale paths. Rejected: recipes for roofs and mountains, spokes, lamps clear of stripes.
 - **Doubtful:** the world map `1f5fa`, the taxi's chequer stripe `1f695` and the riders' hair on `1f3a2` are the most noticeable changes.
 
+## 3. `regular/07-activities`: 67 of 85 designs changed (55e0adb6, spec 985b8618)
+
+- **Changed:** tape and grips wrap their sticks; ball seams meet; medal ribbons have woven edges; the piñata (`1fa85`) has paper scallops, the lacrosse stick (`1f94d`) one continuous net, the tree (`1f384`) hanging garlands; colour fringes are gone from `1f3bd`, `1f9e8`, `1fa81` and `1fa86`; the two X marks on `1f94a` that read as eyes are one lacing.
+- **Kept:** the four suits, dice, most balls, fireworks, `265f`, `1f004`, `1f0cf`.
+- **Tried and dropped:** fringe as ticks on `1fa85`, a bare wooden throat on `1f3d3`, a ticket border on `1f39f`, a base seam on `1f579`.
+- **Spec:** accepted R12 (bands on a stick end in a clean cut), R22 (ball seams), §12.9 (crossing translucent strokes), §12.10 (trims along an outline), §20.4 (paired X marks read as eyes), §20.1 (`clip=` and `g.xf`). Rejected: ribbon bow recipe, rim formula, marks in rings, repainted strands, puck rim.
+- **Doubtful:** the scallops on `1fa85` and the coarser net on `1f94d` are the most noticeable changes.
+
