@@ -13,7 +13,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
 - Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
-- Directory 6, step 6/7: five lanes (132 flags) reviewed against the references, approved and merged in `../worktrees/sillymoji-d06-int` (`polish/d06-int`). Running: follow-up `d06-F` there (applies all `shared.md` requests: identical flags share one function, curved shields, Iran, Mexico, Hong Kong, Chagos and so on) and `spec-reviewer` `d06-spec` (detached copy).
+- Directory 6, step 7: lanes and first follow-up merged and approved in `../worktrees/sillymoji-d06-int` (163 SVGs changed plus `web-only/flag-northern-cyprus`), spec texts pasted. Running: second `d06-F` round (resumed from 515a5bd4) on 14 flags that the new §13 rules call for. Then look, CHANGELOG, `land.sh d06`, report, directory 7.
 
 ## Directories
 
@@ -47,7 +47,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d06-F` and `d06-spec`, see above.
+Second `d06-F` round only.
 
 ## Tools of mine, outside the repo
 
@@ -93,8 +93,11 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 
+- d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+
 ## For later directories
 
+- d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
