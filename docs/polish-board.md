@@ -12,7 +12,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directories 1 to 7 and the letter scale fix are done and on `main`.
 - Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
-- Directory 8, step 4: five artists running (second look, workflow run `d650cf1b`). Next is step 5, reviewing every changed design.
+- Directory 8, step 6/7: five lanes reviewed (44 drawings, all approved) and merged in `../worktrees/sillymoji-d08-int` (`polish/d08-int`). Running: follow-up `d08-F` (sweat streams start flush at the outline, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()` units) and `spec-reviewer` `d08-spec`.
 
 ## Directories
 
@@ -46,8 +46,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 8, children `d08-A` to `d08-E`, worktrees `../worktrees/sillymoji-d08-<L>`, notes and briefs `../worktrees/notes/d08-<L>/`.
-A and B `gen_lane_A.py` faces (38, 37), C negative faces and anchors (38), D creatures, cats, monkeys (20), E hearts and emotion marks (39).
+`d08-F` and `d08-spec`, see above.
 
 ## Tools of mine, outside the repo
 
