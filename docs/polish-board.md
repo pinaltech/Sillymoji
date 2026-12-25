@@ -9,13 +9,13 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Setup in progress.
+- Directory 1, step 4: five artists running. Next is step 5, reviewing every changed design.
 
 ## Directories
 
 | # | Directory | Designs | State |
 |--:|:--|--:|:--|
-| 1 | `regular/05-food-drink` | 132 | todo |
+| 1 | `regular/05-food-drink` | 132 | in progress |
 | 2 | `regular/06-travel-places` | 221 | todo |
 | 3 | `regular/07-activities` | 85 | todo |
 | 4 | `regular/08-objects` | 268 | todo |
@@ -43,7 +43,16 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-None.
+Directory 1, one workflow run `78ef7966-9501-40f3-a490-7b986c59b6fb` with five children, labels `d01-A` to `d01-E`, base 698a006a+board commit.
+Worktrees `../worktrees/sillymoji-d01-<L>`, branches `polish/d01-<L>`, notes and briefs `../worktrees/notes/d01-<L>/`.
+A fruit+sweet (34), B veg+ware (27), C bake+asian (30), D meal (21), E drink (20).
+
+## Tools of mine, outside the repo
+
+- `../worktrees/tools/lanes.py SPEC.json [--check]` checks lane coverage, then makes worktrees, stem files and `brief.md` per lane.
+  `../worktrees/tools/d01.py` writes the spec for directory 1; copy it for the next ones. `contest: true` for under 10 designs.
+- Launch with the `subagent` tool, `tasks` with `cwd` per worktree; the task text points at the brief.
+- The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
 ## Lessons for later briefs
 
@@ -60,7 +69,10 @@ None yet.
 ## Decisions
 
 - 2026-12-25: `git status` was clean, so work goes on `main`.
+- 2026-12-25: setup done. Both agents start with the right model, and `restart_self` is available.
 
 ## Next steps
 
-1. Prove that both agents start, then cut the lanes for directory 1.
+1. When the d01 artists finish: review `sheet` of each worktree at 300px, send faults back, then merge in an integration worktree.
+2. Spec proposals of d01 to one `spec-reviewer`.
+3. Checks, commit, fast-forward `main`, clean up, report, directory 2.
