@@ -129,7 +129,7 @@ Built as a **2-pass pure-gradient clipped stack** (zero blur filters on the body
 
 Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wire highlight lines, and jagged unblurred shadow ledges:
 
-* **Pass A — Soft Grounding Shadow:** Centerline stroke shifted `+1.6px–1.7px` Y underneath in warm chromatic shadow (`#C46A1E` on yellow skin, `#1E4B9E` over blue tears, `#C2661F` near the lower cheek) at `22%` opacity with `feGaussianBlur stdDeviation="1.6"`.
+* **Pass A — Soft Grounding Shadow:** Centerline stroke shifted `+1.6px–1.7px` Y underneath in chromatic shadow (`#C46A1E` on yellow skin, `#1E4B9E` over blue tears, `#C2661F` near the lower cheek, cool periwinkle on white, otherwise a dark shade of the surface's own colour) at `22%` opacity with `feGaussianBlur stdDeviation="1.6"`.
 * **Pass B — Closed Capsule Geometry:** Construct the rounded-cap arc as a true closed `<path>` capsule (two parallel offset quadratic Beziers joined by exact semicircle `<A>` endcaps) filled solid `#3B1A2E`, and register the identical path as a `<clipPath>`.
 * **Pass C — Clipped Feathered Upper-Ridge Sheen:** Inside the capsule `<clipPath>`, stroke an offset upper-edge curve (`-1.8px` to `-2.2px` upward along the normal) in lighter dusty plum (`#8C5978` at `58%` opacity, width `~40%` of capsule diameter) feathered with `feGaussianBlur stdDeviation="1.15"`. Clipping traps the feather cleanly inside the silhouette so rounded caps and diagonal curves shade uniformly with zero bleed.
 
@@ -137,7 +137,7 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 
 * Offset an ellipse slightly down behind each eye (`+1.7px` Y on oversized eyes; `+0.8px` Y on standard eyes), cushioned behind by a `14%–16%` warm grounding ellipse (`#C8741C`, `blur 1.6`).
 * Fill with a vertical linear gradient (`0%` opacity through `36%–45%` → `#FFF6D8` at `28%–34%` → `#FFFBEC` at `62%–76%`). Creates soft puppy-dog separation without copying stark opaque white sclera stickers.
-* **Normative:** The halo is a **thin lower crescent only** — zero outward X offset, same width as the lens, clipped below the lens' horizontal midline, and never extending past the lens' left/right extremes. A halo visible on the *sides* of the eye reads as white overlapping the eye. See §14.1.
+* **Normative:** The halo is a **thin lower crescent only**, never visible on the sides of the eye (§14.1).
 
 #### Shader 6: Flat Fractures *(Cracking Face, Broken Heart, Cracked Shell and Stone)*
 
@@ -320,7 +320,7 @@ Open mouths are the #1 source of uncanny-valley artifacts in vector emoji design
 
 ### 5.4b Cheek-Hugging Tears & Sweat (`😂 🤣 😹 😢 😿 🥲`; sweat `😅 😥 😓 😰 🥵`)
 
-All single-eye and tears-of-joy tears (everything except the `😭` waterfall/pool and `🥹` brimming rims) are **integrated into the face, never floating stickers**. Each side is one continuous wet stream (Shader 3) that emerges from *under* the squeezed eye arc (tears layer sits beneath `layer-eyes`, so the lid overlaps the source), starts hair-thin (`~3px`) at the outer eye corner, curves outward along the cheek contour, and gradually swells into a single round bead (`r=5.4`) on the lower cheek, well clear of the mouth corners. One warm contact shadow grounds the stream on the skin, and one glint sits on the bead's upper-inner shoulder. No detached droplets, no overlapping drops, and the bead stays inside the face circle so no bleed reaches the `4px` guard. **Sweat** uses the same stream: it starts at the hairline and runs down the temple into a bead (`😅 😥 😰` right temple, `😓` left temple, `🥵` both temples plus forehead beads). A free-floating sweat drop anywhere on a face is a reject. The stream starts *at* the hairline on the face's outer edge (`~5–8px` inside the contour) and hugs the temple; a stream that starts inside the forehead reads as a tear stuck on the face. `😱` shows fear with hands on the cheeks, not flying drops.
+All single-eye and tears-of-joy tears (everything except the `😭` waterfall/pool and `🥹` brimming rims) are **integrated into the face, never floating stickers**. Each side is one continuous wet stream (Shader 3) that emerges from *under* the squeezed eye arc (tears layer sits beneath `layer-eyes`, so the lid overlaps the source), starts hair-thin (`~3px`) at the outer eye corner, curves outward along the cheek contour, and gradually swells into a single round bead (`r=5.4`) on the lower cheek, well clear of the mouth corners. One warm contact shadow grounds the stream on the skin, and one glint sits on the bead's upper-inner shoulder. No detached droplets, no overlapping drops, and the bead stays inside the face circle so no bleed reaches the `4px` guard. **Sweat** uses the same stream: it starts at the hairline and runs down the temple into a bead (`😅 😥 😰` right temple, `😓` left temple, `🥵` both temples plus forehead beads). A free-floating sweat drop anywhere on a face is a reject. The stream hugs the temple, and its root is either cut flush by the face outline or ends round at most `5px` inside it, never in a visible square cut; a stream that starts further in reads as a tear stuck on the face. `😱` shows fear with hands on the cheeks, not flying drops.
 
 ### 5.5 Tears & Bottom Pool Staging (`😭`)
 
@@ -403,7 +403,7 @@ Eleven finalized production SVGs are the **original reference emojis**. They anc
 | **`1f3b8.svg`** | `U+1F3B8` | **Object Anchor:** Guitar. Diagonal figure-eight orange body, plum sound hole and rosette, fretted wood neck, steel pegs and strings (§20) | `15..111 × 10..116` (Zero bleed) |
 | **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), wave shading pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
 
-The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
+The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). The slightly wider, unclipped eye halo of `1f600 1f979 1faeb` and `1f97a` is locked too; never copy it to another face (§14.1). Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
 
 ### Shared Honey-Sphere Implementation (quoted from `1f97a.svg`; identical in `1f979.svg` and every yellow face)
 
@@ -745,7 +745,7 @@ These are the rules that actually bit us. All are enforced either by `lint-svg.t
 Review of generated world/food SVGs (`1f35d` plate and fork) revealed `hem=True` emitting an opaque expanded outer stroke (`stroke="#A7B2DB" stroke-width="2.6"` to `"4.33"` at `opacity="0.95"`) behind white and metallic parts. At `48px–128px` this reads as a clunky blue-gray outline, directly violating Pillar 3 (Lineless Silhouettes).
 
 * **Rule:** White and silver parts separate on `#FFFFFF` UI primarily through their **perimeter radial gradient falloff** (`#FAF9FF → #E6E8F6 → #C5CCE6 → #9CA8D4`) and visible underside rims (such as a plate's lower lip).
-* **Rule:** Where an extra edge hem is genuinely required (flat white flags, solo white clouds, thought balloons), it must be an **inset** stroke clipped *inside* the part silhouette (`≤ 1.5px` stroke width at `24%–35%` opacity)—never an expanded exterior stroke behind the shape. **Exception:** white clouds that overlap a yellow face (`😶‍🌫️ 😮‍💨`) may keep a grown periwinkle hem of at most `1.2px` behind the union of their lobes, because they cross from yellow onto the UI background and need one edge that holds on both.
+* **Rule:** Where an extra edge hem is genuinely required (flat white flags, solo white clouds, thought balloons), it must be an **inset** stroke clipped *inside* the part silhouette (`≤ 1.5px` stroke width at `24%–35%` opacity)—never an expanded exterior stroke behind the shape. **Exception:** white clouds that overlap a yellow face (`😶‍🌫️ 😮‍💨`) may keep an opaque grown periwinkle hem of at most `1.2px` behind the union of their lobes, because they cross from yellow onto the UI background and need one edge that holds on both.
 * **Implemented:** `symlib.lit()` draws `hem` as a `3px` outline stroke at `38%` opacity *inside* the part's mask/clip; for multi-primitive shapes each primitive's outline is hidden wherever it lies inside another primitive, so only the outline of the **union** survives (the hem draws no internal circle arcs; deliberate folds follow §14.2). `lint-svg.ts` rule `outer-stroke` rejects an opaque grown (fill = stroke) silhouette of `≥ 2px`.
 
 ### 12.8 No Floating Whole-Glyph Drop Shadows (Amends `objlib.py` & `hands.py`)
@@ -754,7 +754,7 @@ Review of `1f35d` (`layer-shadow` in `#4A2A66`) and `1f44d` (two stacked `#C9483
 
 * **Rule:** Isolated emojis float natively in UI—**do not emit a global drop shadow behind the entire outer silhouette** of objects, food plates, or hands. (Waving flags in §13.1 are the sole narrow exception, using a whisper-soft `22%` `#7E88B5` shadow to sell cloth elevation.)
 * **Rule:** This covers the emotion symbols, bubbles, liquid drops and creature glyphs of the smileys builders too (`shadow_path()` / `sshadow()` behind a whole silhouette).
-* **Rule:** Cast contact shadows **exclusively between overlapping internal layers** (e.g., pasta onto plate well, sauce onto pasta, meatballs onto sauce, curled fingers onto palm, front-row children onto parents' torsos) and always clip them to the receiving surface.
+* **Rule:** Cast contact shadows **exclusively between overlapping internal layers** (e.g., pasta onto plate well, sauce onto pasta, meatballs onto sauce, curled fingers onto palm, front-row children onto parents' torsos) and always clip them, and any blush, to the receiving surface; lint does not see a blur that leaks onto the background.
 * **Implemented:** `objlib.P(sh=True)` emits a per-part shadow `<g mask="…cs-mask">` in the casting ramp's `deep` hue (cinnamon on bread, not purple); `finish()` defines ONE mask (union of all surface parts), so a shadow that lands on a part drawn later is simply painted over. Single-surface glyphs therefore carry no shadow at all. In `hands.py` every skin group after the first casts a shadow masked to the groups beneath it (`build_pose`, `render_skin(shadow_mask=…)`); the first group never casts. `symlib.lit()` does the same for symbols: `G.surf` lists the surfaces already drawn, a shadow is clipped to the ones it reaches, and the first surface (a tile, sphere or free-standing mark) casts nothing.
 
 ### 12.9 `COLRv1`-Friendly Clipping & DOM Complexity Budgets
@@ -888,8 +888,8 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 * Emotion symbols follow the keyline table: tall or wide objects on the object keylines, badges on the `98 × 98` tile. Pure marks (anger, collision, dizzy, sweat, ZZZ) are **self-lit emissive**.
 * **Pierced hearts (`💘`):** the arrow passes *through* the heart. The fletching and rear shaft are drawn behind the heart, and the front shaft and head are drawn over it. An arrow lying entirely on top is a reject.
 * **Kiss mark (`💋`):** a symmetric, untilted lip print with a centred seam.
-* **Anger symbol (`💢`):** four plump red crescent blades in rotational symmetry whose concave sides face a small open centre, spanning about `84 × 84` and centred.
-* **Fight cloud (`🫯`):** a scalloped pearl dust cloud (centre circle + `8` lobes) with a golden fist and blue boot that separate from the cloud by colour, plus gold sparkles.
+* **Anger symbol (`💢`):** four thick round-capped red strokes, one per quadrant, each bending toward the centre and leaving an open cross between them, spanning about `108 × 108` and centred.
+* **Fight cloud (`🫯`):** a scalloped pearl dust cloud with a golden fist and a blue-trousered leg in a red sneaker that separate from the cloud by colour, plus gold sparkles.
 * **Thought balloon / dashing away:** pearl bodies need a stronger periwinkle gradient hem because they sit alone on the canvas; wind streaks are `10–12px` thick with curled ends.
 
 ### 14.5 Detail Hierarchy Reminder
@@ -1337,7 +1337,7 @@ Split the whisker helper into `whiskers(g, cx, y, ln, spread, gap)` (fanning out
 | `🚼` `🚸` | Side-view crawling baby; two children holding hands over zebra stripes. |
 | `🌬️` | Puffed-cheek wind face blowing thick curling streams and leaves. |
 | `🧿` | Teardrop glass talisman with gold loop and concentric rings. |
-| `🤧 🤫 🫥 😶‍🌫️ 💢 🫯 🧜` | Arcing sneeze droplets; vertical finger beside visible lips; wider-spaced plum dots on pearl underlay; fuller scalloped cloud bank; compact fat anger crescents; detailed fight-cloud fist/boot; larger two-lobed mermaid fluke. |
+| `🤧 🤫 🫥 😶‍🌫️ 🧜` | Arcing sneeze droplets; vertical finger beside visible lips; wider-spaced plum dots on pearl underlay; fuller scalloped cloud bank; larger two-lobed mermaid fluke. |
 | Dark skin + dark hair | Lightened dark-hair ramp (`highlight #80627C`, `mid #583754`, `shadow #4F3350`, `core #46304E`), no rim light across all People files. |
 | Flags `🇦🇱 🇦🇶 🇧🇹 🇲🇽 🏴󠁧󠁢󠁷󠁬󠁳󠁿` | Hand-authored eagle, Antarctic continent, horned Bhutan dragon, Mexican eagle/nopal/snake, and Welsh dragon passant (`scripts/flags/gen_fix.py`). |
 
