@@ -59,16 +59,17 @@ is plainly missing beside its neighbours, and don't add a second layer to what t
 
 ## 2. Setup, once
 
-1. Check that `git status` is clean, apart from this file and `scripts/tools/review.py`. If anything else is
-   uncommitted, ask the owner.
+1. Check that `git status` is clean, and ask the owner if it isn't.
 2. Write the two agent files below and confirm that `subagent_agents` lists both. If it doesn't, the
    project isn't trusted in pi yet: ask the owner.
-3. Write `docs/polish-board.md` with the 25 directories as "todo". Commit it with the agent files, this
-   file and the tool.
+3. Write `docs/polish-board.md` with the 25 directories as "todo" and the line `Status: running` at the top. Commit it
+   with the agent files.
 4. Add the lines `node_modules` and `.venv` to `.git/info/exclude`. Worktrees get links with those names, and
    `.gitignore` only covers the directories.
 5. Launch one of each agent on a trivial read-only task, to prove that the model starts and can run
    commands. If it isn't available, stop and tell the owner. Never substitute another model.
+6. Check that you have the tool `restart_self`, which comes from `.pi/extensions/restart-self.ts`. Don't call it. If it is
+   missing, tell the owner and carry on.
 
 `.pi/agents/emoji-artist.md`
 
@@ -226,7 +227,8 @@ artwork to follow them.
 2. Look at the whole set once more, one overview sheet per directory, and fix what no longer matches.
 3. Run `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, then `bun run build:fonts` and `bun run qa:parity`. The fonts
    take about 20 minutes, so run them in the background. Every glyph has to stay under the parity limit.
-4. Report to the owner: designs changed per directory, spec and rubric edits, the OWNER items with your recommendation, and
+4. Change the board's first line to `Status: done`, or later sessions in this repository are told to restart too.
+5. Report to the owner: designs changed per directory, spec and rubric edits, the OWNER items with your recommendation, and
    anything unfinished or uncertain. Before/after sheets of the strongest and the most doubtful changes go in one folder.
 
 ## 5. Tools and known facts
@@ -260,7 +262,20 @@ $R changed | escape | lint    # against the merge base with main. --base REF goe
 **`docs/polish-board.md` is your memory.** Your context will be summarized during this job. After every launch, verdict and
 merge, record: the directory and step, lanes with run ids and worktrees, lessons for later briefs, accepted spec edits, the
 revisit list, OWNER items, and your next step. After a summary or a restart, read it first and compare it with
-`git worktree list` and `subagent_status` before launching anything. If an artist passes 70% of its context, let it finish
+`git worktree list` and `subagent_status` before launching anything.
+
+**Restart yourself at 70% context.** You get a message when you reach it. At the next quiet moment, with nothing half-merged
+and no agent waiting for an answer from you:
+
+1. Bring the board fully up to date and commit it, including what only you know: faults you still want to send back,
+   decisions not yet written down, and your next three steps. The new session knows nothing else.
+2. Call `restart_self`, alone, as the last action of your turn.
+
+A fresh session opens in the same window, takes over the running agents and carries on from the board, so don't stop them
+first. The tool refuses if the board wasn't updated in the last 10 minutes, below 60% context, or within 30 minutes of the
+last restart. If it is missing or fails, carry on: pi summarizes your context when it is full, and the board covers the gaps.
+
+**Artists too.** If one passes 70% of its context, let it finish
 its loop, commit and write a handover in its notes, then continue with a fresh agent in the same worktree.
 
 ## 6. Limits
