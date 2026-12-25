@@ -17,7 +17,7 @@ Sillymoji: geometric vector emoji set for Unicode 18.0 by Pinal Technologies. De
   - `§19–§26` category addenda (Symbols, Objects, Travel, Activities, Animals, Food)
   - `§27` preview & extended sets (`src/preview/`, `src/extended/`, `src/extended-preview/`)
   - `§29` font build (`COLRv1` pre-processor, `sbix`, `CBDT`, parity gate)
-- **Quality rubric:** `docs/QUALITY_RUBRIC.md` lists the review rules (`R1`–`R21`) that make a finished glyph look wrong: soft organic corners, eye size, attached parts, wrapping props, and so on. Use it for every critique and for group-wide audits.
+- **Quality rubric:** `docs/QUALITY_RUBRIC.md` lists the review rules (`R1`–`R22`) that make a finished glyph look wrong: soft organic corners, eye size, attached parts, wrapping props, and so on. Use it for every critique and for group-wide audits.
 - **Color tokens:** `tokens/palette.json` holds the locked face, eye, mouth, skin, hair, wardrobe, and ink hex ramps. Generators read it; do not hard-code token hexes.
 
 ## Layout

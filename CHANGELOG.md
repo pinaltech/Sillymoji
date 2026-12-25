@@ -4,6 +4,20 @@ All notable changes to Sillymoji are recorded here.
 
 ## [Unreleased]
 
+### Emoji
+- **More detail on animals and nature:** 109 of the 161 emojis gain markings that belong to the subject, such as tabby stripes on the cats, quills on the hedgehog, wing bones on the bat, feather lines on the birds, veins on leaves, and gills on the mushroom. Outlines, poses, and colours stay the same.
+- **More detail on people:** 197 of the 390 base designs, in every skin tone, gain parts of their clothes and equipment: lapels, pockets, shoulder boards, and hat bands on uniforms, spokes on wheelchairs and bicycles, wing veins on the fairy, and arteries on the anatomical heart. Faces, skin, and bare hands are unchanged.
+- **More detail on 19 smileys and symbols:** horn ridges, a cracked skull, a stitched hat brim, an overlapping bandage, folds in steam and fog, and laces on the fight cloud's shoe. `1f976` has tooth lines like the other clenched mouths.
+- **Thinner outlines on hands and tongues in faces:** the edge line drops from `1.6px` to `1px` on hands and from `1.7px` to `1.1px` on tongues, and tongues lose their glare streak.
+- **No visible edge in the bottom glow:** hearts, bubbles, clouds, and creatures fade smoothly where a curved line used to show.
+- **Fixes:** the white cane runs through the hand, peaked caps have no see-through corners, hero collars are even, and `1f445` has clean lip corners.
+
+### Extended set
+- **Cat sequences:** the astro cat has a neck, the dino cat's ears sit behind the hood's teeth, and four of the six carry the new tabby markings.
+
+### Documentation
+- **Rubric rule `R22`:** surface marks start at an edge, follow the form, and stay inside their own part. `R14` and `R17` also cover props and accidental letters or digits.
+
 ## [0.1.1] - 2026-12-23
 
 ### Emoji

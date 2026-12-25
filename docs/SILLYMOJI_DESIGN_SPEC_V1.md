@@ -110,7 +110,7 @@ Built as a **2-pass pure-gradient clipped stack** (zero blur filters on the body
 
 * **Pass A — Wide Directional Base Volume:** Single `gradientUnits="userSpaceOnUse"` radial gradient (`cx="52" cy="42" r="84" fx="44" fy="28"` on a `r=56` circle) transitioning through 6 stops, the first two equal so no hotspot shows, with zero aggressive dark outer wrap.
 * **Pass B — Velvety Bottom Bounce:** Clipped radial ellipse at the bottom perimeter (`cx="66" cy="116" rx="46" ry="20"`) with a bounding-box gradient (`50% 50% r=50%`), peaking at `55%` on yellow and `65%–72%` in the other families' bounce hues, and fading cleanly to `0%` before colliding with lower facial features.
-* **No crown pass.** The bounce must use bounding-box units: a user-space circle wider than its ellipse is cut off mid-fade and leaves a visible edge.
+* **No crown pass.** The bounce must use bounding-box units, on every volume and not only the face sphere (hearts, clouds, creatures, bubbles, lips, props): a user-space circle wider than its ellipse is cut off mid-fade and leaves a visible edge. Give shallow glows a taller ellipse instead of a cut one, so they keep their strength. Check pale and wide shapes at `400px`, where the edge shows most.
 
 #### Shader 2: Wet Glossy Lens *(Hero Expressive & Friendly Eyes, Gems, Glass Orbs)*
 
@@ -139,11 +139,11 @@ Engineered specifically to eliminate broken diagonal stroke gradients, pasted-wi
 * Fill with a vertical linear gradient (`0%` opacity through `36%–45%` → `#FFF6D8` at `28%–34%` → `#FFFBEC` at `62%–76%`). Creates soft puppy-dog separation without copying stark opaque white sclera stickers.
 * **Normative:** The halo is a **thin lower crescent only** — zero outward X offset, same width as the lens, clipped below the lens' horizontal midline, and never extending past the lens' left/right extremes. A halo visible on the *sides* of the eye reads as white overlapping the eye. See §14.1.
 
-#### Shader 6: Carved Porcelain & Ceramic Fractures *(Cracking Face, Broken Egg, Cracked Bowls)*
+#### Shader 6: Flat Fractures *(Cracking Face, Broken Heart, Cracked Shell and Stone)*
 
-* **Pass A — Subtle Shard Facet Shift:** Clipped polygon over separated shell fragments filled with `#FFFCE0` (`12%` opacity on sunlit upper facets) or `#E65145` (`10%` opacity on lower shadowed facets) to convey subtle physical surface tilt.
-* **Pass B — Optical Groove Lip:** Because key light enters from `315°` upper-left, recessed cracks catch light on their **lower-right opposite wall**. Stroke the lower-right boundary of each crack with `#FFFCE0` (`1.1px–1.4px`, `52%–82%` opacity).
-* **Pass C — Tapered Fissure Wedge:** Fill true tapered angular polygons (widest at outer shell entry, narrowing to sharp interior tips) with a directional linear gradient from deep warm plum (`#3B1A2E`) through burnt sienna (`#7A2E26`) to warm terracotta (`#B84434`).
+* **Shape:** a jagged fissure, widest at the edge or break it grows from and narrowing to a point inside the part. It starts past that edge and is clipped to the part, so its root is cut flush. Small cracks may be an even-width stroke (`🐣 🪦`).
+* **Colour:** one flat dark tone. Use plum ink `#3B1A2E` where the face features are plum ink (`1faeb`), otherwise the dark end of the part's own ramp. No gradient, no lit groove lip, no facet tint on the pieces.
+* **Exception:** hearts may show a pale edge along the main break (`💔 ❤️‍🩹`), where it stands for the cut face of a thick object. Hairline cracks that branch from the break have none.
 
 #### Shader 7: Matte Hardware & Molded Polymer *(Electronics, Cameras, Tools, Furniture, Vehicles)*
 
@@ -215,8 +215,6 @@ Source: `face` in `tokens/palette.json`, read through `scripts/lib/tokens.py`. T
 | `--tear-cobalt` | `#2B6AF0` | Liquid depth | Deep saturated waterfall & pool body |
 | `--tear-indigo` | `#3C46C9` | Liquid base | Pool lower depth edge |
 | `--tear-bounce` | `#9CA8FF` | Pool rim bounce | Periwinkle lower rim reflection along bottom puddle edge (`52%`) |
-| `--crack-mid` | `#7A2E26` | Fissure wall | Burnt-sienna mid tone inside ceramic fractures |
-| `--crack-tip` | `#B84434` | Fissure apex | Warm terracotta inner tip of tapered fractures |
 
 ### 4.3 Light-Mode-Safe White & Neutral Object Ramp
 
@@ -316,7 +314,7 @@ Every eyebrow in Sillymoji is a single continuous quadratic Bezier (`Q`) convert
 Open mouths are the #1 source of uncanny-valley artifacts in vector emoji design. Sillymoji enforces four hard rules for open grins (`😀 😃 😄 😁`):
 
 1. **Clean D-Shape Cavity with Plum Lip Framing:** The mouth silhouette uses a gentle, happy downward-dipping upper curve (`Q 64.0 75.2` from `y=71.9` corners) sweeping into a deep friendly U-curve bottom (`y=103.8`). Always stroke the mouth path *inside* its own `<clipPath>` with `#3F1824` (`stroke-width="2.6"`) so the upper lip cleanly frames the teeth and prevents a pasted-denture look. Never put a pale white rim outside the mouth.
-2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height. Clenched mouths (two tooth rows with a bite line: `😁 😫 😬`) are the exception: they may carry short tooth ticks that touch neither the lip nor the bite line.
+2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height. Clenched mouths (two tooth rows with a bite line: `😁 😫 😬 🥶`) are the exception: they carry short, pale tooth ticks that touch neither the lip nor the bite line.
 3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`) shaded in warm coral (`#FFA595` → `#FF7A72` → `#DB4A55`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
 4. **Wailing Open Mouth (`😭`):** Rounded vertical teardrop cavity (`25 × 25.5`, `x: 51.5..76.5`, `y: 76.4..102.0`) with a single smooth lower coral tongue dome (`rx="11.5" ry="7.6"`), leaving `~9px` chin clearance above bottom tear pools.
 
@@ -336,7 +334,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 
 | # | Unicode 18.0 Group | Count | Primary Keyline & Projection | Dominant Shader Pairings |
 | --- | --- | --- | --- | --- |
-| **01** | **Smileys & Emotion** | `172` | `112×112` Circle / Front-Ortho | Matte-Satin Sphere + Glossy Lens + Clipped Tubular Ink + Porcelain Cracks |
+| **01** | **Smileys & Emotion** | `172` | `112×112` Circle / Front-Ortho | Matte-Satin Sphere + Glossy Lens + Clipped Tubular Ink + Flat Fractures |
 | **02** | **People & Body** | `2,430` | `106×110` Oval Busts & Hands / Front-Ortho | Matte-Satin Skin + Hair Swatches + Minimal Tier-4 Eyes + Thin Smiles |
 | **03** | **Components** | `9` | `98×98` Rounded Square (`rx=22`) | Skin & Hair Swatch Shaders |
 | **04** | **Animals & Nature** | `161` | `112px` Heads / Left-Profile Bodies | Matte-Satin Organic + Scalloped Plush/Foliage + Glossy Eyes |
@@ -400,7 +398,7 @@ Eleven finalized production SVGs are the **original reference emojis**. They anc
 | **`1faeb.svg`** | `U+1FAEB` | **Fracture Anchor:** Emoji 18.0 Cracking Face with four deep holes, one small remnant of each lost slab (`CHUNKS`) and long tapered cracks (`crack()`) in flat plum ink like the eyes and mouth, no lit lips or shell thickness | `4..124` (chunks drift past the sphere) |
 | **`2764.svg`** | `U+2764` | **Accent Ramp Anchor:** Plump master heart silhouette proving the multi-hue Red Ramp | `10.5..117.5 × 16.5..113.5` |
 | **`1f468-200d-1f469-200d-1f467-200d-1f466.svg`** | Family ZWJ | **Secondary-Face Anchor:** Oval heads (`0.81–0.83`), Tier-4 minimal eyes, thin `2.0–2.2px` smiles, 4 wardrobe ramps, clipped row depth | `11..116 × 10..119` (Zero bleed) |
-| **`1fae0.svg`** | `U+1FAE0` | **Deformation Anchor:** Melting Face. Honey-sphere crown liquefying into a glossy bottom puddle, mismatched sliding Tier-1 eyes, sagging smile | `6..122 × 9..120` (Puddle inside `6..122` clamp) |
+| **`1fae0.svg`** | `U+1FAE0` | **Deformation Anchor:** Melting Face. Honey-sphere crown liquefying into a wide matte bottom puddle with a soft pale surface, mismatched sliding eyes close to Tier-2 size, sagging smile | `6..122 × 9..120` (Puddle inside `6..122` clamp) |
 | **`1f35d.svg`** | `U+1F35D` | **Food Anchor:** Spaghetti. Tilted white plate with periwinkle hem, twirled golden strand nest, tomato sauce, meatball, basil, silver fork (§25, §26) | `8..119 × 24..117` (Zero bleed) |
 | **`1f3b8.svg`** | `U+1F3B8` | **Object Anchor:** Guitar. Diagonal figure-eight orange body, plum sound hole and rosette, fretted wood neck, steel pegs and strings (§20) | `15..111 × 10..116` (Zero bleed) |
 | **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), wave shading pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
@@ -724,7 +722,7 @@ These are the rules that actually bit us. All are enforced either by `lint-svg.t
 
 ### 12.4 Textual Hygiene
 
-* `<title id="title-<stem>">` and `<desc id="desc-<stem>">` are mandatory, referenced by `aria-labelledby`, and **must describe the glyph, not the file**: name the shapes, the colours and the emotion.
+* `<title id="title-<stem>">` and `<desc id="desc-<stem>">` are mandatory, referenced by `aria-labelledby`, and **must describe the glyph, not the file**: name the shapes, the colours and the emotion. Name only what is visible in the render. When a feature is removed or a shading rule changes, update the description in the same change. If a description and its render disagree, first decide which one is right: a missing defining part is an R14 fault in the drawing; a leftover word is a fault in the text.
 * No `<style>`, no CSS classes, no external references, no `<image>`, no `<text>`: all lettering is converted to geometry. **(proposed lint)**
 
 ### 12.5 Colour Lint Details
@@ -747,8 +745,8 @@ These are the rules that actually bit us. All are enforced either by `lint-svg.t
 Review of generated world/food SVGs (`1f35d` plate and fork) revealed `hem=True` emitting an opaque expanded outer stroke (`stroke="#A7B2DB" stroke-width="2.6"` to `"4.33"` at `opacity="0.95"`) behind white and metallic parts. At `48px–128px` this reads as a clunky blue-gray outline, directly violating Pillar 3 (Lineless Silhouettes).
 
 * **Rule:** White and silver parts separate on `#FFFFFF` UI primarily through their **perimeter radial gradient falloff** (`#FAF9FF → #E6E8F6 → #C5CCE6 → #9CA8D4`) and visible underside rims (such as a plate's lower lip).
-* **Rule:** Where an extra edge hem is genuinely required (flat white flags, solo white clouds, thought balloons), it must be an **inset** stroke clipped *inside* the part silhouette (`≤ 1.5px` stroke width at `24%–35%` opacity)—never an expanded exterior stroke behind the shape.
-* **Implemented:** `symlib.lit()` draws `hem` as a `3px` outline stroke at `38%` opacity *inside* the part's mask/clip; for multi-primitive shapes each primitive's outline is hidden wherever it lies inside another primitive, so only the outline of the **union** survives (clouds show no internal circle arcs). `lint-svg.ts` rule `outer-stroke` rejects an opaque grown (fill = stroke) silhouette of `≥ 2px`.
+* **Rule:** Where an extra edge hem is genuinely required (flat white flags, solo white clouds, thought balloons), it must be an **inset** stroke clipped *inside* the part silhouette (`≤ 1.5px` stroke width at `24%–35%` opacity)—never an expanded exterior stroke behind the shape. **Exception:** white clouds that overlap a yellow face (`😶‍🌫️ 😮‍💨`) may keep a grown periwinkle hem of at most `1.2px` behind the union of their lobes, because they cross from yellow onto the UI background and need one edge that holds on both.
+* **Implemented:** `symlib.lit()` draws `hem` as a `3px` outline stroke at `38%` opacity *inside* the part's mask/clip; for multi-primitive shapes each primitive's outline is hidden wherever it lies inside another primitive, so only the outline of the **union** survives (the hem draws no internal circle arcs; deliberate folds follow §14.2). `lint-svg.ts` rule `outer-stroke` rejects an opaque grown (fill = stroke) silhouette of `≥ 2px`.
 
 ### 12.8 No Floating Whole-Glyph Drop Shadows (Amends `objlib.py` & `hands.py`)
 
@@ -853,10 +851,10 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
   * `face_flat_hand()`: the back of a flat hand with the four fingers held together side by side, the palm drawn last over their roots, and the thumb along the index side. Used for `🫡 🤭 🫢 😱 🥱`.
   * `face_point_fist()`: a palm-view fist with the index raised. The curled fingers are staggered knuckle stubs side by side, and the thumb folds across them. Used for `🤔 🤫`.
   * No white gloss blobs on skin (`🫣`).
-  * **Edge line:** yellow on yellow needs more than a shadow. `hand_v2()` draws a translucent burnt-orange edge (`HAND_EDGE`, `1.6px` visible) behind the whole hand and beside each digit that lies on another part. The palm gets no edge where it covers the finger roots. Monkey hands get the same in dark brown. This is the one exception to §12.7.
+  * **Edge line:** yellow on yellow needs more than a shadow. `hand_v2()` draws a translucent burnt-orange edge (`HAND_EDGE`, `1px` visible at `80%`, `60%` between digits) behind the whole hand and beside each digit that lies on another part. The palm gets no edge where it covers the finger roots. Monkey hands get a thinner one (`~0.8px`) in dark brown. The heavier `1.6px` line dates from the glossy ramps; on matte faces it reads as a sticker outline. Never drop the line altogether: without it the hands melt into the face at `48px`. This is the one exception to §12.7.
   * `😱` hands follow the cheek contour (wrists in, fingertips out). `🥱` holds a hand in front of the lower half of the open mouth and has no tear.
   * `face_flat_hand(split=…)` parts the fingertips into a V between middle and ring finger while the roots stay inside the palm. `🫣` uses it so the eye peeks through the gap; `🤗` uses a slight split for open, offered hands (neither is hand-built with crease lines).
-* **Tongue out (`😛 😜 😝 🤪 😋 🥵`):** use `tongue_out()` (or `grin_tongue()` for the standard grin). The tongue is one shape swept along a root-bend-tip curve. Its broad base lies on the mouth floor under the lip seam and fades into the throat; it narrows where it crosses the lower lip, covers the seam there, then swells to a rounded tip. The berry edge line exists only outside the mouth and fades in at the lip. Rejects: a closed outline visible inside the cavity (reads as a sticker), and a tab pasted under a closed smile line. `😋` is the one closed mouth: its tongue starts at the middle of the ink line, laps over the lower half of it, runs square to the curve at that point, and is shaded where the lips part (`cast=`). Animals follow the same logic: `🐶 🦮` have an open mouth behind the tongue.
+* **Tongue out (`😛 😜 😝 🤪 😋 🥵`):** use `tongue_out()` (or `grin_tongue()` for the standard grin). The tongue is one shape swept along a root-bend-tip curve. Its broad base lies on the mouth floor under the lip seam and fades into the throat; it narrows where it crosses the lower lip, covers the seam there, then swells to a rounded tip. The berry edge line (`1.1px`) exists only outside the mouth and fades in at the lip. No sheen stroke: the tongue is matte. Rejects: a closed outline visible inside the cavity (reads as a sticker), and a tab pasted under a closed smile line. `😋` is the one closed mouth: its tongue starts at the middle of the ink line, laps over the lower half of it, runs square to the curve at that point, and is shaded where the lips part (`cast=`). Animals follow the same logic: `🐶 🦮` have an open mouth behind the tongue.
 * **Sibling grins must differ at `16px`:**
   * `😃` has visibly bigger eyes than `😀` (`rx 10.6 × ry 15.2` vs. Tier-2).
   * `😁` and `😄` have smiling closed-eye arcs, never open eyes.
@@ -870,13 +868,15 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 * **Marks that sit on the UI background, not on the face, use a mid-value colour.** The head-motion arcs of `🙂‍↔️ 🙂‍↕️` are rose `#F25782` with a `#FFC2D3` ridge, the same colour as the People motion lines. Plum face ink is reserved for features drawn on the face, because it disappears on `#1E1F22`.
 * **Near-black objects get an inner rim.** `🖤` carries a periwinkle (`#B3BCFF`, `50%`, `5px`, `blur 1.2`) rim stroke clipped inside the heart and shifted up-left, so only the lower-right edge (away from the key light) lights up. It separates the heart from dark UI at `16px` and never haloes on white (the §15.2 dark-skin rule applied to an object).
 * **Steam and breath puffs (`😤 😮‍💨`)** sit clear of the mouth corners. `😤` steam leaves two small nostrils as thin jets that swell into puffs over the cheeks, never as loose clouds.
+* **Folds in clouds on faces (`😶‍🌫️ 😮‍💨 😤`):** a few tapered folds show that the lobes overlap. Each fold starts at a notch in the outline, follows the rim of the front lobe for about `40–60°` over the lobe behind it, and fades to a point. Use periwinkle (`#A7B2DB` or the cloud's own hem colour), at most `2px` wide, and at most one fold per notch. Stagger the notches: folds that face each other read as a ring, and folds in line read as an S. No full circle arcs and no fold that starts inside the cloud.
 * **Props that overflow** (hats, hearts, clouds, tissues, tears) may use the `4..124` trim zone but must keep every blur tail inside the guard (§12.2).
 
 ### 14.3 Cat, Monkey and Creature Faces
 
 * **Cat ears are part of the head silhouette.** Ear bases are tucked **inside** the head circle and the outer ear edge leaves the circle **tangentially**. A flat "shelf" where an ear meets the cheek is a rejection. Inner ear = pink gradient; whiskers = `2` strokes per side, `≥2.4px`, warm brown.
 * Monkey faces: brown plush ramp (Brown/Wood family), cream muzzle and eye patches, plum eyes with Tier-2 catchlights; hands are plump mitten hands with **unambiguous coverage** (eyes / ears / mouth). Finger seams run only between the touching fingers and stop at the palm's top edge, and there is no thumb crease (§15.5 D.15). The two hands touch only at an edge: `🙈`'s thumbs point outward, and `🙊`'s hands meet fingertip to fingertip over the mouth with the thumbs tucked, never crossing (§15.5 E.16).
-* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements carry the periwinkle hem. `👺`'s long nose droops from between the eyes to a bulb beside the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its eyes are Tier-2 size.
+* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements carry the periwinkle hem. `👺`'s long nose grows from a broad base with one nostril between the eyes and tapers to a small rounded tip at the lower-left edge of the face. It has no bulb, and it stays clear of the pupils and the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its gold eyes are `28 × 25` with plum pupils of `13.2 × 15.6`.
+* **Detail on creature faces goes on hard or layered parts, not on blank skin, fur or cloth.** Horns carry three tapered growth ridges, the same set on `😈 👿 👹`. `💀` has one unbranched crack from the crown edge, and `☠️` inherits it. `💩` has fold grooves along its tiers, `👺` has two strands in each white brow, and `🤖` has corner rivets, an antenna collar and grooved ear bolts. Tried and removed: crown stripes on the cat faces (they read as claw marks, then as stuck-on tabs, and crowd the brows of `🙀 😿`), hem folds on `👻` (a bib, then tusks) and curl seams on `🤡` hair (dirt, because only a sliver of hair shows).
 
 ### 14.4 Hearts and Emotion Symbols
 
@@ -952,7 +952,7 @@ A full render review of every hand found the same handful of construction mistak
 9a. **A loop made by two digits (`👌`) sits outside the palm.** The index curls out of the palm's upper-left edge and the thumb rises from the thenar side, meeting at the far side with a clear hole. Both roots are inside the palm, and the loop chains carry no sheen. A loop centred on the palm edge is half covered and reads as a knob.
 9b. **A folded thumb on a smiley fist (`🤔 🤫`)** follows `melt()`: the tip half casts the shadow and the root half is drawn without shadow or sheen, rooted well inside the palm. It never ends in a round knob past the palm edge.
 
-9c. **Wrists.** A hand without a sleeve has no wrist: the palm closes in the rounded heel of rule 7. A hand with a cuff always has one: the palm narrows into a straight wrist that runs **inside** the cuff, and the cuff is drawn over it (`👆 👇 👈 👉 🫱 🫲 🫳 🫴 🤛 🤜 🫵`). A ball-shaped palm resting against a sleeve is a reject.
+9c. **Wrists.** A hand without a sleeve has no wrist: the palm closes in the rounded heel of rule 7. A hand with a cuff always has one: the palm narrows into a straight wrist that runs **inside** the cuff, and the cuff is drawn over it (`👆 👇 👈 👉 🫱 🫲 🫳 🫴 🤛 🤜 🫵`). A ball-shaped palm resting against a sleeve is a reject. Every cuff carries one hem seam (`hem_seam()`): a single line in the ramp's shadow colour, `1.5px`, opacity `.42`, parallel to the opening the hand comes out of, at 30% of the cuff's depth and clipped to the cuff. No buttons, stitches or second line.
 
 **C. Curled fingers**
 
@@ -1020,7 +1020,7 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 * **Necks are columns, not balls.** Every bust neck comes from `core.neck_d()`: straight sides from under the jaw that end in the neckline. `neck_stops()` shades it, deepest under the chin and lit at the collar. Rejects: an ellipse under the chin, a neck brighter than the jaw above it, and a cast shadow round the neck.
 * **Feeding (`🤱`, `🧑‍🍼` family):** the swaddled baby lies along the parent's forearm. Its head (`cradled_baby()`) is a newborn in profile: big cranium, full cheek, button nose, closed eye, fine hair. `🤱` draws the shirt aside and the baby is latched to the breast; the bottle version holds the teat at the mouth. The parent looks down. No cloth over the baby's face.
 * **Pregnancy (`🤰 🫃 🫄`, `pregnant_side()`)** is a side profile facing left: the belly is the widest part of the outline and the near hand rests on it.
-* **Hairy creature (`🫈`, `sasquatch_lane_B.py`)** is a sasquatch: cone-shaped head set into the shoulders, heavy brow, bare tan face, long arms, big feet, matted fur (`shag()`). Never a human face with hair around it.
+* **Hairy creature (`🫈`, `sasquatch_lane_B.py`)** is a sasquatch: cone-shaped head set into the shoulders, heavy brow, bare tan face, long arms, big feet, matted fur (`shag()`) that hangs in tiers: two on the torso and one on each upper arm, each ending in its own row of locks with a contact shadow. No loose V ticks on the coat and no pale gloss strokes (R15, R22). Never a human face with hair around it.
 * **Boards and skis:** each foot stands on its own ski or flat across the board, and `ride()` turns rider and board together. `⛷ 🏂` go down a snow slope. `🏄` is barefoot with both feet planted. `🧗` is on the rock face, hands and feet on holds. `👯` dances. `🧖` is a towel-wrapped bust behind a bank of steam.
 * **Open mouths at figure scale** use `open_mouth_xml()`: a wide smile with an upper tooth band and a tongue, or clenched teeth (`🏋️`). As on the smileys, the plum lip line is drawn over teeth and tongue so both sit inside the mouth. Never a plain dark wedge.
 * **Kiss (`💏` and its sequences):** the two heads lean toward each other and the faces meet, with puckered lips at the point of contact. Closed eyes and a heart alone are not a kiss: `💏` must differ from `💑` at `24px`.
@@ -1030,6 +1030,8 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 * **Cradling hands (`🤰 🫃 🫄`, `plump_hand()`):** fingers held together and drawn under the palm, one gradient wide enough that the fingertips never reach the red edge stop, one soft contact shadow on the belly, and no gloss blob or seam lines.
 * **Spread fingers carry no seams** (`👌`: the three raised fingers fan apart). A foreshortened finger (`🫵`) carries no knuckle crease.
 * **Generic uniforms carry no national symbols** (an astronaut gets mission patches, not a flag).
+* **Uniform marks:** shoulder boards, yokes and sashes follow the shoulder curve of that figure's own torso and run to its edge; none ends in a straight cut in the middle of the shirt. Clip added marks to a slightly smaller copy of the torso (`on_shirt()` in `roles_lane_A.py`), because a second antialiased edge on the silhouette thickens it.
+* **Shoes:** only running and sports shoes and climbing shoes carry a sole strip. Everyday shoes stay plain: a quiet sole was tried on `🚶 🧍 🕺` and does not show at `48px`.
 * **Gendered facial hair follows the gender:** a mustache or beard appears only on the `♂` variant (`🧞‍♂️`), never on the neutral or `♀` versions. Single gender-neutral stems such as `👲` (person with skullcap) have none.
 * **Prop shadows stay on the receiver:** a prop's contact shadow is clipped to the shirt (or to the hair, for crowns and halos) via `shadow(on=...)`, never spilling past the figure (§12.8).
 * **Headgear and hair:** caps and helmets fit the skull, with the brim growing out of the hem above the eyes. Hair comes out from **under** the hat, flush with its edge, and hangs behind the ear (`_hair_under_hat()`), so the neutral, `♀` and `♂` variants differ. A full hairstyle drawn behind a hat shows as a loose crescent beside the dome and is a reject. On busts, a hat narrower than the hair (`🧙`) sets `Actor.hair_top` so no hair shows above the brim.
