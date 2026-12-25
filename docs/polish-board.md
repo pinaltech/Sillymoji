@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 3 are done and on `main`.
-- Directory 4, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d04-int` (`polish/d04-int`), nothing sent back. Shared fixes committed there: rims, `path_bbox()` reads arcs, extended horns and bells follow `1f508`/`1f514`. Running: `spec-reviewer` `d04-spec` (detached copy). Then paste, artwork for new rules, CHANGELOG, `land.sh d04`, report; then the letter scale fix, then directory 5.
+- Directory 4, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d04-int` (`polish/d04-int`), nothing sent back. Shared fixes committed there: rims, `path_bbox()` reads arcs, extended horns and bells follow `1f508`/`1f514`. Running: `spec-reviewer` `d04-spec` (run 1f89a7a9, detached copy). Meanwhile I tune the letter scale fix in `../worktrees/sillymoji-let` (`polish/let`, on top of d04-int). Then paste, artwork for new rules, CHANGELOG, `land.sh d04`, report; then the letter scale fix, then directory 5.
 
 ## Directories
 
