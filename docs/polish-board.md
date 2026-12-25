@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directory 1 is done and on `main`.
-- Directory 2, step 6/7: all five lanes reviewed and merged in `../worktrees/sillymoji-d02-int` (`polish/d02-int`, merge 7433891f). Unused helpers removed. Running: follow-up artist `d02-F` (cwd the integration worktree; `1f304 1f30d 1f6a5 1f6a6`, roofs of `26ea 1f689`, stripes of `1f68c 1f68e 1f690 1f69a 1f69b`) and `spec-reviewer` `d02-spec` (cwd the detached copy `../worktrees/sillymoji-d02-spec`, input `../worktrees/notes/d02-spec/proposals.md`).
+- Directory 2, step 6/7: all five lanes reviewed and merged in `../worktrees/sillymoji-d02-int` (`polish/d02-int`, merge 7433891f). Unused helpers removed. Follow-up `d02-F` is done and approved. Running: `spec-reviewer` `d02-spec` (cwd the detached copy `../worktrees/sillymoji-d02-spec`, input `../worktrees/notes/d02-spec/proposals.md`).
 - Then: look at the follow-up, paste accepted texts, checks, squash, land, clean up, directory 3 (lanes cut in `../worktrees/tools/d03.py`; rerun it for fresh lessons, then `lanes.py d03.json`).
 
 ## Directories
@@ -45,13 +45,14 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d02-F` and `d02-spec`, see above. The five d02 artists are done.
+Only `spec-reviewer` `d02-spec` (run fa5455cb). The five d02 artists are done.
 
 ## Tools of mine, outside the repo
 
 - `../worktrees/tools/lanes.py SPEC.json [--check]` checks lane coverage, then makes worktrees, stem files and `brief.md` per lane.
   `../worktrees/tools/d01.py` writes the spec for directory 1; copy it for the next ones. `contest: true` for under 10 designs.
 - Launch with the `subagent` tool, `tasks` with `cwd` per worktree; the task text points at the brief.
+- `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
 ## Lessons for later briefs
