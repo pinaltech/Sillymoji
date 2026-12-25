@@ -256,9 +256,9 @@ White shapes (clouds, ghosts, standalone teeth, eyeballs, snowmen, rice, paper, 
 | **`U+1F3FE` Medium-Dark** | `#CC8E66` | `#A1623F` | `#753B31` | `#592330` | `#B3586E` |
 | **`U+1F3FF` Dark** | `#96624D` | `#6B3E33` | `#47212B` | `#301221` | `#8A405C` |
 
-| Hair Swatch Ramp | Highlight (`0%`) | Mid Body (`38%`) | Shadow (`78%`) | Core (`100%`) | Sheen Ribbon |
+| Hair Swatch Ramp | Highlight (`0%`) | Mid Body (`38%`) | Shadow (`78%`) | Core (`100%`) | `sheen` Token (no ribbon, §03) |
 | --- | --- | --- | --- | --- | --- |
-| **Dark Espresso-Plum** *(lightened)* | `#80627C` | `#583754` | `#2B1627` | `#1E0E1C` | `#8F738A` (`44%`) |
+| **Dark Espresso-Plum** *(lightened)* | `#80627C` | `#583754` | `#4F3350` | `#46304E` | `#A688A2` (`44%`) |
 | **Warm Chestnut** | `#CF8E61` | `#94523A` | `#612D2B` | `#451C24` | `#E8AA7C` (`44%`) |
 | **Golden Blonde** | `#FFF5A3` | `#F5C445` | `#CC812E` | `#964E29` | `#FFFCE0` (`50%`) |
 | **Red / Ginger (`U+1F9B0`)** | `#FFAF66` | `#E05A2B` | `#B03235` | `#7D1E2E` | `#FFD4A3` (`48%`) |
@@ -1265,7 +1265,7 @@ Components are standalone single-code-point files in `src/regular/03-components/
 * **Skin tones** (`1F3FB–1F3FF`): `98 × 98`, `rx 22` satin tiles poured straight from `tokens/palette.json`, as one uninterrupted surface (no inset tile, no pasted shine bar).
 * **Hair styles** (`1F9B0–1F9B3`): one shared bust seen **from behind** on a pearl tile (slate tile for white hair): long wavy red hair, a round curly cloud, a white bob, a bald head. The back view fills the tile with hair and avoids a blank face; a loose tuft reads as a leaf, feather or claw.
 * **Dark tiles separate from dark UI.** `1F3FE`, `1F3FF` and the slate `1F9B3` tile carry a periwinkle (`#B3BCFF`, `5px`, `blur 1.2`, `50%`; `38%` on `1F3FE`) rim stroke clipped inside the tile and shifted up-left (`inner_rim()`), so only the lower-right edge lights up.
-* **Subjects are cropped by the tile, never cut short above it.** The shoulders run off the tile's bottom edge and are clipped by it.
+* **Subjects are cropped by the tile, never cut short above it:** the shoulders run off its bottom edge (§12.10).
 * **Curls are coils, not balls.** `1F9B1` is one shaded cloud with a scalloped edge; curls are soft spiral grooves of varied size and direction on that single volume. Shading each curl on its own reads as grapes or chocolates.
 
 ---
