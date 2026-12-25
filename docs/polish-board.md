@@ -11,8 +11,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - Directories 1 to 9 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
 - **Directory 10, step 6/7.** The five lanes are reviewed, approved (tones too) and merged in `../worktrees/sillymoji-d10-int`; full regen is clean.
-  - Running there: `d10-F` (hats, hips of the holding-hands pairs, bottle arm, `seam_lip`, finger shade on `1f3fe 1f3ff`, white belts of `1f482`, `review.py regen`).
-  - `spec-reviewer` for d10 in `sillymoji-d10-spec`.
+  - `d10-F` finished eight repairs (approved); resumed for the last two: hips of `1f939` (`stand_legs()`), cradling arm of `1f931 1f37c`. Spec texts are pasted.
+  - `spec-reviewer` finished.
 
 ## Directories
 
