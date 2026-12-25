@@ -51,6 +51,7 @@ Second `d02-F` follow-up only.
 - `../worktrees/tools/lanes.py SPEC.json [--check]` checks lane coverage, then makes worktrees, stem files and `brief.md` per lane.
   `../worktrees/tools/d01.py` writes the spec for directory 1; copy it for the next ones. `contest: true` for under 10 designs.
 - Launch with the `subagent` tool, `tasks` with `cwd` per worktree; the task text points at the brief.
+- `../worktrees/tools/paste_spec.py REPORT.md`, run in the integration worktree, pastes a reviewer report (Current/New pairs and path tables); check its SKIP lines.
 - `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
