@@ -10,8 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directory 1 is done and on `main`.
-- Directory 2, step 6/7: all five lanes reviewed and merged in `../worktrees/sillymoji-d02-int` (`polish/d02-int`, merge 7433891f). Unused helpers removed. Follow-up `d02-F` is done and approved. Running: `spec-reviewer` `d02-spec` (cwd the detached copy `../worktrees/sillymoji-d02-spec`, input `../worktrees/notes/d02-spec/proposals.md`).
-- Then: look at the follow-up, paste accepted texts, checks, squash, land, clean up, directory 3 (lanes cut in `../worktrees/tools/d03.py`; rerun it for fresh lessons, then `lanes.py d03.json`).
+- Directory 2, step 7: lanes and first follow-up merged and approved in `../worktrees/sillymoji-d02-int` (`polish/d02-int`), accepted spec texts committed there. Running: second follow-up (resumed `d02-F`) on `1f691 1f692 1f694 1f3a2 2708 1f6e9 1f3d6`, which must follow the new rules. Then look, CHANGELOG, `land.sh d02`, report, directory 3 (rerun `d03.py`, then `lanes.py d03.json`).
 
 ## Directories
 
@@ -45,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only `spec-reviewer` `d02-spec` (run fa5455cb). The five d02 artists are done.
+Second `d02-F` follow-up only.
 
 ## Tools of mine, outside the repo
 
@@ -76,8 +75,11 @@ Only `spec-reviewer` `d02-spec` (run fa5455cb). The five d02 artists are done.
 
 None yet.
 
+- d02: R22 (seams end at an edge or another seam, clipped), R17 (no window crosses on mosque, synagogue, temple, shrine), §20.4 (full-length livery stripes; roof signs before the body), §20.1 (scenic cards), §20 (`dark_rim` offset on small parts), §12.10 (no dark fringe around a light part), §06 row 05, about 60 stale paths. Rejected: lamps clear of stripes, spokes, building surfaces recipe, mountains recipe.
+
 ## For later directories
 
+- §12.10 fringes to fix: `1f3bd` (d03, armhole trim), `1f458` (d04, white cuffs), `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
 - d04 `08-objects`, to follow the new R12: `1f941` (hoop should follow the head's front edge, `media.py`), `1f526` (grip lines, `light.py`), `1f52d` (gold rings, slight curve, `tools.py`).
 - d05 `09-symbols`, own task for one lane: `symlib.f()` rounds the glyph matrix in `Shape.render()` and `_outline()` to two decimals, so outlined letters are up to 20% too large or small and about 1px off centre. Fix it with six significant digits, keep the letter sizes people see now (adjust the `size` arguments), and correct the centring. Reaches symbols, objects, activities, travel (`$` 1f3e6, `H` 1f3e8, `24` 1f3ea have shifted centres in `travel/build.py` to cancel it) and extended waves. Details in `../worktrees/notes/d02-A/shared.md`.
 
