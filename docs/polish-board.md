@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 12 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 13, step 7:** picked bottle D, committed in `../worktrees/sillymoji-d13-int`. A `spec-reviewer` judges its one proposal (§25.2 glass edge). Then paste, land, directory 14.
+- Directories 1 to 13 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 14, step 4:** contest of five artists running.
 
 ## Directories
 
@@ -28,8 +28,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 10 | `regular/02-people-body` | 390 | done |
 | 11 | `preview/02-people-body` | 1 | done |
 | 12 | `preview/04-animals-nature` | 2 | done |
-| 13 | `preview/05-food-drink` | 1 | in progress |
-| 14 | `preview/06-travel-places` | 1 | todo |
+| 13 | `preview/05-food-drink` | 1 | done |
+| 14 | `preview/06-travel-places` | 1 | in progress |
 | 15 | `extended/01-smileys-emotion` | 13 | todo |
 | 16 | `extended/02-people-body` | 29 | todo |
 | 17 | `extended/04-animals-nature` | 9 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer` in `sillymoji-d13-spec`.
+Directory 14, lanes A to E, worktrees `../worktrees/sillymoji-d14-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -92,6 +92,7 @@ Only the `spec-reviewer` in `sillymoji-d13-spec`.
 - A contact shadow is a dark shade of the surface's own colour (Shader 4), never orange on violet, red, white or brown.
 - A cool rim belongs on the dark part only, never over gold, red, white or pink parts of the same subject, and not on parts under about 8px.
 - A stalk, antenna, tuft or tail starts behind the body it grows from; rings and bands on it run edge to edge.
+- Two level dots over a round thing read as a face (`1fa7f`): move them to one side, or off.
 - A contact shadow is never lighter than its surface: a white part on a dark one gets `shadow=` in `P()`/`L()` with the `deep` of the surface (§12.8).
 - A trim, hem or sole along an outline fills the outline itself, and the part under it ends short (§12.10); insetting the trim leaves a dark hairline.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
@@ -104,6 +105,7 @@ Only the `spec-reviewer` in `sillymoji-d13-spec`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d13: §25.2 shortened. Rejected: glass edge past the liquid line.
 - d12: §12.8 (a contact shadow is never lighter than its surface; `shadow=` in `objlib.P()`), two shortenings.
 - d10: §12.10 (a trim fills the outline), §15.6 (garment parts along the outline, kiss), §15.7 (busts too, hips against the hem), R15 (skin), §15.5 rule 14 shade values, §15 shortened. Rejected: recipes for soles and shirts, thumb shadow, heart shadow.
 - d09: §22.2 (cool rim only on dark parts, swan), §12.8 (`sh=True` on parts that receive shadows), §21.1 and R22 shortened. Rejected: eye-size range for faces, rings on horns, petal creases, belly recipes in §12.10.
@@ -115,6 +117,7 @@ Only the `spec-reviewer` in `sillymoji-d13-spec`.
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
 - Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
   `1f371` (`nori`), `1f3ef` (teal roofs, `rock` base), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
+- `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 ## For later directories

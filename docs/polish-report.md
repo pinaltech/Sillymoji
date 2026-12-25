@@ -107,3 +107,9 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - **Vulture (`1faca`):** a scalloped row of wing feathers with seams that end in the notches, one clean ruff, feet that grip the branch, wrinkles on the bare neck, tail seams, bark lines.
 - **Orchid (`1facb`):** tapered veins that grow out of the centre, ribs in the leaves, a crease in bud and sepals.
 - **Spec:** all five artists found the same gap on their own: a white part on a dark one cast a pale glow instead of a shadow. §12.8 now says a contact shadow is never lighter than its surface, and `objlib.P()` has a `shadow=` option for it. The reviewer found about 20 older glyphs with that glow; they are on the list for the final round.
+
+## 13. `preview/05-food-drink`: 1 of 1 design changed (c961335d, spec 85798c38)
+
+- Five artists, one bottle (`1fa7f`); I took the quietest version. All five saw the same faults: two level bubbles over a round ruby read as a face, the glass edge stopped at the liquid line, and the ruby looked like a cube.
+- **Changed:** the glass wall runs all round, the liquid surface ends at the glass, the ruby has a flat top with facets, the bubbles sit low and off centre, the foot has a seam.
+- **Spec:** one proposal on glass edges rejected, because §25.2 and R20 cover it. One repeated sentence in §25.2 is gone.
