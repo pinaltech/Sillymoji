@@ -9,10 +9,14 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 7 and the letter scale fix are done and on `main`.
-- Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
-- Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
-- Directory 8, step 6/7: five lanes reviewed (44 drawings, all approved) and merged in `../worktrees/sillymoji-d08-int` (`polish/d08-int`). `spec-reviewer` `d08-spec` is done: paste its report (`subagent-artifacts/b4e0e936*_output.md`) with `paste_spec.py` once `d08-F` ends, then have `d08-F` change the orange brow and mouth shadows of `1f608 1f47f` (and `1f479 1f621 1f92c 1f4a9`) to a dark shade of their own colour. Running: follow-up `d08-F` (sweat streams start flush at the outline, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()` units).
+- Directories 1 to 7 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 8, step 6/7.** The five lanes (44 drawings) are reviewed, approved and merged in `../worktrees/sillymoji-d08-int`
+  (branch `polish/d08-int`, merge 538e611b). Nothing is waiting to be sent back.
+  - Running there: follow-up artist `d08-F`, run `99006b55-3f38-4322-b869-86d5e977fa0f`, brief in its session, notes `../worktrees/notes/d08-F/`:
+    sweat streams on `1f605 1f613 1f625 1f630 1f975`, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()`
+    units, leaked shadows. Don't commit in that worktree while it runs.
+  - `spec-reviewer` for d08 is finished. Its accepted texts are not pasted yet.
+- Directories 9 and 10 are cut (`d09.py`, `d10.py`), checked, and ready to launch.
 
 ## Directories
 
@@ -46,7 +50,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d08-F`, see above.
+Only `d08-F`, see above. The worktrees `sillymoji-d08-A` to `-E` and `-spec` are finished with; `land.sh d08` removes them.
 
 ## Tools of mine, outside the repo
 
@@ -58,6 +62,18 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
 - `../worktrees/tools/flagtri2.sh WORKTREE BASE OUT` shows reference, base and current for changed regular flags.
 - `../worktrees/tools/ba.sh OUT FILES...` makes before (HEAD)/after pairs of uncommitted SVGs at 300px; `ba_small.sh` at 130px, `ba_dark.sh` on dark. Write sheets in one step and read them in the next.
+- `../worktrees/tools/count.py DIR` in an integration worktree counts changed SVGs and those that look different; use its number in the
+  CHANGELOG, the commit title and the report.
+- `../worktrees/tools/leak.py DIR` lists soft paint outside the silhouette (leaked shadows). Needs numpy; run it with the system Python.
+- `../worktrees/tools/spec_task.txt` is the standing part of every `spec-reviewer` task; put the directory, the path of `proposals.md`, the overlaps
+  and what a follow-up artist is already doing in front of it.
+- `lanes.py` reads the lessons below, so rerun `dNN.py` right before `lanes.py dNN.json`. Launch agents only after the worktree exists, never
+  in the same step (the agent files are found in the worktree's `.pi/agents`).
+- Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
+- The extended and symbols generators need `.venv/bin/python`. The extended generator takes about 30 seconds, the people generator many minutes.
+- Launch text that works: "Polish lane L of DIR. Your full brief is in <notes>/dNN-L/brief.md: read it first and carry it out completely, following
+  your agent instructions. Work only inside your own worktree (your working directory) and your notes folder. Work to the end without
+  asking questions, commit to your branch, and finish with the report your instructions describe."
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
 ## Lessons for later briefs
@@ -74,29 +90,23 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Details that failed: paper fringe as ticks (reads as stitches), a net as separate squares, a full second pass of lines on a small handle. Repeated ticks in a row nearly always read as stitches or thorns.
 - `DARK_RIM` in `objlib.py` takes `(opacity, (dx, dy))` for a narrow object; ask for an entry in shared.md.
 - Letters and digits stay as they are: their size is fixed in the symbols directory.
-- Shadows and blushes are clipped to the surface they fall on: a blur that leaks onto the background is invisible to lint. Scan for soft paint outside the silhouette (`../worktrees/notes/d08-F/leak.py` does it).
+- Shadows and blushes are clipped to the surface they fall on: a blur that leaks onto the background is invisible to lint. Scan for soft paint outside the silhouette (`python3 /home/julia/Work/PinalTech/worktrees/tools/leak.py DIR` does it).
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
 
 - d01: R8 (fine specks evenly spread, minimum distance), R12 (marks on a tube curve like its visible end), §25.2 (upright wall is one shape; a box is one silhouette), §06/§25.3 pickle, §25/§25.1/§26 file names, tamale row. All were EDIT verdicts.
+- d02: R22 (seams end at an edge or another seam, clipped), R17 (no window crosses on mosque, synagogue, temple, shrine), §20.4 (full-length livery stripes; roof signs before the body), §20.1 (scenic cards), §20 (`dark_rim` offset on small parts), §12.10 (no dark fringe around a light part), §06 row 05, about 60 stale paths. Rejected: lamps clear of stripes, spokes, building surfaces recipe, mountains recipe.
+- d03: R12 (tape and grips on a stick), R22 (balls), §12.9 (crossing translucent strokes share one path), §12.10 (trims and caps are not exempt), §20.4 (paired X marks), §20.1 (`clip=` follows `g.xf`). Rejected: bows, rim formula, marks in rings, repainted strands.
+- d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
+- d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
+- d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d07: §4.5 dark hair row and column title, §21.2 cropped subjects shortened. Rejected: curl and strand rules.
 
 ## Revisit list
 
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
-
-- d02: R22 (seams end at an edge or another seam, clipped), R17 (no window crosses on mosque, synagogue, temple, shrine), §20.4 (full-length livery stripes; roof signs before the body), §20.1 (scenic cards), §20 (`dark_rim` offset on small parts), §12.10 (no dark fringe around a light part), §06 row 05, about 60 stale paths. Rejected: lamps clear of stripes, spokes, building surfaces recipe, mountains recipe.
-
-- d03: R12 (tape and grips on a stick), R22 (balls), §12.9 (crossing translucent strokes share one path), §12.10 (trims and caps are not exempt), §20.4 (paired X marks), §20.1 (`clip=` follows `g.xf`). Rejected: bows, rim formula, marks in rings, repainted strands.
-
-- d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
-
-- d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
-
-- d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
-
-- d07: §4.5 dark hair row and column title, §21.2 cropped subjects shortened. Rejected: curl and strand rules.
 
 ## For later directories
 
@@ -119,9 +129,23 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - 2026-12-25: `git status` was clean, so work goes on `main`.
 - 2026-12-25: setup done. Both agents start with the right model, and `restart_self` is available.
 
+- For every directory: a lane's "faults noticed but not fixed" are read and either fixed in the follow-up, put on the revisit list or left with a reason.
+- Contest directories (under 10 designs): all five artists draw everything, the best version per design is taken whole.
+- d08: the anchors `1f600 1f979 1faeb 1f97a` keep their wider eye halo; the reviewer's text records it as locked.
+
 ## Next steps
+
+1. When `d08-F` ends: look at its glyphs (`review.py --base 538e611b sheet`, 460px, both themes) and read its report. Then in `sillymoji-d08-int`:
+   `python3 ../tools/paste_spec.py <artifacts>/b4e0e936-9222-4660-8705-9355ba92e648_spec-reviewer_output.md`, commit, and resume `d08-F` to change the orange
+   brow and mouth shadows of `1f608 1f47f` (violet faces) to dark violet, and of `1f479 1f621 1f92c 1f4a9` to dark crimson or dark brown (Shader 4).
+2. Look, `lint`, `count.py`, CHANGELOG line above "Tidier hair swatches", commit, `land.sh d08 src/regular/01-smileys-emotion "fix(smileys): ..." "docs(spec): ..."`,
+   section 8 in the report, board, commit.
+3. Directory 9: `python3 ../worktrees/tools/d09.py`, `lanes.py d09.json`, then launch five artists. Then directory 10 the same way (step 5 there also needs `tones`).
 
 The routine that works, per directory (NN):
 1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
 2. Merge all lanes into `../worktrees/sillymoji-dNN-int`, then one fresh `emoji-artist` there fixes the combined fault list and unifies treatments across lanes. At the same time one `spec-reviewer` in a detached copy `sillymoji-dNN-spec` judges all proposals, concatenated in `notes/dNN-spec/proposals.md`.
-3. `paste_spec.py`, resume the follow-up artist for artwork that new rules call for, CHANGELOG, `land.sh`, report, board, next directory. Cut the next lanes while agents run.
+3. `paste_spec.py`, resume the follow-up artist for artwork that new rules call for, `count.py`, CHANGELOG, `land.sh`, report, board, next directory. Cut the next lanes while agents run.
+
+After directory 25: section 4 of the prompt (revisit round, whole-set look, `check:generated` with `.venv/bin` first in PATH, fonts, parity, showcase, top of the
+report, before/after sheets in `.svg-loop/polish/`, clean-up, `Status: done`). The state before the whole job is commit 698a006a.
