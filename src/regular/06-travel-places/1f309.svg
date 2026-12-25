@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f309 desc-1f309">
   <title id="title-1f309">Bridge at night (U+1F309)</title>
-  <desc id="desc-1f309">Sillymoji bridge at night: bridge at night: a deep indigo card with a glowing orange suspension bridge, a crescent moon, stars and shimmering water</desc>
+  <desc id="desc-1f309">Sillymoji bridge at night: bridge at night: a deep indigo card with a glowing orange suspension bridge, a crescent moon, stars and the towers' reflections on dark water</desc>
 
   <defs>
     <linearGradient id="s1f309-vg1" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="116"><stop offset="0%" stop-color="#14164F" /><stop offset="55%" stop-color="#3A3FB5" /><stop offset="85%" stop-color="#9E5CFF" /></linearGradient>
@@ -44,6 +44,9 @@
     <clipPath id="s1f309-ic23"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
     <clipPath id="s1f309-ic24"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
     <clipPath id="s1f309-ic25"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
+    <clipPath id="s1f309-ic26"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
+    <clipPath id="s1f309-ic27"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
+    <clipPath id="s1f309-ic28"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
   </defs>
 
   <g id="layer-sky">
@@ -59,7 +62,7 @@
     <circle cx="106" cy="26" r="1.5" fill="#FFFCE0" />
   </g>
   <g id="layer-i5">
-    <circle cx="100" cy="38" r="1.5" fill="#FFFCE0" />
+    <circle cx="110" cy="42" r="1.5" fill="#FFFCE0" />
   </g>
   <g id="layer-p5">
     <g clip-path="url(#s1f309-p5-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f309-p5-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f309-p5-bounce)" /></g>
@@ -113,12 +116,21 @@
     <g clip-path="url(#s1f309-p21-cl)"><g clip-path="url(#s1f309-p21-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f309-p21-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f309-p21-bounce)" /></g></g>
   </g>
   <g id="layer-i23">
-    <g clip-path="url(#s1f309-ic23)"><path d="M 24 101.3 C 24 100.57 24.57 100 25.3 100 L 40.7 100 C 41.43 100 42 100.57 42 101.3 L 42 101.3 C 42 102.03 41.43 102.6 40.7 102.6 L 25.3 102.6 C 24.57 102.6 24 102.03 24 101.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+    <g clip-path="url(#s1f309-ic23)"><path d="M 28.5 97.3 C 28.5 96.57 29.07 96 29.8 96 L 45.2 96 C 45.93 96 46.5 96.57 46.5 97.3 L 46.5 97.3 C 46.5 98.03 45.93 98.6 45.2 98.6 L 29.8 98.6 C 29.07 98.6 28.5 98.03 28.5 97.3 Z" fill="#FFB35C" opacity="0.7" /></g>
   </g>
   <g id="layer-i24">
-    <g clip-path="url(#s1f309-ic24)"><path d="M 60 101.3 C 60 100.57 60.57 100 61.3 100 L 84.7 100 C 85.43 100 86 100.57 86 101.3 L 86 101.3 C 86 102.03 85.43 102.6 84.7 102.6 L 61.3 102.6 C 60.57 102.6 60 102.03 60 101.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+    <g clip-path="url(#s1f309-ic24)"><path d="M 31 103.3 C 31 102.57 31.57 102 32.3 102 L 42.7 102 C 43.43 102 44 102.57 44 103.3 L 44 103.3 C 44 104.03 43.43 104.6 42.7 104.6 L 32.3 104.6 C 31.57 104.6 31 104.03 31 103.3 Z" fill="#FFB35C" opacity="0.7" /></g>
   </g>
   <g id="layer-i25">
-    <g clip-path="url(#s1f309-ic25)"><path d="M 96 101.3 C 96 100.57 96.57 100 97.3 100 L 110.7 100 C 111.43 100 112 100.57 112 101.3 L 112 101.3 C 112 102.03 111.43 102.6 110.7 102.6 L 97.3 102.6 C 96.57 102.6 96 102.03 96 101.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+    <g clip-path="url(#s1f309-ic25)"><path d="M 33.5 109.3 C 33.5 108.57 34.07 108 34.8 108 L 40.2 108 C 40.93 108 41.5 108.57 41.5 109.3 L 41.5 109.3 C 41.5 110.03 40.93 110.6 40.2 110.6 L 34.8 110.6 C 34.07 110.6 33.5 110.03 33.5 109.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+  </g>
+  <g id="layer-i26">
+    <g clip-path="url(#s1f309-ic26)"><path d="M 88.5 97.3 C 88.5 96.57 89.07 96 89.8 96 L 105.2 96 C 105.93 96 106.5 96.57 106.5 97.3 L 106.5 97.3 C 106.5 98.03 105.93 98.6 105.2 98.6 L 89.8 98.6 C 89.07 98.6 88.5 98.03 88.5 97.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+  </g>
+  <g id="layer-i27">
+    <g clip-path="url(#s1f309-ic27)"><path d="M 91 103.3 C 91 102.57 91.57 102 92.3 102 L 102.7 102 C 103.43 102 104 102.57 104 103.3 L 104 103.3 C 104 104.03 103.43 104.6 102.7 104.6 L 92.3 104.6 C 91.57 104.6 91 104.03 91 103.3 Z" fill="#FFB35C" opacity="0.7" /></g>
+  </g>
+  <g id="layer-i28">
+    <g clip-path="url(#s1f309-ic28)"><path d="M 93.5 109.3 C 93.5 108.57 94.07 108 94.8 108 L 100.2 108 C 100.93 108 101.5 108.57 101.5 109.3 L 101.5 109.3 C 101.5 110.03 100.93 110.6 100.2 110.6 L 94.8 110.6 C 94.07 110.6 93.5 110.03 93.5 109.3 Z" fill="#FFB35C" opacity="0.7" /></g>
   </g>
 </svg>

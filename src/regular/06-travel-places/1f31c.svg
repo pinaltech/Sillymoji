@@ -3,7 +3,7 @@
   <desc id="desc-1f31c">Sillymoji last quarter moon face: last quarter moon face: the left half cream-lit with a friendly side-profile nose, closed smiling eye and curved smile, right half in violet shadow</desc>
 
   <defs>
-    <clipPath id="s1f31c-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f31c-p0-mask"><path d="M 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 C 72.84 8 80 33.07 80 64 C 80 94.93 72.84 120 64 120 Z" transform="matrix(-1 0 0 1 128 0)" /></clipPath>
     <radialGradient id="s1f31c-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
     <radialGradient id="s1f31c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f31c-p1-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 66 108 66 96 67 88 C 62 85 61 81 64 77 C 60 73 58 70 53 66 C 50 63 52 58 59 54 C 62 47 61 36 62 24 C 63 16 64 11 64 8 Z" transform="matrix(-1 0 0 1 128 0)" /></clipPath>
@@ -32,7 +32,7 @@
     <path d="M 38.95 49.43 C 40.03 46.47 42.85 44.5 46 44.5 C 49.15 44.5 51.97 46.47 53.05 49.43" fill="none" stroke="#3B1A2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-i7">
-    <path d="M 64 79 Q 54 83 46 74" fill="none" stroke="#3B1A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 61.5 79.6 Q 53.5 82.4 46 74" fill="none" stroke="#3B1A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-soft8">
     <g clip-path="url(#s1f31c-clip-guard)"><g filter="url(#s1f31c-blur-18)" opacity="0.48"><path d="M 40 62.5 C 43.87 62.5 47 64.51 47 67 C 47 69.49 43.87 71.5 40 71.5 C 36.13 71.5 33 69.49 33 67 C 33 64.51 36.13 62.5 40 62.5 Z" fill="#FF6BA6" /></g></g>

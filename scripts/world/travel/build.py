@@ -4,26 +4,68 @@ from objlib import *
 from reg import sym
 
 
+def shingles(g, roof, rows, pitch, ramp, x=64, half=62, w=1.5, op=0.32):
+    """Scalloped tile courses at heights `rows`, each offset by half a tile, cut flush at the roof edge."""
+    n = math.ceil(half / pitch)
+    d = " ".join(f"M {f(x - (n + (i % 2) / 2) * pitch)} {f(y)}" + f" q {f(pitch / 2)} {f(pitch * 0.72)} {f(pitch)} 0" * (2 * n + 1) for i, y in enumerate(rows))
+    I(g, d, RAMPS[ramp]["deep"], w=w, op=op, clip=roof)
+
+
+def courses(g, wall, box, row, length, color, w=1.2, op=0.4):
+    """Running-bond joints over `box`, cut flush at the wall edge."""
+    x0, y0, x1, y1 = box
+    d, i, y = [], 0, y0
+    while y < y1:
+        if i:
+            d.append(f"M {f(x0)} {f(y)} H {f(x1)}")
+        x = x0 + length * (0.5 if i % 2 else 1)
+        while x < x1:
+            d.append(f"M {f(x)} {f(y)} V {f(min(y + row, y1))}")
+            x += length
+        y, i = y + row, i + 1
+    I(g, " ".join(d), color, w=w, op=op, clip=wall)
+
+
+def bars(g, rects, cols=2, rows=1, w=1.6, op=0.85):
+    """White glazing bars that end exactly at the edge of each pane."""
+    d = []
+    for x, y, pw, ph in rects:
+        d += [rr(x + pw * k / cols - w / 2, y, w, ph, 0) for k in range(1, cols)]
+        d += [rr(x, y + ph * k / rows - w / 2, pw, w, 0) for k in range(1, rows)]
+    I(g, " ".join(d), "#FFFFFF", op=op)
+
+
+def flutes(g, x, y, w, h, color):
+    I(g, " ".join(f"M {f(x + w * k)} {y} V {y + h}" for k in (0.36, 0.64)), color, w=1.5, op=0.55)
+
+
 def house(g, wall="cream", roof="red", chim=True, door="wood", knob=(71, 98, 2), attic=True):
     if chim:
-        P(g, rr(84, 22, 14, 34, 3), "brown")
+        stack = rr(84, 22, 14, 34, 3)
+        P(g, stack, "brown")
+        courses(g, stack, (84, 22, 98, 56), 5.6, 9.4, "#6E3A26", w=1.3, op=0.5)
     P(g, rr(22, 56, 84, 58, 4), wall)
-    P(g, rpoly([(6, 64), (64, 12), (122, 64)], 6), roof, gloss=True)
+    gable = rpoly([(6, 64), (64, 12), (122, 64)], 6)
+    P(g, gable, roof, gloss=True)
+    shingles(g, gable, (29, 39.5, 50), 12, roof)
     P(g, "M 54 114 V 90 Q 54 80 65 80 Q 76 80 76 90 V 114 Z", door, sh=False)
-    I(g, Shape().disc(*knob), "#FFE03D")
-    windows(g, [(30, 74, 16, 16), (84, 74, 16, 16)], r=3)
-    for x in (38, 92):
-        I(g, f"M {x} 74 V 90 M {x - 8} 82 H {x + 8}", "#FFFFFF", w=1.6, op=0.85)
+    # round parts stay round when the whole house is squeezed by g.xf
+    sx, sy = (g.xf[0], g.xf[3]) if g.xf else (1, 1)
+    kx, ky = math.sqrt(sy / sx), math.sqrt(sx / sy)
+    I(g, ell(knob[0], knob[1], knob[2] * kx, knob[2] * ky), "#FFE03D")
+    panes = [(30, 74, 16, 16), (84, 74, 16, 16)]
+    windows(g, panes, r=3)
+    bars(g, panes, 2, 2)
     if attic:
-        P(g, circ(64, 44, 7), "glass", sh=False)
+        P(g, ell(64, 44, 7 * kx, 7 * ky), "glass", sh=False)
 
 
-@sym("1f3e0", "cozy house: cream walls, a red gable roof, brick chimney, wooden arched door and two glass windows")
+@sym("1f3e0", "cozy house: cream walls, a red shingled gable roof, brick chimney, wooden arched door and two glass windows")
 def _(g):
     house(g)
 
 
-@sym("1f3e1", "house with a garden: a cream house with a red roof, a leafy tree, a white picket fence and flowers")
+@sym("1f3e1", "house with a garden: a cream house with a red shingled roof, a leafy tree, a white picket fence and flowers")
 def _(g):
     P(g, rr(6, 101, 116, 14, 7), "green", bbox=(6, 95, 122, 115))
     g.xf = mm(T(-14, -2), S(0.82, 0.9, 64, 64))
@@ -36,16 +78,22 @@ def _(g):
         P(g, rr(8 + i * 11, 93, 7, 18, 3), "pearl", hem=True, sh=False)
     P(g, rr(6, 98, 80, 5, 2), "pearl", hem=True, sh=False)
     for x, c in ((28, "pink"), (58, "orange"), (94, "red")):
-        P(g, circ(x, 110, 3.6), c, sh=False, flat=True)
+        petals = Shape()
+        for k in range(5):
+            petals.disc(*arc_pt(x, 110, 2.2, 72 * k - 90), 1.75)
+        P(g, petals, c, sh=False, flat=True)
+        I(g, circ(x, 110, 1.3), "#FFE03D")
 
 
-@sym("1f3d8", "three houses in different colours clustered together with a taller white house set behind two small front houses")
+@sym("1f3d8", "three houses in different colours with shingled roofs, clustered together with a taller white house set behind two small front houses")
 def _(g):
     P(g, rr(36, 44, 56, 75, 3), "pearl", hem=True)
-    P(g, rpoly([(24, 50), (64, 10), (104, 50)], 5), "purple", gloss=True)
+    gable = rpoly([(24, 50), (64, 10), (104, 50)], 5)
+    P(g, gable, "purple", gloss=True)
+    shingles(g, gable, (24, 32, 40), 10, "purple", half=42, w=1.3)
     P(g, circ(64, 36, 5.5), "glass", sh=False)
     windows(g, [(56, 58, 16, 16)], r=3)
-    I(g, "M 64 58 V 74 M 56 66 H 72", "#FFFFFF", w=1.6, op=0.85)
+    bars(g, [(56, 58, 16, 16)], 2, 2)
     P(g, "M 57 119 V 102 Q 57 94 64 94 Q 71 94 71 102 V 119 Z", "wood", sh=False)
     g.xf = mm(T(-36, 26), S(0.52, 0.58, 64, 64))
     house(g, "cream", "red")
@@ -61,43 +109,55 @@ def _(g):
     windows(g, grid(94, 54, 2, 5, 8, 8, 13, 12), r=2)
     P(g, rr(26, 10, 66, 106, 5), "steel", gloss=True)
     I(g, "M 59 10 V 4", "#7682B4", w=3.6)
-    windows(g, grid(34, 20, 4, 7, 10, 8, 14.5, 12.5), r=2.5)
-    P(g, rr(52, 100, 24, 16, 3), "glass", sh=False)
-    I(g, "M 64 103 V 115", "#FFFFFF", w=1.6, op=0.8)
+    # the entrance takes the place of the two middle windows of the bottom row
+    windows(g, [q for q in grid(34, 20, 4, 7, 10, 8, 14.5, 12.5) if not (q[1] > 90 and 40 < q[0] < 70)], r=2.5)
+    P(g, rr(47, 97, 24, 19, 3), "glass", sh=False)
+    bars(g, [(47, 97, 24, 19)])
     g.xf = None
 
 
-@sym("1f3e3", "Japanese post office: a pearl building with a red hip roof, a round red sign with the white post mark and a glass door")
+HIP = "M 8 54 L 34 20 H 94 L 120 54 Q 64 48 8 54 Z"
+
+
+@sym("1f3e3", "Japanese post office: a pearl building with a red shingled hip roof, a round red sign with the white post mark and a glass door")
 def _(g):
     P(g, rr(18, 50, 92, 64, 4), "pearl", hem=True)
-    P(g, "M 8 54 L 34 20 H 94 L 120 54 Q 64 48 8 54 Z", "red", gloss=True)
+    P(g, HIP, "red", gloss=True)
+    shingles(g, HIP, (25, 34, 43), 12, "red")
     P(g, circ(64, 36, 14), "pearl", sh=False, hem=True)
     P(g, circ(64, 36, 11.5), "red", sh=False)
     P(g, Shape().glyphs("〒", 64, 36, 15, mode="box", grow=0.6), "pearl", sh=False)
-    windows(g, [(26, 72, 22, 20), (80, 72, 22, 20)])
+    panes = [(26, 72, 22, 20), (80, 72, 22, 20)]
+    windows(g, panes)
+    bars(g, panes)
     P(g, rr(54, 78, 20, 36, 3), "glass", sh=False)
 
 
-@sym("1f3e4", "post office: a cream building with a blue roof, a round blue plaque with a white envelope, a glass door and windows")
+@sym("1f3e4", "post office: a cream building with a blue shingled roof, a round blue plaque with a white envelope, a glass door and windows")
 def _(g):
     P(g, rr(18, 50, 92, 64, 4), "cream")
-    P(g, "M 8 54 L 34 20 H 94 L 120 54 Q 64 48 8 54 Z", "blue", gloss=True)
+    P(g, HIP, "blue", gloss=True)
+    shingles(g, HIP, (25, 34, 43), 12, "blue")
     P(g, circ(64, 36, 14), "pearl", sh=False, hem=True)
     P(g, circ(64, 36, 11.5), "blue", sh=False)
     I(g, rr(56, 31, 16, 11, 2), "#FFFFFF")
     I(g, "M 56.5 32 L 64 38 L 71.5 32", "#2B62F0", w=1.5)
-    windows(g, [(26, 72, 22, 20), (80, 72, 22, 20)])
+    panes = [(26, 72, 22, 20), (80, 72, 22, 20)]
+    windows(g, panes)
+    bars(g, panes)
     P(g, rr(54, 78, 20, 36, 3), "glass", sh=False)
 
 
-@sym("1f3e5", "hospital: a pearl building with a flat roof, a bold red cross sign, rows of windows and a glass entrance")
+@sym("1f3e5", "hospital: a pearl building with a flat roof, a bold red cross sign, a row of windows and a glass entrance")
 def _(g):
     P(g, rr(16, 30, 96, 86, 4), "pearl", hem=True)
     P(g, rr(12, 24, 104, 10, 4), "steel")
     P(g, cross_d_(64, 54, 17, 6.5), "red", gloss=True)
-    windows(g, grid(22, 78, 2, 1, 12, 14, 16, 0) + grid(78, 78, 2, 1, 12, 14, 16, 0))
+    panes = grid(22, 78, 2, 1, 12, 14, 16, 0) + grid(78, 78, 2, 1, 12, 14, 16, 0)
+    windows(g, panes)
+    bars(g, panes, 1, 2)
     P(g, rr(52, 84, 24, 32, 3), "glass", sh=False)
-    I(g, "M 64 84 V 116", "#FFFFFF", w=1.6, op=0.8)
+    bars(g, [(52, 84, 24, 32)])
 
 
 def cross_d_(cx, cy, a, b):
@@ -106,16 +166,17 @@ def cross_d_(cx, cy, a, b):
     return rpoly(pts, 2.5)
 
 
-@sym("1f3e6", "bank: a sandstone classical front with a pediment holding a gold coin, four thick columns against a dark recess and wide steps")
+@sym("1f3e6", "bank: a sandstone classical front with a pediment holding a gold coin, four thick fluted columns against a dark recess and wide steps")
 def _(g):
     shade = dict(highlight="#B9775A", core="#96543F", falloff="#7C3F36", deep="#532530", bounce="#A8546A")
     P(g, rr(15, 52, 98, 50, 1), shade, sh=False)
     P(g, rpoly([(8, 47), (64, 10), (120, 47)], [1.5, 5, 1.5]), "sand", gloss=True)
     P(g, circ(64, 32, 9.5), "gold", sh=False)
-    I(g, Shape().glyphs("$", 64, 32, 9.5, grow=0.5), "#8A3A22")
+    I(g, Shape().glyphs("$", 64.6, 30.9, 9.5, grow=0.5), "#8A3A22")
     P(g, rr(8, 46, 112, 11, 1.5), "sand", sh=True)
     for i in range(4):
         P(g, rr(16 + i * 27, 57, 15, 44, 3), "pearl", hem=True, sh=True)
+        flutes(g, 16 + i * 27, 60, 15, 37, "#A7B2DB")
     P(g, rr(8, 100, 112, 9, 2), "sand")
     P(g, rr(4, 108, 120, 11, 3), "sand")
 
@@ -124,114 +185,165 @@ def _(g):
 def _(g):
     P(g, rr(26, 14, 76, 102, 5), "rose", gloss=True)
     P(g, circ(64, 30, 12), "blue", sh=False)
-    I(g, Shape().glyphs("H", 64, 30, 12, grow=0.6), "#FFFFFF")
+    I(g, Shape().glyphs("H", 62.9, 31, 12, grow=0.6), "#FFFFFF")
     windows(g, grid(35, 48, 4, 4, 11, 9, 16, 13))
     P(g, rr(52, 100, 24, 16, 2), "glass", sh=False)
     I(g, "M 64 104 V 115.2", "#FFFFFF", w=1.6, op=0.8)
     P(g, rr(42, 98, 44, 8, 4), "blue", sh=True)
 
 
-@sym("1f3e9", "love hotel: a pink building with a big red heart sign on top, lit windows and a door")
+@sym("1f3e9", "love hotel: a pink building with a big red heart sign on top, two rows of blue windows and a purple door with a white heart")
 def _(g):
     P(g, rr(14, 40, 100, 76, 6), "pink", gloss=True)
     P(g, heart_d(64, 26, 22), "red", bbox=(40, 4, 88, 46), gloss=True)
-    windows(g, grid(24, 56, 4, 2, 14, 12, 21, 20))
+    windows(g, grid(25.5, 56, 4, 2, 14, 12, 21, 20))
     P(g, rr(50, 92, 28, 24, 3), "purple", sh=False)
-    P(g, heart_d(64, 96, 5), "pearl", sh=False)
+    P(g, heart_d(64, 104, 6), "pearl", sh=False)
 
 
-@sym("1f3ea", "convenience store: a low shop with a green sign band, a red-and-white striped awning, a big glass window and a glass door")
+@sym("1f3ea", "convenience store: a low shop with a green sign band with a white 24, a red-and-white striped awning, a big glass window and a glass door")
 def _(g):
     P(g, rr(12, 44, 104, 72, 5), "pearl", hem=True)
-    P(g, rr(12, 32, 104, 16, 4), "green")
-    I(g, Shape().glyphs("24", 64, 40, 9, grow=0.4), "#FFFFFF")
     for i in range(6):
-        P(g, f"M {12 + i * 17.3} 50 H {29.3 + i * 17.3} V 66 Q {20.65 + i * 17.3} 72 {12 + i * 17.3} 66 Z", "red" if i % 2 == 0 else "pearl", sh=False, hem=(i % 2 == 1))
+        x = 12 + i * 104 / 6
+        P(g, f"M {f(x)} 44 H {f(x + 104 / 6)} V 66 Q {f(x + 52 / 6)} 72 {f(x)} 66 Z", "red" if i % 2 == 0 else "pearl", sh=False, hem=(i % 2 == 1), bbox=(12, 44, 116, 72))
+    P(g, rpoly([(12, 32), (116, 32), (116, 48), (12, 48)], [4, 4, 0.5, 0.5]), "green")
+    I(g, Shape().glyphs("24", 65, 39, 9, grow=0.4), "#FFFFFF")
     windows(g, [(20, 78, 52, 30)])
+    bars(g, [(20, 78, 52, 30)], 3)
     P(g, rr(80, 78, 28, 38, 3), "glass", sh=False)
-    HL(g, "M 26 84 L 36 84", 3, 0.7)
+    I(g, "M 85 93 V 102", "#FFFFFF", w=2.4, op=0.85)
 
 
-@sym("1f3eb", "school: a cream building with a red-roofed clock tower, a pearl clock face, rows of windows and a front door")
+@sym("1f3eb", "school: a cream building with a red-shingled clock tower, a pearl clock face, a row of windows and an arched wooden door")
 def _(g):
     P(g, rr(12, 58, 104, 58, 4), "cream")
     P(g, rr(50, 20, 28, 40, 3), "cream")
-    P(g, rpoly([(44, 24), (84, 24), (64, 4)], 3), "red", gloss=True)
+    cap = rpoly([(44, 24), (84, 24), (64, 4)], 3)
+    P(g, cap, "red", gloss=True)
+    shingles(g, cap, (11.5, 17.5), 8, "red", half=22, w=1.3)
     P(g, circ(64, 38, 9), "pearl", sh=False, hem=True)
     I(g, "M 64 38 V 32 M 64 38 H 69", INKC, w=2.2)
     P(g, rr(10, 54, 108, 8, 3), "red")
-    windows(g, grid(19, 70, 2, 1, 14, 18, 18, 0) + grid(77, 70, 2, 1, 14, 18, 18, 0))
+    panes = grid(19, 70, 2, 1, 14, 18, 18, 0) + grid(77, 70, 2, 1, 14, 18, 18, 0)
+    windows(g, panes)
+    bars(g, panes, 1, 2)
     P(g, "M 54 116 V 94 Q 54 84 64 84 Q 74 84 74 94 V 116 Z", "wood", sh=False)
 
 
-@sym("1f3ec", "department store: a wide purple building with big glass window bands, a pink sign band and two flags on the roof")
+@sym("1f3ec", "department store: a wide purple building with big glass window bands, a pink sign band, two red flags on the roof and a glass entrance under a gold canopy")
 def _(g):
     P(g, rr(10, 36, 108, 80, 6), "purple", gloss=True)
     P(g, rr(30, 24, 68, 16, 5), "pink")
     for x in (24, 104):
         I(g, f"M {x} 36 V 10", "#5C678F", w=2.4)
         P(g, rpoly([(x, 10), (x + 14, 14), (x, 20)], 1.5), "red", sh=False, flat=True)
-    windows(g, [(18, 48, 92, 12), (18, 68, 92, 12)], r=3)
+    bands = [(18, 48, 92, 12), (18, 68, 92, 12)]
+    windows(g, bands, r=3)
+    bars(g, bands, 5)
     P(g, rr(46, 90, 36, 26, 3), "glass", sh=False)
+    bars(g, [(46, 90, 36, 26)])
     P(g, rr(40, 86, 48, 6, 3), "gold", sh=False)
+
+
+def plume(*puffs):
+    """One outline around a chain of discs in which each disc overlaps only its neighbours."""
+    joints = []
+    for (x0, y0, r0), (x1, y1, r1) in zip(puffs, puffs[1:]):
+        q = math.dist((x0, y0), (x1, y1))
+        base = math.degrees(math.atan2(y1 - y0, x1 - x0))
+        a = math.degrees(math.acos((r0 * r0 + q * q - r1 * r1) / (2 * q * r0)))
+        b = math.degrees(math.acos((r1 * r1 + q * q - r0 * r0) / (2 * q * r1)))
+        joints.append((base - a, base + 180 + b, base + a, base + 180 - b))
+    spans = [(joints[0][2], joints[0][0])]
+    spans += [(i[1], o[0]) for i, o in zip(joints, joints[1:])]
+    spans += [(joints[-1][1], joints[-1][3])]
+    spans += [(o[2], i[3]) for i, o in reversed(list(zip(joints, joints[1:])))]
+    order = list(puffs) + list(puffs[-2:0:-1])
+    return " ".join(arc(*puff, a0, a0 + (a1 - a0) % 360, move=(i == 0)) for i, (puff, (a0, a1)) in enumerate(zip(order, spans))) + " Z"
 
 
 @sym("1f3ed", "factory: a brown brick block with a steel sawtooth roof, two red-and-white chimneys puffing soft periwinkle smoke and a row of glass windows")
 def _(g):
-    smoke1 = Shape().disc(37, 30, 6).disc(38, 22, 8.5).disc(46, 16, 10)
-    smoke2 = Shape().disc(59, 30, 6).disc(63, 23, 8.5).disc(74, 17, 11).disc(87, 15, 9)
+    smoke1 = plume((37, 30, 6), (38, 22, 8.5), (46, 16, 10))
+    smoke2 = plume((59, 30, 6), (63, 23, 8.5), (74, 17, 11), (87, 15, 9))
     P(g, smoke1, "storm", hem=True, sh=False, bbox=(29, 6, 57, 36))
     P(g, smoke2, "storm", hem=True, sh=False, bbox=(53, 6, 96, 36))
     for x in (30, 52):
         P(g, "M %s 70 L %s 30 H %s L %s 70 Z" % (x, x + 2, x + 12, x + 14), "red", sh=True)
         P(g, rr(x + 1.5, 34, 11, 5, 1), "pearl", hem=True, sh=False)
-    P(g, rr(10, 60, 108, 56, 3), "brown")
-    P(g, "M 10 62 V 46 L 38 62 V 46 L 66 62 V 46 L 94 62 V 46 L 118 62 Z", "steel", gloss=False)
+    wall = "M 10 62.5 H 118 V 113 Q 118 116 115 116 H 13 Q 10 116 10 113 Z"
+    P(g, wall, "brown")
+    courses(g, wall, (10, 64, 118, 116), 7.4, 18, "#6E3A26", w=1.2, op=0.4)
+    P(g, "M 10 64 V 46 L 38 62 V 46 L 66 62 V 46 L 94 62 V 46 L 118 62 V 64 Z", "steel", gloss=False)
     windows(g, grid(18, 78, 3, 1, 16, 14, 24, 0))
     P(g, rr(94, 84, 16, 32, 2), "steel", sh=False)
 
 
-@sym("1f3ef", "Japanese castle: three tiers of white walls under curved teal-blue tile roofs with gold finials on a stone base")
+def eave(g, roof, x0, x1, y0, y1, n):
+    """Teal roof with tile ribs that fan out from the ridge and sweep outward like the hips."""
+    P(g, roof, "teal", gloss=True)
+    ribs = []
+    for k in range(1, n + 1):
+        t = 2 * k / (n + 1) - 1
+        x = (x0 + x1) / 2 + t * (x1 - x0) / 2
+        ribs.append(f"M {f(x)} {y0 - 2} Q {f(x + t * 3)} {f((y0 + y1) / 2)} {f(x + t * 13)} {y1}")
+    I(g, " ".join(ribs), RAMPS["teal"]["deep"], w=1.4, op=0.32, clip=roof)
+
+
+@sym("1f3ef", "Japanese castle: three tiers of white walls under curved teal-blue ribbed tile roofs with gold finials on a stone block base")
 def _(g):
-    P(g, rr(14, 100, 100, 18, 3), "rock")
+    base = rr(14, 100, 100, 18, 3)
+    P(g, base, "rock")
+    courses(g, base, (14, 102, 114, 118), 8, 20, "#3C3258", w=1.5, op=0.4)
     P(g, rr(24, 78, 80, 24, 2), "pearl", hem=True)
-    P(g, "M 4 84 Q 22 82 32 66 H 96 Q 106 82 124 84 Q 64 74 4 84 Z", "teal", gloss=True)
+    eave(g, "M 4 84 Q 22 82 32 66 H 96 Q 106 82 124 84 Q 64 74 4 84 Z", 32, 96, 66, 84, 9)
     P(g, rr(34, 52, 60, 16, 2), "pearl", hem=True)
-    P(g, "M 20 58 Q 34 56 42 42 H 86 Q 94 56 108 58 Q 64 50 20 58 Z", "teal", gloss=True)
+    eave(g, "M 20 58 Q 34 56 42 42 H 86 Q 94 56 108 58 Q 64 50 20 58 Z", 42, 86, 42, 58, 7)
     P(g, rr(46, 32, 36, 12, 2), "pearl", hem=True)
-    P(g, "M 34 38 Q 46 36 52 22 H 76 Q 82 36 94 38 Q 64 30 34 38 Z", "teal", gloss=True)
+    eave(g, "M 34 38 Q 46 36 52 22 H 76 Q 82 36 94 38 Q 64 30 34 38 Z", 52, 76, 22, 38, 5)
     for x in (50, 78):
         P(g, rpoly([(x, 12), (x + 4, 22), (x - 4, 22)], 1.5), "gold", sh=False)
     windows(g, [(40, 84, 8, 10), (60, 84, 8, 10), (80, 84, 8, 10)], "navy", r=2)
 
 
-@sym("1f3f0", "castle: a pearl-lavender keep and two side towers with purple cone roofs, red flags, an arched gate and slit windows")
+@sym("1f3f0", "castle: a pearl-lavender keep and two side towers with purple shingled cone roofs, a red flag, a gate wall with battlements, an arched gate and slit windows")
 def _(g):
     for x in (14, 86):
         P(g, rr(x, 58, 28, 58, 3), "pearl", hem=True)
-        P(g, rpoly([(x - 3, 62), (x + 31, 62), (x + 14, 24)], 3), "purple", gloss=True)
+        cone = rpoly([(x - 3, 62), (x + 31, 62), (x + 14, 24)], 3)
+        P(g, cone, "purple", gloss=True)
+        shingles(g, cone, (36, 44, 52), 8.5, "purple", x=x + 14, half=18, w=1.3)
         I(g, rr(x + 12, 74, 4, 12, 2), INKC)
-    P(g, rr(40, 70, 48, 46, 2), "pearl", hem=True, sh=True)
-    for i in range(5):
-        P(g, rr(42 + i * 9.5, 63, 6, 8, 1), "pearl", hem=True, sh=False)
-    P(g, rr(46, 44, 36, 28, 3), "pearl", hem=True)
-    P(g, rpoly([(42, 48), (86, 48), (64, 8)], 3), "purple", gloss=True)
+    P(g, rr(46, 44, 36, 30, 3), "pearl", hem=True)
+    cone = rpoly([(42, 48), (86, 48), (64, 8)], 3)
+    P(g, cone, "purple", gloss=True)
+    shingles(g, cone, (21, 29, 37), 9, "purple", half=24, w=1.3)
     I(g, "M 64 10 V 2", "#5C678F", w=2)
     P(g, rpoly([(64, 2), (80, 6), (64, 11)], 1.5), "red", sh=False, flat=True)
+    # one outline for the gate wall and its battlements, so no edge runs between them
+    top = " ".join(f"V 64 H {f(47.6 + i * 9.6)} V 70" + (f" H {f(51.6 + i * 9.6)}" if i < 4 else "") for i in range(5))
+    P(g, f"M 42 70 {top} V 116 H 42 Z", "pearl", hem=True, sh=True)
     P(g, "M 52 116 V 94 Q 52 80 64 80 Q 76 80 76 94 V 116 Z", "plum", sh=False, flat=True)
-    I(g, rr(61, 56, 6, 12, 3), INKC)
+    I(g, rr(61.5, 52, 5, 9, 2.5), INKC)
 
 
-@sym("1f492", "wedding chapel: a pearl chapel with a rose roof and spire, a golden cross, a red heart window and an arched wooden door")
+@sym("1f492", "wedding chapel: a pearl chapel with a shingled rose roof and spire, a golden cross, a red heart window and an arched wooden door")
 def _(g):
     P(g, rr(22, 62, 84, 54, 3), "pearl", hem=True)
-    P(g, "M 12 66 L 64 36 L 116 66 Z", "rose", gloss=True)
+    roof = "M 12 66 L 64 36 L 116 66 Z"
+    P(g, roof, "rose", gloss=True)
+    shingles(g, roof, (48, 56), 11, "rose", half=54, w=1.4, op=0.28)
     P(g, rr(50, 34, 28, 30, 2), "pearl", hem=True)
-    P(g, rpoly([(46, 38), (82, 38), (64, 8)], 3), "rose", gloss=True)
+    spire = rpoly([(46, 38), (82, 38), (64, 8)], 3)
+    P(g, spire, "rose", gloss=True)
+    shingles(g, spire, (20, 28), 9, "rose", half=20, w=1.4, op=0.28)
     P(g, Shape().fill(rr(61.5, 4, 5, 14, 2)).fill(rr(57, 8, 14, 5, 2)), "gold", sh=False)
     P(g, heart_d(64, 54, 7), "red", sh=False)
     P(g, "M 54 116 V 96 Q 54 84 64 84 Q 74 84 74 96 V 116 Z", "wood", sh=False)
-    windows(g, [(30, 78, 12, 18), (86, 78, 12, 18)])
+    panes = [(30, 78, 12, 18), (86, 78, 12, 18)]
+    windows(g, panes)
+    bars(g, panes, 2, 2, w=1.4)
 
 
 @sym("1f5fc", "Tokyo Tower: a tapering red-and-white lattice tower with two observation decks and a tall spire")
@@ -245,7 +357,7 @@ def _(g):
         outer = poly_d([(64 - a, y0), (64 + a, y0), (64 + b, y1), (64 - b, y1)])
         inner = poly_d([(64 - a + 5, y0 + 5), (64 + a - 5, y0 + 5), (64 + b - 7, y1 - 4), (64 - b + 7, y1 - 4)])
         P(g, Shape().fill(outer + " " + inner, eo=True), ramp, hem=(ramp == "pearl"), bbox=(64 - b, y0, 64 + b, y1))
-        I(g, f"M {64 - a + 5} {y0 + 5} L {64 + b - 7} {y1 - 4} M {64 + a - 5} {y0 + 5} L {64 - b + 7} {y1 - 4}", "#C9164B" if ramp == "red" else "#A7B2DB", w=2.2, op=0.9)
+        I(g, f"M {64 - a + 5} {y0 + 5} L {64 + b - 7} {y1 - 4} M {64 + a - 5} {y0 + 5} L {64 - b + 7} {y1 - 4}", "#C9164B" if ramp == "red" else "#A7B2DB", w=2.2, op=0.9, clip=inner)
     P(g, rr(64 - hw(34) - 5, 34, 2 * hw(34) + 10, 9, 3), "red", sh=False)
     P(g, rr(64 - hw(70) - 5, 70, 2 * hw(70) + 10, 9, 3), "red", sh=False)
     P(g, rr(64 - hw(118) - 3, 116, 2 * hw(118) + 6, 4, 2), "rock", sh=False)
@@ -258,7 +370,7 @@ def _(g):
     P(g, rr(45, 91, 40, 14, 2), "rock", sh=True)
     robe = "M 45 93 C 49 80 45 66 49 56 C 52 50 58 49 66 49 C 78 49 85 55 85 66 C 85 76 82 82 86 93 Z"
     P(g, robe, "green", bbox=(44, 48, 87, 93), sh=True)
-    I(g, "M 52 58 Q 70 66 80 90 M 56 68 Q 60 80 57 90 M 68 76 Q 71 84 69 90", "#0D696B", w=2.4, op=0.55, clip=robe)
+    I(g, "M 52 58 Q 70 66 82 96 M 57 61 Q 61 78 57 96 M 73 72 Q 74 84 69 96", "#0D696B", w=2.4, op=0.55, clip=robe)
     L(g, "M 55 57 Q 40 50 36 29", 11, "green", sh=True)
     P(g, rr(31.5, 17, 9, 13, 3), "gold", sh=False)
     P(g, rr(26, 16, 20, 7, 3), "gold", sh=True)
@@ -276,7 +388,7 @@ def _(g):
     L(g, "M 76 58 Q 92 76 76 81", 8.5, "green", sh=True)
 
 
-@sym("1f3db", "classical building: a pale stone pediment over four thick columns against a shaded recess, on a two-step base")
+@sym("1f3db", "classical building: a pale stone pediment over four thick fluted columns against a shaded recess, on a two-step base")
 def _(g):
     stone = dict(highlight="#FFFFFF", core="#E3E8FA", falloff="#B1BCE6", deep="#7583BC", bounce="#9CA8FF")
     shade = dict(highlight="#8E9BCB", core="#6B78AC", falloff="#56618F", deep="#3C4266", bounce="#7A6CC0")
@@ -286,21 +398,24 @@ def _(g):
     P(g, rr(8, 46, 112, 11, 1.5), stone, hem=True, sh=True)
     for i in range(4):
         P(g, rr(16 + i * 27, 57, 15, 42, 3), stone, hem=True, sh=True)
+        flutes(g, 16 + i * 27, 60, 15, 35, "#7583BC")
     P(g, rr(10, 98, 108, 10, 2), stone, hem=True)
     P(g, rr(6, 108, 116, 11, 3), stone, hem=True)
 
 
-@sym("1f3d7", "building construction: a steel skeleton frame beside a tall yellow tower crane lifting a red load")
+@sym("1f3d7", "building construction: a steel skeleton frame beside a tall yellow lattice tower crane lifting a red load")
 def _(g):
+    beam = dict(RAMPS["steel"], highlight="#D4DDF2", core="#B9C5E4", metal=True)
     P(g, rr(8, 114, 112, 6, 3), "sand")
     for x in (14, 34, 54):
-        P(g, rr(x, 62, 5, 54, 1.5), "steel", sh=False)
+        P(g, rr(x, 62, 5, 54, 1.5), beam, sh=False, bbox=(12, 62, 60, 116))
     for y in (62, 84, 106):
-        P(g, rr(12, y, 48, 5, 1.5), "steel", sh=False)
+        P(g, rr(12, y, 48, 5, 1.5), beam, sh=False)
     P(g, rr(82, 24, 9, 92, 2), "yellow")
-    for y in range(32, 108, 16):
-        I(g, f"M 83 {y} L 90 {y + 16} M 90 {y} L 83 {y + 16}", "#E38D1E", w=1.8, op=0.8)
+    lattice = " ".join("M " + " L ".join(f"{83 if (k + side) % 2 else 90} {32 + 16 * k}" for k in range(6)) for side in (0, 1))
+    I(g, lattice, "#E38D1E", w=1.8, op=0.8)
     P(g, rr(22, 14, 100, 9, 3), "yellow")
+    I(g, "M 26 21.5 " + " ".join(f"L {26 + k * 6} {15.5 if k % 2 else 21.5}" for k in range(1, 9)), "#E38D1E", w=1.8, op=0.8)
     P(g, rr(104, 22, 16, 14, 2), "slate", sh=False)
     P(g, rr(76, 16, 18, 14, 3), "yellow", sh=False)
     I(g, "M 34 23 V 58 M 40 23 V 58", "#5C678F", w=1.6)
@@ -347,39 +462,47 @@ def _(g):
 def _(g):
     P(g, rr(14, 8, 100, 112, 4), "pearl", hem=True)
     for ri in range(5):
-        y = 11 + ri * 21.4
+        y = 11 + ri * 21.8
         for x, w in ([(17, 45), (65, 46)] if ri % 2 == 0 else [(17, 21), (41, 46), (90, 21)]):
-            P(g, rr(x, y, w, 18.4, 3), "brick", sh=False)
+            # a half brick is shaded as a whole one that runs on past the edge of the wall
+            x0 = x - 24 if x == 17 and w == 21 else x
+            P(g, rr(x, y, w, 18.8, 3), "brick", sh=False, bbox=(x0, y, x0 + 45, y + 18.8))
 
 
-@sym("1faa8", "rock: a faceted violet-slate boulder with a lighter sunlit top-left facet and a small stone beside it")
+@sym("1faa8", "rock: a faceted violet-slate boulder with a sunlit top-left plane and a shaded right side, and a small stone beside it")
 def _(g):
-    P(g, rpoly([(14, 92), (22, 58), (46, 36), (78, 32), (104, 52), (116, 84), (100, 110), (40, 112)], 10), "rock", bbox=(14, 32, 116, 112), crown=0.7)
-    I(g, rpoly([(30, 60), (46, 42), (76, 38), (66, 60)], 5), "#C4BDE0", op=0.4)
-    I(g, "M 80 70 L 100 98 M 60 76 L 52 104", "#3C3258", w=2.4, op=0.35)
-    P(g, rpoly([(8, 118), (14, 104), (28, 100), (36, 112)], 5), "rock", sh=True)
+    stone = rpoly([(14, 92), (22, 58), (46, 36), (78, 32), (104, 52), (116, 84), (100, 110), (40, 112)], 10)
+    P(g, stone, "rock", bbox=(14, 32, 116, 112), crown=0.7)
+    # planes meet along shared ridges and run out past the outline, where the clip cuts them flush
+    I(g, "M 10 52 L 40 24 L 80 24 L 70 58 L 38 68 Z", "#C4BDE0", op=0.42, clip=stone)
+    I(g, "M 80 24 L 130 44 V 124 H 88 L 86 88 L 70 58 Z", "#3C3258", op=0.2, clip=stone)
+    pebble = rpoly([(8, 118), (14, 104), (28, 100), (36, 112)], 5)
+    P(g, pebble, "rock", sh=True)
+    I(g, "M 4 108 L 12 96 L 32 96 L 24 107 Z", "#C4BDE0", op=0.42, clip=pebble)
 
 
-@sym("1fab5", "wood: a horizontal log with a pale ring-patterned cut end on the left and rough brown bark with grooves")
+@sym("1fab5", "wood: a horizontal log with a pale ring-patterned cut end on the left, edged by brown bark with long grooves")
 def _(g):
     g.xf = mm(T(64, 64), mm(S(1.19), T(-62, -64)))
-    P(g, rr(36, 34, 74, 60, 14), "wood", bbox=(14, 34, 110, 94))
-    for y in (46, 58, 70, 82):
-        I(g, f"M 44 {y} Q 74 {y - 4} 102 {y}", "#6E3A26", w=2, op=0.35)
-    P(g, ell(36, 64, 22, 30), "sand", bbox=(14, 34, 58, 94))
-    for rx, ry in ((16, 23), (10, 15), (4.5, 7)):
-        I(g, Shape().ring(36, 64, 1, 0) if False else ell(36, 64, rx, ry), "#C98A55", op=0.0)
+    bark = "M 36 34 H 96 C 103.8 34 110 40.2 110 48 V 80 C 110 87.8 103.8 94 96 94 H 36 Z"
+    P(g, bark, "wood", bbox=(14, 34, 110, 94))
+    I(g, "M 40 43 Q 70 40 114 44 M 40 53 Q 78 49 114 54 M 40 64 Q 76 67 114 64 M 40 75 Q 72 78 114 74 M 40 85 Q 78 87 114 84", "#6E3A26", w=2, op=0.35, clip=bark)
+    P(g, ell(36, 64, 22, 30), "wood", bbox=(14, 34, 58, 94))
+    P(g, ell(36, 64, 19.4, 27.4), "sand", bbox=(14, 34, 58, 94), sh=False)
+    for rx, ry in ((14, 20.5), (8.8, 13.4), (4, 6.4)):
         I(g, Shape().stroke(ell(36, 64, rx, ry), 1.8), "#A8702E", op=0.55)
     g.xf = None
 
 
-@sym("1f6d6", "hut: round brown walls under a tall straw-coloured thatched cone roof with a dark arched door and a small window")
+@sym("1f6d6", "hut: round brown walls under a tall straw-coloured thatched cone roof with a straw cap at the tip, a dark arched door and a small window")
 def _(g):
     P(g, rr(26, 64, 76, 50, 6), "brown")
     roof = "M 6 74 L 64 12 L 122 74 Q 64 64 6 74 Z"
     P(g, roof, "sand", gloss=True)
     for x in range(20, 112, 12):
         I(g, f"M 64 14 L {x} 76", "#A8702E", w=1.8, op=0.4, clip=roof)
+    # a straw cap covers the point where all the strands meet
+    P(g, "M 64 12 L 80.6 30 Q 64 34 47.4 30 Z", "sand", sh=True)
     P(g, "M 52 114 V 92 Q 52 82 64 82 Q 76 82 76 92 V 114 Z", "plum", sh=False, flat=True)
     P(g, rr(81, 79, 18, 20, 3), "wood", sh=True)
     P(g, rr(84, 82, 12, 14, 1.5), "navy", sh=False, flat=True)

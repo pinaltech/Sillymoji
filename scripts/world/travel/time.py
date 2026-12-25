@@ -55,24 +55,35 @@ def _(g):
     P(g, circ(64, 70, 34), "pearl", sh=False, bbox=(30, 36, 98, 104))
     ticks(g, 64, 70, 34)
     hands(g, 64, 70, 34, 10, 10, wid=0.85)
-    HL(g, arc(64, 70, 40, 195, 245), 3.2, 0.5)
 
 
-@sym("231a", "wristwatch: teal strap, slate case and a sky-glass face with plum hands")
+@sym("231a", "wristwatch: teal strap with two holes, slate case with a crown, and a sky-glass face with plum hands and four hour dots")
 def _(g):
     P(g, rr(45, 6, 38, 116, 13), "teal", bbox=(45, 6, 83, 122))
+    for y in (108, 115):
+        I(g, Shape().disc(63.5, y, 1.8), "#1E4B9E", op=0.5)
     P(g, rr(99, 54, 8, 18, 4), "slate", sh=False)
+    dark_rim(g, rr(99, 54, 8, 18, 4), op=0.42, k=(1.2, 1.2))
     P(g, rr(25, 28, 76, 72, 22), "slate", bbox=(25, 28, 101, 100))
+    dark_rim(g, rr(25, 28, 76, 72, 22), op=0.42, k=(1.7, 1.8))
     P(g, rr(34, 37, 58, 54, 15), "glass", sh=False, bbox=(34, 37, 92, 91))
+    for dx, dy in ((0, -22), (23, 0), (0, 22), (-23, 0)):
+        I(g, Shape().disc(63 + dx, 64 + dy, 1.7), INKC, op=0.9)
     hands(g, 63, 64, 26, 10, 10, wid=0.8, hl=15.0, ml=21.0, hub=3.4)
     HL(g, "M 40 50 Q 46 42 56 41", 3, 0.7)
 
 
-@sym("23f1", "stopwatch: silver case, pearl face with a plum tick ring and a red sweeping hand, crown and side button")
+def grip(g, knob, y0, y1, color):
+    for x in (59, 64, 69):
+        I(g, f"M {x} {y0 - 2} V {y1 + 2}", color, w=1.5, op=0.45, clip=knob)
+
+
+@sym("23f1", "stopwatch: silver case, pearl face with a plum tick ring and a red sweeping hand, grooved crown and side button")
 def _(g):
-    P(g, rr(52, 7, 24, 10, 5), "steel", bbox=(52, 7, 76, 17))
     P(g, rr(58, 14, 12, 12, 2), "steel", sh=False)
-    P(g, Shape().fill(rr(92, 24, 12, 22, 5)).tf(R(40, 64, 72)), "steel", bbox=(84, 18, 110, 44))
+    P(g, rr(52, 7, 24, 10, 5), "steel", bbox=(52, 7, 76, 17))
+    grip(g, rr(52, 7, 24, 10, 5), 7, 17, "#5C678F")
+    P(g, Shape().fill(rr(92, 24, 12, 22, 5)).tf(R(40, 64, 72)), "steel")
     P(g, circ(64, 72, 47), "steel", bbox=(17, 25, 111, 119))
     P(g, circ(64, 72, 38), "pearl", sh=False, bbox=(26, 34, 102, 110))
     ticks(g, 64, 72, 38)
@@ -82,9 +93,10 @@ def _(g):
     HL(g, arc(64, 72, 43, 200, 250), 3, 0.6)
 
 
-@sym("23f2", "timer clock: orange round case with a pearl face, a red countdown wedge and a knob on top")
+@sym("23f2", "timer clock: orange round case with a pearl face, a red countdown wedge and a grooved knob on top")
 def _(g):
     P(g, rr(52, 6, 24, 14, 6), "orange", bbox=(52, 6, 76, 20))
+    grip(g, rr(52, 6, 24, 14, 6), 6, 20, "#A83A1E")
     P(g, circ(64, 68, 50), "orange", bbox=(14, 18, 114, 118))
     P(g, circ(64, 68, 39), "pearl", sh=False, bbox=(25, 29, 103, 107))
     d = f"M 64 68 L 64 43.5 {arc(64, 68, 24.5, -90, 20, move=False)} Z"
@@ -93,16 +105,19 @@ def _(g):
     I(g, Shape().disc(64, 68, 4.4), INKC)
 
 
-@sym("1f570", "mantelpiece clock: arched wooden case on a base, gold-rimmed pearl face and a small pendulum window")
+@sym("1f570", "mantelpiece clock: arched wooden case on a grooved base, gold-rimmed pearl face and a small window with a gold pendulum")
 def _(g):
-    P(g, rr(22, 102, 84, 16, 7), "wood", bbox=(22, 102, 106, 118))
+    base = rr(22, 102, 84, 16, 7)
+    P(g, base, "wood", bbox=(22, 102, 106, 118))
+    I(g, "M 20 111.5 H 108", "#6E3A26", w=1.6, op=0.4, clip=base)
     P(g, "M 32 104 V 56 C 32 14 96 14 96 56 V 104 Z", "wood", bbox=(32, 14, 96, 104))
     P(g, circ(64, 56, 28), "gold", bbox=(36, 28, 92, 84))
     P(g, circ(64, 56, 22), "pearl", sh=False, bbox=(42, 34, 86, 78))
     ticks(g, 64, 56, 22)
-    hands(g, 64, 56, 22, 10, 10, wid=0.65, hl=11.5, ml=14.2, hub=2.8)
+    hands(g, 64, 56, 22, 10, 10, wid=0.65, hl=10.5, ml=13, hub=2.8)
     P(g, rr(46, 86, 36, 14, 6), "plum", sh=False, flat=True)
-    P(g, circ(64, 93, 4.6), "gold", sh=False)
+    I(g, "M 64 85 V 93", "#E38D1E", w=1.8, clip=rr(46, 86, 36, 14, 6))
+    P(g, circ(64, 94, 4), "gold", sh=False)
 
 
 def glass_body():
@@ -110,11 +125,12 @@ def glass_body():
 
 
 def hourglass_caps(g):
-    for y in (8, 106):
+    for y, seam in ((8, 17.5), (106, 110.5)):
         P(g, rr(24, y, 80, 14, 7), "wood", bbox=(24, y, 104, y + 14))
+        I(g, f"M 22 {seam} H 106", "#6E3A26", w=1.6, op=0.4, clip=rr(24, y, 80, 14, 7))
 
 
-@sym("231b", "hourglass with wooden plates, blue glass bulbs and a full golden sand pile at the bottom")
+@sym("231b", "hourglass with grooved wooden plates, blue glass bulbs and a full golden sand pile at the bottom")
 def _(g):
     gb = glass_body()
     P(g, gb, "glass", bbox=(34, 18, 94, 110), crown=0.7)
@@ -123,12 +139,12 @@ def _(g):
     hourglass_caps(g)
 
 
-@sym("23f3", "hourglass with wooden plates, blue glass bulbs, sand left on top and a thin golden stream falling")
+@sym("23f3", "hourglass with grooved wooden plates, blue glass bulbs, sand left on top and a thin golden stream falling")
 def _(g):
     gb = glass_body()
     P(g, gb, "glass", bbox=(34, 18, 94, 110), crown=0.7)
-    P(g, "M 30 34 Q 64 40 98 34 C 94 48 76 54 66 64 H 62 C 52 54 34 48 30 34 Z", "sand", sh=False, clip=gb)
     I(g, Shape().line(64, 62, 64, 96, 3.4), "#E2B25E")
+    P(g, "M 30 34 Q 64 40 98 34 C 94 48 76 54 66 64 H 62 C 52 54 34 48 30 34 Z", "sand", sh=False, clip=gb)
     P(g, "M 30 110 V 104 C 46 102 56 94 64 91 C 72 94 82 102 98 104 V 110 Z", "sand", sh=False, clip=gb)
     HL(g, "M 41 30 Q 42 46 52 56", 3.2, 0.7)
     hourglass_caps(g)

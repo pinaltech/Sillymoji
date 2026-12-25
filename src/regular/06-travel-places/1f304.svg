@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f304 desc-1f304">
   <title id="title-1f304">Sunrise over mountains (U+1F304)</title>
-  <desc id="desc-1f304">Sillymoji sunrise over mountains: sunrise over mountains: a warm card with a yellow sun rising between layered violet mountains under a pink-to-gold sky</desc>
+  <desc id="desc-1f304">Sillymoji sunrise over mountains: sunrise over mountains: a warm card with a yellow sun rising between grey-violet mountains with shaded right faces, behind plain purple foothills, under a pink-to-gold sky</desc>
 
   <defs>
     <linearGradient id="s1f304-vg1" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="116"><stop offset="0%" stop-color="#B02E6E" /><stop offset="45%" stop-color="#FF8A5C" /><stop offset="80%" stop-color="#FFE082" /></linearGradient>
@@ -10,14 +10,17 @@
     <radialGradient id="s1f304-p2-base" gradientUnits="userSpaceOnUse" cx="62" cy="71.6" r="29.6" fx="56" fy="62.8"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s1f304-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="99.2" r="18.4"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f304-p2-cl"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
-    <clipPath id="s1f304-p3-mask"><path d="M 0 100 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 128 100 V 120 H 0 Z" /></clipPath>
+    <clipPath id="s1f304-p3-mask"><path d="M 10 81.7 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 118 85.8 V 116 H 10 Z" /></clipPath>
     <radialGradient id="s1f304-p3-base" gradientUnits="userSpaceOnUse" cx="57.6" cy="77.76" r="94.72" fx="38.4" fy="63.68"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
     <radialGradient id="s1f304-p3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.92" r="58.88"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f304-p3-cl"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
-    <clipPath id="s1f304-p4-mask"><path d="M 0 120 V 96 L 20 80 L 44 98 L 70 82 L 96 100 L 128 90 V 120 Z" /></clipPath>
-    <radialGradient id="s1f304-p4-base" gradientUnits="userSpaceOnUse" cx="57.6" cy="93.6" r="94.72" fx="38.4" fy="84.8"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s1f304-p4-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.2" r="58.88"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f304-p4-cl"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
+    <clipPath id="s1f304-ic5"><path d="M 10 81.7 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 118 85.8 V 116 H 10 Z" /></clipPath>
+    <clipPath id="s1f304-ic6"><path d="M 10 81.7 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 118 85.8 V 116 H 10 Z" /></clipPath>
+    <clipPath id="s1f304-ic7"><path d="M 10 81.7 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 118 85.8 V 116 H 10 Z" /></clipPath>
+    <clipPath id="s1f304-p7-mask"><path d="M 10 116 V 88 L 20 80 L 44 98 L 70 82 L 96 100 L 118 93.1 V 116 Z" /></clipPath>
+    <radialGradient id="s1f304-p7-base" gradientUnits="userSpaceOnUse" cx="57.6" cy="93.6" r="94.72" fx="38.4" fy="84.8"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1f304-p7-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.2" r="58.88"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f304-p7-cl"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
   </defs>
 
   <g id="layer-sky">
@@ -32,7 +35,16 @@
   <g id="layer-p3">
     <g clip-path="url(#s1f304-p3-cl)"><g clip-path="url(#s1f304-p3-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p3-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p3-bounce)" /></g></g>
   </g>
-  <g id="layer-p4">
-    <g clip-path="url(#s1f304-p4-cl)"><g clip-path="url(#s1f304-p4-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p4-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p4-bounce)" /></g></g>
+  <g id="layer-i5">
+    <g clip-path="url(#s1f304-ic5)"><path d="M 24 56 L 28 66 L 23 73 L 30 84 L 28 97.8 L 44 80 Z" fill="#3C3258" opacity="0.3" /></g>
+  </g>
+  <g id="layer-i6">
+    <g clip-path="url(#s1f304-ic6)"><path d="M 62 60 L 66 71 L 60 79 L 68 90 L 66 112.4 L 86 88 Z" fill="#3C3258" opacity="0.3" /></g>
+  </g>
+  <g id="layer-i7">
+    <g clip-path="url(#s1f304-ic7)"><path d="M 104 66 L 107 76 L 101 84 L 109 93 L 108 96.5 L 118 93.4 L 118 85.8 Z" fill="#3C3258" opacity="0.3" /></g>
+  </g>
+  <g id="layer-p7">
+    <g clip-path="url(#s1f304-p7-cl)"><g clip-path="url(#s1f304-p7-mask)"><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p7-base)" /><rect x="-4" y="0" width="136" height="128" fill="url(#s1f304-p7-bounce)" /></g></g>
   </g>
 </svg>

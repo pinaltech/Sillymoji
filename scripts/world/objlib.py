@@ -345,18 +345,6 @@ def card(g, stops, d=None):
     vgrad(g, d, stops, 12, 116, "sky")
 
 
-def skyline(g, base, specs, ramp, win=None, clip=None):
-    for x, w, h in specs:
-        P(g, rr(x, base - h, w, h + 6, 2), ramp, sh=False, clip=clip or CARD)
-        if win:
-            sh_ = Shape()
-            for yy in range(int(base - h + 6), int(base - 4), 9):
-                for xx in range(int(x + 3), int(x + w - 4), 7):
-                    if (xx * 7 + yy * 3) % 5 != 0:
-                        sh_.fill(rr(xx, yy, 3.4, 4.2, 0.8))
-            I(g, sh_, win, op=0.95, clip=clip or CARD)
-
-
 def taper_d(p0, p1, p2, p3, w0, w1, n=26):
     """Closed polygon around a cubic centre-line whose width tapers from w0 (at p0) to w1 (at p3)."""
     L_, R_ = [], []

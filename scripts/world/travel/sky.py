@@ -16,16 +16,25 @@ def lit_path(k, side):
     return d
 
 
+def dark_path(ax, side="R"):
+    """Shadow side only, lapped just under the terminator: a whole dark disc would fringe the lit edge."""
+    d = arc(64, 64, 56, 90, 270)
+    d += " " + (arc(64, 64, ax, -90, 90, move=False, ry=56) if ax >= 0 else arc(64, 64, -ax, 270, 90, move=False, ry=56)) + " Z"
+    return Shape().fill(d) if side == "R" else Shape().fill(d).tf(S(-1, 1, 64, 0))
+
+
 def craters(g, op=0.16):
     for cx, cy, r in ((44, 48, 8), (80, 36, 5.5), (82, 76, 10), (50, 84, 5.5), (64, 62, 4)):
         I(g, ell(cx, cy, r, r * 0.9), "#7A4E94", op=op)
 
 
 def moon(g, k, side, full=False, none=False):
-    P(g, circ(64, 64, 56), "rock", bbox=BB, crown=0.2)
     if full:
-        P(g, circ(64, 64, 56), "cream", sh=False, bbox=BB)
-    elif not none:
+        P(g, circ(64, 64, 56), "cream", bbox=BB)
+    elif none:
+        P(g, circ(64, 64, 56), "rock", bbox=BB, crown=0.2)
+    else:
+        P(g, dark_path(k * 56 + 1.5, side), "rock", bbox=BB, crown=0.2)
         d = lit_path(k, side)
         sh_ = Shape().fill(d)
         if side == "L":
@@ -87,7 +96,7 @@ def _(g):
 
 
 def half_face(g, side):
-    P(g, circ(64, 64, 56), "rock", bbox=BB, crown=0.2)
+    P(g, dark_path(16, side), "rock", bbox=BB, crown=0.2)
     # Sculpted lit profile facing toward the shadow side (R = lit on right facing left, L = lit on left facing right)
     d_r = (arc(64, 64, 56, -90, 90)
            + " C 66 108 66 96 67 88"
@@ -107,11 +116,11 @@ def half_face(g, side):
     # Side-profile facial features aligned to the lit cheek
     if side == "R":
         I(g, arc(82, 52, 7.5, 200, 340), INKC, w=4.2)
-        I(g, "M 64 79 Q 74 83 82 74", INKC, w=4.0)
+        I(g, "M 66.5 79.6 Q 74.5 82.4 82 74", INKC, w=4.0)
         soft(g, ell(88, 67, 7, 4.5), "#FF6BA6", 0.48, 1.8)
     else:
         I(g, arc(46, 52, 7.5, 200, 340), INKC, w=4.2)
-        I(g, "M 64 79 Q 54 83 46 74", INKC, w=4.0)
+        I(g, "M 61.5 79.6 Q 53.5 82.4 46 74", INKC, w=4.0)
         soft(g, ell(40, 67, 7, 4.5), "#FF6BA6", 0.48, 1.8)
 
 
@@ -131,17 +140,28 @@ def _(g):
     moon_face_feats(g, 64, 62, 1.0)
 
 
-@sym("1fa90", "ringed planet: an orange-peach sphere with a tilted gold ring passing in front and behind")
+@sym("1fa90", "ringed planet: an orange-peach sphere with faint cloud bands and a tilted, grooved gold ring passing in front and behind")
 def _(g):
-    ring_back = arc(64, 64, 58, 180, 360, ry=17)
-    g.xf = R(-22, 64, 64)
-    L(g, ring_back, 9, "gold", sh=False)
-    g.xf = None
+    tilt = R(-22, 64, 64)
+    back, front = (Shape().stroke(arc(64, 64, 58, a, a + 180, ry=17), 9).tf(tilt) for a in (180, 0))
+    # both halves share one gradient box, so the joins at the ring's ends don't show
+    bb = front.bbox()
+
+    def groove(a, lap=0):
+        I(g, Shape().stroke(arc(64, 64, 58, a - lap, a + 180 + lap, ry=17), 1.5).tf(tilt), "#B8611C", op=0.4)
+
+    P(g, back, "gold", sh=False, bbox=bb)
+    groove(180)
     P(g, circ(64, 64, 36), "orange", bbox=(28, 28, 100, 100))
-    soft(g, "M 28 70 Q 64 86 100 66 L 100 100 L 28 100 Z", "#9C1E63", 0.2, 3, clip=circ(64, 64, 36))
-    g.xf = R(-22, 64, 64)
-    L(g, arc(64, 64, 58, 0, 180, ry=17), 9, "gold")
+    g.xf = tilt
+    for dy, w in ((-25, 4.5), (-11, 3), (18, 4)):
+        # wider than the disc at that height, so the outline cuts the band before it turns back up
+        rx = math.sqrt(36 ** 2 - dy ** 2) * 1.2
+        I(g, arc(64, 64 + dy, rx, 0, 180, ry=rx * 17 / 58), "#C13B2E", w=w, op=0.2, clip=circ(64, 64, 35.6))
     g.xf = None
+    soft(g, "M 28 70 Q 64 86 100 66 L 100 100 L 28 100 Z", "#9C1E63", 0.2, 3, clip=circ(64, 64, 36))
+    P(g, front, "gold", bbox=bb)
+    groove(0, 13)
 
 
 @sym("2b50", "glowing yellow five-pointed star with softly rounded tips")
@@ -299,8 +319,12 @@ def _(g):
     P(g, Shape().fill(cone).fill(ell(64, 22, 54, 13)), "storm", bbox=(10, 9, 118, 120), crown=0.5)
     P(g, ell(64, 21, 46, 8.5), dict(highlight="#92A0C4", core="#7582AE", falloff="#5C678F", deep="#5C678F", bounce="#9CA8FF"), sh=False)
     for x0, y0, x1, y1, dip, w in ((14, 34, 113, 34, 15, 4.5), (28, 50, 101, 48, 13, 4.2), (38, 64, 92, 62, 11, 3.8), (43, 78, 84, 76, 9, 3.4), (51, 92, 82, 89, 7, 3)):
-        I(g, f"M {x0} {y0} Q {(x0 + x1) / 2} {y0 + 2 * dip} {x1} {y1}", "#FFFFFF", w=w, op=0.6, clip=cone)
-        I(g, f"M {x0} {y0 + 4} Q {(x0 + x1) / 2} {y0 + 4 + 2 * dip} {x1} {y1 + 4}", "#5C678F", w=w * 0.6, op=0.28, clip=cone)
+        # carried on past both ends, so the cone cuts the band and no round cap shows
+        run = 8 / (x1 - x0)
+        ends = [((1 - t) ** 2 * x0 + t * (1 - t) * (x0 + x1) + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * (y0 + 2 * dip) + t * t * y1) for t in (-run, 1 + run)]
+        path = lambda o: f"M {f(ends[0][0])} {f(ends[0][1] + o)} L {x0} {y0 + o} Q {(x0 + x1) / 2} {y0 + o + 2 * dip} {x1} {y1 + o} L {f(ends[1][0])} {f(ends[1][1] + o)}"
+        I(g, path(0), "#FFFFFF", w=w, op=0.6, clip=cone)
+        I(g, path(4), "#5C678F", w=w * 0.6, op=0.28, clip=cone)
 
 
 @sym("1f32b", "fog: a pearl cloud above three periwinkle haze bands")
@@ -339,7 +363,7 @@ def umb_canopy(g, ramp, cx=64, top=14, bot=66, hw=54, scale=1.0):
          f"Q {cx + hw * 0.5} {bot - 10} {cx} {bot} Q {cx - hw * 0.5} {bot - 10} {cx - hw} {bot} Z")
     P(g, d, ramp, bbox=(cx - hw, top, cx + hw, bot), gloss=True)
     for dx in (-0.62, 0, 0.62):
-        I(g, f"M {cx} {top + 1} Q {cx + dx * hw * 0.7} {top + 20} {cx + dx * hw * 0.95} {bot - 6}", "#9C1E63", w=1.8, op=0.3)
+        I(g, f"M {cx} {top + 1} Q {cx + dx * hw * 0.7} {top + 20} {cx + dx * hw * 0.95} {bot - (4 if dx else -2)}", "#9C1E63", w=1.8, op=0.3, clip=d)
 
 
 def umb_handle(g, cx, y0, y1):
@@ -378,13 +402,16 @@ def _(g):
     g.xf = None
 
 
-@sym("26f1", "umbrella on the ground: a tilted rose-pink umbrella planted in a sand mound")
+@sym("26f1", "umbrella on the ground: a tilted rose-pink umbrella with ribs and a small steel tip, planted in a sand mound")
 def _(g):
     g.xf = mm(R(-20, 64, 100), S(0.82, 0.82, 64, 100))
-    umb_handle(g, 64, 62, 118) if False else L(g, "M 64 62 V 118", 7, "steel")
+    L(g, "M 64 62 V 118", 7, "steel")
     umb_canopy(g, "rose")
+    P(g, circ(64, 12, 3.5), "steel", sh=False)
     g.xf = None
-    P(g, "M 6 118 C 30 92 98 92 122 118 Z", "sand", bbox=(6, 92, 122, 118), sh=True)
+    mound = "M 6 118 C 30 92 98 92 122 118 Z"
+    P(g, mound, "sand", bbox=(6, 92, 122, 118), sh=True)
+    I(g, "M 6 118 C 34 100 62 106 84 111 C 98 114 110 114 122 112 V 120 H 6 Z", "#A8702E", op=0.13, clip=mound)
 
 
 @sym("26a1", "high voltage: a bold glowing yellow lightning bolt with a warm halo")
@@ -415,6 +442,7 @@ def snowman(g, flakes):
     P(g, circ(64, 48, 21), "pearl", hem=True, bbox=(43, 27, 85, 69))
     P(g, rr(46, 24, 36, 7, 3.5), "plum", bbox=(46, 24, 82, 31))
     P(g, rr(51, 8, 26, 17, 3), "plum", bbox=(51, 8, 77, 25))
+    dark_rim(g, Shape().fill(rr(46, 24, 36, 7, 3.5)).fill(rr(51, 8, 26, 17, 3)), op=0.4, k=(1.5, 1.6))
     P(g, rr(51, 20, 26, 4, 1.5), "red", sh=False)
     P(g, rr(44, 66, 40, 9, 4.5), "red", bbox=(44, 66, 84, 75))
     P(g, rr(68, 70, 9, 20, 3.5), "red", sh=False)

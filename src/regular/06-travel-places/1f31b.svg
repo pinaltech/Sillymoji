@@ -3,7 +3,7 @@
   <desc id="desc-1f31b">Sillymoji first quarter moon face: first quarter moon face: the right half cream-lit with a friendly side-profile nose, closed smiling eye and curved smile, left half in violet shadow</desc>
 
   <defs>
-    <clipPath id="s1f31b-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
+    <clipPath id="s1f31b-p0-mask"><path d="M 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 C 72.84 8 80 33.07 80 64 C 80 94.93 72.84 120 64 120 Z" /></clipPath>
     <radialGradient id="s1f31b-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
     <radialGradient id="s1f31b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f31b-p1-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 66 108 66 96 67 88 C 62 85 61 81 64 77 C 60 73 58 70 53 66 C 50 63 52 58 59 54 C 62 47 61 36 62 24 C 63 16 64 11 64 8 Z" /></clipPath>
@@ -32,7 +32,7 @@
     <path d="M 74.95 49.43 C 76.03 46.47 78.85 44.5 82 44.5 C 85.15 44.5 87.97 46.47 89.05 49.43" fill="none" stroke="#3B1A2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-i7">
-    <path d="M 64 79 Q 74 83 82 74" fill="none" stroke="#3B1A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 66.5 79.6 Q 74.5 82.4 82 74" fill="none" stroke="#3B1A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g id="layer-soft8">
     <g clip-path="url(#s1f31b-clip-guard)"><g filter="url(#s1f31b-blur-18)" opacity="0.48"><path d="M 88 62.5 C 91.87 62.5 95 64.51 95 67 C 95 69.49 91.87 71.5 88 71.5 C 84.13 71.5 81 69.49 81 67 C 81 64.51 84.13 62.5 88 62.5 Z" fill="#FF6BA6" /></g></g>

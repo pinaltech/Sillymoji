@@ -8,11 +8,14 @@ PAGE = "#A7B2DB"
 
 
 # ----------------------------------------------------------------- sky
-@sym("1f30a", "water wave: a big blue curling wave with a teal underlayer and a scalloped foam crest that thickens into fingers at the curl, with flying spray drops")
+@sym("1f30a", "water wave: a big blue curling wave with flow lines up its teal face and a scalloped foam crest that thickens into fingers at the curl, with flying spray drops")
 def _(g):
     body = "M 8 118 C 8 64 34 18 78 18 C 106 18 122 36 118 60 C 110 46 92 42 78 52 C 56 66 56 96 84 104 C 98 108 110 112 120 118 Z"
     P(g, body, "blue", bbox=(8, 18, 120, 118), gloss=True, crown=0.6)
     P(g, "M 8 118 C 14 82 36 50 68 42 C 54 62 52 94 82 104 C 98 108 110 112 120 118 Z", "teal", sh=False, clip=body, bbox=(8, 42, 120, 118), op=0.8)
+    # water drawn up the face: rooted under the foam at the foot, thinning toward the lip
+    for q in (((22, 106), (28, 80), (42, 60), (61, 49)), ((42, 106), (38, 84), (45, 65), (60, 53))):
+        I(g, taper_d(*q, 3.6, 0.8), "#1B7FE0", op=0.4)
     P(g, "M 8 102 C 30 92 52 106 76 102 C 96 98 108 106 120 114 V 118 H 8 Z", "glass", sh=False, clip=body, bbox=(8, 92, 120, 118), op=0.85)
     foam = ("M 12 90 C 14 48 42 12 80 12 C 108 12 125 33 122 60 Q 121 71 110 74 Q 117 64 108 56 Q 106 68 95 68 Q 103 58 94 48 "
             "Q 89 57 79 55 Q 86 45 77 36 C 66 28 55 29 47 34 Q 46 43 37 43 Q 37 53 28 55 Q 28 67 20 69 Q 22 82 12 90 Z")
@@ -33,7 +36,7 @@ def _(g):
         for k, (x, y) in enumerate(q):
             (x0, y0), (x1, y1) = q[max(0, k - 1)], q[min(16, k + 1)]
             ln = math.hypot(x1 - x0, y1 - y0)
-            h = w / 2 * (1 - k / 16) ** 0.8 * min(1, 0.5 + 0.17 * k) + 0.6
+            h = w / 2 * (1 - k / 16) ** 0.8 * (1 - 0.5 * max(0, 1 - k / 5) ** 2) + 0.6
             L_.append((x - (y1 - y0) / ln * h, y + (x1 - x0) / ln * h))
             R_.append((x + (y1 - y0) / ln * h, y - (x1 - x0) / ln * h))
         P(g, catmull(L_ + R_[::-1], closed=True), ramp, sh=(ramp == "pink"), bbox=(9, 30, 104, 118), crown=0.3, op=op)
@@ -114,7 +117,7 @@ def _(g):
     P(g, circ(cx, cy, 16.5), "rock", sh=False, bbox=(cx - 17, cy - 17, cx + 17, cy + 17), crown=0.55)
     for x, y, r_ in ((79, 80, 4.4), (91, 89, 3.2), (88, 76, 2.7)):
         I(g, ell(x, y, r_, r_ * 0.82), "#3C3258", op=0.52)
-    for x, y in ((22, 54), (56, 20), (106, 54)):
+    for x, y in ((18, 60), (56, 20), (106, 54)):
         P(g, circ(x, y, 3.5), "yellow", sh=False, flat=True)
 
 
@@ -128,10 +131,11 @@ def _(g):
     P(g, wall, wall_ramp, bbox=(20, 56, 108, 114))
     for x, y in ((92, 100), (26, 101), (31, 108)):
         I(g, rr(x, y, 10, 5, 1), "#8A4A3A", op=0.75)
+    I(g, "M 96 56 L 104 56 L 98.5 71 L 106 80 L 98.5 90 L 99 98 L 93.5 90 L 100 81 L 94.5 75 L 88 79 L 92 70 Z", "#5A3830")
     roof = "M 7 64 Q 5 60 9 57 L 38 22 Q 41 19 45 21 Q 62 34 82 26 Q 87 24 90 28 L 119 58 Q 123 63 118 66 Q 64 55 10 67 Z"
     P(g, roof, "brown", bbox=(6, 20, 122, 68), sh=True)
     for y in (42, 52):
-        I(g, f"M 10 {y + 6} Q 64 {y - 2} 118 {y + 6}", "#6E3A26", w=2.4, op=0.45, clip=roof)
+        I(g, f"M 0 {y + 7.4} Q 64 {y - 3.4} 128 {y + 7.4}", "#6E3A26", w=2.4, op=0.45, clip=roof)
     hole = "M 52 34 L 62 38 L 69 33 L 73 42 L 83 43 L 77 50 L 68 48 L 60 54 L 57 46 L 47 44 L 54 40 Z"
     I(g, hole, "#3B1A2E", r=1.5)
     L(g, "M 57 52 L 66 37", 3.6, "wood", sh=False, flat=True)
@@ -141,7 +145,6 @@ def _(g):
     P(g, rr(62, 74, 25, 40, 2), "plum", sh=False, flat=True)
     P(g, Shape().fill(rr(62, 77, 21, 37, 2)).tf(R(9, 62, 114)), "brown", sh=True, bbox=(56, 74, 85, 116))
     I(g, Shape().disc(75, 98, 2.4), "#FFE082")
-    I(g, "M 99 58 L 93 72 L 101 80 L 95 92 L 98 99 M 93 72 L 89 76", "#5A3830", w=3.4)
     for x, s in ((17, 1.0), (108, 0.85)):
         P(g, f"M {x - 10 * s} 114 Q {x - 7 * s} {106 - 4 * s} {x - 6 * s} {100} Q {x} 106 {x} 110 Q {x + 3} {102 - 4 * s} {x + 8 * s} {99} Q {x + 7 * s} 108 {x + 10 * s} 114 Z", "green", sh=False)
 
@@ -150,9 +153,10 @@ def _(g):
 def _(g):
     hill = "M 6 108 V 30 Q 6 14 22 14 C 42 14 52 24 64 40 C 80 60 100 74 116 86 Q 122 92 122 102 V 106 Q 122 118 110 118 H 18 Q 6 118 6 108 Z"
     P(g, hill, "green", bbox=(6, 14, 122, 118))
-    scar = "M 30 14 L 42 24 L 44 34 L 58 40 L 66 54 L 82 62 L 92 76 L 110 82 L 126 100 V 120 H 40 L 46 98 L 34 88 L 40 72 L 26 60 L 34 46 L 24 34 Z"
+    scar_edge = "M 30 14 L 42 24 L 44 34 L 58 40 L 66 54 L 82 62 L 92 76 L 110 82 L 126 100"
+    scar = scar_edge + " V 120 H 40 L 46 98 L 34 88 L 40 72 L 26 60 L 34 46 L 24 34 Z"
     P(g, scar, "brown", sh=False, bbox=(24, 14, 122, 118), clip=hill)
-    I(g, "M 32 18 L 44 34 L 58 40 L 66 54 L 82 62 L 92 76 L 110 82", "#6E3A26", w=4, op=0.55, clip=hill)
+    I(g, scar_edge + " L 122 101 L 107.6 84.4 L 89.8 78 L 80 64.2 L 63.8 56 L 56 42.2 L 41.6 36 L 39.6 25.4 L 29.4 16.9 Z", "#6E3A26", op=0.55, clip=hill)
     stone = dict(highlight="#C9B8C4", core="#9A8298", falloff="#715874", deep="#4A3452", bounce="#B0708A")
 
     def boulder(x, y, r_, turn):
@@ -604,14 +608,36 @@ def _(g):
     I(g, "M 22 54 C 36 66 48 82 54 104 M 106 54 C 92 66 80 82 74 104", "#FF9A8A", w=1.6, op=0.55)
 
 
+def lobes_d(discs):
+    """Outline of overlapping discs as one path: hems drawn disc by disc leave a notch at every crossing."""
+    arcs = []
+    for i, (x, y, r) in enumerate(discs):
+        cuts = []
+        for j, (x1, y1, r1) in enumerate(discs):
+            q = math.hypot(x1 - x, y1 - y)
+            if j != i and abs(r - r1) < q < r + r1:
+                base, a = math.atan2(y1 - y, x1 - x), math.acos((r * r - r1 * r1 + q * q) / (2 * q * r))
+                cuts += [(base - a) % (2 * math.pi), (base + a) % (2 * math.pi)]
+        cuts.sort()
+        for a0, a1 in zip(cuts, cuts[1:] + [cuts[0] + 2 * math.pi]):
+            mx, my = x + r * math.cos((a0 + a1) / 2), y + r * math.sin((a0 + a1) / 2)
+            if all(k == i or math.hypot(mx - u, my - v) > s for k, (u, v, s) in enumerate(discs)):
+                arcs.append((x, y, r, a0, a1))
+    end = lambda s, k: (s[0] + s[2] * math.cos(s[k]), s[1] + s[2] * math.sin(s[k]))
+    path = [max(arcs, key=lambda s: s[2] * (s[4] - s[3]))]
+    while math.dist(end(path[-1], 4), end(path[0], 3)) > 0.01:
+        path.append(min(arcs, key=lambda s: math.dist(end(s, 3), end(path[-1], 4))))
+    return " ".join(arc(x, y, r, math.degrees(a0), math.degrees(a1), move=(k == 0)) for k, (x, y, r, a0, a1) in enumerate(path)) + " Z"
+
+
 @sym("1f32c", "wind face: a round pale-blue face with a swirl of cloud-white hair swept back, knitted brows, closed eyes, a bulging cheek and puckered lips at the right that blow three long curling streams of wind")
 def _(g):
     # hair: one cloud behind the head, trailing away from the blow and ending in a curl
     L(g, "M 26 88 C 14 88 8 98 13 106 C 18 112 27 107 24 100", 8, "pearl", hem="#8E9CD6", sh=False, bbox=(4, 14, 90, 114))
-    P(g, Shape().disc(44, 30, 14).disc(29, 32, 15).disc(17, 45, 13).disc(12, 62, 11).disc(18, 78, 12), "pearl", hem="#8E9CD6", sh=False, bbox=(1, 10, 90, 114))
+    P(g, lobes_d(((44, 30, 14), (29, 32, 15), (17, 45, 13), (12, 62, 11), (18, 78, 12))), "pearl", hem="#8E9CD6", sh=False, bbox=(1, 10, 90, 114))
     head_ = "M 48 20 C 66 18 78 30 81 46 C 83 54 85 57 90 60 C 95 63 95 69 90 72 C 94 76 92 82 87 83 C 84 98 70 108 52 108 C 30 108 16 90 16 66 C 16 40 28 22 48 20 Z"
     P(g, head_, "glass", bbox=(14, 14, 100, 118), gloss=False, crown=1.0)
-    P(g, Shape().disc(33, 33, 13).disc(50, 26, 14).disc(67, 30, 11), "pearl", hem="#8E9CD6", bbox=(20, 10, 82, 48), gloss=False)
+    P(g, lobes_d(((33, 33, 13), (50, 26, 14), (67, 30, 11))), "pearl", hem="#8E9CD6", bbox=(20, 10, 82, 48), gloss=False)
     soft(g, circ(68, 80, 12), "#FFFFFF", 0.4, 3, clip=head_)
     blush(g, 66, 81, 9, 7, op=0.55)
     I(g, "M 33 64 Q 40 70 47 64 M 60 61 Q 67 67 74 61", INKC, w=3.8)
