@@ -788,7 +788,7 @@ All `270` flags use one mesh so the picker reads as a single material.
 | Bounce | Radial at `(64, 110)`, `r = 52`: periwinkle `#858FFF` `45 %` → `#9CA8FF` `18 %` → `0 %` | Chromatic ground bounce. |
 | Inner hem | `1.5px` stroke, `#A7B2DB` at `24 %`, inset `0.75px` | Keeps white fields from vanishing on white UI. A cloth that is plum ink edge to edge (`🏴 🏴‍☠️`) uses a periwinkle hem at about `55 %` so its outline reads on `#1E1F22`. |
 | Contact shadow | Cloth silhouette, `translate(1.2 1.8)`, `#7E88B5` `22 %`, `stdDeviation 1.6`, **clipped to `4..124`** | Cool-lavender shadow (never neutral grey), bleed-safe (§12.2). |
-| Base fill | Pearl ramp radial `#FFFFFF → #FAF9FF → #E9EBF6 → #C5CCE6 → #A7B2DB` | White fields are *lit cloth*, not paper. |
+| Base fill | Pearl ramp radial `#FFFFFF → #FAF9FF → #E9EBF6 → #C5CCE6 → #A7B2DB` | White fields are *lit cloth*, not paper. Where white covers more than `30px` of the cloth outline in one run, it is this base showing, and no coloured field runs under it to the edge (§12.10). |
 
 ### 13.2 Colour Substitutions
 
@@ -807,14 +807,14 @@ All `270` flags use one mesh so the picker reads as a single material.
 
 ### 13.3 Heraldry Simplification Rules
 
-1. **Faithful geometry first:** stripe counts, proportions, canton size, emblem position and colours are official. Only *detail* is reduced.
-2. **Hairline floor:** no stroke thinner than `1.2px` at `128px` (`0.15px` at `16px` would vanish).
-3. **Star rule:** five-pointed and multi-pointed stars get a same-colour round-join stroke (`0.4–1.6px`) so tips do not alias into needles. Counts may be reduced when the official number would exceed legibility (the **United States** uses `13` stars, not `50`). **Stars set in a ring or arc keep the orientation of the official flag:** upright on the EU, Cape Verde, Dominica, Kosovo and Tajikistan flags; turned along the arc on the Cook Islands and Venezuela flags. Never rotate a star by its position angle unless the real flag does.
-4. **Coat-of-arms rule:** reduce a coat of arms to its **2–4 most recognisable silhouettes** in the national colours (shield, bird, sun, crescent, cross, tree). Never render micro-detail, inscriptions, banners or text.
+1. **Faithful geometry first:** stripe counts, proportions, canton size, emblem position and colours are official. Horizontal stripes and cross arms keep their official fraction of the flag's height; vertical bands and the hoist position of a cross keep theirs of its width. Only *detail* is reduced.
+2. **Hairline floor:** no stroke thinner than `1.2px` at `128px` (`0.15px` at `16px` would vanish). Wheel spokes of an official count may go down to `0.7px` where `1.2px` would close them into a disc (India).
+3. **Star rule:** stars get a same-colour round-join stroke (`0.4–1.6px`) so tips do not alias into needles. **Every star keeps its official number of points and its official turn**, alone or in a ring: upright on the EU flag, turned along the arc on Venezuela's. Never rotate a star by its position angle unless the real flag does. The number of stars may be reduced when the official one would exceed legibility (the **United States** uses `13`, not `50`); sun rays only when there are more than `24`.
+4. **Coat-of-arms rule:** reduce a coat of arms to its **2–4 most recognisable silhouettes** in their official colours and order. Leave parts out, but never swap in others or a generic shield. Never render micro-detail, inscriptions, banners or text. An emblem that lies inside one stripe on the real flag stays at least `0.5px` clear of both edges after `settle()`, because the stripe slants more than the emblem; one that officially touches them (Ghana, Lebanon) ends on the edge.
 5. **Inscription rule:** Arabic/Kufic edge text (Iran), national mottoes and similar are **omitted**; the white band stays clean. Where the script *is* the emblem (Iraq, Saudi Arabia) it is real lettering, outlined from OFL Noto fonts by `extract_arabic.py`, never a squiggle.
 6. **Union Flag canton** (UK, Australia, New Zealand and the Blue Ensign territories): one `ujack()` helper builds it parametrically — white diagonal strips `0.10·h`, counter-changed red strips `0.033·h` offset by `0.033·h`, white cross `0.30·h`, red cross `0.17·h`.
 7. **Subdivision flags** (England, Scotland, Wales) use tag-sequence stems (`1f3f4-e0067-e0062-…-e007f`).
-8. **Reuse is allowed where the real flags are identical:** French Guiana, Guadeloupe, Clipperton → French tricolour; Diego Garcia → British Indian Ocean Territory; Heard & McDonald → Australia. Each still gets its own namespaced file.
+8. **Identical flags share one function, never a copy of its numbers:** French Guiana, Guadeloupe, Clipperton, Réunion, Mayotte, St. Martin → French tricolour; Bouvet, Svalbard & Jan Mayen → Norway; Caribbean Netherlands → Netherlands; Ceuta & Melilla → Spain; U.S. Outlying Islands → United States; Diego Garcia → British Indian Ocean Territory; Heard & McDonald → Australia. Each still gets its own namespaced file.
 9. **Current flag wins:** the flag in current use that major emoji vendors show. Afghanistan therefore uses the **2013–2021 republic tricolour**.
 
 ### 13.4 Non-Rectangular and Non-Country Flags
