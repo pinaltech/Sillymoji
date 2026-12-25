@@ -10,7 +10,9 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 9 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 10, step 5:** all five lanes finished; my review.
+- **Directory 10, step 6/7.** The five lanes are reviewed, approved (tones too) and merged in `../worktrees/sillymoji-d10-int`; full regen is clean.
+  - Running there: `d10-F` (hats, hips of the holding-hands pairs, bottle arm, `seam_lip`, finger shade on `1f3fe 1f3ff`, white belts of `1f482`, `review.py regen`).
+  - `spec-reviewer` for d10 in `sillymoji-d10-spec`.
 
 ## Directories
 
@@ -44,7 +46,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 10, lanes A to E, worktrees `../worktrees/sillymoji-d10-<lane>`, run `4823ad0c-80ca-4317-8817-43e6a44875e1` (child ids in its status).
+Only the two runs above. `land.sh d10` removes all d10 worktrees.
 
 ## Tools of mine, outside the repo
 
@@ -61,6 +63,8 @@ Directory 10, lanes A to E, worktrees `../worktrees/sillymoji-d10-<lane>`, run `
 - `../worktrees/tools/leak.py DIR` lists soft paint outside the silhouette (leaked shadows). Needs numpy; run it with the system Python.
 - `../worktrees/tools/spec_task.txt` is the standing part of every `spec-reviewer` task; put the directory, the path of `proposals.md`, the overlaps
   and what a follow-up artist is already doing in front of it.
+- `../worktrees/tools/merge.sh ID` makes the integration worktree and the spec copy; `drawn.sh ID DIR [SIZE]` makes before/after sheets of only the designs whose drawing changed.
+- "Needs attention" and "running 30 min" notices often arrive long after the run has ended: check the status once, then ignore them.
 - `lanes.py` reads the lessons below, so rerun `dNN.py` right before `lanes.py dNN.json`. Launch agents only after the worktree exists, never
   in the same step (the agent files are found in the worktree's `.pi/agents`).
 - Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
