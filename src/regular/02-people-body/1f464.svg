@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f464 desc-1f464">
   <title id="title-1f464">Bust in Silhouette (U+1F464)</title>
-  <desc id="desc-1f464">Sillymoji bust in silhouette emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f464">Lineless Sillymoji bust in silhouette emoji: head-and-shoulders silhouette in a lavender-aubergine ramp, without a face.</desc>
 
   <defs>
     <radialGradient id="s1f464-sil-b-a" gradientUnits="userSpaceOnUse" cx="57.28" cy="83.6" r="75.6" fx="37.12" fy="64.72">
@@ -17,5 +17,5 @@
     </radialGradient>
   </defs>
 
-<path d="M 22 104 L 22 90 C 22 70 44 62 64 62 C 84 62 106 70 106 90 L 106 104 Q 106 117 93 117 Q 64 118.8 35 117 Q 22 117 22 104 Z" fill="url(#s1f464-sil-b-a)" fill-opacity="1.0" /><ellipse cx="64" cy="42" rx="20" ry="24" fill="url(#s1f464-sil-h-a)" fill-opacity="1.0" />
+<path d="M 22 104 L 22 90 C 22 70 44 62 64 62 C 84 62 106 70 106 90 L 106 104 Q 106 117 93 117 Q 64 118.8 35 117 Q 22 117 22 104 Z" fill="url(#s1f464-sil-b-a)" /><ellipse cx="64" cy="42" rx="20" ry="24" fill="url(#s1f464-sil-h-a)" />
 </svg>

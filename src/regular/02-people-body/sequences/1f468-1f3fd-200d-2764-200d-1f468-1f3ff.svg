@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f468-1f3fd-200d-2764-200d-1f468-1f3ff desc-1f468-1f3fd-200d-2764-200d-1f468-1f3ff">
   <title id="title-1f468-1f3fd-200d-2764-200d-1f468-1f3ff">Couple with Heart: Man, Man, Medium Skin Tone, Dark Skin Tone (U+1F468 U+1F3FD U+200D U+2764 U+200D U+1F468 U+1F3FF)</title>
-  <desc id="desc-1f468-1f3fd-200d-2764-200d-1f468-1f3ff">Sillymoji couple with heart: man, man, medium skin tone, dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f468-1f3fd-200d-2764-200d-1f468-1f3ff">Lineless Sillymoji couple with heart: man, man, medium skin tone, dark skin tone emoji: two men side by side, smiling, with a red heart between their heads.</desc>
 
   <defs>
+    <mask id="s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-on-heads-c" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 23.86 44.7 C 24.13 32.65 30.18 21.1 40.82 19.79 C 49.63 18.65 59.39 24.48 60.51 36.71 C 60.79 40.98 60.03 45.52 58.6 48.97 C 58.17 43.48 57.19 39.12 53.79 37.3 C 49.46 34.75 45.14 30.59 38.84 31.03 C 32.54 31.46 26.94 36.01 23.86 44.7 Z" fill="#FFFFFF" /><ellipse cx="23.78" cy="47.01" rx="3.5" ry="4.5" fill="#FFFFFF" transform="rotate(7 23.78 47.01)" /><ellipse cx="58.12" cy="51.23" rx="3.5" ry="4.5" fill="#FFFFFF" transform="rotate(7 58.12 51.23)" /><ellipse cx="41.19" cy="47.13" rx="17" ry="21" fill="#FFFFFF" transform="rotate(7 41.19 47.13)" /><path d="M 69.4 48.97 C 66.75 37.2 69.83 24.54 79.83 20.69 C 88.1 17.46 98.98 20.75 103.03 32.35 C 104.33 36.42 104.69 41.01 104.14 44.7 C 102.39 39.48 100.39 35.49 96.64 34.54 C 91.84 33.12 86.63 30.13 80.63 32.08 C 74.62 34.02 70.29 39.79 69.4 48.97 Z" fill="#FFFFFF" /><ellipse cx="69.88" cy="51.23" rx="3.5" ry="4.5" fill="#FFFFFF" transform="rotate(-7 69.88 51.23)" /><ellipse cx="104.22" cy="47.01" rx="3.5" ry="4.5" fill="#FFFFFF" transform="rotate(-7 104.22 47.01)" /><ellipse cx="86.81" cy="47.13" rx="17" ry="21" fill="#FFFFFF" transform="rotate(-7 86.81 47.13)" />
+    </mask>
     <filter id="s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1" />
     </filter>
@@ -149,5 +152,5 @@
     <path d="M 69.4 48.97 C 66.75 37.2 69.83 24.54 79.83 20.69 C 88.1 17.46 98.98 20.75 103.03 32.35 C 104.33 36.42 104.69 41.01 104.14 44.7 C 102.39 39.48 100.39 35.49 96.64 34.54 C 91.84 33.12 86.63 30.13 80.63 32.08 C 74.62 34.02 70.29 39.79 69.4 48.97 Z" fill="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-hair-chestnut-a2)" />
   </g>
 
-<path d="M 64.6 49.17 C 51.7 40.14 56.43 31.11 64.6 37.39 C 72.77 31.11 77.5 40.14 64.6 49.17 Z" fill="#2D1236" fill-opacity="0.2" filter="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-blur-1)" /><path d="M 64 48.17 C 51.1 39.14 55.83 30.11 64 36.388 C 72.17 30.11 76.9 39.14 64 48.17 Z" fill="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-heart-c)" />
+<g mask="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-on-heads-c)"><path d="M 64.6 49.17 C 51.7 40.14 56.43 31.11 64.6 37.39 C 72.77 31.11 77.5 40.14 64.6 49.17 Z" fill="#2D1236" fill-opacity="0.2" filter="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-blur-1)" /></g><path d="M 64 48.17 C 51.1 39.14 55.83 30.11 64 36.388 C 72.17 30.11 76.9 39.14 64 48.17 Z" fill="url(#s1f468-1f3fd-200d-2764-200d-1f468-1f3ff-heart-c)" />
 </svg>

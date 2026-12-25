@@ -26,6 +26,27 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
+    <clipPath id="s1f934-1f3ff-clip-shirt-a1">
+      <path d="M 20.65 106 L 20.65 102.51 C 20.65 96.55 38 82.67 64 82.67 C 90 82.67 107.35 96.55 107.35 102.51 L 107.35 106 Q 107.35 117.33 94.87 117.33 Q 64 119.2 33.13 117.33 Q 20.65 117.33 20.65 106 Z" />
+    </clipPath>
+    <radialGradient id="s1f934-1f3ff-btn0-31-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="94.91" r="4.05" fx="62.63" fy="93.54">
+      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
+    <radialGradient id="s1f934-1f3ff-btn0-37-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="102.91" r="4.05" fx="62.63" fy="101.54">
+      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
+    <radialGradient id="s1f934-1f3ff-btn0-43-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="111.44" r="4.05" fx="62.63" fy="110.07">
+      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
     <linearGradient id="s1f934-1f3ff-sash-a1" gradientUnits="userSpaceOnUse" x1="42.67" y1="82" x2="98.67" y2="126">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
@@ -34,9 +55,6 @@
     </linearGradient>
     <clipPath id="s1f934-1f3ff-clip-torso-a1">
       <path d="M 20 105.33 L 20 101.83 C 20 95.88 37.6 82 64 82 C 90.4 82 108 95.88 108 101.83 L 108 105.33 Q 108 118 95.33 118 Q 64 119.87 32.67 118 Q 20 118 20 105.33 Z" />
-    </clipPath>
-    <clipPath id="s1f934-1f3ff-clip-shirt-a1">
-      <path d="M 20.65 106 L 20.65 102.51 C 20.65 96.55 38 82.67 64 82.67 C 90 82.67 107.35 96.55 107.35 102.51 L 107.35 106 Q 107.35 117.33 94.87 117.33 Q 64 119.2 33.13 117.33 Q 20.65 117.33 20.65 106 Z" />
     </clipPath>
     <radialGradient id="s1f934-1f3ff-board-1-a1" gradientUnits="userSpaceOnUse" cx="32.82" cy="90.8" r="17.73" fx="29.17" fy="84.83">
       <stop offset="0%" stop-color="#FFCF38" />
@@ -50,24 +68,6 @@
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f934-1f3ff-btn0-31-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="94.91" r="4.05" fx="62.63" fy="93.54">
-      <stop offset="0%" stop-color="#FFFAD1" />
-      <stop offset="34%" stop-color="#FFCF38" />
-      <stop offset="74%" stop-color="#E38D1E" />
-      <stop offset="100%" stop-color="#A64E29" />
-    </radialGradient>
-    <radialGradient id="s1f934-1f3ff-btn0-37-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="102.91" r="4.05" fx="62.63" fy="101.54">
-      <stop offset="0%" stop-color="#FFFAD1" />
-      <stop offset="34%" stop-color="#FFCF38" />
-      <stop offset="74%" stop-color="#E38D1E" />
-      <stop offset="100%" stop-color="#A64E29" />
-    </radialGradient>
-    <radialGradient id="s1f934-1f3ff-btn0-43-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="110.91" r="4.05" fx="62.63" fy="109.54">
-      <stop offset="0%" stop-color="#FFFAD1" />
-      <stop offset="34%" stop-color="#FFCF38" />
-      <stop offset="74%" stop-color="#E38D1E" />
-      <stop offset="100%" stop-color="#A64E29" />
-    </radialGradient>
     <radialGradient id="s1f934-1f3ff-crown-a1" gradientUnits="userSpaceOnUse" cx="61.53" cy="18.21" r="29.39" fx="54.1" fy="13.35">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
@@ -75,7 +75,7 @@
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
     <clipPath id="s1f934-1f3ff-clip-haircap-a1">
-      <path d="M 38.13 51.33 C 37.87 27.87 49.33 17.47 64 17.47 C 78.67 17.47 90.13 27.87 89.87 51.33 C 89.07 64.67 86.13 70 82.67 72.67 L 45.33 72.67 C 41.87 70 38.93 64.67 38.13 51.33 Z" />
+      <path d="M 40.67 53.6 C 39.07 37.6 45.2 21.33 59.07 17.87 C 70.53 14.93 84.4 21.07 87.87 37.07 C 88.93 42.67 88.67 48.8 87.33 53.6 C 85.87 46.4 83.87 40.8 79.07 38.93 C 72.93 36.27 66.53 31.47 58.27 33.07 C 50 34.67 43.33 41.6 40.67 53.6 Z" />
     </clipPath>
     <filter id="s1f934-1f3ff-blur-1p1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.1" />
@@ -164,18 +164,19 @@
   </defs>
 
   <g id="actor-a1">
-    <path d="M 15.33 106.67 L 20 88.67 C 32 72.67 96 72.67 108 88.67 L 112.67 106.67 Q 113.33 118 102 118 Q 64 120.67 26 118 Q 14.67 118 15.33 106.67 Z" fill="url(#s1f934-1f3ff-cape-a1)" />
+    <path d="M 15.33 106.67 L 20 88.67 C 32 72.67 96 72.67 108 88.67 L 112.67 106.67 Q 113.33 118 102 118 Q 64 115.33 26 118 Q 14.67 118 15.33 106.67 Z" fill="url(#s1f934-1f3ff-cape-a1)" />
     <path d="M 20 105.33 L 20 101.83 C 20 95.88 37.6 82 64 82 C 90.4 82 108 95.88 108 101.83 L 108 105.33 Q 108 118 95.33 118 Q 64 119.87 32.67 118 Q 20 118 20 105.33 Z" fill="url(#s1f934-1f3ff-shirt-a1)" />
     <path d="M 56.67 72.67 L 56.67 80.93 C 56.67 81.68 56.67 82.27 56.67 83.33 L 64 91.33 L 71.33 83.33 C 71.33 82.27 71.33 81.68 71.33 80.93 L 71.33 72.67 Z" fill="url(#s1f934-1f3ff-neck-a1)" />
     <path d="M 60 80.67 L 49.33 81.47 L 55.2 93.2 L 63.73 86.53 Z" fill="url(#s1f934-1f3ff-col-1-a1)" />
     <path d="M 68 80.67 L 78.67 81.47 L 72.8 93.2 L 64.27 86.53 Z" fill="url(#s1f934-1f3ff-col1-a1)" />
+    <g clip-path="url(#s1f934-1f3ff-clip-shirt-a1)"><path d="M 64 90 L 64 120.67" fill="none" stroke="#9C1143" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.6" /></g>
+    <ellipse cx="64" cy="95.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-31-a1)" />
+    <ellipse cx="64" cy="103.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-37-a1)" />
+    <ellipse cx="64" cy="111.87" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-43-a1)" />
     <g clip-path="url(#s1f934-1f3ff-clip-torso-a1)"><path d="M 42.67 82.67 L 52 82 L 112 124.8 L 112 126 L 80 126 Z" fill="url(#s1f934-1f3ff-sash-a1)" /></g>
     <g clip-path="url(#s1f934-1f3ff-clip-shirt-a1)"><path d="M 45.33 82.8 L 83.47 123.33 M 49.6 82.53 L 109.33 125.2" fill="none" stroke="#A64E29" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.45" /></g>
     <g clip-path="url(#s1f934-1f3ff-clip-shirt-a1)"><path d="M 41.22 84.29 L 38.08 85.43 L 35.14 86.67 L 32.42 88 L 29.92 89.39 L 27.65 90.82 L 25.62 92.28 L 30.16 98.21 L 31.82 97.02 L 33.73 95.81 L 35.87 94.62 L 38.24 93.47 L 40.82 92.38 L 43.59 91.37 Z" fill="url(#s1f934-1f3ff-board-1-a1)" /></g>
     <g clip-path="url(#s1f934-1f3ff-clip-shirt-a1)"><path d="M 86.78 84.29 L 89.92 85.43 L 92.86 86.67 L 95.58 88 L 98.08 89.39 L 100.35 90.82 L 102.38 92.28 L 97.84 98.21 L 96.18 97.02 L 94.27 95.81 L 92.13 94.62 L 89.76 93.47 L 87.18 92.38 L 84.41 91.37 Z" fill="url(#s1f934-1f3ff-board1-a1)" /></g>
-    <ellipse cx="64" cy="95.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-31-a1)" />
-    <ellipse cx="64" cy="103.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-37-a1)" />
-    <ellipse cx="64" cy="111.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3ff-btn0-43-a1)" />
     <ellipse cx="40.93" cy="56.67" rx="4.67" ry="6" fill="url(#s1f934-1f3ff-ear-1f3ff)" />
     <ellipse cx="87.07" cy="56.67" rx="4.67" ry="6" fill="url(#s1f934-1f3ff-ear-1f3ff)" />
     <ellipse cx="64" cy="54" rx="22.67" ry="28" fill="url(#s1f934-1f3ff-skin-a1)" />

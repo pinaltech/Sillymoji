@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f478-1f3fe desc-1f478-1f3fe">
   <title id="title-1f478-1f3fe">Princess: Medium-Dark Skin Tone (U+1F478 U+1F3FE)</title>
-  <desc id="desc-1f478-1f3fe">Sillymoji princess: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f478-1f3fe">Sillymoji princess: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a small jewelled gold crown, long blonde hair and a pink gown with a pearl necklace and a blue gem.</desc>
 
   <defs>
+    <clipPath id="s1f478-1f3fe-clip-torso-a1">
+      <path d="M 22.88 108.31 L 22.88 104.15 C 22.88 97.09 39.33 80.62 64 80.62 C 88.67 80.62 105.12 97.09 105.12 104.15 L 105.12 108.31 Q 105.12 118 95.43 118 L 32.57 118 Q 22.88 118 22.88 108.31 Z" />
+    </clipPath>
     <linearGradient id="s1f478-1f3fe-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.54" x2="64" y2="88.92">
       <stop offset="0%" stop-color="#602930" />
       <stop offset="45%" stop-color="#793F32" />
@@ -20,9 +23,6 @@
       <stop offset="74%" stop-color="#DE3885" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
-    <clipPath id="s1f478-1f3fe-clip-torso-a1">
-      <path d="M 22.88 108.31 L 22.88 104.15 C 22.88 97.09 39.33 80.62 64 80.62 C 88.67 80.62 105.12 97.09 105.12 104.15 L 105.12 108.31 Q 105.12 118 95.43 118 L 32.57 118 Q 22.88 118 22.88 108.31 Z" />
-    </clipPath>
     <radialGradient id="s1f478-1f3fe-crown-a1" gradientUnits="userSpaceOnUse" cx="61.65" cy="16.42" r="27.89" fx="54.61" fy="11.73">
       <stop offset="0%" stop-color="#FFC02E" />
       <stop offset="34%" stop-color="#FFC02E" />
@@ -121,13 +121,12 @@
   <g id="actor-a1">
     <path d="M 34.92 44.62 C 35.89 22.88 47.8 12.91 64 12.91 C 80.2 12.91 92.38 22.88 93.22 44.62 C 94.32 66.08 97.09 83.38 91.83 97.23 C 87.95 107.06 77.98 109.83 64 109.83 C 50.02 109.83 40.05 107.06 36.17 97.23 C 30.91 83.38 33.68 66.08 34.92 44.62 Z" fill="url(#s1f478-1f3fe-hair-blonde-a1)" />
     <path d="M 22.88 108.31 L 22.88 104.15 C 22.88 97.09 39.33 80.62 64 80.62 C 88.67 80.62 105.12 97.09 105.12 104.15 L 105.12 108.31 Q 105.12 118 95.43 118 L 32.57 118 Q 22.88 118 22.88 108.31 Z" fill="url(#s1f478-1f3fe-shirt-a1)" />
+    <g clip-path="url(#s1f478-1f3fe-clip-torso-a1)"><path d="M 56.38 70.92 L 56.38 77.29 C 56.38 79.62 52.36 80.89 44.89 82.86 C 47.95 89.39 54.45 92.8 64 92.8 C 73.55 92.8 80.05 89.39 83.11 82.86 C 75.64 80.89 71.62 79.62 71.62 77.29 L 71.62 70.92 Z" fill="#9C1E63" fill-opacity="0.34" /></g>
     <path d="M 56.38 70.92 L 56.38 77.29 C 56.38 79.62 53.14 80.89 47.11 82.64 C 49.81 87.39 55.55 90.03 64 90.03 C 72.45 90.03 78.19 87.39 80.89 82.64 C 74.86 80.89 71.62 79.62 71.62 77.29 L 71.62 70.92 Z" fill="url(#s1f478-1f3fe-neck-a1)" />
-    <ellipse cx="64" cy="91.14" rx="17.72" ry="4.71" fill="#FFD4E6" fill-opacity="0.9" />
     <ellipse cx="49.32" cy="86.98" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="52.99" cy="88.56" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="56.66" cy="89.68" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="60.33" cy="90.36" rx="1.59" ry="1.59" fill="#FFFFFF" />
-    <ellipse cx="64" cy="90.58" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="67.67" cy="90.36" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="71.34" cy="89.68" rx="1.59" ry="1.59" fill="#FFFFFF" />
     <ellipse cx="75.01" cy="88.56" rx="1.59" ry="1.59" fill="#FFFFFF" />

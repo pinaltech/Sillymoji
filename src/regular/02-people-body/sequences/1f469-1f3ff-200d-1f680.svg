@@ -9,8 +9,8 @@
       <stop offset="74%" stop-color="#92A0C4" />
       <stop offset="100%" stop-color="#5C678F" />
     </radialGradient>
-    <clipPath id="s1f469-1f3ff-200d-1f680-clip-shirt-a1">
-      <path d="M 24.51 107.88 L 24.51 105.18 C 24.51 98.29 40.31 82.23 64 82.23 C 87.69 82.23 103.49 98.29 103.49 105.18 L 103.49 107.88 Q 103.49 117.33 94.19 117.33 L 33.81 117.33 Q 24.51 117.33 24.51 107.88 Z" />
+    <clipPath id="s1f469-1f3ff-200d-1f680-clip-torso-a1">
+      <path d="M 23.91 108.55 L 23.91 104.5 C 23.91 97.61 39.94 81.55 64 81.55 C 88.06 81.55 104.09 97.61 104.09 104.5 L 104.09 108.55 Q 104.09 118 94.64 118 L 33.36 118 Q 23.91 118 23.91 108.55 Z" />
     </clipPath>
     <linearGradient id="s1f469-1f3ff-200d-1f680-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.53" x2="64" y2="89.65">
       <stop offset="0%" stop-color="#361624" />
@@ -41,9 +41,6 @@
       <stop offset="74%" stop-color="#2E1E3D" />
       <stop offset="100%" stop-color="#1E1129" />
     </radialGradient>
-    <clipPath id="s1f469-1f3ff-200d-1f680-clip-torso-a1">
-      <path d="M 23.91 108.55 L 23.91 104.5 C 23.91 97.61 39.94 81.55 64 81.55 C 88.06 81.55 104.09 97.61 104.09 104.5 L 104.09 108.55 Q 104.09 118 94.64 118 L 33.36 118 Q 23.91 118 23.91 108.55 Z" />
-    </clipPath>
     <radialGradient id="s1f469-1f3ff-200d-1f680-glass-a1" gradientUnits="userSpaceOnUse" cx="55.9" cy="37" r="40.5" fx="50.5" fy="28.9">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
       <stop offset="45%" stop-color="#BFE9FF" stop-opacity="0.2" />
@@ -100,14 +97,17 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
+    <clipPath id="s1f469-1f3ff-200d-1f680-clip-base-a1">
+      <path d="M 15.4 107.2 C 42.4 92.35 85.6 92.35 112.6 107.2 L 112.6 134.2 L 15.4 134.2 Z" />
+    </clipPath>
   </defs>
 
   <g id="actor-a1">
     <path d="M 35.65 46.45 C 36.59 25.26 48.2 15.54 64 15.54 C 79.8 15.54 91.67 25.26 92.48 46.45 C 93.56 67.38 96.27 84.25 91.14 97.75 C 87.36 107.34 77.64 110.04 64 110.04 C 50.37 110.04 40.64 107.34 36.86 97.75 C 31.73 84.25 34.44 67.38 35.65 46.45 Z" fill="url(#s1f469-1f3ff-200d-1f680-hair-chestnut-a1)" />
-    <path d="M 23.91 108.55 L 23.91 104.5 C 23.91 97.61 39.94 81.55 64 81.55 C 88.06 81.55 104.09 97.61 104.09 104.5 L 104.09 108.55 Q 104.09 118 94.64 118 L 33.36 118 Q 23.91 118 23.91 108.55 Z" fill="url(#s1f469-1f3ff-200d-1f680-shirt-a1)" />
-    <g clip-path="url(#s1f469-1f3ff-200d-1f680-clip-shirt-a1)"><path d="M 15.4 89.65 C 39.7 78.85 88.3 78.85 112.6 89.65 L 112.6 108.55 C 85.6 93.7 42.4 93.7 15.4 108.55 Z" fill="url(#s1f469-1f3ff-200d-1f680-ring-a1)" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f680-clip-base-a1)"><path d="M 23.91 108.55 L 23.91 104.5 C 23.91 97.61 39.94 81.55 64 81.55 C 88.06 81.55 104.09 97.61 104.09 104.5 L 104.09 108.55 Q 104.09 118 94.64 118 L 33.36 118 Q 23.91 118 23.91 108.55 Z" fill="url(#s1f469-1f3ff-200d-1f680-shirt-a1)" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f680-clip-torso-a1)"><path d="M 15.4 89.65 C 39.7 78.85 88.3 78.85 112.6 89.65 L 112.6 108.55 C 85.6 93.7 42.4 93.7 15.4 108.55 Z" fill="url(#s1f469-1f3ff-200d-1f680-ring-a1)" /></g>
     <path d="M 56.58 72.1 L 56.58 78.31 C 56.58 80.58 53.31 81.82 47.26 83.55 C 49.94 87.38 55.63 89.65 64 89.65 C 72.37 89.65 78.06 87.38 80.74 83.55 C 74.69 81.82 71.42 80.58 71.42 78.31 L 71.42 72.1 Z" fill="url(#s1f469-1f3ff-200d-1f680-neck-a1)" />
-    <g clip-path="url(#s1f469-1f3ff-200d-1f680-clip-shirt-a1)"><path d="M 15.4 89.65 C 39.7 78.85 88.3 78.85 112.6 89.65 L 112.6 95.05 C 88.3 84.25 39.7 84.25 15.4 95.05 Z" fill="#FFFFFF" fill-opacity="0.35" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f680-clip-torso-a1)"><path d="M 15.4 89.65 C 39.7 78.85 88.3 78.85 112.6 89.65 L 112.6 95.05 C 88.3 84.25 39.7 84.25 15.4 95.05 Z" fill="#FFFFFF" fill-opacity="0.35" /></g>
     <ellipse cx="38.35" cy="108.55" rx="5.94" ry="5.94" fill="url(#s1f469-1f3ff-200d-1f680-patchg-a1)" />
     <ellipse cx="38.35" cy="108.55" rx="4.32" ry="4.32" fill="url(#s1f469-1f3ff-200d-1f680-patchb-a1)" />
     <path d="M 38.35 105.31 Q 38.87 108.03 41.59 108.55 Q 38.87 109.07 38.35 111.79 Q 37.83 109.07 35.11 108.55 Q 37.83 108.03 38.35 105.31 Z" fill="#FFFFFF" fill-opacity="0.95" />

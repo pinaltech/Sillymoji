@@ -22,7 +22,7 @@ class Group:
             ext = [p for p in parts if getattr(p, "ext", False)]
             parts = ext + [p for p in parts if not getattr(p, "ext", False)]
         self.parts, self.seams, self.slot, self.tag, self.shadow = parts, list(seams), slot, tag, shadow
-        self.skin = skin  # extra render_skin kwargs (bounce_k, shadow_k, ...)
+        self.skin = skin   # extra render_skin kwargs (bounce_k, shadow_k, ...)
 
 
 class Pose:
@@ -382,7 +382,7 @@ def pose_open(spread=0.0, rot=0.0, mirror=False, over=None, under=None, extra=No
 
 def pose_wave():
     parts, seams = open_hand(spread=6)
-    lines = [arc_pts(0, 10, 66, 205, 232, 5), arc_pts(0, 10, 78, 208, 230, 5)]
+    lines = [arc_pts(0, 10, 66, 205, 227, 5), arc_pts(0, 10, 78, 208, 230, 5)]
     return Pose([Group(parts, seams)], rot=16, under=motion_lines(lines, 4.4),
                 extra_bbox=[p for ln in lines for p in ln])
 
@@ -567,7 +567,7 @@ def front_fist_groups():
                  (31.5, 20), (32.4, 6), (31, -8), (16, -16), (-16, -16)], tension=0.9, name="palm")
     fingers = [chain([(x, y, 8.6), (x, 6.0 + dy, 8.4)], cast=True, sheen=False)
                for x, y, dy in ((24.0, -12, -1), (8.0, -17, 1), (-8.0, -19, 2), (-24.0, -15, 0))]
-    thumb = melt(smooth([(-18, 30, 10.4), (-17, 20, 10.4), (-6, 17, 9.8), (9, 16.5, 8.8)]), split=0.4, sheen=False)
+    thumb = melt(smooth([(-17, 32, 10.6), (-13, 24, 10.6), (-4, 18.5, 10.0), (9, 16.5, 8.8)]), split=0.36, sheen=False)
     return [Group([palm] + fingers + thumb, stub_seams(list(reversed(fingers)), t0=0.3, t1=0.9), tag="fist", shadow=False)]
 
 
@@ -740,7 +740,7 @@ def pose_ok_loop():
     thumb = ext(chain(smooth([(6, 32, 10.6), (-13, 33, 9.4), (-31, 28, 8.2), (-42, 16, 7.4)]), cast=True))
     index.arch = thumb.arch = True
     palm = blob([(-9, 2), (-4, -7), (12, -8), (28, -2), (34, 12), (31, 30), (22, 45), (8, 50), (-6, 46), (-11, 34), (-9, 20)], name="palm")
-    seam = [[(-48.0, 11.5), (-37.0, 14.5)]]
+    seam = [[(-53.0, 15.7), (-34.0, 10.7)]]
     return Pose([Group(fingers + [index, thumb, palm], seam, tag="ok")])
 
 
@@ -796,8 +796,9 @@ def pose_cross_thumb():
     are neatly staggered stubs on the palm."""
     body = blob([(-31, -4), (-33, 14), (-30, 32), (-20, 44), (-2, 50), (16, 48), (30, 38), (35, 20), (34, 0), (26, -10),
                  (8, -13), (-14, -12)], name="palm")
-    # index behind (no sheen so it never paints through the crossing thumb)
-    back = Group([chain(smooth([(-8, 4, 9.2), (-13, -14, 8.8), (-22, -31, 8.4)], 4), cast=False, sheen=False)],
+    # index behind (no sheen so it never paints through the crossing thumb); its hidden root runs down along the thumb, so the
+    # thumb's shadow, which is clipped to it, tapers out instead of ending in a cut
+    back = Group([chain(smooth([(-18.5, 18, 6.6), (-8, 4, 9.2), (-13, -14, 8.8), (-22, -31, 8.4)], 4), cast=False, sheen=False)],
                  tag="idx", shadow=False, share="fh", bounce_k=1.18)
     palm_parts = [body]
     stubs = []
@@ -994,9 +995,9 @@ def pose_clap():
     parts, seams = mitten()
     far = placed((parts, seams), Place(-15, -5, -30, False, 0.9), 0, "hb")
     near = placed((parts, seams), Place(17, 14, -30, True, 0.9), 0, "hf")
-    near.skin.update(seam_op=0.4, seam_lip=False, shadow_k=1.9)
-    far.skin.update(seam_op=0.4, seam_lip=False)
-    rays = [[(-12, -58), (-10, -70)], [(9, -48), (19, -60)], [(23, -28), (37, -34)]]
+    near.skin.update(seam_op=0.4, shadow_k=1.9)
+    far.skin.update(seam_op=0.4)
+    rays = [[(-12, -58), (-10, -70)], [(9, -48), (19, -60)], [(28.5, -30.4), (42.5, -36.4)]]
     return Pose([far, near], over=motion_lines(rays, 4.8, color="#F25782"), extra_bbox=[p for r in rays for p in r])
 
 
@@ -1142,6 +1143,14 @@ def capsule_world(pl, a, b, r):
     return d, (min(A[0], B[0]) - R, min(A[1], B[1]) - R, max(A[0], B[0]) + R, max(A[1], B[1]) + R)
 
 
+def butt_capsule(pl, a, b, r):
+    """Stick with a round butt at a and a clean cut across it at b."""
+    t = math.atan2(b[1] - a[1], b[0] - a[0])
+    arc = [(a[0] + r * math.cos(t + math.pi * (0.5 + k / 24)), a[1] + r * math.sin(t + math.pi * (0.5 + k / 24))) for k in range(25)]
+    n = (-math.sin(t) * r, math.cos(t) * r)
+    return poly_d([pl(*q) for q in arc + [(b[0] - n[0], b[1] - n[1]), (b[0] + n[0], b[1] + n[1])]], close=True)
+
+
 def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0, crown=True):
     """Pen from a (top) to b (writing tip); plum tip cone."""
     def fn(d, pl, tones):
@@ -1149,10 +1158,11 @@ def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0, crown=True):
         L = math.hypot(ux, uy)
         ux, uy = ux / L, uy / L
         bodyend = (b[0] - ux * tip_len, b[1] - uy * tip_len)
-        dd, bb = capsule_world(pl, a, bodyend, r)
-        o = solid(d, "pen", dd, bb, ramp, shadow=False, crown=crown)
         n = (-uy, ux)
-        w, rings = r - 0.5, []
+        bb = capsule_world(pl, a, bodyend, r)[1]
+        dd = butt_capsule(pl, a, bodyend, r)
+        o = solid(d, "pen", dd, bb, ramp, shadow=False, crown=crown)
+        w, rings = r + 1, []
         for q in ((a[0] + ux * 3, a[1] + uy * 3), (bodyend[0] - ux * 2.5, bodyend[1] - uy * 2.5)):
             rings.append(f'<path d="{poly_d([pl(q[0] + n[0] * w, q[1] + n[1] * w), pl(q[0] - n[0] * w, q[1] - n[1] * w)])}" />')
         o.append(f'<g clip-path="{d.ref("clip-pen")}" fill="none" stroke="{RAMP_SHADOW[ramp]}" stroke-opacity="0.7" stroke-width="{f(pl.r(2.0))}">{"".join(rings)}</g>')
@@ -1192,7 +1202,7 @@ def pose_writing():
         p.over_ok = True   # its root is the hand's upper edge along the pen, not a knob on the palm
     parts += index
     pen = pen_under(A, B, 4.6)
-    squig = [(-62, 50), (-54, 45), (-47, 51), (-39, 46)]
+    squig = [(-62, 50), (-54, 45), (-47, 51), (-38.5, 42)]
 
     def over(d, pl, tones):
         W = [pl(*q) for q in squig]
@@ -1226,13 +1236,12 @@ def pose_nail_polish(matte=False):
         b_tip = (mx - 4.6, my - 3.4) if matte else (mx - 1.0, my + 0.5)
         b_mid = (mx - 14.0, my - 13.5)
         b_top = (mx - 28.0, my - 28.5)
-        dd_h, bb_h = capsule_world(pl, b_top, b_mid, 5.2)
-        o += solid(d, "brush-cap", dd_h, bb_h, "purple", shadow=False)
-        rings = "".join(f'<path d="{poly_d([pl(mx - q + 4, my - q - 4), pl(mx - q - 4, my - q + 4)])}" />' for q in (16.0, 19.5))
-        o.append(f'<g clip-path="{d.ref("clip-brush-cap")}" fill="none" stroke="{RAMP_SHADOW["purple"]}" stroke-opacity="0.6" stroke-width="1.2">{rings}</g>')
         neck = (mx - 8.6, my - 7.6) if matte else (mx - 5.5, my - 4.5)
         dd_s, bb_s = capsule_world(pl, b_mid, neck, 2.3)
         o += solid(d, "brush-stem", dd_s, bb_s, "slate", crown=False, bounce=False, shadow=False)
+        o += solid(d, "brush-cap", butt_capsule(pl, b_top, b_mid, 5.2), capsule_world(pl, b_top, b_mid, 5.2)[1], "purple", shadow=False)
+        rings = "".join(f'<path d="{poly_d([pl(mx - q + 4, my - q - 4), pl(mx - q - 4, my - q + 4)])}" />' for q in (16.0, 19.5))
+        o.append(f'<g clip-path="{d.ref("clip-brush-cap")}" fill="none" stroke="{RAMP_SHADOW["purple"]}" stroke-opacity="0.6" stroke-width="1.2">{rings}</g>')
         dd_b, bb_b = capsule_world(pl, neck, b_tip, 2.8 if matte else 3.6)
         o += solid(d, "brush-tip", dd_b, bb_b, "pink", crown=False, bounce=False, shadow=False)
         return o
@@ -1241,20 +1250,20 @@ def pose_nail_polish(matte=False):
 
 def phone_under(slot_ramp="slate"):
     def fn(d, pl, tones):
-        pts = rrect_pts(pl, -24, -56, 24, 22, 9)
+        pts = rrect_pts(pl, -24, -56, 24, 22, 9, n=16)
         dd = poly_d(pts, close=True)
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         bb = (min(xs), min(ys), max(xs), max(ys))
         o = solid(d, "phone", dd, bb, "slate", shadow=False)
-        spts = rrect_pts(pl, -20, -51, 20, 16, 6)
+        spts = rrect_pts(pl, -20, -51, 20, 16, 6, n=16)
         sd = poly_d(spts, close=True)
         sxs, sys_ = [p[0] for p in spts], [p[1] for p in spts]
         sb = (min(sxs), min(sys_), max(sxs), max(sys_))
         g = d.lin("screen", f'gradientUnits="userSpaceOnUse" x1="{f(sb[0])}" y1="{f(sb[1])}" x2="{f(sb[2])}" y2="{f(sb[3])}"',
                   [(0, "#8CE6FF"), (45, "#2EA6FF"), (100, "#DE3885")])
         o.append(f'<path d="{sd}" fill="{g}" />')
-        c = pl(0, -44)
-        o.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(2.4))}" fill="#2E1E3D" />')
+        # the camera pill of the set's own phone (1f4f1)
+        o.append(f'<path d="{poly_d(rrect_pts(pl, -6, -47, 6, -42.4, 2.3), close=True)}" fill="#2E1E3D" />')
         c = pl(-6, -24)
         o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(12))}" ry="{f(pl.r(4.5))}" transform="rotate(-38 {f(c[0])} {f(c[1])})" fill="#FFFFFF" fill-opacity="0.30" />')
         return o

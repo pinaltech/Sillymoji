@@ -69,8 +69,10 @@ for _k, _s in SKIN.items():
 
 # the honey ramp keeps its amber in the last quarter, which the stock 0.92 radius pushes outside a hand
 SKIN[""].update(reach=0.74, bounce_k=0.5)
-# without a lit stroke, the darkest skin needs deeper shade to keep neighbouring fingers apart
-SKIN["fe"]["shade_op"], SKIN["ff"]["shade_op"] = 0.45, 0.6
+# without a lit stroke, the darkest skin needs deeper shade to keep neighbouring fingers apart; the wider blur keeps
+# that shade from reading as a hard slot
+SKIN["fe"].update(shade_op=0.4, shade_blur=2.0)
+SKIN["ff"].update(shade_op=0.46, shade_blur=2.0)
 
 
 def palette(stops, bounce, shadow, shadow2, seam, lip, crown):
@@ -393,7 +395,7 @@ def as_body(part):
 
 
 def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), shadow_k=1.0, seams_on=True,
-                bounce_k=1.0, extra_over="", rim=False, shadow_mask=None, bbox=None, shadow_shape=None, seam_op=0.44, seam_lip=True):
+                bounce_k=1.0, extra_over="", rim=False, shadow_mask=None, bbox=None, shadow_shape=None, seam_op=0.44):
     """Shader 1: base volume + warm contact shadow + bottom bounce + tubular shade + seam grooves.
     Metal palettes also get the crown bloom and the lit tubular stroke (scripts/lib/shine.py).
     bbox: optional gradient box shared by several groups that form one continuous body (palm + thumb pad), so their
@@ -502,17 +504,14 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
         g = []
         # Use group opacity (not per-path stroke-opacity) so multi-segment curved chains never stack blotches at joints
         if shades:
-            g.append(f'<g filter="{soft}" fill="none" stroke="{S["rim"]}" opacity="{S.get("shade_op", 0.3)}" stroke-linecap="round">{"".join(shades)}</g>')
+            g.append(f'<g filter="{doc.filt(S.get("shade_blur", 1.3))}" fill="none" stroke="{S["rim"]}" opacity="{S.get("shade_op", 0.3)}" stroke-linecap="round">{"".join(shades)}</g>')
         if lights:
             g.append(f'<g filter="{sheenf}" fill="none" stroke="{S["crown"]}" opacity="0.34" stroke-linecap="round">{"".join(lights)}</g>')
         if g:
             ov.append(f'<g mask="{vis}">' + "".join(g) + "</g>" if vis else "".join(g))
     if seams_on and shape.seams:
         g1 = "".join(f'<path d="{_seam_d(sm, 0, 0)}" />' for sm in shape.seams)
-        g2 = "".join(f'<path d="{_seam_d(sm, 0.8, 0.6)}" />' for sm in shape.seams)
         ov.append(f'<g filter="{doc.filt(0.65)}" fill="none" stroke="{S["seam"]}" stroke-opacity="{f(seam_op)}" stroke-width="1.2" stroke-linecap="round">{g1}</g>')
-        if seam_lip:   # off for grooves on a bare hand back, where the lit edge reads as a scratch
-            ov.append(f'<g fill="none" stroke="{S["lip"]}" stroke-opacity="{f(seam_op * 0.62)}" stroke-width="0.8" stroke-linecap="round">{g2}</g>')
     if rim:
         # rim light on the lower-right silhouette (stroke shifted up-left so only the inner lower-right band survives the mask)
         ov.append(f'<g transform="translate(-1.1 -1.1)" filter="{fine}" opacity="0.62">{shape.all_els("none", f" stroke=\"{S["bounce"]}\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"")}</g>')

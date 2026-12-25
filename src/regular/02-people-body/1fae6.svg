@@ -36,7 +36,7 @@
       <feGaussianBlur stdDeviation="1.1" />
     </filter>
     <clipPath id="s1fae6-clip-bitelip-in">
-      <path d="M 38 58 C 50 56 80 56 92 58 C 92 70 86 82 65 82 C 44 82 38 70 38 58 Z" />
+      <path d="M 43 57 L 43 60 C 46 69 52 74 62 75.2 C 72 76 82 73.5 87 60 L 87 57 Z" />
     </clipPath>
     <radialGradient id="s1fae6-fill-upper" gradientUnits="userSpaceOnUse" cx="69.2" cy="67" r="88.4" fx="41.12" fy="37.4">
       <stop offset="0%" stop-color="#FF4D6A" />
@@ -60,6 +60,6 @@
     <path d="M 65 58 L 65 71" fill="none" stroke="#A7B2DB" stroke-width="1.3" stroke-linecap="round" />
     <path d="M 12 58 C 28 34 48 29 63 41 C 79 29 100 34 116 57 C 102 61 92 62 80 61 C 66 59.5 48 60 38 62 C 28 63 19 61 12 58 Z" transform="translate(0 2)" fill="#5C0E34" fill-opacity="0.34" filter="url(#s1fae6-blur-1_1)" clip-path="url(#s1fae6-clip-bitelip-in)" />
     <path d="M 12 58 C 28 34 48 29 63 41 C 79 29 100 34 116 57 C 102 61 92 62 80 61 C 66 59.5 48 60 38 62 C 28 63 19 61 12 58 Z" fill="url(#s1fae6-fill-upper)" fill-opacity="1" />
-    <path d="M 15 59 C 22 61.4 30 62.4 38 61.6 M 113 58 C 106 60.2 99 61.4 91 61.6" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 15 59 C 22 61.4 30 62.4 38 61.8 L 43 61.2 M 113 58 C 106 60.2 99 61.4 91 61.4 L 87.4 61.2" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />
   </g>
 </svg>

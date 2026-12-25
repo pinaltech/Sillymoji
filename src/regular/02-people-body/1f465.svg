@@ -1,20 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f465 desc-1f465">
   <title id="title-1f465">Busts in Silhouette (U+1F465)</title>
-  <desc id="desc-1f465">Sillymoji busts in silhouette emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f465">Lineless Sillymoji busts in silhouette emoji: two head-and-shoulders silhouettes in a lavender-aubergine ramp, the smaller, paler one standing behind the other.</desc>
 
   <defs>
-    <radialGradient id="s1f465-sil-b-b" gradientUnits="userSpaceOnUse" cx="74.76" cy="77.1" r="62.86" fx="59.03" fy="54.75">
-      <stop offset="0%" stop-color="#9E8BCB" />
-      <stop offset="34%" stop-color="#9E8BCB" />
-      <stop offset="74%" stop-color="#6A55A3" />
-      <stop offset="100%" stop-color="#43307A" />
-    </radialGradient>
-    <radialGradient id="s1f465-sil-h-b" gradientUnits="userSpaceOnUse" cx="77.5" cy="32.26" r="35.57" fx="70.02" fy="20.28">
-      <stop offset="0%" stop-color="#9E8BCB" />
-      <stop offset="34%" stop-color="#9E8BCB" />
-      <stop offset="74%" stop-color="#6A55A3" />
-      <stop offset="100%" stop-color="#43307A" />
-    </radialGradient>
     <radialGradient id="s1f465-sil-b-a" gradientUnits="userSpaceOnUse" cx="39.55" cy="85.47" r="72.58" fx="20.2" fy="67.59">
       <stop offset="0%" stop-color="#9E8BCB" />
       <stop offset="34%" stop-color="#9E8BCB" />
@@ -27,9 +15,27 @@
       <stop offset="74%" stop-color="#6A55A3" />
       <stop offset="100%" stop-color="#43307A" />
     </radialGradient>
+    <radialGradient id="s1f465-sil-b-b" gradientUnits="userSpaceOnUse" cx="74.76" cy="77.1" r="62.86" fx="59.03" fy="54.75">
+      <stop offset="0%" stop-color="#A897D0" />
+      <stop offset="34%" stop-color="#A897D0" />
+      <stop offset="74%" stop-color="#7966AC" />
+      <stop offset="100%" stop-color="#564587" />
+    </radialGradient>
+    <radialGradient id="s1f465-sil-h-b" gradientUnits="userSpaceOnUse" cx="77.5" cy="32.26" r="35.57" fx="70.02" fy="20.28">
+      <stop offset="0%" stop-color="#A897D0" />
+      <stop offset="34%" stop-color="#A897D0" />
+      <stop offset="74%" stop-color="#7966AC" />
+      <stop offset="100%" stop-color="#564587" />
+    </radialGradient>
+    <mask id="s1f465-on-b" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 47.24 106.86 L 47.24 73.44 C 47.24 57.84 64.4 51.6 80 51.6 C 95.6 51.6 112.76 57.84 112.76 73.44 L 112.76 106.86 Q 112.76 117 102.62 117 Q 80 118.8 57.38 117 Q 47.24 117 47.24 106.86 Z" fill="#FFFFFF" /><ellipse cx="80" cy="36" rx="15.6" ry="18.72" fill="#FFFFFF" />
+    </mask>
+    <filter id="s1f465-blur-2p2" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
   </defs>
 
-<path d="M 47.24 106.86 L 47.24 73.44 C 47.24 57.84 64.4 51.6 80 51.6 C 95.6 51.6 112.76 57.84 112.76 73.44 L 112.76 106.86 Q 112.76 117 102.62 117 Q 80 118.8 57.38 117 Q 47.24 117 47.24 106.86 Z" fill="url(#s1f465-sil-b-b)" fill-opacity="0.9" /><ellipse cx="80" cy="36" rx="15.6" ry="18.72" fill="url(#s1f465-sil-h-b)" fill-opacity="0.9" />
+<path d="M 47.24 106.86 L 47.24 73.44 C 47.24 57.84 64.4 51.6 80 51.6 C 95.6 51.6 112.76 57.84 112.76 73.44 L 112.76 106.86 Q 112.76 117 102.62 117 Q 80 118.8 57.38 117 Q 47.24 117 47.24 106.86 Z" fill="url(#s1f465-sil-b-b)" /><ellipse cx="80" cy="36" rx="15.6" ry="18.72" fill="url(#s1f465-sil-h-b)" /><g mask="url(#s1f465-on-b)"><path d="M 6.28 105.52 L 6.28 93.08 C 6.28 73.88 27.4 66.2 46.6 66.2 C 65.8 66.2 86.92 73.88 86.92 93.08 L 86.92 105.52 Q 86.92 118 74.44 118 Q 46.6 119.8 18.76 118 Q 6.28 118 6.28 105.52 Z M 65.8 47 C 65.8 59.72 57.2 70.04 46.6 70.04 C 36 70.04 27.4 59.72 27.4 47 C 27.4 34.28 36 23.96 46.6 23.96 C 57.2 23.96 65.8 34.28 65.8 47 Z" fill="#2D1236" fill-opacity="0.26" filter="url(#s1f465-blur-2p2)" /></g>
 
-<path d="M 5.68 104.52 L 5.68 92.08 C 5.68 72.88 26.8 65.2 46 65.2 C 65.2 65.2 86.32 72.88 86.32 92.08 L 86.32 104.52 Q 86.32 117 73.84 117 Q 46 118.8 18.16 117 Q 5.68 117 5.68 104.52 Z" fill="url(#s1f465-sil-b-a)" fill-opacity="1.0" /><ellipse cx="46" cy="46" rx="19.2" ry="23.04" fill="url(#s1f465-sil-h-a)" fill-opacity="1.0" />
+<path d="M 5.68 104.52 L 5.68 92.08 C 5.68 72.88 26.8 65.2 46 65.2 C 65.2 65.2 86.32 72.88 86.32 92.08 L 86.32 104.52 Q 86.32 117 73.84 117 Q 46 118.8 18.16 117 Q 5.68 117 5.68 104.52 Z" fill="url(#s1f465-sil-b-a)" /><ellipse cx="46" cy="46" rx="19.2" ry="23.04" fill="url(#s1f465-sil-h-a)" />
 </svg>

@@ -8,8 +8,8 @@ from lib_lane_A import *
 # -------------------------------------------------------------------- props
 def stethoscope(a):
     tube = HAIR["dark"]["mid"]
-    a.add("outfit", S(a, "M -9.6 21.5 C -14 33 -7 42 3.4 42", tube, 1.7))
-    a.add("outfit", S(a, "M 9.6 21.5 C 12.4 29 10.4 35 8.8 38.6", tube, 1.7))
+    # one tube round the neck: clipped at the shoulder line, where it passes behind, and run under the chest piece
+    a.add("outfit", clip_group(a, a.torso_clip(), S(a, "M -8.4 18 C -14.4 33 -7 42 8.8 41.8 M 8.4 18 C 12.8 29 10.4 35 8.8 38.6", tube, 1.7)))
     a.add("outfit", E(a, 8.8, 41.6, 3.6, 3.6, rg(a, "stetho", "silver", 5, 38, 12.6, 45.6)))
     a.add("outfit", E(a, 8.8, 41.6, 1.6, 1.6, "#92A0C4"))
 
@@ -58,15 +58,17 @@ def flask(a, x=24.5, y=42.0, liquid="green"):
 def microphone(a):
     """Hand-held mic raised to the mouth: grille beside the chin, handle angled down to the hand at the chest."""
     gx, gy, gr = 13.6, 17.6, 5.8
-    a.add("front", bar(a, gx + 2.6, gy + 5, 24, 40, 3.8, rg(a, "mich", "slate", 14, 20, 27, 42)))
-    grip(a, 22.6, 36.6, a.shirt, (31.0, 47.0), -0.9)
+    handle = bar(a, gx + 2.6, gy + 5, 24, 40, 3.8, rg(a, "mich", "slate", 14, 20, 27, 42))
+    wand_arm(a, 22.6, 36.6, "")
+    a.add("front", handle)
+    wand_fist(a, 22.6, 36.6, -0.9)
     mic_ramp = {"metal": True, "highlight": "#F4F6FC", "core": "#B8C4E3", "falloff": "#7D8BB8", "deep": "#4D5882"}
     a.add("front", P(a, f"M {gx - 4.6} {gy + 3.6} L {gx + 5.6} {gy + 5.6} L {gx + 4.2} {gy + 9.2} L {gx - 3.6} {gy + 7.6} Z", rg(a, "micr", "pink", gx - 5, gy + 3, gx + 6, gy + 10)))
     a.add("front", E(a, gx, gy, gr, gr, rg(a, "micb", mic_ramp, gx - gr, gy - gr, gx + gr, gy + gr)))
     mclip = a.doc.clip(f"clip-mic-{a.u}", E(a, gx, gy, gr, gr, None))
     a.add("front", clip_group(a, mclip, E(a, gx, gy, gr, gr, "none", f' stroke="#5C678F" stroke-opacity="0.48" stroke-width="{f(1.7 * a.s)}"')))
-    for dx, dy in ((-2.2, -1.4), (2.0, -2.0), (-0.9, 2.4), (2.7, 1.8), (0.0, 0.0)):
-        a.add("front", E(a, gx + dx, gy + dy, 0.9, 0.9, "#4D5882", ' fill-opacity="0.85"'))
+    mesh = "".join(rot_path(f"M {-gr} {v} Q 0 {v * 2.1} {gr} {v} ", deg, 0, 0, gx, gy) for deg in (32, -58) for v in (-2.4, 0, 2.4))
+    a.add("front", clip_group(a, mclip, S(a, mesh, "#4D5882", 0.7, 0.62, cap="butt")))
     a.add("front", E(a, gx - 2.1, gy - 2.4, 1.7, 1.2, "#FFFFFF", ' fill-opacity="0.72"'))
     a.add("front", sparkle(a, 27.5, 10.4, 3.0, "#FFF587"))
     a.add("front", sparkle(a, 29.6, 20.0, 1.7, "#FFFFFF", 0.9))
@@ -74,9 +76,9 @@ def microphone(a):
 
 def palette_prop(a):
     d = "M -33 40 C -34 30 -22 25 -12 28 C -4 30 -1 36 -5 42 C -7.5 45.6 -11 44 -14 46 C -19 49.6 -32 48 -33 40 Z"
+    d += " " + ellipse_path(-14.6, 38.6, -2.6, 2.4)   # wound the other way round, so it is a hole
     a.add("front", shadow(a, d, op=0.2))
     a.add("front", P(a, d, rg(a, "pal", "white", -34, 25, -1, 50)))
-    a.add("front", E(a, -14.6, 38.6, 2.6, 2.4, "#FFE3C7"))
     for (x, y, r_) in [(-27, 33.4, "red"), (-21, 31, "blue"), (-14.8, 31.8, "gold"), (-28.6, 41, "green"), (-24, 44.4, "purple")]:
         a.add("front", E(a, x, y, 2.5, 2.4, rg(a, f"pd{int(x)}", r_, x - 2.6, y - 2.6, x + 2.6, y + 2.6)))
 
@@ -121,6 +123,17 @@ def on_shirt(a, xml):
     """Clip to the torso drawn slightly smaller: a second antialiased edge on the silhouette would thicken it."""
     d = map_path(a.torso_d(), lambda x, y: (x * 0.985, y + (0.5 if y < 40 else -0.5)))
     return clip_group(a, a.doc.clip(f"clip-shirt-{a.u}", f'<path d="{a.p(d)}" />'), xml)
+
+
+def cut_base(a, d):
+    """Keep the plain torso only inside d, so it leaves no fringe round a garment of another colour (spec 12.10).  Call it last."""
+    a.build()
+    a.parts["torso"][0] = clip_group(a, a.doc.clip(f"clip-base-{a.u}", f'<path d="{a.p(d)}" />'), a.parts["torso"][0])
+
+
+def neckline_band(a, ramp, dip, flare):
+    """Band round an open neckline, in the tone of the crew collar.  Goes under the neck."""
+    a.add("neck", torso_overlay(a, neck_d(a.g["ry"], dip=dip + 2.0, flare=flare + 1.6), ramp_of(ramp)["deep"], ' fill-opacity="0.34"'))
 
 
 def seam(a, d, ramp, w=0.8, op=0.5):
@@ -249,6 +262,7 @@ def spec_teacher():
         skin_vneck(a, 4.6)
         collar_shirt(a, "white", 21)
         a.add("face", glasses(a))
+        described(a, "round glasses, a white collar over a green top and a chalkboard marked A+")
     return dict(top=27.5, pre=pre, post=post)
 
 
@@ -262,8 +276,8 @@ def spec_judge():
         for sg in (-1, 1):
             d = f"M {sg * 2.0} 20 L {sg * 8.6} 20.4 L {sg * 7.6} 38 L {sg * 1.6} 33.4 Z"
             a.add("outfit", P(a, d, rg(a, f"jab{sg}", "white", -9, 20, 9, 38)))
-            a.add("outfit", P(a, f"M {sg * 2.4} 24.6 L {sg * 8.0} 24.8 M {sg * 2.4} 28.6 L {sg * 7.8} 29.2 M {sg * 2.4} 32.4 L {sg * 7.6} 33.2", "none",
-                              f' stroke="#A7B2DB" stroke-width="{f(0.7 * a.s)}" stroke-opacity="0.8"'))
+            folds = f"M {sg * 1} 24.6 L {sg * 9} 24.8 M {sg * 1} 28.5 L {sg * 9} 29.4 M {sg * 1} 32.2 L {sg * 9} 33.4"
+            a.add("outfit", clip_group(a, a.doc.clip(f"clip-jab{sg}-{a.u}", f'<path d="{a.p(d)}" />'), S(a, folds, "#A7B2DB", 0.7, 0.8, cap="butt")))
         gavel(a)
         described(a, "a dark robe with facings, white neck bands and a gavel")
     return dict(top=27.5, pre=pre, post=post)
@@ -294,7 +308,7 @@ def spec_cook():
         clip = a.torso_clip()
         a.add("outfit", clip_group(a, clip, P(a, "M -9 20 L 9 20 L 0 34 Z", rg(a, "kerchief", "pink", -9, 20, 9, 34)) +
                                    S(a, "M -5.4 20 Q -2.6 25 -0.8 31 M 5.4 20 Q 2.6 25 0.8 31", ramp_of("pink")["deep"], 0.9, 0.5)))
-        a.add("outfit", clip_group(a, clip, "".join(S(a, f"M {sg * 8.6} 30 L {sg * 8.6} 52", "#A7B2DB", 1.0, 0.45) for sg in (-1, 1))))
+        a.add("outfit", clip_group(a, clip, "".join(S(a, f"M {sg * 8.6} 18 L {sg * 8.6} 52", "#A7B2DB", 1.0, 0.45) for sg in (-1, 1))))
         for sg in (-1, 1):
             for y in (36, 43):
                 a.add("outfit", E(a, sg * 5.6, y, 1.5, 1.5, rg(a, f"cbt{sg}{y}", "blue", sg * 5.6 - 1.5, y - 1.5, sg * 5.6 + 1.5, y + 1.5)))
@@ -349,7 +363,7 @@ def spec_office():
         collar_shirt(a, "white", 20.8)
         tie(a, "red", 22.5, 16)
         for sg in (-1, 1):
-            a.add("outfit", torso_overlay(a, f"M {sg * 8.6} 20.2 L {sg * 15.5} 21 L {sg * 6.6} 38.6 L {sg * 3.4} 34 Z", rg(a, f"sl{sg}", "slate", -16, 20, 16, 40), ' fill-opacity="0.9"'))
+            a.add("outfit", torso_overlay(a, f"M {sg * 8.6} 20.2 L {sg * 15.5} 21 L {sg * 6.6} 38.6 L {sg * 3.4} 34 Z", rg(a, f"sl{sg}", "slate", -16, 20, 16, 40)))
         jacket_front(a, "slate", 41, 15.5, (6.6, 38.6), 0.75)
         a.add("outfit", E(a, 2.6, 44.6, 1.2, 1.2, ramp_of("slate")["deep"]))
         a.add("outfit", seam(a, "M 14 34.6 L 21.6 33.8", "slate", 1.6, 0.9))
@@ -367,7 +381,7 @@ def spec_scientist():
         jacket_front(a, "white", 38, 16, (6, 36.5), 0.8)
         skin_vneck(a, 11)
         a.add("face", glasses(a))
-        a.add("outfit", torso_overlay(a, "M -21.4 33 L -20 33 L -20 38 L -21.4 38 Z", ramp_of("blue")["core"]))
+        a.add("outfit", torso_overlay(a, "M -21.4 33 L -20 33 L -20 37 L -21.4 37 Z", ramp_of("blue")["core"]))
         a.add("outfit", torso_overlay(a, "M -23.6 36 L -14.4 36 L -14.4 37.6 L -23.6 37.6 Z", ramp_of("white")["falloff"]))
         a.add("outfit", seam(a, "M -23.2 37 L -23.2 43 Q -23.2 44.4 -21.8 44.4 L -16.2 44.4 Q -14.8 44.4 -14.8 43 L -14.8 37", "white", 0.8, 0.8))
         flask(a, 23.5, 38.5, "green")
@@ -393,7 +407,7 @@ def spec_technologist():
                  f"L 20 {yb - 3.6} Q 20 {yb - 0.4} 16.8 {yb - 0.4} L -16.8 {yb - 0.4} Q -20 {yb - 0.4} -20 {yb - 3.6} Z")
         a.add("front", shadow(a, lap_d, op=0.2))
         a.add("front", P(a, lap_d, lg(a, "lap", "slate", -20, 32, 20, yb)))
-        a.add("front", S(a, f"M -19.4 {yb - 3.6} L 19.4 {yb - 3.6}", ramp_of("slate")["deep"], 0.9, 0.8, cap="butt"))
+        a.add("front", S(a, f"M -20 {yb - 3.6} L 20 {yb - 3.6}", ramp_of("slate")["deep"], 0.9, 0.8, cap="butt"))
         a.add("front", E(a, 0, 40, 3.6, 3.6, rg(a, "lapl", "gold", -3.6, 36.4, 3.6, 43.6)))
         described(a, "a headset with a boom microphone and an open laptop")
     return dict(top=29, pre=pre, post=post)
@@ -407,6 +421,7 @@ def spec_singer():
         clip = a.torso_clip()
         a.add("outfit", clip_group(a, clip, star(a, -15, 38, 5.4, "#FFF587", 0.95) + sparkle(a, -6, 44, 2.4, "#FFFFFF", 0.9)))
         microphone(a)
+        described(a, "a pink top with a star and a hand-held microphone with a mesh head")
     return dict(top=27.5, pre=pre, post=post)
 
 
@@ -455,9 +470,9 @@ def spec_astronaut():
 
     def post(a):
         ring = rg(a, "ring", "silver", -22, 14, 22, 30)
-        a.add("torso", on_shirt(a, P(a, "M -36 27 C -18 19 18 19 36 27 L 36 41 C 16 30 -16 30 -36 41 Z", ring)))
+        a.add("torso", torso_overlay(a, "M -36 27 C -18 19 18 19 36 27 L 36 41 C 16 30 -16 30 -36 41 Z", ring))
         a.add("neck", a.neck(dip=6.0, flare=12.4))
-        a.add("outfit", on_shirt(a, P(a, "M -36 27 C -18 19 18 19 36 27 L 36 31 C 18 23 -18 23 -36 31 Z", "#FFFFFF", ' fill-opacity="0.35"')))
+        a.add("outfit", torso_overlay(a, "M -36 27 C -18 19 18 19 36 27 L 36 31 C 18 23 -18 23 -36 31 Z", "#FFFFFF", ' fill-opacity="0.35"'))
         # patches
         # generic mission patches (no national flag): gold-rimmed star badge on the left, blue round patch on the right
         a.add("outfit", E(a, -19, 41, 4.4, 4.4, rg(a, "patchg", "gold", -23.4, 36.6, -14.6, 45.4)))
@@ -477,6 +492,7 @@ def spec_astronaut():
         a.add("hat", S(a, "M -13.6 24 Q 0 30.6 13.6 24", helmet, 4.6))
         a.add("hat", P(a, "M -22 -13 C -19 -21 -12 -25 -4 -25.6 C -10 -23 -15 -18 -17 -10 Z", "#FFFFFF", ' fill-opacity="0.7"'))
         a.add("hat", E(a, 16, 12, 2.6, 4.6, "#FFFFFF", ' fill-opacity="0.35" transform="rotate(24 {} {})"'.format(f(a.X(16)), f(a.Y(12)))))
+        cut_base(a, "M -36 40 C -16 29 16 29 36 40 L 36 60 L -36 60 Z")
     return dict(top=32, pre=pre, post=post)
 
 
@@ -488,11 +504,12 @@ def spec_firefighter():
         clip = a.torso_clip()
         a.add("outfit", clip_group(a, clip, P(a, "M -36 37 L 36 37 L 36 40.4 L -36 40.4 Z", "#FFF4EA", ' fill-opacity="0.9"') +
                                    P(a, "M -36 44 L 36 44 L 36 47.4 L -36 47.4 Z", "#FFF4EA", ' fill-opacity="0.9"')))
-        a.add("outfit", on_shirt(a, S(a, "M -36 38.7 L 36 38.7 M -36 45.7 L 36 45.7", ramp_of("silver")["falloff"], 1.1, 0.9, cap="butt")))
+        a.add("outfit", clip_group(a, clip, S(a, "M -36 38.7 L 36 38.7 M -36 45.7 L 36 45.7", ramp_of("silver")["falloff"], 1.1, 0.9, cap="butt")))
         a.add("outfit", seam(a, "M 0 27 L 0 49", "orange", 1.0, 0.7))
         hat_helmet_fire(a)
         deep = ramp_of("red")["deep"]
-        hat_marks(a, "firebrim", FIRE_BRIM, "".join(S(a, f"M {sg * 21} -10.4 C {sg * 15} -12.4 {sg * 9} -13.2 {sg * 4} -13.2", deep, 1.4, 0.5) for sg in (-1, 1)))
+        # one crease under the shield, leaving the brim where the dome does
+        hat_marks(a, "firebrim", FIRE_BRIM, S(a, "M -22 -11 C -13 -13 -7 -12.3 0 -12.3 C 7 -12.3 13 -13 22 -11", deep, 1.4, 0.5, cap="butt"))
         a.add("hat", S(a, "M -6 -22.2 L 6 -22.2 L 6 -17.8 C 6 -16.2 3.8 -15.4 0 -14.8 C -3.8 -15.4 -6 -16.2 -6 -17.8 Z", ramp_of("gold")["deep"], 0.9, 0.6))
         described(a, "a red helmet with a gold shield and a coat with reflective bands")
     return dict(top=33.5, pre=pre, post=post)
@@ -557,7 +574,7 @@ def spec_guard():
         buttons(a, "gold", (30, 36, 42), -5.6, 1.5)
         buttons(a, "gold", (30, 36, 42), 5.6, 1.5)
         for sg in (-1, 1):
-            a.add("outfit", torso_overlay(a, f"M {sg * 10} 20 L {sg * 15.4} 21.6 L {sg * 22} 52 L {sg * 16} 52 Z", rg(a, f"xb{sg}", "white", -22, 20, 22, 52), ' fill-opacity="0.9"'))
+            a.add("outfit", torso_overlay(a, f"M {sg * 10} 20 L {sg * 15.4} 21.6 L {sg * 22} 52 L {sg * 16} 52 Z", rg(a, f"xb{sg}", "white", -22, 20, 22, 52)))
         a.add("outfit", seam(a, "M 0 27 L 0 49", "red", 0.9, 0.6))
         shoulder_boards(a, "gold", span=(0.47, 0.76))
         described(a, "a bearskin hat with a red plume, a scarlet tunic, white belts and gold shoulder straps")
@@ -571,12 +588,13 @@ def spec_construction():
     def post(a):
         clip = a.torso_clip()
         vest = rg(a, "vest", "orange", -34, 20, 34, 50)
-        a.add("outfit", clip_group(a, clip, P(a, "M -34 52 L -34 28 L -10.6 20 L -5 26 L -5 52 Z M 34 52 L 34 28 L 10.6 20 L 5 26 L 5 52 Z", vest) +
+        a.add("outfit", clip_group(a, clip, P(a, "M -34 52 L -34 18 L -10.6 18 L -10.6 20 L -5 26 L -5 52 Z M 34 52 L 34 18 L 10.6 18 L 10.6 20 L 5 26 L 5 52 Z", vest) +
                                    P(a, "M -34 37 L -5 37 L -5 40.4 L -34 40.4 Z M 34 37 L 5 37 L 5 40.4 L 34 40.4 Z", "#FFF4EA", ' fill-opacity="0.92"')))
-        a.add("outfit", on_shirt(a, P(a, "M -17 20 L -13.4 20 L -13.4 37 L -17 37 Z M 17 20 L 13.4 20 L 13.4 37 L 17 37 Z", "#FFF4EA", ' fill-opacity="0.92"')))
+        a.add("outfit", clip_group(a, clip, P(a, "M -17 20 L -13.4 20 L -13.4 37 L -17 37 Z M 17 20 L 13.4 20 L 13.4 37 L 17 37 Z", "#FFF4EA", ' fill-opacity="0.92"')))
         hat_hardhat(a, "gold")
         hardhat_ribs(a, "gold")
         described(a, "a ribbed hard hat and an orange safety vest with reflective tapes")
+        cut_base(a, "M -11.8 14 L 11.8 14 L 11.8 20.4 L 6 26.6 L 6 60 L -6 60 L -6 26.6 L -11.8 20.4 Z")
     return dict(top=33, pre=pre, post=post)
 
 
@@ -616,6 +634,7 @@ def spec_crown():
         described(a, "a jewelled gold crown and a purple robe with an ermine hem")
         a.add("front", sparkle(a, 27, 21, 3.4, "#FFF587"))
         a.add("front", sparkle(a, -29, 30, 2.4, "#FFFFFF", 0.9))
+        cut_base(a, "M -36 10 L 36 10 L 36 41.2 C 14 45 -14 45 -36 41.2 Z")
     return dict(top=34, pre=pre, post=post)
 
 
@@ -627,14 +646,16 @@ def spec_prince():
     def post(a):
         yb = a.yb()
         cape_d = (f"M -36.5 {yb - 8.5} L -33 26 C -24 14 24 14 33 26 L 36.5 {yb - 8.5} "
-                  f"Q 37 {yb} 28.5 {yb} Q 0 {yb + 2.0} -28.5 {yb} Q -37 {yb} -36.5 {yb - 8.5} Z")
+                  f"Q 37 {yb} 28.5 {yb} Q 0 {yb - 2.0} -28.5 {yb} Q -37 {yb} -36.5 {yb - 8.5} Z")
         a.add("back", P(a, cape_d, rg(a, "cape", "purple", -37, 14, 37, yb)))
         skin_vneck(a, 8)
         collar_shirt(a, "white", 21)
+        # the opening and its buttons lie under the sash
+        a.add("outfit", seam(a, "M 0 27 L 0 50", "red", 0.9, 0.6))
+        buttons(a, "gold", (31, 37, 43.4), 0.0, 1.6)
         a.add("outfit", torso_overlay(a, "M -16 21.5 L -9 21 L 36 53.1 L 36 54 L 12 54 Z", lg(a, "sash", "gold", -16, 21, 26, 54)))
         a.add("outfit", seam(a, "M -14 21.6 L 14.6 52 M -10.8 21.4 L 34 53.4", "gold", 0.9, 0.45))
         shoulder_boards(a, "gold")
-        buttons(a, "gold", (31, 37, 43), 0.0, 1.6)
         hat_crown(a, "gold", 11.6, -22, True, 9.4)
         described(a, "a gold crown, a purple cape and a red tunic with a gold sash and shoulder boards")
     return dict(top=33, pre=pre, post=post)
@@ -646,15 +667,16 @@ def spec_princess():
         a.hair, a.style = "blonde", "long"
 
     def post(a):
+        neckline_band(a, "pink", 6.8, 12.2)
         a.add("neck", a.neck(dip=6.8, flare=12.2))
-        a.add("outfit", E(a, 0, 28.6, 12.8, 3.4, "#FFD4E6", ' fill-opacity="0.9"'))
-        for i in range(9):
+        for i in (0, 1, 2, 3, 5, 6, 7, 8):
             x = -10.6 + i * 2.65
             y = 25.6 + 2.6 * (1 - ((x / 10.6) ** 2)) * 1.0
             a.add("outfit", E(a, x, y, 1.15, 1.15, "#FFFFFF"))
         a.add("outfit", E(a, 0, 29.3, 1.8, 1.8, rg(a, "pgem", "blue", -2, 27.5, 2, 31.5)))
         a.add("outfit", torso_overlay(a, "M -34 52 L -34 44 C -14 41 14 41 34 44 L 34 52 Z", rg(a, "skirt", "pink", -34, 40, 34, 52)))
         hat_crown(a, CROWN_TIP, 10.6, -21, True, 8.6)
+        described(a, "a small jewelled gold crown, long blonde hair and a pink gown with a pearl necklace and a blue gem")
     return dict(top=30, pre=pre, post=post)
 
 
@@ -673,6 +695,7 @@ def spec_turban(beard):
         if beard:
             # beard drawn by core only for non-hidden hair; add explicitly
             a._beard(a.hair_fill())
+        described(a, "an orange wrapped turban with a red jewel" + (", a full beard" if beard else "") + " and a teal top")
     return dict(top=40, pre=pre, post=post)
 
 
@@ -720,7 +743,16 @@ def spec_headscarf():
         deep = ramp_of("teal")["deep"]
         a.add("hat", clip_group(a, drape, S(a, fold, deep, 4.6, 0.34, extra=f' filter="{a.doc.blur(1.4)}"') +
                                 S(a, "M 24 19 C 22 27 17 34 9 43", deep, 3.6, 0.22, extra=f' filter="{a.doc.blur(1.4)}"')))
+        described(a, "a teal headscarf draped over the shoulders of a blue top")
     return dict(top=30, pre=pre, post=post)
+
+
+def tux_front(a):
+    for sg in (-1, 1):
+        a.add("outfit", torso_overlay(a, f"M {sg * 9.6} 20.2 L {sg * 16.4} 21.2 L {sg * 5.6} 40 L {sg * 2.6} 38 Z", rg(a, f"tl{sg}", "slate", -17, 20, 17, 40)))
+    jacket_front(a, "slate", 41, 16.4, (5.6, 40), 0.75)
+    a.add("outfit", E(a, 2.6, 44.6, 1.2, 1.2, ramp_of("slate")["deep"]))
+    a.add("outfit", E(a, 0, 32, 0.9, 0.9, ramp_of("slate")["falloff"]))
 
 
 def spec_tuxedo(bow="red"):
@@ -731,13 +763,10 @@ def spec_tuxedo(bow="red"):
         inner_v(a, "white", 19, 9.6)
         skin_vneck(a, 8)
         collar_shirt(a, "white", 21)
-        for sg in (-1, 1):
-            a.add("outfit", torso_overlay(a, f"M {sg * 9.6} 20.2 L {sg * 16.4} 21.2 L {sg * 5.6} 40 L {sg * 2.6} 38 Z", rg(a, f"tl{sg}", "slate", -17, 20, 17, 40)))
-        jacket_front(a, "slate", 41, 16.4, (5.6, 40), 0.75)
-        a.add("outfit", E(a, 2.6, 44.6, 1.2, 1.2, ramp_of("slate")["deep"]))
-        a.add("outfit", E(a, 0, 32, 0.9, 0.9, ramp_of("slate")["falloff"]))
+        tux_front(a)
         bowtie(a, bow, 24.4)
         a.add("outfit", torso_overlay(a, "M 14 33 L 20 33 L 20.6 36.4 L 13.6 36.4 Z", rg(a, "poc", "pink", 13, 33, 21, 37)))
+        a.add("outfit", seam(a, "M 13 36.6 L 21.2 36.2", "slate", 1.6, 0.9))
         described(a, "a tuxedo with a bow tie, a shirt stud and a pocket square")
     return dict(top=27.5, pre=pre, post=post)
 
@@ -749,7 +778,7 @@ def veil_shape(a):
     vclip = a.doc.clip(f"clip-veil-{a.u}", f'<path d="{a.p(vd)}" />')
     a.add("back", P(a, vd, g, ' fill-opacity="0.92"'))
     a.add("back", clip_group(a, vclip, P(a, vd, "none", f' stroke="#8695C9" stroke-opacity="0.45" stroke-width="{f(2.2 * a.s)}"')))
-    a.add("back", sheen_line(a, "M 22 8 C 23 20 25 30 27 38", "#9CA8D8", 1.4, 0.45))
+    a.add("back", clip_group(a, vclip, sheen_line(a, "M 22 8 C 23 20 25 30 27 38", "#9CA8D8", 1.4, 0.45)))
 
 
 def spec_veil(kind):
@@ -765,10 +794,11 @@ def spec_veil(kind):
             inner_v(a, "white", 19, 9.6)
             skin_vneck(a, 8)
             collar_shirt(a, "white", 21)
+            tux_front(a)
             bowtie(a, "pink", 24.4)
         else:
+            neckline_band(a, "white", 6.8, 12.2)
             a.add("neck", a.neck(dip=6.8, flare=12.2))
-            a.add("outfit", E(a, 0, 28.4, 12.6, 3.2, "#FFFFFF", ' fill-opacity="0.9"'))
             a.add("outfit", torso_overlay(a, "M -34 52 L -34 46 C -14 42 14 42 34 46 L 34 52 Z", "#FFFFFF", ' fill-opacity="0.5"'))
             hem = lambda x: 46.6 - 3 * (1 - (x / 34) ** 2)
             lace = f"M -30 {hem(-30)} " + " ".join(f"Q {x + 2} {hem(x + 2) + 2.6} {x + 4} {hem(x + 4)}" for x in range(-30, 30, 4))
@@ -779,7 +809,7 @@ def spec_veil(kind):
             petals = [(x + 1.95 * math.cos(math.radians(72 * k - 90 + i * 17)), y + 1.95 * math.sin(math.radians(72 * k - 90 + i * 17))) for k in range(5)]
             a.add("hat", "".join(E(a, px, py, 1.6, 1.6, g) for px, py in petals))
             a.add("hat", E(a, x, y, 1.2, 1.2, "#FFFAD1"))
-        described(a, "a sheer veil under a crown of five-petalled flowers")
+        described(a, "a sheer veil under a crown of five-petalled flowers and " + ("a tuxedo with a pink bow tie" if kind == "tux" else "a white dress with a scalloped lace hem"))
     return dict(top=31, pre=pre, post=post)
 
 
@@ -838,7 +868,10 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
         a.parts["back"] = [a.path(d, a.hair_fill(36), head=True)]
     # the near ear sits at the back of the head; the nose breaks the outline at the front
     a.parts["hair"].append(a.ell(15.4, 3.2, 3.3, 4.4, a._ear_fill(), head=True))
-    a.parts["head"].append(a.ell(-16.9, 5.0, 2.7, 2.3, a.skin_fill(), head=True))
+    nose = a.ell(-16.9, 5.0, 2.7, 2.3, a.skin_fill(), head=True)
+    if beard:   # with no ear on the far side, hair and beard met in a point that let the background through
+        a.parts["hair"].append(a.path("M -17.5 -5 C -17.6 -2 -17.55 0.5 -17.3 2.6 L -15.8 3.8 C -16.5 1 -16.7 -1.5 -16.4 -5 Z", a.hair_fill(), head=True))
+    a.parts["hair" if beard else "head"].append(nose)
     body = ("M 74 54.5 C 84 56 93 62 96 73 C 98.5 83 95 91 95.5 100 C 96 106 97.5 109 97.5 111 Q 97.5 118 90.5 118 L 47 118 "
             "C 38 118 32 114.5 28 107.5 C 22.5 97 26 84 38 79 C 43 77 46.5 75 48 70 C 50 62 57 56 64 54.5 Z")
     w = ramp_of(shirt)
@@ -852,14 +885,17 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
         f'<path d="M 40 81 C 52 78 60 82 66 92" fill="none" stroke="{w["deep"]}" stroke-opacity="0.34" stroke-width="3.4" stroke-linecap="round" filter="{doc.blur(1.6)}" />'
         f'<path d="M 97 74 C 99 88 94 98 98 114" fill="none" stroke="{w["deep"]}" stroke-opacity="0.4" stroke-width="7" filter="{doc.blur(2.6)}" /></g>']
     a.parts["neck"] = [f'<ellipse cx="70" cy="57" rx="8.4" ry="5.8" fill="{a._neck_fill()}" />']
-    arm = "M 82 75 Q 90 97 62 99.5"
+    arm, forearm = "M 82 75 Q 90 97 62 99.5", "M 84.4 85.6 Q 83.4 97.6 62 99.5"
     hx, hy = 57, 99
     X = lambda v: (v - a.cx) / a.s
     Y = lambda v: (v - a.cy) / a.s
-    a.add("front", f'<g clip-path="{clip}"><path d="{arm}" transform="translate(1 3)" fill="none" stroke="{w["deep"]}" stroke-opacity="0.5" stroke-width="15" stroke-linecap="round" filter="{doc.blur(1.8)}" /></g>')
+    a.add("front", f'<g clip-path="{clip}"><path d="{forearm}" transform="translate(1 3)" fill="none" stroke="{w["deep"]}" stroke-opacity="0.5" stroke-width="15" stroke-linecap="round" filter="{doc.blur(1.8)}" /></g>')
     a.add("front", plump_hand(a, X(hx), Y(hy), 176, -1))
-    sl = doc.radial("side-sleeve", 80, 80, 34, shirt_stops(shirt), fx=74, fy=68)
-    a.add("front", f'<path d="{arm}" fill="none" stroke="{sl}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />')
+    # one garment, one gradient (spec 15.7): the shoulder dissolves into the shirt and only the lower arm casts a shadow
+    dusk = doc.linear("side-sleeve", 85, 80, 58, 102, [(0, w["deep"], 0), (100, w["deep"], 0.5)])
+    for paint in (fill, dusk):
+        a.add("front", f'<path d="{arm}" fill="none" stroke="{paint}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />')
+    described(a, f"a {shirt} top, turned to the left, with one hand resting on the round belly")
     return a
 
 

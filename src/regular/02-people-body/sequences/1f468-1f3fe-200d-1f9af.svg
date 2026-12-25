@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f468-1f3fe-200d-1f9af desc-1f468-1f3fe-200d-1f9af">
   <title id="title-1f468-1f3fe-200d-1f9af">Man with White Cane: Medium-dark Skin Tone (U+1F468 U+1F3FE U+200D U+1F9AF) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f468-1f3fe-200d-1f9af">Lineless Sillymoji man with white cane: medium-dark skin tone emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f468-1f3fe-200d-1f9af">Lineless Sillymoji man with white cane: medium-dark skin tone emoji: a compact full-body figure holding a white cane with a dark grip and a red band, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f468-1f3fe-200d-1f9af-fill-cane" gradientUnits="userSpaceOnUse" cx="41.79" cy="91.08" r="39.22" fx="36.84" fy="72.62">
@@ -43,6 +43,9 @@
     <mask id="s1f468-1f3fe-200d-1f9af-union-r1" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 46.75 72.76 L 41.14 75.23 A 4.69 4.69 0 1 0 46.06 83.1 L 50.74 79.14 A 3.8 3.8 0 0 0 46.75 72.76 Z" fill="#FFFFFF" />
     </mask>
+    <filter id="s1f468-1f3fe-200d-1f9af-blur-2" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
     <mask id="s1f468-1f3fe-200d-1f9af-under-2" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 46.75 72.76 L 41.14 75.23 A 4.69 4.69 0 1 0 46.06 83.1 L 50.74 79.14 A 3.8 3.8 0 0 0 46.75 72.76 Z" fill="#FFFFFF" />
     </mask>
@@ -270,12 +273,12 @@
   <g id="layer-figure">
 <path d="M 45.25 70.37 L 32.8 110.65 A 1.93 1.93 0 0 0 36.5 111.79 L 48.94 71.51 A 1.93 1.93 0 1 0 45.25 70.37 Z" fill="url(#s1f468-1f3fe-200d-1f9af-fill-cane)" fill-opacity="1" />
 <g clip-path="url(#s1f468-1f3fe-200d-1f9af-clip-cane-hem)"><path d="M 45.25 70.37 L 32.8 110.65 A 1.93 1.93 0 0 0 36.5 111.79 L 48.94 71.51 A 1.93 1.93 0 1 0 45.25 70.37 Z" fill="none" stroke="#6E7CB2" stroke-opacity="0.45" stroke-width="1.38" /></g>
-<path d="M 47.09 70.94 L 42.61 85.44" stroke="#4A3B61" stroke-width="4.24" stroke-linecap="round" />
+<path d="M 47.09 70.94 L 42.61 85.44" stroke="#4A3B61" stroke-width="4.24" /><circle cx="47.09" cy="70.94" r="2.12" fill="#4A3B61" />
 <path d="M 39.13 96.72 L 36.89 103.97" stroke="#E8502A" stroke-width="3.78" stroke-linecap="butt" />
 <circle cx="34.65" cy="111.22" r="2.39" fill="#4A3B61" />
 <g mask="url(#s1f468-1f3fe-200d-1f9af-union-r1)"><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 46.75 72.76 L 41.14 75.23 A 4.69 4.69 0 1 0 46.06 83.1 L 50.74 79.14 A 3.8 3.8 0 0 0 46.75 72.76 Z" fill="#602532" /></g></g>
 <path d="M 46.75 72.76 L 41.14 75.23 A 4.69 4.69 0 1 0 46.06 83.1 L 50.74 79.14 A 3.8 3.8 0 0 0 46.75 72.76 Z" fill="url(#s1f468-1f3fe-200d-1f9af-skin-r1)" />
-<g mask="url(#s1f468-1f3fe-200d-1f9af-union-r1)"><rect x="36.14" y="80.91" width="18.14" height="7.06" fill="url(#s1f468-1f3fe-200d-1f9af-bounce-r1)" /><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-1p3)" fill="none" stroke="#662E30" opacity="0.45" stroke-linecap="round"><path d="M 48.59 78.83 L 44.99 81.72" stroke-width="2.97" stroke-linejoin="round" /></g></g>
+<g mask="url(#s1f468-1f3fe-200d-1f9af-union-r1)"><rect x="36.14" y="80.91" width="18.14" height="7.06" fill="url(#s1f468-1f3fe-200d-1f9af-bounce-r1)" /><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-2)" fill="none" stroke="#662E30" opacity="0.4" stroke-linecap="round"><path d="M 48.59 78.83 L 44.99 81.72" stroke-width="2.97" stroke-linejoin="round" /></g></g>
 <g mask="url(#s1f468-1f3fe-200d-1f9af-under-2)"><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 59.45 60.77 L 56.04 66.21 A 4.88 4.88 0 0 0 64.13 71.67 L 67.89 66.46 A 5.09 5.09 0 1 0 59.45 60.77 Z" fill="#2D32A6" /><path d="M 57.47 64.74 L 46.35 72.13 A 4.51 4.51 0 0 0 51.13 79.78 L 62.64 73.02 A 4.88 4.88 0 1 0 57.47 64.74 Z" fill="#2D32A6" /></g><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 59.45 60.77 L 56.04 66.21 A 4.88 4.88 0 0 0 64.13 71.67 L 67.89 66.46 A 5.09 5.09 0 1 0 59.45 60.77 Z" fill="#2D2A7C" /><path d="M 57.47 64.74 L 46.35 72.13 A 4.51 4.51 0 0 0 51.13 79.78 L 62.64 73.02 A 4.88 4.88 0 1 0 57.47 64.74 Z" fill="#2D2A7C" /></g></g>
 <g mask="url(#s1f468-1f3fe-200d-1f9af-union-r2)"><g filter="url(#s1f468-1f3fe-200d-1f9af-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 59.45 60.77 L 56.04 66.21 A 4.88 4.88 0 0 0 64.13 71.67 L 67.89 66.46 A 5.09 5.09 0 1 0 59.45 60.77 Z" fill="#2D32A6" /><path d="M 57.47 64.74 L 46.35 72.13 A 4.51 4.51 0 0 0 51.13 79.78 L 62.64 73.02 A 4.88 4.88 0 1 0 57.47 64.74 Z" fill="#2D32A6" /></g></g>
 <path d="M 59.45 60.77 L 56.04 66.21 A 4.88 4.88 0 0 0 64.13 71.67 L 67.89 66.46 A 5.09 5.09 0 1 0 59.45 60.77 Z" fill="url(#s1f468-1f3fe-200d-1f9af-skin-r2)" /><path d="M 57.47 64.74 L 46.35 72.13 A 4.51 4.51 0 0 0 51.13 79.78 L 62.64 73.02 A 4.88 4.88 0 1 0 57.47 64.74 Z" fill="url(#s1f468-1f3fe-200d-1f9af-skin-r2)" />

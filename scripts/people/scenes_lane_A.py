@@ -51,10 +51,18 @@ def finger_row(doc, name, skin, x, y, dx, dy, ln, w=4.2):
     return out
 
 
-def heart_abs(doc, name, x, y, r, ramp="red"):
+def head_shape(a):
+    """White silhouette of an actor's hair, face and ears, for a mask that keeps a shadow off the background."""
+    ex, ey, erx, ery = a.g["ear"]
+    hair = [HAIR_PATHS[k] for k in ({"long": "back_long", "bob": "back_bob"}.get(a.style), "cap_short" if a.style == "short" else "cap_part") if k]
+    ears = [] if a.hide_ears else [a.ell(sg * ex, ey, erx, ery, "#FFFFFF", head=True) for sg in (-1, 1)]
+    return "".join([apath(a.h(d), "#FFFFFF") for d in hair] + ears + [a.ell(0, 0, 17, 21, "#FFFFFF", head=True)])
+
+
+def heart_abs(doc, name, x, y, r, actors, ramp="red"):
     d = (f"M {x} {y + r * 0.95} C {x - r * 1.5} {y - r * 0.1} {x - r * 0.95} {y - r * 1.15} {x} {y - r * 0.42} "
          f"C {x + r * 0.95} {y - r * 1.15} {x + r * 1.5} {y - r * 0.1} {x} {y + r * 0.95} Z")
-    out = ashadow(doc, d, 0.2, 1.0, 1.0)
+    out = f'<g mask="{doc.mask(f"on-heads-{name}", "".join(map(head_shape, actors)))}">{ashadow(doc, d, 0.2, 1.0, 1.0)}</g>'
     out += apath(d, aradial(doc, f"heart-{name}", ramp, x - r * 1.2, y - r, x + r * 1.2, y + r))
     return out
 
@@ -138,14 +146,14 @@ def bath(doc, skin):
     a.add("front", aell(98, 84.6, 11, 7.6, duck))
     a.add("front", apath("M 90.6 81.6 C 95 79.8 101 81 102.6 85 C 99 88.6 92.4 87.8 90.6 81.6 Z", "#FF9F2E", ' fill-opacity="0.6"'))
     a.add("front", aell(104, 72.2, 6.4, 6.4, duck))
-    a.add("front", apath("M 109.6 72 C 114 70.6 116 72 116 73.6 C 114 75.4 111 75.2 109.6 74.4 Z", "#FF6EA6"))
+    a.add("front", apath("M 109.6 72 C 114 70.6 116 72 116 73.6 C 114 75.4 111 75.2 109.6 74.4 Z", "#FF7E3B"))
     a.add("front", aell(105.2, 70.2, 1.1, 1.3, PLUM))
     return a
 
 
 def bed(doc, skin):
     a = Actor(doc, cx=64, cy=60, s=0.84, skin=skin, gender="person", hair="chestnut", style="bob", shirt="white", eyes="closed", bottom=100.0, hw=15.0, tilt=0.0)
-    a.parts["back"].append(apath("M 12 70 L 12 22 C 12 12 24 10 64 10 C 104 10 116 12 116 22 L 116 70 Z", aradial(doc, "headb", "brown", 12, 10, 116, 70)))
+    a.parts["back"].append(apath("M 12 100 L 12 22 C 12 12 24 10 64 10 C 104 10 116 12 116 22 L 116 100 Z", aradial(doc, "headb", "brown", 12, 10, 116, 70)))
     a.parts["back"].append(apath("M 20 70 L 20 26 C 20 20 30 18 64 18 C 98 18 108 20 108 26 L 108 70 Z", "#FFFFFF", ' fill-opacity="0.12"'))
     wood = WARDROBE["brown"]["deep"]
     line = lambda d, c, w, op: f'<path d="{d}" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="{w}" stroke-linecap="round" />'
@@ -171,8 +179,9 @@ def bed(doc, skin):
 # lavender-aubergine silhouette ramp (never neutral grey; reads on both light and dark UI)
 SILHOUETTE = {"highlight": "#D9CCF2", "core": "#9E8BCB", "falloff": "#6A55A3", "deep": "#43307A"}
 
-def silhouette(doc, name, cx, cy, s, ramp, op=1.0, back=False):
-    """Head+shoulders silhouette in the slate/aubergine ramp (never grey), smoothly rounded bottom."""
+def silhouette(doc, name, cx, cy, s, ramp=SILHOUETTE, in_front=""):
+    """Head+shoulders silhouette in the slate/aubergine ramp (never grey), smoothly rounded bottom.
+    `in_front`: outline of the figure standing before this one, whose shadow falls on it.  Returns (xml, outline)."""
     hx, hy, hrx, hry = cx, cy, 20 * s, 24 * s
     top, w = cy + 22 * s, 42 * s
     rb = min(13.0 * s, w * 0.38)
@@ -180,9 +189,13 @@ def silhouette(doc, name, cx, cy, s, ramp, op=1.0, back=False):
     body = (f"M {f(cx - w)} {f(yb - rb)} L {f(cx - w)} {f(top + 26 * s)} C {f(cx - w)} {f(top + 6 * s)} {f(cx - 20 * s)} {f(top - 2 * s)} {f(cx)} {f(top - 2 * s)} "
             f"C {f(cx + 20 * s)} {f(top - 2 * s)} {f(cx + w)} {f(top + 6 * s)} {f(cx + w)} {f(top + 26 * s)} L {f(cx + w)} {f(yb - rb)} "
             f"Q {f(cx + w)} {f(yb)} {f(cx + w - rb)} {f(yb)} Q {f(cx)} {f(yb + 1.8)} {f(cx - w + rb)} {f(yb)} Q {f(cx - w)} {f(yb)} {f(cx - w)} {f(yb - rb)} Z")
-    gb = aradial(doc, f"sil-b-{name}", SILHOUETTE, cx - w, top - 4, cx + w, yb + 2, 0.9)
-    gh = aradial(doc, f"sil-h-{name}", SILHOUETTE, hx - hrx, hy - hry, hx + hrx, hy + hry, 0.95)
-    return apath(body, gb, f' fill-opacity="{op}"') + aell(hx, hy, hrx, hry, gh, f' fill-opacity="{op}"')
+    gb = aradial(doc, f"sil-b-{name}", ramp, cx - w, top - 4, cx + w, yb + 2, 0.9)
+    gh = aradial(doc, f"sil-h-{name}", ramp, hx - hrx, hy - hry, hx + hrx, hy + hry, 0.95)
+    out = apath(body, gb) + aell(hx, hy, hrx, hry, gh)
+    if in_front:
+        on = doc.mask(f"on-{name}", apath(body, "#FFFFFF") + aell(hx, hy, hrx, hry, "#FFFFFF"))
+        out += f'<g mask="{on}">{ashadow(doc, in_front, 0.26, 1.0, 2.2)}</g>'
+    return out, body + " " + ellipse_path(hx, hy, hrx, hry)
 
 
 def sound_waves(doc, cx, cy, radii, ang=34, direction=1):
@@ -254,8 +267,11 @@ def merperson(doc, skin, gender):
     if gender == "woman":
         for sg in (-1, 1):
             x, y = cx + sg * 9.6, 63
-            a.add("outfit", apath(f"M {x - 8} {y + 6} C {x - 9} {y - 6} {x + 9} {y - 6} {x + 8} {y + 6} C {x + 4} {y + 9} {x - 4} {y + 9} {x - 8} {y + 6} Z", aradial(doc, f"shell{sg}", "pink", x - 9, y - 6, x + 9, y + 9)))
-            a.add("outfit", apath(f"M {x} {y + 6.6} L {x} {y - 3.4} M {x - 3.8} {y + 6} L {x - 4.2} {y - 1.8} M {x + 3.8} {y + 6} L {x + 4.2} {y - 1.8}", "none", ' stroke="#FFD4E6" stroke-width="0.9" stroke-opacity="0.6" stroke-linecap="round"'))
+            shell = f"M {x - 8} {y + 6} C {x - 9} {y - 6} {x + 9} {y - 6} {x + 8} {y + 6} C {x + 4} {y + 9} {x - 4} {y + 9} {x - 8} {y + 6} Z"
+            a.add("outfit", apath(shell, aradial(doc, f"shell{sg}", "pink", x - 9, y - 6, x + 9, y + 9)))
+            # ribs fan from the hinge to the rim, like the rays of the tail fin
+            ribs = "".join(apath(f"M {x} {y + 8.4} L {x + dx_} {y - 6}", "none", f' stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.1"') for dx_ in (-8, 0, 8))
+            a.add("outfit", f'<g clip-path="{doc.clip(f"clip-shell{sg}", apath(shell, "#FFFFFF"))}">{ribs}</g>')
     elif gender == "person":
         for i in range(7):
             x = cx - 9 + i * 3.0
@@ -320,26 +336,31 @@ def feeding(doc, T, gender, bottle):
     body = "M 98 82 C 106 88 107 100 98 106 C 84 114 60 119 44 117 C 34 115.5 31 106 38 101 C 52 95 66 97 78 88 C 84 83 91 79 98 82 Z"
     bg = aradial(doc, "blanket", "teal", 32, 80, 106, 119)
     clip = doc.clip("clip-blanket", f'<path d="{body}" />')
+    # one garment, one outline (spec 15.7): the upper arm leaves the shoulder behind the baby and turns at the elbow into the forearm
+    upper = "M 97 80 C 103 83 106.4 88 106.4 95 C 106.4 108.5 101 118 88 118 L 84 108 Z"
+    a.add("front", f'<path d="{upper}" fill="{sleeve}" />')
     a.add("front", on_adult(ashadow(doc, body, 0.34, 2.0, 1.8)))
     a.add("front", apath(body, bg))
     teal = WARDROBE["teal"]
     a.add("front", f'<g clip-path="{clip}">' + stroke("M 76 90 C 74 102 64 110 50 112", 2.6, teal["deep"], f' stroke-opacity="0.4" filter="{doc.blur(0.9)}"')
           + stroke("M 88 84 C 88 98 80 108 66 114", 2.6, teal["deep"], f' stroke-opacity="0.34" filter="{doc.blur(0.9)}"') + "</g>")
     bx, by = (93, 84) if bottle else (91.5, 83.5)
-    a.add("front", on_adult(f'<circle cx="{bx - 1.5}" cy="{by + 1}" r="15.5" fill="{mix(SKIN[skin]["edge"], "#2D1236", 0.35)}" fill-opacity="0.55" filter="{doc.blur(1.8)}" />'))
+    under = doc.mask("under-baby", "".join(f'<path d="{d_}" fill="#FFFFFF" />' for d_ in (a.p(a.torso_d()), upper, body)))
+    a.add("front", f'<g mask="{under}">' + (f'<circle cx="{bx - 1.5}" cy="{by + 1}" r="15.5" fill="{mix(SKIN[skin]["edge"], "#2D1236", 0.35)}" fill-opacity="0.55" filter="{doc.blur(1.8)}" /></g>'))
     a.add("front", cradled_baby(doc, skin, bx, by, 14.5, 14 if bottle else 8))
     on_sleeve = lambda path, xml, key: f'<g mask="{doc.mask(key, stroke(path, 11.5, "#FFFFFF"))}">{xml}</g>'
     cuff = lambda d: stroke(d, 1.3, w["deep"], ' stroke-opacity="0.5"')
     # fold of the blanket round the neck, then the near arm under the bundle with the hand round the legs
     a.add("front", stroke("M 80 92 C 88 98 98 98 104 91", 7.0, bg))
     a.add("front", stroke("M 80 93.6 C 88 99.4 98 99.6 104.6 92.6", 1.0, teal["deep"], ' stroke-opacity="0.45"'))
-    arm = "M 99 101 C 98 109 86 113 60 113.5"
+    arm = "M 88.9 110.1 C 82.5 112.1 73 113.3 60 113.5"
+    elbow = "M 60 107.75 C 82 107.6 97 104.5 106.4 93.5 C 107.2 109.5 102 118.2 89 118.7 C 78 119.2 69 119.25 60 119.25 Z"
     hg = doc.radial("cradle", 44, 108, 14, skin_stops(skin), fx=40, fy=103)
     a.add("front", f'<g clip-path="{clip}">' + stroke(arm, 13, "#2D1236", f' stroke-opacity="0.34" transform="translate(0 -2)" filter="{doc.blur(1.8)}"') + "</g>")
     for dy, ln in ((-4.6, 12.5), (-0.4, 14.5), (3.6, 12.5)):
         a.add("front", abar(56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, hg) + tube_abs(doc, 56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, ("skin", skin)))
     a.add("front", aell(56, 111.8, 6.2, 6.0, hg))
-    a.add("front", stroke(arm, 11.5, sleeve) + on_sleeve(arm, cuff("M 61.5 106 Q 58.8 113.5 61.5 121"), "cradle-sleeve"))
+    a.add("front", stroke("M 72 113.3 L 60 113.5", 11.5, sleeve) + f'<path d="{elbow}" fill="{sleeve}" />' + on_sleeve(arm, cuff("M 61.5 106 Q 58.8 113.5 61.5 121"), "cradle-sleeve"))
     if bottle:
         # teat in the baby's mouth, the bottle tilted down to it, the other hand round its base
         ux, uy = -0.95, -0.31
@@ -355,14 +376,16 @@ def feeding(doc, T, gender, bottle):
                             aradial(doc, "botcap", "orange", at(12)[0], at(12)[1] - 4, at(5)[0] + 2, at(5)[1] + 5)))
         hx, hy = at(23)
         hb = doc.radial("bottlehand", hx, hy, 12, skin_stops(skin), fx=hx - 4, fy=hy - 5)
-        a.add("front", on_adult(stroke("M 32 82 Q 33 101 51 89", 13, "#2D1236", f' stroke-opacity="0.28" transform="translate(1 2)" filter="{doc.blur(1.8)}"')))
+        a.add("front", on_adult(stroke("M 36.5 93 Q 42 95 51 89", 13, "#2D1236", f' stroke-opacity="0.28" transform="translate(1 2)" filter="{doc.blur(1.8)}"')))
         a.add("front", aell(hx - 2.0, hy + 5.0, 6.0, 5.8, hb))
         for t_, ln in ((-1, 8.5), (0, 9.5), (1, 8.5)):
             px, py = hx + t_ * -ux * 4.0, hy + t_ * -uy * 4.0
             q = (px - 1.0, py + 4.0, px - 1.0 + 0.3 * ln, py + 4.0 - 0.95 * ln)
             a.add("front", abar(*q, 4.2, hb) + tube_abs(doc, *q, 4.2, ("skin", skin)))
-        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve)
+        # one garment, one gradient (spec 15.7): the shoulder dissolves into the shirt, only the forearm casts a shadow
+        a.add("front", on_adult(stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve))
               + on_sleeve("M 32 82 Q 33 100 50.5 88.5", cuff("M 43.6 84.6 Q 49.2 89 50.4 97"), "bottle-sleeve"))
+    doc.desc = doc.desc.rstrip(".") + "; looking down at a swaddled baby that is " + ("fed from a bottle." if bottle else "breast-feeding in the crook of the arm.")
     return a
 
 
@@ -393,7 +416,7 @@ def holding_hands(doc, T, g1, g2):
 
 def couple_heart(doc, T, g1, g2):
     A, B = pair_actors(doc, [T[0], T[-1]], g1, g2, 39.0, 89.0, 47.0, 1.0, 7.0)
-    return [A, B, heart_abs(doc, "c", 64, 40, 8.6)]
+    return [A, B, heart_abs(doc, "c", 64, 40, 8.6, (A, B))]
 
 
 def kiss(doc, T, g1, g2):
@@ -417,7 +440,9 @@ def kiss(doc, T, g1, g2):
         for x, y, rx, ry in ((16.8, 9.8, 3.8, 2.2), (16.4, 13.8, 3.4, 2.1)):
             a.add("front", a.ell(sg * x, y, rx, ry, lips, head=True))
         actors.append(a)
-    return actors + [heart_abs(doc, "k", 64, 23, 11.0)]
+    # long hair of the second person hangs behind both faces, or it would cover the first one's eye and lips
+    hair, actors[1].parts["back"] = "".join(actors[1].parts["back"]), []
+    return [hair or None, *actors, heart_abs(doc, "k", 64, 23, 11.0, actors)]
 
 
 def hug(doc, T):
@@ -512,16 +537,18 @@ def register(REG, bust):
     REG["1f5e3"] = speaking
 
     def bust1(doc, T):
-        return [silhouette(doc, "a", 64, 42, 1.0, "slate")]
+        return [silhouette(doc, "a", 64, 42, 1.0)[0]]
     REG["1f464"] = bust1
 
     def bust2(doc, T):
-        return [silhouette(doc, "b", 80, 36, 0.78, "slate", 0.9), silhouette(doc, "a", 46, 46, 0.96, "slate")]
+        front, outline = silhouette(doc, "a", 46, 46, 0.96)
+        pale = {k: mix(c, "#FFFFFF", 0.1) for k, c in SILHOUETTE.items()}
+        return [silhouette(doc, "b", 80, 36, 0.78, pale, outline)[0], front]
     REG["1f465"] = bust2
 
     def feet(doc, T):
         out = []
-        for i, (cx, cy, deg, m) in enumerate([(46, 82, -14, 1.0), (84, 50, 12, -1.0)]):
+        for i, (cx, cy, deg, m) in enumerate([(46, 82, -14, -1.0), (84, 50, 12, 1.0)]):
             sole, toes = footprint_d(cx, cy, deg, m, 1.5)
             g = aradial(doc, f"foot{i}", "brown", cx - 18, cy - 36, cx + 18, cy + 30)
             out.append(apath(sole, g))

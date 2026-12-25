@@ -65,6 +65,9 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
+    <clipPath id="s1f9d1-1f3fd-200d-1f373-clip-toqueband-a1">
+      <path d="M 41.35 33.94 C 54.66 36.74 73.34 36.74 86.65 33.94 L 88.4 48.65 C 76.84 53.32 51.16 53.32 39.6 48.65 Z" />
+    </clipPath>
     <radialGradient id="s1f9d1-1f3fd-200d-1f373-shirt-a1" gradientUnits="userSpaceOnUse" cx="55.22" cy="96.4" r="57.92" fx="44.6" fy="89.39">
       <stop offset="0%" stop-color="#E9EBF6" />
       <stop offset="34%" stop-color="#E9EBF6" />
@@ -114,7 +117,7 @@
     <path d="M 27.4 109.83 L 27.4 106.32 C 27.4 100.37 42.04 86.48 64 86.48 C 85.96 86.48 100.6 100.37 100.6 106.32 L 100.6 109.83 Q 100.6 118 92.43 118 L 35.57 118 Q 27.4 118 27.4 109.83 Z" fill="url(#s1f9d1-1f3fd-200d-1f373-shirt-a1)" />
     <path d="M 57.58 78.3 L 57.58 85.54 C 57.58 86.2 57.58 86.71 57.58 87.64 L 64 94.65 L 70.42 87.64 C 70.42 86.71 70.42 86.2 70.42 85.54 L 70.42 78.3 Z" fill="url(#s1f9d1-1f3fd-200d-1f373-neck-a1)" />
     <g clip-path="url(#s1f9d1-1f3fd-200d-1f373-clip-torso-a1)"><path d="M 53.49 85.31 L 74.51 85.31 L 64 101.65 Z" fill="url(#s1f9d1-1f3fd-200d-1f373-kerchief-a1)" /><path d="M 57.7 85.31 Q 60.96 91.15 63.07 98.15 M 70.3 85.31 Q 67.04 91.15 64.93 98.15" fill="none" stroke="#9C1E63" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" /></g>
-    <g clip-path="url(#s1f9d1-1f3fd-200d-1f373-clip-torso-a1)"><path d="M 53.96 96.98 L 53.96 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 74.04 96.98 L 74.04 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g>
+    <g clip-path="url(#s1f9d1-1f3fd-200d-1f373-clip-torso-a1)"><path d="M 53.96 82.97 L 53.96 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 74.04 82.97 L 74.04 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g>
     <ellipse cx="57.46" cy="103.99" rx="1.75" ry="1.75" fill="url(#s1f9d1-1f3fd-200d-1f373-cbt-136-a1)" />
     <ellipse cx="57.46" cy="112.16" rx="1.75" ry="1.75" fill="url(#s1f9d1-1f3fd-200d-1f373-cbt-143-a1)" />
     <ellipse cx="70.54" cy="103.99" rx="1.75" ry="1.75" fill="url(#s1f9d1-1f3fd-200d-1f373-cbt136-a1)" />
@@ -134,6 +137,6 @@
     <g clip-path="url(#s1f9d1-1f3fd-200d-1f373-clip-head-a1)"><path d="M 44.15 49.81 L 83.85 49.81 L 83.85 39.31 L 44.15 39.31 Z" fill="#874142" fill-opacity="0.2" filter="url(#s1f9d1-1f3fd-200d-1f373-blur-0p9)" /></g>
     <g mask="url(#s1f9d1-1f3fd-200d-1f373-toque-a1)"><path d="M 35.98 9.42 L 92.02 9.42 L 92.02 40.94 L 35.98 40.94 Z" fill="url(#s1f9d1-1f3fd-200d-1f373-toquepuff-a1)" /><g filter="url(#s1f9d1-1f3fd-200d-1f373-blur-0p6)"><path d="M 52.79 37.44 Q 50.46 31.6 52.32 26.93" fill="none" stroke="#8E9DCE" stroke-width="1.87" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 64.7 37.44 Q 63.3 29.26 64.93 23.43" fill="none" stroke="#8E9DCE" stroke-width="1.87" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 76.14 37.44 Q 78.01 31.6 76.38 28.1" fill="none" stroke="#8E9DCE" stroke-width="1.87" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g></g>
     <path d="M 41.35 35.1 C 54.66 37.9 73.34 37.9 86.65 35.1 L 88.4 48.65 C 76.84 53.32 51.16 53.32 39.6 48.65 Z" fill="url(#s1f9d1-1f3fd-200d-1f373-toqueband-a1)" />
-    <path d="M 41.82 35.8 C 54.66 38.61 73.34 38.61 86.18 35.8" fill="none" stroke="#A7B2DB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+    <g clip-path="url(#s1f9d1-1f3fd-200d-1f373-clip-toqueband-a1)"><path d="M 39.48 35.34 C 54.66 38.61 73.34 38.61 88.52 35.34" fill="none" stroke="#A7B2DB" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.6" /></g>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f470-1f3fd desc-1f470-1f3fd">
   <title id="title-1f470-1f3fd">Person with Veil: Medium Skin Tone (U+1F470 U+1F3FD)</title>
-  <desc id="desc-1f470-1f3fd">Sillymoji person with veil: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a sheer veil under a crown of five-petalled flowers.</desc>
+  <desc id="desc-1f470-1f3fd">Sillymoji person with veil: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a sheer veil under a crown of five-petalled flowers and a white dress with a scalloped lace hem.</desc>
 
   <defs>
     <radialGradient id="s1f470-1f3fd-veil-a1" gradientUnits="userSpaceOnUse" cx="57" cy="52.11" r="100" fx="36" fy="18.42">
@@ -15,14 +15,14 @@
     <filter id="s1f470-1f3fd-blur-0p9" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.9" />
     </filter>
+    <clipPath id="s1f470-1f3fd-clip-torso-a1">
+      <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" />
+    </clipPath>
     <linearGradient id="s1f470-1f3fd-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.04" x2="64" y2="89.29">
       <stop offset="0%" stop-color="#8F4842" />
       <stop offset="45%" stop-color="#AA6347" />
       <stop offset="100%" stop-color="#BF7B55" />
     </linearGradient>
-    <clipPath id="s1f470-1f3fd-clip-torso-a1">
-      <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" />
-    </clipPath>
     <clipPath id="s1f470-1f3fd-clip-shirt-a1">
       <path d="M 21.78 107.75 L 21.78 105.01 C 21.78 98.04 38.67 81.77 64 81.77 C 89.33 81.77 106.22 98.04 106.22 105.01 L 106.22 107.75 Q 106.22 117.32 96.78 117.32 L 31.22 117.32 Q 21.78 117.32 21.78 107.75 Z" />
     </clipPath>
@@ -104,10 +104,10 @@
     <path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="url(#s1f470-1f3fd-hair-dark-a1)" />
     <path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="url(#s1f470-1f3fd-veil-a1)" fill-opacity="0.92" />
     <g clip-path="url(#s1f470-1f3fd-clip-veil-a1)"><path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="none" stroke="#8695C9" stroke-opacity="0.45" stroke-width="3.01" /></g>
-    <path d="M 94.08 63.32 C 95.44 79.72 98.18 93.39 100.91 104.33" fill="none" stroke="#9CA8D8" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" filter="url(#s1f470-1f3fd-blur-0p9)" />
+    <g clip-path="url(#s1f470-1f3fd-clip-veil-a1)"><path d="M 94.08 63.32 C 95.44 79.72 98.18 93.39 100.91 104.33" fill="none" stroke="#9CA8D8" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" filter="url(#s1f470-1f3fd-blur-0p9)" /></g>
     <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" fill="url(#s1f470-1f3fd-shirt-a1)" />
+    <g clip-path="url(#s1f470-1f3fd-clip-torso-a1)"><path d="M 56.48 71.52 L 56.48 77.81 C 56.48 80.1 52.51 81.36 45.13 83.3 C 48.15 89.75 54.57 93.12 64 93.12 C 73.43 93.12 79.85 89.75 82.87 83.3 C 75.49 81.36 71.52 80.1 71.52 77.81 L 71.52 71.52 Z" fill="#A7B2DB" fill-opacity="0.34" /></g>
     <path d="M 56.48 71.52 L 56.48 77.81 C 56.48 80.1 53.28 81.36 47.32 83.08 C 49.99 87.78 55.66 90.38 64 90.38 C 72.34 90.38 78.01 87.78 80.68 83.08 C 74.72 81.36 71.52 80.1 71.52 77.81 L 71.52 71.52 Z" fill="url(#s1f470-1f3fd-neck-a1)" />
-    <ellipse cx="64" cy="91.21" rx="17.23" ry="4.37" fill="#FFFFFF" fill-opacity="0.9" />
     <g clip-path="url(#s1f470-1f3fd-clip-torso-a1)"><path d="M 17.52 123.47 L 17.52 115.27 C 44.86 109.8 83.14 109.8 110.48 115.27 L 110.48 123.47 Z" fill="#FFFFFF" fill-opacity="0.5" /></g>
     <g clip-path="url(#s1f470-1f3fd-clip-shirt-a1)"><path d="M 22.99 115.18 Q 25.72 118.32 28.46 114.38 Q 31.19 117.58 33.92 113.7 Q 36.66 116.96 39.39 113.13 Q 42.13 116.45 44.86 112.68 Q 47.59 116.05 50.33 112.34 Q 53.06 115.77 55.8 112.11 Q 58.53 115.6 61.27 112 Q 64 115.54 66.73 112 Q 69.47 115.6 72.2 112.11 Q 74.94 115.77 77.67 112.34 Q 80.41 116.05 83.14 112.68 Q 85.87 116.45 88.61 113.13 Q 91.34 116.96 94.08 113.7 Q 96.81 117.58 99.54 114.38 Q 102.28 118.32 105.01 115.18" fill="none" stroke="#A7B2DB" stroke-width="1.09" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.8" /></g>
     <ellipse cx="40.35" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f470-1f3fd-ear-1f3fd)" />

@@ -63,13 +63,63 @@ FANTASY = {
     "1f9d1-200d-1f384": (None, None, "a red cap and suit trimmed with white fur, two buttons, and a looped belt with a gold buckle"),
     "1f9b8": (None, None, "a red mask and cape and a blue seamed suit with a ringed star emblem and a pouched gold belt"),
     "1f9b9": (None, "a sly smirk", "a violet mask and cape and a dark seamed suit with a ringed star emblem and a pouched gold belt"),
+    "1f9d9-200d-2642": (None, None, "a silver beard, a starred violet hat, a violet robe with gold borders and a star-tipped wand"),
     "1f9d9": (None, None, "a starred violet hat, a violet robe with gold borders and a star-tipped wand"),
+    "1f9da-200d-2642": (None, None, "veined pastel wings, a pink top and a star-tipped wand"),
     "1f9da": (None, None, "veined pastel wings, a flower in the hair, a pink top and a star-tipped wand"),
     "1f9db": (None, "an open mouth with two fangs", "slanted brows and a high-collared dark cape with a pleated red lining over a coat with lapels"),
     "1f9dd": (None, None, "long pointed ears, a leafy circlet with a blue gem and a green tunic with a gold collar and hem"),
+    "1f9de-200d-2642": ("blue", None, "a thin moustache, a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
+    "1f9de-200d-2640": ("blue", None, "a dark ponytail, a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
     "1f9de": ("blue", None, "a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
     "1f9df": ("green", "a crooked mouth with loose teeth and stitches", "a ragged dark shirt with torn patches and a stitched tear"),
+    "1f47c": (None, None, "a gold halo, feathered wings and a white robe"),
+    "1f9d4": (None, None, "a full beard and moustache"),
+    "1f9d3": (None, None, "round glasses"),
+    "1f474": (None, None, "round glasses"),
+    "1f475": (None, None, "round glasses and hair in a bun"),
 }
+NO_HAIR = ("1f9de", "1f468-200d-1f9b2", "1f469-200d-1f9b2", "1f9d1-200d-1f9b2")
+PEOPLE = {"1f468": "man", "1f469": "woman", "1f9d1": "adult", "1f466": "boy", "1f467": "girl", "1f9d2": "child"}
+LOTUS = "person with a calm smile and closed eyes, sitting with legs folded in violet trousers, bare feet up on the thighs and hands resting on the knees"
+MER = "bare-chested merperson with a delicate smile, hands on the hips, a scaled teal tail curling up to a ribbed pink fin, and two bubbles"
+# whole sentences for scenes, where one oval-headed person is not what is drawn
+SCENES = {
+    "1f9d8": LOTUS,
+    "1f9dc": MER.replace("hands on", "a string of pearls, hands on"),
+    "1f9dc-200d-2642": MER.replace("merperson", "merman"),
+    "1f9dc-200d-2640": MER.replace("bare-chested merperson", "mermaid").replace("hands on", "a ribbed pink shell top, hands on"),
+    "1f6c0": "person with hair in a bun sitting in a white bathtub on gold claw feet, with foam bubbles and a rubber duck along the rim",
+    "1f6cc": "person asleep with a smile, head on a piped white pillow in front of a panelled wooden headboard, under a blue quilt with pale stripes",
+    "1fac2": "two people leaning cheek to cheek with closed eyes and smiles, each with a hand round the other's back",
+    "1f464": "head-and-shoulders silhouette in a lavender-aubergine ramp, without a face",
+    "1f465": "two head-and-shoulders silhouettes in a lavender-aubergine ramp, the smaller, paler one standing behind the other",
+    "1f463": "two brown prints of bare feet, left and right, one step apart, each with a sole and five toes",
+    "1fac6": "violet fingerprint of arching ridges round an off-centre loop, with breaks and a fork",
+    "1f46a": "a man and a woman with a boy in front, all smiling",
+}
+
+
+def group_name(who):
+    if len(who) == 2 and who[0] == who[1]:
+        return "two " + {"man": "men", "woman": "women", "child": "children"}.get(who[0], who[0] + "s")
+    return " and ".join(("an " if w == "adult" else "a ") + w for w in who)
+
+
+def scene_desc(key):
+    text = SCENES.get(key) or SCENES.get(key.removesuffix("-200d-2640").removesuffix("-200d-2642"))
+    if text:
+        return text
+    who = [PEOPLE.get(t) for t in key.split("-200d-")]
+    if key in ("1f48f", "1f491") or "2764" in key:
+        pair = group_name([w for w in who if w] or ["woman", "man"])
+        if key == "1f48f" or "1f48b" in key:
+            return f"{pair} with closed eyes, heads tilted together and red lips meeting, under a red heart"
+        return f"{pair} side by side, smiling, with a red heart between their heads"
+    if len(who) < 2 or None in who:
+        return None
+    kids = [w for w in who if w in ("boy", "girl", "child")]
+    return f"{group_name(who[:-len(kids)])} with {group_name(kids)} in front, all smiling"
 
 
 def desc_person(stem, extra=""):
@@ -77,8 +127,12 @@ def desc_person(stem, extra=""):
     key, _ = split_stem(stem)
     skin, mouth, look = FANTASY.get(key) or FANTASY.get(key.removesuffix("-200d-2640").removesuffix("-200d-2642")) or (None, None, None)
     extra = extra or (f"; {look}" if look else "")
+    scene = scene_desc(key)
+    if scene:
+        return f"Lineless Sillymoji {name} emoji: {scene}."
+    hair = "soft ears and neck" if key.startswith(NO_HAIR) else "soft ears and neck and sculpted hair with a forehead shadow"
     return (f"Sillymoji {name} emoji: lineless oval-headed person with {skin or 'warm'} skin shading, minimal Tier-4 plum eyes, "
-            f"{mouth or 'a delicate smile'}, soft ears and neck and sculpted hair with a forehead shadow{extra}.")
+            f"{mouth or 'a delicate smile'}, {hair}{extra}.")
 
 
 # =============================================================================== person subgroup

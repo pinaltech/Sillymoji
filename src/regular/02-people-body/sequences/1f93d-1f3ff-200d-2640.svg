@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f93d-1f3ff-200d-2640 desc-1f93d-1f3ff-200d-2640">
   <title id="title-1f93d-1f3ff-200d-2640">Woman Playing Water Polo: Dark Skin Tone (U+1F93D U+1F3FF U+200D U+2640) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f93d-1f3ff-200d-2640">Lineless Sillymoji woman playing water polo: dark skin tone emoji: a compact full-body figure in a blue cap with ear guards, holding up a ball in the water, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f93d-1f3ff-200d-2640">Lineless Sillymoji woman playing water polo: dark skin tone emoji: a compact full-body figure in a blue cap with ear guards, holding up a ball in the water, with a vertical-oval Tier-4 head (minimal plum eyes, open smile with teeth), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f93d-1f3ff-200d-2640-skin-r1" gradientUnits="userSpaceOnUse" cx="59.87" cy="62.46" r="61.35" fx="44.69" fy="37.12">
@@ -40,6 +40,9 @@
     <mask id="s1f93d-1f3ff-200d-2640-vis-r1-2" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 73.74 68.46 L 84.83 54.35 A 4.32 4.32 0 0 0 78.16 48.86 L 66.44 62.45 A 4.73 4.73 0 1 0 73.74 68.46 Z" fill="#FFFFFF" /><path d="M 85.66 52.57 L 88.44 39.43 A 3.83 3.83 0 0 0 81.01 37.57 L 77.28 50.48 A 4.32 4.32 0 1 0 85.66 52.57 Z" fill="#FFFFFF" /><g filter="url(#s1f93d-1f3ff-200d-2640-blur-1p8)"><ellipse cx="84.7" cy="36.19" rx="5.54" ry="4.4" fill="#0A0006" /><path d="M 51.27 65.54 L 51.27 76.95 A 10.6 10.6 0 0 0 72.47 76.95 L 72.47 65.54 A 10.6 10.6 0 1 0 51.27 65.54 Z" fill="#0A0006" /><path d="M 51.28 77.41 L 51.77 88.8 A 10.11 10.11 0 0 0 71.97 88.8 L 72.46 77.41 A 10.6 10.6 0 1 0 51.28 77.41 Z" fill="#0A0006" /></g>
     </mask>
+    <filter id="s1f93d-1f3ff-200d-2640-blur-2" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
     <linearGradient id="s1f93d-1f3ff-200d-2640-eye-simple" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#2D1324" />
       <stop offset="100%" stop-color="#451F38" />
@@ -146,7 +149,7 @@
 <path d="M 73.74 68.46 L 84.83 54.35 A 4.32 4.32 0 0 0 78.16 48.86 L 66.44 62.45 A 4.73 4.73 0 1 0 73.74 68.46 Z" fill="url(#s1f93d-1f3ff-200d-2640-skin-r1)" /><path d="M 85.66 52.57 L 88.44 39.43 A 3.83 3.83 0 0 0 81.01 37.57 L 77.28 50.48 A 4.32 4.32 0 1 0 85.66 52.57 Z" fill="url(#s1f93d-1f3ff-200d-2640-skin-r1)" />
 <ellipse cx="84.7" cy="36.19" rx="5.54" ry="4.4" fill="url(#s1f93d-1f3ff-200d-2640-skin-r1)" />
 <path d="M 51.27 65.54 L 51.27 76.95 A 10.6 10.6 0 0 0 72.47 76.95 L 72.47 65.54 A 10.6 10.6 0 1 0 51.27 65.54 Z" fill="url(#s1f93d-1f3ff-200d-2640-skin-r1)" /><path d="M 51.28 77.41 L 51.77 88.8 A 10.11 10.11 0 0 0 71.97 88.8 L 72.46 77.41 A 10.6 10.6 0 1 0 51.28 77.41 Z" fill="url(#s1f93d-1f3ff-200d-2640-skin-r1)" />
-<g mask="url(#s1f93d-1f3ff-200d-2640-union-r1)"><rect x="16.86" y="79.8" width="83.5" height="40.01" fill="url(#s1f93d-1f3ff-200d-2640-bounce-r1)" /><g mask="url(#s1f93d-1f3ff-200d-2640-vis-r1-1)"><g filter="url(#s1f93d-1f3ff-200d-2640-blur-1p3)" fill="none" stroke="#3A1926" opacity="0.6" stroke-linecap="round"><path d="M 50 71.2 C 48.66 71.99 44.63 74.5 41.95 75.93 C 39.27 77.36 35.27 79.13 33.93 79.77" stroke-width="2.95" stroke-linejoin="round" /></g></g><g mask="url(#s1f93d-1f3ff-200d-2640-vis-r1-2)"><g filter="url(#s1f93d-1f3ff-200d-2640-blur-1p3)" fill="none" stroke="#3A1926" opacity="0.6" stroke-linecap="round"><path d="M 76.85 61.86 C 78.01 60.38 82.2 56.3 83.79 52.96 C 85.37 49.62 85.92 43.68 86.35 41.82" stroke-width="3.01" stroke-linejoin="round" /></g></g></g>
+<g mask="url(#s1f93d-1f3ff-200d-2640-union-r1)"><rect x="16.86" y="79.8" width="83.5" height="40.01" fill="url(#s1f93d-1f3ff-200d-2640-bounce-r1)" /><g mask="url(#s1f93d-1f3ff-200d-2640-vis-r1-1)"><g filter="url(#s1f93d-1f3ff-200d-2640-blur-2)" fill="none" stroke="#3A1926" opacity="0.46" stroke-linecap="round"><path d="M 50 71.2 C 48.66 71.99 44.63 74.5 41.95 75.93 C 39.27 77.36 35.27 79.13 33.93 79.77" stroke-width="2.95" stroke-linejoin="round" /></g></g><g mask="url(#s1f93d-1f3ff-200d-2640-vis-r1-2)"><g filter="url(#s1f93d-1f3ff-200d-2640-blur-2)" fill="none" stroke="#3A1926" opacity="0.46" stroke-linecap="round"><path d="M 76.85 61.86 C 78.01 60.38 82.2 56.3 83.79 52.96 C 85.37 49.62 85.92 43.68 86.35 41.82" stroke-width="3.01" stroke-linejoin="round" /></g></g></g>
   <g id="actor-a1">
     <path d="M 68.48 43.25 L 74.44 46.99 C 74.98 51.41 75.38 57.06 74.43 61.32 C 73.65 65.23 70.83 65.93 69.06 63.87 C 67.53 61.84 67.54 58.11 65.96 55.45 Z" fill="url(#s1f93d-1f3ff-200d-2640-hair-chestnut-a1)" />
     <ellipse cx="52.25" cy="47.78" rx="2.17" ry="2.79" fill="url(#s1f93d-1f3ff-200d-2640-ear-1f3ff)" transform="rotate(6 52.25 47.78)" />

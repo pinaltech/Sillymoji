@@ -67,8 +67,7 @@ def pose_biceps():
         on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else tags
         gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=g.tag != "heel" and g.shadow,
                         share=g.share, shadow_on=on, **skin_kw))
-    over = lines_tone([[(-3, 28), (1, 34)]], "rim", 0.4, 3.0, 1.0)
-    return Pose(gs, over=over)
+    return Pose(gs)
 
 
 def panel_seams(d, pl, tag, part, lines, width=2.2):
@@ -121,7 +120,7 @@ def pose_mech_leg():
         for i, part in enumerate((socket, shin, foot)):
             dd = SkinShape([part], pl).all_els("#FFFFFF", "")
             cl = d.clip(f"clip-edge{i}", dd)
-            edge = SkinShape([part], pl).all_els("none", f' stroke="#56649C" stroke-opacity="0.75" stroke-width="{f(pl.r(5.0))}"')
+            edge = SkinShape([part], pl).all_els("none", f' stroke="#56649C" stroke-opacity="0.5" stroke-width="{f(pl.r(2.8))}"')
             out.append(f'<g clip-path="{cl}"><g filter="{d.filt(1.1)}">{edge}</g></g>')
         ring = d.rad("knee-ring", 'cx="40%" cy="35%" r="70%"', RAMPS["slate"])
         g = d.rad("knee-led", 'cx="40%" cy="35%" r="55%"', [(0, "#FFFFFF", 1), (35, "#C4FFFF", 1), (70, "#29D4E8", 0.95), (100, "#178CE0", 0.85)])
@@ -213,10 +212,12 @@ def capsule_pair(pl, pts):
 
 def hearing_aid_over():
     def fn(d, pl, tones):
-        pts = [pl(34, -30), pl(18, -34), pl(8, -18), pl(4, -2)]
+        # the wire comes round the rim of the ear from the aid behind it, so it is cut by the ear's own edge
+        pts = [pl(44, -24), pl(34, -30), pl(18, -34), pl(8, -18), pl(4, -2)]
+        ear = d.clip("clip-ear", f'<path d="{cr_d([pl(*p) for p in ear_outline()], True)}" />')
         mold = pl(6, 2)
         g = d.rad("aid-lit", 'cx="35%" cy="30%" r="80%"', RAMPS["teal"])
-        return [f'<path d="{cr_d(pts, closed=False)}" fill="none" stroke="#178CE0" stroke-opacity="0.85" stroke-width="{f(pl.r(2.6))}" stroke-linecap="round" />',
+        return [f'<g clip-path="{ear}"><path d="{cr_d(pts, closed=False)}" fill="none" stroke="#178CE0" stroke-opacity="0.85" stroke-width="{f(pl.r(2.6))}" stroke-linecap="round" /></g>',
                 f'<circle cx="{f(mold[0])}" cy="{f(mold[1])}" r="{f(pl.r(5.4))}" fill="{g}" />']
     return fn
 
@@ -272,7 +273,7 @@ def doc_brain(d):
     cere = [(74, 84), (86, 74), (104, 74), (112, 84), (104, 97), (88, 100), (76, 94)]
     cd = cr_d(cere, True)
     o += solid(d, "cere", cd, bbox_pts(cere), None, stops=[(0, "#FF9CC0"), (60, "#E8527F"), (100, "#A8325F")], bounce_c="#FF6EA6", shadow_c="#9C1E63", crown=False, shadow=False)
-    o.append(clipped_lines(d, "cere-fold", cd, [[(78, 85), (92, 81), (112, 84)], [(79, 92), (92, 89), (108, 93)]], "#8E2252", 0.6, 2.4, 0.3))
+    o.append(clipped_lines(d, "cere-fold", cd, [[(68, 89), (78, 84.6), (92, 81), (112, 84)], [(70, 96.5), (79, 92), (92, 89), (108, 93)]], "#8E2252", 0.6, 2.4, 0.3))
     o += solid(d, "brain", body, bb, None, stops=[(0, "#E8628E"), (60, "#C93D70"), (100, "#97285A")], bounce_c="#FF6EA6", shadow_c="#9C1E63", shadow=False)
     gyri = ["M 23 58 C 22 44 30 40 40 43", "M 39 31 C 46 24 56 24 60 33 C 62 40 56 46 50 46", "M 72 23 C 84 22 92 26 92 36",
             "M 24 70 C 34 71 36 60 46 59 C 56 58 58 66 66 65", "M 70 36 C 64 46 70 54 80 50 C 90 46 96 50 94 60",
@@ -336,7 +337,7 @@ def doc_lungs(d):
     o += solid(d, "airway", airway_d, airway_bb, None, stops=airway_stops, bounce_c="#FF8DA8", shadow_c="#B83B5E", crown=False, bounce=False, shadow=False)
     # Subtle soft cartilage rings clipped inside the trachea for crisp light-mode definition
     tr_clip = d.clip("clip-tr-rings", f'<path d="{tr[0]}" />')
-    rings = "".join(f'<path d="M 59 {y} Q 64 {y + 1.6} 69 {y}" />' for y in (18, 25, 32, 39))
+    rings = "".join(f'<path d="M 56 {y - 0.5} Q 64 {y + 2} 72 {y - 0.5}" />' for y in (18, 25, 32, 39))
     o.append(f'<g clip-path="{tr_clip}" fill="none" stroke="#B83B5E" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round">{rings}</g>')
     return o
 
@@ -440,7 +441,7 @@ def mouth_shapes(oy=0.0, sc=1.0):
         return 64 + (x - 64) * sc
     P = lambda *a: " ".join(f"{f(X(a[i]))} {f(Y(a[i + 1]))}" for i in range(0, len(a), 2))
     up = f"M {P(12, 64)} C {P(28, 38, 48, 34, 64, 46)} C {P(80, 34, 100, 38, 116, 64)} C {P(96, 67, 78, 67, 64, 67)} C {P(50, 67, 32, 67, 12, 64)} Z"
-    lo = f"M {P(12, 64)} C {P(36, 66, 50, 68, 64, 68)} C {P(78, 68, 92, 66, 116, 64)} C {P(104, 96, 84, 106, 64, 106)} C {P(44, 106, 24, 96, 12, 64)} Z"
+    lo = f"M {P(12, 64)} C {P(36, 65, 50, 65.5, 64, 65.5)} C {P(78, 65.5, 92, 65, 116, 64)} C {P(104, 96, 84, 106, 64, 106)} C {P(44, 106, 24, 96, 12, 64)} Z"
     return up, lo, (X(12), Y(36), X(116), Y(106))
 
 
@@ -461,6 +462,7 @@ def doc_bitelip(d):
     lo = ("M 12 58 C 22 59.5 34 60.5 43 60 C 46 69 52 74 62 75.2 C 72 76 82 73.5 87 60 C 96 60 106 59 116 57 "
           "C 108 82 90 96 64 96 C 38 96 20 82 12 58 Z")
     cav = "M 38 58 C 50 56 80 56 92 58 C 92 70 86 82 65 82 C 44 82 38 70 38 58 Z"
+    bite = "M 43 57 L 43 60 C 46 69 52 74 62 75.2 C 72 76 82 73.5 87 60 L 87 57 Z"   # what shows between the lips
     tooth = lambda x0, x1, y: f"M {x0} 54 L {x1} 54 L {x1 - 0.6} {y - 5} Q {x1 - 1} {y} {x1 - 5} {y} L {x0 + 5} {y} Q {x0 + 1} {y} {x0 + 0.6} {y - 5} Z"
     front = [tooth(49.5, 65.2, 76.5), tooth(64.8, 80.5, 76.2)]
     side = [tooth(36, 51, 69), tooth(79, 94, 68.5)]
@@ -473,8 +475,8 @@ def doc_bitelip(d):
              f'<ellipse cx="65" cy="88.5" rx="9" ry="1.8" fill="#7A0C3A" fill-opacity="0.26" filter="{d.filt(1.6)}" /></g>')
     o += [f'<path d="{t}" fill="{tg}" />' for t in front]
     o.append('<path d="M 65 58 L 65 71" fill="none" stroke="#A7B2DB" stroke-width="1.3" stroke-linecap="round" />')
-    o.append(f'<path d="{up}" transform="translate(0 2)" fill="#5C0E34" fill-opacity="0.34" filter="{d.filt(1.1)}" clip-path="{d.clip("clip-bitelip-in", f"""<path d="{cav}" />""")}" />')
+    o.append(f'<path d="{up}" transform="translate(0 2)" fill="#5C0E34" fill-opacity="0.34" filter="{d.filt(1.1)}" clip-path="{d.clip("clip-bitelip-in", f"""<path d="{bite}" />""")}" />')
     o += solid(d, "upper", up, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
     # the lips stay closed on both sides of the teeth
-    o.append('<path d="M 15 59 C 22 61.4 30 62.4 38 61.6 M 113 58 C 106 60.2 99 61.4 91 61.6" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />')
+    o.append('<path d="M 15 59 C 22 61.4 30 62.4 38 61.8 L 43 61.2 M 113 58 C 106 60.2 99 61.4 91 61.4 L 87.4 61.2" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />')
     return o

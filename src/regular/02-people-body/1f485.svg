@@ -54,20 +54,6 @@
       <stop offset="60%" stop-color="#F0529A" />
       <stop offset="100%" stop-color="#DE3885" />
     </radialGradient>
-    <radialGradient id="s1f485-fill-brush-cap" gradientUnits="userSpaceOnUse" cx="54.84" cy="20.29" r="17.8" fx="50.42" fy="11.91">
-      <stop offset="0%" stop-color="#9E5CFF" />
-      <stop offset="35%" stop-color="#9E5CFF" />
-      <stop offset="75%" stop-color="#6A32D9" />
-      <stop offset="100%" stop-color="#401C8C" />
-    </radialGradient>
-    <clipPath id="s1f485-clip-brush-cap">
-      <path d="M 46.47 15.91 L 54.96 28.96 A 3.94 3.94 0 0 0 61.57 24.66 L 53.09 11.61 A 3.94 3.94 0 1 0 46.47 15.91 Z" />
-    </clipPath>
-    <radialGradient id="s1f485-bnc-brush-cap" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(54.02 31.18) scale(10.8 6.28)">
-      <stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.6" />
-      <stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.26" />
-      <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
-    </radialGradient>
     <radialGradient id="s1f485-fill-brush-stem" gradientUnits="userSpaceOnUse" cx="60.23" cy="29.37" r="7.32" fx="58.41" fy="25.93">
       <stop offset="0%" stop-color="#4A3B61" />
       <stop offset="35%" stop-color="#4A3B61" />
@@ -77,6 +63,20 @@
     <clipPath id="s1f485-clip-brush-stem">
       <path d="M 56.79 27.75 L 60.05 32.87 A 1.74 1.74 0 0 0 62.99 30.99 L 59.73 25.88 A 1.74 1.74 0 1 0 56.79 27.75 Z" />
     </clipPath>
+    <radialGradient id="s1f485-fill-brush-cap" gradientUnits="userSpaceOnUse" cx="54.84" cy="20.29" r="17.8" fx="50.42" fy="11.91">
+      <stop offset="0%" stop-color="#9E5CFF" />
+      <stop offset="35%" stop-color="#9E5CFF" />
+      <stop offset="75%" stop-color="#6A32D9" />
+      <stop offset="100%" stop-color="#401C8C" />
+    </radialGradient>
+    <clipPath id="s1f485-clip-brush-cap">
+      <path d="M 46.47 15.91 L 46.22 15.46 L 46.03 14.98 L 45.9 14.48 L 45.84 13.97 L 45.85 13.46 L 45.92 12.95 L 46.06 12.45 L 46.27 11.97 L 46.53 11.53 L 46.85 11.13 L 47.22 10.77 L 47.63 10.46 L 48.08 10.2 L 48.56 10.01 L 49.06 9.89 L 49.57 9.82 L 50.09 9.83 L 50.6 9.91 L 51.1 10.04 L 51.57 10.25 L 52.01 10.51 L 52.42 10.83 L 52.78 11.2 L 53.09 11.61 L 61.57 24.66 L 54.96 28.96 Z" />
+    </clipPath>
+    <radialGradient id="s1f485-bnc-brush-cap" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(54.02 31.18) scale(10.8 6.28)">
+      <stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
+    </radialGradient>
     <radialGradient id="s1f485-fill-brush-tip" gradientUnits="userSpaceOnUse" cx="63.07" cy="33.76" r="6.73" fx="61.27" fy="30.6">
       <stop offset="0%" stop-color="#FF6EA6" />
       <stop offset="35%" stop-color="#FF6EA6" />
@@ -107,10 +107,10 @@
     <ellipse cx="66.76" cy="39.79" rx="3.87" ry="4.7" transform="rotate(8 66.76 39.79)" fill="url(#s1f485-nail-pink)" />
     <ellipse cx="81.47" cy="47.79" rx="3.87" ry="4.7" transform="rotate(13 81.47 47.79)" fill="url(#s1f485-nail-pink)" />
     <ellipse cx="94.55" cy="61.14" rx="3.87" ry="4.7" transform="rotate(19 94.55 61.14)" fill="url(#s1f485-nail-pink)" />
-    <path d="M 46.47 15.91 L 54.96 28.96 A 3.94 3.94 0 0 0 61.57 24.66 L 53.09 11.61 A 3.94 3.94 0 1 0 46.47 15.91 Z" fill="url(#s1f485-fill-brush-cap)" fill-opacity="1" />
+    <path d="M 56.79 27.75 L 60.05 32.87 A 1.74 1.74 0 0 0 62.99 30.99 L 59.73 25.88 A 1.74 1.74 0 1 0 56.79 27.75 Z" fill="url(#s1f485-fill-brush-stem)" fill-opacity="1" />
+    <path d="M 46.47 15.91 L 46.22 15.46 L 46.03 14.98 L 45.9 14.48 L 45.84 13.97 L 45.85 13.46 L 45.92 12.95 L 46.06 12.45 L 46.27 11.97 L 46.53 11.53 L 46.85 11.13 L 47.22 10.77 L 47.63 10.46 L 48.08 10.2 L 48.56 10.01 L 49.06 9.89 L 49.57 9.82 L 50.09 9.83 L 50.6 9.91 L 51.1 10.04 L 51.57 10.25 L 52.01 10.51 L 52.42 10.83 L 52.78 11.2 L 53.09 11.61 L 61.57 24.66 L 54.96 28.96 Z" fill="url(#s1f485-fill-brush-cap)" fill-opacity="1" />
     <g clip-path="url(#s1f485-clip-brush-cap)"><rect x="43.84" y="24.48" width="20.37" height="9.12" fill="url(#s1f485-bnc-brush-cap)" /></g>
     <g clip-path="url(#s1f485-clip-brush-cap)" fill="none" stroke="#401C8C" stroke-opacity="0.6" stroke-width="1.2"><path d="M 60.61 22.22 L 53.58 27.14" /><path d="M 58.46 19.15 L 51.43 24.07" /></g>
-    <path d="M 56.79 27.75 L 60.05 32.87 A 1.74 1.74 0 0 0 62.99 30.99 L 59.73 25.88 A 1.74 1.74 0 1 0 56.79 27.75 Z" fill="url(#s1f485-fill-brush-stem)" fill-opacity="1" />
     <path d="M 59.75 33.11 L 62.19 36.77 A 2.12 2.12 0 0 0 65.72 34.42 L 63.29 30.76 A 2.12 2.12 0 1 0 59.75 33.11 Z" fill="url(#s1f485-fill-brush-tip)" fill-opacity="1" />
   </g>
 </svg>

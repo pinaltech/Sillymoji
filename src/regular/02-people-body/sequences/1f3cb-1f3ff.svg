@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3cb-1f3ff desc-1f3cb-1f3ff">
   <title id="title-1f3cb-1f3ff">Person Lifting Weights: Dark Skin Tone (U+1F3CB U+1F3FF) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f3cb-1f3ff">Lineless Sillymoji person lifting weights: dark skin tone emoji: a compact full-body figure with clenched teeth, lifting a barbell with stacked plates, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f3cb-1f3ff">Lineless Sillymoji person lifting weights: dark skin tone emoji: a compact full-body figure with clenched teeth, lifting a barbell with stacked plates, with a vertical-oval Tier-4 head (minimal plum eyes, angry brows, clenched teeth), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f3cb-1f3ff-skin-r1" gradientUnits="userSpaceOnUse" cx="64.28" cy="94.62" r="35.69" fx="54.97" fy="80.11">
@@ -237,6 +237,9 @@
     <mask id="s1f3cb-1f3ff-vis-r6-0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="#FFFFFF" /><g filter="url(#s1f3cb-1f3ff-blur-1p8)"><path d="M 89.23 27.05 L 92.45 27.05 A 4.34 4.34 0 0 0 92.45 18.36 L 89.23 18.36 A 4.34 4.34 0 1 0 89.23 27.05 Z" fill="#0A0006" /></g>
     </mask>
+    <filter id="s1f3cb-1f3ff-blur-2" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
   </defs>
 
   <g id="layer-figure">
@@ -297,6 +300,6 @@
 <path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="url(#s1f3cb-1f3ff-skin-r6)" />
 <g mask="url(#s1f3cb-1f3ff-union-r6)"><g filter="url(#s1f3cb-1f3ff-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 89.23 27.05 L 92.45 27.05 A 4.34 4.34 0 0 0 92.45 18.36 L 89.23 18.36 A 4.34 4.34 0 1 0 89.23 27.05 Z" fill="#401826" /></g></g>
 <path d="M 89.23 27.05 L 92.45 27.05 A 4.34 4.34 0 0 0 92.45 18.36 L 89.23 18.36 A 4.34 4.34 0 1 0 89.23 27.05 Z" fill="url(#s1f3cb-1f3ff-skin-r6)" />
-<g mask="url(#s1f3cb-1f3ff-union-r6)"><rect x="19.56" y="24.61" width="87.88" height="5.21" fill="url(#s1f3cb-1f3ff-bounce-r6)" /><g mask="url(#s1f3cb-1f3ff-vis-r6-0)"><g filter="url(#s1f3cb-1f3ff-blur-1p3)" fill="none" stroke="#3A1926" opacity="0.6" stroke-linecap="round"><path d="M 35.13 25.4 L 37.51 25.4" stroke-width="3.04" stroke-linejoin="round" /></g></g><g filter="url(#s1f3cb-1f3ff-blur-1p3)" fill="none" stroke="#3A1926" opacity="0.6" stroke-linecap="round"><path d="M 89.81 25.4 L 92.19 25.4" stroke-width="3.04" stroke-linejoin="round" /></g></g>
+<g mask="url(#s1f3cb-1f3ff-union-r6)"><rect x="19.56" y="24.61" width="87.88" height="5.21" fill="url(#s1f3cb-1f3ff-bounce-r6)" /><g mask="url(#s1f3cb-1f3ff-vis-r6-0)"><g filter="url(#s1f3cb-1f3ff-blur-2)" fill="none" stroke="#3A1926" opacity="0.46" stroke-linecap="round"><path d="M 35.13 25.4 L 37.51 25.4" stroke-width="3.04" stroke-linejoin="round" /></g></g><g filter="url(#s1f3cb-1f3ff-blur-2)" fill="none" stroke="#3A1926" opacity="0.46" stroke-linecap="round"><path d="M 89.81 25.4 L 92.19 25.4" stroke-width="3.04" stroke-linejoin="round" /></g></g>
   </g>
 </svg>

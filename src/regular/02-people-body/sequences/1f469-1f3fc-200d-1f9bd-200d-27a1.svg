@@ -3,6 +3,13 @@
   <desc id="desc-1f469-1f3fc-200d-1f9bd-200d-27a1">Lineless Sillymoji woman in manual wheelchair facing right: medium-light skin tone emoji: a compact full-body figure in a manual wheelchair with a spoked wheel, push handle and front caster, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce, facing right with geometry flipped and lighting unchanged.</desc>
 
   <defs>
+    <radialGradient id="s1f469-1f3fc-200d-1f9bd-200d-27a1-fill-grip-end" gradientUnits="userSpaceOnUse" cx="46.73" cy="50.57" r="3.61" fx="45.58" fy="48.87">
+      <stop offset="0%" stop-color="#4A3B61" />
+      <stop offset="100%" stop-color="#4A3B61" />
+    </radialGradient>
+    <clipPath id="s1f469-1f3fc-200d-1f9bd-200d-27a1-clip-grip-end">
+      <path d="M 44.39 50.57 A 2.12 2.12 0 1 0 48.64 50.57 A 2.12 2.12 0 1 0 44.39 50.57 Z" />
+    </clipPath>
     <radialGradient id="s1f469-1f3fc-200d-1f9bd-200d-27a1-skin-r1" gradientUnits="userSpaceOnUse" cx="71.07" cy="86.33" r="36.1" fx="61.66" fy="73.94">
       <stop offset="0%" stop-color="#9E5CFF" />
       <stop offset="35%" stop-color="#9E5CFF" />
@@ -230,10 +237,11 @@
 
   <g id="layer-figure">
 <path d="M 78.6 87.37 L 50.29 87.37" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M 48.4 87.37 L 44.63 50.57" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 49.54 87.37 L 46.52 50.57" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 78.6 87.37 L 84.26 108.13" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 84.26 108.13 L 93.69 110.96" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M 45.38 57.18 L 44.63 50.57" fill="none" stroke="#4A3B61" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 47.05 57.18 L 46.52 50.57" fill="none" stroke="#4A3B61" stroke-opacity="1.0" stroke-width="4.25" stroke-linecap="butt" stroke-linejoin="round" />
+<path d="M 44.39 50.57 A 2.12 2.12 0 1 0 48.64 50.57 A 2.12 2.12 0 1 0 44.39 50.57 Z" fill="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-fill-grip-end)" fill-opacity="1" />
 <g mask="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-union-r1)"><g filter="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><ellipse cx="61.61" cy="79.82" rx="10.95" ry="8.49" fill="#401C8C" /></g></g>
 <ellipse cx="61.61" cy="79.82" rx="10.95" ry="8.49" fill="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-skin-r1)" />
 <g mask="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-union-r1)"><g filter="url(#s1f469-1f3fc-200d-1f9bd-200d-27a1-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 65.52 88.31 L 83.42 88 A 6.6 6.6 0 0 0 83.88 74.81 L 66.05 73.25 A 7.55 7.55 0 1 0 65.52 88.31 Z" fill="#401C8C" /><path d="M 76.71 81.07 L 75.87 98.01 A 5.66 5.66 0 0 0 87.12 99.19 L 89.82 82.45 A 6.6 6.6 0 1 0 76.71 81.07 Z" fill="#401C8C" /></g></g>

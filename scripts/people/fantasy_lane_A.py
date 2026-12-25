@@ -9,6 +9,13 @@ def torso_seam(a, d, ramp, w=1.0, op=0.4):
     return clip_group(a, a.torso_clip(), S(a, d, ramp_of(ramp)["deep"], w, op))
 
 
+def cut_shirt(a, below):
+    """End the shirt just under a trim that covers its lower corners, or its colour fringes the trim's edge (spec 12.10)."""
+    a.build()
+    clip = a.doc.clip(f"clip-shirt-{a.u}", f'<path d="{a.p(f"M -60 0 L 60 0 {below} Z")}" />')
+    a.parts["torso"][0] = clip_group(a, clip, a.parts["torso"][0])
+
+
 def santa_hat(a):
     """A full stocking cap: the dome fills everything above the fur band, then the top folds over and hangs beside the
     head.  Hair is cut at the band, so none shows between the band and the fold."""
@@ -77,7 +84,8 @@ def spec_angel():
 
     def post(a):
         # Subtle inset periwinkle hem on the white baby angel robe for crisp light-mode separation
-        a.add("outfit", torso_overlay(a, a.torso_d(), "none", f' stroke="#8695C9" stroke-opacity="0.42" stroke-width="{f(2.0 * a.s)}"'))
+        # under the neck, so the line does not cross the skin
+        a.add("torso", torso_overlay(a, a.torso_d(), "none", f' stroke="#8695C9" stroke-opacity="0.42" stroke-width="{f(2.0 * a.s)}"'))
         wing_pair(a, 29)
         ring = ("M 0 -40.2 C 9.2 -40.2 15.2 -38.4 15.2 -36.0 C 15.2 -33.6 9.2 -31.8 0 -31.8 C -9.2 -31.8 -15.2 -33.6 -15.2 -36.0 C -15.2 -38.4 -9.2 -40.2 0 -40.2 Z "
                 "M 0 -37.8 C 5.2 -37.8 10.0 -37.0 10.0 -36.0 C 10.0 -35.0 5.2 -34.2 0 -34.2 C -5.2 -34.2 -10.0 -35.0 -10.0 -36.0 C -10.0 -37.0 -5.2 -37.8 0 -37.8 Z")
@@ -103,8 +111,9 @@ def spec_santa(kind):
             buttons(a, "slate", (32.0, 37.2), 0.0, 1.5)
         if kind == "mrs":
             a.add("face", glasses(a))
-            a.add("outfit", torso_overlay(a, "M -36 52 L -36 44 C -14 41 14 41 36 44 L 36 52 Z", rg(a, "mskirt", "white", -36, 40, 36, 52), ' fill-opacity="0.9"'))
+            a.add("outfit", torso_overlay(a, "M -36 52 L -36 44 C -14 41 14 41 36 44 L 36 52 Z", rg(a, "mskirt", "white", -36, 40, 36, 52)))
             a.add("outfit", torso_seam(a, "M -36 46.2 C -14 43.2 14 43.2 36 46.2", "white", 1.0, 0.9))
+            cut_shirt(a, "L 60 45.4 L 36 45.4 C 14 42.4 -14 42.4 -36 45.4 L -60 45.4")
         if kind == "santa":
             santa_beard(a)
         santa_hat(a)
@@ -116,7 +125,8 @@ def santa_beard(a):
     mouth = "M -5.4 11.6 Q 0 13 5.4 11.6 Q 4.6 17.4 0 17.6 Q -4.6 17.4 -5.4 11.6 Z"
     lobes = [(-15.4, 4.5, 3.4), (-14.6, 10, 5.0), (-12, 16, 6.4), (-7, 20.5, 6.6), (0, 24, 7.6), (7, 20.5, 6.6), (12, 16, 6.4),
              (14.6, 10, 5.0), (15.4, 4.5, 3.4), (-9, 26, 5.6), (9, 26, 5.6), (-3.6, 30, 6.0), (3.6, 30, 6.0), (0, 34, 4.4),
-             (-9.6, 13.4, 4.4), (9.6, 13.4, 4.4), (0, 21, 5.6)]
+             (-9.6, 13.4, 4.4), (9.6, 13.4, 4.4), (0, 21, 5.6),
+             (-7.2, 14.4, 3.4), (7.2, 14.4, 3.4)]   # the last pair closes the gaps beside the mouth
     a.add("hat", shadow(a, "M -15 14 C -15 30 -5 40 0 40 C 5 40 15 30 15 14 Z", "#5A1030", 0.3, 1.8, 2.0))
     a.add("hat", fluff(a, "beard", lobes))
     a.add("hat", f'<path d="{a.p(mouth)}" fill="{PLUM}" />')
@@ -148,13 +158,13 @@ def spec_hero(villain):
         a.shirt, a.collar = ("slate" if villain else "blue"), "none"
         a.rb, a.hem_curve = 9.5, 1.4
         if villain:
-            a.mouth = "smirk"
+            a.mouth, a.smile_dy = "smirk", 1.6   # clear of the mask rim
 
     def post(a):
         cape = "purple" if villain else "red"
         yb = a.yb()
         cape_d = (f"M -37.5 {yb - 8.5} L -33 28 C -24 14 24 14 33 28 L 37.5 {yb - 8.5} "
-                  f"Q 38 {yb} 29.5 {yb} Q 0 {yb + 2.0} -29.5 {yb} Q -38 {yb} -37.5 {yb - 8.5} Z")
+                  f"Q 38 {yb} 29.5 {yb} Q 0 {yb - 1.0} -29.5 {yb} Q -38 {yb} -37.5 {yb - 8.5} Z")
         a.add("back", P(a, cape_d, rg(a, "cape", cape, -38, 14, 38, yb)))
         cape_clip = a.doc.clip(f"clip-cape-{a.u}", f'<path d="{a.p(cape_d)}" />')
         xm = (a.hw + 37.0) / 2
@@ -169,12 +179,13 @@ def spec_hero(villain):
         a.add("outfit", E(a, 0, 37.6, 7.8, 7.8, rg(a, "emb", "purple" if villain else "gold", -8, 30, 8, 46)))
         a.add("outfit", E(a, 0, 37.6, 6.5, 6.5, "none", f' stroke="{ramp_of("purple" if villain else "gold")["deep"]}" stroke-opacity="0.45" stroke-width="{f(0.8 * a.s)}"'))
         a.add("outfit", star(a, 0, 37.6, 5.0, "#FFFFFF" if villain else "#FF5454"))
-        a.add("outfit", torso_overlay(a, "M -36 44.4 L 36 44.4 L 36 48.4 L -36 48.4 Z", rg(a, "hbelt", "gold", -36, 44, 36, 49)))
+        a.add("outfit", torso_overlay(a, "M -36 44.4 L 36 44.4 L 36 54 L -36 54 Z", rg(a, "hbelt", "gold", -36, 44, 36, 49)))
         for sg in (-1, 1):   # belt pouches
-            a.add("outfit", torso_overlay(a, f"M {sg * 13} 44.4 L {sg * 20} 44.4 L {sg * 20} 48.4 L {sg * 13} 48.4 Z", ramp_of("gold")["falloff"]))
+            a.add("outfit", torso_overlay(a, f"M {sg * 13} 44.4 L {sg * 20} 44.4 L {sg * 20} 54 L {sg * 13} 54 Z", ramp_of("gold")["falloff"]))
             a.add("outfit", clip_group(a, a.torso_clip(), S(a, f"M {sg * 13} 46 L {sg * 20} 46", ramp_of("gold")["deep"], 0.8, 0.6, cap="butt")))
         villain_mask = {"highlight": "#9A7FD4", "core": "#5A3D8A", "falloff": "#3B2466", "deep": "#251447"}
         mask_eyes(a, villain_mask if villain else "red", hem="#C9B8F0" if villain else None)
+        cut_shirt(a, "L 60 45.8 L -60 45.8")
     return dict(top=27.5, pre=pre, post=post)
 
 
@@ -212,18 +223,20 @@ def spec_fairy():
 
     def post(a):
         wl = a.doc.linear(f"fw-{a.u}", a.X(-50), a.Y(-6), a.X(50), a.Y(40), [(0, "#86ECFF", 0.92), (50, "#C094FF", 0.88), (100, "#FF94CC", 0.86)])
+        wings = []
+        lower = a.hw - 12.0   # stays behind the shoulder of the narrower bodies
         for sg in (-1, 1):
             d_up = ellipse_path(sg * 22.5, 12, 9.2, 23, sg * 28)
-            d_lo = ellipse_path(sg * 21, 34, 7, 13, -sg * 38)
+            d_lo = ellipse_path(sg * min(21, lower), 34, 7, 13, -sg * 38)
             c_up = a.doc.clip(f"clip-fwu{sg}-{a.u}", f'<path d="{a.p(d_up)}" />')
             c_lo = a.doc.clip(f"clip-fwl{sg}-{a.u}", f'<path d="{a.p(d_lo)}" />')
-            a.add("back", P(a, d_up, wl))
-            a.add("back", clip_group(a, c_up, P(a, d_up, "none", f' stroke="#8370C7" stroke-opacity="0.45" stroke-width="{f(2.0 * a.s)}"')))
+            wings.append(P(a, d_up, wl))
+            wings.append(clip_group(a, c_up, P(a, d_up, "none", f' stroke="#8370C7" stroke-opacity="0.45" stroke-width="{f(2.0 * a.s)}"')))
             # veins fan out from the wing root; x across the wing, y along it
             for v in ("M 0 23 L 0 -16", "M 0 8 C 1 1 3 -4 5.4 -8", "M 0 8 C -1 1 -3 -4 -5.4 -8", "M 0 18 C 2 12 4.4 8 6.4 5", "M 0 18 C -2 12 -4.4 8 -6.4 5"):
-                a.add("back", clip_group(a, c_up, S(a, rot_path(v, sg * 28, 0, 0, sg * 22.5, 12), "#8370C7", 0.9, 0.5)))
-            a.add("back", P(a, d_lo, wl, ' fill-opacity="0.94"'))
-            a.add("back", clip_group(a, c_lo, P(a, d_lo, "none", f' stroke="#8370C7" stroke-opacity="0.42" stroke-width="{f(1.8 * a.s)}"')))
+                wings.append(clip_group(a, c_up, S(a, rot_path(v, sg * 28, 0, 0, sg * 22.5, 12), "#8370C7", 0.9, 0.5)))
+            wings.append(P(a, d_lo, wl, ' fill-opacity="0.94"'))
+            wings.append(clip_group(a, c_lo, P(a, d_lo, "none", f' stroke="#8370C7" stroke-opacity="0.42" stroke-width="{f(1.8 * a.s)}"')))
         band = torso_overlay(a, "M -36 54 L -36 43 C -14 40 14 40 36 43 L 36 54 Z", rg(a, "frill", "white", -36, 40, 36, 54), ' fill-opacity="0.82"')
         a.add("outfit", band)
         a.add("outfit", sparkle(a, -15, 36, 2.8, "#FFFFFF", 0.9))
@@ -240,6 +253,8 @@ def spec_fairy():
                 a.add("hat", S(a, f"M {f(10.6 + 1.4 * math.cos(t))} {f(-19.4 + 1.4 * math.sin(t))} L {f(10.6 + 3.5 * math.cos(t))} {f(-19.4 + 3.5 * math.sin(t))}",
                                ramp_of("pink")["deep"], 0.6, 0.6))
             a.add("hat", E(a, 10.6, -19.4, 1.4, 1.4, "#FFFAD1"))
+        a.build()
+        a.parts["back"][:0] = wings   # behind the long hair, which showed through them
     return dict(top=28, pre=pre, post=post)
 
 
@@ -254,7 +269,7 @@ def spec_vampire():
         yb = a.yb()
         for sg in (-1, 1):
             vc_d = (f"M {sg * 4} 24 L {sg * 25} 0 L {sg * 35.5} 28 L {sg * 37.5} {yb - 8.5} "
-                    f"Q {sg * 38} {yb} {sg * 29.5} {yb} L {sg * 6} {yb + 0.8} Z")
+                    f"Q {sg * 38} {yb} {sg * 29.5} {yb} L {sg * 6} {yb - 1.0} Z")
             a.add("back", P(a, vc_d, rg(a, f"vcape{sg}", "slate", -38, -8, 38, yb)))
             lining = f"M {sg * 8} 24 L {sg * 24} 3 L {sg * 31.4} 28 L {sg * 14} 36 Z"
             a.add("back", P(a, lining, rg(a, f"vlin{sg}", "red", -32, -2, 32, 36)))
@@ -302,6 +317,7 @@ def spec_elf(gender):
             a.add("hat", P(a, place("M 0 0 C 2.4 -3 6.4 -3.4 9 -1.6 C 6.6 1.8 2.6 2.6 0 0 Z"), rg(a, f"leaf{sg}", "green", min(sg * 2, sg * 11), -20, max(sg * 2, sg * 11), -14)))
             a.add("hat", S(a, place("M 0.6 -0.2 Q 4 -1 7 -1.4"), ramp_of("green")["deep"], 0.6, 0.6))
         a.add("hat", E(a, 0, -16.4, 2.4, 2.4, rg(a, "egem", "teal", -2.4, -19, 2.4, -14)))
+        cut_shirt(a, "L 60 41.4 L 36 41.4 C 14 45.4 -14 45.4 -36 41.4 L -60 41.4")
     return dict(top=29, pre=pre, post=post)
 
 
@@ -329,9 +345,9 @@ def spec_genie(gender):
 
     def post(a):
         a.add("neck", a.neck())
-        # bare chest + fuller vest (no flat red pancake!)
-        a.add("torso", torso_overlay(a, "M -36 60 L -36 26 L 0 18 L 36 26 L 36 60 Z", rg(a, "gchest", {"highlight": SKIN["genie"]["highlight"], "core": SKIN["genie"]["core"], "falloff": SKIN["genie"]["falloff"], "deep": SKIN["genie"]["edge"]}, -36, 20, 36, 60)))
-        a.add("outfit", torso_overlay(a, "M -36 60 L -36 28 L -12 21 L -3 21 L -9 44 L -6 60 Z M 36 60 L 36 28 L 12 21 L 3 21 L 9 44 L 6 60 Z", rg(a, "gvest", "red", -36, 20, 36, 60)))
+        vy = a.yb() - 4.6   # each piece ends just under the next one, so no lower colour fringes the outline
+        a.add("torso", torso_overlay(a, "M -4.6 16 L 4.6 16 L 10.6 46 L -10.6 46 Z", rg(a, "gchest", {"highlight": SKIN["genie"]["highlight"], "core": SKIN["genie"]["core"], "falloff": SKIN["genie"]["falloff"], "deep": SKIN["genie"]["edge"]}, -36, 20, 36, 60)))
+        a.add("outfit", torso_overlay(a, f"M -36 {vy} L -36 16 L -1.7 16 L -9 44 L -9 {vy} Z M 36 {vy} L 36 16 L 1.7 16 L 9 44 L 9 {vy} Z", rg(a, "gvest", "red", -36, 20, 36, 60)))
         a.add("outfit", torso_overlay(a, f"M -36 {a.yb() - 6} L 36 {a.yb() - 6} L 36 {a.yb() + 1} L -36 {a.yb() + 1} Z", rg(a, "gsash", "gold", -36, 36, 36, 46)))
         for sg in (-1, 1):
             a.add("outfit", clip_group(a, a.torso_clip(), S(a, f"M {sg * 3.62} 20 L {sg * (3.88 + (a.yb() - 27) * 0.2609)} {a.yb() - 6}", ramp_of("gold")["core"], 1.7, cap="butt")))
@@ -346,6 +362,8 @@ def spec_genie(gender):
         if gender == "woman":
             a.add("back", P(a, "M 10 -20 C 34 -26 42 -4 36 16 C 33 26 24 30 20 24 C 28 16 28 0 10 -8 Z", rg(a, "gpony", "slate", 8, -26, 40, 30)))
         genie_smoke(a)
+        a.build()
+        a.parts["torso"].pop(0)   # chest, vest and sash cover the whole shirt
     return dict(top=40, pre=pre, post=post, solo=dict(y_top=7.0, bottom=101.0, body_local=21.0, max_s=1.4, hw=34.0))
 
 

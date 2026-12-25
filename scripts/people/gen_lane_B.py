@@ -98,7 +98,7 @@ HAND_POSES = {
     "1f44e": (H.pose_thumbs_down, "a thumbs-down fist"),
     "1faf9": (H.pose_thumb_sign_left, "a fist with the thumb pointing left"),
     "1fafa": (H.pose_thumb_sign_right, "a fist with the thumb pointing right"),
-    "270a": (H.pose_raised_fist, "a raised fist with stacked curled fingers"),
+    "270a": (H.pose_raised_fist, "a raised fist seen from the palm side, four curled fingers side by side with the thumb folded across them"),
     "1f44a": (H.pose_oncoming_fist, "an oncoming fist seen knuckles-first"),
     "1f91b": (H.pose_fist_left, "a fist pointing left from a blue cuff"),
     "1f91c": (H.pose_fist_right, "a fist pointing right from a blue cuff"),

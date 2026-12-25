@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9dc-1f3ff-200d-2640 desc-1f9dc-1f3ff-200d-2640">
   <title id="title-1f9dc-1f3ff-200d-2640">Mermaid: Dark Skin Tone (U+1F9DC U+1F3FF U+200D U+2640)</title>
-  <desc id="desc-1f9dc-1f3ff-200d-2640">Sillymoji mermaid: dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f9dc-1f3ff-200d-2640">Lineless Sillymoji mermaid: dark skin tone emoji: mermaid with a delicate smile, a ribbed pink shell top, hands on the hips, a scaled teal tail curling up to a ribbed pink fin, and two bubbles.</desc>
 
   <defs>
     <radialGradient id="s1f9dc-1f3ff-200d-2640-tail" gradientUnits="userSpaceOnUse" cx="64.64" cy="90.4" r="87.4" fx="42.56" fy="75.68">
@@ -67,12 +67,18 @@
       <stop offset="74%" stop-color="#DE3885" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
+    <clipPath id="s1f9dc-1f3ff-200d-2640-clip-shell-1">
+      <path d="M 36.4 69 C 35.4 57 53.4 57 52.4 69 C 48.4 72 40.4 72 36.4 69 Z" fill="#FFFFFF" />
+    </clipPath>
     <radialGradient id="s1f9dc-1f3ff-200d-2640-shell1" gradientUnits="userSpaceOnUse" cx="62.16" cy="63" r="17.1" fx="57.84" fy="58.2">
       <stop offset="0%" stop-color="#FF6EA6" />
       <stop offset="34%" stop-color="#FF6EA6" />
       <stop offset="74%" stop-color="#DE3885" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
+    <clipPath id="s1f9dc-1f3ff-200d-2640-clip-shell1">
+      <path d="M 55.6 69 C 54.6 57 72.6 57 71.6 69 C 67.6 72 59.6 72 55.6 69 Z" fill="#FFFFFF" />
+    </clipPath>
     <radialGradient id="s1f9dc-1f3ff-200d-2640-bubble14" gradientUnits="userSpaceOnUse" cx="12.98" cy="64.98" r="4.76">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
       <stop offset="70%" stop-color="#C4FFFF" stop-opacity="0.5" />
@@ -147,9 +153,9 @@
     <path d="M 48.94 48.38 L 48.94 54.08 C 48.94 54.6 48.94 55 48.94 55.74 C 49.75 57.87 51.47 59.05 54 59.05 C 56.53 59.05 58.25 57.87 59.06 55.74 C 59.06 55 59.06 54.6 59.06 54.08 L 59.06 48.38 Z" fill="url(#s1f9dc-1f3ff-200d-2640-neck-a1)" />
     <path d="M 31 74 C 42 79 66 79 77 74 L 77 82 C 66 86 42 86 31 82 Z" fill="url(#s1f9dc-1f3ff-200d-2640-waist)" fill-opacity="0.0" />
     <path d="M 36.4 69 C 35.4 57 53.4 57 52.4 69 C 48.4 72 40.4 72 36.4 69 Z" fill="url(#s1f9dc-1f3ff-200d-2640-shell-1)" />
-    <path d="M 44.4 69.6 L 44.4 59.6 M 40.6 69 L 40.199999999999996 61.2 M 48.199999999999996 69 L 48.6 61.2" fill="none" stroke="#FFD4E6" stroke-width="0.9" stroke-opacity="0.6" stroke-linecap="round" />
+    <g clip-path="url(#s1f9dc-1f3ff-200d-2640-clip-shell-1)"><path d="M 44.4 71.4 L 36.4 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /><path d="M 44.4 71.4 L 44.4 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /><path d="M 44.4 71.4 L 52.4 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /></g>
     <path d="M 55.6 69 C 54.6 57 72.6 57 71.6 69 C 67.6 72 59.6 72 55.6 69 Z" fill="url(#s1f9dc-1f3ff-200d-2640-shell1)" />
-    <path d="M 63.6 69.6 L 63.6 59.6 M 59.800000000000004 69 L 59.4 61.2 M 67.4 69 L 67.8 61.2" fill="none" stroke="#FFD4E6" stroke-width="0.9" stroke-opacity="0.6" stroke-linecap="round" />
+    <g clip-path="url(#s1f9dc-1f3ff-200d-2640-clip-shell1)"><path d="M 63.6 71.4 L 55.6 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /><path d="M 63.6 71.4 L 63.6 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /><path d="M 63.6 71.4 L 71.6 57" fill="none" stroke="#9C1E63" stroke-opacity="0.4" stroke-width="1.1" /></g>
     <ellipse cx="38.08" cy="37.34" rx="3.22" ry="4.14" fill="url(#s1f9dc-1f3ff-200d-2640-ear-1f3ff)" />
     <ellipse cx="69.92" cy="37.34" rx="3.22" ry="4.14" fill="url(#s1f9dc-1f3ff-200d-2640-ear-1f3ff)" />
     <ellipse cx="54" cy="35.5" rx="15.64" ry="19.32" fill="url(#s1f9dc-1f3ff-200d-2640-skin-a1)" />

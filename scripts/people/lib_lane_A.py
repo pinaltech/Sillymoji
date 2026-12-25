@@ -51,7 +51,7 @@ def shadow(a, d, color="#2D1236", op=0.22, std=1.6, dy=1.4, on="torso"):
     ('torso' or 'hair') so it never spills outside the figure (spec 12.8)."""
     sd = map_path(d, lambda x, y: (a.cx + (x + 0.5) * a.s, a.cy + (y + dy) * a.s), a.s, a.s)
     if on == "hair":
-        clip = a.doc.clip(f"clip-haircap-{a.u}", f'<path d="{a.h(HAIR_PATHS["back_cap"])}" />')
+        clip = a.doc.clip(f"clip-haircap-{a.u}", f'<path d="{a.h(HAIR_PATHS["cap_short" if a.style == "short" else "back_cap"])}" />')
     else:
         clip = a.torso_clip()
     return f'<g clip-path="{clip}"><path d="{sd}" fill="{color}" fill-opacity="{op}" filter="{a.doc.blur(std)}" /></g>'
@@ -127,7 +127,7 @@ def hat_cap(a, ramp="blue", band=True, peak=True):
     g = rg(a, "cap", ramp, -20, -30, 20, -10)
     a.add("hat", hat_shadow(a, "M -19 -11 L 19 -11 L 19 -20 L -19 -20 Z"))
     if peak:
-        a.add("hat", P(a, "M -18.4 -11 C -9 -15 9 -15 15 -11 C 20 -12 28 -9.2 27.5 -6.2 C 27 -4.4 22 -5 15 -5.6 C 6 -3.6 -6 -3.6 -15.6 -6.2 C -18 -6.9 -19 -9.4 -18.4 -11 Z",
+        a.add("hat", P(a, "M -18.4 -11 C -9 -15 9 -16 18 -12 C 22 -11.4 28 -9.2 27.5 -6.2 C 27 -4.4 22 -5 15 -5.6 C 6 -3.6 -6 -3.6 -15.6 -6.2 C -18 -6.9 -19 -9.4 -18.4 -11 Z",
                        rg(a, "peak", ramp, -16, -12, 28, -3)))
     a.add("hat", P(a, dome, g))
 
@@ -143,14 +143,15 @@ def hat_toque(a):
     folds = "".join(S(a, d, "#8E9DCE", 1.6, 0.45) for d in ("M -9.6 -21 Q -11.6 -26 -10 -30", "M 0.6 -21 Q -0.6 -28 0.8 -33", "M 10.4 -21 Q 12 -26 10.6 -29"))
     a.add("hat", f'<g mask="{mask}">' + P(a, "M -24 -45 L 24 -45 L 24 -18 L -24 -18 Z", g) + f'<g filter="{a.doc.blur(0.6)}">{folds}</g></g>')
     a.add("hat", P(a, "M -19.4 -23 C -8 -20.6 8 -20.6 19.4 -23 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z", rg(a, "toqueband", "white", -19, -25, 19, -9)))
-    a.add("hat", S(a, "M -19 -22.4 C -8 -20 8 -20 19 -22.4", "#A7B2DB", 1.2, 0.6))
+    band = a.doc.clip(f"clip-toqueband-{a.u}", f'<path d="{a.p("M -19.4 -24 C -8 -21.6 8 -21.6 19.4 -24 L 20.9 -11.4 C 11 -7.4 -11 -7.4 -20.9 -11.4 Z")}" />')
+    a.add("hat", clip_group(a, band, S(a, "M -21 -22.8 C -8 -20 8 -20 21 -22.8", "#A7B2DB", 1.2, 0.6, cap="butt")))
 
 
 def hat_beret(a, ramp="red"):
     g = rg(a, "beret", ramp, -22, -30, 24, -10)
     a.add("hat", hat_shadow(a, "M -19 -12 L 19 -12 L 19 -20 L -19 -20 Z"))
+    a.add("hat", P(a, "M -1 -30 L -1 -31.6 C 0.5 -35.4 4.6 -35.2 5 -31.4 L 5 -30 Z", ramp_of(ramp)["deep"]))   # behind the crown
     a.add("hat", P(a, "M -20 -13 C -26 -22 -14 -32 2 -31.4 C 16 -31 28 -26 24 -17 C 22 -13 12 -11 2 -12.2 C -8 -13.6 -14 -12.4 -20 -13 Z", g))
-    a.add("hat", P(a, "M -1 -31.6 C 0.5 -35.4 4.6 -35.2 5 -31.4 Z", ramp_of(ramp)["deep"]))
 
 
 def hat_straw(a):
@@ -221,14 +222,13 @@ def hat_pointed(a, ramp="purple", h=30.0, stars=True):
     a.add("hat", P(a, "M -17.8 -15.8 C -8 -18.6 8 -18.6 17.8 -15.8 L 18.4 -12.2 C 8 -15.2 -8 -15.2 -18.4 -12.2 Z", rg(a, "wband", "gold", -18, -19, 18, -12)))
     if stars:
         a.add("hat", sparkle(a, -3, -28, 2.8, "#FFF587"))
-        a.add("hat", sparkle(a, 6, -35, 1.9, "#FFF587", 0.9))
+        a.add("hat", sparkle(a, 4.6, -35.4, 1.9, "#FFF587", 0.9))
 
 
 def hat_mortar(a):
     a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))
     a.add("hat", P(a, "M -14.5 -16 L -14 -8.6 C -8 -5 8 -5 14 -8.6 L 14.5 -16 Z", rg(a, "mcap", "slate", -15, -16, 15, -5)))
     a.add("hat", P(a, "M -31 -20 L 0 -31.4 L 31 -20 L 0 -9.4 Z", lg(a, "mboard", "slate", -31, -31, 31, -9)))
-    a.add("hat", P(a, "M -22 -20 L 0 -28 L 22 -20", "none", f' stroke="{mix("#82759E", "#FFFFFF", 0.25)}" stroke-width="{f(1.3 * a.s)}" stroke-opacity="0.55"'))
     a.add("hat", E(a, 0, -20.4, 2.2, 1.4, "#FFCF38"))
     a.add("hat", P(a, "M 1 -20 L 25 -16 L 25 -6", "none", f' stroke="#FFCF38" stroke-width="{f(1.5 * a.s)}" stroke-linecap="round" stroke-linejoin="round"'))
     a.add("hat", P(a, "M 22.4 -7 L 27.6 -7 L 28.4 1 L 21.6 1 Z", lg(a, "tassel", "gold", 21, -7, 29, 1)))

@@ -9,7 +9,8 @@ usage: python3 scripts/tools/review.py [--base REF] [--dir DIR] COMMAND [args]
   changed                  stems that differ from the base
   escape [STEM ...]        stems that paint outside their base silhouette (default: every changed stem). No output is clean
   lint                     lint only the changed SVGs, in parallel
-  regen [STEM ...]         regenerate stems with all their skin tones, in parallel (default: the whole directory)
+  regen [STEM ...]         regenerate stems with all their skin tones, in parallel (default: the whole directory); takes the
+                           untoned form of designs that exist only in tones (1f468-200d-1f430-200d-1f468)
 
 DIR is a group directory such as src/regular/05-food-drink. REF defaults to the merge base with main, so in a worktree
 the base is the state the branch started from. Needs rsvg-convert and ImageMagick.
@@ -63,8 +64,8 @@ class Group:
         if not self.paths:
             sys.exit(f"no SVGs in {self.dir}")
 
-    def pick(self, stems, default):
-        unknown = [s for s in stems if s not in self.paths]
+    def pick(self, stems, default, toned_only=False):
+        unknown = [s for s in stems if s not in self.paths and not (toned_only and s in {toneless(p) for p in self.paths})]
         if unknown:
             sys.exit(f"not in {self.dir}: {' '.join(unknown)}")
         return stems or default
@@ -239,7 +240,7 @@ def main():
         elif a.command == "lint":
             return lint(g, tmp)
         else:
-            return regen(g, g.pick(a.args, list(g.paths)))
+            return regen(g, g.pick(a.args, list(g.paths), toned_only=True))
     finally:
         shutil.rmtree(tmp)
 
