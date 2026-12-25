@@ -144,7 +144,6 @@ class Figure:
         self.items = []
         self.head = None
         self.head_s = head_s
-        self.rim = True
         self.extra = []
 
     def mat(self, name, pal):
@@ -264,7 +263,6 @@ class Figure:
                 matbox[a] = (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
         out = []
         under_els = []
-        dark_rim_els = []
         run_mat, run_parts = None, []
         n = [0]
 
@@ -281,9 +279,6 @@ class Figure:
                                        shadow=bool(smask), shadow_mask=smask, shadow_k=0.72, bbox=matbox.get(run_mat),
                                        shadow_shape=ssh))
                 under_els.append(sh.all_els("#FFFFFF"))
-                # Spec 15.2: collect dark-skin (1f3fe/1f3ff) limb/hand silhouettes for soft #A9B4FF perimeter rim light
-                if (run_mat == "skin" and self.tone in ("fe", "ff")) or (run_mat == "skin2" and self.tone2 in ("fe", "ff")):
-                    dark_rim_els.append(sh.all_els("#A9B4FF", ' stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"'))
             run_mat, run_parts = None, []
 
         for kind, a, pts in self.items:
@@ -306,11 +301,6 @@ class Figure:
                     t = f' transform="rotate({f(htilt)} {f(hcx)} {f(hcy)})"' if abs(htilt) > 0.01 else ""
                     under_els.append(f'<ellipse cx="{f(hcx)}" cy="{f(hcy)}" rx="{f(17.5 * hs)}" ry="{f(21.5 * hs)}"{t} fill="#FFFFFF" />')
         flush()
-        if dark_rim_els and self.rim:
-            guard = doc.clip("clip-fig-rimguard", '<rect x="5" y="5" width="118" height="118" />')
-            rim_layer = (f'<g clip-path="{guard}"><g id="layer-fig-rim" opacity="0.72" filter="{doc.filt(1.0)}">'
-                         + "".join(dark_rim_els) + "</g></g>")
-            out.insert(0, rim_layer)
         return out
 
     # ------------------------------------------------------------ head
@@ -370,9 +360,6 @@ class Figure:
                     shirt="blue", collar="none", gender=d, eyes=False, smile=False, tilt=tilt)
         under_hat = getattr(h["hat"], "covers_hair", False) and style in ("short", "bob", "long")
         a.hide_hair = h["hide_hair"] or under_hat
-        # Rim-light the head when skin is medium-dark/dark (§15.2) without emitting a dummy torso rim
-        is_dark = tn in ("fe", "ff")
-        a.rim_light = False
         # goggle lenses are smaller than the eyes behind them: drawn eyes would show below the frame
         eyes = "hidden" if getattr(h["hat"], "covers_eyes", False) else h["eyes"]
         a.add("face", face_xml(a, look, h["mouth"], eyes, h["brows"]))
@@ -389,20 +376,6 @@ class Figure:
         elif not h["hide_hair"] and style in ("bob", "long"):
             hf = a.hair_fill(reach=36 if style == "long" else 32)
             a.parts["back"] = [a.path(C.HAIR_PATHS[f"back_{style}"] if h.get("layer") else self._fullbody_back_hair(style, look), hf, head=True)]
-        # Spec 15.2: soft #A9B4FF rim light on dark-skin heads/hair, clipped to safe rect (5..123)
-        if is_dark and self.rim:
-            import re as _re
-            sw = f(max(3.0, 3.4 * a.s))
-            def tint(xml, col):
-                return _re.sub(r'fill="url\(#[^)]*\)"', f'fill="{col}" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"', xml, count=1)
-            rim_shapes = []
-            for key, lim in (("back", None), ("head", 1), ("hair", None)):
-                for x in (a.parts[key] if lim is None else a.parts[key][:lim]):
-                    if (x.startswith("<path") or x.startswith("<ellipse")) and 'fill="url(' in x:
-                        rim_shapes.append(tint(x, "#A9B4FF"))
-            if rim_shapes:
-                guard = doc.clip(f"clip-rimguard-{a.u}", '<rect x="5" y="5" width="118" height="118" />')
-                a.parts["back"].insert(0, f'<g clip-path="{guard}"><g id="rim-{a.u}" opacity="0.76" filter="{doc.blur(1.0)}">' + "".join(rim_shapes) + "</g></g>")
         if h.get("layer"):
             for k in a.parts:
                 if (k == "back") != (h["layer"] == "back"):

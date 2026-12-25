@@ -149,19 +149,12 @@
     <radialGradient id="s1f47c-1f3ff-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.52" cy="53.28" r="39.67" fx="55.94" fy="43.74">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f47c-1f3ff-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f47c-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f47c-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f47c-1f3ff-blur-1)"><ellipse cx="64" cy="64" rx="21.07" ry="25.02" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /><path d="M 42.18 62.81 C 41.19 48.51 49.12 33.73 64 33.49 C 78.88 33.73 86.81 48.51 85.82 62.81 C 82.59 54.23 76.4 48.99 64 48.03 C 51.6 48.99 45.41 54.23 42.18 62.81 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /><path d="M 61.02 34.8 C 57.18 27.06 68.34 24.68 69.95 31.11 C 67.22 29.2 64.99 32.06 66.23 34.92 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /></g></g>
     <path d="M 27.42 66.17 L 19.56 58.32 Q 8.35 57.13 13.66 67.07 L 23.87 71.42 Z" fill="url(#s1f47c-1f3ff-prim-10-a1)" />
     <path d="M 27.42 66.17 L 19.56 58.32 Q 8.35 57.13 13.66 67.07 L 23.87 71.42 Z" fill="none" stroke="#8290C6" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
     <path d="M 28.52 71.37 L 15.56 67.22 Q 3.35 71.32 13.95 78.61 L 27.56 78.2 Z" fill="url(#s1f47c-1f3ff-prim-11-a1)" />

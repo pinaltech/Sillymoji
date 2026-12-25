@@ -908,8 +908,8 @@ Hero faces get the full Tier-1/Tier-2 eye system. The moment a face becomes a **
 
 `1f3fe` and `1f3ff` skin, especially with dark hair, merge into dark UI backgrounds at `16px`. Rules:
 
-* **Rim light:** a soft periwinkle (`#A9B4FF`) rim around the dark-skin head and the hair (back hair included), `3.6px` expanded stroke, `opacity 0.8`, `blur 1.0`, **clipped to the safe rectangle** (§12.2). Lane B figures and hands rim their dark-skin parts the same way. Garments, wings and capes are **not** rimmed: they are identical in every tone, so a rim there only gave the dark-tone variants an outline (the old warm `#FFB58A` torso rim) and a bigger silhouette than their siblings. Exception: climbers (`1f9d7`) set `F.rim = False`, because beside the pale rock the rim read as a blue aura.
-* **Dark hair** has no sheen ribbon. It separates by the rim glow and the lightened mid-tone (`#583754`), which is also where the hair volume starts.
+* **No rim light on people.** Skin and hair have no outline or glow in any tone: the former periwinkle rim read as a blue aura on white. Separation comes from the ramps themselves. Near-black hand signs in the extended set keep their rim (`GLOVE` in `wave14_hands.py`).
+* **Dark hair** has no sheen ribbon. Its ramp ends at `#46304E`, never near black, so the edge stays visible on `#1E1F22`; the volume starts at the mid-tone (`#583754`). The ramp is the same in every skin tone.
 * Dark-skin silhouettes must still be shaded with the **sunset logic** (highlight → core → falloff → edge → rim bounce), not flat brown.
 * Fantasy complexions (zombie green, genie blue, fur) are additive ramps with the same five keys; they are **never** a Fitzpatrick substitute.
 
@@ -926,7 +926,7 @@ Review of generated `1f44d` (Thumbs Up) revealed four recurring defects in `hand
 * **Pinching hand (`🤏`):** finger tips close but not touching (`~3px` gap), remaining fingers curled away to a knuckle row (see §15.6).
 * **Pointing at viewer (`🫵`):** the arm comes in from the upper right out of a blue cuff and the index runs down-left toward the viewer. It widens from the knuckle into a domed pad (pad radius **≤ 1.5×** the knuckle radius) that is the nearest and largest element and breaks the outline of the hand. The thumb stands up to the side and the other three fingers are curled rolls, so the pose never reads as a plain fist at `16px`. The pad gets a weak bottom bounce and no highlight. Never draw the finger hanging straight down (R17).
 * **Side hands (`🫱 🫲 🫳 🫴`)** are a flat open hand with the four fingers held together, rotated into place, with a cuff at the wrist: `🫱 🫲` palm side with the thumb on top, `🫳` back of the hand (no palm creases) drooping slightly, `🫴` palm up and slightly raised/cupped. Palms stay plain (`🫴 🤲`): a shaded hollow reads as a dent. The four must be told apart at `24px` by more than a small rotation. Never an edge-on "mitten" lump with stacked lines. **Pushing hands (`🫷 🫸`)** are turned side-on: the forearm comes in from a cuff, the wrist bends up, the palm faces the direction of the push, and the other fingers step out behind the index.
-* **Two-tone handshakes:** both hands share scale and contrast; dark tones receive the rim light.
+* **Two-tone handshakes:** both hands share scale and contrast.
 
 ### 15.5 Hand Construction Rules (Mandatory, from the hands review)
 
@@ -1334,7 +1334,7 @@ Split the whisker helper into `whiskers(g, cx, y, ln, spread, gap)` (fanning out
 | `🌬️` | Puffed-cheek wind face blowing thick curling streams and leaves. |
 | `🧿` | Teardrop glass talisman with gold loop and concentric rings. |
 | `🤧 🤫 🫥 😶‍🌫️ 💢 🫯 🧜` | Arcing sneeze droplets; vertical finger beside visible lips; wider-spaced plum dots on pearl underlay; fuller scalloped cloud bank; compact fat anger crescents; detailed fight-cloud fist/boot; larger two-lobed mermaid fluke. |
-| Dark skin + dark hair | Lightened dark-hair ramp (`mid #583754`, `highlight #80627C`) across all People files. |
+| Dark skin + dark hair | Lightened dark-hair ramp (`highlight #80627C`, `mid #583754`, `shadow #4F3350`, `core #46304E`), no rim light across all People files. |
 | Flags `🇦🇱 🇦🇶 🇧🇹 🇲🇽 🏴󠁧󠁢󠁷󠁬󠁳󠁿` | Hand-authored eagle, Antarctic continent, horned Bhutan dragon, Mexican eagle/nopal/snake, and Welsh dragon passant (`scripts/flags/gen_fix.py`). |
 
 ---

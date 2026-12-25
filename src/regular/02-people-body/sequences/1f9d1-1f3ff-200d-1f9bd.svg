@@ -223,22 +223,12 @@
     <radialGradient id="s1f9d1-1f3ff-200d-1f9bd-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="62.93" cy="25.38" r="24.16" fx="59.54" fy="19.34">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f9d1-1f3ff-200d-1f9bd-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d1-1f3ff-200d-1f9bd-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
-    <clipPath id="s1f9d1-1f3ff-200d-1f9bd-clip-fig-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
   </defs>
 
   <g id="layer-figure">
-<g clip-path="url(#s1f9d1-1f3ff-200d-1f9bd-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f9d1-1f3ff-200d-1f9bd-blur-1)"><path d="M 72.53 53.64 L 69 40.39 A 4.72 4.72 0 0 0 59.73 41.67 L 59.92 55.38 A 6.42 6.42 0 1 0 72.53 53.64 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 82.8 81.45 L 88.11 84.8 A 4.8 4.8 0 1 0 91.98 76.11 L 85.94 74.4 A 3.9 3.9 0 0 0 82.8 81.45 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
 <path d="M 48.4 87.37 L 76.71 87.37" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 78.6 87.37 L 82.37 50.57" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.96" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 48.4 87.37 L 42.74 108.13" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -288,7 +278,6 @@
 <path d="M 62.95 59.62 L 65.15 67.35 A 5.21 5.21 0 0 0 75.26 64.83 L 73.57 56.97 A 5.47 5.47 0 1 0 62.95 59.62 Z" fill="url(#s1f9d1-1f3ff-200d-1f9bd-skin-r6)" />
 <g mask="url(#s1f9d1-1f3ff-200d-1f9bd-union-r6)"><rect x="47.4" y="75.65" width="47.2" height="28.36" fill="url(#s1f9d1-1f3ff-200d-1f9bd-bounce-r6)" /><g mask="url(#s1f9d1-1f3ff-200d-1f9bd-vis-r6-0)"><g filter="url(#s1f9d1-1f3ff-200d-1f9bd-blur-1p3)" fill="none" stroke="#1A6CCC" opacity="0.3" stroke-linecap="round"><path d="M 73.94 67.7 C 74.07 68.34 73.66 69.62 74.76 71.56 C 75.87 73.51 79.62 78.08 80.59 79.38" stroke-width="3.46" stroke-linejoin="round" /></g></g></g>
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d1-1f3ff-200d-1f9bd-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f9d1-1f3ff-200d-1f9bd-blur-1)"><path d="M 51.01 30.66 C 50.55 17.45 56.52 11.34 64.44 11.34 C 73.5 11.34 79.99 17.08 79.99 29.91 C 79.99 37.84 78.94 43.35 75.62 45.61 C 72.37 47.12 68.6 44.63 65.95 41.61 C 61.05 40.1 55.39 38.97 52.37 35.19 C 51.31 33.68 51.01 32.17 51.01 30.66 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /><ellipse cx="64.44" cy="32.17" rx="12.83" ry="15.85" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /><path d="M 51.08 32.25 C 50.33 21.68 55.61 11.57 64.44 11.57 C 73.28 11.57 78.56 21.68 77.8 32.25 C 75.99 26.81 72.22 21.98 66.78 20.02 C 65.12 19.42 63.16 19.27 61.65 20.17 C 57.27 22.59 53.5 26.97 51.08 32.25 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /></g></g>
     <path d="M 51.01 30.66 C 50.55 17.45 56.52 11.34 64.44 11.34 C 73.5 11.34 79.99 17.08 79.99 29.91 C 79.99 37.84 78.94 43.35 75.62 45.61 C 72.37 47.12 68.6 44.63 65.95 41.61 C 61.05 40.1 55.39 38.97 52.37 35.19 C 51.31 33.68 51.01 32.17 51.01 30.66 Z" fill="url(#s1f9d1-1f3ff-200d-1f9bd-hair-dark-a1)" />
     <ellipse cx="51.38" cy="33.68" rx="2.64" ry="3.4" fill="url(#s1f9d1-1f3ff-200d-1f9bd-ear-1f3ff)" />
     <ellipse cx="77.5" cy="33.68" rx="2.64" ry="3.4" fill="url(#s1f9d1-1f3ff-200d-1f9bd-ear-1f3ff)" />

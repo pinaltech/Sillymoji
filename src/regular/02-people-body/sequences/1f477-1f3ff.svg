@@ -77,19 +77,12 @@
     <radialGradient id="s1f477-1f3ff-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.33" cy="42" r="42.67" fx="55.33" fy="31.33">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f477-1f3ff-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f477-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f477-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f477-1f3ff-blur-1)"><path d="M 37.33 48.67 C 38 26.67 48.67 16.8 64 16.8 C 79.33 16.8 90 26.67 90.67 48.67 C 91.47 62 92.53 72.67 89.87 80 C 86.67 86 77.33 88 64 88 C 50.67 88 41.33 86 38.13 80 C 35.47 72.67 36.53 62 37.33 48.67 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.8" stroke-linejoin="round" /><ellipse cx="64" cy="54" rx="22.67" ry="28" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.8" stroke-linejoin="round" /><path d="M 40.4 54.13 C 39.07 35.47 48.4 17.6 64 17.6 C 79.6 17.6 88.93 35.47 87.6 54.13 C 84.4 44.53 77.73 36 68.13 32.53 C 65.2 31.47 61.73 31.2 59.07 32.8 C 51.33 37.07 44.67 44.8 40.4 54.13 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.8" stroke-linejoin="round" /></g></g>
     <path d="M 37.33 48.67 C 38 26.67 48.67 16.8 64 16.8 C 79.33 16.8 90 26.67 90.67 48.67 C 91.47 62 92.53 72.67 89.87 80 C 86.67 86 77.33 88 64 88 C 50.67 88 41.33 86 38.13 80 C 35.47 72.67 36.53 62 37.33 48.67 Z" fill="url(#s1f477-1f3ff-hair-dark-a1)" />
     <path d="M 22.2 108.67 L 22.2 104.67 C 22.2 97.87 38.92 82 64 82 C 89.08 82 105.8 97.87 105.8 104.67 L 105.8 108.67 Q 105.8 118 96.47 118 L 31.53 118 Q 22.2 118 22.2 108.67 Z" fill="url(#s1f477-1f3ff-shirt-a1)" />
     <g clip-path="url(#s1f477-1f3ff-clip-torso-a1)"><ellipse cx="64" cy="84" rx="11.47" ry="7.2" fill="#2D32A6" fill-opacity="0.34" /></g>

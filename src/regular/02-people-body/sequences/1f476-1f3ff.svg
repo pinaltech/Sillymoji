@@ -53,19 +53,12 @@
     <radialGradient id="s1f476-1f3ff-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.18" cy="41.21" r="45.18" fx="54.82" fy="30.36">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f476-1f3ff-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f476-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f476-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f476-1f3ff-blur-1)"><ellipse cx="64" cy="53.43" rx="24" ry="28.5" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /><path d="M 39.15 52.07 C 38.02 35.79 47.06 18.96 64 18.69 C 80.94 18.96 89.98 35.79 88.85 52.07 C 85.18 42.3 78.12 36.33 64 35.24 C 49.88 36.33 42.82 42.3 39.15 52.07 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /><path d="M 60.61 20.18 C 56.24 11.36 68.94 8.64 70.78 15.97 C 67.67 13.8 65.13 17.06 66.54 20.31 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.4" stroke-linejoin="round" /></g></g>
     <path d="M 27.66 107.5 L 27.66 98.43 C 27.66 93.48 42.2 81.93 64 81.93 C 85.8 81.93 100.34 93.48 100.34 98.43 L 100.34 107.5 Q 100.34 118 89.84 118 L 38.16 118 Q 27.66 118 27.66 107.5 Z" fill="url(#s1f476-1f3ff-shirt-a1)" />
     <g clip-path="url(#s1f476-1f3ff-clip-torso-a1)"><ellipse cx="64" cy="84.18" rx="12.9" ry="8.1" fill="#A7B2DB" fill-opacity="0.34" /></g>
     <path d="M 55.75 71.43 L 55.75 80.73 C 55.75 81.57 55.75 82.23 55.75 83.43 C 57.07 86.9 59.88 88.83 64 88.83 C 68.12 88.83 70.93 86.9 72.25 83.43 C 72.25 82.23 72.25 81.57 72.25 80.73 L 72.25 71.43 Z" fill="url(#s1f476-1f3ff-neck-a1)" />

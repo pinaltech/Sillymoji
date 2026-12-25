@@ -3,12 +3,6 @@
   <desc id="desc-1f595-1f3ff">Lineless Sillymoji middle finger: dark skin tone emoji: a raised middle finger over a curled fist, shaded with the dark Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
 
   <defs>
-    <clipPath id="s1f595-1f3ff-clip-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f595-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
     <radialGradient id="s1f595-1f3ff-skin-h0" gradientUnits="userSpaceOnUse" cx="64.41" cy="59.22" r="98.44" fx="47.49" fy="18.56">
       <stop offset="0%" stop-color="#6B3E33" />
       <stop offset="35%" stop-color="#6B3E33" />
@@ -60,9 +54,6 @@
     </filter>
   </defs>
 
-  <g id="layer-rim">
-    <g clip-path="url(#s1f595-1f3ff-clip-rimguard)"><g opacity="0.72" filter="url(#s1f595-1f3ff-blur-1)"><path d="M 69.1 71.33 L 68.8 18.78 A 8.83 8.83 0 0 0 51.15 18.78 L 50.85 71.33 A 9.12 9.12 0 1 0 69.1 71.33 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 29.73 63.45 C 26.59 67.75 27.58 75.35 27.75 81.3 C 27.91 87.25 28.57 94.19 30.72 99.15 C 32.87 104.11 36.01 108.08 40.64 111.05 C 45.27 114.03 52.54 116.34 58.49 117 C 64.44 117.66 71.05 117 76.34 115.02 C 81.63 113.03 87.08 109.73 90.22 105.1 C 93.36 100.47 94.52 93.53 95.18 87.25 C 95.84 80.97 95.68 72.38 94.19 67.42 C 92.7 62.46 90.55 59.65 86.26 57.5 C 81.96 55.35 75.02 54.86 68.41 54.53 C 61.8 54.19 53.04 54.03 46.59 55.52 C 40.14 57 32.87 59.15 29.73 63.45 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 82.51 64.06 L 83.81 79.91 A 7.24 7.24 0 0 0 98.24 79 L 97.55 63.12 A 7.54 7.54 0 1 0 82.51 64.06 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 67.33 58.05 L 68.67 78.85 A 8.19 8.19 0 0 0 85.02 78.07 L 84.37 57.23 A 8.53 8.53 0 1 0 67.33 58.05 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 35.1 58.05 L 36.44 78.85 A 8.19 8.19 0 0 0 52.79 78.07 L 52.14 57.23 A 8.53 8.53 0 1 0 35.1 58.05 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 54.97 103.71 L 71.2 97.88 A 9.72 9.72 0 0 0 65.05 79.45 L 48.57 84.52 A 10.11 10.11 0 1 0 54.97 103.71 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 71.17 97.89 L 76.92 95.84 A 9.12 9.12 0 0 0 72.52 78.23 L 66.48 79.13 A 9.72 9.72 0 1 0 71.17 97.89 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 50.74 106.8 L 57.07 102.66 A 10.11 10.11 0 0 0 46.47 85.44 L 39.93 89.24 A 10.31 10.31 0 1 0 50.74 106.8 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-  </g>
   <g id="layer-h-0">
     <g mask="url(#s1f595-1f3ff-union-h0)"><g filter="url(#s1f595-1f3ff-blur-1_3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 69.1 71.33 L 68.8 18.78 A 8.83 8.83 0 0 0 51.15 18.78 L 50.85 71.33 A 9.12 9.12 0 1 0 69.1 71.33 Z" fill="#401826" /></g></g>
     <path d="M 69.1 71.33 L 68.8 18.78 A 8.83 8.83 0 0 0 51.15 18.78 L 50.85 71.33 A 9.12 9.12 0 1 0 69.1 71.33 Z" fill="url(#s1f595-1f3ff-skin-h0)" />

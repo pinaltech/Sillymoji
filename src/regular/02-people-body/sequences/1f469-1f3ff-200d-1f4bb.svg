@@ -83,16 +83,9 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
-    <clipPath id="s1f469-1f3ff-200d-1f4bb-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f469-1f3ff-200d-1f4bb-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f469-1f3ff-200d-1f4bb-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f469-1f3ff-200d-1f4bb-blur-1)"><path d="M 34.55 43.66 C 35.53 21.64 47.59 11.54 64 11.54 C 80.41 11.54 92.75 21.64 93.59 43.66 C 94.72 65.4 97.52 82.94 92.19 96.96 C 88.26 106.92 78.17 109.72 64 109.72 C 49.83 109.72 39.74 106.92 35.81 96.96 C 30.48 82.94 33.28 65.4 34.55 43.66 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" /><ellipse cx="64" cy="50.68" rx="23.84" ry="29.45" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" /><path d="M 39.17 50.82 C 37.77 31.18 47.59 12.38 64 12.38 C 80.41 12.38 90.23 31.18 88.83 50.82 C 85.46 40.72 78.45 31.74 68.35 28.09 C 65.26 26.97 61.62 26.69 58.81 28.37 C 50.68 32.86 43.66 41 39.17 50.82 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" /></g></g>
     <path d="M 34.55 43.66 C 35.53 21.64 47.59 11.54 64 11.54 C 80.41 11.54 92.75 21.64 93.59 43.66 C 94.72 65.4 97.52 82.94 92.19 96.96 C 88.26 106.92 78.17 109.72 64 109.72 C 49.83 109.72 39.74 106.92 35.81 96.96 C 30.48 82.94 33.28 65.4 34.55 43.66 Z" fill="url(#s1f469-1f3ff-200d-1f4bb-hair-chestnut-a1)" />
     <path d="M 22.34 108.18 L 22.34 103.97 C 22.34 96.82 39.01 80.13 64 80.13 C 88.99 80.13 105.66 96.82 105.66 103.97 L 105.66 108.18 Q 105.66 118 95.84 118 L 32.16 118 Q 22.34 118 22.34 108.18 Z" fill="url(#s1f469-1f3ff-200d-1f4bb-shirt-a1)" />
     <g clip-path="url(#s1f469-1f3ff-200d-1f4bb-clip-torso-a1)"><ellipse cx="64" cy="82.23" rx="12.06" ry="7.57" fill="#401C8C" fill-opacity="0.34" /></g>

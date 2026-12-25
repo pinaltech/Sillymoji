@@ -56,16 +56,9 @@
       <stop offset="78%" stop-color="#B03235" />
       <stop offset="100%" stop-color="#7D1E2E" />
     </radialGradient>
-    <clipPath id="s1f469-1f3ff-200d-1f9b0-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f469-1f3ff-200d-1f9b0-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f469-1f3ff-200d-1f9b0-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f469-1f3ff-200d-1f9b0-blur-1)"><path d="M 33.96 42.19 C 34.96 19.73 47.26 9.43 64 9.43 C 80.74 9.43 93.32 19.73 94.18 42.19 C 95.33 64.36 98.19 82.24 92.75 96.54 C 88.75 106.7 78.45 109.56 64 109.56 C 49.55 109.56 39.25 106.7 35.25 96.54 C 29.81 82.24 32.67 64.36 33.96 42.19 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><path d="M 38.68 49.48 C 37.25 29.45 47.26 10.29 64 10.29 C 80.74 10.29 90.75 29.45 89.32 49.48 C 85.89 39.18 78.73 30.03 68.43 26.31 C 65.29 25.16 61.57 24.88 58.71 26.59 C 50.41 31.17 43.26 39.47 38.68 49.48 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /></g></g>
     <path d="M 33.96 42.19 C 34.96 19.73 47.26 9.43 64 9.43 C 80.74 9.43 93.32 19.73 94.18 42.19 C 95.33 64.36 98.19 82.24 92.75 96.54 C 88.75 106.7 78.45 109.56 64 109.56 C 49.55 109.56 39.25 106.7 35.25 96.54 C 29.81 82.24 32.67 64.36 33.96 42.19 Z" fill="url(#s1f469-1f3ff-200d-1f9b0-hair-red-a1)" />
     <path d="M 21.52 107.99 L 21.52 103.7 C 21.52 96.4 38.51 79.38 64 79.38 C 89.49 79.38 106.48 96.4 106.48 103.7 L 106.48 107.99 Q 106.48 118 96.47 118 L 31.53 118 Q 21.52 118 21.52 107.99 Z" fill="url(#s1f469-1f3ff-200d-1f9b0-shirt-a1)" />
     <g clip-path="url(#s1f469-1f3ff-200d-1f9b0-clip-torso-a1)"><ellipse cx="64" cy="81.52" rx="12.3" ry="7.72" fill="#1D4BB8" fill-opacity="0.34" /></g>

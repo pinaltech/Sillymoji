@@ -105,9 +105,7 @@ def bust_torso(hw=30.0, top=BUST_NECK, bottom=BUST_BASE, cx=64.0, drop=27.0, r=8
 
 def neck_column(F, cx, y0, s):
     """The neck behind the shirt.  Where a shoulder falls away below the neckline, the straight side of the neck runs on
-    down to the shirt.  Dark tones also get a hidden core, so the rim light (spec 15.2) includes the neck."""
-    if F.tone in ("fe", "ff"):
-        F.seg("skin", as_body(chain([(cx, y0 - 4 * s, 5.0 * s), (cx, y0 + s, 5.0 * s)], sheen=False)))
+    down to the shirt."""
     w = R.C.NECK_W
     F.prop(lambda doc, pl: [neck_path(F, doc, pl, cx, y0, s, f"M {-w} -7 L {-w} 9 L {w} 9 L {w} -7 Z")])
 
@@ -824,7 +822,6 @@ def pose_steam(F):
 def pose_climb(F):
     """1f9d7: seen from the ground, side-on. The rock tapers and its strata fall away from the near corner as it rises; the climber
     is in profile with heavier legs and shoes toward the viewer, and the rope runs up to an anchor near the top."""
-    F.rim = False   # beside the pale rock the dark-skin rim light (spec 15.2) read as a blue aura
     holds = [((50, 17.5), 6.4, "red"), ((52.5, 52), 7.6, "green"), ((53, 102), 7.6, "orange"), ((58, 119), 8.4, "gold"),
              ((50, 77), 4.8, "purple"), ((49, 34), 3.2, "pink")]
     rock = [(-24, 122), (-27, 104), (-20, 84), (-19, 62), (-11, 42), (-10, 22), (-2, 4), (1, -12), (14, -19), (34, -20), (50, -16), (53, -2), (55, 14), (58, 30), (59, 46), (61, 64), (63, 80), (64, 98), (69, 114), (64, 126), (38, 129), (4, 128)]

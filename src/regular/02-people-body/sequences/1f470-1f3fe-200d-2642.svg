@@ -116,19 +116,12 @@
     <radialGradient id="s1f470-1f3fe-200d-2642-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.27" cy="40.08" r="43.75" fx="55.11" fy="29.14">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f470-1f3fe-200d-2642-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f470-1f3fe-200d-2642-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f470-1f3fe-200d-2642-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f470-1f3fe-200d-2642-blur-1)"><ellipse cx="64" cy="52.38" rx="23.24" ry="28.71" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /><path d="M 40.08 51.97 C 38.44 35.56 44.72 18.89 58.94 15.33 C 70.7 12.32 84.92 18.61 88.47 35.02 C 89.56 40.76 89.29 47.05 87.92 51.97 C 86.42 44.59 84.37 38.85 79.45 36.93 C 73.16 34.2 66.6 29.28 58.12 30.92 C 49.65 32.56 42.81 39.67 40.08 51.97 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /></g></g>
     <path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="url(#s1f470-1f3fe-200d-2642-veil-a1)" fill-opacity="0.92" />
     <g clip-path="url(#s1f470-1f3fe-200d-2642-clip-veil-a1)"><path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="none" stroke="#8695C9" stroke-opacity="0.45" stroke-width="3.01" /></g>
     <path d="M 94.08 63.32 C 95.44 79.72 98.18 93.39 100.91 104.33" fill="none" stroke="#9CA8D8" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" filter="url(#s1f470-1f3fe-200d-2642-blur-0p9)" />

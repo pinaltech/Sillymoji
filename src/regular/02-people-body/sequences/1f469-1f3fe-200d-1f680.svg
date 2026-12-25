@@ -100,16 +100,9 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
-    <clipPath id="s1f469-1f3fe-200d-1f680-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f469-1f3fe-200d-1f680-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f469-1f3fe-200d-1f680-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f469-1f3fe-200d-1f680-blur-1)"><path d="M 35.65 46.45 C 36.59 25.26 48.2 15.54 64 15.54 C 79.8 15.54 91.67 25.26 92.48 46.45 C 93.56 67.38 96.27 84.25 91.14 97.75 C 87.36 107.34 77.64 110.04 64 110.04 C 50.37 110.04 40.64 107.34 36.86 97.75 C 31.73 84.25 34.44 67.38 35.65 46.45 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.86" stroke-linejoin="round" /><ellipse cx="64" cy="53.2" rx="22.95" ry="28.35" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.86" stroke-linejoin="round" /><path d="M 40.11 53.34 C 38.75 34.44 48.2 16.34 64 16.34 C 79.8 16.34 89.25 34.44 87.89 53.34 C 84.66 43.62 77.91 34.98 68.19 31.46 C 65.22 30.39 61.7 30.11 59 31.73 C 51.17 36.06 44.42 43.89 40.11 53.34 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.86" stroke-linejoin="round" /></g></g>
     <path d="M 35.65 46.45 C 36.59 25.26 48.2 15.54 64 15.54 C 79.8 15.54 91.67 25.26 92.48 46.45 C 93.56 67.38 96.27 84.25 91.14 97.75 C 87.36 107.34 77.64 110.04 64 110.04 C 50.37 110.04 40.64 107.34 36.86 97.75 C 31.73 84.25 34.44 67.38 35.65 46.45 Z" fill="url(#s1f469-1f3fe-200d-1f680-hair-chestnut-a1)" />
     <path d="M 23.91 108.55 L 23.91 104.5 C 23.91 97.61 39.94 81.55 64 81.55 C 88.06 81.55 104.09 97.61 104.09 104.5 L 104.09 108.55 Q 104.09 118 94.64 118 L 33.36 118 Q 23.91 118 23.91 108.55 Z" fill="url(#s1f469-1f3fe-200d-1f680-shirt-a1)" />
     <g clip-path="url(#s1f469-1f3fe-200d-1f680-clip-shirt-a1)"><path d="M 15.4 89.65 C 39.7 78.85 88.3 78.85 112.6 89.65 L 112.6 108.55 C 85.6 93.7 42.4 93.7 15.4 108.55 Z" fill="url(#s1f469-1f3fe-200d-1f680-ring-a1)" /></g>

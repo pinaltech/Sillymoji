@@ -537,56 +537,12 @@ class Actor:
         self._build_base()
         for k, v in extra.items():
             self.parts[k] += v
-        if self._rim_on():
-            self.parts["back"].insert(0, self._rim_glow())
         if self.hair_top is not None:
             x, y = self.hp(0, self.hair_top)
             cl = self.doc.clip(f"clip-underhat-{self.u}", f'<rect x="0" y="{f(y)}" width="128" height="{f(128 - y)}" />')
             for k in ("back", "hair"):
                 if self.parts[k]:
                     self.parts[k] = [f'<g clip-path="{cl}">' + "".join(self.parts[k]) + "</g>"]
-
-    # class switch (default off, so lane B output is unchanged): soft periwinkle/warm rim light that lifts dark
-    # skin + dark hair silhouettes off dark backgrounds.  Lane A turns it on in gen_lane_A.py.
-    rim_light = False
-
-    def _rim_on(self):
-        return bool(self.rim_light and self.skin in ("1f3fe", "1f3ff"))
-
-    def _is_dark_fill(self, xml):
-        m = re.search(r'fill="url\(#([^)]+)\)"', xml)
-        if not m:
-            return False
-        gid = m.group(1)
-        gname = gid[len(self.doc.pre):] if gid.startswith(self.doc.pre) else gid
-        gxml = self.doc.defs.get(gname, "")
-        cols = re.findall(r'stop-color="#([0-9A-Fa-f]{6})"', gxml)
-        if not cols:
-            return False
-        lums = []
-        for h in cols:
-            r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
-            lums.append((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0)
-        return (sum(lums) / len(lums)) < 0.34
-
-    def _rim_glow(self):
-        sw = f(3.6 * self.s)
-        def tint(xml, col):
-            return re.sub(r'fill="url\(#[^)]*\)"', f'fill="{col}" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"', xml, count=1)
-        out = []
-        # no warm rim round the shirt.  The shirt is the same in every tone, so a torso rim only gave the dark-tone
-        # busts an orange outline (and a 6px bigger silhouette) their lighter siblings lack; the rim is for dark skin/hair.
-        for key, n, col in (("back", None, "#A9B4FF"), ("head", 1, "#A9B4FF"), ("hair", None, "#A9B4FF"), ("hat", None, "#A9B4FF")):
-            for x in (self.parts[key] if n is None else self.parts[key][:n]):
-                if (x.startswith("<path") or x.startswith("<ellipse")) and 'fill="url(' in x:
-                    if key == "hat" and not self._is_dark_fill(x):
-                        continue
-                    # the back layer also carries wings and capes (same in every tone): only the back HAIR is rimmed
-                    if key == "back" and 'fill="url(#' + self.doc.pre + "hair-" not in x:
-                        continue
-                    out.append(tint(x, col))
-        guard = self.doc.clip(f"clip-rimguard-{self.u}", '<rect x="5" y="5" width="118" height="118" />')
-        return (f'<g clip-path="{guard}"><g id="rim-{self.u}" opacity="0.8" filter="{self.doc.blur(1.0)}">' + "".join(out) + "</g></g>")
 
     def _build_base(self):
         d, g, s = self.doc, self.g, self.s

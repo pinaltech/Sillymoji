@@ -109,19 +109,12 @@
     <radialGradient id="s1f9d8-1f3fe-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="62.24" cy="31.58" r="28.16" fx="58.28" fy="24.54">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f9d8-1f3fe-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d8-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d8-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d8-1f3fe-blur-1)"><path d="M 46.4 35.98 C 46.84 21.46 53.88 14.95 64 14.95 C 74.12 14.95 81.16 21.46 81.6 35.98 C 82.13 44.78 82.83 51.82 81.07 56.66 C 78.96 60.62 72.8 61.94 64 61.94 C 55.2 61.94 49.04 60.62 46.93 56.66 C 45.17 51.82 45.87 44.78 46.4 35.98 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.17" stroke-linejoin="round" /><ellipse cx="64" cy="39.5" rx="14.96" ry="18.48" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.17" stroke-linejoin="round" /><path d="M 48.42 39.59 C 47.54 27.27 53.7 15.48 64 15.48 C 74.3 15.48 80.46 27.27 79.58 39.59 C 77.46 33.25 73.06 27.62 66.73 25.33 C 64.79 24.63 62.5 24.45 60.74 25.51 C 55.64 28.32 51.24 33.43 48.42 39.59 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.17" stroke-linejoin="round" /></g></g>
     <path d="M 46.4 35.98 C 46.84 21.46 53.88 14.95 64 14.95 C 74.12 14.95 81.16 21.46 81.6 35.98 C 82.13 44.78 82.83 51.82 81.07 56.66 C 78.96 60.62 72.8 61.94 64 61.94 C 55.2 61.94 49.04 60.62 46.93 56.66 C 45.17 51.82 45.87 44.78 46.4 35.98 Z" fill="url(#s1f9d8-1f3fe-hair-dark-a1)" />
     <path d="M 50 68 C 37 72 33 82 25 93" fill="none" stroke="url(#s1f9d8-1f3fe-shirt-a1)" stroke-width="10.4" stroke-linecap="round" />
     <path d="M 78 68 C 91 72 95 82 103 93" fill="none" stroke="url(#s1f9d8-1f3fe-shirt-a1)" stroke-width="10.4" stroke-linecap="round" />

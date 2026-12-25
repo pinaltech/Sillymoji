@@ -289,11 +289,8 @@ def cradled_baby(doc, skin, cx, cy, r, turn):
     ear, blush = at(0.3, 0.16), at(-0.42, 0.42)
     hg = doc.radial("baby-hair", *at(0.1, -1.2), r * 1.5, hair_stops("dark"))
     clip = doc.clip("clip-baby", f'<path d="{path(head)}" />')
-    rim = ""
-    if skin in ("1f3fe", "1f3ff"):
-        rim = f'<path d="{path(head)}" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" opacity="0.7" filter="{doc.blur(1.0)}" />'
     ink = f'fill="none" stroke="{PLUM}" stroke-linecap="round"'
-    return (rim + f'<path d="{path(head)}" fill="{g}" />'
+    return (f'<path d="{path(head)}" fill="{g}" />'
             f'<g clip-path="{clip}"><circle cx="{f(blush[0])}" cy="{f(blush[1])}" r="{f(r * 0.34)}" fill="{"#FF5E8A" if skin == "yellow" else k["rimBounce"]}" fill-opacity="0.34" filter="{doc.blur(1.3)}" /></g>'
             f'<g clip-path="{clip}"><path d="{path(down)}" fill="{hg}" /></g><path d="{path(curl)}" fill="{hg}" />'
             f'<circle cx="{f(ear[0])}" cy="{f(ear[1])}" r="{f(r * 0.21)}" fill="{mix(k["falloff"], k["edge"], 0.35)}" fill-opacity="0.75" />'

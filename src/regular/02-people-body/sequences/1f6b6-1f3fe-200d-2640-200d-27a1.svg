@@ -253,19 +253,9 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
-    <clipPath id="s1f6b6-1f3fe-200d-2640-200d-27a1-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f6b6-1f3fe-200d-2640-200d-27a1-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
-    <clipPath id="s1f6b6-1f3fe-200d-2640-200d-27a1-clip-fig-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
   </defs>
 
   <g id="layer-figure">
-<g clip-path="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-blur-1)"><path d="M 76.52 82.11 L 79.92 87.2 A 4.69 4.69 0 1 0 86.82 81 L 82.11 77.07 A 3.8 3.8 0 0 0 76.52 82.11 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 71.69 54.51 L 72.34 41.08 A 4.61 4.61 0 0 0 63.33 39.52 L 59.44 52.4 A 6.26 6.26 0 1 0 71.69 54.51 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 44.11 76.46 L 39.14 80.04 A 4.69 4.69 0 1 0 45.58 86.72 L 49.34 81.87 A 3.8 3.8 0 0 0 44.11 76.46 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
 <g mask="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-union-r1)"><g filter="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 76.52 82.11 L 79.92 87.2 A 4.69 4.69 0 1 0 86.82 81 L 82.11 77.07 A 3.8 3.8 0 0 0 76.52 82.11 Z" fill="#602532" /></g></g>
 <path d="M 76.52 82.11 L 79.92 87.2 A 4.69 4.69 0 1 0 86.82 81 L 82.11 77.07 A 3.8 3.8 0 0 0 76.52 82.11 Z" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-skin-r1)" />
 <g mask="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-union-r1)"><rect x="73.85" y="85.62" width="16.68" height="7.86" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-bounce-r1)" /></g>
@@ -309,7 +299,6 @@
 <path d="M 57.8 54.79 L 54.59 61.95 A 5.09 5.09 0 0 0 63.73 66.41 L 67.4 59.47 A 5.34 5.34 0 1 0 57.8 54.79 Z" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-skin-r10)" />
 <g mask="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-union-r10)"><rect x="35.66" y="74.67" width="54.72" height="28.18" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-bounce-r10)" /><g mask="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-vis-r10-0)"><g filter="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-blur-1p3)" fill="none" stroke="#BD2B74" opacity="0.3" stroke-linecap="round"><path d="M 60.94 67.72 C 60.58 68.39 60.46 69.81 58.75 71.73 C 57.04 73.65 52.02 77.99 50.67 79.24" stroke-width="3.38" stroke-linejoin="round" /></g></g></g>
   <g id="actor-a1">
-    <g clip-path="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-blur-1)"><path d="M 81.36 30.64 C 82.4 17.77 76.65 11.45 68.92 11.18 C 59.93 10.87 52.96 16.23 52.23 28.88 C 51.48 37.7 50.75 45.79 53.85 49.95 C 56.79 52.27 60.56 49.82 62.01 44.34 C 64.22 39.99 72.36 39.17 78.73 36.44 C 80.47 35.03 81.14 32.84 81.36 30.64 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /><ellipse cx="68.2" cy="31.65" rx="12.53" ry="15.47" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" transform="rotate(2 68.2 31.65)" /><path d="M 55.17 31.27 C 54.79 20.94 60.29 11.25 68.9 11.55 C 77.52 11.85 82.33 21.9 81.23 32.18 C 79.65 26.82 76.13 21.98 70.9 19.88 C 69.3 19.23 67.39 19.02 65.89 19.85 C 61.53 22.06 57.7 26.2 55.17 31.27 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /></g></g>
     <path d="M 81.36 30.64 C 82.4 17.77 76.65 11.45 68.92 11.18 C 59.93 10.87 52.96 16.23 52.23 28.88 C 51.48 37.7 50.75 45.79 53.85 49.95 C 56.79 52.27 60.56 49.82 62.01 44.34 C 64.22 39.99 72.36 39.17 78.73 36.44 C 80.47 35.03 81.14 32.84 81.36 30.64 Z" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-hair-chestnut-a1)" />
     <ellipse cx="55.41" cy="32.68" rx="2.58" ry="3.32" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-ear-1f3fe)" transform="rotate(2 55.41 32.68)" />
     <ellipse cx="80.89" cy="33.57" rx="2.58" ry="3.32" fill="url(#s1f6b6-1f3fe-200d-2640-200d-27a1-ear-1f3fe)" transform="rotate(2 80.89 33.57)" />

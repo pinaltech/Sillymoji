@@ -95,19 +95,12 @@
     <radialGradient id="s1f470-1f3ff-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.27" cy="40.08" r="43.75" fx="55.11" fy="29.14">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f470-1f3ff-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f470-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f470-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f470-1f3ff-blur-1)"><path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /><ellipse cx="64" cy="52.38" rx="23.24" ry="28.71" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /><path d="M 39.8 52.52 C 38.44 33.38 48.01 15.06 64 15.06 C 79.99 15.06 89.56 33.38 88.2 52.52 C 84.92 42.67 78.08 33.92 68.24 30.37 C 65.23 29.28 61.68 29 58.94 30.64 C 51.01 35.02 44.18 42.95 39.8 52.52 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /></g></g>
     <path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="url(#s1f470-1f3ff-hair-dark-a1)" />
     <path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="url(#s1f470-1f3ff-veil-a1)" fill-opacity="0.92" />
     <g clip-path="url(#s1f470-1f3ff-clip-veil-a1)"><path d="M 34.74 46.91 C 33.92 16.84 50.33 10 64 10 C 77.67 10 94.08 16.84 93.26 46.91 C 94.08 63.32 98.18 85.19 105.01 108.43 C 83.14 115.27 44.86 115.27 22.99 108.43 C 29.82 85.19 33.92 63.32 34.74 46.91 Z" fill="none" stroke="#8695C9" stroke-opacity="0.45" stroke-width="3.01" /></g>

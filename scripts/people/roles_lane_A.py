@@ -836,8 +836,6 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
             d = ("M -17.8 -2 C -18.6 -19.5 -10.5 -27.8 0 -27.8 C 12.2 -27.8 21.4 -20.2 21.8 -3 C 22.6 10 26 24 23.5 36 C 21.5 43 12 43.5 7.5 38.5 "
                  "C 4 30 5 20 2 12 C -4.5 10.5 -12 9 -16 4 C -17.4 2 -17.8 0 -17.8 -2 Z")
         a.parts["back"] = [a.path(d, a.hair_fill(36), head=True)]
-        if a._rim_on():
-            a.parts["back"].insert(0, a._rim_glow())
     # the near ear sits at the back of the head; the nose breaks the outline at the front
     a.parts["hair"].append(a.ell(15.4, 3.2, 3.3, 4.4, a._ear_fill(), head=True))
     a.parts["head"].append(a.ell(-16.9, 5.0, 2.7, 2.3, a.skin_fill(), head=True))

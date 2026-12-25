@@ -86,19 +86,12 @@
     <radialGradient id="s1f9d1-1f3fe-200d-2695-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.14" cy="36.46" r="45.77" fx="54.7" fy="25.02">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f9d1-1f3fe-200d-2695-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d1-1f3fe-200d-2695-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d1-1f3fe-200d-2695-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d1-1f3fe-200d-2695-blur-1)"><path d="M 35.39 43.62 C 36.11 20.01 47.55 9.43 64 9.43 C 80.45 9.43 91.89 20.01 92.61 43.62 C 93.47 57.92 94.61 69.36 91.75 77.23 C 88.32 83.67 78.3 85.81 64 85.81 C 49.7 85.81 39.68 83.67 36.25 77.23 C 33.39 69.36 34.53 57.92 35.39 43.62 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><path d="M 38.68 49.48 C 37.25 29.45 47.26 10.29 64 10.29 C 80.74 10.29 90.75 29.45 89.32 49.48 C 85.89 39.18 78.73 30.03 68.43 26.31 C 65.29 25.16 61.57 24.88 58.71 26.59 C 50.41 31.17 43.26 39.47 38.68 49.48 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /></g></g>
     <path d="M 35.39 43.62 C 36.11 20.01 47.55 9.43 64 9.43 C 80.45 9.43 91.89 20.01 92.61 43.62 C 93.47 57.92 94.61 69.36 91.75 77.23 C 88.32 83.67 78.3 85.81 64 85.81 C 49.7 85.81 39.68 83.67 36.25 77.23 C 33.39 69.36 34.53 57.92 35.39 43.62 Z" fill="url(#s1f9d1-1f3fe-200d-2695-hair-dark-a1)" />
     <path d="M 19.15 107.99 L 19.15 103.7 C 19.15 96.4 37.09 79.38 64 79.38 C 90.91 79.38 108.85 96.4 108.85 103.7 L 108.85 107.99 Q 108.85 118 98.83 118 L 29.17 118 Q 19.15 118 19.15 107.99 Z" fill="url(#s1f9d1-1f3fe-200d-2695-shirt-a1)" />
     <g clip-path="url(#s1f9d1-1f3fe-200d-2695-clip-torso-a1)"><path d="M 49.7 76.52 L 64 103.7 L 78.3 76.52 Z" fill="url(#s1f9d1-1f3fe-200d-2695-inner-a1)" /></g>

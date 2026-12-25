@@ -120,9 +120,9 @@ def build_pose(stem, title, pose, tones, desc=None):
     if pose.under:
         d.add(layer("layer-under", *pose.under(d, pl, tones)))
     shapes = [(g, SkinShape(g.parts, pl, g.seams), tones[g.slot % len(tones)]) for g in pose.groups]
-    # Spec 15.2: soft #A9B4FF perimeter rim light on dark-skin (1f3fe/1f3ff) hands & body parts, clipped to safe rect (5..123)
+    # rim light for near-black gloves only (extended set); dark skin has none (spec 15.2). Clipped to the safe rect (5..123)
     rim_els = [sh.all_els("#A9B4FF", ' stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"')
-               for g, sh, tn in shapes if (tn.get("dark") if isinstance(tn, dict) else tn in ("fe", "ff"))]
+               for g, sh, tn in shapes if isinstance(tn, dict) and tn.get("dark")]
     if rim_els:
         guard = d.clip("clip-rimguard", '<rect x="5" y="5" width="118" height="118" />')
         d.add(layer("layer-rim", f'<g clip-path="{guard}"><g opacity="0.72" filter="{d.filt(1.0)}">' + "".join(rim_els) + "</g></g>"))

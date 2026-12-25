@@ -139,16 +139,9 @@
       <stop offset="50%" stop-color="#FF5E7A" />
       <stop offset="100%" stop-color="#C42556" />
     </radialGradient>
-    <clipPath id="s1f6c0-1f3fe-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f6c0-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f6c0-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f6c0-1f3fe-blur-1)"><ellipse cx="64" cy="18.5" rx="8" ry="8" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" /><ellipse cx="64" cy="47" rx="17" ry="21" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" /><path d="M 46.3 47.1 C 45.3 33.1 52.3 19.7 64 19.7 C 75.7 19.7 82.7 33.1 81.7 47.1 C 79.3 39.9 74.3 33.5 67.1 30.9 C 64.9 30.1 62.3 29.9 60.3 31.1 C 54.5 34.3 49.5 40.1 46.3 47.1 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" /></g></g>
     <ellipse cx="64" cy="18.5" rx="8" ry="8" fill="url(#s1f6c0-1f3fe-hair-chestnut-a1)" />
     <ellipse cx="64" cy="25.4" rx="5.4" ry="1.5" fill="url(#s1f6c0-1f3fe-hairtie-a1)" />
     <path d="M 38 85 L 38 82.45 C 38 78.11 48.4 68 64 68 C 79.6 68 90 78.11 90 82.45 L 90 85 Q 90 92 83 92 L 45 92 Q 38 92 38 85 Z" fill="url(#s1f6c0-1f3fe-shirt-a1)" />

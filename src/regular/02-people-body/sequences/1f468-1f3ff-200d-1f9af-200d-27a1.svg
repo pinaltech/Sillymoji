@@ -262,22 +262,12 @@
     <radialGradient id="s1f468-1f3ff-200d-1f9af-200d-27a1-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="62.21" cy="24.97" r="23.58" fx="59.1" fy="18.97">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f468-1f3ff-200d-1f9af-200d-27a1-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f468-1f3ff-200d-1f9af-200d-27a1-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
-    <clipPath id="s1f468-1f3ff-200d-1f9af-200d-27a1-clip-fig-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
   </defs>
 
   <g id="layer-figure">
-<g clip-path="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-blur-1)"><path d="M 76.26 79.14 L 80.94 83.1 A 4.69 4.69 0 1 0 85.86 75.23 L 80.25 72.76 A 3.8 3.8 0 0 0 76.26 79.14 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 66.94 54.51 L 67.59 41.08 A 4.61 4.61 0 0 0 58.58 39.52 L 54.69 52.4 A 6.26 6.26 0 1 0 66.94 54.51 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 39.36 76.46 L 34.39 80.04 A 4.69 4.69 0 1 0 40.83 86.72 L 44.59 81.87 A 3.8 3.8 0 0 0 39.36 76.46 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
 <path d="M 78.06 71.51 L 90.5 111.79 A 1.93 1.93 0 0 0 94.2 110.65 L 81.75 70.37 A 1.93 1.93 0 1 0 78.06 71.51 Z" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-fill-cane)" fill-opacity="1" />
 <g clip-path="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-clip-cane-hem)"><path d="M 78.06 71.51 L 90.5 111.79 A 1.93 1.93 0 0 0 94.2 110.65 L 81.75 70.37 A 1.93 1.93 0 1 0 78.06 71.51 Z" fill="none" stroke="#6E7CB2" stroke-opacity="0.45" stroke-width="1.38" /></g>
 <path d="M 79.91 70.94 L 84.39 85.44" stroke="#4A3B61" stroke-width="4.24" stroke-linecap="round" />
@@ -326,7 +316,6 @@
 <path d="M 53.05 54.79 L 49.84 61.95 A 5.09 5.09 0 0 0 58.98 66.41 L 62.65 59.47 A 5.34 5.34 0 1 0 53.05 54.79 Z" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-skin-r10)" />
 <g mask="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-union-r10)"><rect x="30.33" y="74.67" width="59.56" height="28.18" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-bounce-r10)" /><g mask="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-vis-r10-0)"><g filter="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-blur-1p3)" fill="none" stroke="#2C4ACB" opacity="0.3" stroke-linecap="round"><path d="M 56.19 67.72 C 55.83 68.39 55.71 69.81 54 71.73 C 52.29 73.65 47.27 77.99 45.93 79.24" stroke-width="3.38" stroke-linejoin="round" /></g></g></g>
   <g id="actor-a1">
-    <g clip-path="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-blur-1)"><ellipse cx="63.45" cy="31.65" rx="12.53" ry="15.47" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" transform="rotate(2 63.45 31.65)" /><path d="M 50.58 30.98 C 50 22.11 53.7 13.25 61.43 11.6 C 67.82 10.2 75.36 13.86 76.96 22.76 C 77.44 25.87 77.18 29.26 76.35 31.88 C 75.68 27.88 74.68 24.75 72.07 23.62 C 68.73 22.03 65.29 19.26 60.69 19.98 C 56.1 20.7 52.28 24.41 50.58 30.98 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" /></g></g>
     <ellipse cx="50.66" cy="32.68" rx="2.58" ry="3.32" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-ear-1f3ff)" transform="rotate(2 50.66 32.68)" />
     <ellipse cx="76.14" cy="33.57" rx="2.58" ry="3.32" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-ear-1f3ff)" transform="rotate(2 76.14 33.57)" />
     <ellipse cx="63.45" cy="31.65" rx="12.53" ry="15.47" fill="url(#s1f468-1f3ff-200d-1f9af-200d-27a1-skin-a1)" transform="rotate(2 63.45 31.65)" />

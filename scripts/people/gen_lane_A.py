@@ -15,7 +15,6 @@ import roles_lane_A as R
 import fantasy_lane_A as FA
 import scenes_lane_A as SC
 
-Actor.rim_light = True   # lane A: rim light for 1f3fe/1f3ff heads (core default is off)
 
 LANE = {}   # stem -> (name, subgroup, version)
 for line in open(os.path.join(HERE, "lane_A.txt")):

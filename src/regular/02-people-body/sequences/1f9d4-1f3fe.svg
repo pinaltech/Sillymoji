@@ -61,16 +61,9 @@
       <stop offset="60%" stop-color="#B2704E" />
       <stop offset="100%" stop-color="#94523A" />
     </linearGradient>
-    <clipPath id="s1f9d4-1f3fe-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d4-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d4-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d4-1f3fe-blur-1)"><ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><path d="M 38.97 48.91 C 37.25 31.74 43.83 14.29 58.71 10.57 C 71.01 7.43 85.89 14.01 89.61 31.17 C 90.75 37.18 90.46 43.76 89.03 48.91 C 87.46 41.18 85.31 35.18 80.16 33.17 C 73.58 30.31 66.72 25.16 57.85 26.88 C 48.98 28.6 41.83 36.03 38.97 48.91 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><path d="M 39.25 49.34 C 38.82 63.64 43.26 82.52 64 84.24 C 84.74 82.52 89.18 63.64 88.75 49.34 C 86.32 55.92 82.88 58.49 79.02 59.64 C 73.15 58.21 68.29 59.35 64 61.07 C 59.71 59.35 54.85 58.21 48.98 59.64 C 45.12 58.49 41.68 55.92 39.25 49.34 Z M 50.84 65.65 C 51.98 73.94 57.99 77.09 64 77.09 C 70.01 77.09 76.02 73.94 77.16 65.65 C 72.58 63.36 68.29 63.93 64 64.79 C 59.71 63.93 55.42 63.36 50.84 65.65 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" fill-rule="evenodd" /></g></g>
     <path d="M 19.15 107.99 L 19.15 103.7 C 19.15 96.4 37.09 79.38 64 79.38 C 90.91 79.38 108.85 96.4 108.85 103.7 L 108.85 107.99 Q 108.85 118 98.83 118 L 29.17 118 Q 19.15 118 19.15 107.99 Z" fill="url(#s1f9d4-1f3fe-shirt-a1)" />
     <g clip-path="url(#s1f9d4-1f3fe-clip-torso-a1)"><ellipse cx="64" cy="81.52" rx="12.3" ry="7.72" fill="#0D696B" fill-opacity="0.34" /></g>
     <path d="M 56.13 69.36 L 56.13 78.23 C 56.13 79.03 56.13 79.66 56.13 80.81 C 57.39 84.12 60.07 85.96 64 85.96 C 67.93 85.96 70.61 84.12 71.87 80.81 C 71.87 79.66 71.87 79.03 71.87 78.23 L 71.87 69.36 Z" fill="url(#s1f9d4-1f3fe-neck-a1)" />

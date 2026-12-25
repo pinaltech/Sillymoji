@@ -3,12 +3,6 @@
   <desc id="desc-1f44e-1f3fe">Lineless Sillymoji thumbs down: medium-dark skin tone emoji: a thumbs-down fist, shaded with the medium-dark Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
 
   <defs>
-    <clipPath id="s1f44e-1f3fe-clip-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f44e-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
     <radialGradient id="s1f44e-1f3fe-skin-heel0" gradientUnits="userSpaceOnUse" cx="64.52" cy="59.22" r="98.44" fx="46.26" fy="18.56">
       <stop offset="0%" stop-color="#A1623F" />
       <stop offset="35%" stop-color="#A1623F" />
@@ -134,9 +128,6 @@
     </mask>
   </defs>
 
-  <g id="layer-rim">
-    <g clip-path="url(#s1f44e-1f3fe-clip-rimguard)"><g opacity="0.72" filter="url(#s1f44e-1f3fe-blur-1)"><path d="M 39.35 73.79 C 44.84 81.85 58.9 76.19 66.1 75.85 C 73.3 75.5 78.62 74.99 82.56 71.73 C 86.5 68.47 88.73 62.64 89.76 56.3 C 90.79 49.95 89.93 40.01 88.73 33.66 C 87.53 27.32 86.16 22 82.56 18.23 C 78.96 14.46 73.3 12.4 67.13 11.03 C 60.95 9.66 51.18 7.26 45.52 10 C 39.86 12.74 34.2 16.86 33.18 27.49 C 32.15 38.12 33.86 65.73 39.35 73.79 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 44.8 77.65 L 87.41 81.27 A 9.54 9.54 0 1 0 88.57 62.24 L 45.84 60.65 A 8.52 8.52 0 0 0 44.8 77.65 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 46.35 61.92 L 91.08 62.96 A 9.75 9.75 0 1 0 91.08 43.46 L 46.35 44.51 A 8.71 8.71 0 0 0 46.35 61.92 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 47.74 45.31 L 87.36 44.54 A 9.01 9.01 0 1 0 86.58 26.55 L 47.03 29.24 A 8.05 8.05 0 0 0 47.74 45.31 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 50.17 29.75 L 79.55 27.49 A 7.74 7.74 0 1 0 77.94 12.11 L 48.72 16.01 A 6.91 6.91 0 0 0 50.17 29.75 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M 43.46 11.03 C 40.38 12.57 33.18 16.52 30.09 21.32 C 27 26.12 25.63 33.32 24.95 39.84 C 24.26 46.35 24.95 53.55 25.97 60.41 C 27 67.27 29.4 74.47 31.12 80.99 C 32.83 87.51 34.55 94.19 36.26 99.51 C 37.98 104.83 39.35 109.97 41.41 112.88 C 43.46 115.8 46.21 117.17 48.61 117 C 51.01 116.83 54.44 114.94 55.81 111.86 C 57.18 108.77 57.18 103.11 56.84 98.48 C 56.5 93.85 54.61 88.19 53.75 84.08 C 52.9 79.96 51.01 77.22 51.7 73.79 C 52.38 70.36 56.32 67.27 57.87 63.5 C 59.41 59.73 60.78 55.78 60.95 51.15 C 61.13 46.52 60.1 40.69 58.9 35.72 C 57.7 30.75 55.47 25.26 53.75 21.32 C 52.04 17.37 50.32 13.77 48.61 12.06 C 46.89 10.34 46.55 9.49 43.46 11.03 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-  </g>
   <g id="layer-heel-0">
     <path d="M 39.35 73.79 C 44.84 81.85 58.9 76.19 66.1 75.85 C 73.3 75.5 78.62 74.99 82.56 71.73 C 86.5 68.47 88.73 62.64 89.76 56.3 C 90.79 49.95 89.93 40.01 88.73 33.66 C 87.53 27.32 86.16 22 82.56 18.23 C 78.96 14.46 73.3 12.4 67.13 11.03 C 60.95 9.66 51.18 7.26 45.52 10 C 39.86 12.74 34.2 16.86 33.18 27.49 C 32.15 38.12 33.86 65.73 39.35 73.79 Z" fill="url(#s1f44e-1f3fe-skin-heel0)" />
     <g mask="url(#s1f44e-1f3fe-union-heel0)"><rect x="12.77" y="87.04" width="100.47" height="64.2" fill="url(#s1f44e-1f3fe-bounce-heel0)" /></g>

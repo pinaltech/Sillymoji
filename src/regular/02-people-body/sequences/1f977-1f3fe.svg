@@ -78,16 +78,9 @@
       <stop offset="0%" stop-color="#2D1324" />
       <stop offset="100%" stop-color="#451F38" />
     </linearGradient>
-    <clipPath id="s1f977-1f3fe-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f977-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f977-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f977-1f3fe-blur-1)"><ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" /><path d="M 37.11 55.06 C 35.68 23.59 49.7 13.58 64 13.58 C 78.3 13.58 92.32 23.59 90.89 55.06 C 90.03 69.94 78.3 84.24 64 84.24 C 49.7 84.24 37.97 69.94 37.11 55.06 Z M 50.27 43.04 L 77.73 43.04 C 82.31 43.04 84.88 45.9 84.88 49.91 C 84.88 53.92 82.31 57.06 77.73 57.06 L 50.27 57.06 C 45.69 57.06 43.12 53.92 43.12 49.91 C 43.12 45.9 45.69 43.04 50.27 43.04 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.15" stroke-linejoin="round" fill-rule="evenodd" /></g></g>
     <path d="M 19.15 107.99 L 19.15 103.7 C 19.15 96.4 37.09 79.38 64 79.38 C 90.91 79.38 108.85 96.4 108.85 103.7 L 108.85 107.99 Q 108.85 118 98.83 118 L 29.17 118 Q 19.15 118 19.15 107.99 Z" fill="url(#s1f977-1f3fe-shirt-a1)" />
     <ellipse cx="64" cy="79.38" rx="15.16" ry="9.44" fill="url(#s1f977-1f3fe-hood-a1)" />
     <g clip-path="url(#s1f977-1f3fe-clip-shirt-a1)"><path d="M 45.4 79.38 L 75.44 109.42 M 82.6 79.38 L 68.29 102.26" fill="none" stroke="#1E1129" stroke-width="2.29" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.9" /></g>

@@ -56,16 +56,9 @@
       <stop offset="0%" stop-color="#2D1324" />
       <stop offset="100%" stop-color="#451F38" />
     </linearGradient>
-    <clipPath id="s1f9d5-1f3ff-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d5-1f3ff-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d5-1f3ff-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d5-1f3ff-blur-1)"><ellipse cx="64" cy="51.54" rx="23.54" ry="29.08" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.98" stroke-linejoin="round" /></g></g>
     <path d="M 22.88 108.31 L 22.88 104.15 C 22.88 97.09 39.33 80.62 64 80.62 C 88.67 80.62 105.12 97.09 105.12 104.15 L 105.12 108.31 Q 105.12 118 95.43 118 L 32.57 118 Q 22.88 118 22.88 108.31 Z" fill="url(#s1f9d5-1f3ff-shirt-a1)" />
     <ellipse cx="64" cy="80.62" rx="16.62" ry="8.31" fill="url(#s1f9d5-1f3ff-neck-a1)" />
     <ellipse cx="64" cy="51.54" rx="23.54" ry="29.08" fill="url(#s1f9d5-1f3ff-skin-a1)" />

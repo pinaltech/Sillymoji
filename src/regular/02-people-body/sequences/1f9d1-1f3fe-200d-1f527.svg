@@ -104,19 +104,12 @@
     <radialGradient id="s1f9d1-1f3fe-200d-1f527-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.27" cy="40.08" r="43.75" fx="55.11" fy="29.14">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f9d1-1f3fe-200d-1f527-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9d1-1f3fe-200d-1f527-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9d1-1f3fe-200d-1f527-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9d1-1f3fe-200d-1f527-blur-1)"><path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /><ellipse cx="64" cy="52.38" rx="23.24" ry="28.71" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /><path d="M 39.8 52.52 C 38.44 33.38 48.01 15.06 64 15.06 C 79.99 15.06 89.56 33.38 88.2 52.52 C 84.92 42.67 78.08 33.92 68.24 30.37 C 65.23 29.28 61.68 29 58.94 30.64 C 51.01 35.02 44.18 42.95 39.8 52.52 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.92" stroke-linejoin="round" /></g></g>
     <path d="M 36.66 46.91 C 37.34 24.35 48.28 14.24 64 14.24 C 79.72 14.24 90.66 24.35 91.34 46.91 C 92.16 60.58 93.26 71.52 90.52 79.04 C 87.24 85.19 77.67 87.24 64 87.24 C 50.33 87.24 40.76 85.19 37.48 79.04 C 34.74 71.52 35.84 60.58 36.66 46.91 Z" fill="url(#s1f9d1-1f3fe-200d-1f527-hair-dark-a1)" />
     <path d="M 21.14 108.43 L 21.14 104.33 C 21.14 97.36 38.29 81.09 64 81.09 C 89.71 81.09 106.86 97.36 106.86 104.33 L 106.86 108.43 Q 106.86 118 97.29 118 L 30.71 118 Q 21.14 118 21.14 108.43 Z" fill="url(#s1f9d1-1f3fe-200d-1f527-shirt-a1)" />
     <path d="M 56.48 71.52 L 56.48 79.99 C 56.48 80.76 56.48 81.36 56.48 82.46 L 64 90.66 L 71.52 82.46 C 71.52 81.36 71.52 80.76 71.52 79.99 L 71.52 71.52 Z" fill="url(#s1f9d1-1f3fe-200d-1f527-neck-a1)" />

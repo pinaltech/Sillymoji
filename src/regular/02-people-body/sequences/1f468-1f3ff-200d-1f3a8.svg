@@ -119,19 +119,12 @@
     <radialGradient id="s1f468-1f3ff-200d-1f3a8-hair-dark-a1" gradientUnits="userSpaceOnUse" cx="61.37" cy="42.93" r="42.15" fx="55.44" fy="32.39">
       <stop offset="0%" stop-color="#583754" />
       <stop offset="38%" stop-color="#583754" />
-      <stop offset="78%" stop-color="#3A2238" />
-      <stop offset="100%" stop-color="#241225" />
+      <stop offset="78%" stop-color="#4F3350" />
+      <stop offset="100%" stop-color="#46304E" />
     </radialGradient>
-    <clipPath id="s1f468-1f3ff-200d-1f3a8-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f468-1f3ff-200d-1f3a8-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f468-1f3ff-200d-1f3a8-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f468-1f3ff-200d-1f3a8-blur-1)"><ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /><path d="M 40.95 54.39 C 39.37 38.58 45.43 22.51 59.13 19.09 C 70.45 16.19 84.15 22.25 87.58 38.05 C 88.63 43.59 88.37 49.64 87.05 54.39 C 85.6 47.27 83.62 41.74 78.88 39.9 C 72.82 37.26 66.5 32.52 58.34 34.1 C 50.17 35.68 43.59 42.53 40.95 54.39 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /></g></g>
     <path d="M 20.54 108.78 L 20.54 104.83 C 20.54 98.11 37.92 82.44 64 82.44 C 90.08 82.44 107.46 98.11 107.46 104.83 L 107.46 108.78 Q 107.46 118 98.24 118 L 29.76 118 Q 20.54 118 20.54 108.78 Z" fill="url(#s1f468-1f3ff-200d-1f3a8-shirt-a1)" />
     <g clip-path="url(#s1f468-1f3ff-200d-1f3a8-clip-torso-a1)"><ellipse cx="64" cy="84.41" rx="11.33" ry="7.11" fill="#B82E42" fill-opacity="0.34" /></g>
     <path d="M 56.76 73.22 L 56.76 81.39 C 56.76 82.12 56.76 82.7 56.76 83.76 C 57.92 86.8 60.38 88.5 64 88.5 C 67.62 88.5 70.08 86.8 71.24 83.76 C 71.24 82.7 71.24 82.12 71.24 81.39 L 71.24 73.22 Z" fill="url(#s1f468-1f3ff-200d-1f3a8-neck-a1)" />

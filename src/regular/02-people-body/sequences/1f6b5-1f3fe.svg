@@ -282,19 +282,9 @@
       <stop offset="56%" stop-color="#B3586E" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#753B31" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1f6b5-1f3fe-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f6b5-1f3fe-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
-    <clipPath id="s1f6b5-1f3fe-clip-fig-rimguard">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
   </defs>
 
   <g id="layer-figure">
-<g clip-path="url(#s1f6b5-1f3fe-clip-fig-rimguard)"><g id="layer-fig-rim" opacity="0.72" filter="url(#s1f6b5-1f3fe-blur-1)"><path d="M 64.44 51.47 L 58.72 40.91 A 4.35 4.35 0 0 0 50.67 44.01 L 53.5 55.67 A 5.91 5.91 0 1 0 64.44 51.47 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M 36.23 61.88 L 30.44 61.86 A 4.42 4.42 0 1 0 31.66 70.53 L 37.22 68.91 A 3.59 3.59 0 0 0 36.23 61.88 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
 <path d="M 53.07 98.01 C 49.25 93.07 69.48 49.7 72.19 44.12 C 74.9 38.54 80.71 37.17 82.62 37.17 C 84.53 37.17 90.18 38.54 93.05 44.12 C 95.92 49.7 117.58 93.07 113.91 98.01 C 110.25 102.95 56.89 102.95 53.07 98.01 Z" fill="url(#s1f6b5-1f3fe-fill-mtn2)" fill-opacity="0.9" />
 <g clip-path="url(#s1f6b5-1f3fe-clip-mtn2)"><rect x="51.07" y="79.76" width="64.84" height="22.69" fill="url(#s1f6b5-1f3fe-bnc-mtn2)" /></g>
 <g mask="url(#s1f6b5-1f3fe-on-mtn2)"><path d="M 83.49 38.9 L 87.84 52.81 L 84.36 64.98 L 91.31 80.63 L 87.84 110.18 L 120.87 103.23 L 120.87 37.17 Z" fill="#1D4BB8" fill-opacity="0.2" /></g>
@@ -360,7 +350,6 @@
 <path d="M 44.38 66.72 L 42.05 67.12 L 31.62 66.25" fill="none" stroke="#4A3B61" stroke-opacity="1.0" stroke-width="3.13" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 34.23 66.42 L 29.01 66.08" fill="none" stroke="#2E1E3D" stroke-opacity="1.0" stroke-width="4.52" stroke-linecap="round" stroke-linejoin="round" />
   <g id="actor-a1">
-    <g clip-path="url(#s1f6b5-1f3fe-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f6b5-1f3fe-blur-1)"><ellipse cx="50.21" cy="35.2" rx="11.82" ry="14.6" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3" stroke-linejoin="round" transform="rotate(-22 50.21 35.2)" /></g></g>
     <ellipse cx="39.58" cy="41" rx="2.43" ry="3.13" fill="url(#s1f6b5-1f3fe-ear-1f3fe)" transform="rotate(-22 39.58 41)" />
     <ellipse cx="61.88" cy="31.99" rx="2.43" ry="3.13" fill="url(#s1f6b5-1f3fe-ear-1f3fe)" transform="rotate(-22 61.88 31.99)" />
     <ellipse cx="50.21" cy="35.2" rx="11.82" ry="14.6" fill="url(#s1f6b5-1f3fe-skin-a1)" transform="rotate(-22 50.21 35.2)" />

@@ -128,16 +128,9 @@
       <stop offset="78%" stop-color="#612D2B" />
       <stop offset="100%" stop-color="#451C24" />
     </radialGradient>
-    <clipPath id="s1f575-1f3fe-200d-2640-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f575-1f3fe-200d-2640-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f575-1f3fe-200d-2640-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f575-1f3fe-200d-2640-blur-1)"><path d="M 36.34 48.2 C 37.26 27.52 48.59 18.03 64 18.03 C 79.41 18.03 91 27.52 91.79 48.2 C 92.84 68.61 95.48 85.07 90.47 98.24 C 86.79 107.6 77.3 110.23 64 110.23 C 50.7 110.23 41.21 107.6 37.53 98.24 C 32.52 85.07 35.16 68.61 36.34 48.2 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /><ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /><path d="M 40.69 54.91 C 39.37 36.47 48.59 18.82 64 18.82 C 79.41 18.82 88.63 36.47 87.31 54.91 C 84.15 45.43 77.57 37 68.08 33.58 C 65.19 32.52 61.76 32.26 59.13 33.84 C 51.49 38.05 44.9 45.69 40.69 54.91 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.74" stroke-linejoin="round" /></g></g>
     <path d="M 36.34 48.2 C 37.26 27.52 48.59 18.03 64 18.03 C 79.41 18.03 91 27.52 91.79 48.2 C 92.84 68.61 95.48 85.07 90.47 98.24 C 86.79 107.6 77.3 110.23 64 110.23 C 50.7 110.23 41.21 107.6 37.53 98.24 C 32.52 85.07 35.16 68.61 36.34 48.2 Z" fill="url(#s1f575-1f3fe-200d-2640-hair-chestnut-a1)" />
     <path d="M 24.88 108.78 L 24.88 104.83 C 24.88 98.11 40.53 82.44 64 82.44 C 87.47 82.44 103.12 98.11 103.12 104.83 L 103.12 108.78 Q 103.12 118 93.9 118 L 34.1 118 Q 24.88 118 24.88 108.78 Z" fill="url(#s1f575-1f3fe-200d-2640-shirt-a1)" />
     <g clip-path="url(#s1f575-1f3fe-200d-2640-clip-torso-a1)"><path d="M 52.67 79.8 L 64 100.88 L 75.33 79.8 Z" fill="url(#s1f575-1f3fe-200d-2640-inner-a1)" /></g>

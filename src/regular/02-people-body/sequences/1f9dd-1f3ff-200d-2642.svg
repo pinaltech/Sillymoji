@@ -107,16 +107,9 @@
       <stop offset="78%" stop-color="#CC812E" />
       <stop offset="100%" stop-color="#964E29" />
     </radialGradient>
-    <clipPath id="s1f9dd-1f3ff-200d-2642-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f9dd-1f3ff-200d-2642-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f9dd-1f3ff-200d-2642-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f9dd-1f3ff-200d-2642-blur-1)"><ellipse cx="64" cy="50.68" rx="23.84" ry="29.45" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" /><path d="M 39.45 50.25 C 37.77 33.42 44.22 16.31 58.81 12.66 C 70.87 9.58 85.46 16.03 89.11 32.86 C 90.23 38.75 89.95 45.21 88.55 50.25 C 87 42.68 84.9 36.79 79.85 34.83 C 73.4 32.02 66.66 26.97 57.97 28.65 C 49.27 30.34 42.26 37.63 39.45 50.25 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" /><path d="M 48.57 49.27 C 42.96 42.26 34.55 39.45 30.34 37.21 C 27.81 36.09 26.97 37.77 27.81 40.58 C 29.5 52.92 35.95 64.7 48.57 64.14 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" mask="url(#s1f9dd-1f3ff-200d-2642-behind-face-a1)" /><path d="M 79.43 49.27 C 85.04 42.26 93.45 39.45 97.66 37.21 C 100.19 36.09 101.03 37.77 100.19 40.58 C 98.5 52.92 92.05 64.7 79.43 64.14 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="5.05" stroke-linejoin="round" mask="url(#s1f9dd-1f3ff-200d-2642-behind-face-a1)" /></g></g>
     <path d="M 17.71 108.18 L 17.71 103.97 C 17.71 96.82 36.23 80.13 64 80.13 C 91.77 80.13 110.29 96.82 110.29 103.97 L 110.29 108.18 Q 110.29 118 100.47 118 L 27.53 118 Q 17.71 118 17.71 108.18 Z" fill="url(#s1f9dd-1f3ff-200d-2642-shirt-a1)" />
     <path d="M 56.29 70.31 L 56.29 79.01 C 56.29 79.79 56.29 80.41 56.29 81.53 L 64 89.95 L 71.71 81.53 C 71.71 80.41 71.71 79.79 71.71 79.01 L 71.71 70.31 Z" fill="url(#s1f9dd-1f3ff-200d-2642-neck-a1)" />
     <path d="M 59.79 78.73 L 48.57 79.57 L 54.74 91.91 L 63.72 84.9 Z" fill="url(#s1f9dd-1f3ff-200d-2642-col-1-a1)" />

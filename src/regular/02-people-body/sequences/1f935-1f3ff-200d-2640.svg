@@ -106,16 +106,9 @@
       <stop offset="50%" stop-color="#FF5E7A" />
       <stop offset="100%" stop-color="#C42556" />
     </radialGradient>
-    <clipPath id="s1f935-1f3ff-200d-2640-clip-rimguard-a1">
-      <rect x="5" y="5" width="118" height="118" />
-    </clipPath>
-    <filter id="s1f935-1f3ff-200d-2640-blur-1" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="1" />
-    </filter>
   </defs>
 
   <g id="actor-a1">
-    <g clip-path="url(#s1f935-1f3ff-200d-2640-clip-rimguard-a1)"><g id="rim-a1" opacity="0.8" filter="url(#s1f935-1f3ff-200d-2640-blur-1)"><ellipse cx="64" cy="20.22" rx="10.22" ry="10.22" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.6" stroke-linejoin="round" /><ellipse cx="64" cy="56.65" rx="21.73" ry="26.84" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.6" stroke-linejoin="round" /><path d="M 41.38 56.78 C 40.1 38.89 49.05 21.76 64 21.76 C 78.95 21.76 87.9 38.89 86.62 56.78 C 83.56 47.58 77.16 39.4 67.96 36.07 C 65.15 35.05 61.83 34.8 59.27 36.33 C 51.86 40.42 45.47 47.83 41.38 56.78 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="4.6" stroke-linejoin="round" /></g></g>
     <ellipse cx="64" cy="20.22" rx="10.22" ry="10.22" fill="url(#s1f935-1f3ff-200d-2640-hair-chestnut-a1)" />
     <ellipse cx="64" cy="29.04" rx="6.9" ry="1.92" fill="url(#s1f935-1f3ff-200d-2640-hairtie-a1)" />
     <path d="M 26.04 109.05 L 26.04 105.22 C 26.04 98.7 41.22 83.49 64 83.49 C 86.78 83.49 101.96 98.7 101.96 105.22 L 101.96 109.05 Q 101.96 118 93.01 118 L 34.99 118 Q 26.04 118 26.04 109.05 Z" fill="url(#s1f935-1f3ff-200d-2640-shirt-a1)" />
