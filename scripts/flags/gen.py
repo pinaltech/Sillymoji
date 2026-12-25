@@ -11,6 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX_STEMS = {
     "1f1f2-1f1fd": "mexico",
+    "1f1f9-1f1f2": "turkmenistan",
     "1f3f4-e0067-e0062-e0077-e006c-e0073-e007f": "wales",
 }
 

@@ -34,7 +34,7 @@ sillymoji/
 │   ├── extended-preview/     # unreleased/draft extended-set candidates
 │   └── web-only/             # flags without a code point; web bundle only, never in a font (3 SVGs)
 ├── scripts/
-│   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py
+│   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py, review.py (before/after sheets, escape check, fast lint, parallel regeneration)
 │   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json), shine.py (which surfaces shine)
 │   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, fast_*.py, uvs.py, parity.py, requirements.txt
 │   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, lib_lane_A/B.py
