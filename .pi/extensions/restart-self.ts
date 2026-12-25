@@ -2,6 +2,9 @@
  * Lets the polish job's orchestrator replace itself with a fresh session, see
  * docs/polish-prompt.md. The new session runs in the same Pi process, so
  * pi-subagents hands the running agents over to it.
+ *
+ * It also wakes the orchestrator when its session has gone quiet, for example after a
+ * failed request, because the job runs unattended.
  */
 
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -15,12 +18,17 @@ const KICKOFF =
 	"You are the orchestrator, continuing after a planned restart with an empty context. " +
 	`Read docs/polish-prompt.md and ${BOARD}, then carry on from the board. Agents started ` +
 	"before the restart are still running and now belong to you: compare the board with " +
-	"subagent_status and git worktree list before launching anything. Don't redo the setup.";
+	"subagent_status and git worktree list before launching anything. Don't redo the setup. Nobody is there to answer questions.";
 
 const REMIND_PERCENT = 70;
 const REMIND_AGAIN_EVERY = 5;
 const TAKE_WORK = "Switch and take the work";
 const MINUTE = 60_000;
+const WAKE_AFTER_MINUTES = Number(process.env.RESTART_SELF_WAKE_MINUTES ?? 20);
+const WAKE_UP =
+	`Nothing has happened for ${WAKE_AFTER_MINUTES} minutes. Compare ${BOARD} with subagent_status. If agents are ` +
+	"working normally, end your turn. Otherwise carry on with the next step of docs/polish-prompt.md. Nobody is " +
+	"there to answer questions.";
 const MIN_MINUTES_BETWEEN = 30;
 const MAX_BOARD_AGE_MINUTES = 10;
 // Lowered only to test a handover without filling a context first.
@@ -50,6 +58,16 @@ async function takingOverAgents<T>(ctx: ExtensionContext, run: () => Promise<T>)
 	} finally {
 		ui.select = select;
 	}
+}
+
+/** Other sessions opened in this repository during the job must be left alone. */
+function isOrchestrator(ctx: ExtensionContext): boolean {
+	return ctx.sessionManager.getBranch().some((entry) => {
+		if (entry.type !== "message" || entry.message.role !== "user") return false;
+		const { content } = entry.message;
+		const text = typeof content === "string" ? content : content.map((c) => (c.type === "text" ? c.text : "")).join("");
+		return text.includes("Read docs/polish-prompt.md and");
+	});
 }
 
 /** The board stays in the repository after the job, and later sessions must not be told to restart. */
@@ -130,8 +148,23 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	// Tools can't replace the session, and Pi must be idle to do it.
-	pi.on("agent_settled", () => {
-		if (!requested) return;
+	let wake: ReturnType<typeof setTimeout> | undefined;
+	pi.on("agent_start", () => clearTimeout(wake));
+	pi.on("session_shutdown", () => clearTimeout(wake));
+
+	pi.on("agent_settled", (_event, ctx) => {
+		clearTimeout(wake);
+		if (!requested) {
+			if (!isOrchestrator(ctx)) return;
+			// Before the setup has written the board, the job counts as running too.
+			wake = setTimeout(() => {
+				if (!ctx.isIdle()) return;
+				if (existsSync(join(ctx.cwd, BOARD)) && !jobRunning(ctx)) return;
+				pi.sendUserMessage(WAKE_UP);
+			}, WAKE_AFTER_MINUTES * MINUTE);
+			wake.unref();
+			return;
+		}
 		requested = false;
 		pi.sendUserMessage("/restart-self", { expandPromptTemplates: true });
 	});
@@ -139,7 +172,7 @@ export default function (pi: ExtensionAPI) {
 	pi.on("turn_end", (_event, ctx) => {
 		const used = percentUsed(ctx);
 		if (requested || used === undefined || used < remindAt) return;
-		if (!jobRunning(ctx)) return;
+		if (!jobRunning(ctx) || !isOrchestrator(ctx)) return;
 		remindAt = used + REMIND_AGAIN_EVERY;
 		pi.sendMessage(
 			{

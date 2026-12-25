@@ -1,5 +1,13 @@
 # Polish the whole Sillymoji set
 
+Start it with this command from the repository, then leave it alone:
+
+```sh
+systemd-inhibit --what=sleep:idle --why="Sillymoji polish" pi --approve --name polish "Read docs/polish-prompt.md and carry it out."
+```
+
+To pause it, change `Status: running` to `Status: paused` in `docs/polish-board.md`.
+
 You are the **orchestrator** (claude-bridge/Opus 5.6). Take this emoji set through every directory of
 `src/{regular,preview,extended,extended-preview,web-only}/`, one directory after another. In each directory, five
 artist agents (claude-bridge/Opus 5.6, medium reasoning) audit the glyphs, add detail where it is missing,
@@ -14,13 +22,17 @@ a good result.
 
 Read `AGENTS.md` and `docs/QUALITY_RUBRIC.md` first, then the headings of the design spec
 (`rg -n '^## ' docs/SILLYMOJI_DESIGN_SPEC_V1.md`) and only the sections you need. Where this prompt
-and `AGENTS.md` disagree, this prompt wins. The user has approved the audits, the changes, the loops
-and the spec process below, so don't stop for approval between steps. Stop only where section 6 says so.
+and `AGENTS.md` disagree, this prompt wins. The owner has approved everything this prompt describes.
+
+**You work entirely on your own.** Nobody reads the chat or answers questions until the job is finished. Never ask, never
+offer choices, and never wait for a reply: decide by this prompt, write the decision and its reason on the board, and go on.
+End a turn only while an agent is running that will wake you, or when the board says `Status: done`. Anything else you
+wait for, such as a build or a usage limit, you wait for inside a command (`timeout 580 sh -c 'until ...; do sleep 5; done'`).
 
 ## 1. The directories, in this order
 
 Finish one completely (merged, checked, committed, board updated) before you launch agents for the next.
-`regular` comes first because the other sets reuse its shapes. The owner may reorder or delete rows
+`regular` comes first because the other sets reuse its shapes. Rows can be reordered or deleted
 before the start.
 
 | # | Directory under `src/` | Designs | Generators | Spec | What to expect |
@@ -59,17 +71,20 @@ is plainly missing beside its neighbours, and don't add a second layer to what t
 
 ## 2. Setup, once
 
-1. Check that `git status` is clean, and ask the owner if it isn't.
-2. Write the two agent files below and confirm that `subagent_agents` lists both. If it doesn't, the
-   project isn't trusted in pi yet: ask the owner.
+1. Check `git status`. If anything is uncommitted, leave it exactly as it is, start from the last commit, and work on a branch
+   `polish/main` instead of `main`. Where this prompt says `main`, that branch is meant, and `review.py` needs `--base`.
+   Bring `main` up to it at the end if the checkout is clean by then.
+2. Write the two agent files below and confirm that `subagent_agents` lists both. If it doesn't,
+   use the built-in `worker` and `reviewer` agents with model `claude-bridge/claude-opus-5-6:medium`, and put the text of the
+   agent file at the top of each brief.
 3. Write `docs/polish-board.md` with the 25 directories as "todo" and the line `Status: running` at the top. Commit it
    with the agent files.
 4. Add the lines `node_modules` and `.venv` to `.git/info/exclude`. Worktrees get links with those names, and
    `.gitignore` only covers the directories.
 5. Launch one of each agent on a trivial read-only task, to prove that the model starts and can run
-   commands. If it isn't available, stop and tell the owner. Never substitute another model.
+   commands. If it isn't available, wait ten minutes and try again, for as long as it takes. Never substitute another model.
 6. Check that you have the tool `restart_self`, which comes from `.pi/extensions/restart-self.ts`. Don't call it. If it is
-   missing, tell the owner and carry on.
+   missing, note it on the board and carry on.
 
 `.pi/agents/emoji-artist.md`
 
@@ -171,8 +186,10 @@ Give one verdict per proposal, with the evidence:
 - ACCEPT: the wording goes in as written.
 - EDIT: worth having, with the exact wording you would use instead.
 - REJECT: with the reason in one sentence.
-- OWNER: it reopens a recorded rejection, changes a locked color token or line weight, or changes how a whole
-  category looks. Say what you would recommend.
+
+Your verdict is final, since nobody else will be asked. So REJECT anything that changes a locked color token or line weight,
+or how a whole category looks. A recorded owner rejection stands too. The one exception: the reason recorded for it no longer
+exists (for example, a rule made for the old glossy shading), and renders on both themes show that the new version is better.
 
 Merge duplicates. End with the final texts of everything accepted, ready to paste, and the glyphs that need
 artwork to follow them.
@@ -205,8 +222,7 @@ artwork to follow them.
 7. **Spec.** Collect all proposals of the directory and give them to one fresh `spec-reviewer`, with the integration
    worktree as `cwd`. Put ACCEPT and EDIT texts into the docs exactly as given. If an accepted rule calls for artwork in
    this directory, have one artist do it now. If it concerns another directory, put it on the board: later ones
-   get it in their brief, finished ones go on the revisit list. OWNER items go on the board and wait for the end; they
-   never block the work.
+   get it in their brief, finished ones go on the revisit list. Record every verdict in `docs/polish-report.md`.
 8. **Check** in the integration worktree:
    - `review.py regen` for the directory leaves `git status` clean
    - the preview and extended sets are regenerated if a shared file changed (they import `world`, `people` and
@@ -216,20 +232,30 @@ artwork to follow them.
    - one last `sheet` of the whole directory, looked at as a set: no glyph stands out as more detailed than its neighbours
 9. **Commit** in the repository's style: one `feat(<group>)` or `fix(<group>)` commit for artwork, one `docs(spec)` commit
    if the spec changed, and one line under `## [Unreleased]` in `CHANGELOG.md` if users can see a difference. Then
-   fast-forward `main` in the owner's checkout with `git merge --ff-only`. If that checkout has uncommitted changes, don't
-   touch it: keep going on a branch named `polish/main` and say so on the board.
-10. **Clean up:** remove the worktrees and lane branches. Update the board. Send the owner three to six lines: what changed,
-    what was tried and dropped, spec edits, open OWNER items. Don't wait for a reply. Go on to the next directory.
+   fast-forward `main` in the main checkout with `git merge --ff-only`. If uncommitted changes have appeared there, don't touch
+   them: switch to `polish/main` as in the setup.
+10. **Clean up:** remove the worktrees and lane branches. Update the board. Add the directory to `docs/polish-report.md`
+    in three to six lines: what changed, what was tried and dropped, spec edits, anything doubtful. Commit both, then go straight
+    on to the next directory.
 
 ## 4. After the last directory
 
 1. Work through the revisit list as one more round of five lanes, by the same steps.
 2. Look at the whole set once more, one overview sheet per directory, and fix what no longer matches.
-3. Run `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, then `bun run build:fonts` and `bun run qa:parity`. The fonts
-   take about 20 minutes, so run them in the background. Every glyph has to stay under the parity limit.
-4. Change the board's first line to `Status: done`, or later sessions in this repository are told to restart too.
-5. Report to the owner: designs changed per directory, spec and rubric edits, the OWNER items with your recommendation, and
-   anything unfinished or uncertain. Before/after sheets of the strongest and the most doubtful changes go in one folder.
+3. Run `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`. It has to pass: fix the cause of any difference.
+4. Rebuild everything that is made from the glyphs: `bun run build:fonts`, `bun run qa:parity`, then
+   `bun run build:fonts -- --with-preview` and `bun run build:showcase`. The fonts take about 20 minutes per run, so run them in the
+   background and wait inside a command. If a glyph is over the parity limit, simplify it, rebuild and check again. Look at the
+   showcase images, then commit them.
+5. Finish `docs/polish-report.md`, which is all the owner will read. At the top, in plain words: how many designs changed per
+   directory, the best ten changes, spec and rubric edits with their reasons, decisions the owner may want to undo with the
+   commit that holds each, and anything unfinished or uncertain. Put before/after sheets of the strongest and the most
+   doubtful changes in `.svg-loop/polish/` and name them there.
+6. Remove leftover worktrees and `polish/` branches that are merged. Change the board's first line to `Status: done`, or this
+   session keeps being woken up. Commit. `git status` is clean and `main` holds all the work.
+
+**The job is finished only when all six points are done and checked.** Don't stop earlier because a directory was hard or the
+run has been long.
 
 ## 5. Tools and known facts
 
@@ -261,7 +287,7 @@ $R changed | escape | lint    # against the merge base with main. --base REF goe
 
 **`docs/polish-board.md` is your memory.** Your context will be summarized during this job. After every launch, verdict and
 merge, record: the directory and step, lanes with run ids and worktrees, lessons for later briefs, accepted spec edits, the
-revisit list, OWNER items, and your next step. After a summary or a restart, read it first and compare it with
+revisit list, decisions with their reasons, and your next step. After a summary or a restart, read it first and compare it with
 `git worktree list` and `subagent_status` before launching anything.
 
 **Restart yourself at 70% context.** You get a message when you reach it. At the next quiet moment, with nothing half-merged
@@ -284,9 +310,11 @@ its loop, commit and write a handover in its notes, then continue with a fresh a
 - Don't push, tag, release or publish. Local commits, branches and merges to `main` are approved.
 - Never hand-edit an SVG in `src/`, weaken a lint rule, or raise the parity limit to get a pass.
 - New or removed emojis, new names and the brand icon are out of scope.
-- Stop and ask the owner only if the model is unavailable, if the same problem has stopped you three times, or if something
-  outside this repository, `../worktrees/` and temporary folders would have to change.
-- At a usage or rate limit, wait or run fewer agents. Don't switch models.
+- Don't change anything outside this repository, `../worktrees/` and temporary folders, and install nothing. If something
+  seems to need that, find another way or leave that glyph as it is.
+- **When something fails,** find the cause and fix it. After three attempts, take the safe way out: restore the original glyph or
+  leave the proposal out, write it in the report, and go on. One glyph, one lane or one check never stops the whole job.
+- At a usage or rate limit, wait inside a command and try again, with fewer agents if it keeps happening. Don't switch models.
 
 ## Start
 
