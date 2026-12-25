@@ -9,7 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directory 1, step 4: five artists running. Next is step 5, reviewing every changed design.
+- Directory 1, step 5/6. Reviewed all lanes: B, D, E approved. Sent back: A `1f9c1` (tangled grooves), `1f36d` (rim crescents), run `5bee95a5`; C `1f356` (blank meat), run `cac5a08a`. Everything else in A and C is approved.
+- Integration worktree `../worktrees/sillymoji-d01-int`, branch `polish/d01-int`: merge B, D, E, then A and C; test `leaf2()` vein and `plate()` wall changes in `food/kit.py`.
 
 ## Directories
 
@@ -56,7 +57,12 @@ A fruit+sweet (34), B veg+ware (27), C bake+asian (30), D meal (21), E drink (20
 
 ## Lessons for later briefs
 
-None yet.
+- Scattered marks (freckles, crumbs, grains): plain random placement clumps. Space them (`scatter()` in `food/bake.py`), keep them whole and off edges, hems and holes.
+- Replacing a floating mark is better than deleting it if the surface would end up blanker than its neighbours.
+- Grooves and strands: two or three faint ones per part. More reads as hair.
+- Marks around a tube or can run edge to edge and curve like its visible end.
+- A stacked solid is one wall shape under one top shape. Two shifted copies leave kinks at the ends.
+- Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
 
