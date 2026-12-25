@@ -135,7 +135,7 @@ Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run `5
 2. Directory 10: `python3 ../worktrees/tools/d10.py`, `lanes.py d10.json`, launch (step 5 there also needs `tones`).
 3. Directories 11 to 14 are contests: `python3 ../worktrees/tools/d11.py 11` (or 12, 13, 14), then `lanes.py d11.json` and so on. My own faults on the current art: `1f6da`: the cracks float in mid-stone instead of starting at an edge, and there is no shade under the stones; `1facb`: leaves without veins, short petal veins; `1faca`: round-capped wing lines that float, the second leg is hidden; `1f440-200d-27a1` looks right.
 4. Directories 15 to 19 are cut too: `python3 ../worktrees/tools/d15.py 15` (to 19), then `lanes.py` (17 and 18 are contests). `../worktrees/tools/extmap.py DIR` (with `.venv/bin/python`) maps extended designs to generator lines.
-5. Directories 20 and 21 are cut: `python3 ../worktrees/tools/d20.py 20` (or 21), then `lanes.py`. Directory 22 still has to be cut.
+5. Directories 20 and 21 are cut: `python3 ../worktrees/tools/d20.py 20` (or 21), then `lanes.py`. Directory 22: `python3 ../worktrees/tools/d22.py`. If `/tmp/o7.txt`, `o8` or `o9` are gone, the scripts rebuild them.
 
 The routine that works, per directory (NN):
 1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
