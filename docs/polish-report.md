@@ -73,3 +73,13 @@ A second look: only named faults, no new detail. Eleven more glyphs changed in t
 - **Tried and dropped:** a round start on the sweat streams, a cover for the hairline behind the tongues (it drew a red frame), a clipped nose tip on `1f47a`.
 - **Spec:** nine proposals accepted with tighter wording: §5.4b (sweat), §12.8 (blushes and shadows are clipped), §12.7 (opaque cloud hem), §07 (the anchors' wider eye halo is locked), Shader 4 (own-colour shadows), §14.4 (`1f4a2` and `1faef` as drawn). Rejected: translucent shade in §12.10, monkey hands, cracked hearts.
 - **Doubtful:** the sweat streams are the most visible change.
+
+## 9. `regular/04-animals-nature`: 115 of 161 designs changed (c65a14a0, spec 3a71e804)
+
+A second look. The number is high because a few repeated faults ran through whole families; most changes are under 2px. No new layer of detail.
+
+- **Changed:** no coloured hairline around pale bellies, cheeks and ear tips; the lavender rim stays on dark parts instead of hazing over red, gold and white; rings, bands and stripes on horns, tails and legs run edge to edge; antennae, tufts and eye stalks grow from behind the body; smoother joints on snake, snail and sauropod. The swan (`1f9a2`) sits in the same water as the duck, the eggs (`1faba`) lie in the nest, the rose (`1f339`) shows its thorns, the monarch (`1facc`) has its dots inside a clean border, the side fin of `1f420` is visible.
+- **Kept:** most faces, the penguin, elephant, unicorn, peacock and the evergreen.
+- **Tried and dropped:** a rim on the flamingo's bill, strands in the zebra's mane, a rim on the boar's crest, a pink blush on the caterpillar (it looked dirty on lime, so it has none now).
+- **Spec:** §22.2 (cool rim on dark parts only, swan), §12.8 (which parts receive shadows), two shortenings. Rejected: a range for eye size, rings on horns, petal creases, belly recipes, which existing rules already cover.
+- **Doubtful:** the monarch, the swan's water and the small mouth lines on cow, deer, giraffe and kangaroo are the most noticeable changes.

@@ -9,11 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 8 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 9, step 6/7.** The five lanes (107 designs, 3 of them text only) are reviewed, approved and merged in `../worktrees/sillymoji-d09-int`
-  (branch `polish/d09-int`, merge 8ba3c3bb). Regen of world, preview and extended is clean; outside the directory only `1ceca` moved (looks right).
-  - Running there: `d09-F`, run `8cb61f60-0fd5-4eaa-b925-4d1e64402a1e` (belly hairline in `quad.py`, `1f994 1f432 1f40d 1f40c 1f41b`, `blush(clip=)`, one look over all mammals and faces), notes `../worktrees/notes/d09-F/`.
-  - `spec-reviewer` for d09, run `db556259-406b-4606-892b-c82ddaa3a250`, in `sillymoji-d09-spec`.
+- Directories 1 to 9 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 10, step 4:** five artists running.
 
 ## Directories
 
@@ -27,8 +24,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 6 | `regular/10-flags` | 270 | done |
 | 7 | `regular/03-components` | 9 | done |
 | 8 | `regular/01-smileys-emotion` | 172 | done |
-| 9 | `regular/04-animals-nature` | 161 | in progress |
-| 10 | `regular/02-people-body` | 390 | todo |
+| 9 | `regular/04-animals-nature` | 161 | done |
+| 10 | `regular/02-people-body` | 390 | in progress |
 | 11 | `preview/02-people-body` | 1 | todo |
 | 12 | `preview/04-animals-nature` | 2 | todo |
 | 13 | `preview/05-food-drink` | 1 | todo |
@@ -47,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the two runs above. `land.sh d09` removes all d09 worktrees.
+Directory 10, lanes A to E, worktrees `../worktrees/sillymoji-d10-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -101,6 +98,7 @@ Only the two runs above. `land.sh d09` removes all d09 worktrees.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d09: §22.2 (cool rim only on dark parts, swan), §12.8 (`sh=True` on parts that receive shadows), §21.1 and R22 shortened. Rejected: eye-size range for faces, rings on horns, petal creases, belly recipes in §12.10.
 - d08: §5.4b (sweat roots), §12.8 (blushes and shadows clipped), §12.7 (opaque cloud hem), §07 (anchor halos locked), Shader 4 (shadow in the surface's own colour), Shader 5 shortened, §14.4 anger symbol and fight cloud. Rejected: translucent shade in §12.10, monkey hands, cracked hearts.
 - d07: §4.5 dark hair row and column title, §21.2 cropped subjects shortened. Rejected: curl and strand rules.
 
@@ -119,7 +117,7 @@ Only the two runs above. `land.sh d09` removes all d09 worktrees.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - d10: `1f48f 1f491` (all tones and genders): the heart's shadow falls on the background; clip it to hair and faces (§12.8). In the d10 brief.
-- §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
+- §12.10 fringes: people, flags, preview and extended are not scanned yet.
 - d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
 ## Decisions
@@ -136,7 +134,6 @@ Only the two runs above. `land.sh d09` removes all d09 worktrees.
 
 ## Next steps
 
-1. Directory 9: when all five artists end, follow the routine below. The spec review of d08 already named `1f423` and `1f41b` (both are in the briefs).
 2. Directory 10: `python3 ../worktrees/tools/d10.py`, `lanes.py d10.json`, launch (step 5 there also needs `tones`).
 3. Directories 11 to 14 are contests: `python3 ../worktrees/tools/d11.py 11` (or 12, 13, 14), then `lanes.py d11.json` and so on. My own faults on the current art: `1f6da`: the cracks float in mid-stone instead of starting at an edge, and there is no shade under the stones; `1facb`: leaves without veins, short petal veins; `1faca`: round-capped wing lines that float, the second leg is hidden; `1f440-200d-27a1` looks right.
 4. Directories 15 to 19 are cut too: `python3 ../worktrees/tools/d15.py 15` (to 19), then `lanes.py` (17 and 18 are contests). `../worktrees/tools/extmap.py DIR` (with `.venv/bin/python`) maps extended designs to generator lines.
