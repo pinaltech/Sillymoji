@@ -11,7 +11,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - Directory 1 is done and on `main`.
 - Directory 2, step 6/7: all five lanes reviewed and merged in `../worktrees/sillymoji-d02-int` (`polish/d02-int`, merge 7433891f). Unused helpers removed. Running: follow-up artist `d02-F` (cwd the integration worktree; `1f304 1f30d 1f6a5 1f6a6`, roofs of `26ea 1f689`, stripes of `1f68c 1f68e 1f690 1f69a 1f69b`) and `spec-reviewer` `d02-spec` (cwd the detached copy `../worktrees/sillymoji-d02-spec`, input `../worktrees/notes/d02-spec/proposals.md`).
-- Then: look at the follow-up, paste accepted texts, checks, squash, land, clean up, directory 3 (`d03.py` still to be written).
+- Then: look at the follow-up, paste accepted texts, checks, squash, land, clean up, directory 3 (lanes cut in `../worktrees/tools/d03.py`; rerun it for fresh lessons, then `lanes.py d03.json`).
 
 ## Directories
 
