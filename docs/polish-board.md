@@ -100,6 +100,10 @@ A and B `gen_lane_A.py` faces (38, 37), C negative faces and anchors (38), D cre
 
 ## For later directories
 
+- d16 `extended/02-people-body`: the dark hands (`1f59a` to `1f59d`, `1f5a0` to `1f5a3`) carry a lavender glow outline all round, while the regular set dropped such glows. Try the narrow inner rim of §20 instead.
+- d19 `extended/06-travel-places`: bring vehicles (`26cd 26d0 26df 1f6f1 1f6f2`), planes (`1f6e6` to `1f6ea`), towers (`26eb 1f6d4`), lighthouse `26ef`, headstone `26fc` and moons in line with their polished regular siblings (door nets, full-length stripes, roof tiles, seams).
+- d15 `extended/01-smileys-emotion`: bubbles `1f5e9 1f5ea 1f5eb 1f5ec 1f5ed 1f5ee` mirror the regular ones; check after d08.
+- d11 to d14 (preview) hold five designs in four directories, all contests; their lanes need `contest: true`.
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
