@@ -12,7 +12,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directories 1 to 7 and the letter scale fix are done and on `main`.
 - Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
-- Directory 8, step 6/7: five lanes reviewed (44 drawings, all approved) and merged in `../worktrees/sillymoji-d08-int` (`polish/d08-int`). Running: follow-up `d08-F` (sweat streams start flush at the outline, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()` units) and `spec-reviewer` `d08-spec`.
+- Directory 8, step 6/7: five lanes reviewed (44 drawings, all approved) and merged in `../worktrees/sillymoji-d08-int` (`polish/d08-int`). `spec-reviewer` `d08-spec` is done: paste its report (`subagent-artifacts/b4e0e936*_output.md`) with `paste_spec.py` once `d08-F` ends, then have `d08-F` change the orange brow and mouth shadows of `1f608 1f47f` (and `1f479 1f621 1f92c 1f4a9`) to a dark shade of their own colour. Running: follow-up `d08-F` (sweat streams start flush at the outline, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()` units).
 
 ## Directories
 
@@ -46,7 +46,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d08-F` and `d08-spec`, see above.
+`d08-F`, see above.
 
 ## Tools of mine, outside the repo
 
@@ -74,6 +74,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Details that failed: paper fringe as ticks (reads as stitches), a net as separate squares, a full second pass of lines on a small handle. Repeated ticks in a row nearly always read as stitches or thorns.
 - `DARK_RIM` in `objlib.py` takes `(opacity, (dx, dy))` for a narrow object; ask for an entry in shared.md.
 - Letters and digits stay as they are: their size is fixed in the symbols directory.
+- Shadows and blushes are clipped to the surface they fall on: a blur that leaks onto the background is invisible to lint. Scan for soft paint outside the silhouette (`../worktrees/notes/d08-F/leak.py` does it).
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -106,6 +107,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
+- d10: `1f48f 1f491` (all tones and genders): the heart's shadow falls on the background; clip it to hair and faces (§12.8). In the d10 brief.
 - §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
 - d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
