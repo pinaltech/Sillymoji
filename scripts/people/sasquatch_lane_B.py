@@ -57,6 +57,9 @@ def pose_sasquatch():
         feet.append(blob([(64 + s * x, y) for x, y in ((5, 114), (14, 110), (25, 112), (30, 118), (24, 122.5), (11, 122.5), (4, 119))], cast=True))
         feet += [ell(64 + s * x, 119.8, r, r, cast=True) for x, r in ((9, 3.7), (15.5, 3.4), (21.3, 3.2), (26.6, 2.9))]
     torso = fur([(64, 34), (46, 37), (34, 46), (31, 62), (32, 80), (38, 95), (52, 101), (64, 102), (76, 101), (90, 95), (96, 80), (97, 62), (94, 46), (82, 37)], 3.0, 7.0)
+    # two shorter coats over the torso: the matted fur hangs in tiers, each ending in its own row of locks
+    tiers = [Group([fur([(64, 40), (46, 42), (38, 50), (37, 62), (38, low - 6), (48, low), (64, low + 2), (80, low), (90, low - 6), (91, 62), (90, 50), (82, 42)], 2.8, 7.0)],
+                   tag=f"tier{i}", share="body", shadow_on=("body", "tier0"), shadow_k=0.7) for i, low in enumerate((86, 72))]
 
     def arm(s):
         X = lambda pts: [(64 + s * x, y) for x, y in pts]
@@ -64,15 +67,15 @@ def pose_sasquatch():
         hand += [ext(chain(smooth([(*X([(34, 88)])[0], 3.7), (*X([(29.5, 94)])[0], 3.4), (*X([(31, 100)])[0], 3.0)]), cast=True)),
                  blob(X([(33, 84), (50, 84), (52, 93), (47, 98), (37, 98), (32, 92)]), name="palm")]
         limb = fur(X([(24, 42), (36, 41), (47, 51), (52, 66), (54, 82), (51, 91), (36, 92), (34, 82), (35, 70), (28, 58)]), 2.8, 6.2)
-        return Group(hand, slot=1, tag="hand", shadow_on=("body", "legs")), Group([limb], tag="arm", share="body", shadow_on=("body", "hand"), shadow_k=0.95)
-    lh, la = arm(-1)
-    rh, ra = arm(1)
+        cap = fur(X([(27, 45), (36, 44), (45, 52), (48.5, 62), (48, 69), (41, 72), (35, 68), (32, 58)]), 2.4, 6.2)
+        return [Group(hand, slot=1, tag="hand", shadow_on=("body", "legs", "tier0")), Group([limb], tag="arm", share="body", shadow_on=("body", "hand", "tier0", "tier1"), shadow_k=0.95),
+                Group([cap], tag="cap", share="body", shadow_on=("arm",), shadow_k=0.7)]
     # low conical skull set straight into the shoulders: no neck, no hairstyle
     head = fur([(64, 7), (52, 12), (44, 24), (41, 40), (45, 54), (55, 62), (64, 64), (73, 62), (83, 54), (87, 40), (84, 24), (76, 12)], 2.6, 6.4)
     face = blob([(64, 28.5), (57, 25), (49.5, 28), (48.5, 36), (52, 42), (51, 50), (56, 57), (64, 59), (72, 57), (77, 50), (76, 42), (79.5, 36), (78.5, 28), (71, 25)])
     muzzle = blob([(64, 40.5), (56, 43), (52.5, 49), (55, 55.5), (64, 58), (73, 55.5), (75.5, 49), (72, 43)])
     return Pose([Group(legs, tag="legs", shadow=False), Group(feet, slot=1, tag="feet", shadow_on=("legs",)), Group([torso], tag="body", share="body"),
-                 lh, la, rh, ra, Group([head], tag="head", shadow_on=("body", "arm"), shadow_k=1.2),
+                 *tiers, *arm(-1), *arm(1), Group([head], tag="head", shadow_on=("body", "arm", "tier0", "tier1", "cap"), shadow_k=1.2),
                  Group([face], slot=1, tag="face", shadow_k=0.6), Group([muzzle], slot=1, tag="muzzle", shadow_on=("face",), shadow_k=0.7, bounce_k=0.4)],
                 over=details, box=(9, 9, 119, 120))
 
@@ -81,12 +84,7 @@ def details(d, pl, tones):
     P = lambda pts: [pl(*p) for p in pts]
     w = lambda v: f(pl.r(v))
     eye = d.lin("eye-simple", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#2D1324"), (100, "#451F38")])
-    o, locks = [], []
-    for x, y, k in ((55, 74, 1), (68, 71, -1), (62, 84, 1), (77, 82, -1), (46, 86, 1), (70, 94, -1), (54, 95, 1), (19, 60, 1), (22, 74, -1), (107, 58, -1), (110, 73, 1)):
-        locks.append(f'<path d="{cr_d(P([(x - 3.6, y - 3), (x + k * 0.8, y + 2.6), (x + 3.6, y - 2)]), False)}" />')
-    o.append(f'<g fill="none" stroke="#371A22" stroke-opacity="0.5" stroke-width="{w(1.7)}" stroke-linecap="round" stroke-linejoin="round">{"".join(locks)}</g>')
-    lit = [f'<path d="{cr_d(P(q), False)}" />' for q in (((53, 17), (57, 13), (62, 11.5)), ((49, 25), (50.5, 20.5), (53, 17.5)), ((21, 55), (24, 50), (29, 47)))]
-    o.append(f'<g fill="none" stroke="#E0A878" stroke-opacity="0.55" stroke-width="{w(2.2)}" stroke-linecap="round" filter="{d.filt(0.8)}">{"".join(lit)}</g>')
+    o = []
     # heavy brow ridge, small deep-set eyes, broad flat nose
     ridge = cr_d(P([(49.5, 30.5), (56, 28), (64, 31.5), (72, 28), (78.5, 30.5), (77, 34.5), (71, 33), (64, 36), (57, 33), (51, 34.5)]), True, 0.9)
     o.append(f'<path d="{ridge}" transform="translate(0 1.6)" fill="#371A22" fill-opacity="0.35" filter="{d.filt(1.0)}" /><path d="{ridge}" fill="#6E3B30" />')

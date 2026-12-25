@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f477-1f3fc-200d-2640 desc-1f477-1f3fc-200d-2640">
   <title id="title-1f477-1f3fc-200d-2640">Woman Construction Worker: Medium-Light Skin Tone (U+1F477 U+1F3FC U+200D U+2640)</title>
-  <desc id="desc-1f477-1f3fc-200d-2640">Sillymoji woman construction worker: medium-light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f477-1f3fc-200d-2640">Sillymoji woman construction worker: medium-light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a ribbed hard hat and an orange safety vest with reflective tapes.</desc>
 
   <defs>
     <clipPath id="s1f477-1f3fc-200d-2640-clip-torso-a1">
@@ -12,6 +12,9 @@
       <stop offset="74%" stop-color="#E8502A" />
       <stop offset="100%" stop-color="#B82E42" />
     </radialGradient>
+    <clipPath id="s1f477-1f3fc-200d-2640-clip-shirt-a1">
+      <path d="M 25 108 L 25 105.33 C 25 98.53 40.6 82.67 64 82.67 C 87.4 82.67 103 98.53 103 105.33 L 103 108 Q 103 117.33 93.81 117.33 L 34.19 117.33 Q 25 117.33 25 108 Z" />
+    </clipPath>
     <radialGradient id="s1f477-1f3fc-200d-2640-hat-a1" gradientUnits="userSpaceOnUse" cx="59.52" cy="23.6" r="53.2" fx="46.08" fy="13.79">
       <stop offset="0%" stop-color="#FFCF38" />
       <stop offset="34%" stop-color="#FFCF38" />
@@ -30,6 +33,9 @@
       <stop offset="74%" stop-color="#E38D1E" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
+    <clipPath id="s1f477-1f3fc-200d-2640-clip-ribs-a1">
+      <path d="M 38 38.67 C 38 19.33 49.33 10.67 64 10.67 C 78.67 10.67 90 19.33 90 38.67 Z" />
+    </clipPath>
     <radialGradient id="s1f477-1f3fc-200d-2640-shirt-a1" gradientUnits="userSpaceOnUse" cx="54.5" cy="93.33" r="62.66" fx="43.01" fy="85.33">
       <stop offset="0%" stop-color="#2EA6FF" />
       <stop offset="34%" stop-color="#2EA6FF" />
@@ -82,6 +88,7 @@
     <g clip-path="url(#s1f477-1f3fc-200d-2640-clip-torso-a1)"><ellipse cx="64" cy="84" rx="11.47" ry="7.2" fill="#2D32A6" fill-opacity="0.34" /></g>
     <path d="M 56.67 72.67 L 56.67 80.93 C 56.67 81.68 56.67 82.27 56.67 83.33 C 57.84 86.42 60.33 88.13 64 88.13 C 67.67 88.13 70.16 86.42 71.33 83.33 C 71.33 82.27 71.33 81.68 71.33 80.93 L 71.33 72.67 Z" fill="url(#s1f477-1f3fc-200d-2640-neck-a1)" />
     <g clip-path="url(#s1f477-1f3fc-200d-2640-clip-torso-a1)"><path d="M 18.67 123.33 L 18.67 91.33 L 49.87 80.67 L 57.33 88.67 L 57.33 123.33 Z M 109.33 123.33 L 109.33 91.33 L 78.13 80.67 L 70.67 88.67 L 70.67 123.33 Z" fill="url(#s1f477-1f3fc-200d-2640-vest-a1)" /><path d="M 18.67 103.33 L 57.33 103.33 L 57.33 107.87 L 18.67 107.87 Z M 109.33 103.33 L 70.67 103.33 L 70.67 107.87 L 109.33 107.87 Z" fill="#FFF4EA" fill-opacity="0.92" /></g>
+    <g clip-path="url(#s1f477-1f3fc-200d-2640-clip-shirt-a1)"><path d="M 41.33 80.67 L 46.13 80.67 L 46.13 103.33 L 41.33 103.33 Z M 86.67 80.67 L 81.87 80.67 L 81.87 103.33 L 86.67 103.33 Z" fill="#FFF4EA" fill-opacity="0.92" /></g>
     <ellipse cx="40.93" cy="56.67" rx="4.67" ry="6" fill="url(#s1f477-1f3fc-200d-2640-ear-1f3fc)" />
     <ellipse cx="87.07" cy="56.67" rx="4.67" ry="6" fill="url(#s1f477-1f3fc-200d-2640-ear-1f3fc)" />
     <ellipse cx="64" cy="54" rx="22.67" ry="28" fill="url(#s1f477-1f3fc-200d-2640-skin-a1)" />
@@ -98,5 +105,6 @@
     <path d="M 32.67 38.67 L 95.33 38.67 C 97.33 38.67 98 41.73 95.33 42.53 L 32.67 42.53 C 30 41.73 30.67 38.67 32.67 38.67 Z" fill="url(#s1f477-1f3fc-200d-2640-hatbrim-a1)" />
     <path d="M 38 38.67 C 38 19.33 49.33 10.67 64 10.67 C 78.67 10.67 90 19.33 90 38.67 Z" fill="url(#s1f477-1f3fc-200d-2640-hat-a1)" />
     <path d="M 59.47 11.33 L 68.53 11.33 L 69.07 38.67 L 58.93 38.67 Z" fill="#FFFBDA" fill-opacity="0.38" />
+    <g clip-path="url(#s1f477-1f3fc-200d-2640-clip-ribs-a1)"><path d="M 55.47 10 C 51.2 16.67 49.33 27.33 49.07 39.33" fill="none" stroke="#A64E29" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.36" /><path d="M 72.53 10 C 76.8 16.67 78.67 27.33 78.93 39.33" fill="none" stroke="#A64E29" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.36" /><path d="M 37.33 38.13 L 90.67 38.13" fill="none" stroke="#A64E29" stroke-width="1.87" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.3" /></g>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f934-1f3fe desc-1f934-1f3fe">
   <title id="title-1f934-1f3fe">Prince: Medium-Dark Skin Tone (U+1F934 U+1F3FE)</title>
-  <desc id="desc-1f934-1f3fe">Sillymoji prince: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f934-1f3fe">Sillymoji prince: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a gold crown, a purple cape and a red tunic with a gold sash and shoulder boards.</desc>
 
   <defs>
     <radialGradient id="s1f934-1f3fe-cape-a1" gradientUnits="userSpaceOnUse" cx="56.11" cy="90.8" r="93.73" fx="32.43" fy="76.29">
@@ -35,6 +35,21 @@
     <clipPath id="s1f934-1f3fe-clip-torso-a1">
       <path d="M 20 105.33 L 20 101.83 C 20 95.88 37.6 82 64 82 C 90.4 82 108 95.88 108 101.83 L 108 105.33 Q 108 118 95.33 118 Q 64 119.87 32.67 118 Q 20 118 20 105.33 Z" />
     </clipPath>
+    <clipPath id="s1f934-1f3fe-clip-shirt-a1">
+      <path d="M 20.65 106 L 20.65 102.51 C 20.65 96.55 38 82.67 64 82.67 C 90 82.67 107.35 96.55 107.35 102.51 L 107.35 106 Q 107.35 117.33 94.87 117.33 Q 64 119.2 33.13 117.33 Q 20.65 117.33 20.65 106 Z" />
+    </clipPath>
+    <radialGradient id="s1f934-1f3fe-board-1-a1" gradientUnits="userSpaceOnUse" cx="32.82" cy="90.8" r="17.73" fx="29.17" fy="84.83">
+      <stop offset="0%" stop-color="#FFCF38" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
+    <radialGradient id="s1f934-1f3fe-board1-a1" gradientUnits="userSpaceOnUse" cx="92.74" cy="90.8" r="17.73" fx="89.09" fy="84.83">
+      <stop offset="0%" stop-color="#FFCF38" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
     <radialGradient id="s1f934-1f3fe-btn0-31-a1" gradientUnits="userSpaceOnUse" cx="63.66" cy="94.91" r="4.05" fx="62.63" fy="93.54">
       <stop offset="0%" stop-color="#FFFAD1" />
       <stop offset="34%" stop-color="#FFCF38" />
@@ -161,7 +176,10 @@
     <path d="M 56.67 72.67 L 56.67 80.93 C 56.67 81.68 56.67 82.27 56.67 83.33 L 64 91.33 L 71.33 83.33 C 71.33 82.27 71.33 81.68 71.33 80.93 L 71.33 72.67 Z" fill="url(#s1f934-1f3fe-neck-a1)" />
     <path d="M 60 80.67 L 49.33 81.47 L 55.2 93.2 L 63.73 86.53 Z" fill="url(#s1f934-1f3fe-col-1-a1)" />
     <path d="M 68 80.67 L 78.67 81.47 L 72.8 93.2 L 64.27 86.53 Z" fill="url(#s1f934-1f3fe-col1-a1)" />
-    <g clip-path="url(#s1f934-1f3fe-clip-torso-a1)"><path d="M 42.67 82.67 L 52 82 L 98.67 115.33 L 98.67 126 L 80 126 Z" fill="url(#s1f934-1f3fe-sash-a1)" /></g>
+    <g clip-path="url(#s1f934-1f3fe-clip-torso-a1)"><path d="M 42.67 82.67 L 52 82 L 112 124.8 L 112 126 L 80 126 Z" fill="url(#s1f934-1f3fe-sash-a1)" /></g>
+    <g clip-path="url(#s1f934-1f3fe-clip-shirt-a1)"><path d="M 45.33 82.8 L 83.47 123.33 M 49.6 82.53 L 109.33 125.2" fill="none" stroke="#A64E29" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.45" /></g>
+    <g clip-path="url(#s1f934-1f3fe-clip-shirt-a1)"><path d="M 41.22 84.29 L 38.08 85.43 L 35.14 86.67 L 32.42 88 L 29.92 89.39 L 27.65 90.82 L 25.62 92.28 L 30.16 98.21 L 31.82 97.02 L 33.73 95.81 L 35.87 94.62 L 38.24 93.47 L 40.82 92.38 L 43.59 91.37 Z" fill="url(#s1f934-1f3fe-board-1-a1)" /></g>
+    <g clip-path="url(#s1f934-1f3fe-clip-shirt-a1)"><path d="M 86.78 84.29 L 89.92 85.43 L 92.86 86.67 L 95.58 88 L 98.08 89.39 L 100.35 90.82 L 102.38 92.28 L 97.84 98.21 L 96.18 97.02 L 94.27 95.81 L 92.13 94.62 L 89.76 93.47 L 87.18 92.38 L 84.41 91.37 Z" fill="url(#s1f934-1f3fe-board1-a1)" /></g>
     <ellipse cx="64" cy="95.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3fe-btn0-31-a1)" />
     <ellipse cx="64" cy="103.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3fe-btn0-37-a1)" />
     <ellipse cx="64" cy="111.33" rx="2.13" ry="2.13" fill="url(#s1f934-1f3fe-btn0-43-a1)" />

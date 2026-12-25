@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fac5 desc-1fac5">
   <title id="title-1fac5">Person with Crown (U+1FAC5)</title>
-  <desc id="desc-1fac5">Sillymoji person with crown emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1fac5">Sillymoji person with crown emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a jewelled gold crown and a purple robe with an ermine hem.</desc>
 
   <defs>
     <radialGradient id="s1fac5-crown-a1" gradientUnits="userSpaceOnUse" cx="61.16" cy="18.82" r="33.78" fx="52.62" fy="13.35">
@@ -60,6 +60,9 @@
     <clipPath id="s1fac5-clip-torso-a1">
       <path d="M 22.71 108.78 L 22.71 104.83 C 22.71 98.11 39.23 82.44 64 82.44 C 88.77 82.44 105.29 98.11 105.29 104.83 L 105.29 108.78 Q 105.29 118 96.07 118 L 31.93 118 Q 22.71 118 22.71 108.78 Z" />
     </clipPath>
+    <clipPath id="s1fac5-clip-shirt-a1">
+      <path d="M 23.33 108.12 L 23.33 105.49 C 23.33 98.77 39.59 83.1 64 83.1 C 88.41 83.1 104.67 98.77 104.67 105.49 L 104.67 108.12 Q 104.67 117.34 95.58 117.34 L 32.42 117.34 Q 23.33 117.34 23.33 108.12 Z" />
+    </clipPath>
     <radialGradient id="s1fac5-shirt-a1" gradientUnits="userSpaceOnUse" cx="54.09" cy="93.63" r="65.34" fx="42.12" fy="85.73">
       <stop offset="0%" stop-color="#9E5CFF" />
       <stop offset="34%" stop-color="#9E5CFF" />
@@ -118,6 +121,13 @@
     <g clip-path="url(#s1fac5-clip-torso-a1)"><ellipse cx="64" cy="84.41" rx="11.33" ry="7.11" fill="#401C8C" fill-opacity="0.34" /></g>
     <path d="M 56.76 73.22 L 56.76 81.39 C 56.76 82.12 56.76 82.7 56.76 83.76 C 57.92 86.8 60.38 88.5 64 88.5 C 67.62 88.5 70.08 86.8 71.24 83.76 C 71.24 82.7 71.24 82.12 71.24 81.39 L 71.24 73.22 Z" fill="url(#s1fac5-neck-a1)" />
     <g clip-path="url(#s1fac5-clip-torso-a1)"><path d="M 19.22 123.27 L 108.78 123.27 L 108.78 107.46 C 82.44 112.73 45.56 112.73 19.22 107.46 Z" fill="url(#s1fac5-ermine-a1)" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 29.35 110.53 C 31.13 111.55 32.05 114.47 30.12 114.94 C 28.15 115.16 28.02 112.1 29.35 110.53 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 41.11 111.44 C 42.52 112.94 42.54 116 40.57 115.88 C 38.62 115.51 39.38 112.55 41.11 111.44 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 51.9 112.01 C 53.61 113.15 54.32 116.13 52.37 116.47 C 50.39 116.54 50.46 113.48 51.9 112.01 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 64.21 112.22 C 65.67 113.67 65.79 116.72 63.82 116.67 C 61.85 116.37 62.51 113.39 64.21 112.22 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 75.3 112.02 C 77.03 113.14 77.79 116.1 75.84 116.47 C 73.86 116.58 73.89 113.52 75.3 112.02 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 87.25 111.47 C 88.63 112.98 88.6 116.04 86.63 115.89 C 84.69 115.48 85.49 112.55 87.25 111.47 Z" fill="#3B1A2E" /></g>
+    <g clip-path="url(#s1fac5-clip-shirt-a1)"><path d="M 97.99 110.51 C 99.71 111.65 100.42 114.62 98.47 114.96 C 96.49 115.04 96.56 111.98 97.99 110.51 Z" fill="#3B1A2E" /></g>
     <ellipse cx="41.21" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1fac5-ear-yellow)" />
     <ellipse cx="86.79" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1fac5-ear-yellow)" />
     <ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" fill="url(#s1fac5-skin-a1)" />

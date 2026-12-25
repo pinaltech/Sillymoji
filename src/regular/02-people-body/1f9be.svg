@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9be desc-1f9be">
   <title id="title-1f9be">Mechanical Arm (U+1F9BE) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f9be">Lineless Sillymoji mechanical arm emoji: a silver mechanical arm with segment rings and a cyan joint light, brushed silver metal (Shader 8) lit from the upper left with a periwinkle bounce.</desc>
+  <desc id="desc-1f9be">Lineless Sillymoji mechanical arm emoji: a silver mechanical arm with panel seams, a dark wrist collar and a cyan elbow light, brushed silver metal (Shader 8) lit from the upper left with a periwinkle bounce.</desc>
 
   <defs>
     <radialGradient id="s1f9be-skin-upper0" gradientUnits="userSpaceOnUse" cx="78.02" cy="91.28" r="59" fx="62.63" fy="73.17">
@@ -104,6 +104,15 @@
       <stop offset="50%" stop-color="#7A4E94" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#7A4E94" stop-opacity="0" />
     </radialGradient>
+    <clipPath id="s1f9be-clip-upper-seam">
+      <path d="M 44.68 95.01 C 46.33 91.17 52.51 88.88 55.67 85.85 C 58.83 82.83 61.9 77.33 65.75 74.86 C 69.6 72.39 76.79 69.36 81.32 69.36 C 85.86 69.36 92.13 71.84 95.98 74.86 C 99.83 77.88 105.05 85.12 106.97 89.52 C 108.9 93.91 109.63 100.6 108.8 104.17 C 107.98 107.75 105.6 111.41 101.48 113.34 C 97.35 115.26 87.92 116.45 81.32 117 C 74.73 117.55 63 117.82 57.5 117 C 52.01 116.18 46.6 114.8 44.68 111.5 C 42.75 108.21 43.03 98.86 44.68 95.01 Z" />
+    </clipPath>
+    <filter id="s1f9be-blur-0_3" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.3" />
+    </filter>
+    <clipPath id="s1f9be-clip-fore-seam">
+      <path d="M 19.94 60.2 C 20.8 57.39 21.23 54.64 24.52 53.79 C 27.82 52.93 41.38 52.93 44.68 53.79 C 47.98 54.64 48.89 57.39 49.26 60.2 C 49.62 63.01 47.79 70.95 47.43 74.86 C 47.06 78.77 49.56 87.32 46.51 89.52 C 43.46 91.72 28.31 93.3 24.52 91.35 C 20.74 89.39 18.72 79.01 18.11 74.86 C 17.5 70.71 19.09 63.01 19.94 60.2 Z" />
+    </clipPath>
     <radialGradient id="s1f9be-elbow-ring" cx="40%" cy="35%" r="70%">
       <stop offset="0%" stop-color="#82759E" />
       <stop offset="35%" stop-color="#4A3B61" />
@@ -142,8 +151,8 @@
   <g id="layer-over">
     <path d="M 28.19 56.54 L 40.1 56.54 A 4.58 4.58 0 0 0 40.1 47.38 L 28.19 47.38 A 4.58 4.58 0 1 0 28.19 56.54 Z" fill="url(#s1f9be-fill-collar0)" fill-opacity="1" />
     <g clip-path="url(#s1f9be-clip-collar0)"><rect x="21.61" y="53.79" width="25.07" height="5.11" fill="url(#s1f9be-bnc-collar0)" /></g>
-    <path d="M 69.41 75.78 C 70.79 78.07 75.98 84.78 77.66 89.52 C 79.34 94.25 79.49 99.9 79.49 104.17 C 79.49 108.45 77.96 113.34 77.66 115.17" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="2.02" stroke-linecap="round" />
-    <path d="M 21.78 73.03 L 46.51 73.03" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="2.02" stroke-linecap="round" />
+    <g clip-path="url(#s1f9be-clip-upper-seam)"><g fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f9be-blur-0_3)"><path d="M 66.66 67.53 C 68.34 70.58 74.6 80.05 76.74 85.85 C 78.88 91.65 79.49 96.24 79.49 102.34 C 79.49 108.45 77.2 119.14 76.74 122.5" /></g></g>
+    <g clip-path="url(#s1f9be-clip-fore-seam)"><g fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1f9be-blur-0_3)"><path d="M 15.36 71.2 C 18.57 71.65 28.19 73.94 34.6 73.94 C 41.01 73.94 50.63 71.65 53.84 71.2" /></g></g>
     <circle cx="38.27" cy="101.43" r="11.45" fill="url(#s1f9be-elbow-ring)" />
     <circle cx="38.27" cy="101.43" r="6.41" fill="url(#s1f9be-led)" />
   </g>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9d1-1f3fe-200d-1fa70 desc-1f9d1-1f3fe-200d-1fa70">
   <title id="title-1f9d1-1f3fe-200d-1fa70">Ballet Dancer: Medium-dark Skin Tone (U+1F9D1 U+1F3FE U+200D U+1FA70) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f9d1-1f3fe-200d-1fa70">Lineless Sillymoji ballet dancer: medium-dark skin tone emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f9d1-1f3fe-200d-1fa70">Lineless Sillymoji ballet dancer: medium-dark skin tone emoji: a compact full-body figure balancing on one pointe in a pleated tutu, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f9d1-1f3fe-200d-1fa70-skin-r1" gradientUnits="userSpaceOnUse" cx="79.21" cy="81.76" r="53.3" fx="68.55" fy="59.75">
@@ -126,6 +126,9 @@
     <mask id="s1f9d1-1f3fe-200d-1fa70-union-r6" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 50.18 57.81 L 53.06 64.31 A 8.54 8.54 0 0 0 69.12 58.64 L 67.28 51.78 A 9.09 9.09 0 1 0 50.18 57.81 Z" fill="#FFFFFF" /><path d="M 52.69 63.32 L 55.52 72.67 A 8.07 8.07 0 0 0 71.15 68.77 L 69.25 59.18 A 8.54 8.54 0 1 0 52.69 63.32 Z" fill="#FFFFFF" />
     </mask>
+    <clipPath id="s1f9d1-1f3fe-200d-1fa70-clip-tutu-pleats">
+      <path d="M 43.47 74.29 C 43.71 72.52 49.36 69.59 53.75 68.76 C 58.14 67.93 68.22 67.81 72.73 68.76 C 77.24 69.71 83.57 73.31 83.8 75.09 C 84.04 76.87 77.4 80.27 74.31 80.62 C 71.23 80.98 66.56 77.46 63.24 77.46 C 59.92 77.46 55.13 81.1 52.17 80.62 C 49.2 80.15 43.23 76.07 43.47 74.29 Z" />
+    </clipPath>
     <radialGradient id="s1f9d1-1f3fe-200d-1fa70-fill-tutu" gradientUnits="userSpaceOnUse" cx="65.65" cy="74.69" r="34.28" fx="54.76" fy="69.95">
       <stop offset="0%" stop-color="#FF6EA6" />
       <stop offset="35%" stop-color="#FF6EA6" />
@@ -309,6 +312,7 @@
 <g mask="url(#s1f9d1-1f3fe-200d-1fa70-union-r6)"><rect x="21.85" y="66.32" width="64.3" height="25.9" fill="url(#s1f9d1-1f3fe-200d-1fa70-bounce-r6)" /></g>
 <path d="M 43.47 74.29 C 43.71 72.52 49.36 69.59 53.75 68.76 C 58.14 67.93 68.22 67.81 72.73 68.76 C 77.24 69.71 83.57 73.31 83.8 75.09 C 84.04 76.87 77.4 80.27 74.31 80.62 C 71.23 80.98 66.56 77.46 63.24 77.46 C 59.92 77.46 55.13 81.1 52.17 80.62 C 49.2 80.15 43.23 76.07 43.47 74.29 Z" fill="url(#s1f9d1-1f3fe-200d-1fa70-fill-tutu)" fill-opacity="1" />
 <g clip-path="url(#s1f9d1-1f3fe-200d-1fa70-clip-tutu)"><rect x="41.47" y="77.06" width="44.33" height="6.03" fill="url(#s1f9d1-1f3fe-200d-1fa70-bnc-tutu)" /></g>
+<g clip-path="url(#s1f9d1-1f3fe-200d-1fa70-clip-tutu-pleats)"><path d="M 42.44 82.2 Q 50.86 74.29 57.31 69.95 Q 51.89 74.29 44.5 82.2 Z M 49.95 82.2 Q 55.37 74.29 59.56 69.95 Q 56.4 74.29 52.01 82.2 Z M 57.47 82.2 Q 59.88 74.29 61.82 69.95 Q 60.91 74.29 59.52 82.2 Z M 66.96 82.2 Q 65.57 74.29 64.66 69.95 Q 66.6 74.29 69.01 82.2 Z M 74.47 82.2 Q 70.08 74.29 66.92 69.95 Q 71.11 74.29 76.53 82.2 Z M 81.98 82.2 Q 74.59 74.29 69.17 69.95 Q 75.62 74.29 84.04 82.2 Z" fill="#9C1E63" fill-opacity="0.42" /></g>
 <g mask="url(#s1f9d1-1f3fe-200d-1fa70-under-7)"><g filter="url(#s1f9d1-1f3fe-200d-1fa70-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 77.61 39.91 L 79.77 35.11 A 4.03 4.03 0 1 0 72.11 32.91 L 71.4 38.13 A 3.27 3.27 0 0 0 77.61 39.91 Z" fill="#602532" /></g><g filter="url(#s1f9d1-1f3fe-200d-1fa70-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 77.61 39.91 L 79.77 35.11 A 4.03 4.03 0 1 0 72.11 32.91 L 71.4 38.13 A 3.27 3.27 0 0 0 77.61 39.91 Z" fill="#54202F" /></g></g>
 <g mask="url(#s1f9d1-1f3fe-200d-1fa70-union-r7)"><g filter="url(#s1f9d1-1f3fe-200d-1fa70-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 77.61 39.91 L 79.77 35.11 A 4.03 4.03 0 1 0 72.11 32.91 L 71.4 38.13 A 3.27 3.27 0 0 0 77.61 39.91 Z" fill="#602532" /></g></g>
 <path d="M 77.61 39.91 L 79.77 35.11 A 4.03 4.03 0 1 0 72.11 32.91 L 71.4 38.13 A 3.27 3.27 0 0 0 77.61 39.91 Z" fill="url(#s1f9d1-1f3fe-200d-1fa70-skin-r7)" />

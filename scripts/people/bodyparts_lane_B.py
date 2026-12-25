@@ -71,6 +71,12 @@ def pose_biceps():
     return Pose(gs, over=over)
 
 
+def panel_seams(d, pl, tag, part, lines, width=2.2):
+    """Seams that run from edge to edge of one metal shell (a blob part), clipped to that shell."""
+    shell = cr_d([pl(*p) for p in part.pts], True, part.tension)
+    return clipped_lines(d, tag, shell, [[pl(*p) for p in ln] for ln in lines], "#5C678F", 0.55, f(pl.r(width)), 0.3)
+
+
 def pose_mech_arm():
     """Mechanical arm (1f9be): separate shoulder shell, ball elbow, forearm, wrist collar and simple mechanical fist."""
     upper = blob([(-10, 30), (2, 20), (13, 8), (30, 2), (46, 8), (58, 24), (60, 40), (52, 50), (30, 54), (4, 54), (-10, 48)], tension=0.9, name="palm")
@@ -84,9 +90,8 @@ def pose_mech_arm():
         for i, (a, b, r) in enumerate((((-28, -17), (-15, -17), 5.0),)):
             dd, bb = capsule_pair(pl, [(a[0], a[1], r), (b[0], b[1], r)])
             out += solid(d, f"collar{i}", dd, bb, "slate", shadow=False)
-        seam = cr_d([pl(17, 9), pl(26, 24), pl(28, 40), pl(26, 52)], False)
-        out.append(f'<path d="{seam}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
-        out.append(f'<path d="{poly_d([pl(-35, 6), pl(-8, 6)])}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
+        out.append(panel_seams(d, pl, "upper-seam", upper, [[(14, 0), (25, 20), (28, 38), (25, 60)]]))
+        out.append(panel_seams(d, pl, "fore-seam", fore, [[(-42, 4), (-21, 7), (0, 4)]]))
         c = pl(-17, 37)
         ring = d.rad("elbow-ring", 'cx="40%" cy="35%" r="70%"', RAMPS["slate"])
         g = d.rad("led", 'cx="40%" cy="35%" r="55%"', [(0, "#FFFFFF", 1), (35, "#C4FFFF", 1), (70, "#29D4E8", 0.95), (100, "#178CE0", 0.85)])
@@ -125,8 +130,9 @@ def pose_mech_leg():
             out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(r))}" fill="{ring}" />')
         c = pl(6, -5)
         out.append(f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(pl.r(5.6))}" fill="{g}" />')
-        rim = poly_d([pl(3, -22), pl(36, -44)])
-        out.append(f'<path d="{rim}" fill="none" stroke="#5C678F" stroke-opacity="0.55" stroke-width="{f(pl.r(2.2))}" stroke-linecap="round" />')
+        out.append(panel_seams(d, pl, "socket-rim", socket, [[(14, -54), (30, -37), (50, -30)]]))
+        out.append(panel_seams(d, pl, "shin-rings", shin, [[(-12, 13), (6, 16), (24, 13)], [(-12, 32), (7, 35), (24, 32)]]))
+        out.append(panel_seams(d, pl, "toe-seam", foot, [[(-26, 48), (-23, 58), (-26, 70)]]))
         return out
     return Pose([Group([socket], [], 0, "s"), Group([shin], [], 0, "n"), Group([foot], [], 0, "f")], over=over)
 
@@ -188,7 +194,11 @@ def hearing_aid_under():
     def fn(d, pl, tones):
         a, b = (36, -34), (40, 14)
         dd, bb = capsule_pair(pl, smooth([(33, -30, 7.0), (43, -12, 8.6), (42, 8, 8.2), (36, 24, 6.4)]))
-        return solid(d, "aid", dd, bb, "teal", crown=True, shadow=False)
+        c = pl(46.3, -7)
+        door = poly_d([pl(27, 13), pl(52, 20)])
+        return solid(d, "aid", dd, bb, "teal", crown=True, shadow=False) + [
+            f'<g clip-path="{d.ref("clip-aid")}"><path d="{door}" fill="none" stroke="#1D4BB8" stroke-opacity="0.6" stroke-width="{f(pl.r(1.8))}" /></g>',
+            f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(1.7))}" ry="{f(pl.r(4.2))}" fill="#1D4BB8" fill-opacity="0.6" />']
     return fn
 
 
@@ -287,9 +297,15 @@ def doc_heart(d):
     o += solid(d, "ao", ao[0], ao[1], "red", crown=False, shadow=False)
     o += solid(d, "pu", pu[0], pu[1], "pink", crown=False, shadow=False)
     o += solid(d, "body", body, bbox_pts(body_pts), "red", shadow=False)
-    folds = [[(54, 46), (60, 70), (72, 96)], [(78, 44), (86, 64), (82, 86)], [(40, 58), (46, 76), (58, 96)]]
-    o.append(clipped_lines(d, "heart-art", body, folds, "#FF78A8", 0.55, 3.4, 0.7))
-    o.append(clipped_lines(d, "heart-art2", body, [[(x - 1.2, y - 1.2) for x, y in l] for l in folds[:1]], "#9C1143", 0.4, 1.6, 0.4))
+    # cut vessel ends: the openings sit inside the round caps
+    for x, y, rx, ry, a, c in ((33, 14.5, 4.8, 2.6, 0, "#2D32A6"), (88.3, 22, 2.6, 4.8, 32, "#9C1143"), (107.4, 28.8, 2.3, 4.2, -10, "#9C1E63")):
+        o.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" transform="rotate({a} {x} {y})" fill="{c}" fill-opacity="0.65" />')
+    # coronary arteries: one trunk down the groove from the top edge, every branch leaves the trunk or the edge
+    trunk = [(52, 36), (56, 56), (62, 76), (72, 98)]
+    twigs = [[(55.5, 54), (46, 66), (42, 80)], [(61, 73), (55, 84), (55, 94)], [(58, 62), (72, 70), (79, 84)], [(88, 34), (89, 52), (84, 66)]]
+    o.append(clipped_lines(d, "heart-art2", body, [[(x - 1.2, y - 1.2) for x, y in trunk]], "#9C1143", 0.4, 1.6, 0.4))
+    o.append(clipped_lines(d, "heart-art", body, [trunk], "#FF78A8", 0.6, 3.2, 0.5))
+    o.append(clipped_lines(d, "heart-twigs", body, twigs, "#FF78A8", 0.55, 2.0, 0.4))
     return o
 
 
@@ -310,6 +326,10 @@ def doc_lungs(d):
         dd, bb = lobe(sx)
         lobe_paths.append(dd)
         o += solid(d, f"lung{sx}", dd, bb, None, stops=LUNG, bounce_c="#FF6EA6", shadow_c="#9C1143", shadow=False)
+    # lobe fissures: two on the lung at the viewer's left, one on the other
+    fissures = ([[(8, 66), (28, 80), (44, 108)], [(28, 80), (42, 81), (60, 78)]], [[(120, 64), (102, 79), (86, 108)]])
+    for i, ln in enumerate(fissures):
+        o.append(clipped_lines(d, f"fissure{i}", lobe_paths[i], ln, "#A8294F", 0.32, 2.0, 0.4))
     # Clip airway contact shadow strictly onto the lung lobes (spec 12.8: internal shadows only)
     lmask = d.mask("lungs-mask", "".join(f'<path d="{lp}" fill="#FFFFFF" />' for lp in lobe_paths))
     o.append(f'<g mask="{lmask}"><path d="{airway_d}" transform="translate(1.0 1.8)" fill="#9C1143" fill-opacity="0.26" filter="{d.filt(1.4)}" /></g>')
@@ -326,6 +346,8 @@ def doc_tooth(d):
     dd = cr_d(pts, True)
     o = solid(d, "tooth", dd, bbox_pts(pts), "white", bounce_c="#9CA8FF", shadow_c="#7E88B5", rk=0.78, shadow=False)
     hem = d.clip("clip-tooth-hem", f'<path d="{dd}" />')
+    # the enamel ends in a curved neck and the roots below it are a shade darker
+    o.append(f'<g clip-path="{hem}"><path d="M 20 63 C 40 75 88 75 108 63 L 108 118 L 20 118 Z" fill="#98A4D6" fill-opacity="0.18" /></g>')
     o.append(f'<g clip-path="{hem}"><path d="{dd}" fill="none" stroke="#A7B2DB" stroke-opacity="0.22" stroke-width="2.4" />'
              f'<path d="{dd}" transform="translate(-3 -3)" fill="none" stroke="#98A4D6" stroke-opacity="0.6" stroke-width="5" filter="{d.filt(1.6)}" /></g>')
     return o
@@ -344,7 +366,13 @@ def doc_bone(d):
     kd = " ".join(f'M {f(x - r)} {f(y)} A {f(r)} {f(r)} 0 1 0 {f(x + r)} {f(y)} A {f(r)} {f(r)} 0 1 0 {f(x - r)} {f(y)} Z' for x, y, r in knobs)
     dd = shaft[0] + " " + kd
     bb = (min(k[0] - k[2] for k in knobs), min(k[1] - k[2] for k in knobs), max(k[0] + k[2] for k in knobs), max(k[1] + k[2] for k in knobs))
-    return solid(d, "bone", dd, bb, None, stops=IVORY, bounce_c="#FF8C6B", shadow_c="#A64E29", rk=0.5, shadow=False)
+    o = solid(d, "bone", dd, bb, None, stops=IVORY, bounce_c="#FF8C6B", shadow_c="#A64E29", rk=0.5, shadow=False)
+    # shade along the lower right of the shaft, and a cleft that runs in from the dip between the two knuckles of each end
+    sh = [(A[0] + 13 + nx * 8.6, A[1] - 13 + ny * 8.6), (B[0] - 13 + nx * 8.6, B[1] + 13 + ny * 8.6)]
+    o.append(clipped_lines(d, "bone-shade", shaft[0], [sh], "#B98F70", 0.5, 4.0, 1.2))
+    clefts = [[(E[0] + s * ux * t, E[1] + s * uy * t) for t in (14, 2, -3)] for E, s in ((A, -1), (B, 1))]
+    o.append(clipped_lines(d, "bone-cleft", dd, clefts, "#7A4A34", 0.4, 2.0, 0.6))
+    return o
 
 
 def eye_ball(d, cx, cy, rx, ry, look, tag):
@@ -392,7 +420,7 @@ def doc_tongue(d):
     cavg = d.lin("cavity", 'gradientUnits="userSpaceOnUse" x1="64" y1="38" x2="64" y2="84"', [(0, _tok.CAVITY[0][1]), (100, _tok.CAVITY[1][1])])
     teeth = d.lin("teeth", 'gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="52"', [(0, "#CED6EE"), (45, "#FFFFFF"), (100, "#E3E8F6")])
     cav_clip = d.clip("clip-cavity", f'<path d="{cav}" />')
-    o = [f'<path d="{cav}" fill="{cavg}" stroke="{_tok.CAVITY[1][1]}" stroke-width="1.6" />', f'<g clip-path="{cav_clip}"><rect x="28" y="30" width="72" height="21" rx="9" fill="{teeth}" /></g>']
+    o = [f'<path d="{cav}" fill="{cavg}" />', f'<g clip-path="{cav_clip}"><path d="{cav}" fill="none" stroke="{_tok.CAVITY[1][1]}" stroke-width="1.6" /><rect x="28" y="30" width="72" height="21" rx="9" fill="{teeth}" /></g>']
     o += solid(d, "lower", lower, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
     mouth = d.mask("mouth", f'<path d="{cav}" fill="#FFFFFF" /><path d="{lower}" fill="#FFFFFF" />')
     o.append(f'<g mask="{mouth}"><path d="{tongue}" transform="translate(1.6 3)" fill="#5C0E34" fill-opacity="0.42" filter="{d.filt(1.8)}" /></g>')

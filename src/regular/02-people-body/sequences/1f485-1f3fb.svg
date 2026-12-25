@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f485-1f3fb desc-1f485-1f3fb">
   <title id="title-1f485-1f3fb">Nail Polish: Light Skin Tone (U+1F485 U+1F3FB) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f485-1f3fb">Lineless Sillymoji nail polish: light skin tone emoji: a hand with pink painted nails, shaded with the light Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
+  <desc id="desc-1f485-1f3fb">Lineless Sillymoji nail polish: light skin tone emoji: a hand with pink painted nails and a violet polish brush touching the middle nail, shaded with the light Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
 
   <defs>
     <radialGradient id="s1f485-1f3fb-skin-h0" gradientUnits="userSpaceOnUse" cx="64.52" cy="71.38" r="77.72" fx="46.29" fy="39.28">
@@ -109,6 +109,7 @@
     <ellipse cx="94.55" cy="61.14" rx="3.87" ry="4.7" transform="rotate(19 94.55 61.14)" fill="url(#s1f485-1f3fb-nail-pink)" />
     <path d="M 46.47 15.91 L 54.96 28.96 A 3.94 3.94 0 0 0 61.57 24.66 L 53.09 11.61 A 3.94 3.94 0 1 0 46.47 15.91 Z" fill="url(#s1f485-1f3fb-fill-brush-cap)" fill-opacity="1" />
     <g clip-path="url(#s1f485-1f3fb-clip-brush-cap)"><rect x="43.84" y="24.48" width="20.37" height="9.12" fill="url(#s1f485-1f3fb-bnc-brush-cap)" /></g>
+    <g clip-path="url(#s1f485-1f3fb-clip-brush-cap)" fill="none" stroke="#401C8C" stroke-opacity="0.6" stroke-width="1.2"><path d="M 60.61 22.22 L 53.58 27.14" /><path d="M 58.46 19.15 L 51.43 24.07" /></g>
     <path d="M 56.79 27.75 L 60.05 32.87 A 1.74 1.74 0 0 0 62.99 30.99 L 59.73 25.88 A 1.74 1.74 0 1 0 56.79 27.75 Z" fill="url(#s1f485-1f3fb-fill-brush-stem)" fill-opacity="1" />
     <path d="M 59.75 33.11 L 62.19 36.77 A 2.12 2.12 0 0 0 65.72 34.42 L 63.29 30.76 A 2.12 2.12 0 1 0 59.75 33.11 Z" fill="url(#s1f485-1f3fb-fill-brush-tip)" fill-opacity="1" />
   </g>

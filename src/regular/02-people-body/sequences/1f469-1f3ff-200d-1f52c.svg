@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f469-1f3ff-200d-1f52c desc-1f469-1f3ff-200d-1f52c">
   <title id="title-1f469-1f3ff-200d-1f52c">Woman Scientist: Dark Skin Tone (U+1F469 U+1F3FF U+200D U+1F52C)</title>
-  <desc id="desc-1f469-1f3ff-200d-1f52c">Sillymoji woman scientist: dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f469-1f3ff-200d-1f52c">Sillymoji woman scientist: dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a lab coat with a pen in the pocket and a graduated flask.</desc>
 
   <defs>
     <radialGradient id="s1f469-1f3ff-200d-1f52c-inner-a1" gradientUnits="userSpaceOnUse" cx="61.96" cy="90.65" r="24.28" fx="55.82" fy="82.88">
@@ -24,6 +24,9 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
+    <clipPath id="s1f469-1f3ff-200d-1f52c-clip-shirt-a1">
+      <path d="M 26.62 108.41 L 26.62 105.86 C 26.62 99.34 41.57 84.13 64 84.13 C 86.43 84.13 101.38 99.34 101.38 105.86 L 101.38 108.41 Q 101.38 117.36 92.58 117.36 L 35.42 117.36 Q 26.62 117.36 26.62 108.41 Z" />
+    </clipPath>
     <linearGradient id="s1f469-1f3ff-200d-1f52c-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="81.57" x2="64" y2="91.16">
       <stop offset="0%" stop-color="#361624" />
       <stop offset="45%" stop-color="#4B242C" />
@@ -115,6 +118,10 @@
     <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 51.73 82.21 L 63.23 105.22 L 61.96 105.22" fill="none" stroke="#A7B2DB" stroke-opacity="0.35" stroke-width="1.02" /></g>
     <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 76.27 82.21 L 84.45 82.98 L 71.67 103.3 L 64.77 105.22 Z" fill="url(#s1f469-1f3ff-200d-1f52c-lap1-a1)" /></g>
     <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 76.27 82.21 L 64.77 105.22 L 66.04 105.22" fill="none" stroke="#A7B2DB" stroke-opacity="0.35" stroke-width="1.02" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-shirt-a1)"><path d="M 43.55 82.98 L 56.33 103.3 L 63.49 105.22 M 84.45 82.98 L 71.67 103.3 L 64.51 105.22 M 64 105.22 L 64 119.28" fill="none" stroke="#A7B2DB" stroke-width="1.02" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.8" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 36.65 98.83 L 38.44 98.83 L 38.44 105.22 L 36.65 105.22 Z" fill="#2EA6FF" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 33.84 102.66 L 45.6 102.66 L 45.6 104.71 L 33.84 104.71 Z" fill="#C5CCE6" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-shirt-a1)"><path d="M 34.35 103.94 L 34.35 111.61 Q 34.35 113.4 36.14 113.4 L 43.29 113.4 Q 45.08 113.4 45.08 111.61 L 45.08 103.94" fill="none" stroke="#A7B2DB" stroke-width="1.02" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.8" /></g>
     <ellipse cx="41.89" cy="59.21" rx="4.47" ry="5.75" fill="url(#s1f469-1f3ff-200d-1f52c-ear-1f3ff)" />
     <ellipse cx="86.11" cy="59.21" rx="4.47" ry="5.75" fill="url(#s1f469-1f3ff-200d-1f52c-ear-1f3ff)" />
     <ellipse cx="64" cy="56.65" rx="21.73" ry="26.84" fill="url(#s1f469-1f3ff-200d-1f52c-skin-a1)" />
@@ -131,6 +138,7 @@
     <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-torso-a1)"><path d="M 91.1 85.92 L 98.25 85.92 L 98.25 96.14 L 106.94 113.78 C 108.48 116.85 106.69 118.38 104.39 118.38 L 84.96 118.38 C 82.66 118.38 80.87 116.85 82.4 113.78 L 91.1 96.14 Z" fill="#2D1236" fill-opacity="0.3" filter="url(#s1f469-1f3ff-200d-1f52c-blur-1p6)" /></g>
     <path d="M 90.46 84.13 L 97.61 84.13 L 97.61 94.36 L 106.31 111.99 C 107.84 115.06 106.05 116.59 103.75 116.59 L 84.32 116.59 C 82.02 116.59 80.23 115.06 81.77 111.99 L 90.46 94.36 Z" fill="url(#s1f469-1f3ff-200d-1f52c-glass-a1)" />
     <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-flask-a1)"><path d="M 83.04 107.39 C 90.2 104.58 97.87 109.69 105.54 106.62 L 109.37 117.36 L 78.7 117.36 Z" fill="url(#s1f469-1f3ff-200d-1f52c-liq-a1)" /></g>
+    <g clip-path="url(#s1f469-1f3ff-200d-1f52c-clip-flask-a1)"><path d="M 100.4 97.42 L 95.79 97.42 M 102.15 101 L 96.01 101 M 103.9 104.58 L 99.3 104.58" fill="none" stroke="#7F8CC4" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.8" /></g>
     <path d="M 90.46 84.13 L 97.61 84.13 L 97.61 94.36 L 106.31 111.99 C 107.84 115.06 106.05 116.59 103.75 116.59 L 84.32 116.59 C 82.02 116.59 80.23 115.06 81.77 111.99 L 90.46 94.36 Z" fill="none" stroke="#7F8CC4" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.95" />
     <path d="M 88.67 84.13 L 99.4 84.13" fill="none" stroke="#7F8CC4" stroke-width="3.07" stroke-linecap="round" stroke-linejoin="round" />
     <ellipse cx="90.97" cy="110.97" rx="1.41" ry="1.41" fill="#FFFFFF" fill-opacity="0.85" />

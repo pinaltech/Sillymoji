@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9d1-200d-1f373 desc-1f9d1-200d-1f373">
   <title id="title-1f9d1-200d-1f373">Cook (U+1F9D1 U+200D U+1F373)</title>
-  <desc id="desc-1f9d1-200d-1f373">Sillymoji cook emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f9d1-200d-1f373">Sillymoji cook emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a pleated toque, a folded pink neckerchief and a double-breasted jacket.</desc>
 
   <defs>
     <linearGradient id="s1f9d1-200d-1f373-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="84.72" x2="64" y2="93.48">
@@ -11,6 +11,12 @@
     <clipPath id="s1f9d1-200d-1f373-clip-torso-a1">
       <path d="M 27.4 109.83 L 27.4 106.32 C 27.4 100.37 42.04 86.48 64 86.48 C 85.96 86.48 100.6 100.37 100.6 106.32 L 100.6 109.83 Q 100.6 118 92.43 118 L 35.57 118 Q 27.4 118 27.4 109.83 Z" />
     </clipPath>
+    <radialGradient id="s1f9d1-200d-1f373-kerchief-a1" gradientUnits="userSpaceOnUse" cx="62.32" cy="91.85" r="19.97" fx="57.27" fy="86.62">
+      <stop offset="0%" stop-color="#FF6EA6" />
+      <stop offset="34%" stop-color="#FF6EA6" />
+      <stop offset="74%" stop-color="#DE3885" />
+      <stop offset="100%" stop-color="#9C1E63" />
+    </radialGradient>
     <radialGradient id="s1f9d1-200d-1f373-cbt-136-a1" gradientUnits="userSpaceOnUse" cx="57.18" cy="103.64" r="3.33" fx="56.34" fy="102.52">
       <stop offset="0%" stop-color="#2EA6FF" />
       <stop offset="34%" stop-color="#2EA6FF" />
@@ -107,7 +113,7 @@
     <g clip-path="url(#s1f9d1-200d-1f373-clip-underhat-a1)"><path d="M 40.65 57.29 C 41.23 38.02 50.57 29.38 64 29.38 C 77.43 29.38 86.77 38.02 87.35 57.29 C 88.05 68.96 88.99 78.3 86.65 84.72 C 83.85 89.98 75.68 91.73 64 91.73 C 52.32 91.73 44.15 89.98 41.35 84.72 C 39.01 78.3 39.95 68.96 40.65 57.29 Z" fill="url(#s1f9d1-200d-1f373-hair-dark-a1)" /></g>
     <path d="M 27.4 109.83 L 27.4 106.32 C 27.4 100.37 42.04 86.48 64 86.48 C 85.96 86.48 100.6 100.37 100.6 106.32 L 100.6 109.83 Q 100.6 118 92.43 118 L 35.57 118 Q 27.4 118 27.4 109.83 Z" fill="url(#s1f9d1-200d-1f373-shirt-a1)" />
     <path d="M 57.58 78.3 L 57.58 85.54 C 57.58 86.2 57.58 86.71 57.58 87.64 L 64 94.65 L 70.42 87.64 C 70.42 86.71 70.42 86.2 70.42 85.54 L 70.42 78.3 Z" fill="url(#s1f9d1-200d-1f373-neck-a1)" />
-    <g clip-path="url(#s1f9d1-200d-1f373-clip-torso-a1)"><path d="M 53.49 85.31 L 74.51 85.31 L 64 101.65 Z" fill="#FF6EA6" /></g>
+    <g clip-path="url(#s1f9d1-200d-1f373-clip-torso-a1)"><path d="M 53.49 85.31 L 74.51 85.31 L 64 101.65 Z" fill="url(#s1f9d1-200d-1f373-kerchief-a1)" /><path d="M 57.7 85.31 Q 60.96 91.15 63.07 98.15 M 70.3 85.31 Q 67.04 91.15 64.93 98.15" fill="none" stroke="#9C1E63" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" /></g>
     <g clip-path="url(#s1f9d1-200d-1f373-clip-torso-a1)"><path d="M 53.96 96.98 L 53.96 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><path d="M 74.04 96.98 L 74.04 122.67" fill="none" stroke="#A7B2DB" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /></g>
     <ellipse cx="57.46" cy="103.99" rx="1.75" ry="1.75" fill="url(#s1f9d1-200d-1f373-cbt-136-a1)" />
     <ellipse cx="57.46" cy="112.16" rx="1.75" ry="1.75" fill="url(#s1f9d1-200d-1f373-cbt-143-a1)" />

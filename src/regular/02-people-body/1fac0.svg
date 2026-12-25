@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fac0 desc-1fac0">
   <title id="title-1fac0">Anatomical Heart (U+1FAC0) — Sillymoji v0.1.0</title>
-  <desc id="desc-1fac0">Lineless Sillymoji anatomical heart emoji: an anatomical heart with red, blue and pink vessels, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
+  <desc id="desc-1fac0">Lineless Sillymoji anatomical heart emoji: an anatomical heart with open red, blue and pink vessels and branching coronary arteries, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.</desc>
 
   <defs>
     <radialGradient id="s1fac0-fill-ve" gradientUnits="userSpaceOnUse" cx="44.52" cy="37.3" r="48.79" fx="35.23" fy="14.34">
@@ -59,18 +59,21 @@
       <stop offset="50%" stop-color="#FF78A8" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF78A8" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s1fac0-clip-heart-art">
-      <path d="M 62 114 C 57.33 111.83 49.67 106.33 44 100 C 38.33 93.67 31 84 28 76 C 25 68 24.33 58.17 26 52 C 27.67 45.83 33.17 41 38 39 C 42.83 37 50.33 40.67 55 40 C 59.67 39.33 61.17 35.67 66 35 C 70.83 34.33 78.5 33.17 84 36 C 89.5 38.83 96.5 45.33 99 52 C 101.5 58.67 101.5 68 99 76 C 96.5 84 88.5 93.83 84 100 C 79.5 106.17 75.67 110.67 72 113 C 68.33 115.33 66.67 116.17 62 114 Z" />
-    </clipPath>
-    <filter id="s1fac0-blur-0_7" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-      <feGaussianBlur stdDeviation="0.7" />
-    </filter>
     <clipPath id="s1fac0-clip-heart-art2">
       <path d="M 62 114 C 57.33 111.83 49.67 106.33 44 100 C 38.33 93.67 31 84 28 76 C 25 68 24.33 58.17 26 52 C 27.67 45.83 33.17 41 38 39 C 42.83 37 50.33 40.67 55 40 C 59.67 39.33 61.17 35.67 66 35 C 70.83 34.33 78.5 33.17 84 36 C 89.5 38.83 96.5 45.33 99 52 C 101.5 58.67 101.5 68 99 76 C 96.5 84 88.5 93.83 84 100 C 79.5 106.17 75.67 110.67 72 113 C 68.33 115.33 66.67 116.17 62 114 Z" />
     </clipPath>
     <filter id="s1fac0-blur-0_4" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.4" />
     </filter>
+    <clipPath id="s1fac0-clip-heart-art">
+      <path d="M 62 114 C 57.33 111.83 49.67 106.33 44 100 C 38.33 93.67 31 84 28 76 C 25 68 24.33 58.17 26 52 C 27.67 45.83 33.17 41 38 39 C 42.83 37 50.33 40.67 55 40 C 59.67 39.33 61.17 35.67 66 35 C 70.83 34.33 78.5 33.17 84 36 C 89.5 38.83 96.5 45.33 99 52 C 101.5 58.67 101.5 68 99 76 C 96.5 84 88.5 93.83 84 100 C 79.5 106.17 75.67 110.67 72 113 C 68.33 115.33 66.67 116.17 62 114 Z" />
+    </clipPath>
+    <filter id="s1fac0-blur-0_5" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.5" />
+    </filter>
+    <clipPath id="s1fac0-clip-heart-twigs">
+      <path d="M 62 114 C 57.33 111.83 49.67 106.33 44 100 C 38.33 93.67 31 84 28 76 C 25 68 24.33 58.17 26 52 C 27.67 45.83 33.17 41 38 39 C 42.83 37 50.33 40.67 55 40 C 59.67 39.33 61.17 35.67 66 35 C 70.83 34.33 78.5 33.17 84 36 C 89.5 38.83 96.5 45.33 99 52 C 101.5 58.67 101.5 68 99 76 C 96.5 84 88.5 93.83 84 100 C 79.5 106.17 75.67 110.67 72 113 C 68.33 115.33 66.67 116.17 62 114 Z" />
+    </clipPath>
   </defs>
 
   <g id="layer-body-part">
@@ -82,7 +85,11 @@
     <g clip-path="url(#s1fac0-clip-pu)"><rect x="62" y="52.86" width="52.8" height="16.89" fill="url(#s1fac0-bnc-pu)" /></g>
     <path d="M 62 114 C 57.33 111.83 49.67 106.33 44 100 C 38.33 93.67 31 84 28 76 C 25 68 24.33 58.17 26 52 C 27.67 45.83 33.17 41 38 39 C 42.83 37 50.33 40.67 55 40 C 59.67 39.33 61.17 35.67 66 35 C 70.83 34.33 78.5 33.17 84 36 C 89.5 38.83 96.5 45.33 99 52 C 101.5 58.67 101.5 68 99 76 C 96.5 84 88.5 93.83 84 100 C 79.5 106.17 75.67 110.67 72 113 C 68.33 115.33 66.67 116.17 62 114 Z" fill="url(#s1fac0-fill-body)" fill-opacity="1" />
     <g clip-path="url(#s1fac0-clip-body)"><rect x="24" y="90.3" width="77" height="28.86" fill="url(#s1fac0-bnc-body)" /></g>
-    <g clip-path="url(#s1fac0-clip-heart-art)"><g fill="none" stroke="#FF78A8" stroke-opacity="0.55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_7)"><path d="M 54 46 C 55 50 57 61.67 60 70 C 63 78.33 70 91.67 72 96" /><path d="M 78 44 C 79.33 47.33 85.33 57 86 64 C 86.67 71 82.67 82.33 82 86" /><path d="M 40 58 C 41 61 43 69.67 46 76 C 49 82.33 56 92.67 58 96" /></g></g>
-    <g clip-path="url(#s1fac0-clip-heart-art2)"><g fill="none" stroke="#9C1143" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_4)"><path d="M 52.8 44.8 C 53.8 48.8 55.8 60.47 58.8 68.8 C 61.8 77.13 68.8 90.47 70.8 94.8" /></g></g>
+    <ellipse cx="33" cy="14.5" rx="4.8" ry="2.6" transform="rotate(0 33 14.5)" fill="#2D32A6" fill-opacity="0.65" />
+    <ellipse cx="88.3" cy="22" rx="2.6" ry="4.8" transform="rotate(32 88.3 22)" fill="#9C1143" fill-opacity="0.65" />
+    <ellipse cx="107.4" cy="28.8" rx="2.3" ry="4.2" transform="rotate(-10 107.4 28.8)" fill="#9C1E63" fill-opacity="0.65" />
+    <g clip-path="url(#s1fac0-clip-heart-art2)"><g fill="none" stroke="#9C1143" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_4)"><path d="M 50.8 34.8 C 51.47 38.13 53.13 48.13 54.8 54.8 C 56.47 61.47 58.13 67.8 60.8 74.8 C 63.47 81.8 69.13 93.13 70.8 96.8" /></g></g>
+    <g clip-path="url(#s1fac0-clip-heart-art)"><g fill="none" stroke="#FF78A8" stroke-opacity="0.6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_5)"><path d="M 52 36 C 52.67 39.33 54.33 49.33 56 56 C 57.67 62.67 59.33 69 62 76 C 64.67 83 70.33 94.33 72 98" /></g></g>
+    <g clip-path="url(#s1fac0-clip-heart-twigs)"><g fill="none" stroke="#FF78A8" stroke-opacity="0.55" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" filter="url(#s1fac0-blur-0_4)"><path d="M 55.5 54 C 53.92 56 48.25 61.67 46 66 C 43.75 70.33 42.67 77.67 42 80" /><path d="M 61 73 C 60 74.83 56 80.5 55 84 C 54 87.5 55 92.33 55 94" /><path d="M 58 62 C 60.33 63.33 68.5 66.33 72 70 C 75.5 73.67 77.83 81.67 79 84" /><path d="M 88 34 C 88.17 37 89.67 46.67 89 52 C 88.33 57.33 84.83 63.67 84 66" /></g></g>
   </g>
 </svg>

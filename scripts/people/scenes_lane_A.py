@@ -130,9 +130,13 @@ def bath(doc, skin):
     for (x, y, r) in [(26, 78, 7.4), (38, 74, 6), (50, 80, 7), (80, 79, 7.4), (92, 73, 6.6), (103, 79, 7), (66, 82, 6), (116, 82, 5)]:
         a.add("front", aell(x, y, r, r, doc.radial(f"b{int(x)}", x - r * 0.2, y - r * 0.3, r * 1.4, [(0, "#FFFFFF"), (60, "#E6FBFF"), (100, "#B0F3FF")])))
         a.add("front", aell(x - r * 0.3, y - r * 0.35, r * 0.28, r * 0.2, "#FFFFFF", ' fill-opacity="0.95"'))
+    for x in (30, 98):
+        for dx in (-2.4, 2.4):
+            a.add("front", f'<path d="M {x + dx * 1.25} 118.6 L {x + dx} 115" fill="none" stroke="{WARDROBE["gold"]["deep"]}" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />')
     # rubber duck
     duck = doc.radial("duck", 99, 76, 22, [(0, "#FFF29A"), (50, "#FFE03D"), (100, "#FF9F2E")])
     a.add("front", aell(98, 84.6, 11, 7.6, duck))
+    a.add("front", apath("M 90.6 81.6 C 95 79.8 101 81 102.6 85 C 99 88.6 92.4 87.8 90.6 81.6 Z", "#FF9F2E", ' fill-opacity="0.6"'))
     a.add("front", aell(104, 72.2, 6.4, 6.4, duck))
     a.add("front", apath("M 109.6 72 C 114 70.6 116 72 116 73.6 C 114 75.4 111 75.2 109.6 74.4 Z", "#FF6EA6"))
     a.add("front", aell(105.2, 70.2, 1.1, 1.3, PLUM))
@@ -143,17 +147,23 @@ def bed(doc, skin):
     a = Actor(doc, cx=64, cy=60, s=0.84, skin=skin, gender="person", hair="chestnut", style="bob", shirt="white", eyes="closed", bottom=100.0, hw=15.0, tilt=0.0)
     a.parts["back"].append(apath("M 12 70 L 12 22 C 12 12 24 10 64 10 C 104 10 116 12 116 22 L 116 70 Z", aradial(doc, "headb", "brown", 12, 10, 116, 70)))
     a.parts["back"].append(apath("M 20 70 L 20 26 C 20 20 30 18 64 18 C 98 18 108 20 108 26 L 108 70 Z", "#FFFFFF", ' fill-opacity="0.12"'))
+    wood = WARDROBE["brown"]["deep"]
+    line = lambda d, c, w, op: f'<path d="{d}" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="{w}" stroke-linecap="round" />'
+    a.parts["back"].append(line("M 42 18.6 L 42 60 M 86 18.6 L 86 60", wood, 1.2, 0.35))
     pillow = aradial(doc, "pillow", "white", 14, 52, 114, 96)
     pillow_d = "M 20 60 C 20 50 40 46 64 46 C 88 46 108 50 108 60 L 110 80 C 110 90 90 94 64 94 C 38 94 18 90 18 80 Z"
     a.parts["back"].append(apath(pillow_d, pillow))
+    a.parts["back"].append(line("M 21.4 80 L 23 61 C 23.4 53.4 42 49.4 64 49.4 C 86 49.4 104.6 53.4 105 61 L 106.6 80", WARDROBE["white"]["deep"], 1.1, 0.8))
     quilt = aradial(doc, "quilt", "blue", 8, 78, 120, 116)
     qd = "M 10 90 C 19 76 34 80 46 84 C 56 87 72 87 82 84 C 94 80 108 76 118 90 L 118 112 L 10 112 Z"
     a.add("front", f'<g clip-path="{doc.clip("clip-pillow", apath(pillow_d, "#FFFFFF"))}">' + ashadow(doc, qd, 0.22, 2.0, -1.6) + "</g>")
     a.add("front", apath(qd, quilt))
     qc = doc.clip("clip-quilt", f'<path d="{qd}" />')
-    stripes = "".join(abar(x, 82, x - 8, 116, 5.4, "#FFD4E6", ' fill-opacity="0.35"') for x in (24, 44, 64, 84, 104))
-    a.add("front", f'<g clip-path="{qc}">{stripes}</g>')
+    stripes = "".join(apath(f"M {x + 0.6} 74 L {x + 6} 74 L {x - 5} 118 L {x - 10.4} 118 Z", "#FFD4E6", ' fill-opacity="0.35"') for x in (24, 44, 64, 84, 104))
+    hem = line("M 10 95 C 19 81 34 85 46 89 C 56 92 72 92 82 89 C 94 85 108 81 118 95", WARDROBE["blue"]["deep"], 1.2, 0.45)
+    a.add("front", f'<g clip-path="{qc}">{stripes}{hem}</g>')
     a.add("front", apath("M 10 106 L 118 106 L 118 114 C 118 117 116 118 113 118 L 15 118 C 12 118 10 117 10 114 Z", aradial(doc, "foot", "brown", 10, 106, 118, 118)))
+    a.add("front", line("M 13 109.6 L 115 109.6", wood, 1.2, 0.35))
     return a
 
 
@@ -214,13 +224,18 @@ def merperson(doc, skin, gender):
     a.parts["back"].append(apath(tail, tg))
     tc = doc.clip("clip-tail", f'<path d="{tail}" />')
     sc = ""
-    for r_ in range(4):
-        for c_ in range(4):
+    for r_, cols in enumerate((4, 4, 6, 6)):   # the lower rows follow the tail round its bend
+        for c_ in range(cols):
             x, y = 36 + dx + c_ * 12 + (6 if r_ % 2 else 0), 84 + r_ * 8.5
             sc += f'<path d="M {x - 5} {y - 2} C {x - 5} {y + 4} {x + 5} {y + 4} {x + 5} {y - 2}" fill="none" stroke="#1D4BB8" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round" />'
     a.parts["back"].append(f'<g clip-path="{tc}">{sc}</g>')
     fin = aradial(doc, "fin", "pink", 94 + dx, 70, 114 + dx, 116, 0.9)
-    a.parts["back"].append(apath(sh("M 99 94 C 93 84 93 72 100 66 C 104 72 107 76 110 78 C 111 72 114 69 117 69 C 118 80 113 92 102 97 Z"), fin, ' fill-opacity="0.95"'))
+    fin_d = sh("M 99 94 C 93 84 93 72 100 66 C 104 72 107 76 110 78 C 111 72 114 69 117 69 C 118 80 113 92 102 97 Z")
+    a.parts["back"].append(apath(fin_d, fin, ' fill-opacity="0.95"'))
+    fc = doc.clip("clip-fin", f'<path d="{fin_d}" />')
+    rays = "".join(f'<path d="{sh(d)}" fill="none" stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round" />'
+                   for d in ("M 100.6 95 C 97.4 87 97 79 99.6 71.6", "M 101 95 C 101.4 88 102.6 82 104.4 77.6", "M 101.6 95.6 C 107 90 111.6 83.6 114 74.6"))
+    a.parts["back"].append(f'<g clip-path="{fc}">{rays}</g>')
     # waistline wrap where torso meets tail
     a.add("outfit", apath(sh("M 27 74 C 38 79 62 79 73 74 L 73 82 C 62 86 38 86 27 82 Z"), aradial(doc, "waist", "pink" if gender == "woman" else "teal", 26 + dx, 72, 74 + dx, 86), ' fill-opacity="0.0"'))
     # arms: grow seamlessly from inside the bare shoulders (using torso's shared skin gradient, drawn behind torso so
@@ -316,15 +331,18 @@ def feeding(doc, T, gender, bottle):
     bx, by = (93, 84) if bottle else (91.5, 83.5)
     a.add("front", on_adult(f'<circle cx="{bx - 1.5}" cy="{by + 1}" r="15.5" fill="{mix(SKIN[skin]["edge"], "#2D1236", 0.35)}" fill-opacity="0.55" filter="{doc.blur(1.8)}" />'))
     a.add("front", cradled_baby(doc, skin, bx, by, 14.5, 14 if bottle else 8))
+    on_sleeve = lambda path, xml, key: f'<g mask="{doc.mask(key, stroke(path, 11.5, "#FFFFFF"))}">{xml}</g>'
+    cuff = lambda d: stroke(d, 1.3, w["deep"], ' stroke-opacity="0.5"')
     # fold of the blanket round the neck, then the near arm under the bundle with the hand round the legs
     a.add("front", stroke("M 80 92 C 88 98 98 98 104 91", 7.0, bg))
+    a.add("front", stroke("M 80 93.6 C 88 99.4 98 99.6 104.6 92.6", 1.0, teal["deep"], ' stroke-opacity="0.45"'))
     arm = "M 99 101 C 98 109 86 113 60 113.5"
     hg = doc.radial("cradle", 44, 108, 14, skin_stops(skin), fx=40, fy=103)
     a.add("front", f'<g clip-path="{clip}">' + stroke(arm, 13, "#2D1236", f' stroke-opacity="0.34" transform="translate(0 -2)" filter="{doc.blur(1.8)}"') + "</g>")
     for dy, ln in ((-4.6, 12.5), (-0.4, 14.5), (3.6, 12.5)):
         a.add("front", abar(56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, hg) + tube_abs(doc, 56, 112 + dy * 0.8, 56 - ln, 109.4 + dy, 4.6, ("skin", skin)))
     a.add("front", aell(56, 111.8, 6.2, 6.0, hg))
-    a.add("front", stroke(arm, 11.5, sleeve))
+    a.add("front", stroke(arm, 11.5, sleeve) + on_sleeve(arm, cuff("M 61.5 106 Q 58.8 113.5 61.5 121"), "cradle-sleeve"))
     if bottle:
         # teat in the baby's mouth, the bottle tilted down to it, the other hand round its base
         ux, uy = -0.95, -0.31
@@ -346,7 +364,8 @@ def feeding(doc, T, gender, bottle):
             px, py = hx + t_ * -ux * 4.0, hy + t_ * -uy * 4.0
             q = (px - 1.0, py + 4.0, px - 1.0 + 0.3 * ln, py + 4.0 - 0.95 * ln)
             a.add("front", abar(*q, 4.2, hb) + tube_abs(doc, *q, 4.2, ("skin", skin)))
-        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve))
+        a.add("front", stroke("M 32 82 Q 33 100 50.5 88.5", 11.5, sleeve)
+              + on_sleeve("M 32 82 Q 33 100 50.5 88.5", cuff("M 43.6 84.6 Q 49.2 89 50.4 97"), "bottle-sleeve"))
     return a
 
 

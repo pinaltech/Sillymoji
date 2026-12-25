@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f575-1f3fe desc-1f575-1f3fe">
   <title id="title-1f575-1f3fe">Detective: Medium-Dark Skin Tone (U+1F575 U+1F3FE)</title>
-  <desc id="desc-1f575-1f3fe">Sillymoji detective: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f575-1f3fe">Sillymoji detective: medium-dark skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a fedora, a buttoned trench coat and a magnifying glass.</desc>
 
   <defs>
     <radialGradient id="s1f575-1f3fe-inner-a1" gradientUnits="userSpaceOnUse" cx="62.19" cy="88.23" r="21.52" fx="56.75" fy="81.49">
@@ -47,6 +47,9 @@
       <stop offset="74%" stop-color="#854434" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
+    <clipPath id="s1f575-1f3fe-clip-shirt-a1">
+      <path d="M 23.33 108.12 L 23.33 105.49 C 23.33 98.77 39.59 83.1 64 83.1 C 88.41 83.1 104.67 98.77 104.67 105.49 L 104.67 108.12 Q 104.67 117.34 95.58 117.34 L 32.42 117.34 Q 23.33 117.34 23.33 108.12 Z" />
+    </clipPath>
     <clipPath id="s1f575-1f3fe-clip-head-a1">
       <ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" />
     </clipPath>
@@ -145,6 +148,8 @@
     <path d="M 60.64 84.41 L 67.36 84.41 L 66.69 89.16 L 61.31 89.16 Z" fill="#9C1143" />
     <g clip-path="url(#s1f575-1f3fe-clip-torso-a1)"><path d="M 51.36 80.86 L 40.29 82.97 L 53.73 107.46 L 60.05 99.56 Z" fill="url(#s1f575-1f3fe-tr-1-a1)" /></g>
     <g clip-path="url(#s1f575-1f3fe-clip-torso-a1)"><path d="M 76.64 80.86 L 87.71 82.97 L 74.27 107.46 L 67.95 99.56 Z" fill="url(#s1f575-1f3fe-tr1-a1)" /></g>
+    <g clip-path="url(#s1f575-1f3fe-clip-shirt-a1)"><path d="M 40.29 81.91 L 53.73 107.46 L 63.47 108.78 M 87.71 81.91 L 74.27 107.46 L 64.53 108.78 M 64 108.78 L 64 119.32" fill="none" stroke="#54222D" stroke-width="1.05" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.6" /></g>
+    <ellipse cx="67.69" cy="113.52" rx="1.71" ry="1.71" fill="#54222D" />
     <ellipse cx="41.21" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1f575-1f3fe-ear-1f3fe)" />
     <ellipse cx="86.79" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1f575-1f3fe-ear-1f3fe)" />
     <ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" fill="url(#s1f575-1f3fe-skin-a1)" />

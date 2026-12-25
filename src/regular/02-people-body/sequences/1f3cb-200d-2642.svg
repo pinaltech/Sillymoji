@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3cb-200d-2642 desc-1f3cb-200d-2642">
   <title id="title-1f3cb-200d-2642">Man Lifting Weights (U+1F3CB U+200D U+2642) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f3cb-200d-2642">Lineless Sillymoji man lifting weights emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f3cb-200d-2642">Lineless Sillymoji man lifting weights emoji: a compact full-body figure with clenched teeth, lifting a barbell with stacked plates, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f3cb-200d-2642-skin-r1" gradientUnits="userSpaceOnUse" cx="64.28" cy="94.62" r="35.69" fx="54.97" fy="80.11">
@@ -192,6 +192,12 @@
       <stop offset="50%" stop-color="#7A4E94" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#7A4E94" stop-opacity="0" />
     </radialGradient>
+    <mask id="s1f3cb-200d-2642-on-plate0" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 19.68 11.93 L 26.92 11.93 L 26.92 32.83 L 19.68 32.83 Z" fill="#FFFFFF" /><path d="M 19.68 11.93 L 26.92 11.93 L 26.92 32.83 L 19.68 32.83 Z" fill="none" stroke="#0A0006" stroke-width="0.8" />
+    </mask>
+    <mask id="s1f3cb-200d-2642-on-bar" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 16.87 24.71 L 110.13 24.71 A 2.33 2.33 0 0 0 110.13 20.05 L 16.87 20.05 A 2.33 2.33 0 1 0 16.87 24.71 Z" fill="#FFFFFF" /><path d="M 16.87 24.71 L 110.13 24.71 A 2.33 2.33 0 0 0 110.13 20.05 L 16.87 20.05 A 2.33 2.33 0 1 0 16.87 24.71 Z" fill="none" stroke="#0A0006" stroke-width="0.8" />
+    </mask>
     <radialGradient id="s1f3cb-200d-2642-fill-plate1" gradientUnits="userSpaceOnUse" cx="104.06" cy="22.38" r="17.77" fx="102.11" fy="14.02">
       <stop offset="0%" stop-color="#4A3B61" />
       <stop offset="35%" stop-color="#4A3B61" />
@@ -206,6 +212,9 @@
       <stop offset="50%" stop-color="#7A4E94" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#7A4E94" stop-opacity="0" />
     </radialGradient>
+    <mask id="s1f3cb-200d-2642-on-plate1" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 100.08 11.93 L 107.32 11.93 L 107.32 32.83 L 100.08 32.83 Z" fill="#FFFFFF" /><path d="M 100.08 11.93 L 107.32 11.93 L 107.32 32.83 L 100.08 32.83 Z" fill="none" stroke="#0A0006" stroke-width="0.8" />
+    </mask>
     <mask id="s1f3cb-200d-2642-under-6" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 59.48 89.76 L 67.52 89.76 A 6.27 6.27 0 0 0 67.52 77.22 L 59.48 77.22 A 6.27 6.27 0 1 0 59.48 89.76 Z" fill="#FFFFFF" /><path d="M 52.76 80.18 L 44.91 93.26 A 5.63 5.63 0 0 0 54.23 99.54 L 63.41 87.36 A 6.43 6.43 0 1 0 52.76 80.18 Z" fill="#FFFFFF" /><path d="M 44.25 97.44 L 47.55 111.51 A 4.82 4.82 0 0 0 57.03 109.83 L 55.32 95.49 A 5.63 5.63 0 1 0 44.25 97.44 Z" fill="#FFFFFF" /><path d="M 63.59 87.36 L 72.77 99.54 A 5.63 5.63 0 0 0 82.09 93.26 L 74.24 80.18 A 6.43 6.43 0 1 0 63.59 87.36 Z" fill="#FFFFFF" /><path d="M 71.68 95.49 L 69.97 109.83 A 4.82 4.82 0 0 0 79.45 111.51 L 82.75 97.44 A 5.63 5.63 0 1 0 71.68 95.49 Z" fill="#FFFFFF" /><path d="M 49.35 117 L 55.14 117 A 3.86 3.86 0 0 0 55.14 109.28 L 49.35 109.28 A 3.86 3.86 0 1 0 49.35 117 Z" fill="#FFFFFF" /><path d="M 71.86 117 L 77.65 117 A 3.86 3.86 0 0 0 77.65 109.28 L 71.86 109.28 A 3.86 3.86 0 1 0 71.86 117 Z" fill="#FFFFFF" /><path d="M 68.92 61.88 L 67.49 50.81 A 4.02 4.02 0 0 0 59.51 50.81 L 58.08 61.88 A 5.47 5.47 0 1 0 68.92 61.88 Z" fill="#FFFFFF" /><path d="M 51.18 64.05 L 52.37 71.91 A 11.26 11.26 0 0 0 74.63 71.91 L 75.82 64.05 A 12.46 12.46 0 1 0 51.18 64.05 Z" fill="#FFFFFF" /><path d="M 52.3 71.39 L 53.42 82.13 A 10.13 10.13 0 0 0 73.58 82.13 L 74.7 71.39 A 11.26 11.26 0 1 0 52.3 71.39 Z" fill="#FFFFFF" /><ellipse cx="63.5" cy="43.29" rx="11.26" ry="13.83" fill="#FFFFFF" /><path d="M 48.83 53.16 L 42.19 47.32 A 4.26 4.26 0 0 0 36.44 53.61 L 42.82 59.71 A 4.44 4.44 0 1 0 48.83 53.16 Z" fill="#FFFFFF" /><path d="M 43.58 49.81 L 40.05 28.96 A 3.94 3.94 0 0 0 32.26 30.16 L 35.16 51.11 A 4.26 4.26 0 1 0 43.58 49.81 Z" fill="#FFFFFF" /><path d="M 56.93 60.29 L 48.83 53.16 A 4.44 4.44 0 0 0 42.82 59.71 L 50.63 67.16 A 4.66 4.66 0 1 0 56.93 60.29 Z" fill="#FFFFFF" /><path d="M 84.18 59.71 L 90.56 53.61 A 4.26 4.26 0 0 0 84.81 47.32 L 78.17 53.16 A 4.44 4.44 0 1 0 84.18 59.71 Z" fill="#FFFFFF" /><path d="M 91.84 51.11 L 94.74 30.16 A 3.94 3.94 0 0 0 86.95 28.96 L 83.42 49.81 A 4.26 4.26 0 1 0 91.84 51.11 Z" fill="#FFFFFF" /><path d="M 76.37 67.16 L 84.18 59.71 A 4.44 4.44 0 0 0 78.17 53.16 L 70.07 60.29 A 4.66 4.66 0 1 0 76.37 67.16 Z" fill="#FFFFFF" />
     </mask>
@@ -276,8 +285,12 @@
 <g clip-path="url(#s1f3cb-200d-2642-clip-bar)"><rect x="14.53" y="20.05" width="97.93" height="2.8" fill="url(#s1f3cb-200d-2642-crn-bar)" /></g>
 <path d="M 19.68 11.93 L 26.92 11.93 L 26.92 32.83 L 19.68 32.83 Z" fill="url(#s1f3cb-200d-2642-fill-plate0)" fill-opacity="1" />
 <g clip-path="url(#s1f3cb-200d-2642-clip-plate0)"><rect x="17.68" y="26.56" width="11.24" height="9.11" fill="url(#s1f3cb-200d-2642-bnc-plate0)" /></g>
+<g mask="url(#s1f3cb-200d-2642-on-plate0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 22.09 10.32 C 22.09 14.34 22.09 30.42 22.09 34.44" stroke="#1E1129" stroke-opacity="0.8" stroke-width="0.88" /><path d="M 24.5 10.32 C 24.5 14.34 24.5 30.42 24.5 34.44" stroke="#1E1129" stroke-opacity="0.8" stroke-width="0.88" /></g>
+<g mask="url(#s1f3cb-200d-2642-on-bar)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 28.12 18.36 C 28.12 19.7 28.12 25.06 28.12 26.4" stroke="#505C84" stroke-opacity="0.9" stroke-width="1.93" /></g>
 <path d="M 100.08 11.93 L 107.32 11.93 L 107.32 32.83 L 100.08 32.83 Z" fill="url(#s1f3cb-200d-2642-fill-plate1)" fill-opacity="1" />
 <g clip-path="url(#s1f3cb-200d-2642-clip-plate1)"><rect x="98.08" y="26.56" width="11.24" height="9.11" fill="url(#s1f3cb-200d-2642-bnc-plate1)" /></g>
+<g mask="url(#s1f3cb-200d-2642-on-plate1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 102.5 10.32 C 102.5 14.34 102.5 30.42 102.5 34.44" stroke="#1E1129" stroke-opacity="0.8" stroke-width="0.88" /><path d="M 104.91 10.32 C 104.91 14.34 104.91 30.42 104.91 34.44" stroke="#1E1129" stroke-opacity="0.8" stroke-width="0.88" /></g>
+<g mask="url(#s1f3cb-200d-2642-on-bar)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 98.88 18.36 C 98.88 19.7 98.88 25.06 98.88 26.4" stroke="#505C84" stroke-opacity="0.9" stroke-width="1.93" /></g>
 <g mask="url(#s1f3cb-200d-2642-under-6)"><g filter="url(#s1f3cb-200d-2642-blur-1p6)" opacity="0.27" transform="translate(1.4 2.4)"><path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="#C2661F" /><path d="M 89.23 27.05 L 92.45 27.05 A 4.34 4.34 0 0 0 92.45 18.36 L 89.23 18.36 A 4.34 4.34 0 1 0 89.23 27.05 Z" fill="#C2661F" /></g><g filter="url(#s1f3cb-200d-2642-blur-0p9)" opacity="0.22" transform="translate(0.7 1.2)"><path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="#A64E29" /><path d="M 89.23 27.05 L 92.45 27.05 A 4.34 4.34 0 0 0 92.45 18.36 L 89.23 18.36 A 4.34 4.34 0 1 0 89.23 27.05 Z" fill="#A64E29" /></g></g>
 <g mask="url(#s1f3cb-200d-2642-union-r6)"><g filter="url(#s1f3cb-200d-2642-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="#C2661F" /></g></g>
 <path d="M 34.55 27.05 L 37.77 27.05 A 4.34 4.34 0 0 0 37.77 18.36 L 34.55 18.36 A 4.34 4.34 0 1 0 34.55 27.05 Z" fill="url(#s1f3cb-200d-2642-skin-r6)" />

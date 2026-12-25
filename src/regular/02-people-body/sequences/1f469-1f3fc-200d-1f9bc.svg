@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f469-1f3fc-200d-1f9bc desc-1f469-1f3fc-200d-1f9bc">
   <title id="title-1f469-1f3fc-200d-1f9bc">Woman in Motorized Wheelchair: Medium-light Skin Tone (U+1F469 U+1F3FC U+200D U+1F9BC) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f469-1f3fc-200d-1f9bc">Lineless Sillymoji woman in motorized wheelchair: medium-light skin tone emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f469-1f3fc-200d-1f9bc">Lineless Sillymoji woman in motorized wheelchair: medium-light skin tone emoji: a compact full-body figure in a power wheelchair with a joystick, battery base and ringed drive wheel, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f469-1f3fc-200d-1f9bc-fill-base" gradientUnits="userSpaceOnUse" cx="74.43" cy="93.34" r="25.9" fx="66.21" fy="87.61">
@@ -17,6 +17,9 @@
       <stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
     </radialGradient>
+    <clipPath id="s1f469-1f3fc-200d-1f9bc-clip-base-lid">
+      <path d="M 57.68 86.17 C 59.24 85.34 82.78 85.86 84.56 86.17 C 86.34 86.49 88.04 90.71 88.14 91.55 C 88.25 92.39 88.13 99.99 86.35 100.51 C 84.57 101.03 59.35 101.35 57.68 100.51 C 56 99.67 56.11 87.01 57.68 86.17 Z" />
+    </clipPath>
     <radialGradient id="s1f469-1f3fc-200d-1f9bc-skin-r1" gradientUnits="userSpaceOnUse" cx="60.93" cy="82.5" r="34.29" fx="51.99" fy="70.73">
       <stop offset="0%" stop-color="#9E5CFF" />
       <stop offset="35%" stop-color="#9E5CFF" />
@@ -276,6 +279,7 @@
 <path d="M 55.88 87.07 L 48.71 102.3 L 39.75 103.2" fill="none" stroke="#82759E" stroke-opacity="1.0" stroke-width="3.58" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M 57.68 86.17 C 59.24 85.34 82.78 85.86 84.56 86.17 C 86.34 86.49 88.04 90.71 88.14 91.55 C 88.25 92.39 88.13 99.99 86.35 100.51 C 84.57 101.03 59.35 101.35 57.68 100.51 C 56 99.67 56.11 87.01 57.68 86.17 Z" fill="url(#s1f469-1f3fc-200d-1f9bc-fill-base)" fill-opacity="1" />
 <g clip-path="url(#s1f469-1f3fc-200d-1f9bc-clip-base)"><rect x="55.68" y="96.21" width="34.47" height="6.88" fill="url(#s1f469-1f3fc-200d-1f9bc-bnc-base)" /></g>
+<g clip-path="url(#s1f469-1f3fc-200d-1f9bc-clip-base-lid)"><path d="M 50.51 91.01 L 95.31 91.01" fill="none" stroke="#401C8C" stroke-opacity="0.6" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round" /></g>
 <g mask="url(#s1f469-1f3fc-200d-1f9bc-union-r1)"><g filter="url(#s1f469-1f3fc-200d-1f9bc-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><ellipse cx="68.43" cy="76.31" rx="10.4" ry="8.07" fill="#401C8C" /></g></g>
 <ellipse cx="68.43" cy="76.31" rx="10.4" ry="8.07" fill="url(#s1f469-1f3fc-200d-1f9bc-skin-r1)" />
 <g mask="url(#s1f469-1f3fc-200d-1f9bc-union-r1)"><g filter="url(#s1f469-1f3fc-200d-1f9bc-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 64.22 70.07 L 47.28 71.56 A 6.27 6.27 0 0 0 47.72 84.08 L 64.72 84.38 A 7.17 7.17 0 1 0 64.22 70.07 Z" fill="#401C8C" /><path d="M 41.64 78.81 L 44.21 94.71 A 5.38 5.38 0 0 0 54.88 93.58 L 54.09 77.5 A 6.27 6.27 0 1 0 41.64 78.81 Z" fill="#401C8C" /></g></g>
@@ -294,6 +298,7 @@
 <g mask="url(#s1f469-1f3fc-200d-1f9bc-union-r4)"><rect x="48.14" y="72.35" width="38.38" height="26.94" fill="url(#s1f469-1f3fc-200d-1f9bc-bounce-r4)" /></g>
 <path d="M 67.53 104.1 A 10.75 10.75 0 1 0 89.04 104.1 A 10.75 10.75 0 1 0 67.53 104.1 Z" fill="url(#s1f469-1f3fc-200d-1f9bc-fill-drive-tyre)" fill-opacity="1" />
 <g clip-path="url(#s1f469-1f3fc-200d-1f9bc-clip-drive-tyre)"><rect x="65.53" y="108.4" width="25.51" height="9.31" fill="url(#s1f469-1f3fc-200d-1f9bc-bnc-drive-tyre)" /></g>
+<circle cx="78.29" cy="104.1" r="7.74" fill="none" stroke="#82759E" stroke-opacity="0.8" stroke-width="1.16" />
 <path d="M 73.77 104.1 A 4.52 4.52 0 1 0 82.8 104.1 A 4.52 4.52 0 1 0 73.77 104.1 Z" fill="url(#s1f469-1f3fc-200d-1f9bc-fill-drive-hub)" fill-opacity="1" />
 <g clip-path="url(#s1f469-1f3fc-200d-1f9bc-clip-drive-hub)"><rect x="71.77" y="105.9" width="13.03" height="5.07" fill="url(#s1f469-1f3fc-200d-1f9bc-bnc-drive-hub)" /><rect x="73.77" y="99.58" width="9.03" height="5.42" fill="url(#s1f469-1f3fc-200d-1f9bc-crn-drive-hub)" /></g>
 <path d="M 46.92 108.58 A 6.27 6.27 0 1 0 59.47 108.58 A 6.27 6.27 0 1 0 46.92 108.58 Z" fill="url(#s1f469-1f3fc-200d-1f9bc-fill-caster-tyre)" fill-opacity="1" />

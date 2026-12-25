@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9d1-1f3fb-200d-1f384 desc-1f9d1-1f3fb-200d-1f384">
   <title id="title-1f9d1-1f3fb-200d-1f384">Mx Claus: Light Skin Tone (U+1F9D1 U+1F3FB U+200D U+1F384)</title>
-  <desc id="desc-1f9d1-1f3fb-200d-1f384">Sillymoji Mx Claus: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f9d1-1f3fb-200d-1f384">Sillymoji Mx Claus: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a red cap and suit trimmed with white fur, two buttons, and a looped belt with a gold buckle.</desc>
 
   <defs>
     <radialGradient id="s1f9d1-1f3fb-200d-1f384-stripe-a1" gradientUnits="userSpaceOnUse" cx="63.16" cy="102.72" r="32.53" fx="60.63" fy="91.76">
@@ -36,6 +36,18 @@
     <filter id="s1f9d1-1f3fb-200d-1f384-blur-0p6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.6" />
     </filter>
+    <radialGradient id="s1f9d1-1f3fb-200d-1f384-btn0-32-a1" gradientUnits="userSpaceOnUse" cx="63.68" cy="96.53" r="3.75" fx="62.74" fy="95.27">
+      <stop offset="0%" stop-color="#4A3B61" />
+      <stop offset="34%" stop-color="#4A3B61" />
+      <stop offset="74%" stop-color="#2E1E3D" />
+      <stop offset="100%" stop-color="#1E1129" />
+    </radialGradient>
+    <radialGradient id="s1f9d1-1f3fb-200d-1f384-btn0-37-a1" gradientUnits="userSpaceOnUse" cx="63.68" cy="103.38" r="3.75" fx="62.74" fy="102.12">
+      <stop offset="0%" stop-color="#4A3B61" />
+      <stop offset="34%" stop-color="#4A3B61" />
+      <stop offset="74%" stop-color="#2E1E3D" />
+      <stop offset="100%" stop-color="#1E1129" />
+    </radialGradient>
     <clipPath id="s1f9d1-1f3fb-200d-1f384-clip-head-a1">
       <ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" />
     </clipPath>
@@ -133,7 +145,11 @@
     <g clip-path="url(#s1f9d1-1f3fb-200d-1f384-clip-torso-a1)"><path d="M 16.59 109.44 L 111.41 109.44 L 111.41 115.89 L 16.59 115.89 Z" fill="url(#s1f9d1-1f3fb-200d-1f384-sbelt-a1)" /></g>
     <path d="M 57.94 107.46 L 70.06 107.46 L 70.06 117.74 L 57.94 117.74 Z" fill="url(#s1f9d1-1f3fb-200d-1f384-sbuckle-a1)" />
     <path d="M 60.58 110.62 L 67.42 110.62 L 67.42 114.58 L 60.58 114.58 Z" fill="#1E1129" />
+    <path d="M 42.4 107.99 L 37.66 107.99 L 37.66 117.21 L 42.4 117.21 Z" fill="#C9164B" />
+    <path d="M 85.6 107.99 L 90.34 107.99 L 90.34 117.21 L 85.6 117.21 Z" fill="#C9164B" />
     <g mask="url(#s1f9d1-1f3fb-200d-1f384-scol-a1)"><rect x="41.4" y="72.11" width="44.45" height="21.43" fill="url(#s1f9d1-1f3fb-200d-1f384-fluff-scol-a1)" /><g filter="url(#s1f9d1-1f3fb-200d-1f384-blur-0p6)"><path d="M 52.15 76.99 C 51.34 78.9 49.6 80.01 47.54 79.95" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 59.15 81.98 C 57.81 83.94 55.6 84.8 53.29 84.26" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 62.84 83.49 C 61.23 85.06 59.03 85.44 56.99 84.5" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 66.72 83.61 C 65.83 85.25 64.17 86.09 62.32 85.85" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 71.7 83.22 C 70.46 84.69 68.61 85.2 66.79 84.58" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 76.31 81.39 C 75.6 83.06 74.07 84.05 72.25 84" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 82.96 77.59 C 81.64 79.52 79.46 80.37 77.18 79.84" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 48.46 83.85 C 46.93 85.33 44.84 85.69 42.91 84.81" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 53.37 85.89 C 52.41 87.65 50.62 88.56 48.63 88.3" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 60.42 89.22 C 59.09 90.8 57.1 91.36 55.14 90.69" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 70.3 89.58 C 69.37 91.77 67.38 93.05 65.01 92.98" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 75.34 88.95 C 74.07 90.8 71.99 91.61 69.8 91.1" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 79.53 87.36 C 78.19 88.66 76.35 88.98 74.66 88.2" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><path d="M 85.4 82.86 C 84.48 84.55 82.76 85.42 80.86 85.17" fill="none" stroke="#8E9DCE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /></g></g>
+    <ellipse cx="64" cy="96.93" rx="1.98" ry="1.98" fill="url(#s1f9d1-1f3fb-200d-1f384-btn0-32-a1)" />
+    <ellipse cx="64" cy="103.78" rx="1.98" ry="1.98" fill="url(#s1f9d1-1f3fb-200d-1f384-btn0-37-a1)" />
     <ellipse cx="41.21" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1f9d1-1f3fb-200d-1f384-ear-1f3fb)" />
     <ellipse cx="86.79" cy="57.41" rx="4.61" ry="5.93" fill="url(#s1f9d1-1f3fb-200d-1f384-ear-1f3fb)" />
     <ellipse cx="64" cy="54.78" rx="22.39" ry="27.66" fill="url(#s1f9d1-1f3fb-200d-1f384-skin-a1)" />

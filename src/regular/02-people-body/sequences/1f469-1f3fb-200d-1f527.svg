@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f469-1f3fb-200d-1f527 desc-1f469-1f3fb-200d-1f527">
   <title id="title-1f469-1f3fb-200d-1f527">Woman Mechanic: Light Skin Tone (U+1F469 U+1F3FB U+200D U+1F527)</title>
-  <desc id="desc-1f469-1f3fb-200d-1f527">Sillymoji woman mechanic: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f469-1f3fb-200d-1f527">Sillymoji woman mechanic: light skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a panelled cap, zipped blue overalls with a chest pocket and a wrench.</desc>
 
   <defs>
     <linearGradient id="s1f469-1f3fb-200d-1f527-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="79.04" x2="64" y2="89.29">
@@ -29,6 +29,9 @@
       <stop offset="74%" stop-color="#2B62F0" />
       <stop offset="100%" stop-color="#2D32A6" />
     </radialGradient>
+    <clipPath id="s1f469-1f3fb-200d-1f527-clip-shirt-a1">
+      <path d="M 24.01 107.75 L 24.01 105.01 C 24.01 98.04 40.01 81.77 64 81.77 C 87.99 81.77 103.99 98.04 103.99 105.01 L 103.99 107.75 Q 103.99 117.32 94.57 117.32 L 33.43 117.32 Q 24.01 117.32 24.01 107.75 Z" />
+    </clipPath>
     <radialGradient id="s1f469-1f3fb-200d-1f527-cap-a1" gradientUnits="userSpaceOnUse" cx="59.63" cy="22.3" r="51.95" fx="46.5" fy="13.55">
       <stop offset="0%" stop-color="#FF8C24" />
       <stop offset="34%" stop-color="#FF8C24" />
@@ -47,6 +50,9 @@
       <stop offset="74%" stop-color="#E8502A" />
       <stop offset="100%" stop-color="#B82E42" />
     </radialGradient>
+    <clipPath id="s1f469-1f3fb-200d-1f527-clip-cap-a1">
+      <path d="M 38.03 38.03 C 37.34 18.2 50.33 11.37 64 11.37 C 77.67 11.37 90.66 18.2 89.97 38.03 C 80.41 34.61 47.59 34.61 38.03 38.03 Z" />
+    </clipPath>
     <filter id="s1f469-1f3fb-200d-1f527-blur-1p6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="1.6" />
     </filter>
@@ -108,6 +114,10 @@
     <path d="M 23.4 108.43 L 23.4 104.33 C 23.4 97.36 39.64 81.09 64 81.09 C 88.36 81.09 104.6 97.36 104.6 104.33 L 104.6 108.43 Q 104.6 118 95.03 118 L 32.97 118 Q 23.4 118 23.4 108.43 Z" fill="url(#s1f469-1f3fb-200d-1f527-shirt-a1)" />
     <path d="M 56.48 71.52 L 56.48 79.99 C 56.48 80.76 56.48 81.36 56.48 82.46 L 64 90.66 L 71.52 82.46 C 71.52 81.36 71.52 80.76 71.52 79.99 L 71.52 71.52 Z" fill="url(#s1f469-1f3fb-200d-1f527-neck-a1)" />
     <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-torso-a1)"><path d="M 60.99 90.66 L 67.01 90.66 L 67.01 123.47 L 60.99 123.47 Z" fill="url(#s1f469-1f3fb-200d-1f527-zip-a1)" fill-opacity="0.8" /><path d="M 51.7 79.72 L 60.72 80.54 L 60.99 93.39 L 44.86 85.19 Z" fill="url(#s1f469-1f3fb-200d-1f527-mcl-a1)" /><path d="M 76.3 79.72 L 67.28 80.54 L 67.01 93.39 L 83.14 85.19 Z" fill="url(#s1f469-1f3fb-200d-1f527-mcr-a1)" /></g>
+    <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-shirt-a1)"><path d="M 60.99 98.86 L 64.41 98.86 M 63.59 100.64 L 67.01 100.64 M 60.99 102.42 L 64.41 102.42 M 63.59 104.19 L 67.01 104.19 M 60.99 105.97 L 64.41 105.97 M 63.59 107.75 L 67.01 107.75 M 60.99 109.52 L 64.41 109.52 M 63.59 111.3 L 67.01 111.3 M 60.99 113.08 L 64.41 113.08 M 63.59 114.86 L 67.01 114.86" fill="none" stroke="#A64E29" stroke-width="1.23" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.55" /></g>
+    <path d="M 62.63 91.48 L 65.37 91.48 L 65.91 96.13 Q 64 97.49 62.09 96.13 Z" fill="#E38D1E" />
+    <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-shirt-a1)"><path d="M 38.03 99.54 L 50.33 99.54 L 50.33 102.83 L 44.18 104.74 L 38.03 102.83 Z" fill="#2D32A6" fill-opacity="0.42" /></g>
+    <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-shirt-a1)"><path d="M 38.57 102.83 L 38.57 108.57 Q 38.57 110.48 40.49 110.48 L 47.87 110.48 Q 49.78 110.48 49.78 108.57 L 49.78 102.83" fill="none" stroke="#2D32A6" stroke-width="1.09" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.5" /></g>
     <ellipse cx="40.35" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f469-1f3fb-200d-1f527-ear-1f3fb)" />
     <ellipse cx="87.65" cy="55.11" rx="4.78" ry="6.15" fill="url(#s1f469-1f3fb-200d-1f527-ear-1f3fb)" />
     <ellipse cx="64" cy="52.38" rx="23.24" ry="28.71" fill="url(#s1f469-1f3fb-200d-1f527-skin-a1)" />
@@ -123,6 +133,7 @@
     <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-head-a1)"><path d="M 38.03 40.9 L 89.97 40.9 L 89.97 28.59 L 38.03 28.59 Z" fill="#D97E7B" fill-opacity="0.2" filter="url(#s1f469-1f3fb-200d-1f527-blur-0p9)" /></g>
     <path d="M 38.85 37.34 C 51.7 31.87 76.3 31.87 84.51 37.34 C 91.34 35.97 102.28 39.8 101.59 43.9 C 100.91 46.36 94.08 45.54 84.51 44.72 C 72.2 47.46 55.8 47.46 42.67 43.9 C 39.39 42.95 38.03 39.53 38.85 37.34 Z" fill="url(#s1f469-1f3fb-200d-1f527-peak-a1)" />
     <path d="M 38.03 38.03 C 37.34 18.2 50.33 11.37 64 11.37 C 77.67 11.37 90.66 18.2 89.97 38.03 C 80.41 34.61 47.59 34.61 38.03 38.03 Z" fill="url(#s1f469-1f3fb-200d-1f527-cap-a1)" />
+    <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-cap-a1)"><path d="M 64 12.87 C 55.8 16.84 51.7 26.41 51.15 37.34 M 64 12.87 C 72.2 16.84 76.3 26.41 76.85 37.34" fill="none" stroke="#B82E42" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42" /><ellipse cx="64" cy="13.14" rx="3.28" ry="1.37" fill="#B82E42" fill-opacity="0.7" /></g>
     <g clip-path="url(#s1f469-1f3fb-200d-1f527-clip-torso-a1)"><path d="M 96.22 101.31 L 99.67 98.2 L 112.68 112.24 C 114.51 114.28 110.65 117.75 108.83 115.72 Z" fill="#2D1236" fill-opacity="0.2" filter="url(#s1f469-1f3fb-200d-1f527-blur-1p6)" /></g>
     <path d="M 95.54 99.39 L 98.98 96.29 L 112 110.33 C 113.83 112.37 109.96 115.84 108.14 113.8 Z" fill="url(#s1f469-1f3fb-200d-1f527-wrh-a1)" />
     <path d="M 91.82 95.68 A 7.11 7.11 0 1 0 95.68 92.2 L 99.74 96.71 L 95.88 100.19 Z" fill="url(#s1f469-1f3fb-200d-1f527-wrc-a1)" />

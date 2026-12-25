@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f482-200d-2640 desc-1f482-200d-2640">
   <title id="title-1f482-200d-2640">Woman Guard (U+1F482 U+200D U+2640)</title>
-  <desc id="desc-1f482-200d-2640">Sillymoji woman guard emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f482-200d-2640">Sillymoji woman guard emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a bearskin hat with a red plume, a scarlet tunic, white belts and gold shoulder straps.</desc>
 
   <defs>
     <clipPath id="s1f482-200d-2640-clip-head-a1">
@@ -78,6 +78,21 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
+    <clipPath id="s1f482-200d-2640-clip-shirt-a1">
+      <path d="M 27.69 108.69 L 27.69 106.21 C 27.69 99.88 42.21 85.1 64 85.1 C 85.79 85.1 100.31 99.88 100.31 106.21 L 100.31 108.69 Q 100.31 117.38 91.76 117.38 L 36.24 117.38 Q 27.69 117.38 27.69 108.69 Z" />
+    </clipPath>
+    <radialGradient id="s1f482-200d-2640-board-1-a1" gradientUnits="userSpaceOnUse" cx="33.31" cy="92.68" r="16.51" fx="31.18" fy="87.11">
+      <stop offset="0%" stop-color="#FFCF38" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
+    <radialGradient id="s1f482-200d-2640-board1-a1" gradientUnits="userSpaceOnUse" cx="93.27" cy="92.68" r="16.51" fx="91.14" fy="87.11">
+      <stop offset="0%" stop-color="#FFCF38" />
+      <stop offset="34%" stop-color="#FFCF38" />
+      <stop offset="74%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
     <radialGradient id="s1f482-200d-2640-shirt-a1" gradientUnits="userSpaceOnUse" cx="55.15" cy="95.03" r="58.34" fx="44.46" fy="87.59">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="34%" stop-color="#FF5454" />
@@ -137,6 +152,9 @@
     <ellipse cx="70.95" cy="110.55" rx="1.86" ry="1.86" fill="url(#s1f482-200d-2640-btn5-42-a1)" />
     <g clip-path="url(#s1f482-200d-2640-clip-torso-a1)"><path d="M 51.59 83.24 L 44.88 85.23 L 36.69 122.97 L 44.14 122.97 Z" fill="url(#s1f482-200d-2640-xb-1-a1)" fill-opacity="0.9" /></g>
     <g clip-path="url(#s1f482-200d-2640-clip-torso-a1)"><path d="M 76.41 83.24 L 83.12 85.23 L 91.31 122.97 L 83.86 122.97 Z" fill="url(#s1f482-200d-2640-xb1-a1)" fill-opacity="0.9" /></g>
+    <g clip-path="url(#s1f482-200d-2640-clip-shirt-a1)"><path d="M 64 91.93 L 64 119.24" fill="none" stroke="#9C1143" stroke-width="1.12" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.6" /></g>
+    <g clip-path="url(#s1f482-200d-2640-clip-shirt-a1)"><path d="M 37.79 90.82 L 35.84 92.15 L 34.05 93.53 L 32.43 94.93 L 30.97 96.34 L 29.69 97.76 L 28.58 99.15 L 34.18 103.27 L 34.98 102.26 L 35.96 101.18 L 37.12 100.06 L 38.45 98.92 L 39.93 97.78 L 41.56 96.66 Z" fill="url(#s1f482-200d-2640-board-1-a1)" /></g>
+    <g clip-path="url(#s1f482-200d-2640-clip-shirt-a1)"><path d="M 90.21 90.82 L 92.16 92.15 L 93.95 93.53 L 95.57 94.93 L 97.03 96.34 L 98.31 97.76 L 99.42 99.15 L 93.82 103.27 L 93.02 102.26 L 92.04 101.18 L 90.88 100.06 L 89.55 98.92 L 88.07 97.78 L 86.44 96.66 Z" fill="url(#s1f482-200d-2640-board1-a1)" /></g>
     <ellipse cx="42.52" cy="60.9" rx="4.34" ry="5.59" fill="url(#s1f482-200d-2640-ear-yellow)" />
     <ellipse cx="85.48" cy="60.9" rx="4.34" ry="5.59" fill="url(#s1f482-200d-2640-ear-yellow)" />
     <ellipse cx="64" cy="58.41" rx="21.1" ry="26.07" fill="url(#s1f482-200d-2640-skin-a1)" />

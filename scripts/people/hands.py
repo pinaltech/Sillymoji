@@ -333,15 +333,26 @@ def compose(*fns):
     return fn
 
 
-def cuff(x0, y0, x1, y1, ramp="blue", r=7.0, tag="cuff", band=True):
-    """Sleeve cuff drawn under a hand (local rect) with a lighter hem band."""
+def hem_seam(d, pl, rect, side, tag, ramp):
+    """Hem of a sleeve cuff: one seam across the cuff, parallel to the opening the hand comes out of (side: top, bottom,
+    left or right of the local rect) and clipped to the cuff that solid() has just drawn."""
+    x0, y0, x1, y1 = rect
+    k = 0.3 * (y1 - y0 if side in ("top", "bottom") else x1 - x0)
+    a, b = {"top": ((x0, y0 + k), (x1, y0 + k)), "bottom": ((x0, y1 - k), (x1, y1 - k)),
+            "left": ((x0 + k, y0), (x0 + k, y1)), "right": ((x1 - k, y0), (x1 - k, y1))}[side]
+    return (f'<g clip-path="{d.ref("clip-" + tag)}"><path d="{poly_d([pl(*a), pl(*b)])}" fill="none" stroke="{RAMP_SHADOW[ramp]}" '
+            f'stroke-opacity="0.42" stroke-width="1.5" /></g>')
+
+
+def cuff(x0, y0, x1, y1, ramp="blue", r=7.0, tag="cuff", side="top"):
+    """Sleeve cuff (local rect) with a hem seam along the edge the hand comes out of (side)."""
     def fn(d, pl, tones):
         pts = rrect_pts(pl, x0, y0, x1, y1, r)
         dd = poly_d(pts, close=True)
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         # spec 12.8: no blurred drop shadow under the cuff (it read as a floating halo); the hand's own contact shadow grounds it
         o = solid(d, tag, dd, (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False)
-        return o
+        return o + [hem_seam(d, pl, (x0, y0, x1, y1), side, tag, ramp)]
     return fn
 
 
@@ -461,17 +472,18 @@ def _cupped_hand():
         c.over_ok = True   # the far fingers rise behind the palm's upper edge
     thumb = chain(smooth([(24, 2, 9.0), (14, -12, 8.0), (0, -19, 6.8)]), cast=False, sheen=False)
 
-    return Pose([Group([thumb], tag="thumb", share="cup"), Group(fingers + [palm], tag="h", share="cup")], over=cuff_at(42, 5, 90, 17, 9),
+    return Pose([Group([thumb], tag="thumb", share="cup"), Group(fingers + [palm], tag="h", share="cup")], over=cuff_at(42, 5, 90, 17, 9, side="bottom"),
                 extra_bbox=[(51, -12), (51, 22)], box=(10, 14, 118, 116))
 
 
-def cuff_at(cx, cy, ang, hw, hh, ramp="blue", r=6.0, tag="cuff"):
-    """Sleeve cuff centred on (cx, cy), turned by ang degrees."""
+def cuff_at(cx, cy, ang, hw, hh, ramp="blue", r=6.0, tag="cuff", side="top"):
+    """Sleeve cuff centred on (cx, cy), turned by ang degrees; side is the hand's side before turning."""
     def fn(d, pl, tones):
         q = Place(cx, cy, ang)
         pts = [pl(*p) for p in rrect_pts(q, -hw, -hh, hw, hh, r)]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-        return solid(d, tag, poly_d(pts, close=True), (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False)
+        o = solid(d, tag, poly_d(pts, close=True), (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False)
+        return o + [hem_seam(d, lambda x, y: pl(*q(x, y)), (-hw, -hh, hw, hh), side, tag, ramp)]
     return fn
 
 
@@ -486,7 +498,7 @@ def pose_push_left(tidy=False):
     palm = blob([(-23, 4), (-25, 20), (-23, 36), (-14, 47), (2, 52), (24, 53), (48, 53), (48, 22), (32, 21), (22, 13), (18.5, 0), (12, -6), (0, -8), (-14, -4)], name="palm")
     thumb = melt(smooth([(8, 33, 10.6), (-8, 30, 10.0), (-22, 18, 9.0), (-31, 4, 8.0)]), split=0.42, cast=not tidy)
     lines = [[(-52, -30), (-66, -32)], [(-54, -8), (-72, -8)], [(-52, 14), (-66, 16)]]
-    return Pose([Group(fingers + [palm] + thumb)], under=motion_lines(lines, 4.8), over=cuff_at(56, 37.5, 90, 21, 11),
+    return Pose([Group(fingers + [palm] + thumb)], under=motion_lines(lines, 4.8), over=cuff_at(56, 37.5, 90, 21, 11, side="bottom"),
                 extra_bbox=[p for l in lines for p in l] + [(67, 17), (67, 58)], box=(9, 12, 119, 116))
 
 
@@ -894,7 +906,7 @@ def pose_point_viewer():
         Group([thumb, hand] + rolls, stub_seams(list(reversed(rolls))), tag="fist", shadow=False, share="viewer"),
         Group([chain(smooth([(-15, -26, 10.8), (-15, -14, 11.8), (-14.5, -1, 13.2), (-14, 9, 15.2)]), cast=True, sheen=False)],
               tag="point", bounce_k=0.25, shadow_k=1.25),
-    ], over=cuff(-21, -74, 27, -52, tag="cuff"), extra_bbox=[(-21, -74), (27, -74)],
+    ], over=cuff(-21, -74, 27, -52, tag="cuff", side="bottom"), extra_bbox=[(-21, -74), (27, -74)],
         rot=38, box=(12, 12, 116, 116))
 
 
@@ -943,7 +955,7 @@ def pose_oncoming_fist():
 def pose_fist_left():
     """1f91b: side fist pointing left (knuckles left), thumb folded on top, wrist running right into the cuff."""
     def sleeve(d, pl, tones):
-        return cuff(-72, -2, -48, 52, tag="cuff", ramp="blue")(d, pl, tones)
+        return cuff(-72, -2, -48, 52, tag="cuff", ramp="blue", side="right")(d, pl, tones)
     return Pose(side_fist_groups("fold", wrist=True), mirror=True, rot=8, over=sleeve, extra_bbox=[(-72, -2), (-72, 52)], box=(12, 16, 116, 112))
 
 
@@ -1065,6 +1077,7 @@ def pose_pray():
             dd = poly_d(rpts, close=True)
             xs, ys = [p[0] for p in rpts], [p[1] for p in rpts]
             out += solid(d, tag, dd, (min(xs), min(ys), max(xs), max(ys)), "blue", shadow=False)
+            out.append(hem_seam(d, cp, (-hw, -hh, hw, hh), "top", tag, "blue"))
         return out
 
     return Pose([half(-1), half(1)], over=cuffs_over,
@@ -1118,7 +1131,7 @@ def pose_handshake():
     thumb = melt(smooth([(-35, -4, 10.4), (-20, -17, 10.0), (-1, -21.5, 9.2), (17, -14, 8.2)]), split=0.4)
     groups = [Group([far], [], 0, "hb", share="far"), Group(tips, [], 0, "hbt", shadow=False, share="far"),
               Group(parts + [near], [], 1, "ha"), Group(thumb, [], 0, "hbth", share="far", shadow_on=("ha",))]
-    return Pose(groups, over=compose(cuff_at(-69, 32, -36, 10, 21, "blue", tag="cuffa"), cuff_at(69, 32, 36, 10, 21, "purple", tag="cuffb")),
+    return Pose(groups, over=compose(cuff_at(-69, 32, -36, 10, 21, "blue", tag="cuffa", side="right"), cuff_at(69, 32, 36, 10, 21, "purple", tag="cuffb", side="left")),
                 extra_bbox=[(-88, 20), (88, 20), (-64, 54), (64, 54)], box=(8, 14, 120, 114))
 
 
@@ -1139,6 +1152,10 @@ def pen_under(a, b, r=4.6, ramp="purple", tip_len=11.0, crown=True):
         dd, bb = capsule_world(pl, a, bodyend, r)
         o = solid(d, "pen", dd, bb, ramp, shadow=False, crown=crown)
         n = (-uy, ux)
+        w, rings = r - 0.5, []
+        for q in ((a[0] + ux * 3, a[1] + uy * 3), (bodyend[0] - ux * 2.5, bodyend[1] - uy * 2.5)):
+            rings.append(f'<path d="{poly_d([pl(q[0] + n[0] * w, q[1] + n[1] * w), pl(q[0] - n[0] * w, q[1] - n[1] * w)])}" />')
+        o.append(f'<g clip-path="{d.ref("clip-pen")}" fill="none" stroke="{RAMP_SHADOW[ramp]}" stroke-opacity="0.7" stroke-width="{f(pl.r(2.0))}">{"".join(rings)}</g>')
         p1 = pl(bodyend[0] + n[0] * r, bodyend[1] + n[1] * r)
         p2 = pl(bodyend[0] - n[0] * r, bodyend[1] - n[1] * r)
         p3 = pl(*b)
@@ -1211,6 +1228,8 @@ def pose_nail_polish(matte=False):
         b_top = (mx - 28.0, my - 28.5)
         dd_h, bb_h = capsule_world(pl, b_top, b_mid, 5.2)
         o += solid(d, "brush-cap", dd_h, bb_h, "purple", shadow=False)
+        rings = "".join(f'<path d="{poly_d([pl(mx - q + 4, my - q - 4), pl(mx - q - 4, my - q + 4)])}" />' for q in (16.0, 19.5))
+        o.append(f'<g clip-path="{d.ref("clip-brush-cap")}" fill="none" stroke="{RAMP_SHADOW["purple"]}" stroke-opacity="0.6" stroke-width="1.2">{rings}</g>')
         neck = (mx - 8.6, my - 7.6) if matte else (mx - 5.5, my - 4.5)
         dd_s, bb_s = capsule_world(pl, b_mid, neck, 2.3)
         o += solid(d, "brush-stem", dd_s, bb_s, "slate", crown=False, bounce=False, shadow=False)

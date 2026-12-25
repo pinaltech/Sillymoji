@@ -168,7 +168,9 @@ def hat_police(a):
     a.add("hat", P(a, "M -14 -11 C -8 -15 8 -15 14 -11 C 18 -11 22 -10 21.4 -7.6 C 20 -5.2 8 -4.6 0 -4.6 C -8 -4.6 -20 -5.2 -21.4 -7.6 C -22 -10 -18 -11 -14 -11 Z",
                    rg(a, "ppeak", "slate", -22, -11, 22, -4)))
     a.add("hat", P(a, "M -23 -11 C -25 -24 -12 -32 0 -32 C 12 -32 25 -24 23 -11 C 14 -13.6 -14 -13.6 -23 -11 Z", g))
-    a.add("hat", P(a, "M -18.5 -13.2 C -10 -15.4 10 -15.4 18.5 -13.2 L 18.8 -10.6 C 10 -13 -10 -13 -18.8 -10.6 Z", "#26111F", ' fill-opacity="0.65"'))
+    # the band is clipped to the cap: below the hem it showed as see-through corners over the background
+    cap = a.doc.clip(f"clip-pcap-{a.u}", f'<path d="{a.p("M -23 -11 C -25 -24 -12 -32 0 -32 C 12 -32 25 -24 23 -11 C 14 -13.6 -14 -13.6 -23 -11 Z")}" />')
+    a.add("hat", clip_group(a, cap, P(a, "M -24 -13.4 C -14 -16.2 14 -16.2 24 -13.4 L 24 -10 L -24 -10 Z", "#26111F", ' fill-opacity="0.65"')))
     badge = rg(a, "pbadge", "gold", -4.6, -26, 4.6, -16)
     a.add("hat", P(a, "M 0 -26 L 4.2 -23.4 L 3.2 -18 L 0 -16 L -3.2 -18 L -4.2 -23.4 Z", badge))
 
@@ -268,11 +270,13 @@ def bowtie(a, ramp="red", y=24.0):
     a.add("outfit", E(a, 0, y, 2.1, 2.5, ramp_of(ramp)["deep"]))
 
 
-def collar_shirt(a, ramp="white", y=20.5):
-    """White shirt collar wings around the neck (over torso)."""
+def collar_shirt(a, ramp="white", y=20.5, edge=None):
+    """Shirt collar wings around the neck (over torso). `edge` outlines wings that share the garment's own ramp."""
     for sg in (-1, 1):
         d = f"M {sg * 3} {y - 1} L {sg * 11} {y - 0.4} L {sg * 6.6} {y + 8.4} L {sg * 0.2} {y + 3.4} Z"
         a.add("outfit", P(a, d, rg(a, f"col{sg}", ramp, -11, y - 1, 11, y + 9)))
+        if edge:
+            a.add("outfit", S(a, f"M {sg * 11} {y - 0.4} L {sg * 6.6} {y + 8.4} L {sg * 0.2} {y + 3.4}", edge, 0.9, 0.5))
 
 
 def buttons(a, ramp="gold", ys=(28, 34, 40), x=0.0, r=1.5):

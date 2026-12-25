@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9db-200d-2642 desc-1f9db-200d-2642">
   <title id="title-1f9db-200d-2642">Man Vampire (U+1F9DB U+200D U+2642)</title>
-  <desc id="desc-1f9db-200d-2642">Sillymoji man vampire emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f9db-200d-2642">Sillymoji man vampire emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, an open mouth with two fangs, soft ears and neck and sculpted hair with a forehead shadow; slanted brows and a high-collared dark cape with a pleated red lining over a coat with lapels.</desc>
 
   <defs>
     <radialGradient id="s1f9db-200d-2642-vcape-1-a1" gradientUnits="userSpaceOnUse" cx="55.47" cy="70.87" r="101.27" fx="29.89" fy="45.74">
@@ -15,6 +15,9 @@
       <stop offset="74%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
+    <clipPath id="s1f9db-200d-2642-clip-vlin-1-a1">
+      <path d="M 52.78 84.34 L 30.34 54.88 L 19.96 89.95 L 44.36 101.17 Z" />
+    </clipPath>
     <radialGradient id="s1f9db-200d-2642-vcape1-a1" gradientUnits="userSpaceOnUse" cx="55.47" cy="70.87" r="101.27" fx="29.89" fy="45.74">
       <stop offset="0%" stop-color="#4A3B61" />
       <stop offset="34%" stop-color="#4A3B61" />
@@ -27,6 +30,9 @@
       <stop offset="74%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
+    <clipPath id="s1f9db-200d-2642-clip-vlin1-a1">
+      <path d="M 75.22 84.34 L 97.66 54.88 L 108.04 89.95 L 83.64 101.17 Z" />
+    </clipPath>
     <linearGradient id="s1f9db-200d-2642-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="78.03" x2="64" y2="88.55">
       <stop offset="0%" stop-color="#FB9334" />
       <stop offset="45%" stop-color="#FFC035" />
@@ -53,6 +59,18 @@
     <clipPath id="s1f9db-200d-2642-clip-torso-a1">
       <path d="M 17.71 104.68 L 17.71 100.99 C 17.71 94.73 36.23 80.13 64 80.13 C 91.77 80.13 110.29 94.73 110.29 100.99 L 110.29 104.68 Q 110.29 118 96.96 118 Q 64 119.96 31.04 118 Q 17.71 118 17.71 104.68 Z" />
     </clipPath>
+    <radialGradient id="s1f9db-200d-2642-vlap-1-a1" gradientUnits="userSpaceOnUse" cx="59.96" cy="93.31" r="47.97" fx="47.84" fy="83.89">
+      <stop offset="0%" stop-color="#66567F" />
+      <stop offset="34%" stop-color="#66567F" />
+      <stop offset="74%" stop-color="#4A3B61" />
+      <stop offset="100%" stop-color="#2E1E3D" />
+    </radialGradient>
+    <radialGradient id="s1f9db-200d-2642-vlap1-a1" gradientUnits="userSpaceOnUse" cx="59.96" cy="93.31" r="47.97" fx="47.84" fy="83.89">
+      <stop offset="0%" stop-color="#66567F" />
+      <stop offset="34%" stop-color="#66567F" />
+      <stop offset="74%" stop-color="#4A3B61" />
+      <stop offset="100%" stop-color="#2E1E3D" />
+    </radialGradient>
     <radialGradient id="s1f9db-200d-2642-vbrooch-a1" gradientUnits="userSpaceOnUse" cx="63.33" cy="86.3" r="7.99" fx="61.31" fy="83.61">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="34%" stop-color="#FF5454" />
@@ -109,13 +127,17 @@
   <g id="actor-a1">
     <path d="M 58.39 84.34 L 28.94 50.68 L 14.21 89.95 L 11.4 106.08 Q 10.7 118 22.62 118 L 55.58 119.12 Z" fill="url(#s1f9db-200d-2642-vcape-1-a1)" />
     <path d="M 52.78 84.34 L 30.34 54.88 L 19.96 89.95 L 44.36 101.17 Z" fill="url(#s1f9db-200d-2642-vlin-1-a1)" />
+    <g clip-path="url(#s1f9db-200d-2642-clip-vlin-1-a1)"><path d="M 45.77 95.56 L 29.78 61.19" fill="none" stroke="#9C1143" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" /><path d="M 45.77 95.56 L 24.73 75.92" fill="none" stroke="#9C1143" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" /></g>
     <path d="M 69.61 84.34 L 99.06 50.68 L 113.79 89.95 L 116.6 106.08 Q 117.3 118 105.38 118 L 72.42 119.12 Z" fill="url(#s1f9db-200d-2642-vcape1-a1)" />
     <path d="M 75.22 84.34 L 97.66 54.88 L 108.04 89.95 L 83.64 101.17 Z" fill="url(#s1f9db-200d-2642-vlin1-a1)" />
+    <g clip-path="url(#s1f9db-200d-2642-clip-vlin1-a1)"><path d="M 82.23 95.56 L 98.22 61.19" fill="none" stroke="#9C1143" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" /><path d="M 82.23 95.56 L 103.27 75.92" fill="none" stroke="#9C1143" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" /></g>
     <path d="M 17.71 104.68 L 17.71 100.99 C 17.71 94.73 36.23 80.13 64 80.13 C 91.77 80.13 110.29 94.73 110.29 100.99 L 110.29 104.68 Q 110.29 118 96.96 118 Q 64 119.96 31.04 118 Q 17.71 118 17.71 104.68 Z" fill="url(#s1f9db-200d-2642-shirt-a1)" />
     <path d="M 56.29 70.31 L 56.29 79.01 C 56.29 79.79 56.29 80.41 56.29 81.53 L 64 89.95 L 71.71 81.53 C 71.71 80.41 71.71 79.79 71.71 79.01 L 71.71 70.31 Z" fill="url(#s1f9db-200d-2642-neck-a1)" />
     <path d="M 59.79 78.73 L 48.57 79.57 L 54.74 91.91 L 63.72 84.9 Z" fill="url(#s1f9db-200d-2642-col-1-a1)" />
     <path d="M 68.21 78.73 L 79.43 79.57 L 73.26 91.91 L 64.28 84.9 Z" fill="url(#s1f9db-200d-2642-col1-a1)" />
     <g clip-path="url(#s1f9db-200d-2642-clip-torso-a1)"><path d="M 13.51 120.81 L 13.51 92.75 L 49.97 81.53 L 59.79 89.95 L 59.79 120.81 Z M 114.49 120.81 L 114.49 92.75 L 78.03 81.53 L 68.21 89.95 L 68.21 120.81 Z" fill="url(#s1f9db-200d-2642-vcoat-a1)" /></g>
+    <g clip-path="url(#s1f9db-200d-2642-clip-torso-a1)"><path d="M 49.97 81.53 L 40.16 85.18 L 42.96 91.35 L 39.59 93.59 L 59.79 110.99 L 59.79 89.95 Z" fill="url(#s1f9db-200d-2642-vlap-1-a1)" /></g>
+    <g clip-path="url(#s1f9db-200d-2642-clip-torso-a1)"><path d="M 78.03 81.53 L 87.84 85.18 L 85.04 91.35 L 88.41 93.59 L 68.21 110.99 L 68.21 89.95 Z" fill="url(#s1f9db-200d-2642-vlap1-a1)" /></g>
     <ellipse cx="64" cy="87.14" rx="4.21" ry="4.21" fill="url(#s1f9db-200d-2642-vbrooch-a1)" />
     <ellipse cx="39.74" cy="53.48" rx="4.91" ry="6.31" fill="url(#s1f9db-200d-2642-ear-yellow)" />
     <ellipse cx="88.26" cy="53.48" rx="4.91" ry="6.31" fill="url(#s1f9db-200d-2642-ear-yellow)" />

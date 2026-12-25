@@ -42,6 +42,25 @@ def stand_body(F, hip=HIP, neck=NECK, head=HEAD, r=(14.5, 13.5, 12.6)):
     F.seg("shirt", torso_chain(hip, neck, r))
 
 
+def on_parts(tag, parts, *marks):
+    """Marks painted only where the given parts are, so none can leave the garment or prop it belongs to."""
+    def fn(doc, pl):
+        msk = doc.mask(f"on-{tag}", SkinShape(parts, pl).all_els("#FFFFFF"))
+        return [f'<g mask="{msk}">' + "".join(x for m in marks for x in m(doc, pl)) + "</g>"]
+    return fn
+
+
+def fold_marks(folds, color, op=0.45):
+    """Cloth folds: each (foot, bend, tip, half-width) is a wedge, widest at the edge it starts from and running out to a point."""
+    def fn(doc, pl):
+        d = ""
+        for a, b, c, w in folds:
+            d += (f"M {pt(pl(a[0] - w, a[1]))} Q {pt(pl(b[0] - w * 0.5, b[1]))} {pt(pl(*c))} "
+                  f"Q {pt(pl(b[0] + w * 0.5, b[1]))} {pt(pl(a[0] + w, a[1]))} Z ")
+        return [f'<path d="{d.strip()}" fill="{color}" fill-opacity="{op}" />']
+    return fn
+
+
 def shoulders(neck, w=11.0, dy=5.5):
     return (neck[0] - w, neck[1] + dy), (neck[0] + w, neck[1] + dy)
 
@@ -257,7 +276,7 @@ def side_torso(F, hip, lean, head_gap=20.0, tilt=None, mouth="smile", eyes="open
     return neck, head
 
 
-def white_cane(a, b, tag="cane"):
+def white_cane(a, b, tag="cane", grip=0.16):
     def fn(doc, pl):
         A, B = pl(*a), pl(*b)
         R = pl.r(2.1)
@@ -272,7 +291,7 @@ def white_cane(a, b, tag="cane"):
         L = math.hypot(*u) or 1.0
         u = (u[0] / L, u[1] / L)
         # Dark ergonomic grip at the top
-        g1 = (A[0] + u[0] * L * 0.16, A[1] + u[1] * L * 0.16)
+        g1 = (A[0] + u[0] * L * grip, A[1] + u[1] * L * grip)
         out.append(f'<path d="M {pt(A)} L {pt(g1)}" stroke="#4A3B61" stroke-width="{f(pl.r(4.6))}" stroke-linecap="round" />')
         # Coral-red reflective band near the lower end
         p1 = (B[0] - u[0] * L * 0.36, B[1] - u[1] * L * 0.36)
@@ -302,6 +321,14 @@ def pose_walk(F, stride=1.0, run=False, cane=False, wide=False):
         fleg, flp = leg_chain((hip[0] + 2, hip[1] + 2), 30, 108)
         nleg, nlp = leg_chain((hip[0] - 2, hip[1] + 2), -70, -6)
         narm, np_ = arm_chain((neck[0] + 3, neck[1] + 7), 42, 125)
+    if cane:
+        # drawn before the arm, through the middle of the mitten that grows past the wrist, so the hand closes round the grip
+        (ex, ey, _), (wx, wy, _) = farm.pts[-2], farm.pts[-1]
+        L = math.hypot(wx - ex, wy - ey)
+        hx, hy = wx + (wx - ex) / L * 5.2, wy + (wy - ey) / L * 5.2
+        tip = (hx - 11, 118)
+        k = 8.5 / math.hypot(tip[0] - hx, tip[1] - hy)
+        F.prop(white_cane((hx - (tip[0] - hx) * k, hy - (tip[1] - hy) * k), tip, grip=0.36), [tip])
     F.seg("shirt", farm)
     F.seg("skin", hand_part(fp[2]))
     F.seg("pants", fleg)
@@ -313,8 +340,18 @@ def pose_walk(F, stride=1.0, run=False, cane=False, wide=False):
     F.seg("shirt", narm)
     F.seg("skin", hand_part(np_[2]))
     F.place_head(head[0], head[1], tilt=lean * 0.4, look=-1.0)
-    if cane:
-        F.prop(white_cane((fp[2][0] - 1, fp[2][1] - 2), (fp[2][0] - 15, 118)), [(fp[2][0] - 15, 118)])
+
+
+def sole_strip(tag, heel, toe, side, color, w=2.4, inset=0.15):
+    """Running-shoe sole: a strip along the shoe's tangent.  side: 1 if the sole is on the left of the heel-to-toe line on
+    screen before mirroring.  The inset keeps the strip off the antialiased edge, which it would thicken."""
+    (x0, y0, r0), (x1, y1, r1) = heel, toe
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy)
+    a = math.atan2(dy, dx) - side * math.acos((r0 - r1) / L)
+    n, t = (math.cos(a), math.sin(a)), (dx / L, dy / L)
+    line = [(x0 + n[0] * r0 - t[0] * 8, y0 + n[1] * r0 - t[1] * 8), (x1 + n[0] * r1 + t[0] * 8, y1 + n[1] * r1 + t[1] * 8)]
+    return on_parts(tag, [chain([(x0, y0, r0 - inset), (x1, y1, r1 - inset)])], prop_line("sole", line, w * 2, color))
 
 
 def pose_run(F, **kw):
@@ -339,8 +376,11 @@ def pose_run(F, **kw):
     back_foot = chain([(ax + 1.0, ay - 1.0, 4.8), (ax + 5.0, ay - 10.0, 3.8)], cast=True, sheen=False)
     back_foot.tube = False
     F.seg("shoe", back_foot)
+    F.prop(sole_strip("sole-far", (ax + 1.0, ay - 1.0, 4.8), (ax + 5.0, ay - 10.0, 3.8), -1, "#C5CCE6"), [])
     F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), nleg)
-    F.seg("shoe", shoe(nlp[2], -1, drop=1.2))
+    front_foot = shoe(nlp[2], -1, drop=1.2)
+    F.seg("shoe", front_foot)
+    F.prop(sole_strip("sole-near", *front_foot.pts, 1, "#D8E0F6"), [])
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain(hip, neck, (14, 13.2, 12.2)))
     F.seg("shirt", narm)
@@ -384,15 +424,21 @@ def wheelchair(F, hip, motor=False):
         for pts, w in (([(hip[0] - 18, seat_y), (hip[0] + 12, seat_y)], 4.2), ([(hip[0] + 14, seat_y), (hip[0] + 18, hip[1] - 28)], 4.2),
                        ([(hip[0] - 18, seat_y), (hip[0] - 24, seat_y + 22)], 3.6), ([(hip[0] - 24, seat_y + 22), (hip[0] - 34, seat_y + 25)], 3.6)):
             out += prop_line("fr", pts, w, frame)(doc, pl)
+        out += prop_line("grip", [(hip[0] + 17.2, hip[1] - 21), (hip[0] + 18, hip[1] - 28)], 4.2, "#4A3B61")(doc, pl)
         return out
 
     def wheels(doc, pl):
         out = []
         c = (wx, wy)
+        for k in range(10):
+            a = math.radians(36 * k + 18)
+            u = (math.sin(a), math.cos(a))
+            out += prop_line("spoke", [(wx + u[0] * 3, wy + u[1] * 3), (wx + u[0] * (big - 5.6), wy + u[1] * (big - 5.6))], 0.9, "#A7B2DB", cap="butt")(doc, pl)
         out += prop_ring("tyre", c, big, 4.6, "#4A3B61")(doc, pl)
         out += prop_ring("rim", c, big - 5.2, 1.8, "#9E5CFF" if False else "#B8C8F5", shadow=False)(doc, pl)
         out += prop_circle("hub", c, 4.4, "silver", shadow=False)(doc, pl)
         out += prop_circle("cast", (hip[0] - 34, seat_y + 30), 4.6, "slate")(doc, pl)
+        out += prop_circle("cast-hub", (hip[0] - 34, seat_y + 30), 1.7, "silver", shadow=False)(doc, pl)
         return out
     return under, wheels
 
@@ -409,13 +455,19 @@ def power_chair(F, hip, neck):
         out += prop_line("fr", [(hx - 14, seat + 4), (hx - 22, seat + 21), (hx - 32, seat + 22)], 4.0, "#82759E")(doc, pl)
         base = [pl(*p) for p in ((hx - 12, seat + 3), (hx + 18, seat + 3), (hx + 22, seat + 9), (hx + 20, seat + 19), (hx - 12, seat + 19))]
         xs, ys = [p[0] for p in base], [p[1] for p in base]
-        out += solid(doc, "base", cr_d(base, True, 0.35), (min(xs), min(ys), max(xs), max(ys)), "purple", shadow=False)
+        d = cr_d(base, True, 0.35)
+        out += solid(doc, "base", d, (min(xs), min(ys), max(xs), max(ys)), "purple", shadow=False)
+        clip = doc.clip("clip-base-lid", f'<path d="{d}" />')
+        lid = prop_line("lid", [(hx - 20, seat + 8.4), (hx + 30, seat + 8.4)], 1.3, RAMP_SHADOW["purple"], 0.6)(doc, pl)
+        out.append(f'<g clip-path="{clip}">' + "".join(lid) + "</g>")
         return out
 
     def wheels(doc, pl):
         out = []
         for tag, c, r in (("drive", (hx + 11, seat + 23), 12.0), ("caster", (hx - 17, seat + 28), 7.0)):
             out += prop_circle(f"{tag}-tyre", c, r, "slate", shadow=False)(doc, pl)
+            if tag == "drive":
+                out += prop_ring("drive-wall", c, r * 0.72, 1.3, "#82759E", 0.8)(doc, pl)
             out += prop_circle(f"{tag}-hub", c, r * 0.42, "silver", shadow=False)(doc, pl)
         return out
 
@@ -470,7 +522,7 @@ def pose_wheelchair(F, motor=False):
 
 
 # ---- dancing
-def dress_prop(top, hem_y, w_top=13.0, w_hem=24.0, sway=0.0, ramp="red", tag="dress"):
+def dress_prop(top, hem_y, w_top=13.0, w_hem=24.0, sway=0.0, ramp="red", tag="dress", marks=()):
     cx = top[0]
 
     def fn(doc, pl):
@@ -479,7 +531,11 @@ def dress_prop(top, hem_y, w_top=13.0, w_hem=24.0, sway=0.0, ramp="red", tag="dr
         W = [pl(*p) for p in pts]
         d = cr_d(W, True, 0.8)
         xs, ys = [p[0] for p in W], [p[1] for p in W]
-        return solid(doc, tag, d, (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False)
+        out = solid(doc, tag, d, (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False)
+        if marks:
+            clip = doc.clip(f"clip-{tag}-marks", f'<path d="{d}" />')
+            out.append(f'<g clip-path="{clip}">' + "".join(x for m in marks for x in m(doc, pl)) + "</g>")
+        return out
     return fn
 
 
@@ -498,7 +554,11 @@ def pose_dance_woman(F):
     F.seg("skin", hand_part((92, 12.5), 4.8))
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain((hip[0], hip[1] - 6), neck, (12.5, 11.5, 11.0)))
-    F.prop(dress_prop((hip[0], hip[1] - 10), hip[1] + 22, 11.5, 22, 3, "red"), [(hip[0] - 24, hip[1] + 24), (hip[0] + 24, hip[1] + 24)])
+    x, y = hip
+    folds = fold_marks([((x - 8, y + 27), (x - 5, y + 14), (x - 4, y + 3), 1.9), ((x + 4, y + 27), (x + 3, y + 12), (x + 1.5, y - 3), 2.2),
+                        ((x + 16, y + 27), (x + 11, y + 13), (x + 6.5, y), 2.0)], RAMP_SHADOW["red"])
+    waist = prop_line("waist", [(x - 16, y - 9.2), (x, y - 11.4), (x + 16, y - 9.2)], 5.4, RAMP_SHADOW["red"], 0.55, smooth=True)
+    F.prop(dress_prop((hip[0], hip[1] - 10), hip[1] + 22, 11.5, 22, 3, "red", marks=(folds, waist)), [(hip[0] - 24, hip[1] + 24), (hip[0] + 24, hip[1] + 24)])
     # Forearm & hand resting cleanly on the hip in front of the skirt
     F.seg("skin", chain([(42, 66, 4.9), (54, 76, 4.6)], cast=True, sheen=True))
     F.place_head(head[0], head[1], tilt=8, look=0.0, mouth="smile")
@@ -549,6 +609,11 @@ def pose_levitate(F):
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain(hip, neck))
     F.prop(prop_solid("shirtv", [(60, 44), (68, 44), (64, 64)], "white", smooth=False, shadow=False, bounce=False, crown=False), [])
+    for k in (-1, 1):
+        lapel = [(64 + k * x, y) for x, y in ((3.8, 43.5), (5, 44), (5, 51), (7.8, 55.4), (5.6, 56.2), (6.8, 58.8), (0, 68.5), (0, 64))]
+        F.prop(prop_solid(f"lapel{k}", lapel, None, stops=[(0, "#82759E"), (100, "#5F5080")], bounce_c="#7A4E94", bounce=False), [])
+    F.prop(prop_line("front", [(64, 69), (64.6, 74.5), (67, 80.8)], 1.1, "#1E1129", 0.7, smooth=True), [])
+    F.prop(prop_circle("button", (62, 70), 1.3, "gold", shadow=False), [])
     F.prop(prop_solid("tie", [(62.6, 48), (65.4, 48), (66.4, 62), (64, 66), (61.6, 62)], "red", shadow=False, bounce=False, crown=False), [])
     F.place_head(head[0], head[1], mouth="flat", hat=fedora, top=8)
     ar1, p1 = arm_chain((neck[0] - 11, neck[1] + 6), -32, -18)
@@ -579,6 +644,11 @@ def bunny_ears(a, pl):
         d2 = tcap_d(b2, r2, t2, r2 * 0.85)
         out += solid(a.doc, f"earin-{a.u}-{sg}", d2, (min(b2[0], t2[0]) - r2, min(b2[1], t2[1]) - r2, max(b2[0], t2[0]) + r2, max(b2[1], t2[1]) + r2),
                      "pink", shadow=False, bounce=False, crown=False)
+    # clipped just inside the hair, so the band runs out at its edge without thickening the antialiased outline
+    hair = C.HAIR_PATHS["cap_short"] if a.style == "short" else Figure._fullbody_back_hair(a.style, 0)
+    cap = a.doc.clip(f"clip-hairband-{a.u}", f'<path d="{a.h(C.map_path(hair, lambda x, y: (x * 0.98, y * 0.98)))}" />')
+    band = a.h("M -22 -7.6 C -17 -16.2 -8 -20 0 -20 C 8 -20 17 -16.2 22 -7.6")
+    out.append(f'<g clip-path="{cap}"><path d="{band}" fill="none" stroke="#DE3885" stroke-width="{f(4.6 * a.s)}" /></g>')
     return "".join(out)
 
 
@@ -650,6 +720,18 @@ def pose_hold_hands(F, genders=("person", "person")):
     F.seg("skin2", hand_part((65.5, 85), 4.5))
 
 
+def tutu(hip):
+    """Flat tutu seen edge-on, with pleats fanning from the waist to its lower edge."""
+    x, y = hip
+    pts = [(x - 25, y + 3), (x - 12, y - 4), (x + 12, y - 4), (x + 26, y + 4), (x + 14, y + 11), (x, y + 7), (x - 14, y + 11)]
+    pleats = fold_marks([((x + e, y + 13), (x + e * 0.6, y + 3), (x + e * 0.3, y - 2.5), 1.3) for e in (-25, -15.5, -6, 6, 15.5, 25)], RAMP_SHADOW["pink"], 0.42)
+
+    def fn(doc, pl):
+        clip = doc.clip("clip-tutu-pleats", f'<path d="{cr_d([pl(*p) for p in pts], True, 0.9)}" />')
+        return prop_solid("tutu", pts, "pink", smooth=True, tension=0.9)(doc, pl) + [f'<g clip-path="{clip}">' + "".join(pleats(doc, pl)) + "</g>"]
+    return fn
+
+
 def pose_ballet(F):
     F.mat("shirt", ramp_pal("pink"))
     F.mat("pants", ramp_pal("pink"))
@@ -665,8 +747,7 @@ def pose_ballet(F):
     F.seg("shoe", chain([(sp[2][0] - 0.5, sp[2][1] + 1, 3.8), (sp[2][0] - 0.5, sp[2][1] + 8, 3.0)], cast=True, sheen=False))
     F.seg("skin", neck_part(neck, head))
     F.seg("shirt", torso_chain((hip[0], hip[1] - 2), neck, (11.5, 10.8, 10.2)))
-    F.prop(prop_solid("tutu", [(hip[0] - 25, hip[1] + 3), (hip[0] - 12, hip[1] - 4), (hip[0] + 12, hip[1] - 4), (hip[0] + 26, hip[1] + 4),
-                               (hip[0] + 14, hip[1] + 11), (hip[0], hip[1] + 7), (hip[0] - 14, hip[1] + 11)], "pink", smooth=True, tension=0.9), [(hip[0] - 25, hip[1] + 11), (hip[0] + 26, hip[1] + 11)])
+    F.prop(tutu(hip), [(hip[0] - 25, hip[1] + 11), (hip[0] + 26, hip[1] + 11)])
     a1, p1 = arm_chain((neck[0] - 2, neck[1] + 8), -78, -96)
     a2, p2 = arm_chain((neck[0] + 4, neck[1] + 8), 128, 164)   # raised: level, its hand ran into the lifted foot
     F.seg("shirt", a2)
@@ -727,12 +808,14 @@ def pose_steam(F):
     F.mat("towel", custom_pal(TOWEL_ROSE if rose else TOWEL, "#E87DFF" if rose else "#9CA8FF", "#6E7CB2"))
     crease = "#C65A92" if rose else "#8E9DCE"
     if man:
-        F.seg("towel", chain(smooth([(51, 68, 5.0), (43, 78, 6.4), (43, 96, 6.8), (44, 112, 6.8)]), cast=True), chain(smooth([(77, 68, 5.0), (85, 78, 6.4), (85, 96, 6.8), (84, 112, 6.8)]), cast=True))
+        drapes = [chain(smooth([(64 - k * 13, 68, 5.0), (64 - k * 21, 78, 6.4), (64 - k * 21, 96, 6.8), (64 - k * 20, 112, 6.8)]), cast=True) for k in (1, -1)]
+        F.seg("towel", *drapes)
+        hems = [prop_line("hem", [(64 - k * 8, 72), (64 - k * 16.4, 81), (64 - k * 16.8, 96), (64 - k * 15.8, 114)], 1.6, crease, 0.6, smooth=True) for k in (1, -1)]
+        F.prop(on_parts("towel", drapes, *hems), [])
     else:
         F.seg("towel", blob([(35, 90), (50, 93), (64, 93.5), (78, 93), (93, 90), (94, 101), (91, 110), (64, 112), (37, 110), (34, 101)], cast=True, tension=0.8))
         fold = [(37, 95), (50, 97.6), (64, 98), (78, 97.6), (91, 95)]
         F.prop(prop_line("tfold", fold, 1.8, crease, 0.6, smooth=True), [])
-        F.prop(prop_line("ttuck", [(76, 98), (72.5, 104), (72.5, 109)], 1.8, crease, 0.6, smooth=True), [])
     head()
     bank = [(18, 108, 9), (30, 104, 10), (43, 110, 9), (57, 112, 7.5), (71, 111, 8), (84, 107, 10), (98, 104, 10), (110, 109, 8.5), (24, 113, 7.5), (104, 113, 7.5), (64, 114, 6), (92, 113, 7), (36, 114, 6.5), (50, 114.5, 6), (78, 114, 6.5)]
     F.prop(steam_cloud("bank", bank), [(10, 118), (118, 118)])
@@ -758,7 +841,12 @@ def pose_climb(F):
                       [(0, "#DCE0F5"), (45, "#B7C0E2"), (100, "#8D98C8")])
         side = cr_d([pl(*p) for p in corner], False) + f" L {pt(pl(-40, -24))} L {pt(pl(-40, 132))} Z"
         o = [f'<path d="{side}" fill="{lit}" />']
-        for x, y, xl, dl, xr, dr in ((36, 3, -8, 25, 60, 13), (39, 23, -16, 25, 62, 11), (35, 43, -22, 21, 64, 11), (38, 64, -28, 17, 66, 9), (34, 86, -32, 11, 68, 7), (38, 107, -34, 4, 74, 4)):
+        strata = ((36, 3, -8, 25, 60, 13), (39, 23, -16, 25, 62, 11), (35, 43, -22, 21, 64, 11), (38, 64, -28, 17, 66, 9), (34, 86, -32, 11, 68, 7), (38, 107, -34, 4, 74, 4))
+        for (x, y, xl, dl, xr, dr), (x2, y2, xl2, dl2, xr2, dr2) in zip(strata[::2], strata[1::2]):
+            far = lambda px, py, ex, dy: (px + (ex - px) * 1.4, py + dy * 1.4)   # past the rock edge, still on the stratum line
+            ledge = [far(x, y, xl, dl), (x, y), far(x, y, xr, dr), far(x2, y2, xr2, dr2), (x2, y2), far(x2, y2, xl2, dl2)]
+            o.append(f'<path d="{poly_d([pl(*p) for p in ledge], close=True)}" fill="#434E80" fill-opacity="0.13" />')
+        for x, y, xl, dl, xr, dr in strata:
             for ex, dy in ((xl, dl), (xr, dr)):
                 o.append(f'<path d="M {pt(pl(x, y))} L {pt(pl(ex, y + dy))}" fill="none" stroke="#434E80" stroke-opacity="0.42" stroke-width="{f(pl.r(1.2 + y * 0.012))}" stroke-linecap="round" />')
         for c, r, _ in holds:
@@ -786,7 +874,9 @@ def pose_climb(F):
     F.seg("pants", limb((83, 84), (64, 80), (65, 95), r=(7.8, 7.0, 5.8)))
     F.seg("shoe", climbing_shoe((65, 95), (55, 97), 5.2))
     F.prop(sole("sole-far", (66, 101), (55, 100.6), 1.5), [])
-    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), limb((84, 85), (77, 101), (76, 113), r=(9.4, 8.4, 6.8)))
+    near_leg = limb((84, 85), (77, 101), (76, 113), r=(9.4, 8.4, 6.8))
+    F.seg("pants", ell(hip[0], hip[1] + 3, 11.6, 9, 0, cast=True), near_leg)
+    F.prop(on_parts("leg-loop", [near_leg], prop_line("loop", [(66, 94), (78, 99.5), (90, 101)], 3.0, "#3B2A4E", smooth=True)), [])
     F.seg("shoe", climbing_shoe((75, 112), (62, 114), 6.4))
     F.prop(sole("sole-near", (77, 119.4), (62, 118.4), 1.9), [(77, 121)])
     F.seg("skin", neck_part(neck, head))
@@ -880,6 +970,11 @@ def pose_haircut(F):
     cape_pal = custom_pal([(0, "#FAF9FF"), (35, "#DCE2F6"), (75, "#B0BCE2"), (100, "#8695C9")], "#9CA8FF", "#6E7CB2")
     F.mat("cape", cape_pal)
     F.seg("cape", blob([(cx - 22, 82), (cx - 12, 70), (cx, 68), (cx + 12, 70), (cx + 22, 82), (cx + 31, 108), (cx + 22, 114), (cx, 116), (cx - 22, 114), (cx - 31, 108)], cast=True, tension=0.8))
+    cape = F.items[-1][2]
+    band = lambda doc, pl: [f'<path d="M {pt(pl(cx - 9, 69.2))} Q {pt(pl(cx, 67))} {pt(pl(cx + 9, 69.2))} C {pt(pl(cx + 9, 78))} {pt(pl(cx - 9, 78))} {pt(pl(cx - 9, 69.2))} Z" fill="#8E9DCE" fill-opacity="0.6" />']
+    folds = fold_marks([((cx - 20, 118), (cx - 17, 100), (cx - 10, 84), 2.4), ((cx - 7, 119), (cx - 6, 106), (cx - 4, 95), 2.0),
+                        ((cx + 9, 119), (cx + 8, 102), (cx + 4.5, 86), 2.4), ((cx + 22, 118), (cx + 18, 104), (cx + 13, 92), 2.0)], "#8E9DCE", 0.38)
+    F.prop(on_parts("cape", cape, folds, band), [])
     bust_neck(F, cx, 68, 0.95, ring=False)
     F.place_head(cx, 44, s=0.95, mouth="smile", eyes="open", tilt=-2)
     # Clean silver barber scissors snipping the side of the hair (clear of forehead!) + purple salon comb on left

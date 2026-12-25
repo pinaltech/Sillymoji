@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f487-1f3ff-200d-2642 desc-1f487-1f3ff-200d-2642">
   <title id="title-1f487-1f3ff-200d-2642">Man Getting Haircut: Dark Skin Tone (U+1F487 U+1F3FF U+200D U+2642) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f487-1f3ff-200d-2642">Lineless Sillymoji man getting haircut: dark skin tone emoji: a compact full-body figure with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
+  <desc id="desc-1f487-1f3ff-200d-2642">Lineless Sillymoji man getting haircut: dark skin tone emoji: a compact full-body figure under a salon cape with a neckband and soft folds, between a purple comb and open scissors, with a vertical-oval Tier-4 head (minimal plum eyes, thin smile), sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce.</desc>
 
   <defs>
     <radialGradient id="s1f487-1f3ff-200d-2642-skin-r1" gradientUnits="userSpaceOnUse" cx="60.69" cy="63.32" r="13.11" fx="58.41" fy="57.9">
@@ -51,6 +51,9 @@
       <stop offset="100%" stop-color="#B0BCE2" stop-opacity="0" />
     </radialGradient>
     <mask id="s1f487-1f3ff-200d-2642-union-r2" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#FFFFFF" />
+    </mask>
+    <mask id="s1f487-1f3ff-200d-2642-on-cape" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#FFFFFF" />
     </mask>
     <linearGradient id="s1f487-1f3ff-200d-2642-eye-simple" x1="0.5" y1="0" x2="0.5" y2="1">
@@ -152,6 +155,7 @@
 <g mask="url(#s1f487-1f3ff-200d-2642-union-r2)"><g filter="url(#s1f487-1f3ff-200d-2642-blur-1p3)" opacity="0.42" transform="translate(1.0 2.0)"><path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="#6E7CB2" /></g></g>
 <path d="M 38.5 79.31 C 41.03 74.25 45.57 69.18 48.5 67.31 C 51.43 65.45 57.3 65.31 60.5 65.31 C 63.7 65.31 69.57 65.45 72.5 67.31 C 75.43 69.18 79.97 74.25 82.5 79.31 C 85.03 84.38 91.5 101.05 91.5 105.31 C 91.5 109.58 86.63 110.25 82.5 111.31 C 78.37 112.38 66.37 113.31 60.5 113.31 C 54.63 113.31 42.63 112.38 38.5 111.31 C 34.37 110.25 29.5 109.58 29.5 105.31 C 29.5 101.05 35.97 84.38 38.5 79.31 Z" fill="url(#s1f487-1f3ff-200d-2642-skin-r2)" />
 <g mask="url(#s1f487-1f3ff-200d-2642-union-r2)"><rect x="19.58" y="99.87" width="81.84" height="28.8" fill="url(#s1f487-1f3ff-200d-2642-bounce-r2)" /></g>
+<g mask="url(#s1f487-1f3ff-200d-2642-on-cape)"><path d="M 38.1 115.31 Q 42.3 97.31 50.5 81.31 Q 44.7 97.31 42.9 115.31 Z M 51.5 116.31 Q 53.5 103.31 56.5 92.31 Q 55.5 103.31 55.5 116.31 Z M 67.1 116.31 Q 67.3 99.31 65 83.31 Q 69.7 99.31 71.9 116.31 Z M 80.5 115.31 Q 77.5 101.31 73.5 89.31 Q 79.5 101.31 84.5 115.31 Z" fill="#8E9DCE" fill-opacity="0.38" /><path d="M 51.5 66.51 Q 60.5 64.31 69.5 66.51 C 69.5 75.31 51.5 75.31 51.5 66.51 Z" fill="#8E9DCE" fill-opacity="0.6" /></g>
 <path d="M 55.27 58.66 L 55.27 64.55 C 55.27 65.08 55.27 65.5 55.27 66.26 C 56.11 68.46 57.89 69.68 60.5 69.68 C 63.11 69.68 64.89 68.46 65.72 66.26 C 65.72 65.5 65.72 65.08 65.72 64.55 L 65.72 58.66 Z" fill="url(#s1f487-1f3ff-200d-2642-bust-neck)" />
   <g id="actor-a1">
     <g clip-path="url(#s1f487-1f3ff-200d-2642-clip-rimguard-a1)"><g id="rim-a1" opacity="0.76" filter="url(#s1f487-1f3ff-200d-2642-blur-1)"><ellipse cx="59.9" cy="41.32" rx="16.15" ry="19.95" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.23" stroke-linejoin="round" transform="rotate(-2 59.9 41.32)" /><path d="M 43.28 41.62 C 41.74 30.27 45.7 18.53 55.49 15.72 C 63.58 13.34 73.61 17.36 76.48 28.67 C 77.38 32.63 77.34 37.01 76.51 40.46 C 75.28 35.37 73.72 31.43 70.26 30.22 C 65.82 28.47 61.15 25.21 55.3 26.56 C 49.45 27.9 44.88 33.01 43.28 41.62 Z" fill="#A9B4FF" stroke="#A9B4FF" stroke-width="3.23" stroke-linejoin="round" /></g></g>

@@ -57,10 +57,29 @@ def reg(*keys):
     return deco
 
 
+# (skin, mouth, what the figure wears or holds) where the generic sentence below would describe something not drawn
+FANTASY = {
+    "1f385": (None, "an open smile", "a red cap and suit trimmed with white fur, a white beard, and a looped belt with a gold buckle"),
+    "1f936": (None, None, "round glasses, a red cap and suit trimmed with white fur, two buttons and a white apron"),
+    "1f9d1-200d-1f384": (None, None, "a red cap and suit trimmed with white fur, two buttons, and a looped belt with a gold buckle"),
+    "1f9b8": (None, None, "a red mask and cape and a blue seamed suit with a ringed star emblem and a pouched gold belt"),
+    "1f9b9": (None, "a sly smirk", "a violet mask and cape and a dark seamed suit with a ringed star emblem and a pouched gold belt"),
+    "1f9d9": (None, None, "a starred violet hat, a violet robe with gold borders and a star-tipped wand"),
+    "1f9da": (None, None, "veined pastel wings, a flower in the hair, a pink top and a star-tipped wand"),
+    "1f9db": (None, "an open mouth with two fangs", "slanted brows and a high-collared dark cape with a pleated red lining over a coat with lapels"),
+    "1f9dd": (None, None, "long pointed ears, a leafy circlet with a blue gem and a green tunic with a gold collar and hem"),
+    "1f9de": ("blue", None, "a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
+    "1f9df": ("green", "a crooked mouth with loose teeth and stitches", "a ragged dark shirt with torn patches and a stitched tear"),
+}
+
+
 def desc_person(stem, extra=""):
     name = LANE[stem][0]
-    return (f"Sillymoji {name} emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate "
-            f"smile, soft ears and neck and sculpted hair with a forehead shadow{extra}.")
+    key, _ = split_stem(stem)
+    skin, mouth, look = FANTASY.get(key) or FANTASY.get(key.removesuffix("-200d-2640").removesuffix("-200d-2642")) or (None, None, None)
+    extra = extra or (f"; {look}" if look else "")
+    return (f"Sillymoji {name} emoji: lineless oval-headed person with {skin or 'warm'} skin shading, minimal Tier-4 plum eyes, "
+            f"{mouth or 'a delicate smile'}, soft ears and neck and sculpted hair with a forehead shadow{extra}.")
 
 
 # =============================================================================== person subgroup

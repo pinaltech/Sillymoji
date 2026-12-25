@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-270d-1f3fb desc-270d-1f3fb">
   <title id="title-270d-1f3fb">Writing Hand: Light Skin Tone (U+270D U+1F3FB) — Sillymoji v0.1.0</title>
-  <desc id="desc-270d-1f3fb">Lineless Sillymoji writing hand: light skin tone emoji: a hand writing with a violet pen and a plum ink squiggle, shaded with the light Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
+  <desc id="desc-270d-1f3fb">Lineless Sillymoji writing hand: light skin tone emoji: a hand writing with a ringed violet pen and a violet ink squiggle, shaded with the light Fitzpatrick skin ramp (Shader 1 matte-satin volume with a 315 degree upper-left key light, rosy bottom bounce, warm contact shadow and soft finger seams), no outlines and no black.</desc>
 
   <defs>
     <radialGradient id="s270d-1f3fb-fill-pen" gradientUnits="userSpaceOnUse" cx="78.7" cy="54.88" r="67.41" fx="58.18" fy="23.16">
@@ -74,6 +74,7 @@
   <g id="layer-under">
     <path d="M 105.69 16.53 L 38.05 87.47 A 4.18 4.18 0 0 0 44.11 93.24 L 111.75 22.3 A 4.18 4.18 0 1 0 105.69 16.53 Z" fill="url(#s270d-1f3fb-fill-pen)" fill-opacity="1" />
     <g clip-path="url(#s270d-1f3fb-clip-pen)"><rect x="34.9" y="70.74" width="80" height="28.96" fill="url(#s270d-1f3fb-bnc-pen)" /></g>
+    <g clip-path="url(#s270d-1f3fb-clip-pen)" fill="none" stroke="#401C8C" stroke-opacity="0.7" stroke-width="1.82"><path d="M 104.14 18.81 L 109.54 23.96" /><path d="M 39.95 86.14 L 45.35 91.28" /></g>
     <path d="M 38.05 87.47 L 34.18 97.59 L 44.11 93.24 Z" fill="url(#s270d-1f3fb-fill-pentip)" fill-opacity="1" />
   </g>
   <g id="layer-h-0">

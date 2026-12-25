@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f977-1f3fd desc-1f977-1f3fd">
   <title id="title-1f977-1f3fd">Ninja: Medium Skin Tone (U+1F977 U+1F3FD)</title>
-  <desc id="desc-1f977-1f3fd">Sillymoji ninja: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f977-1f3fd">Sillymoji ninja: medium skin tone emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a dark hood with a red headband, a wrapped jacket and a throwing star.</desc>
 
   <defs>
     <radialGradient id="s1f977-1f3fd-hood-a1" gradientUnits="userSpaceOnUse" cx="58.96" cy="41.61" r="66.59" fx="43.86" fy="19.18">
@@ -21,6 +21,9 @@
       <stop offset="74%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
+    <clipPath id="s1f977-1f3fd-clip-shirt-a1">
+      <path d="M 19.83 107.27 L 19.83 104.41 C 19.83 97.12 37.49 80.09 64 80.09 C 90.51 80.09 108.17 97.12 108.17 104.41 L 108.17 107.27 Q 108.17 117.28 98.3 117.28 L 29.7 117.28 Q 19.83 117.28 19.83 107.27 Z" />
+    </clipPath>
     <radialGradient id="s1f977-1f3fd-belt-a1" gradientUnits="userSpaceOnUse" cx="56.22" cy="109.99" r="92.41" fx="32.87" fy="107.24">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="34%" stop-color="#FF5454" />
@@ -80,6 +83,7 @@
   <g id="actor-a1">
     <path d="M 19.15 107.99 L 19.15 103.7 C 19.15 96.4 37.09 79.38 64 79.38 C 90.91 79.38 108.85 96.4 108.85 103.7 L 108.85 107.99 Q 108.85 118 98.83 118 L 29.17 118 Q 19.15 118 19.15 107.99 Z" fill="url(#s1f977-1f3fd-shirt-a1)" />
     <ellipse cx="64" cy="79.38" rx="15.16" ry="9.44" fill="url(#s1f977-1f3fd-hood-a1)" />
+    <g clip-path="url(#s1f977-1f3fd-clip-shirt-a1)"><path d="M 45.4 79.38 L 75.44 109.42 M 82.6 79.38 L 68.29 102.26" fill="none" stroke="#1E1129" stroke-width="2.29" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.9" /></g>
     <g clip-path="url(#s1f977-1f3fd-clip-torso-a1)"><path d="M 15.36 107.99 L 112.64 107.99 L 112.64 114.28 L 15.36 114.28 Z" fill="url(#s1f977-1f3fd-belt-a1)" /></g>
     <ellipse cx="64" cy="49.34" rx="24.32" ry="30.04" fill="url(#s1f977-1f3fd-skin-a1)" />
     <g clip-path="url(#s1f977-1f3fd-clip-head-a1)">
@@ -96,6 +100,7 @@
     <ellipse cx="88.89" cy="38.75" rx="3.43" ry="3.43" fill="#9C1143" />
     <g clip-path="url(#s1f977-1f3fd-clip-torso-a1)"><path d="M 99.05 91.39 L 102.48 99.4 L 110.49 102.84 L 102.48 106.27 L 99.05 114.28 L 95.61 106.27 L 87.6 102.84 L 95.61 99.4 Z" fill="#2D1236" fill-opacity="0.25" filter="url(#s1f977-1f3fd-blur-1p6)" /></g>
     <path d="M 98.33 89.39 L 101.76 97.4 L 109.77 100.83 L 101.76 104.27 L 98.33 112.28 L 94.9 104.27 L 86.89 100.83 L 94.9 97.4 Z" fill="url(#s1f977-1f3fd-shu-a1)" />
+    <path d="M 98.33 89.39 L 98.33 100.83 L 101.76 97.4 Z M 109.77 100.83 L 98.33 100.83 L 101.76 104.27 Z M 98.33 112.28 L 98.33 100.83 L 94.9 104.27 Z M 86.89 100.83 L 98.33 100.83 L 94.9 97.4 Z" fill="#5C678F" fill-opacity="0.38" />
     <ellipse cx="98.33" cy="100.83" rx="2.15" ry="2.15" fill="#5C678F" />
   </g>
 </svg>

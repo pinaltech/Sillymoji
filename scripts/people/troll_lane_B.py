@@ -1,6 +1,6 @@
 """Troll (1f9cc): a stout full-body creature on the hand/limb engine, one material per slot."""
 from hands import Group, Pose, chain, blob, ell, ext, melt, smooth
-from kit_lane_B import palette, f, cr_d, INK
+from kit_lane_B import palette, f, cr_d, INK, SkinShape, poly_d, rrect_pts, solid
 from rig_lane_B import ramp_pal
 
 SKIN_T = palette([(0, "#D3F77E"), (32, "#74D966"), (58, "#3DB96C"), (82, "#1C8F6E"), (100, "#0F6468")],
@@ -10,8 +10,11 @@ HAIR_T = palette([(0, "#80627C"), (36, "#583754"), (62, "#43283D"), (84, "#2B162
 TONES = (SKIN_T, ramp_pal("brown"), HAIR_T)
 
 
+CLUB = [(101, 92, 3.8), (104, 72, 4.8), (109, 48, 8.2), (111, 38, 9.2)]
+
+
 def pose_troll():
-    club = Group([chain(smooth([(101, 92, 3.8), (104, 72, 4.8), (109, 48, 8.2), (111, 38, 9.2)]), cast=True)], slot=1, tag="club", shadow=False)
+    club = Group([chain(smooth(CLUB), cast=True)], slot=1, tag="club", shadow=False)
     legs = [chain([(sx * 13 + 58, 98, 9.5), (sx * 14 + 58, 112, 8.2)]) for sx in (-1, 1)]
     feet, toes = [], []
     for sx in (-1, 1):
@@ -59,6 +62,15 @@ def troll_face(d, pl, tones):
         o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(2.7))}" ry="{f(pl.r(3.3))}" fill="{eye}" />')
         brow = [(58 + sx * 5.2, 34.4), (58 + sx * 10, 32.2), (58 + sx * 15, 32.0)]
         o.append(f'<path d="{path(brow, False)}" fill="none" stroke="#2B1627" stroke-width="{f(pl.r(2.6))}" stroke-linecap="round" />')
+    # wood grain runs down the club from its top edge and stops above the grip
+    wood = d.mask("club-wood", SkinShape([chain(smooth(CLUB))], pl).all_els("#FFFFFF"))
+    grain = "".join(f'<path d="{path(g, False)}" />' for g in ([(107, 26), (106.5, 42), (103.5, 58)], [(114, 26), (112.5, 36), (111, 45)]))
+    o.append(f'<g mask="{wood}" fill="none" stroke="#54222D" stroke-opacity="0.45" stroke-width="{f(pl.r(1.5))}" stroke-linecap="round">{grain}</g>')
+    hole = poly_d(rrect_pts(pl, 55.2, 88.8, 60.8, 92.6, 0.8), close=True)
+    box = rrect_pts(pl, 52.5, 86.4, 63.5, 95, 2)
+    xs, ys = [p[0] for p in box], [p[1] for p in box]
+    o += solid(d, "buckle", poly_d(box, close=True), (min(xs), min(ys), max(xs), max(ys)), "gold", shadow=False)
+    o.append(f'<path d="{hole}" fill="#854434" />')
     mouth = path([(44, 53), (51, 55.6), (58, 56.3), (65, 55.6), (72, 53)], False)
     o.append(f'<path d="{mouth}" fill="none" stroke="{INK}" stroke-width="{f(pl.r(2.6))}" stroke-linecap="round" />')
     for sx in (-1, 1):

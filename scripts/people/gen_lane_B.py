@@ -102,14 +102,14 @@ HAND_POSES = {
     "1f44a": (H.pose_oncoming_fist, "an oncoming fist seen knuckles-first"),
     "1f91b": (H.pose_fist_left, "a fist pointing left from a blue cuff"),
     "1f91c": (H.pose_fist_right, "a fist pointing right from a blue cuff"),
-    "1f44f": (H.pose_clap, "two hands clapping, the near one seen from the back, with four rose impact rays"),
+    "1f44f": (H.pose_clap, "two hands clapping, the near one seen from the back, with three rose impact rays"),
     "1f64c": (H.pose_raising_hands, "two open hands raised in celebration"),
     "1faf6": (H.pose_heart_hands, "two hands joined into a heart"),
     "1f450": (lambda: H.pose_open_hands(WEB, apart=44.5), "two open hands spread outward"),
     "1f932": (H.pose_palms_up, "two palms held up together side by side"),
     "1f64f": (H.pose_pray, "two hands pressed together in prayer"),
-    "270d": (H.pose_writing, "a hand writing with a violet pen and a plum ink squiggle"),
-    "1f485": (lambda: H.pose_nail_polish(matte=True), "a hand with pink painted nails"),
+    "270d": (H.pose_writing, "a hand writing with a ringed violet pen and a violet ink squiggle"),
+    "1f485": (lambda: H.pose_nail_polish(matte=True), "a hand with pink painted nails and a violet polish brush touching the middle nail"),
     "1f933": (H.pose_selfie, "a hand holding up a phone for a selfie"),
 }
 
@@ -118,17 +118,17 @@ BODY_SKIN = {
     "1f9b5": (B.pose_leg, "a bent leg with foot"),
     "1f9b6": (B.pose_foot, "a bare foot with five toes"),
     "1f442": (B.pose_ear, "a human ear"),
-    "1f9bb": (lambda: B.pose_ear(True), "an ear fitted with a teal hearing aid"),
+    "1f9bb": (lambda: B.pose_ear(True), "an ear fitted with a teal hearing aid with a button and a battery door"),
     "1f443": (B.pose_nose, "a nose with soft nostrils"),
 }
 BODY_SOLID = {
-    "1f9be": ("a silver mechanical arm with segment rings and a cyan joint light", "mech_arm"),
-    "1f9bf": ("a silver mechanical leg with segment rings", "mech_leg"),
+    "1f9be": ("a silver mechanical arm with panel seams, a dark wrist collar and a cyan elbow light", "mech_arm"),
+    "1f9bf": ("a silver mechanical leg with a socket rim, shin rings, dark joints and a cyan knee light", "mech_leg"),
     "1f9e0": ("a pink brain with folded gyri", B.doc_brain),
-    "1fac0": ("an anatomical heart with red, blue and pink vessels", B.doc_heart),
-    "1fac1": ("a pair of pink lungs with a branching airway", B.doc_lungs),
-    "1f9b7": ("a white molar tooth with two roots", B.doc_tooth),
-    "1f9b4": ("an ivory bone", B.doc_bone),
+    "1fac0": ("an anatomical heart with open red, blue and pink vessels and branching coronary arteries", B.doc_heart),
+    "1fac1": ("a pair of pink lungs with lobe fissures and a branching airway", B.doc_lungs),
+    "1f9b7": ("a white molar tooth with an enamel line above two darker roots", B.doc_tooth),
+    "1f9b4": ("an ivory bone with a cleft in each end", B.doc_bone),
     "1f440": ("a pair of glossy eyes glancing to the left", B.doc_eyes),
     "1f441": ("a single glossy blue eye", B.doc_eye),
     "1f445": ("a rosy tongue with a centre groove", B.doc_tongue),
@@ -160,11 +160,11 @@ def build_hand_or_body(stem, name):
     if base == "1fac8":
         return H.build_pose(stem, title, SQ.pose_sasquatch(), SQ.TONES,
                             "Lineless Sillymoji hairy creature emoji: a hulking sasquatch with a cone-shaped head set into broad shoulders, a bare tan face with a "
-                            "heavy brow ridge and flat nose, long arms, big bare feet and shaggy brown fur, lit from the upper left with a rosy bounce.")
+                            "heavy brow ridge and flat nose, long arms, big bare feet and shaggy brown fur hanging in tiers, lit from the upper left with a rosy bounce.")
     if base == "1f9cc":
         return H.build_pose(stem, title, T.pose_troll(), T.TONES,
                             "Lineless Sillymoji troll emoji: a stout green troll with shaggy plum hair, big pointed ears, a round nose, ivory underbite "
-                            "tusks, long arms, a ragged brown leather tunic and a wooden club, lit from the upper left with a teal bounce.")
+                            "tusks, long arms, a ragged brown leather tunic with a brass belt buckle and a grained wooden club, lit from the upper left with a teal bounce.")
     if base in BODY_SKIN:
         fn, what = BODY_SKIN[base]
         tt = tuple(tones) if tones else ("",)

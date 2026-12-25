@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9cc desc-1f9cc">
   <title id="title-1f9cc">Troll (U+1F9CC) — Sillymoji v0.1.0</title>
-  <desc id="desc-1f9cc">Lineless Sillymoji troll emoji: a stout green troll with shaggy plum hair, big pointed ears, a round nose, ivory underbite tusks, long arms, a ragged brown leather tunic and a wooden club, lit from the upper left with a teal bounce.</desc>
+  <desc id="desc-1f9cc">Lineless Sillymoji troll emoji: a stout green troll with shaggy plum hair, big pointed ears, a round nose, ivory underbite tusks, long arms, a ragged brown leather tunic with a brass belt buckle and a grained wooden club, lit from the upper left with a teal bounce.</desc>
 
   <defs>
     <radialGradient id="s1f9cc-skin-club0" gradientUnits="userSpaceOnUse" cx="102.51" cy="60.12" r="56.69" fx="97.43" fy="36.7">
@@ -200,6 +200,28 @@
     <filter id="s1f9cc-blur-0_6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <feGaussianBlur stdDeviation="0.6" />
     </filter>
+    <mask id="s1f9cc-club-wood" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path d="M 98.44 90.53 L 98.74 88.91 A 3.56 3.56 0 1 0 91.7 87.9 L 91.53 89.54 A 3.49 3.49 0 0 0 98.44 90.53 Z" fill="#FFFFFF" /><path d="M 98.75 88.86 L 99.12 86.69 A 3.63 3.63 0 1 0 91.93 85.7 L 91.7 87.89 A 3.56 3.56 0 0 0 98.75 88.86 Z" fill="#FFFFFF" /><path d="M 99.11 86.7 L 99.56 84.12 A 3.71 3.71 0 1 0 92.21 83.1 L 91.93 85.7 A 3.63 3.63 0 0 0 99.11 86.7 Z" fill="#FFFFFF" /><path d="M 99.55 84.15 L 100.07 81.29 A 3.82 3.82 0 1 0 92.51 80.21 L 92.21 83.11 A 3.71 3.71 0 0 0 99.55 84.15 Z" fill="#FFFFFF" /><path d="M 100.06 81.35 L 100.65 78.33 A 3.96 3.96 0 1 0 92.82 77.17 L 92.51 80.23 A 3.82 3.82 0 0 0 100.06 81.35 Z" fill="#FFFFFF" /><path d="M 100.63 78.43 L 101.31 75.39 A 4.16 4.16 0 1 0 93.11 74.09 L 92.82 77.19 A 3.96 3.96 0 0 0 100.63 78.43 Z" fill="#FFFFFF" /><path d="M 101.28 75.53 L 102.04 72.62 A 4.41 4.41 0 1 0 93.37 71.12 L 93.11 74.12 A 4.16 4.16 0 0 0 101.28 75.53 Z" fill="#FFFFFF" /><path d="M 101.98 72.81 L 102.9 69.84 A 4.76 4.76 0 1 0 93.6 68.07 L 93.36 71.17 A 4.41 4.41 0 0 0 101.98 72.81 Z" fill="#FFFFFF" /><path d="M 102.86 69.98 L 103.95 66.78 A 5.21 5.21 0 1 0 93.83 64.73 L 93.6 68.1 A 4.76 4.76 0 0 0 102.86 69.98 Z" fill="#FFFFFF" /><path d="M 103.92 66.87 L 105.12 63.58 A 5.72 5.72 0 1 0 94.05 61.26 L 93.83 64.76 A 5.21 5.21 0 0 0 103.92 66.87 Z" fill="#FFFFFF" /><path d="M 105.1 63.64 L 106.33 60.38 A 6.24 6.24 0 1 0 94.26 57.8 L 94.05 61.27 A 5.72 5.72 0 0 0 105.1 63.64 Z" fill="#FFFFFF" /><path d="M 106.32 60.4 L 107.5 57.3 A 6.74 6.74 0 1 0 94.47 54.49 L 94.26 57.8 A 6.24 6.24 0 0 0 106.32 60.4 Z" fill="#FFFFFF" /><path d="M 107.51 57.28 L 108.57 54.47 A 7.19 7.19 0 1 0 94.66 51.48 L 94.47 54.47 A 6.74 6.74 0 0 0 107.51 57.28 Z" fill="#FFFFFF" /><path d="M 108.61 54.37 L 109.46 51.97 A 7.54 7.54 0 1 0 94.84 48.9 L 94.66 51.43 A 7.19 7.19 0 0 0 108.61 54.37 Z" fill="#FFFFFF" /><path d="M 109.52 51.82 L 110.18 49.83 A 7.8 7.8 0 1 0 95.02 46.73 L 94.85 48.82 A 7.54 7.54 0 0 0 109.52 51.82 Z" fill="#FFFFFF" /><path d="M 110.22 49.72 L 110.76 48.02 A 7.99 7.99 0 1 0 95.19 44.87 L 95.02 46.65 A 7.8 7.8 0 0 0 110.22 49.72 Z" fill="#FFFFFF" /><path d="M 110.8 47.91 L 111.23 46.46 A 8.14 8.14 0 1 0 95.34 43.29 L 95.19 44.79 A 7.99 7.99 0 0 0 110.8 47.91 Z" fill="#FFFFFF" /><path d="M 111.26 46.36 L 111.61 45.14 A 8.25 8.25 0 1 0 95.49 41.95 L 95.35 43.21 A 8.14 8.14 0 0 0 111.26 46.36 Z" fill="#FFFFFF" /><path d="M 111.63 45.06 L 111.92 44.05 A 8.33 8.33 0 1 0 95.62 40.85 L 95.5 41.9 A 8.25 8.25 0 0 0 111.63 45.06 Z" fill="#FFFFFF" /><path d="M 111.92 44.04 L 112.16 43.19 A 8.4 8.4 0 1 0 95.72 39.97 L 95.62 40.85 A 8.33 8.33 0 0 0 111.92 44.04 Z" fill="#FFFFFF" /><path d="M 112.13 43.29 L 112.33 42.59 A 8.46 8.46 0 1 0 95.79 39.32 L 95.71 40.04 A 8.4 8.4 0 0 0 112.13 43.29 Z" fill="#FFFFFF" />
+    </mask>
+    <radialGradient id="s1f9cc-fill-buckle" gradientUnits="userSpaceOnUse" cx="55.96" cy="88.7" r="8.6" fx="53.23" fy="85.54">
+      <stop offset="0%" stop-color="#FFFAD1" />
+      <stop offset="35%" stop-color="#FFCF38" />
+      <stop offset="75%" stop-color="#E38D1E" />
+      <stop offset="100%" stop-color="#A64E29" />
+    </radialGradient>
+    <clipPath id="s1f9cc-clip-buckle">
+      <path d="M 58.68 84.75 L 59.15 84.81 L 59.6 84.99 L 59.98 85.28 L 60.27 85.67 L 60.45 86.11 L 60.52 86.59 L 60.52 90.82 L 60.45 91.29 L 60.27 91.74 L 59.98 92.12 L 59.6 92.41 L 59.15 92.59 L 58.68 92.66 L 52.24 92.66 L 51.76 92.59 L 51.32 92.41 L 50.94 92.12 L 50.65 91.74 L 50.46 91.29 L 50.4 90.82 L 50.4 86.59 L 50.46 86.11 L 50.65 85.67 L 50.94 85.28 L 51.32 84.99 L 51.76 84.81 L 52.24 84.75 Z" />
+    </clipPath>
+    <radialGradient id="s1f9cc-bnc-buckle" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(55.46 92.81) scale(6.68 2.37)">
+      <stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="s1f9cc-crn-buckle" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(53.84 86.17) scale(4.25 1.74)">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#FFF49E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFE03D" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
   <g id="layer-club-0">
@@ -291,6 +313,10 @@
     <path d="M 77.53 36.55 C 78.6 34.79 82.67 34.02 84.89 33.33 C 87.11 32.64 90.48 31.57 90.87 32.41 C 91.25 33.26 89.26 36.48 87.19 38.39 C 85.12 40.31 80.06 44.22 78.45 43.91 C 76.84 43.6 76.46 38.31 77.53 36.55 Z" fill="#0F6468" fill-opacity="0.45" filter="url(#s1f9cc-blur-0_6)" />
     <ellipse cx="64.29" cy="40.6" rx="2.48" ry="3.04" fill="url(#s1f9cc-eye-simple)" />
     <path d="M 60.24 36.92 C 60.98 36.58 63.15 35.26 64.66 34.9 C 66.16 34.53 68.49 34.74 69.25 34.71" fill="none" stroke="#2B1627" stroke-width="2.39" stroke-linecap="round" />
+    <g mask="url(#s1f9cc-club-wood)" fill="none" stroke="#54222D" stroke-opacity="0.45" stroke-width="1.38" stroke-linecap="round"><path d="M 100.53 29.19 C 100.45 31.65 100.6 39 100.07 43.91 C 99.53 48.81 97.77 56.17 97.31 58.63" /><path d="M 106.96 29.19 C 106.73 30.73 106.04 35.48 105.58 38.39 C 105.12 41.3 104.43 45.29 104.2 46.67" /></g>
+    <path d="M 58.68 84.75 L 59.15 84.81 L 59.6 84.99 L 59.98 85.28 L 60.27 85.67 L 60.45 86.11 L 60.52 86.59 L 60.52 90.82 L 60.45 91.29 L 60.27 91.74 L 59.98 92.12 L 59.6 92.41 L 59.15 92.59 L 58.68 92.66 L 52.24 92.66 L 51.76 92.59 L 51.32 92.41 L 50.94 92.12 L 50.65 91.74 L 50.46 91.29 L 50.4 90.82 L 50.4 86.59 L 50.46 86.11 L 50.65 85.67 L 50.94 85.28 L 51.32 84.99 L 51.76 84.81 L 52.24 84.75 Z" fill="url(#s1f9cc-fill-buckle)" fill-opacity="1" />
+    <g clip-path="url(#s1f9cc-clip-buckle)"><rect x="48.4" y="90.28" width="14.12" height="4.69" fill="url(#s1f9cc-bnc-buckle)" /><rect x="50.4" y="84.75" width="10.12" height="4.75" fill="url(#s1f9cc-crn-buckle)" /></g>
+    <path d="M 57.3 86.95 L 57.49 86.98 L 57.67 87.05 L 57.82 87.17 L 57.93 87.32 L 58.01 87.5 L 58.03 87.69 L 58.03 89.71 L 58.01 89.9 L 57.93 90.08 L 57.82 90.23 L 57.67 90.35 L 57.49 90.42 L 57.3 90.45 L 53.62 90.45 L 53.43 90.42 L 53.25 90.35 L 53.1 90.23 L 52.98 90.08 L 52.91 89.9 L 52.88 89.71 L 52.88 87.69 L 52.91 87.5 L 52.98 87.32 L 53.1 87.17 L 53.25 87.05 L 53.43 86.98 L 53.62 86.95 Z" fill="#854434" />
     <path d="M 42.58 54.03 C 43.65 54.43 46.87 55.91 49.02 56.42 C 51.17 56.92 53.31 57.06 55.46 57.06 C 57.6 57.06 59.75 56.92 61.9 56.42 C 64.04 55.91 67.26 54.43 68.33 54.03" fill="none" stroke="#3B1A2E" stroke-width="2.39" stroke-linecap="round" />
     <path d="M 42.21 56.23 C 41.85 54.99 42.24 52.19 42.58 50.81 C 42.92 49.43 43.59 47.91 44.24 47.96 C 44.88 48 45.92 49.52 46.44 51.08 C 46.97 52.65 47.64 56.14 47.36 57.34 C 47.09 58.53 45.65 58.44 44.79 58.26 C 43.93 58.07 42.58 57.48 42.21 56.23 Z" fill="url(#s1f9cc-tusk)" />
     <path d="M 68.7 56.23 C 69.07 54.99 68.67 52.19 68.33 50.81 C 68 49.43 67.32 47.91 66.68 47.96 C 66.04 48 64.99 49.52 64.47 51.08 C 63.95 52.65 63.28 56.14 63.55 57.34 C 63.83 58.53 65.27 58.44 66.13 58.26 C 66.99 58.07 68.33 57.48 68.7 56.23 Z" fill="url(#s1f9cc-tusk)" />

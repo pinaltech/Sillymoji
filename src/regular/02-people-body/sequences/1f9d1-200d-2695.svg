@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9d1-200d-2695 desc-1f9d1-200d-2695">
   <title id="title-1f9d1-200d-2695">Health Worker (U+1F9D1 U+200D U+2695)</title>
-  <desc id="desc-1f9d1-200d-2695">Sillymoji health worker emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow.</desc>
+  <desc id="desc-1f9d1-200d-2695">Sillymoji health worker emoji: lineless oval-headed person with warm skin shading, minimal Tier-4 plum eyes, a delicate smile, soft ears and neck and sculpted hair with a forehead shadow; a white coat with lapels, a stethoscope and a red cross badge.</desc>
 
   <defs>
     <radialGradient id="s1f9d1-200d-2695-inner-a1" gradientUnits="userSpaceOnUse" cx="61.71" cy="87.39" r="27.18" fx="54.85" fy="78.69">
@@ -24,6 +24,9 @@
       <stop offset="74%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
+    <clipPath id="s1f9d1-200d-2695-clip-shirt-a1">
+      <path d="M 19.83 107.27 L 19.83 104.41 C 19.83 97.12 37.49 80.09 64 80.09 C 90.51 80.09 108.17 97.12 108.17 104.41 L 108.17 107.27 Q 108.17 117.28 98.3 117.28 L 29.7 117.28 Q 19.83 117.28 19.83 107.27 Z" />
+    </clipPath>
     <linearGradient id="s1f9d1-200d-2695-neck-a1" gradientUnits="userSpaceOnUse" x1="64" y1="77.23" x2="64" y2="87.96">
       <stop offset="0%" stop-color="#FB9334" />
       <stop offset="45%" stop-color="#FFC035" />
@@ -97,6 +100,7 @@
     <g clip-path="url(#s1f9d1-200d-2695-clip-torso-a1)"><path d="M 50.27 77.95 L 63.14 103.7 L 61.71 103.7" fill="none" stroke="#A7B2DB" stroke-opacity="0.35" stroke-width="1.14" /></g>
     <g clip-path="url(#s1f9d1-200d-2695-clip-torso-a1)"><path d="M 77.73 77.95 L 86.89 78.81 L 72.58 101.55 L 64.86 103.7 Z" fill="url(#s1f9d1-200d-2695-lap1-a1)" /></g>
     <g clip-path="url(#s1f9d1-200d-2695-clip-torso-a1)"><path d="M 77.73 77.95 L 64.86 103.7 L 66.29 103.7" fill="none" stroke="#A7B2DB" stroke-opacity="0.35" stroke-width="1.14" /></g>
+    <g clip-path="url(#s1f9d1-200d-2695-clip-shirt-a1)"><path d="M 41.11 78.81 L 55.42 101.55 L 63.43 103.7 M 86.89 78.81 L 72.58 101.55 L 64.57 103.7 M 64 103.7 L 64 119.43" fill="none" stroke="#A7B2DB" stroke-width="1.14" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.8" /></g>
     <path d="M 50.27 80.09 C 43.97 96.54 53.99 109.42 68.86 109.42" fill="none" stroke="#583754" stroke-width="2.43" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M 77.73 80.09 C 81.74 90.82 78.88 99.4 76.59 104.55" fill="none" stroke="#583754" stroke-width="2.43" stroke-linecap="round" stroke-linejoin="round" />
     <ellipse cx="76.59" cy="108.85" rx="5.15" ry="5.15" fill="url(#s1f9d1-200d-2695-stetho-a1)" />
