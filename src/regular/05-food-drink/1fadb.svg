@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fadb desc-1fadb">
   <title id="title-1fadb">Pea pod (U+1FADB)</title>
-  <desc id="desc-1fadb">Sillymoji pea pod: pea pod: an open curved green pod showing a row of four round green peas inside a pale lining, with a curling stem and a small leaf</desc>
+  <desc id="desc-1fadb">Sillymoji pea pod: pea pod: an open curved green pod showing a row of five round green peas inside a pale lining, one long vein along the front wall, with a curling stem and a small leaf</desc>
 
   <defs>
     <clipPath id="s1fadb-p0-mask"><path d="M 8 68 C 30 40 92 36 121 57 C 100 68 40 70 8 68 Z" transform="matrix(0.93 -0.37 0.37 0.93 -20.06 28.78)" /></clipPath>
@@ -28,6 +28,7 @@
     <clipPath id="s1fadb-p12-mask"><path d="M 8 68 C 34 66 92 62 121 57 C 112 88 44 104 8 68 Z" transform="matrix(0.93 -0.37 0.37 0.93 -20.06 28.78)" /></clipPath>
     <radialGradient id="s1fadb-p12-base" gradientUnits="userSpaceOnUse" cx="62.55" cy="64.48" r="87.93" fx="44.73" fy="47.09"><stop offset="0%" stop-color="#3BD466" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
     <radialGradient id="s1fadb-p12-bounce" gradientUnits="userSpaceOnUse" cx="68.5" cy="119.02" r="54.66"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1fadb-ic15"><path d="M 8 68 C 34 66 92 62 121 57 C 112 88 44 104 8 68 Z" transform="matrix(0.93 -0.37 0.37 0.93 -20.06 28.78)" /></clipPath>
     <clipPath id="s1fadb-p15-mask"><path d="M 13.75 88.46 Q 7.75 84.86 1.75 88.46 Q 7.75 92.06 13.75 88.46 Z" transform="matrix(0.5 -0.87 0.87 0.5 -69.73 56.14)" /></clipPath>
     <linearGradient id="s1fadb-p15-base" gradientUnits="userSpaceOnUse" x1="3.79" y1="86.46" x2="17.22" y2="101.72"><stop offset="0%" stop-color="#9DE86A" /><stop offset="45%" stop-color="#2EB85A" /><stop offset="100%" stop-color="#0F8C6A" /></linearGradient>
     <radialGradient id="s1fadb-p15-bounce" gradientUnits="userSpaceOnUse" cx="10.5" cy="102.17" r="7.02"><stop offset="0%" stop-color="#4ED8C0" stop-opacity="0.70" /><stop offset="50%" stop-color="#4ED8C0" stop-opacity="0.30" /><stop offset="100%" stop-color="#4ED8C0" stop-opacity="0" /></radialGradient>
@@ -90,7 +91,7 @@
     <g clip-path="url(#s1fadb-p12-mask)"><rect x="0" y="0" width="136" height="128" fill="url(#s1fadb-p12-base)" /><rect x="0" y="0" width="136" height="128" fill="url(#s1fadb-p12-bounce)" /></g>
   </g>
   <g id="layer-i15">
-    <path d="M 22 76 C 46 84 82 82 106 70" fill="none" stroke="#C8FA75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.93 -0.37 0.37 0.93 -20.06 28.78)" opacity="0.5" />
+    <g clip-path="url(#s1fadb-ic15)"><path d="M 8 68 C 40 89 96 85 121 57" fill="none" stroke="#0D696B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.93 -0.37 0.37 0.93 -20.06 28.78)" opacity="0.28" /></g>
   </g>
   <g id="layer-p15">
     <g clip-path="url(#s1fadb-p15-mask)"><rect x="-1" y="0" width="129" height="128" fill="url(#s1fadb-p15-base)" /><rect x="-1" y="0" width="129" height="128" fill="url(#s1fadb-p15-bounce)" /></g>
@@ -111,7 +112,7 @@
     <g clip-path="url(#s1fadb-p19-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fadb-p19-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fadb-p19-bounce)" /></g>
   </g>
   <g id="layer-i22">
-    <path d="M 11.75 86.46 L 20.35 62.38" fill="none" stroke="#0D696B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
+    <path d="M 12.35 84.78 L 20.35 62.38" fill="none" stroke="#0D696B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
   </g>
   </g>
 </svg>

@@ -34,6 +34,8 @@ def _(g):
     # stem starts inside the top row (no floating gap); leaf springs from the stem base
     stalk(g, "M 64 46 C 64 32 68 22 78 14", 5.5)
     leaf2(g, 63, 34, 28, 20, 10)
+    # dark core: neighbouring grapes leave pinholes that would show the page through the bunch
+    I(g, "M 31 49 L 55 46 L 79 47 L 101 52 L 90 70 L 79 89 L 66 109 L 54 90 L 43 69 Z", RAMPS["grape2"]["deep"])
     # back rows darker (grape2), front rows lighter: tonal separation that survives 16px
     rows = [("grape2", [(31, 49, 13), (55, 46, 14), (79, 47, 13.5), (101, 52, 12.5)]),
             ("grape2", [(43, 69, 14), (67, 67, 14.5), (90, 70, 13.5)]),
@@ -79,10 +81,10 @@ def _(g):
         for r in runs(row):
             web = web + Shape().stroke(catmull(r), 2.2)
     for j in range(len(lons)):
-        for r in runs([row[j] for row in grid]):
+        # every other front meridian runs on to the stem scar; all of them would merge into a solid cap
+        for r in runs([row[j] for row in grid] + ([(88, lons[j])] if j % 2 == 0 and abs(lons[j]) <= 64 else [])):
             web = web + Shape().stroke(catmull(r), 2.2)
     I(g, web, "#F6FFD2", op=0.62, clip=cl)
-    I(g, "M 22 76 C 26 100 44 118 64 118", "#4E8F3A", w=0.01, op=0.0)
 
 
 @sym("1f349", "watermelon: a tilted slice with a red juicy flesh, a white inner rind and a green outer rind, dotted with plum seeds")
@@ -182,12 +184,13 @@ def _(g):
         d = f"M {f(p0[0])} {f(p0[1])} L {f(arc_pt(wx, wy, 27.5, a0)[0])} {f(arc_pt(wx, wy, 27.5, a0)[1])} " + arc(wx, wy, 27.5, a0, a1, move=False) + " Z"
         wedges = wedges + Shape().fill(d)
     P(g, wedges, "limepulp", sh=False, bbox=(wx - 28, wy - 28, wx + 28, wy + 28), gloss=False, crown=0.6)
-    # juice vesicles: small pale teardrops on each wedge
+    # juice vesicles: slim teardrops pointing at the centre, packed against the pith
     ves = Shape()
     for i in range(8):
-        for rr_, da in ((13, -8), (20, 6), (16, 9)):
-            ves.disc(*arc_pt(wx, wy, rr_, i * 45 + 22.5 + da), 1.5)
-    I(g, ves, "#F4FFD0", op=0.75)
+        for r0, r1, da in ((15, 24.5, -11), (10, 20, -1), (16.5, 25, 10)):
+            a_ = i * 45 + 22.5 + da + (i * 37 % 5 - 2)
+            ves = ves + Shape().fill(streak_d(*arc_pt(wx, wy, r0 + i * 29 % 3, a_), *arc_pt(wx, wy, r1, a_), 1.3))
+    I(g, ves, "#F4FFD0", op=0.7)
     I(g, Shape().disc(wx, wy, 3.6), "#F4FFD0")
 
 
@@ -210,7 +213,7 @@ def _(g):
         I(g, catmull(run(.55, .9, 1, k, 5)), "#E8A030", w=1.8, op=0.45)
     skin = catmull(run(0, .5, -1) + [bez(*c, .57)] + run(.5, 0, 1), closed=True)
     P(g, skin, "banana", bbox=(20, 58, 108, 128), gloss=False, crown=0.6)
-    I(g, catmull(run(.06, .46, 1, .1, 6)), "#D88A1E", w=2.2, op=0.55)
+    I(g, catmull(run(0, .6, 1, .1, 8)), "#D88A1E", w=2.2, op=0.55, clip=skin)
     stem = bez(*c, 0)
     P(g, rpoly([(stem[0] - 12, stem[1] - 4), (stem[0] + 3, stem[1] - 6), (stem[0] + 3, stem[1] + 5), (stem[0] - 10, stem[1] + 4)], 3), "banana", sh=False,
       bbox=(26, 104, 44, 118), gloss=False, flat=True)
@@ -218,11 +221,11 @@ def _(g):
     # two peel strips flow down from the torn rim, the pale lining showing along their upper edge
     ax, ay = side(.48, -half(.48))
     bx, by = side(.48, half(.48))
-    for strip in (
-            f"M {f(ax)} {f(ay)} C {f(ax - 20)} {f(ay - 14)} 24 62 11 94 C 8 103 17 108 23 101 C 34 88 46 86 {f(ax + 10)} {f(ay + 24)} Z",
-            f"M {f(bx)} {f(by)} C {f(bx + 16)} {f(by - 6)} 112 90 122 110 C 126 118 117 124 111 118 C 102 106 92 100 {f(bx - 15)} {f(by + 13)} Z"):
+    for dx, strip in (
+            (2.5, f"M {f(ax)} {f(ay)} C {f(ax - 20)} {f(ay - 14)} 24 62 11 94 C 8 103 17 108 23 101 C 34 88 46 86 {f(ax + 10)} {f(ay + 24)} Z"),
+            (0, f"M {f(bx)} {f(by)} C {f(bx + 16)} {f(by - 6)} 112 90 122 110 C 126 118 117 124 111 118 C 102 106 92 100 {f(bx - 15)} {f(by + 13)} Z")):
         P(g, strip, "flesh", sh=True, bbox=(12, 40, 122, 122), gloss=False, crown=0.5)
-        outer = Shape().fill(strip).tf(T(0, 6))
+        outer = Shape().fill(strip).tf(T(dx, 6))
         xf, g.xf = g.xf, None
         P(g, outer, "banana", sh=False, bbox=(12, 46, 122, 122), gloss=False, crown=0.6, clip=strip)
         g.xf = xf
@@ -239,29 +242,23 @@ def _(g):
     cx, cy, rx, ry = 64, 83, 33, 39
     body = ell(cx, cy, rx, ry)
     P(g, body, "pinedark", bbox=(cx - rx, cy - ry, cx + rx, cy + ry), gloss=False, crown=0.4)
-    # diamond scales on a staggered grid, foreshortened toward the rim (wrap the oval)
-    scales, eyes, ticks = Shape(), Shape(), Shape()
-    step, hh = 7.2, 6.6
-    for j in range(12):
-        yy = 46 + j * step
-        half = rx * math.sqrt(max(0.0, 1 - ((yy - cy) / ry) ** 2))
-        if half < 5:
-            continue
-        for i in range(-5, 6):
+    # diamond scales on a staggered grid of latitude rows, foreshortened toward the rim on both axes (wrap the oval)
+    scales, eyes = Shape(), Shape()
+    on = lambda ph, th: (cx + rx * math.cos(ph) * math.sin(th), cy + ry * math.sin(ph))
+    for j in range(-7, 8):
+        ph = j * 0.19
+        for i in range(-4, 5):
             th = (i + (0.5 if j % 2 else 0)) * 0.36
-            if abs(th) > 1.5:
+            if abs(th) > 1.45:
                 continue
-            x = cx + half * math.sin(th)
-            hw = 0.5 * half * 0.36 * math.cos(th) * 0.8 + 0.4
-            scales = scales + Shape().fill(rpoly([(x, yy - hh), (x + hw, yy), (x, yy + hh), (x - hw, yy)], 1.6))
-            eyes.disc(x, yy + 1.0, 1.25 * max(0.45, math.cos(th)))
-            ticks = ticks + Shape().stroke(f"M {f(x - hw * 0.4)} {f(yy - 3.6)} L {f(x)} {f(yy - 5.2)}", 1.0)
+            scales = scales + Shape().fill(rpoly([on(ph - .165, th), on(ph, th + .155), on(ph + .165, th), on(ph, th - .155)], 1.6 * math.cos(ph)))
+            x, y = on(ph, th)
+            eyes.disc(x, y + 0.8 * math.cos(ph), 1.25 * max(0.45, math.cos(th) * math.cos(ph)))
     P(g, scales, "pine", sh=False, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), gloss=True, crown=0.6, clip=body)
     I(g, eyes, "#7A3A22", op=0.6, clip=body)
-    I(g, ticks, "#FFF4B0", op=0.6, clip=body)
 
 
-@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, with a dark stem scar, a short stem, a green leaf")
+@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, with fine pale freckles, a dark stem scar, a short stem and a green leaf")
 def _(g):
     # oblong kidney drawn lying flat (stem end left, concave belly lower left), then tipped 38 deg
     rot = R(38, 64, 66)
@@ -270,6 +267,11 @@ def _(g):
     P(g, d, "mango", bbox=(12, 30, 118, 102), gloss=True, crown=0.7)
     soft(g, ell(30, 52, 20, 16), "#9CD83A", 0.6, 9, clip=d)
     soft(g, ell(106, 76, 24, 26), "#E8402E", 0.6, 11, clip=d)
+    lent = Shape()
+    for i in range(2, 32):
+        k, a = math.sqrt(i / 32) * 0.84, i * 137.5
+        lent.disc(67 + 48 * k * math.cos(math.radians(a)), 66 + 32 * k * math.sin(math.radians(a)), 0.95)
+    I(g, lent, "#FFF4A0", op=0.42)
     g.xf = None
     sx, sy = apply(rot, 15, 56)
     I(g, Shape().fill(ell(sx, sy, 5.4, 3)).tf(R(-30, sx, sy)), "#854434", op=0.85)
@@ -280,31 +282,30 @@ def _(g):
 APPLE = ("M 64 36 C 52 26 22 28 16 62 C 12 92 36 120 54 117.5 C 60 116.5 62 115.5 64 115.5 C 66 115.5 68 116.5 74 117.5 C 92 120 116 92 112 62 C 106 28 76 26 64 36 Z")
 
 
-def apple(g, ramp, leaf="leaf", flecks=False):
+def apple(g, ramp, fleck, leaf="leaf"):
     P(g, APPLE, ramp, bbox=(12, 26, 116, 120), gloss=True, crown=0.7)
     # stem cavity: soft darker cup the stem rises out of
     soft(g, ell(64, 38, 15, 5.5), RAMPS[ramp]["deep"], op=0.4, blur=2.4, clip=APPLE)
     I(g, "M 64 39 C 62 28 64 18 70 12", "#6E3A26", w=5.6)
     leaf2(g, 66, 24, 100, 13, 10, ramp=leaf)
-    if flecks:
-        fl = Shape()
-        for i in range(3, 30):
-            k, a = math.sqrt(i / 30) * 0.8, i * 137.5
-            fl.disc(64 + 46 * k * math.cos(math.radians(a)), 76 + 38 * k * math.sin(math.radians(a)), 0.95)
-        I(g, fl, "#F4FFC8", op=0.55)
+    fl = Shape()
+    for i in range(3, 30):
+        k, a = math.sqrt(i / 30) * 0.8, i * 137.5
+        fl.disc(64 + 46 * k * math.cos(math.radians(a)), 76 + 38 * k * math.sin(math.radians(a)), 0.95)
+    I(g, fl, fleck, op=0.55)
 
 
-@sym("1f34e", "red apple: a red apple with a dipped top, a brown stem, a green leaf")
+@sym("1f34e", "red apple: a red apple with a dipped top, fine pale flecks, a brown stem and a green leaf")
 def _(g):
-    apple(g, "tomato")
+    apple(g, "tomato", "#FFB58A")
 
 
-@sym("1f34f", "green apple: a lime-green apple with a dipped top, a brown stem, a leaf")
+@sym("1f34f", "green apple: a lime-green apple with a dipped top, fine pale flecks, a brown stem and a leaf")
 def _(g):
-    apple(g, "gapple", leaf="leafd2", flecks=True)
+    apple(g, "gapple", "#F4FFC8", leaf="leafd2")
 
 
-@sym("1f350", "pear: a green-yellow pear with a narrow top and a wide rounded base, a brown stem, a green leaf and a few small speckles")
+@sym("1f350", "pear: a green-yellow pear with a narrow top and a wide rounded base, a brown stem, a green leaf and small speckles")
 def _(g):
     # smooth neck flowing into round shoulders, leaning 8 deg
     rot = R(8, 64, 72)
@@ -312,10 +313,15 @@ def _(g):
     body = "M 62 22 C 74 21 80 30 81 42 C 82 58 108 64 108 90 C 108 110 88 121 64 121 C 40 121 20 110 20 90 C 20 64 44 58 46 44 C 47 32 51 23 62 22 Z"
     P(g, body, "pear", bbox=(20, 22, 108, 121), gloss=True, crown=0.6)
     soft(g, ell(96, 94, 14, 22), "#FFC23A", 0.42, 10, clip=body)
+    # lenticels over the whole skin, kept clear of the outline
     lent = Shape()
-    for i in range(4, 34):
-        k, a = math.sqrt(i / 34) * 0.78, i * 137.5
-        lent.disc(64 + 40 * k * math.cos(math.radians(a)), 92 + 26 * k * math.sin(math.radians(a)), 1.0)
+    widths = ((22, 6), (30, 15), (44, 17), (58, 26), (72, 37), (90, 43), (105, 39), (121, 20))
+    for i in range(1, 60):
+        k, a = math.sqrt(i / 60), i * 137.5
+        x, y = 64 + 44 * k * math.cos(math.radians(a)), 74 + 44 * k * math.sin(math.radians(a))
+        half = next(w0 + (w1 - w0) * (y - y0) / (y1 - y0) for (y0, w0), (y1, w1) in zip(widths, widths[1:]) if y0 <= y <= y1)
+        if y > 34 and abs(x - 64) < half - 6:
+            lent.disc(x, y, 1.0)
     I(g, lent, "#8A6A2A", op=0.4)
     g.xf = None
     tx, ty = apply(rot, 63, 24)
@@ -363,6 +369,8 @@ def _(g):
             x, y = 64 + (i + (0.5 if j % 2 else 0)) * 12.5 + rnd.uniform(-1, 1), y0 + rnd.uniform(-1, 1)
             if abs(x - 64) > half or math.hypot(x - 64, y - 38) < 25:
                 continue
+            if any(math.hypot(x - 64 - 26 * math.cos(math.radians(a)), y - 38 - 26 * math.sin(math.radians(a))) < 4 for a in (-180 + k * 360 / 7 for k in range(7))):
+                x += math.copysign(2.4, x - 64)   # step clear of the sepal tip
             dim = dim + Shape().fill(ell(x, y + 0.8, 2.6, 3.2))
             sd = sd + Shape().fill(f"M {f(x)} {f(y - 2.6)} C {f(x + 1.9)} {f(y - 0.6)} {f(x + 1.6)} {f(y + 2.4)} {f(x)} {f(y + 2.4)} C {f(x - 1.6)} {f(y + 2.4)} {f(x - 1.9)} {f(y - 0.6)} {f(x)} {f(y - 2.6)} Z")
     I(g, dim, "#8F1245", op=0.32, clip=body)
@@ -386,10 +394,9 @@ def _(g):
         kx, ky = cx + r * .12, cy - r * .12
         P(g, star_d(kx, ky, r * .24, 0.66, 5, 1.6, -90), "nori", sh=False, flat=True, gloss=False, op=0.85)
         I(g, Shape().disc(kx, ky, r * .1), "#150F2E", op=0.8)
-        I(g, Shape().stroke(arc(kx, ky, r * .26, 200, 300), 1.2), "#C9D4FF", op=0.5)
 
 
-@sym("1f95d", "kiwi fruit: a halved kiwi showing a bright green flesh with a pale core, radiating lighter streaks and a ring of small plum seeds inside a fuzzy brown skin")
+@sym("1f95d", "kiwi fruit: a halved kiwi showing a bright green flesh with a pale core, radiating lighter streaks and a ring of small plum seeds inside a thin brown skin")
 def _(g):
     ball(g, 64, 66, 52, "cocoshell", crown=0.5, gloss=False)
     P(g, circ(64, 66, 46), "kiwi", sh=False, bbox=(18, 20, 110, 112), gloss=False, crown=0.5)
@@ -407,7 +414,7 @@ def _(g):
     # dense double ring of radial teardrop seeds hugging the core
     sd = Shape()
     for i in range(34):
-        a = i * 360 / 34 + rnd.uniform(-3, 3)
+        a = i * 360 / 34 + rnd.uniform(-1.6, 1.6)
         rr_ = (17.5 if i % 2 else 22) + rnd.uniform(-1, 1)
         x, y = 64 + rr_ * math.cos(math.radians(a)), 66 + rr_ * 1.08 * math.sin(math.radians(a))
         sd = sd + Shape().fill(ell(x, y, 1.5, 2.7)).tf(R(a + 90, x, y))
@@ -429,7 +436,7 @@ def _(g):
     stalk(g, "M 64 37 C 64 28 67 22 74 19", 4, "leafd")
 
 
-@sym("1fad2", "olive: a green olive with a red pimento centre showing at the cut end and a short branch with a leaf")
+@sym("1fad2", "olive: a finely speckled green olive with a red pimento centre showing at the cut end and a short branch with a leaf")
 def _(g):
     rot = R(-35, 62, 76)
     tx, ty = apply(rot, 101, 76)          # far (stem) tip of the olive
@@ -440,7 +447,13 @@ def _(g):
     # cut end: pale flesh ring with the pimento recessed inside it (all inside the silhouette)
     P(g, ell(31, 76, 8, 14.5), "olivecut", sh=False, flat=True, bbox=(23, 61, 39, 91))
     P(g, ell(32, 76, 5, 10), "tomato", sh=False, bbox=(27, 66, 37, 86), gloss=True, crown=0.5)
-    I(g, Shape().fill(ell(31, 72, 2, 4)), "#FFB0B8", op=0.7)
+    lent = Shape()
+    for i in range(1, 34):
+        k, a = math.sqrt(i / 34) * 0.88, i * 137.5
+        x, y = 62 + 40 * k * math.cos(math.radians(a)), 76 + 30 * k * math.sin(math.radians(a))
+        if math.hypot((x - 31) / 12, (y - 76) / 18) > 1:   # clear of the cut end
+            lent.disc(x, y, 0.95)
+    I(g, lent, "#D8EE8E", op=0.36)
     g.xf = None
 
 
@@ -449,25 +462,29 @@ def _(g):
     import random
     rnd = random.Random(965)
 
-    def fibres(cx, cy, rx, ry, n, clip, ang=-60):
-        fb = Shape()
-        for _ in range(n):
-            x, y = cx + rnd.uniform(-rx, rx), cy + rnd.uniform(-ry, ry)
-            ln, a = rnd.uniform(4, 7), math.radians(ang + rnd.uniform(-12, 12))
-            fb = fb + Shape().stroke(f"M {f(x)} {f(y)} l {f(ln * math.cos(a))} {f(ln * math.sin(a))}", 1.1)
-        I(g, fb, "#3E1E28", op=0.4, clip=clip)
-        fb2 = Shape()
-        for _ in range(n // 2):
-            x, y = cx + rnd.uniform(-rx, rx), cy + rnd.uniform(-ry, ry)
-            ln, a = rnd.uniform(3, 6), math.radians(ang + rnd.uniform(-12, 12))
-            fb2 = fb2 + Shape().stroke(f"M {f(x)} {f(y)} l {f(ln * math.cos(a))} {f(ln * math.sin(a))}", 0.9)
-        I(g, fb2, "#D2A074", op=0.35, clip=clip)
+    def fibres(line, n, clip):
+        """Husk strands lying along the shell's meridians: line(u, s) maps longitude u and pole distance s to a point."""
+        for n_, w, col, op in ((n, 1.1, "#3E1E28", 0.4), (n // 2, 0.9, "#D2A074", 0.35)):
+            fb = Shape()
+            for k in range(n_):
+                u, s0, ds = (k + rnd.uniform(.1, .9)) / n_, rnd.uniform(0, .62), rnd.uniform(.1, .22)
+                fb = fb + Shape().stroke(catmull([line(u, s0 + ds * q / 3) for q in range(4)]), w)
+            I(g, fb, col, op=op, clip=clip)
+
+    def back(u, s):     # strands fan out from the pores
+        a, r = math.radians(360 * u), 9 + 62 * s
+        return 98 + r * math.cos(a), 35 + r * math.sin(a)
+
+    def bowl(u, s):     # strands hang from the cut rim and close on the hidden pole
+        a, q = math.radians(-84 + 168 * u), math.radians(90 * s)
+        y0 = 66 + 20 * math.cos(a)
+        return 64 + 54 * math.sin(a) * math.cos(q), y0 + (122 - y0) * math.sin(q)
     ball(g, 80, 50, 34, "cocoshell", crown=0.5, gloss=False)
-    fibres(80, 50, 34, 34, 60, circ(80, 50, 34))
+    fibres(back, 54, circ(80, 50, 34))
     dots(g, [(96, 30), (103, 36), (95, 39)], 2.4, "#2A1A2E", 0.85)  # small pore cluster off-centre: a big 2-over-1 triangle read as a face
     body = "M 10 66 C 10 104 36 122 64 122 C 92 122 118 104 118 66 Z"
     P(g, body, "cocoshell", bbox=(10, 54, 118, 122), gloss=True, crown=0.6)
-    fibres(64, 96, 54, 28, 90, body)
+    fibres(bowl, 66, body)
     # cut face: thick white flesh rim, then the shaded cream hollow (darker toward the back wall)
     P(g, ell(64, 66, 54, 20), "pearl", sh=False, hem=False, bbox=(10, 46, 118, 86), crown=0.4)
     P(g, ell(64, 68, 44, 14), "milk", sh=False, bbox=(20, 54, 108, 82), crown=0.2, gloss=False)

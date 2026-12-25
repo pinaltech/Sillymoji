@@ -29,6 +29,18 @@ RAMPS["cornd"] = dict(highlight="#FFD870", core="#F0A830", falloff="#D07E22", de
 RAMPS["corn"] = dict(highlight="#FFFBC0", core="#FFE040", falloff="#FFB420", deep="#D87A1E", bounce="#FF9E6B")
 
 
+def spaced(rnd, n, gap, draw, avoid=()):
+    """Up to n points from draw(), each at least `gap` from the others and clear of the (x, y, r) discs in `avoid`."""
+    pts = []
+    for _ in range(4000):
+        x, y = draw()
+        if all(math.hypot(x - a, y - b) >= gap for a, b in pts) and all(math.hypot(x - a, y - b) >= c for a, b, c in avoid):
+            pts.append((x, y))
+            if len(pts) == n:
+                break
+    return pts
+
+
 @sym("1f951", "avocado: a halved avocado tilted with dark green rough skin, a creamy yellow-to-green flesh and a large brown pit in the lower centre")
 def _(g):
     AV = "M 64 8 C 80 8 86 22 89 38 C 92 54 109 66 109 88 C 109 110 88 121 64 121 C 40 121 19 110 19 88 C 19 66 36 54 39 38 C 42 22 48 8 64 8 Z"
@@ -74,17 +86,18 @@ def _(g):
     body = catmull(pts, closed=True)
     P(g, body, "spud", gloss=False, crown=0.6, bbox=(12, 32, 118, 100))
     # eyes: shallow oval dimples of mixed size with a lit lower lip (crescents read as smiling closed eyes)
-    for x, y, r_, a_ in ((33, 66, 3.4, -30), (62, 49, 2.6, 20), (99, 60, 3.8, 50), (76, 84, 3.0, -15), (48, 87, 2.2, 10)):
+    eyes = ((33, 66, 3.4, -30), (62, 49, 2.6, 20), (99, 60, 3.8, 50), (76, 84, 3.0, -15), (48, 87, 2.2, 10))
+    for x, y, r_, a_ in eyes:
         I(g, Shape().fill(ell(x + 0.7, y + 1.1, r_ * 1.25, r_ * 0.85)).tf(R(a_, x, y)), "#FFE6B8", op=0.45, clip=body)
         I(g, Shape().fill(ell(x, y, r_ * 1.2, r_ * 0.7)).tf(R(a_, x, y)), "#7A4630", op=0.75, clip=body)
     sp = Shape()
-    for _ in range(26):
-        sp.disc(rnd.uniform(22, 108), rnd.uniform(44, 90), rnd.uniform(0.7, 1.3))
+    for x, y in spaced(rnd, 24, 9, lambda: (rnd.uniform(20, 110), rnd.uniform(43, 92)), [(x, y, r_ + 5) for x, y, r_, _ in eyes]):
+        sp.disc(x, y, rnd.uniform(0.7, 1.3))
     I(g, sp, "#8A5A3A", op=0.5, clip=body)
     g.xf = None
 
 
-@sym("1f955", "carrot: a long orange tapering carrot tilted diagonally with horizontal ridge lines, a rounded top and three feathery green leaves")
+@sym("1f955", "carrot: a long orange tapering carrot tilted diagonally with short ridge lines wrapping in from both sides, a rounded top and three feathery green leaves")
 def _(g):
     base = R(38, 64, 66)
     # feathery tops: three fronds, each a thin stalk with paired leaflets and a terminal leaflet
@@ -101,13 +114,15 @@ def _(g):
     P(g, ell(64, 34, 8, 4), "leafd", sh=False, flat=True, bbox=(56, 30, 72, 38))
     body = "M 43 46 C 43 32 53 28 64 28 C 75 28 85 32 85 46 C 85 74 74 100 66.5 121 C 65.5 124 62.5 124 61.5 121 C 54 100 43 74 43 46 Z"
     P(g, body, "carrot", bbox=(44, 28, 84, 124), gloss=True, crown=0.7)
-    # short alternating ridge creases that wrap the root
-    for y, x0, w in ((48, 50, 13), (60, 64, 12), (72, 52, 10), (84, 64, 9), (96, 56, 7), (106, 64, 5)):
-        I(g, f"M {f(x0 - w / 2)} {y} q {f(w / 2)} 3 {f(w)} 0", "#C2402E", w=2.0, op=0.5, clip=body)
+    # ridge creases wrap in from alternating edges of the root
+    half = [bez((21, 46), (21, 74), (10, 100), (2.5, 121), t / 40) for t in range(41)]
+    for y, sd, w in ((47, -1, 17), (59, 1, 15), (71, -1, 13), (82, 1, 10), (93, -1, 7.5)):
+        hw = min(half, key=lambda q: abs(q[1] - y))[0]
+        I(g, f"M {f(64 + sd * (hw + 2))} {y - 1} q {f(-sd * (w + 2) * 0.5)} {f(1.2 + w * 0.17)} {f(-sd * (w + 2))} {f(w * 0.1)}", "#C2402E", w=2.0, op=0.5, clip=body)
     g.xf = None
 
 
-@sym("1f33d", "ear of corn: a yellow corn cob packed with rows of plump kernels, wrapped in three long green husk leaves that reach most of the way up the cob, tilted")
+@sym("1f33d", "ear of corn: a yellow corn cob packed with rows of plump kernels, wrapped in three long veined green husk leaves that reach most of the way up the cob, tilted")
 def _(g):
     g.xf = R(30, 64, 66)
     cob = "M 64 6 C 88 6 94 40 92 70 C 90 96 76 108 64 108 C 52 108 38 96 36 70 C 34 40 40 6 64 6 Z"
@@ -130,8 +145,18 @@ def _(g):
     # the husk gathers into a short stalk; the outer leaves stand clear of the cob's edges
     P(g, rr(55, 106, 18, 19, 7), "leafd", sh=True, bbox=(55, 106, 73, 125), gloss=False)
     P(g, "M 61 117 C 30 106 17 66 24 23 C 25 20 28 20 30 23 C 40 50 56 84 70 114 C 68 118 64 119 61 117 Z", "leaf", sh=True, bbox=(10, 20, 78, 124), gloss=True)
-    P(g, "M 67 117 C 98 106 111 66 104 23 C 103 20 100 20 98 23 C 88 50 72 84 58 114 C 60 118 64 119 67 117 Z", "leafd", sh=True, bbox=(52, 20, 116, 124), gloss=True)
+    P(g, "M 67 117 C 98 106 111 66 104 23 C 103 20 100 20 98 23 C 88 50 74 84 63.4 112 C 63 116 64.6 118.4 67 117 Z", "leafd", sh=True, bbox=(52, 20, 116, 124), gloss=True)
+    # long husk veins, evenly spread between the two edges of each outer leaf and rooted at the stalk
+    outer, inner = [(61, 117), (30, 106), (17, 66), (24, 23)], [(70, 114), (56, 84), (40, 50), (30, 23)]
+    for sd in (1, -1):
+        vn = Shape()
+        for k, end in ((0.27, 0.8), (0.52, 0.88), (0.77, 0.8)):
+            c = [(a + (b - a) * k, e + (h - e) * k) for (a, e), (b, h) in zip(outer, inner)]
+            pts = [bez(*c, 0.05 + (end - 0.05) * j / 6) for j in range(7)]
+            vn = vn + Shape().stroke(catmull([(64 + sd * (x - 64), y) for x, y in pts]), 1.3)
+        I(g, vn, "#0D696B", op=0.2)
     P(g, leaf_d(64, 119, 64, 52, 14), "leaf", sh=True, bbox=(48, 52, 80, 124), gloss=True)
+    I(g, "M 64 116 L 64 64", "#0D696B", w=1.3, op=0.2)
     g.xf = None
 
 
@@ -146,7 +171,7 @@ def _(g):
     P(g, "M 17 43 C 15 29 28 20 41 21 C 55 21 66 29 64 40 C 62 44 57 43 54 38 C 53 46 45 48 42 40 C 40 49 31 50 30 42 C 27 50 18 50 17 43 Z", "leaf", bbox=(15, 20, 65, 50), gloss=True, crown=0.7)
 
 
-@sym("1fad1", "bell pepper: a green bell pepper with three rounded lobes, soft vertical ridge lines and a thick pale green stem on top")
+@sym("1fad1", "bell pepper: a green bell pepper with three rounded lobes, soft vertical ridge lines and a thick bent green stem with a pale cut end on top")
 def _(g):
     # dipped shoulders around the stem, three rounded lobes at the base
     body = "M 64 40 C 54 30 24 30 19 62 C 15 92 28 119 45 117 C 53 116 57 111 64 112 C 71 111 75 116 83 117 C 100 119 113 92 109 62 C 104 30 74 30 64 40 Z"
@@ -156,8 +181,9 @@ def _(g):
     # sunken stem cavity, flat calyx, short thick bent stem
     soft(g, ell(64, 40, 16, 6), "#0A5560", 0.45, 2.2, clip=body)
     P(g, ell(64, 39, 12, 4.6), "leafd", sh=False, flat=True, bbox=(52, 34, 76, 44))
-    P(g, "M 59 39 C 58 31 60 23 66 19 C 70 17 76 19 76 24 C 72 26 69 31 69 39 C 66 41 62 41 59 39 Z", "leafd", sh=True, bbox=(58, 17, 76, 41), gloss=True)
-    I(g, Shape().fill(ell(72, 21.5, 4, 2.6)).tf(R(-25, 72, 21.5)), "#9DE86A", op=0.8)
+    stem = "M 59 39 C 58 31 60 23 66 19 C 70 17 76 19 76 24 C 72 26 69 31 69 39 C 66 41 62 41 59 39 Z"
+    P(g, stem, "leafd", sh=True, bbox=(58, 17, 76, 41), gloss=True)
+    I(g, Shape().fill(ell(73.4, 20.6, 4.6, 2.5)).tf(R(48, 73.4, 20.6)), "#9DE86A", op=0.8, clip=stem)
 
 
 @sym("1f952", "cucumber: a dark green cucumber with pale stripes and tiny bumps lying diagonally beside a cut slice showing pale green flesh, a ring of seeds and a pale rind")
@@ -175,10 +201,12 @@ def _(g):
             ln = rnd.uniform(8, 16)
             st = st + Shape().stroke(f"M {f(x)} {f(y + rnd.uniform(-0.6, 0.6))} L {f(min(106, x + ln))} {f(y)}", 1.8)
             x += ln + rnd.uniform(3, 6)
+            if x > 101:
+                break
     I(g, st, "#C8FA75", op=0.45, clip=body)
     bumps = Shape()
-    for _ in range(14):
-        bumps.disc(rnd.uniform(24, 106), rnd.uniform(50, 78), 1.2)
+    for x, y in ((27, 58), (41, 59), (56, 57.6), (72, 58.8), (87, 58), (102, 59), (24, 69), (34, 68), (49, 69.4), (63, 68), (79, 69), (95, 68.4)):
+        bumps.disc(x, y, 1.2)
     I(g, bumps, "#0A4D50", op=0.45, clip=body)
     g.xf = None
     # cut slice: thin dark skin ring, pale flesh, translucent 3-lobed seed core with radial seeds
@@ -200,7 +228,7 @@ def _(g):
     I(g, sd, "#FAFFE0", op=0.95)
 
 
-@sym("1fadd", "pickle: a whole curved dill pickle along the diagonal in brine-rich green, studded with six chunky raised warts with lit tops and dark undersides and a small stem nub")
+@sym("1fadd", "pickle: a whole curved dill pickle along the diagonal in brine-rich green, studded with raised warts with lit tops and dark undersides, both ends rounded")
 def _(g):
     import random
     rnd = random.Random(1)
@@ -217,7 +245,7 @@ def _(g):
         nx, ny = -(y1 - y0), (x1 - x0)
         nl = math.hypot(nx, ny) or 1
         return nx / nl, ny / nl
-    W = lambda t: 20 + 2.5 * math.sin(math.pi * t)
+    W = lambda t: 19.7 + 1.5 * math.sin(math.pi * t)
     Lp, Rp = [], []
     for k in range(11):
         t = k / 10
@@ -228,26 +256,21 @@ def _(g):
         (x, y), (nx, ny) = bz(t), nrm(t)
         tx, ty = ny * sgn, -nx * sgn
         return [(x + W(t) * (nx * math.cos(math.radians(a_)) + tx * math.sin(math.radians(a_))),
-                 y + W(t) * (ny * math.cos(math.radians(a_)) + ty * math.sin(math.radians(a_)))) for a_ in (45, 90, 135)]
-    cap1 = cap(1, 1)
-    body = catmull(Lp + cap1 + Rp[::-1] + cap(0, -1)[::-1], closed=True)
-    cap1 = cap1[1]
+                 y + W(t) * (ny * math.cos(math.radians(a_)) + ty * math.sin(math.radians(a_)))) for a_ in range(20, 170, 20)]
+    body = catmull(Lp + cap(1, 1) + Rp[::-1] + cap(0, -1)[::-1], closed=True)
     P(g, body, "dill", bbox=(6, 6, 122, 122), gloss=True, crown=0.7)
-    # small warts with lit tops and dark undersides
-    sh_, top = Shape(), Shape()
-    for k in range(16):
-        t = 0.06 + 0.88 * (k + rnd.uniform(-0.3, 0.3)) / 15
-        side = rnd.uniform(-0.75, 0.75)
+    # small warts with lit tops and dark undersides, spread by distance so none of them touch
+    def on_skin():
+        t, side = rnd.uniform(0.02, 0.98), rnd.uniform(-0.78, 0.78)
         (x, y), (nx, ny) = bz(t), nrm(t)
-        px, py = x + nx * 20 * side, y + ny * 20 * side
-        sh_.fill(ell(px + 0.8, py + 1.6, 3.4, 2.8))
-        top.fill(ell(px, py, 3.0, 2.5))
+        return x + nx * 20 * side, y + ny * 20 * side
+    sh_, top = Shape(), Shape()
+    for px, py in spaced(rnd, 17, 13.5, on_skin):
+        k = rnd.uniform(0.8, 1.1)
+        sh_.fill(ell(px + 0.8, py + 1.6, 3.4 * k, 2.8 * k))
+        top.fill(ell(px, py, 3.0 * k, 2.5 * k))
     I(g, sh_, "#2E5226", op=0.5, clip=body)
     I(g, top, "#B8D86A", op=0.85, clip=body)
-    for t0, t1, off in ((0.25, 0.45, 0.35), (0.6, 0.8, -0.3)):
-        pts = [(bz(t)[0] + nrm(t)[0] * 20 * off, bz(t)[1] + nrm(t)[1] * 20 * off) for t in (t0, (t0 + t1) / 2, t1)]
-        I(g, catmull(pts), "#2E5226", w=1.4, op=0.35, clip=body)
-    P(g, circ(cap1[0] - 6, cap1[1] + 3, 3.4), "dill", sh=False, flat=True)
 
 
 @sym("1f96c", "leafy green: a ruffled bunch of crisp green lettuce or kale leaves with pale midribs and branching veins in darker and lighter greens")
@@ -281,7 +304,7 @@ def _(g):
 def _(g):
     P(g, "M 52 120 L 76 120 C 74 100 78 88 92 76 L 80 68 C 74 78 70 84 64 88 C 58 84 52 78 46 68 L 36 76 C 50 88 54 100 52 120 Z", "stalkg", bbox=(36, 66, 94, 120), gloss=False)
     import random
-    rnd = random.Random(966)
+    rnd, rnd2 = random.Random(966), random.Random(967)
     # florets: central disc + ring of bumps (scalloped silhouette), matte, with bud grain
     for cx, cy, r, ramp in ((34, 56, 23, "brocc2"), (94, 56, 23, "brocc2"), (64, 38, 27, "brocc")):
         fl = Shape().disc(cx, cy, r * 0.8)
@@ -300,10 +323,18 @@ def _(g):
             ix, iy = cx + r * 0.32 * math.cos(a_), cy + r * 0.32 * math.sin(a_)
             shade = shade + Shape().stroke(arc(ix, iy, r * 0.26, 20, 120), 2.0)
         I(g, shade, "#0B3F38", op=0.35)
+        for _ in range(int(r * 1.6) * 2):  # keeps the crown outline of the next floret, which draws from the same stream
+            rnd.random()
+        discs = [(cx, cy, r * 0.8)] + bumps
+
+        def bud():
+            while True:
+                x, y = rnd2.uniform(cx - r, cx + r), rnd2.uniform(cy - r, cy + r)
+                if any(math.hypot(x - a, y - b) < c - 2 for a, b, c in discs):
+                    return x, y
         grain = Shape()
-        for _ in range(int(r * 1.6)):
-            ang, rad = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.uniform(0, 0.85))
-            grain.disc(cx + rad * math.cos(ang), cy + rad * math.sin(ang), 0.95)
+        for x, y in spaced(rnd2, int(r * 1.6), r * 0.2, bud):
+            grain.disc(x, y, 0.95)
         I(g, grain, "#C8F08A", op=0.45)
 
 
@@ -316,14 +347,15 @@ def _(g):
     I(g, hairs, "#C8A878", op=0.9)
     P(g, ell(64, 112, 14, 4), "ginger", sh=False, flat=True, bbox=(50, 108, 78, 116))
     # lobed bulb: each clove bulges at the silhouette
-    body = catmull([(64, 8), (62, 22), (54, 32), (34, 42), (20, 60), (17, 82), (26, 102), (44, 113), (64, 115),
-                    (84, 113), (102, 102), (111, 82), (108, 60), (94, 42), (74, 32), (66, 22)], closed=True)
+    body = catmull([(62.9, 8.4), (61.4, 21), (54, 32), (34, 42), (20, 60), (17, 82), (26, 102), (44, 113), (64, 115),
+                    (84, 113), (102, 102), (111, 82), (108, 60), (94, 42), (74, 32), (66.6, 21), (65.1, 8.4)], closed=True)
     P(g, body, "garlic", hem="#8FA6E8", bbox=(14, 8, 114, 115), gloss=True, crown=0.7)
-    for d, dx in (("M 62 30 C 44 50 36 82 46 112", 1), ("M 64 30 C 64 56 63 90 64 114", 1), ("M 66 30 C 84 50 92 82 82 112", -1)):
-        soft(g, Shape().stroke(d, 4.5).tf(T(dx * 1.8, 0)), "#9C86C8", 0.5, 1.8, clip=body)
-        I(g, Shape().stroke(d, 1.3).tf(T(-dx * 1.6, 0)), "#FFFFFF", op=0.8, clip=body)
-    soft(g, Shape().stroke("M 40 78 C 38 90 44 104 52 110", 4), "#DF8FD0", 0.45, 2.2, clip=body)
-    soft(g, Shape().stroke("M 94 70 C 98 84 92 100 82 108", 4), "#DF8FD0", 0.4, 2.2, clip=body)
+    # clove seams rise from the root plate and thin out into the twisted neck
+    for (p0, p1, p2, p3), dx in ((((63.4, 17), (62.5, 38), (22, 64), (46, 112)), 1), (((64, 15), (64, 50), (63, 90), (64, 114)), 1), (((64.6, 17), (65.5, 38), (106, 64), (82, 112)), -1)):
+        soft(g, Shape().fill(taper_d(p0, p1, p2, p3, 1, 5)).tf(T(dx * 1.8, 0)), "#9C86C8", 0.5, 1.8, clip=body)
+        I(g, Shape().fill(taper_d(p0, p1, p2, p3, 0.3, 1.5)).tf(T(-dx * 1.6, 0)), "#FFFFFF", op=0.8, clip=body)
+    for a_, b_, c_, d_ in (((50, 114), (36, 104), (31, 86), (36, 64)), ((79, 114), (95, 104), (100, 88), (97, 72))):
+        soft(g, taper_d(a_, b_, c_, d_, 6.5, 0.6), "#DF8FD0", 0.45, 2, clip=body)
 
 
 @sym("1f9c5", "onion: a round golden-brown onion with papery curved layer lines, a dry curled tip at the top and a small tuft of roots at the base")
@@ -334,13 +366,14 @@ def _(g):
     I(g, hairs, "#B08458", op=0.9)
     body = "M 64 16 C 66 28 72 36 84 42 C 108 54 114 78 100 98 C 90 112 76 116 64 116 C 52 116 38 112 28 98 C 14 78 20 54 44 42 C 56 36 62 28 64 16 Z"
     P(g, body, "onion", bbox=(16, 16, 112, 116), gloss=True, crown=0.7)
-    P(g, ell(64, 113, 11, 3.5), "ginger", sh=False, flat=True, bbox=(53, 109, 75, 117))
     # papery layer lines: soft shadow with a light edge beside it
-    for d, dx in (("M 64 30 C 42 50 36 84 54 114", 1), ("M 64 30 C 54 56 52 90 62 116", 1), ("M 64 30 C 76 56 78 90 66 116", -1), ("M 64 30 C 86 50 92 84 74 114", -1)):
-        soft(g, Shape().stroke(d, 3.2).tf(T(dx * 1.2, 0)), "#8A4A3A", 0.38, 1.4, clip=body)
-        I(g, Shape().stroke(d, 1.0).tf(T(-dx * 1.2, 0)), "#FFE6B4", op=0.6, clip=body)
-    # dry tip tapering out of the neck and curling
-    P(g, "M 61 22 C 62 16 62 12 64 8 C 66 5 71 5 72 8 C 70 9 67 10 66.5 14 C 66 18 66 21 67 24 Z", "ginger", sh=False, flat=True, bbox=(60, 4, 72, 24))
+    for (p0, p1, p2, p3), dx in ((((63.4, 22), (62.8, 42), (18, 64), (54, 114)), 1), (((63.8, 22), (62, 46), (50, 84), (62, 116)), 1),
+                                 (((64.2, 22), (66, 46), (78, 84), (66, 116)), -1), (((64.6, 22), (65.2, 42), (110, 64), (74, 114)), -1)):
+        soft(g, Shape().fill(taper_d(p0, p1, p2, p3, 0.6, 3.6)).tf(T(dx * 1.2, 0)), "#8A4A3A", 0.38, 1.4, clip=body)
+        I(g, Shape().fill(taper_d(p0, p1, p2, p3, 0.3, 1.2)).tf(T(-dx * 1.2, 0)), "#FFE6B4", op=0.6, clip=body)
+    P(g, ell(64, 113, 11, 3.5), "ginger", sh=False, flat=True, bbox=(53, 109, 75, 117), clip=body)
+    # dry tip growing out of the neck and curling: its foot follows the neck outline
+    P(g, "M 60.6 27 C 62 21 62 13 64 8 C 66 5 71 5 72 8 C 70 9 67 10 66.5 14 C 66.2 19 66.4 23 67.6 27 C 66 24.4 65 23.6 64.2 23.6 C 63 23.6 61.8 24.6 60.6 27 Z", "onion", sh=False, flat=True, bbox=(60, 4, 72, 27))
 
 
 @sym("1f95c", "peanuts: two cleanly separated tan peanut shells with pinched waists and raised shell dimples clipped inside the hulls")
@@ -389,17 +422,20 @@ def _(g):
         I(g, f"M {at(-7, -6)} Q {at(0, -2)} {at(7, -6)}", hil, w=4.6)
 
 
-@sym("1f330", "chestnut: a mahogany chestnut with a rounded body, a pointed top tuft, a paler tan patch at the base, with a smaller second chestnut beside it")
+@sym("1f330", "chestnut: a mahogany chestnut with a rounded body, faint streaks running down from a pointed top tuft, a paler tan patch at the base, with a smaller second chestnut beside it")
 def _(g):
     def nut(cx, cy, s):
         g.xf = S(s, s, cx, cy)
-        body = f"M {cx} {cy - 44} C {cx + 8} {cy - 36} {cx + 30} {cy - 24} {cx + 40} {cy + 2} C {cx + 46} {cy + 26} {cx + 28} {cy + 42} {cx} {cy + 42} C {cx - 28} {cy + 42} {cx - 46} {cy + 26} {cx - 40} {cy + 2} C {cx - 30} {cy - 24} {cx - 8} {cy - 36} {cx} {cy - 44} Z"
+        body = f"M {cx} {cy - 44} C {cx + 8} {cy - 36} {cx + 30} {cy - 24} {cx + 38.8} {cy + 2} C {cx + 46} {cy + 26} {cx + 28} {cy + 42} {cx} {cy + 42} C {cx - 28} {cy + 42} {cx - 46} {cy + 26} {cx - 38.8} {cy + 2} C {cx - 30} {cy - 24} {cx - 8} {cy - 36} {cx} {cy - 44} Z"
         P(g, body, "nut", bbox=(cx - 46, cy - 44, cx + 46, cy + 42), gloss=True, crown=0.7)
+        # faint shell streaks run from the tip down under the base scar
+        st = Shape()
+        for k in (-27, -8, 16):
+            st = st + Shape().stroke(f"M {cx} {cy - 43} C {f(cx + k * 0.7)} {cy - 26} {f(cx + k * 1.25)} {cy + 4} {f(cx + k * 0.8)} {cy + 36}", 1.4)
+        I(g, st, "#42202A", op=0.2, clip=body)
         # matte tan base scar following the bottom curve, soft upper boundary
         P(g, ell(cx, cy + 42, 34, 13), "pnut", sh=False, bbox=(cx - 34, cy + 29, cx + 34, cy + 55), flat=True, clip=body)
         soft(g, Shape().stroke(arc(cx, cy + 42, 34, 190, 350, ry=13), 3), "#7A3A2A", 0.35, 1.4, clip=body)
-        I(g, f"M {cx - 6} {cy - 30} C {cx - 3} {cy - 4} {cx - 3} {cy + 20} {cx - 5} {cy + 30}", "#42202A", w=1.4, op=0.28)
-        I(g, f"M {cx + 8} {cy - 28} C {cx + 12} {cy - 4} {cx + 14} {cy + 20} {cx + 12} {cy + 30}", "#42202A", w=1.4, op=0.22)
         tuft = Shape()
         for dx, h in ((-2.5, 6), (0, 8), (2.5, 6)):
             tuft = tuft + Shape().stroke(f"M {cx} {cy - 42} Q {cx + dx * 0.5} {cy - 42 - h * 0.6} {cx + dx} {cy - 42 - h}", 1.6)
@@ -415,6 +451,7 @@ def _(g):
     fingers = [((22, 70), (60, 74), 16), ((58, 72), (94, 44), 14), ((56, 76), (72, 106), 13), ((76, 70), (110, 84), 12), ((40, 72), (34, 100), 10.5)]
     s_ = Shape()
     joints = []
+    at_k = ((2,), (3,), (3, 5), (2, 4), (4,))  # rings only where a finger is clear of its neighbours
     for fi, ((x0, y0), (x1, y1), w) in enumerate(fingers):
         n = 6
         for k in range(n + 1):
@@ -422,7 +459,7 @@ def _(g):
             r = w * (0.82 + 0.22 * math.sin(t * math.pi * 2.4 + fi)) * (1 - 0.18 * t)
             x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
             s_.disc(x, y, r)
-            if k in (2, 4):
+            if k in at_k[fi]:
                 joints.append((x, y, r, math.degrees(math.atan2(y1 - y0, x1 - x0))))
     P(g, s_, "ginger", bbox=(6, 26, 122, 124), gloss=True, crown=0.7)
     rings = Shape()
@@ -434,14 +471,13 @@ def _(g):
     cx, cy = 94, 44
     P(g, Shape().fill(ell(cx, cy, 9, 7)).tf(R(-40, cx, cy)), "gingercut", sh=False, flat=True, bbox=(cx - 9, cy - 9, cx + 9, cy + 9))
     fib = Shape()
-    for k in range(6):
-        a_ = math.radians(k * 60 + 15)
-        fib.disc(cx + 4 * math.cos(a_), cy + 3 * math.sin(a_), 0.9)
+    for dx, dy, r in ((-3.6, 1.8, 0.9), (-1.4, -2.6, 0.7), (0.4, 0.6, 1), (3.8, -2.4, 0.8), (2.6, 1.6, 0.6), (-0.8, 3.6, 0.8), (-4.6, -0.8, 0.6)):
+        fib.disc(cx + dx, cy + dy, r)
     I(g, fib, "#D8A040", op=0.6)
     I(g, Shape().stroke(ell(cx, cy, 9, 7), 1.6).tf(R(-40, cx, cy)), "#C58A52", op=0.8)
 
 
-@sym("1fadb", "pea pod: an open curved green pod showing a row of four round green peas inside a pale lining, with a curling stem and a small leaf")
+@sym("1fadb", "pea pod: an open curved green pod showing a row of five round green peas inside a pale lining, one long vein along the front wall, with a curling stem and a small leaf")
 def _(g):
     rot = R(-22, 64, 66)
     g.xf = rot
@@ -452,8 +488,9 @@ def _(g):
     for i, x in enumerate((28, 46, 64, 82, 99)):
         r = 10.2 - abs(i - 2) * 0.6
         ball(g, x, seam(x) - 1, r, "gapple", crown=0.6, sh=True)
-    P(g, "M 8 68 C 34 66 92 62 121 57 C 112 88 44 104 8 68 Z", "leaf", bbox=(8, 58, 120, 98), gloss=True, crown=0.6)
-    I(g, "M 22 76 C 46 84 82 82 106 70", "#C8FA75", w=2.2, op=0.5)
+    front = "M 8 68 C 34 66 92 62 121 57 C 112 88 44 104 8 68 Z"
+    P(g, front, "leaf", bbox=(8, 58, 120, 98), gloss=True, crown=0.6)
+    I(g, "M 8 68 C 40 89 96 85 121 57", "#0D696B", w=1.4, op=0.28, clip=front)
     g.xf = None
     # stem end: small calyx, curling tendril and a leaf, all at the left tip
     tx, ty = apply(rot, 9, 68)
@@ -465,7 +502,7 @@ def _(g):
     leaf2(g, tx - 2, ty - 2, tx + 8, ty - 30, 7, ramp="leafd")
 
 
-@sym("1f344-200d-1f7eb", "brown mushroom: a mushroom with a chestnut-brown domed cap with pale freckles and a cream stem with a periwinkle hem, tilted slightly, on a tiny grass tuft")
+@sym("1f344-200d-1f7eb", "brown mushroom: a mushroom with a chestnut-brown domed cap with pale oval spots, brown gills under the rim and a cream stem, standing between small tufts of grass")
 def _(g):
     # a small tuft of grass blades (no flat green plate, no shadow outside the glyph)
     for x0, x1, h, ramp in ((34, 28, 22, "leafd"), (40, 44, 26, "leaf"), (88, 94, 24, "leafd"), (82, 78, 18, "leaf"), (46, 40, 16, "leafd")):
@@ -497,12 +534,10 @@ def _(g):
             vn = vn + Shape().stroke(f"M 64 {f(y)} L 57 {f(y - 5)} M 64 {f(y)} L 71 {f(y - 5)}", 1.1)
         I(g, vn, "#C9306E", op=0.6, clip=lf)
         g.xf = None
-    # tap root: long, thin, curling
-    L(g, "M 64 112 C 64 117 63 120 67 122", 3.4, "beet", sh=False, flat=True)
     # turnip-shaped beet tapering into the root
     body = catmull([(64, 48), (84, 50), (98, 64), (99, 84), (88, 102), (72, 113), (64, 116), (56, 113), (40, 102), (29, 84), (30, 64), (44, 50)], closed=True)
-    P(g, body, "beet", bbox=(29, 48, 99, 116), gloss=True, crown=0.7)
-    # short root rings + hairs only near the tip (no long arcs across the face of the bulb)
-    I(g, "M 56 106 q 8 3 16 0 M 59 111 q 5 2 10 0", "#8C1F5A", w=1.2, op=0.45)
-    I(g, "M 46 100 l -5 3 M 82 100 l 5 3", "#8C1F5A", w=1.0, op=0.5)
+    # the curling tap root is one piece with the bulb, so no seam shows where it leaves
+    P(g, Shape().fill(body).stroke("M 64 110 C 64 117 63 120 67 122", 3.4), "beet", bbox=(29, 48, 99, 116), gloss=True, crown=0.7)
+    # short root rings wrap in from alternating edges near the tip
+    I(g, "M 33 95 Q 45 104 55 103 M 95 98 Q 82 107.5 72.5 106.5 M 46 106 Q 56 112 63 111", "#8C1F5A", w=1.2, op=0.5, clip=body)
     soft(g, ell(64, 52, 14, 4), "#4E1250", 0.35, 1.8, clip=body)

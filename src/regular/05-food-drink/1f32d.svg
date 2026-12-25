@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f32d desc-1f32d">
   <title id="title-1f32d">Hot dog (U+1F32D)</title>
-  <desc id="desc-1f32d">Sillymoji hot dog: hot dog: a brown sausage sticking out of both ends of a golden soft bun, topped with a wavy line of yellow mustard, tilted diagonally</desc>
+  <desc id="desc-1f32d">Sillymoji hot dog: hot dog: a brown sausage sticking out of both ends of a golden soft bun split to show its pale crumb, topped with a wavy line of yellow mustard, tilted diagonally</desc>
 
   <defs>
     <clipPath id="s1f32d-p0-mask"><path d="M 12 60 C 12 47.68 21.68 38 34 38 L 94 38 C 106.32 38 116 47.68 116 60 L 116 60 C 116 72.32 106.32 82 94 82 L 34 82 C 21.68 82 12 72.32 12 60 Z" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /></clipPath>
@@ -13,6 +13,7 @@
     <clipPath id="s1f32d-p5-mask"><path d="M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /></clipPath>
     <radialGradient id="s1f32d-p5-base" gradientUnits="userSpaceOnUse" cx="66.64" cy="68.47" r="84.19" fx="49.57" fy="51.14"><stop offset="0%" stop-color="#EBA955" /><stop offset="26%" stop-color="#EBA955" /><stop offset="58%" stop-color="#D08B4B" /><stop offset="86%" stop-color="#BA7342" /><stop offset="100%" stop-color="#904D37" /></radialGradient>
     <radialGradient id="s1f32d-p5-bounce" gradientUnits="userSpaceOnUse" cx="72.33" cy="122.83" r="52.34"><stop offset="0%" stop-color="#E8785E" stop-opacity="0.70" /><stop offset="50%" stop-color="#E8785E" stop-opacity="0.30" /><stop offset="100%" stop-color="#E8785E" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f32d-ic8"><path d="M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /></clipPath>
     <mask id="s1f32d-cs-mask" maskUnits="userSpaceOnUse" x="-1" y="0" width="137" height="128"><path d="M 12 60 C 12 47.68 21.68 38 34 38 L 94 38 C 106.32 38 116 47.68 116 60 L 116 60 C 116 72.32 106.32 82 94 82 L 34 82 C 21.68 82 12 72.32 12 60 Z" fill="#FFFFFF" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /><path d="M 3 62 C 3 55.28 8.28 50 15 50 L 113 50 C 119.72 50 125 55.28 125 62 L 125 62 C 125 68.72 119.72 74 113 74 L 15 74 C 8.28 74 3 68.72 3 62 Z" fill="#FFFFFF" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /><path d="M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z" fill="#FFFFFF" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" /></mask>
   </defs>
 
@@ -36,5 +37,8 @@
   </g>
   <g id="layer-p5">
     <g clip-path="url(#s1f32d-p5-mask)"><rect x="0" y="0" width="136" height="128" fill="url(#s1f32d-p5-base)" /><rect x="0" y="0" width="136" height="128" fill="url(#s1f32d-p5-bounce)" /></g>
+  </g>
+  <g id="layer-i8">
+    <g clip-path="url(#s1f32d-ic8)"><path d="M 11 70 C 36 77 92 77 117 70 C 92 81.5 36 81.5 11 70 Z" fill="#FFE3A8" transform="matrix(0.9 -0.44 0.44 0.9 -21.58 34.53)" opacity="0.8" /></g>
   </g>
 </svg>

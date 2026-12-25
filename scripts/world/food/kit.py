@@ -2,7 +2,7 @@
 
 Camera: 18 degree tabletop tilt, so every round top (plate, bowl, cup, pie) is an ellipse with
 ry ~ 0.3 rx and the front wall is visible below it.  Baked goods only ever use caramel / cinnamon
-shadows (never a cool grey), wet glazes carry hard unblurred speculars, glass carries caustics.
+shadows (never a cool grey), and glass carries caustics.
 """
 import re
 
@@ -91,7 +91,7 @@ def dots(g, pts, r, color, op=1.0):
 def leaf2(g, x0, y0, x1, y1, w=8, ramp="leaf", sh=True, vein=True):
     P(g, leaf_d(x0, y0, x1, y1, w), ramp, sh=sh, bbox=(min(x0, x1) - w, min(y0, y1) - w, max(x0, x1) + w, max(y0, y1) + w), gloss=False, crown=0.5)
     if vein:
-        I(g, f"M {f(x0)} {f(y0)} L {f(x0 + (x1 - x0) * 0.86)} {f(y0 + (y1 - y0) * 0.86)}", "#0D696B", w=1.4, op=0.4)
+        I(g, f"M {f(x0 + (x1 - x0) * 0.06)} {f(y0 + (y1 - y0) * 0.06)} L {f(x0 + (x1 - x0) * 0.86)} {f(y0 + (y1 - y0) * 0.86)}", "#0D696B", w=1.4, op=0.4)
 
 
 def leaf_d(x0, y0, x1, y1, w):
@@ -147,7 +147,10 @@ def table_ell(g, cx, cy, rx, ry, ramp="pearl", **kw):
 def plate(g, cx, cy, rx, ry=None, ramp="ceramic"):
     """Tilted plate: lower rim wall, top ellipse, inner well."""
     ry = ry or rx * 0.3
-    P(g, ell(cx, cy + 4, rx, ry), ramp, hem=True, sh=True, bbox=(cx - rx, cy - ry, cx + rx, cy + ry + 4), crown=0.2)
+    # one upright-sided wall: a second ellipse 4px lower crosses the top and leaves a notch at both ends
+    wall = (f"M {f(cx - rx)} {f(cy)} L {f(cx - rx)} {f(cy + 4)} " + arc(cx, cy + 4, rx, 180, 0, move=False, ry=ry)
+            + f" L {f(cx + rx)} {f(cy)} " + arc(cx, cy, rx, 0, -180, move=False, ry=ry) + " Z")
+    P(g, wall, ramp, hem=True, sh=True, bbox=(cx - rx, cy - ry, cx + rx, cy + ry + 4), crown=0.2)
     P(g, ell(cx, cy, rx, ry), ramp, sh=False, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), crown=0.8)
     P(g, ell(cx, cy + 0.6, rx * 0.74, ry * 0.72), "white", sh=False, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), flat=True, op=0.55)
 

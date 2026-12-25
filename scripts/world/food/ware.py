@@ -16,7 +16,7 @@ def knife_d(cx, top, bot, w=20):
             f"L {f(cx + 4)} {f(bot - 4)} C {f(cx + 4)} {f(bot + 2)} {f(cx - 4)} {f(bot + 2)} {f(cx - 4)} {f(bot - 4)} L {f(cx - 4)} {f(top + 58)} C {f(cx - hw + 3)} {f(top + 54)} {f(cx - hw)} {f(top + 48)} {f(cx - hw)} {f(top + 40)} Z")
 
 
-@sym("1f962", "chopsticks: a pair of slim wooden chopsticks lying diagonally side by side, tapering to rounded tips at the lower left with red lacquered upper ends and gold bands")
+@sym("1f962", "chopsticks: a pair of slim wooden chopsticks with fine lengthwise grain lying diagonally side by side, tapering to rounded tips at the lower left with red lacquered upper ends and gold bands")
 def _(g):
     # two thick tapered sticks on the diagonal, tips drawn closer than the lacquered ends
     for top, tip in ((52, 57.5), (76, 70.5)):
@@ -28,6 +28,11 @@ def _(g):
             return (f"M {f(lean(y0) - half(y0))} {y0} C {f(lean(y0) - half(y0))} {y0 - 6} {f(lean(y0) + half(y0))} {y0 - 6} {f(lean(y0) + half(y0))} {y0} "
                     f"L {f(lean(y1) + half(y1))} {y1} C {f(lean(y1) + half(y1))} {y1 + 3.5} {f(lean(y1) - half(y1))} {y1 + 3.5} {f(lean(y1) - half(y1))} {y1} Z")
         P(g, seg(2, 128), "wood", sh=True, bbox=(top - 8, -3, top + 8, 131), gloss=False, crown=0.6)
+        # long grain runs out from under the gold band and follows the taper
+        grain = Shape()
+        for k, y1 in ((-0.3, 108), (0.32, 84)):
+            grain = grain + Shape().stroke(f"M {f(lean(46) + k * half(46))} 46 L {f(lean(y1) + k * half(y1))} {y1}", 0.9)
+        I(g, grain, RAMPS["wood"]["deep"], op=0.3)
         P(g, seg(2, 46), "lacchop", sh=False, bbox=(top - 8, -3, top + 8, 49), gloss=False, crown=0.8)
         I(g, poly_d([(lean(y) + k * half(y), y) for y, k in ((44, -1), (44, 1), (50, 1), (50, -1))]), "#FFCF38")
         g.xf = None
@@ -70,17 +75,19 @@ def _(g):
     g.xf = None
 
 
-@sym("1f52a", "kitchen knife: a chef's knife lying diagonally with a long polished steel blade with a curved belly and sharp tip at the upper right, a dark wooden handle with three golden rivets at the lower left")
+@sym("1f52a", "kitchen knife: a chef's knife lying diagonally with a long polished steel blade with a curved belly and sharp tip at the upper right, a dark wooden handle with fine grain and three golden rivets at the lower left")
 def _(g):
     g.xf = R(45, 64, 64)
     # long blade: straight spine on the left (x=54), curved belly on the right sweeping up to a sharp tip
     blade = "M 54 78 L 54 4 C 58 6 66 14 72 28 C 78 44 78 62 76 78 Z"
     P(g, blade, "cutlery", hem="#7E88B5", sh=True, bbox=(54, 4, 78, 78), gloss=False, crown=0.9)
-    I(g, "M 71 26 C 76 42 76 60 75 76", "#E6ECFF", w=2.2, op=0.8, clip=blade)
+    # ground edge: a bevel that follows the belly and runs out at the tip
+    I(g, "M 54 4 C 58 6 66 14 72 28 C 78 44 78 62 76 78 L 73.4 78 C 75.2 62 75.2 45 69.6 29.5 C 65 18 59 9 54 4 Z", "#E6ECFF", op=0.8, clip=blade)
     I(g, "M 58 12 L 58 72", "#FFFFFF", w=2.2, op=0.8, clip=blade)
-    # bolster + slim handle with three rivets
+    # the handle runs up under the bolster, so the two meet without a gap
+    P(g, "M 56 78 L 74 78 L 74 114 C 74 118.4 70.4 122 66 122 L 64 122 C 59.6 122 56 118.4 56 114 Z", "choc", sh=True, bbox=(56, 82, 74, 122), gloss=False, crown=0.8)
+    I(g, "M 59.6 80 L 59.6 114 M 70.4 80 L 70.4 110", "#3A1A28", w=0.9, op=0.35)
     P(g, rr(53, 76, 24, 6, 2), "cutlery", sh=True, bbox=(53, 76, 77, 82), gloss=True)
-    P(g, rr(56, 82, 18, 40, 8), "choc", sh=True, bbox=(56, 82, 74, 122), gloss=False, crown=0.8)
     dots(g, [(65, 92), (65, 103), (65, 114)], 2.4, "#FFCF38")
     g.xf = None
 
@@ -113,7 +120,7 @@ def _(g):
     I(g, "M 32 52 C 30 70 30 92 36 108", "#FFFFFF", w=3.4, op=0.85)
 
 
-@sym("1f3fa", "amphora: an ancient Greek terracotta amphora with a flared lip, a narrow neck, two curved side handles, a swelling ovoid body and a footed base, decorated with a dark plum meander key band and figure frieze")
+@sym("1f3fa", "amphora: an ancient Greek terracotta amphora with a flared lip, a narrow neck, two curved side handles, a swelling ovoid body and a footed base, decorated with a dark plum meander key band and a ring of pointed rays above the foot")
 def _(g):
     P(g, Shape().stroke("M 50 24 C 26 20 18 36 32 54", 7), "terra", sh=True, bbox=(18, 18, 52, 56), gloss=False, crown=0.6)
     P(g, Shape().stroke("M 78 24 C 102 20 110 36 96 54", 7), "terra", sh=True, bbox=(76, 18, 110, 56), gloss=False, crown=0.6)
@@ -134,4 +141,4 @@ def _(g):
     for x in range(44, 90, 10):
         rays = rays + Shape().fill(rpoly([(x - 3.6, 110), (x, 90), (x + 3.6, 110)], 1))
     I(g, rays, "#3B1A2E", op=0.75, clip=body)
-    I(g, rr(46, 108, 36, 3, 1.2), "#3B1A2E", op=0.85)
+    I(g, rr(51.5, 108, 25, 3, 0.8), "#3B1A2E", op=0.85)

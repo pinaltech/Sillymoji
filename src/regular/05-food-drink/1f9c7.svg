@@ -21,9 +21,9 @@
     <clipPath id="s1f9c7-p7-mask"><path d="M 50 56 L 80 53 L 81 63 Q 81 66 78 66 L 54 68 Q 51 68 51 65 Z" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /></clipPath>
     <radialGradient id="s1f9c7-p7-base" gradientUnits="userSpaceOnUse" cx="63.51" cy="57.46" r="23.97" fx="58.65" fy="53.46"><stop offset="0%" stop-color="#FFEB82" /><stop offset="26%" stop-color="#FFEB82" /><stop offset="58%" stop-color="#FFDC61" /><stop offset="86%" stop-color="#FFD046" /><stop offset="100%" stop-color="#E6AA33" /></radialGradient>
     <radialGradient id="s1f9c7-p7-bounce" gradientUnits="userSpaceOnUse" cx="65.13" cy="69.99" r="14.9"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f9c7-p9-mask"><path d="M 52 45 Q 52 43 54 43 L 74 41 Q 77 41 78 43 L 80 53 L 50 56 Z" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /></clipPath>
-    <radialGradient id="s1f9c7-p9-base" gradientUnits="userSpaceOnUse" cx="61.8" cy="45.59" r="23.24" fx="57.09" fy="41.62"><stop offset="0%" stop-color="#FFEB82" /><stop offset="26%" stop-color="#FFEB82" /><stop offset="58%" stop-color="#FFDC61" /><stop offset="86%" stop-color="#FFD046" /><stop offset="100%" stop-color="#E6AA33" /></radialGradient>
-    <radialGradient id="s1f9c7-p9-bounce" gradientUnits="userSpaceOnUse" cx="63.37" cy="58.05" r="14.45"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f9c7-p10-mask"><path d="M 52 45 Q 52 43 54 43 L 74 41 Q 77 41 78 43 L 80 53 L 50 56 Z" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /></clipPath>
+    <radialGradient id="s1f9c7-p10-base" gradientUnits="userSpaceOnUse" cx="61.8" cy="45.59" r="23.24" fx="57.09" fy="41.62"><stop offset="0%" stop-color="#FFEB82" /><stop offset="26%" stop-color="#FFEB82" /><stop offset="58%" stop-color="#FFDC61" /><stop offset="86%" stop-color="#FFD046" /><stop offset="100%" stop-color="#E6AA33" /></radialGradient>
+    <radialGradient id="s1f9c7-p10-bounce" gradientUnits="userSpaceOnUse" cx="63.37" cy="58.05" r="14.45"><stop offset="0%" stop-color="#FFB07A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FFB07A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FFB07A" stop-opacity="0" /></radialGradient>
     <mask id="s1f9c7-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="132"><path d="M 16 40 C 16 31.04 23.04 24 32 24 L 96 24 C 104.96 24 112 31.04 112 40 L 112 102 C 112 110.96 104.96 118 96 118 L 32 118 C 23.04 118 16 110.96 16 102 Z" fill="#FFFFFF" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /><path d="M 40 62 C 34 48 48 40 60 43 C 70 33 94 38 92 54 C 100 66 92 78 82 75 L 82 115 C 82 125 69 125 69 115 L 69 84 C 69 76 63 75 61 80 C 59 92 46 91 47 81 C 48 73 44 69 40 62 Z" fill="#FFFFFF" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /><path d="M 50 56 L 80 53 L 81 63 Q 81 66 78 66 L 54 68 Q 51 68 51 65 Z" fill="#FFFFFF" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" /></mask>
   </defs>
 
@@ -54,7 +54,10 @@
   <g id="layer-p7">
     <g clip-path="url(#s1f9c7-p7-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p7-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p7-bounce)" /></g>
   </g>
-  <g id="layer-p9">
-    <g clip-path="url(#s1f9c7-p9-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p9-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p9-bounce)" /></g>
+  <g id="layer-i10">
+    <path d="M 50 56 L 80 53 L 81 63 Q 81 66 78 66 L 54 68 Q 51 68 51 65 Z" fill="#FFC02E" transform="matrix(0.99 -0.1 0.1 0.99 -6.34 7.04)" opacity="0.4" />
+  </g>
+  <g id="layer-p10">
+    <g clip-path="url(#s1f9c7-p10-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p10-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f9c7-p10-bounce)" /></g>
   </g>
 </svg>

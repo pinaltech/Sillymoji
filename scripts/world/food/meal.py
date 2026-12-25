@@ -1,7 +1,7 @@
 """Prepared meals, eggs, dishes and pantry (21)."""
 from food.kit import *
 from reg import sym
-from food.bake import wave_ribbon
+from food.bake import scatter, wave_ribbon
 
 RAMPS["pepperoni"] = dict(highlight="#FF8A7A", core="#E03A3A", falloff="#B82238", deep="#7A1030", bounce="#FF6A80")
 RAMPS["frank"] = dict(highlight="#F0A08A", core="#C8503E", falloff="#9A3030", deep="#5E1A26", bounce="#E8706E")
@@ -42,11 +42,12 @@ def sesame(g, pts):
 def _(g):
     # bottom bun
     P(g, "M 14 102 C 14 94 22 92 34 92 L 94 92 C 106 92 114 94 114 102 C 114 112 106 116 96 116 L 32 116 C 22 116 14 112 14 102 Z", "crust", bbox=(14, 92, 114, 116), gloss=False, crown=0.6)
-    # patty with charred grill texture
+    # coarse ground-meat patty
     pat = rr(12, 74, 104, 22, 11)
     P(g, pat, "roast", bbox=(12, 74, 116, 96), gloss=False, crown=0.6)
-    for x in (44, 58, 72, 86):
-        I(g, f"M {x} 81 L {x + 5} 89", "#5E1F22", w=3.2, op=0.75)
+    for x, y, rx_, a in ((20, 88, 2.4, -20), (37, 90, 3.0, 12), (43, 82, 2.6, -15), (52, 88, 3.4, 8), (60, 81, 2.8, 14), (68, 90, 2.6, -12),
+                         (75, 83, 3.4, -8), (84, 89, 3.0, 16), (90, 83, 2.2, -10), (110, 87, 2.6, 24)):
+        I(g, Shape().fill(ell(x, y, rx_, rx_ * 0.6)).tf(R(a, x, y)), "#5E1F22", op=0.5)
     # cheese slice with soft corners drooping over the patty
     P(g, "M 16 69 L 112 69 C 120 69 120 76 112 76 L 109 77 C 107 84 106 90 101.5 90 C 97 90 95 82 90 76 L 38 76 C 34 81 31 88 27 88 "
          "C 23 88 22 81 19 77 L 16 76 C 8 76 8 69 16 69 Z", "cheese", sh=True, bbox=(10, 68, 118, 90), gloss=False, crown=0.6)
@@ -58,7 +59,7 @@ def _(g):
     sesame(g, [(40, 34), (58, 26), (76, 32), (92, 42), (48, 48), (68, 44), (30, 50), (84, 54)])
 
 
-@sym("1f35f", "french fries: a red cardboard carton at a tilt packed with two rows of golden crispy french fries of different lengths and angles with a pale curved stripe on the carton")
+@sym("1f35f", "french fries: a red cardboard carton at a tilt packed with two rows of golden crispy french fries of different lengths and angles with a golden curved stripe on the carton")
 def _(g):
     fries_r = dict(highlight="#FFF08A", core="#FFD038", falloff="#F09E20", deep="#C46A18", bounce="#FF9E6B")
     back = [(24, 28, -13), (34, 15, -8), (45, 8, -3), (56, 13, 3), (67, 5, -2), (78, 11, 4), (89, 7, 7), (99, 17, 10), (107, 30, 14)]
@@ -76,26 +77,28 @@ def _(g):
     P(g, "M 22 76 Q 64 92 106 76 L 102 96 Q 64 112 26 96 Z", fries_r, sh=False, flat=True, bbox=(22, 76, 106, 108))
 
 
-@sym("1f355", "pizza: a triangular pizza slice with a thick golden crust on top, melted yellow cheese, three red pepperoni discs, green pepper bits and a basil leaf")
+@sym("1f355", "pizza: a triangular pizza slice with a thick golden crust with toasted spots on top, a line of red sauce, melted yellow cheese, three red pepperoni discs, green pepper bits and a basil leaf")
 def _(g):
     # slice: wedge with a slightly arched back edge
     slice_ = "M 12 40 Q 64 30 116 40 L 70 116 C 67 121 61 121 58 116 Z"
     P(g, slice_, "cheese", bbox=(12, 32, 116, 120), gloss=False, crown=0.7)
     # sauce peeking along the crust edge, then the crust as a puffy arched band hugging the slice
-    I(g, "M 16 42 Q 64 33 112 42", "#E8402E", w=4, op=0.7, clip=slice_)
-    crust = "M 8 38 C 6 28 26 20 64 20 C 102 20 122 28 120 38 C 120 46 110 44 64 40 C 18 44 8 46 8 38 Z"
+    I(g, "M 10 44.5 C 28 43 44 40.5 64 40.5 C 84 40.5 100 43 118 44.5", "#E8402E", w=4, op=0.7, clip="M 12.8 40 Q 64 30 115.2 40 L 69 116 L 59 116 Z")
+    crust = "M 8 38 C 6 28 26 20 64 20 C 102 20 122 28 120 38 C 120 40.8 118.77 42.37 115.2 43.05 C 106 44.8 86 40.5 64 40.5 C 42 40.5 22 44.8 12.8 43.05 C 9.23 42.37 8 40.8 8 38 Z"
     P(g, crust, "crust", bbox=(6, 20, 122, 46), gloss=False, crown=0.7)
+    for x, y, rx_, a in ((23, 32, 4.0, -18), (41, 27, 3.0, -8), (56, 33, 4.4, 4), (76, 27, 3.6, 6), (91, 34, 3.0, 8), (106, 32, 3.8, 20)):
+        soft(g, Shape().fill(ell(x, y, rx_, rx_ * 0.55)).tf(R(a, x, y)), "#854434", 0.5, 0.7, clip=crust)
     # flat pepperoni discs (slight tilt) with a darker cupped rim
     for x, y, r in ((42, 54, 10), (78, 54, 10), (60, 80, 9)):
         P(g, ell(x, y, r, r * 0.86), "pepperoni", sh=True, bbox=(x - r, y - r, x + r, y + r), gloss=False, crown=0.5)
         I(g, Shape().stroke(ell(x, y, r * 0.8, r * 0.68), 1.4), "#8F1245", op=0.45)
         dots(g, [(x - 3, y - 1), (x + 3, y + 2), (x + 1, y - 4)], 1.2, "#8F1245", 0.5)
-    for x, y in ((58, 50), (92, 46), (48, 70), (66, 96)):
+    for x, y in ((58, 50), (95, 51), (48, 70), (66, 96)):
         I(g, Shape().fill(rr(x - 3.4, y - 2.0, 6.8, 4.0, 2)).tf(R(x * 3, x, y)), "#2EB85A")
     P(g, leaf_d(75, 82, 91, 69, 6), "leaf", sh=False, flat=True)
 
 
-@sym("1f32d", "hot dog: a brown sausage sticking out of both ends of a golden soft bun, topped with a wavy line of yellow mustard, tilted diagonally")
+@sym("1f32d", "hot dog: a brown sausage sticking out of both ends of a golden soft bun split to show its pale crumb, topped with a wavy line of yellow mustard, tilted diagonally")
 def _(g):
     g.xf = R(-26, 64, 64)
     # split bun: one long rounded roll, the back half rising behind the sausage and the front half cradling it
@@ -106,7 +109,9 @@ def _(g):
     wv = "M 18 62 " + " ".join(f"Q {f(24 + i * 12)} {56 if i % 2 == 0 else 68} {f(30 + i * 12)} 62" for i in range(8))
     I(g, wv, "#8A3A00", w=5.6, op=0.35)
     I(g, wv, "#FFD21F", w=4.4)
-    P(g, "M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z", "crust", bbox=(9, 66, 119, 100), gloss=False, crown=0.6)
+    front = "M 11 70 C 36 77 92 77 117 70 C 121 88 110 100 94 100 L 34 100 C 18 100 7 88 11 70 Z"
+    P(g, front, "crust", bbox=(9, 66, 119, 100), gloss=False, crown=0.6)
+    I(g, "M 11 70 C 36 77 92 77 117 70 C 92 81.5 36 81.5 11 70 Z", "#FFE3A8", op=0.8, clip=front)
     g.xf = None
 
 
@@ -272,27 +277,25 @@ def _(g):
     # tube: rounded closed end at the left, open elliptical cut at the right (one silhouette)
     body = "M 34 38 L 104 38 C 112 38 119 50 119 64 C 119 78 112 90 104 90 L 34 90 C 22 90 12 78 12 64 C 12 50 22 38 34 38 Z"
     P(g, body, "tortilla", bbox=(12, 38, 119, 90), gloss=False, crown=0.8)
-    for x in (32, 52, 72):
-        I(g, f"M {x} 42 Q {x + 6} 64 {x} 86", "#A8683E", w=3.2, op=0.4, clip=body)
-    I(g, "M 18 76 C 40 84 70 86 96 84", "#C28A5A", w=1.6, op=0.5, clip=body)
+    # the open end faces the viewer, so marks around the tube bow away from it
+    for x in (35, 55, 75):
+        I(g, f"M {x} 36 Q {x - 12} 64 {x} 92", "#A8683E", w=3.2, op=0.4, clip=body)
+    I(g, "M 10 73 C 36 84 70 86 96 84", "#C28A5A", w=1.6, op=0.5, clip=body)
     # open end: tortilla lip, then densely packed fillings
     cut = ell(104, 64, 12, 23)
     P(g, ell(104, 64, 14, 25), "tortilla", sh=False, bbox=(90, 39, 118, 89), crown=0.3)
     I(g, cut, "#FFF4CC")
-    bits = Shape(); beans = Shape(); tom = Shape(); lett = Shape()
+    I(g, Shape().stroke(arc(104, 64, 8.6, 200, 470, ry=18), 1.6), "#D9A062", op=0.6)
+    bits = Shape()
     for _ in range(26):
         bits = bits + Shape().fill(ell(rnd.uniform(94, 114), rnd.uniform(44, 84), 1.8, 1.1)).tf(R(rnd.uniform(0, 180), 104, 64))
-    for _ in range(7):
-        beans = beans + Shape().fill(ell(rnd.uniform(96, 112), rnd.uniform(48, 82), 2.4, 1.6))
-    for _ in range(5):
-        x, y = rnd.uniform(96, 112), rnd.uniform(48, 80); tom = tom + Shape().fill(rr(x - 2, y - 2, 4, 4, 1))
-    for _ in range(4):
-        x, y = rnd.uniform(96, 112), rnd.uniform(46, 82); lett = lett + Shape().fill(ell(x, y, 3, 2)).tf(R(rnd.uniform(0, 180), x, y))
     I(g, bits, "#E8D8A8", op=0.9, clip=cut)
-    I(g, lett, "#3BD466", clip=cut)
-    I(g, beans, "#3A2A40", clip=cut)
-    I(g, tom, "#FF4B3E", clip=cut)
-    I(g, Shape().stroke(arc(104, 64, 9, 200, 470, ry=18), 1.6), "#D9A062", op=0.6)
+    for x, y, a in ((103, 45.5, 10), (98, 58, 70), (110, 62, -20), (102, 73, 30), (107, 82, -30)):
+        I(g, Shape().fill(ell(x, y, 3.2, 2)).tf(R(a, x, y)), "#3BD466", clip=cut)
+    for x, y, a in ((108, 50.5, 40), (102, 54, -20), (96.5, 65.5, 80), (105.5, 67, 15), (111, 73, 60), (99, 80, 35)):
+        I(g, Shape().fill(ell(x, y, 2.5, 1.7)).tf(R(a, x, y)), "#3A2A40", clip=cut)
+    for x, y, a in ((98.6, 48.6, 10), (105, 58.5, 25), (98.5, 72.5, -15), (106, 75.5, 40), (111.5, 56, 0)):
+        I(g, Shape().fill(rr(x - 2.1, y - 2.1, 4.2, 4.2, 1)).tf(R(a, x, y)), "#FF4B3E", clip=cut)
     g.xf = None
 
 
@@ -312,7 +315,9 @@ def _(g):
     P(g, masa, "masa", sh=True, bbox=(22, 50, 86, 82), gloss=False, crown=0.6)
     I(g, "M 29 69 Q 38 62 48 67 Q 58 72 67 66 Q 73 62 79 64", "#D8402E", w=3.6, op=0.85, clip=masa)
     # husk edge folding over the masa's near side
-    P(g, "M 10 82 C 30 78 66 78 91 81 C 87 88 82 91 76 92 L 24 92 C 16 92 10 88 10 82 Z", "husk", sh=True, bbox=(10, 80, 100, 92), gloss=False, crown=0.4)
+    fold = "M 10 82 C 30 78 66 78 91 81 C 87 88 82 91 76 92 L 24 92 C 16 92 10 88 10 82 Z"
+    P(g, fold, "husk", sh=True, bbox=(10, 80, 100, 92), gloss=False, crown=0.4)
+    I(g, "M 9 85.5 C 32 82.5 64 82.5 90 84.5 M 12 89 C 34 87 62 87 86 88.5", "#A8803E", w=1.4, op=0.55, clip=fold)
     # tie at the gathered end
     L(g, "M 103 58 C 105 63 105 69 103 74", 4.2, "roast", sh=False, flat=True)
     g.xf = None
@@ -325,7 +330,7 @@ def _(g):
     P(g, ell(64, 58, 56, 18), "leafd", sh=False, flat=True)
     leafy = catmull([(12, 56), (15, 42), (24, 44), (28, 30), (38, 34), (46, 20), (56, 28), (66, 16), (76, 27), (86, 19), (92, 32), (102, 29), (105, 43), (115, 43), (116, 57), (64, 68)], closed=True)
     P(g, leafy, "leaf", bbox=(12, 16, 116, 68), gloss=False, crown=0.7)
-    I(g, "M 32 48 L 42 34 M 62 38 L 67 24 M 96 48 L 90 34", "#0D8A5A", w=1.8, op=0.5)
+    I(g, "M 32 48 L 42 34 M 62 38 L 67 24", "#0D8A5A", w=1.8, op=0.5)
     for x, y, r_ in ((37, 46, 12), (92, 45, 12.5), (64, 41, 13)):
         ball(g, x, y, r_, "roast", gloss=False)
         dots(g, [(x - 4, y - 4), (x + 4, y - 2), (x, y + 3), (x - 6, y + 3)], 1.3, "#F0B060", 0.7)
@@ -333,8 +338,9 @@ def _(g):
         s_ = Shape().fill(ell(x, y, 11, 7)).tf(R(a_, x, y))
         P(g, s_, "tomato", bbox=(x - 11, y - 9, x + 11, y + 9), gloss=False, crown=0.7)
         I(g, Shape().stroke(ell(x, y, 7, 3.8), 1.6).tf(R(a_, x, y)), "#FFC9B0", op=0.7)
-    for x, y in ((46, 34), (81, 33)):
-        I(g, Shape().stroke(ell(x, y, 7, 5), 3), "#B060E0")
+    # both rings on one side and overlapping: a level pair read as eyes over the drizzle
+    for x, y, rx_, ry_, a in ((91, 34, 8, 5.4, 24), (80, 31, 7, 4.8, -14)):
+        I(g, Shape().stroke(ell(x, y, rx_, ry_), 3).tf(R(a, x, y)), "#B060E0")
     I(g, "M 26 47 Q 33 38 41 46 T 57 42 T 73 44 T 89 40 T 103 47", "#FFFDF8", w=4)
     front = "M 7 56 C 20 70 42 74 64 74 C 86 74 108 70 121 56 C 124 92 98 118 64 118 C 30 118 4 92 7 56 Z"
     P(g, front, "tortilla", bbox=(5, 56, 123, 118), gloss=False, crown=0.8)
@@ -346,38 +352,45 @@ def _(g):
 @sym("1f9c6", "falafel: three golden-brown fried falafel balls with crackly dark flecks and sesame seeds, one broken open to show a green herb-speckled inside")
 def _(g):
     import random
-    rnd = random.Random(96)
+    rnd, fr = random.Random(96), random.Random(49)
 
     def lumpy(cx, cy, r, n=14):
         return catmull([(cx + r * (1 + rnd.uniform(-0.05, 0.05)) * math.cos(math.radians(i * 360 / n)),
                          cy + r * (1 + rnd.uniform(-0.05, 0.05)) * math.sin(math.radians(i * 360 / n))) for i in range(n)], closed=True)
 
-    def crumb(cx, cy, r, clip):
-        lt, dk = Shape(), Shape()
-        for _ in range(int(r * 1.6)):
-            a_, d_ = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.uniform(0, 0.9))
-            (lt if rnd.random() < 0.5 else dk).disc(cx + d_ * math.cos(a_), cy + d_ * math.sin(a_), rnd.uniform(0.9, 1.7))
-        I(g, lt, "#F0B060", op=0.55, clip=clip)
-        I(g, dk, "#5E2A22", op=0.45, clip=clip)
+    seeds = [(26, 72), (86, 76), (98, 94), (44, 98), (70, 62)]
+
+    def flecks(n, nl, cx, cy, r, light, dark, inside, sizes):
+        pts = scatter(fr, n, (cx - r, cy - r, cx + r, cy + r), inside, 80)
+        # the first points are already evenly spread, so splitting by order keeps both tints even
+        for part, (color, op) in ((pts[:nl], light), (pts[nl:], dark)):
+            s = Shape()
+            for x, y in part:
+                s.disc(x, y, fr.uniform(*sizes))
+            I(g, s, color, op=op)
+
+    # crust flecks keep clear of the outline, the sesame seeds and the `bare` ellipse (cx, cy, rx, ry)
+    def crumb(n, cx, cy, r, bare):
+        bx, by, rx, ry = bare
+        flecks(n, n // 2, cx, cy, r, ("#F0B060", 0.55), ("#5E2A22", 0.45),
+               lambda x, y: math.hypot(x - cx, y - cy) < r * 0.95 - 2.6 and ((x - bx) / rx) ** 2 + ((y - by) / ry) ** 2 > 1
+               and all(math.hypot(x - u, y - v) > 5.4 for u, v in seeds), (0.9, 1.7))
     for cx, cy, r in ((36, 84, 25), (92, 86, 23)):
-        b_ = lumpy(cx, cy, r)
-        P(g, b_, "falafel", bbox=(cx - r, cy - r, cx + r, cy + r), gloss=False, crown=0.6)
-        crumb(cx, cy, r, b_)
+        P(g, lumpy(cx, cy, r), "falafel", bbox=(cx - r, cy - r, cx + r, cy + r), gloss=False, crown=0.6)
+        crumb(int(r * 1.4), cx, cy, r, (64, 46, 30, 30))
+        for _ in range(4 * int(r * 1.6)):   # the outlines depend on this position in the random stream
+            rnd.random()
     # broken-open falafel: lower shell + tilted herb-green cut face
     cx, cy, r = 64, 46, 26
     shell = lumpy(cx, cy, r)
     P(g, shell, "falafel", bbox=(cx - r, cy - r, cx + r, cy + r), gloss=False, crown=0.5)
-    crumb(cx, cy + 10, r * 0.8, shell)
+    # the strip behind the hollow stays bare: it only has room for a row of flecks
+    crumb(13, cx, cy, r, (cx, cy - 16, 40, 29))
     face = ell(cx, cy - 4, r - 3, 13)
     P(g, face, "falgreen", sh=False, bbox=(cx - r, cy - 17, cx + r, cy + 9), gloss=False, crown=0.6)
-    fl = Shape(); fl2 = Shape()
-    for _ in range(26):
-        x, y = cx + rnd.uniform(-20, 20), cy - 4 + rnd.uniform(-10, 10)
-        (fl if rnd.random() < 0.6 else fl2).disc(x, y, rnd.uniform(0.8, 1.5))
-    I(g, fl, "#2F6A3A", op=0.7, clip=face)
-    I(g, fl2, "#E8F0A0", op=0.7, clip=face)
+    flecks(24, 7, cx, cy - 4, r, ("#E8F0A0", 0.7), ("#2F6A3A", 0.7), lambda x, y: ((x - cx) / (r - 6)) ** 2 + ((y - cy + 4) / 10) ** 2 < 1, (0.8, 1.5))
     I(g, Shape().stroke(ell(cx, cy - 4, r - 3, 13), 2.2), "#B8602E", op=0.6)
-    sesame(g, [(26, 72), (86, 76), (98, 94), (44, 98), (70, 62)])
+    sesame(g, seeds)
 
 
 @sym("1f95a", "egg: a single plump sunlit pale-cream chicken egg with a smooth oval shell, subtle warm speckles, a soft periwinkle hem")
@@ -387,8 +400,8 @@ def _(g):
     rnd = random.Random(95)
     P(g, E, "egg", hem=True, sh=True, bbox=(22, 10, 106, 118), gloss=False, crown=0.8)
     sp = Shape()
-    for _ in range(22):
-        sp.disc(rnd.uniform(34, 96), rnd.uniform(44, 108), rnd.uniform(0.6, 1.2))
+    for x, y in scatter(rnd, 22, (28, 16, 100, 112), lambda x, y: ((x - 64) / 35) ** 2 + ((y - 77) / (58 if y < 77 else 33)) ** 2 < 1):
+        sp.disc(x, y, rnd.uniform(0.6, 1.2))
     I(g, sp, "#B87A58", op=0.4, clip=E)
 
 
@@ -412,7 +425,7 @@ def _(g):
     ball(g, 53, 60, 13, "yolk", crown=0.7)
 
 
-@sym("1f958", "shallow pan of food: a wide dark paella pan with a visible side wall, a bright steel rim and two riveted red loop handles, full of yellow saffron rice topped with orange shrimp, green peas, red pepper strips, a dark mussel and a lemon wedge")
+@sym("1f958", "shallow pan of food: a wide dark paella pan with a visible side wall, a bright steel rim and two red loop handles, full of yellow saffron rice topped with orange shrimp, green peas, red pepper strips, a dark mussel and a lemon wedge")
 def _(g):
     import random
     rnd = random.Random(958)
@@ -423,35 +436,56 @@ def _(g):
     I(g, "M 17 82 C 22 96 32 104 44 106", "#C9A8E8", w=3, op=0.55)
     P(g, ell(64, 65, 55, 33), "steel", bbox=(9, 32, 119, 98), gloss=False, crown=0.9)
     P(g, ell(64, 65.6, 50.5, 29.4), "pan", sh=False, bbox=(13, 36, 115, 95), gloss=False, crown=0.2)
-    g.xf = T(0, -3)
+    lifted = lambda m: (*m[:5], m[5] - 3)
+    g.xf = lifted(R(0))
     rice = ell(64, 70, 47, 28)
     P(g, rice, "rice_y", sh=False, bbox=(17, 42, 111, 98), gloss=False, crown=0.5)
     gr = Shape()
-    for _ in range(70):
-        x, y = rnd.uniform(18, 110), rnd.uniform(44, 96)
+    shrimp = ((40, 60, 20), (76, 54, -20), (92, 78, 40), (54, 84, 0))
+    pepper = ((60, 68, -30), (96, 62, 30), (36, 80, 15))
+    peas = [(48, 52), (68, 78), (82, 66), (46, 70), (102, 72), (72, 90), (86, 50)]
+    # grains lie between the toppings, so none shows as a sliver; each topping is a few discs (x, y, radius)
+    at = lambda x, y, a, d: (x + d * math.cos(math.radians(a)), y + d * math.sin(math.radians(a)))
+    tops = [(*at(x, y, a + t, 8), 3.3) for x, y, a in shrimp for t in range(200, 351, 25)]
+    tops += [(*at(x, y, a, d), 2.6) for x, y, a in pepper for d in (-5.4, -1.8, 1.8, 5.4)]
+    tops += [(*at(88, 88, -20, d), 4) for d in (-6, 0, 6)] + [(x, y, 2.3) for x, y in peas]
+    tops += [(26, 67, 7), (32, 65, 8), (38, 62, 7)]
+    clear = lambda x, y: ((x - 64) / 43.5) ** 2 + ((y - 70) / 24.5) ** 2 < 1 and all(math.hypot(x - u, y - v) > w + 2.3 for u, v, w in tops)
+    for x, y in scatter(rnd, 36, (20, 45, 108, 95), clear, 60):
         gr = gr + Shape().fill(ell(x, y, 2.0, 1.1)).tf(R(rnd.uniform(0, 180), x, y))
     I(g, gr, "#FFF4B0", op=0.6, clip=rice)
     soft(g, Shape().stroke(ell(64, 71, 46, 27), 4), "#C8801E", 0.4, 2, clip=rice)
     # toppings: curled shrimp, pepper strips, peas, one open mussel, lemon wedge
-    for x, y, a in ((40, 60, 20), (76, 54, -20), (92, 78, 40), (54, 84, 0)):
+    for x, y, a in shrimp:
+        g.xf = lifted(R(a, x, y))
         P(g, Shape().stroke(arc(x, y, 8, 200, 350), 6.5), "salmon", sh=True, bbox=(x - 10, y - 10, x + 10, y + 6), gloss=False)
-    for x, y, a in ((60, 68, -30), (96, 62, 30), (36, 80, 15)):
+        for t in (232, 262, 292, 322):
+            c_, s_ = math.cos(math.radians(t)), math.sin(math.radians(t))
+            I(g, f"M {f(x + 4.9 * c_)} {f(y + 4.9 * s_)} L {f(x + 11.1 * c_)} {f(y + 11.1 * s_)}", "#A8283E", w=1.1, op=0.4)
+        g.xf = lifted(R(0))
+    for x, y, a in pepper:
         I(g, Shape().fill(rr(x - 8, y - 2.6, 16, 5.2, 2.6)).tf(R(a, x, y)), "#E8402E")
-    dots(g, [(48, 52), (68, 78), (82, 66), (30, 70), (102, 72), (72, 90), (86, 50)], 2.3, "#3BD466")
+    dots(g, peas, 2.3, "#3BD466")
     mu = Shape().fill(ell(88, 88, 10, 4.6)).tf(R(-20, 88, 88))
     P(g, mu, "nori", sh=True, bbox=(78, 82, 98, 94), gloss=True)
     I(g, Shape().fill(ell(88, 87.5, 6.5, 2.4)).tf(R(-20, 88, 87.5)), "#FFB08A")
-    P(g, "M 22 62 Q 34 50 50 52 Q 40 62 22 62 Z", "lemonpeel", sh=True, bbox=(22, 50, 50, 62), gloss=False)
+    # lemon wedge: peel below, pale pith, then the cut face with its segment walls
+    g.xf = lifted(R(-24, 31, 62))
+    P(g, "M 18 59 L 44 59 C 44 67 38 72 31 72 C 24 72 18 67 18 59 Z", "lemonpeel", sh=True, bbox=(18, 59, 44, 72), gloss=False)
+    I(g, "M 19.5 59 L 42.5 59 C 42 65.5 37 69.5 31 69.5 C 25 69.5 20 65.5 19.5 59 Z", "#FFFFF0")
+    I(g, "M 21.5 60 L 40.5 60 C 39.6 65 36 67.8 31 67.8 C 26 67.8 22.4 65 21.5 60 Z", "#FFE03D")
+    I(g, "M 31 59 L 31 68.5 M 31 59 L 24.5 66.8 M 31 59 L 37.5 66.8", "#FFFFF0", w=1.1)
     g.xf = None
 
 
-@sym("1f372", "pot of food: a terracotta-red stew pot with two side handles at a tilt, filled with a rich brown stew with orange carrot chunks, a green leaf and a potato, with steam rising")
+@sym("1f372", "pot of food: a terracotta-red stew pot with a grooved band and two side handles at a tilt, filled with a rich brown stew with orange carrot chunks, green peas and a potato, with steam rising")
 def _(g):
     steam(g, 44, 30, 24, 3, 0)
     for sd in (-1, 1):
         L(g, f"M {64 + sd * 48} 66 C {64 + sd * 62} 62 {64 + sd * 62} 82 {64 + sd * 48} 80", 7, "tin", sh=True, flat=False)
     # straight-walled pot, gently tapering, flat base with rounded corners
     P(g, "M 16 60 L 112 60 L 108 104 C 107 112 100 116 92 116 L 36 116 C 28 116 21 112 20 104 Z", "terra", sh=True, bbox=(16, 60, 112, 116), gloss=False, crown=0.7)
+    I(g, "M 14 80 C 34 94 94 94 114 80 M 14 85 C 34 99 94 99 114 85", "#6E2A33", w=1.6, op=0.28, clip="M 16 60 L 112 60 L 108 104 L 20 104 Z")
     # thick rim lip and the stew surface inside it
     P(g, ell(64, 60, 52, 15), "terra", sh=False, bbox=(12, 45, 116, 75), gloss=False, crown=0.9)
     P(g, ell(64, 60, 45, 11), "stew", sh=False, bbox=(19, 49, 109, 71), gloss=False, crown=0.7)
@@ -483,7 +517,7 @@ def _(g):
     P(g, "M 69 31 C 75 29 89 29 95 31 L 95 36 C 95 40 92 41 90 41 C 89 46 87 48 86 44 L 85 41 L 78 41 C 77 50 74 50 74 45 C 72 41 69 40 69 36 Z", "cheese", sh=False, bbox=(69, 29, 95, 50), gloss=True, crown=0.8)
 
 
-@sym("1f963", "bowl with spoon: a white ceramic bowl of milk and golden honey cereal rings seen at a tilt with a silver spoon holding a few rings resting on the right rim")
+@sym("1f963", "bowl with spoon: a blue ceramic bowl of milk and golden honey cereal rings seen at a tilt, with a silver spoon dipping in among the rings")
 def _(g):
     P(g, "M 12 54 L 116 54 C 116 96 96 116 64 116 C 32 116 12 96 12 54 Z", "bowlblue", sh=True, bbox=(12, 54, 116, 116), gloss=True, crown=0.7)
     P(g, ell(64, 54, 52, 15), "ceramic", sh=False, bbox=(12, 39, 116, 69), gloss=False, crown=0.9)
@@ -494,20 +528,26 @@ def _(g):
     P(g, ell(78, 58, 9, 6), "cutlery", sh=True, bbox=(69, 52, 87, 64), gloss=True)
 
 
-@sym("1f957", "green salad: a white bowl heaped with ruffled green lettuce leaves, red cherry tomatoes, a round cucumber slice, purple onion and an orange carrot curl")
+@sym("1f957", "green salad: a wooden bowl heaped with ruffled green lettuce leaves, red cherry tomatoes, a round cucumber slice, purple onion and an orange carrot curl")
 def _(g):
     import random
     rnd = random.Random(957)
     # wooden salad bowl (holds on white), rim ellipse
     P(g, "M 12 66 L 116 66 C 116 100 96 116 64 116 C 32 116 12 100 12 66 Z", "wood", sh=True, bbox=(12, 66, 116, 116), gloss=False, crown=0.7)
     P(g, ell(64, 66, 52, 12), "wood", sh=False, bbox=(12, 54, 116, 78), gloss=False, crown=0.9)
-    I(g, "M 18 78 C 40 86 88 86 110 78", "#8A4E2C", w=2, op=0.45)
+    # turned groove and wood grain running round the bowl
+    wall = "M 12 66 L 116 66 C 116 100 96 116 64 116 C 32 116 12 100 12 66 Z"
+    I(g, "M 10 75 C 36 87 92 87 118 75", "#8A4E2C", w=2, op=0.45, clip=wall)
+    I(g, "M 11 84 C 37 96 79 97 117 85 M 16 93 C 42 105 88 104 112 93", "#8A4E2C", w=1.3, op=0.25, clip=wall)
     # heaped ruffled lettuce: overlapping frilly mounds (back darker, front lighter)
-    def frill(cx, cy, rx, ry, n=22):
+    def frill(cx, cy, rx, ry, n=22, feet=(6, 6)):
         return catmull([(cx + (rx + (2.4 if i % 2 else -1.2)) * math.cos(math.radians(180 + i * 180 / (n - 1))),
-                         cy + (ry + (2.4 if i % 2 else -1.2)) * math.sin(math.radians(180 + i * 180 / (n - 1)))) for i in range(n)] + [(cx + rx, cy + 6), (cx - rx, cy + 6)], closed=True)
-    for cx, cy, rx, ry, rp in ((40, 64, 26, 24, "leafd2"), (88, 64, 26, 24, "leafd2"), (64, 60, 30, 30, "leafd"), (44, 70, 22, 14, "leaf"), (84, 70, 22, 14, "leaf")):
-        P(g, frill(cx, cy, rx, ry), rp, sh=True, bbox=(cx - rx - 3, cy - ry - 3, cx + rx + 3, cy + 6), gloss=False, crown=0.6)
+                         cy + (ry + (2.4 if i % 2 else -1.2)) * math.sin(math.radians(180 + i * 180 / (n - 1)))) for i in range(n)] + [(cx + rx, cy + feet[1]), (cx - rx, cy + feet[0])], closed=True)
+    for cx, cy, rx, ry, rp, feet in ((40, 64, 26, 24, "leafd2", (6, 6)), (88, 64, 26, 24, "leafd2", (6, 6)), (64, 60, 30, 30, "leafd", (6, 6)),
+                                     (44, 70, 22, 14, "leaf", (1, 7)), (84, 70, 22, 14, "leaf", (7, 1))):
+        P(g, frill(cx, cy, rx, ry, feet=feet), rp, sh=True, bbox=(cx - rx - 3, cy - ry - 3, cx + rx + 3, cy + 6), gloss=False, crown=0.6)
+    # front lip of the bowl, so the leaves sit inside it
+    P(g, "M 12 66 A 52 12 0 0 0 116 66 A 52 8 0 0 1 12 66 Z", "wood", sh=True, bbox=(12, 54, 116, 78), gloss=False, crown=0.9)
     # toppings, deliberately asymmetric (no face)
     ball(g, 32, 60, 11, "tomato", crown=0.6)
     ball(g, 80, 46, 9, "tomato", crown=0.6)
@@ -520,7 +560,7 @@ def _(g):
         sd.disc(cx + 5 * math.cos(a_), cy + 3.2 * math.sin(a_), 0.9)
     I(g, sd.tf(R(-20, cx, cy)), "#9CC447", op=0.9)
     I(g, Shape().ring(98, 62, 6.5, 3.2), "#B060E0")
-    P(g, Shape().stroke("M 52 70 C 56 62 66 66 62 74", 5), "carrot", sh=False, flat=True)
+    P(g, Shape().stroke("M 52 67 C 56 59 66 63 62 71", 5), "carrot", sh=False, flat=True)
 
 
 @sym("1f37f", "popcorn: a red and white striped cardboard popcorn bucket at a tilt overflowing with puffy cream popcorn kernels with golden butter-yellow cores")
@@ -541,12 +581,13 @@ def _(g):
         bx, by = x + rnd.uniform(-4, 4), y + rnd.uniform(2, 6)
         soft(g, ell(bx, by, 5, 3.5), "#FFC838", 0.55, 1.6)
         I(g, Shape().fill(ell(x + rnd.uniform(-3, 3), y + rnd.uniform(-1, 4), 1.6, 1.0)), "#A8683E", op=0.6)
+    stripe = {**RAMPS["redware"], "highlight": RAMPS["redware"]["core"]}   # flat accents start at the highlight, which washed the left stripe out
     P(g, "M 16 70 L 112 70 L 100 120 L 28 120 Z", "white", hem=True, sh=True, bbox=(16, 70, 112, 120), gloss=False, crown=0.5)
     for i in range(5):
         x0 = 16 + i * 19.2
         x1 = 28 + i * 14.4
         if i % 2 == 0:
-            P(g, f"M {f(x0)} 70 L {f(x0 + 19.2)} 70 L {f(x1 + 14.4)} 120 L {f(x1)} 120 Z", "redware", sh=False, bbox=(16, 70, 112, 120), flat=True, op=0.95)
+            P(g, f"M {f(x0)} 70 L {f(x0 + 19.2)} 70 L {f(x1 + 14.4)} 120 L {f(x1)} 120 Z", stripe, sh=False, bbox=(16, 70, 112, 120), flat=True)
     P(g, rr(12, 66, 104, 11, 5), "redware", sh=True, bbox=(12, 66, 116, 77), gloss=True)
 
 
@@ -566,7 +607,6 @@ def _(g):
         P(g, poly_d(side), "honey", sh=False, bbox=(x + w - 20, y - dy, x + w + dx + 20, y + h + 20), clip=body, op=0.55)
         P(g, poly_d(top), "buttertop", sh=False, flat=True, clip=body)
     block(34, 48, 56, 24, 16, 40)
-    I(g, "M 40 60 L 82 60 M 40 74 L 82 74", "#E0A02E", w=1.4, op=0.35)
     block(12, 74, 10, 26, 13, 32)
 
 
@@ -587,21 +627,25 @@ def _(g):
         P(g, Shape().fill(rr(x - 2.6, y - 2.6, 5.2, 5.2, 1)).tf(R(a_, x, y)), "white", hem="#8FA6E8", sh=False, bbox=(x - 4, y - 4, x + 4, y + 4), gloss=False)
 
 
-@sym("1f96b", "canned food: a silver tin can at a tilt with a ribbed rim, a ring pull on the lid and a red label wrapped around the body printed with a cream oval and a small red tomato")
+@sym("1f96b", "canned food: a silver tin can at a tilt with a ribbed rim, a ring pull on the lid and a red label wrapped around the body printed with a cream panel and a big red tomato")
 def _(g):
     P(g, "M 22 38 L 22 100 C 22 114 106 114 106 100 L 106 38 Z", "tin", sh=True, bbox=(22, 38, 106, 112), gloss=False, crown=0.5)
     P(g, "M 22 52 L 22 94 C 22 108 106 108 106 94 L 106 52 C 106 64 22 64 22 52 Z", "redware", sh=False, bbox=(22, 50, 106, 108), gloss=True, crown=0.8)
     # label: a cream band with a big tomato and its leafy calyx (a small red dot in a cream oval read as an eye)
-    P(g, rr(36, 68, 56, 28, 8), "cream2", sh=False, bbox=(36, 68, 92, 96), gloss=False, crown=0.8)
+    P(g, "M 40 67.5 C 54 71 74 71 88 67.5 Q 92 66.5 92 70.5 L 92 91.5 Q 92 95 88 96 C 74 99.5 54 99.5 40 96 Q 36 95 36 91.5 L 36 70.5 Q 36 66.5 40 67.5 Z",
+      "cream2", sh=False, bbox=(36, 67, 92, 99), gloss=False, crown=0.8)
     ball(g, 64, 83, 11, "tomato", crown=0.6, sh=False)
     for a in (-60, -20, 20, 60):
         P(g, leaf_d(64, 73, 64 + 7 * math.sin(math.radians(a)), 73 - 7 * math.cos(math.radians(a)), 2.4), "leaf", sh=False, flat=True)
     P(g, ell(64, 38, 42, 14), "tin", sh=True, bbox=(22, 24, 106, 52), gloss=True, crown=0.9)
     P(g, ell(64, 38, 34, 10), "silver", sh=False, bbox=(30, 28, 98, 48), gloss=False, crown=0.5, flat=True)
-    L(g, "M 54 38 C 54 30 74 30 74 38", 3.6, "steel", sh=True, flat=True)
-    P(g, Shape().fill(ring_d(76, 36, 8, 5, 5, 3), eo=True), "steel", sh=True, bbox=(68, 31, 84, 41), gloss=False)
+    # ring pull: a tab riveted to the lid at one end, its finger ring at the other
+    I(g, ell(75, 37.5, 8, 4.6), "#5F6C9E", op=0.45)
+    tab = Shape().fill(rr(49, 33, 22, 9, 4.4)) + Shape().fill(ring_d(75, 37.5, 10.5, 6.6, 6, 3.4), eo=True)
+    P(g, tab, "steel", sh=True, bbox=(49, 31, 86, 44), gloss=False)
+    I(g, ell(54.5, 37.5, 2.2, 1.4), "#5F6C9E", op=0.35)
     I(g, "M 28 66 L 28 98", "#FFFFFF", w=3, op=0.55)
     # rolled rim beads (top and bottom)
-    for y0 in (44, 48):
-        I(g, f"M 22 {y0} C 22 {y0 + 14} 106 {y0 + 14} 106 {y0}", "#5F6C9E", w=1.2, op=0.45)
-    I(g, "M 22 100 C 22 114 106 114 106 100", "#5F6C9E", w=1.2, op=0.45)
+    can = "M 22 38 L 22 100 C 22 114 106 114 106 100 L 106 38 Z"
+    for y0 in (44, 48, 97):
+        I(g, f"M 22 {y0} C 22 {y0 + 14} 106 {y0 + 14} 106 {y0}", "#5F6C9E", w=1.2, op=0.45, clip=can)
