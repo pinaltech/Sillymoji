@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f47f desc-1f47f">
   <title id="title-1f47f">Angry Face with Horns (U+1F47F)</title>
-  <desc id="desc-1f47f">Sillymoji angry face with horns on a lineless circular deep-violet sphere with two curved round-tipped violet horns, glossy plum eyes under steep furious brows, and a snarling open frown with an upper fang bar.</desc>
+  <desc id="desc-1f47f">Sillymoji angry face with horns on a lineless circular deep-violet sphere with two curved round-tipped violet horns with growth ridges, glossy plum eyes under steep furious brows, and a snarling open frown with an upper fang bar.</desc>
 
   <defs>
     <radialGradient id="s1f47f-horn-l-base" gradientUnits="userSpaceOnUse" cx="27.64" cy="9.57" r="28.5" fx="22.93" fy="1.71">
@@ -10,7 +10,7 @@
       <stop offset="88%" stop-color="#4D24A8" />
       <stop offset="100%" stop-color="#401C8C" />
     </radialGradient>
-    <radialGradient id="s1f47f-horn-l-bounce" gradientUnits="userSpaceOnUse" cx="30" cy="36.71" r="16.5">
+    <radialGradient id="s1f47f-horn-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.55" />
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
@@ -23,7 +23,7 @@
       <stop offset="88%" stop-color="#4D24A8" />
       <stop offset="100%" stop-color="#401C8C" />
     </radialGradient>
-    <radialGradient id="s1f47f-horn-r-bounce" gradientUnits="userSpaceOnUse" cx="98" cy="36.71" r="16.5">
+    <radialGradient id="s1f47f-horn-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.55" />
       <stop offset="46%" stop-color="#DE6BFF" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" />
@@ -104,12 +104,13 @@
 <g id="layer-horns">
     <g fill="url(#s1f47f-horn-l-base)"><path d="M 20 38 C 8 26 7.5 11 16 -0.5 Q 21.5 -7 23 1 C 26 11 35 18 50 22 Z" /></g>
     <g clip-path="url(#s1f47f-clip-horn-l)">
-      <ellipse cx="30" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f47f-horn-l-bounce)" />
+      <ellipse cx="30" cy="36.36" rx="19.64" ry="12.14" fill="url(#s1f47f-horn-l-bounce)" />
     </g>
     <g fill="url(#s1f47f-horn-r-base)"><path d="M 108 38 C 120 26 120.5 11 112 -0.5 Q 106.5 -7 105 1 C 102 11 93 18 78 22 Z" /></g>
     <g clip-path="url(#s1f47f-clip-horn-r)">
-      <ellipse cx="98" cy="36.36" rx="19.64" ry="7.86" fill="url(#s1f47f-horn-r-bounce)" />
+      <ellipse cx="98" cy="36.36" rx="19.64" ry="12.14" fill="url(#s1f47f-horn-r-bounce)" />
     </g>
+    <g clip-path="url(#s1f47f-clip-horn-l)" fill="#401C8C" fill-opacity="0.42"><path d="M 8.42 8.43 Q 16.96 13.29 23 8.2 Q 17.04 11.71 9.58 6.57 Z" /><path d="M 7.42 18.16 Q 18.15 22.92 26.5 14 Q 17.85 21.08 8.58 15.84 Z" /><path d="M 9.75 28.48 Q 22.39 30.01 31 18.8 Q 21.61 27.99 10.25 25.52 Z" /></g><g clip-path="url(#s1f47f-clip-horn-r)" fill="#401C8C" fill-opacity="0.42"><path d="M 119.58 8.43 Q 111.04 13.29 105 8.2 Q 110.96 11.71 118.42 6.57 Z" /><path d="M 120.58 18.16 Q 109.85 22.92 101.5 14 Q 110.15 21.08 119.42 15.84 Z" /><path d="M 118.25 28.48 Q 105.61 30.01 97 18.8 Q 106.39 27.99 117.75 25.52 Z" /></g>
   </g>
 
 <g id="layer-face-sphere">

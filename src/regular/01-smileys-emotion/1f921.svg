@@ -14,7 +14,7 @@
       <stop offset="86%" stop-color="#C93C36" />
       <stop offset="100%" stop-color="#B82E42" />
     </radialGradient>
-    <radialGradient id="s1f921-hair-l-bounce" gradientUnits="userSpaceOnUse" cx="15.5" cy="85.69" r="19.15">
+    <radialGradient id="s1f921-hair-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF7388" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#FF7388" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#FF7388" stop-opacity="0" />
@@ -27,7 +27,7 @@
       <stop offset="86%" stop-color="#C93C36" />
       <stop offset="100%" stop-color="#B82E42" />
     </radialGradient>
-    <radialGradient id="s1f921-hair-r-bounce" gradientUnits="userSpaceOnUse" cx="112.5" cy="85.69" r="19.15">
+    <radialGradient id="s1f921-hair-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF7388" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#FF7388" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#FF7388" stop-opacity="0" />
@@ -92,7 +92,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f921-smile-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="114.64" r="23.57">
+    <radialGradient id="s1f921-smile-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
@@ -105,7 +105,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f921-nose-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="79.88" r="8.25">
+    <radialGradient id="s1f921-nose-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />

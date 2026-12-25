@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f47a desc-1f47a">
   <title id="title-1f47a">Goblin (U+1F47A)</title>
-  <desc id="desc-1f47a">Sillymoji goblin: a lineless circular vermilion-crimson tengu mask with swept white brows, glaring gold eyes with plum pupils, a long nose growing from the middle of the face and jutting down to one side, and a stern wide frown.</desc>
+  <desc id="desc-1f47a">Sillymoji goblin: a lineless circular vermilion-crimson tengu mask with swept white brows combed into strands, glaring gold eyes with plum pupils, a long nose growing from the middle of the face and jutting down to one side, and a stern wide frown.</desc>
 
   <defs>
     <clipPath id="s1f47a-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
@@ -64,7 +64,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f47a-nose-bounce" gradientUnits="userSpaceOnUse" cx="50" cy="102.02" r="24.55">
+    <radialGradient id="s1f47a-nose-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.6" />
       <stop offset="46%" stop-color="#FF78A8" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FF78A8" stop-opacity="0" />
@@ -77,7 +77,7 @@
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f47a-tengu-brow-l-bounce" gradientUnits="userSpaceOnUse" cx="34" cy="54.66" r="17.09">
+    <radialGradient id="s1f47a-tengu-brow-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -90,7 +90,7 @@
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f47a-tengu-brow-r-bounce" gradientUnits="userSpaceOnUse" cx="94" cy="54.66" r="17.09">
+    <radialGradient id="s1f47a-tengu-brow-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -136,12 +136,14 @@
     <g clip-path="url(#s1f47a-clip-face)"><path d="M 57 47 C 49 29 33 19 9 17 C 16 23 17 26 17 29 C 13 30 11 31 9 34 C 24 34 39 40 51 51 C 56 54 59 51 57 47 Z" transform="translate(0.8 2.6)" fill="#7A1038" fill-opacity="0.4" filter="url(#s1f47a-blur-shadow)" /></g>
     <g fill="url(#s1f47a-tengu-brow-l-base)"><path d="M 57 47 C 49 29 33 19 9 17 C 16 23 17 26 17 29 C 13 30 11 31 9 34 C 24 34 39 40 51 51 C 56 54 59 51 57 47 Z" /></g>
     <g clip-path="url(#s1f47a-clip-tengu-brow-l)">
-      <ellipse cx="34" cy="54.33" rx="22.32" ry="7.27" fill="url(#s1f47a-tengu-brow-l-bounce)" />
+      <ellipse cx="34" cy="54.33" rx="22.32" ry="11.23" fill="url(#s1f47a-tengu-brow-l-bounce)" />
     </g>
+    <g clip-path="url(#s1f47a-clip-tengu-brow-l)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 16.78 29.6 Q 36.7 29.65 52 45 Q 37.3 28.35 16.82 27.6 Z" /><path d="M 27.1 21.15 Q 40.07 29.48 50.5 41 Q 40.93 28.52 28.1 19.65 Z" /></g>
     <g clip-path="url(#s1f47a-clip-face)"><path d="M 71 47 C 79 29 95 19 119 17 C 112 23 111 26 111 29 C 115 30 117 31 119 34 C 104 34 89 40 77 51 C 72 54 69 51 71 47 Z" transform="translate(0.8 2.6)" fill="#7A1038" fill-opacity="0.4" filter="url(#s1f47a-blur-shadow)" /></g>
     <g fill="url(#s1f47a-tengu-brow-r-base)"><path d="M 71 47 C 79 29 95 19 119 17 C 112 23 111 26 111 29 C 115 30 117 31 119 34 C 104 34 89 40 77 51 C 72 54 69 51 71 47 Z" /></g>
     <g clip-path="url(#s1f47a-clip-tengu-brow-r)">
-      <ellipse cx="94" cy="54.33" rx="22.32" ry="7.27" fill="url(#s1f47a-tengu-brow-r-bounce)" />
+      <ellipse cx="94" cy="54.33" rx="22.32" ry="11.23" fill="url(#s1f47a-tengu-brow-r-bounce)" />
     </g>
+    <g clip-path="url(#s1f47a-clip-tengu-brow-r)" fill="#7E8BC4" fill-opacity="0.7"><path d="M 111.22 29.6 Q 91.3 29.65 76 45 Q 90.7 28.35 111.18 27.6 Z" /><path d="M 100.9 21.15 Q 87.93 29.48 77.5 41 Q 87.07 28.52 99.9 19.65 Z" /></g>
   </g>
 </svg>

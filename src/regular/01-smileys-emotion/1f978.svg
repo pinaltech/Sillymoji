@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f978 desc-1f978">
   <title id="title-1f978">Disguised Face (U+1F978)</title>
-  <desc id="desc-1f978">Sillymoji disguised face on a lineless circular honey-gold sphere wearing round dark-framed glasses over glossy plum eyes, bold disguise eyebrows cleanly above the rims, a big rosy bulbous fake nose and a bushy brown mustache.</desc>
+  <desc id="desc-1f978">Sillymoji disguised face on a lineless circular honey-gold sphere wearing round dark-framed glasses over glossy plum eyes, bold disguise eyebrows cleanly above the rims, a big rosy bulbous fake nose and a bushy brown mustache with combed strands.</desc>
 
   <defs>
     <radialGradient id="s1f978-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -93,6 +93,10 @@
       <stop offset="100%" stop-color="#54222D" />
     </linearGradient>
 
+    <clipPath id="s1f978-clip-mustache">
+      <path d="M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z" />
+    </clipPath>
+
     <clipPath id="s1f978-clip-ink-5">
       <path d="M 27.64 24.54 Q 42.7 15.05 59.39 22.29 A 3.5 3.5 0 0 1 56.61 28.71 Q 43.3 22.95 31.36 30.46 A 3.5 3.5 0 0 1 27.64 24.54 Z" />
     </clipPath>
@@ -155,6 +159,7 @@
   <g id="layer-mustache">
     <path d="M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z" transform="translate(0.8 2.4)" fill="#54222D" fill-opacity="0.34" filter="url(#s1f978-blur-shadow)" />
     <path d="M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z" fill="url(#s1f978-mustache-body)" />
+    <g clip-path="url(#s1f978-clip-mustache)"><path d="M 60.5 87.6 Q 48.74 82.73 36.5 92.5 Q 49.26 85.27 60.5 87.6 Z" fill="#54222D" fill-opacity="0.55" /><path d="M 67.5 87.6 Q 78.74 85.27 91.5 92.5 Q 79.26 82.73 67.5 87.6 Z" fill="#3B1A2E" fill-opacity="0.6" /><path d="M 61 89.8 Q 49.53 87.48 39 97.6 Q 50.47 90.12 61 89.8 Z" fill="#54222D" fill-opacity="0.55" /><path d="M 67 89.8 Q 77.53 90.12 89 97.6 Q 78.47 87.48 67 89.8 Z" fill="#3B1A2E" fill-opacity="0.6" /><path d="M 59 92.8 Q 53.05 92.6 47 98.2 Q 53.95 94.6 59 92.8 Z" fill="#54222D" fill-opacity="0.55" /><path d="M 69 92.8 Q 74.05 94.6 81 98.2 Q 74.95 92.6 69 92.8 Z" fill="#3B1A2E" fill-opacity="0.6" /></g>
   </g>
 
   <g id="layer-mouth">

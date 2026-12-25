@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f4a9 desc-1f4a9">
   <title id="title-1f4a9">Pile of Poo (U+1F4A9)</title>
-  <desc id="desc-1f4a9">Sillymoji pile of poo: a plump lineless three-tier cinnamon-brown swirl with a curled tip, soft scalloped tier shadows, glossy plum eyes with dual catchlights, and a cheerful open smile with a coral tongue.</desc>
+  <desc id="desc-1f4a9">Sillymoji pile of poo: a plump lineless three-tier cinnamon-brown swirl with a curled tip and fold grooves, soft scalloped tier shadows, glossy plum eyes with dual catchlights, and a cheerful open smile with a coral tongue.</desc>
 
   <defs>
     <filter id="s1f4a9-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -14,7 +14,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f4a9-tier1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117.75" r="27.89">
+    <radialGradient id="s1f4a9-tier1-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -27,7 +27,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f4a9-tier2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="89.68" r="22.79">
+    <radialGradient id="s1f4a9-tier2-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -40,7 +40,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f4a9-tier3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="62.57" r="16.89">
+    <radialGradient id="s1f4a9-tier3-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -53,7 +53,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f4a9-tip-bounce" gradientUnits="userSpaceOnUse" cx="65" cy="46.68" r="13.36">
+    <radialGradient id="s1f4a9-tip-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -116,11 +116,13 @@
     <g clip-path="url(#s1f4a9-clip-tier1)">
       <ellipse cx="64" cy="117.38" rx="44.64" ry="15" fill="url(#s1f4a9-tier1-bounce)" />
     </g>
+    <g clip-path="url(#s1f4a9-clip-tier1)" fill="#54222D" fill-opacity="0.44"><path d="M 12.98 92.56 Q 19.4 110.23 52 110 Q 20.6 107.77 16.62 91.44 Z" /></g>
     <g clip-path="url(#s1f4a9-clip-tier1)"><ellipse cx="64" cy="74.5" rx="38" ry="19" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" /></g>
     <g fill="url(#s1f4a9-tier2-base)"><ellipse cx="64" cy="70" rx="39" ry="19" /></g>
     <g clip-path="url(#s1f4a9-clip-tier2)">
       <ellipse cx="64" cy="89.34" rx="34.82" ry="13.57" fill="url(#s1f4a9-tier2-bounce)" />
     </g>
+    <g clip-path="url(#s1f4a9-clip-tier2)" fill="#54222D" fill-opacity="0.44"><path d="M 24.22 68.27 Q 27.24 81.86 45 85 Q 28.76 80.14 27.38 67.73 Z" /></g>
     <g clip-path="url(#s1f4a9-clip-tier2)"><ellipse cx="64" cy="50.5" rx="26" ry="16" fill="#54222D" fill-opacity="0.34" filter="url(#s1f4a9-blur-soft)" /></g>
     <g fill="url(#s1f4a9-tier3-base)"><ellipse cx="64" cy="46" rx="27" ry="16" /></g>
     <g clip-path="url(#s1f4a9-clip-tier3)">
@@ -131,6 +133,7 @@
     <g clip-path="url(#s1f4a9-clip-tip)">
       <ellipse cx="65" cy="46.34" rx="13.39" ry="13.57" fill="url(#s1f4a9-tip-bounce)" />
     </g>
+    <g clip-path="url(#s1f4a9-clip-tip)" fill="#54222D" fill-opacity="0.44"><path d="M 73.84 14.21 Q 61.42 16.36 57 31 Q 62.58 17.64 74.16 16.59 Z" /></g>
   </g>
 
   <g id="layer-eyes">

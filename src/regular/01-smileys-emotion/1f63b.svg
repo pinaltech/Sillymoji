@@ -43,7 +43,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f63b-hl-bounce" gradientUnits="userSpaceOnUse" cx="42" cy="68.83" r="15.18">
+    <radialGradient id="s1f63b-hl-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -56,7 +56,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f63b-hr-bounce" gradientUnits="userSpaceOnUse" cx="86" cy="68.83" r="15.18">
+    <radialGradient id="s1f63b-hr-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -96,7 +96,7 @@
   </g>
 
 <g id="layer-whiskers">
-    <g fill="none" stroke="#3B1A2E" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round"><path d="M 14 74 Q 26 74.5 38 78" /><path d="M 15 86 Q 27 84 38 85" /><path d="M 114 74 Q 102 74.5 90 78" /><path d="M 113 86 Q 101 84 90 85" /></g>
+    <g fill="none" stroke="#3B1A2E" stroke-opacity="0.5" stroke-width="2.7" stroke-linecap="round"><path d="M 14 74 Q 26 74.5 38 78" /><path d="M 15 86 Q 27 84 38 85" /><path d="M 114 74 Q 102 74.5 90 78" /><path d="M 113 86 Q 101 84 90 85" /></g>
   </g>
 
 <g id="layer-nose">
@@ -108,14 +108,14 @@
     <g id="eye-left">
     <path d="M 42 68 C 40.94 68 39.89 67.44 38.77 66.55 C 31.9 61.11 24.34 55.1 24.34 46.23 C 24.34 40.12 29 36 34.48 36 C 37.91 36 40.52 37.74 42 40.25 C 43.48 37.74 46.09 36 49.52 36 C 55 36 59.66 40.12 59.66 46.23 C 59.66 55.1 52.1 61.11 45.23 66.55 C 44.11 67.44 43.06 68 42 68 Z" fill="url(#s1f63b-hl-base)" />
     <g clip-path="url(#s1f63b-clip-hl)">
-      <ellipse cx="42" cy="67.51" rx="15.84" ry="8.58" fill="url(#s1f63b-hl-bounce)" />
+      <ellipse cx="42" cy="68.83" rx="15.84" ry="13.2" fill="url(#s1f63b-hl-bounce)" />
 
     </g>
   </g>
     <g id="eye-right">
     <path d="M 86 68 C 84.94 68 83.89 67.44 82.77 66.55 C 75.9 61.11 68.34 55.1 68.34 46.23 C 68.34 40.12 73 36 78.48 36 C 81.91 36 84.52 37.74 86 40.25 C 87.48 37.74 90.09 36 93.52 36 C 99 36 103.66 40.12 103.66 46.23 C 103.66 55.1 96.1 61.11 89.23 66.55 C 88.11 67.44 87.06 68 86 68 Z" fill="url(#s1f63b-hr-base)" />
     <g clip-path="url(#s1f63b-clip-hr)">
-      <ellipse cx="86" cy="67.51" rx="15.84" ry="8.58" fill="url(#s1f63b-hr-bounce)" />
+      <ellipse cx="86" cy="68.83" rx="15.84" ry="13.2" fill="url(#s1f63b-hr-bounce)" />
 
     </g>
   </g>

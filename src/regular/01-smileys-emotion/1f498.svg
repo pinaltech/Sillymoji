@@ -10,7 +10,7 @@
       <stop offset="86%" stop-color="#B72870" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
-    <radialGradient id="s1f498-fletch-b-bounce" gradientUnits="userSpaceOnUse" cx="98.63" cy="46.55" r="13.88">
+    <radialGradient id="s1f498-fletch-b-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
@@ -23,7 +23,7 @@
       <stop offset="86%" stop-color="#B72870" />
       <stop offset="100%" stop-color="#9C1E63" />
     </radialGradient>
-    <radialGradient id="s1f498-fletch-t-bounce" gradientUnits="userSpaceOnUse" cx="104.65" cy="47.85" r="13.68">
+    <radialGradient id="s1f498-fletch-t-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.66" />
       <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
@@ -36,7 +36,7 @@
       <stop offset="88%" stop-color="#C46A22" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f498-shaft-back-bounce" gradientUnits="userSpaceOnUse" cx="85.55" cy="73.65" r="22.89">
+    <radialGradient id="s1f498-shaft-back-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#FF8C6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
@@ -54,7 +54,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f498-heart-bounce" gradientUnits="userSpaceOnUse" cx="59" cy="111.78" r="35.88">
+    <radialGradient id="s1f498-heart-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -71,7 +71,7 @@
       <stop offset="88%" stop-color="#C46A22" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f498-shaft-front-bounce" gradientUnits="userSpaceOnUse" cx="49.14" cy="98.82" r="16.78">
+    <radialGradient id="s1f498-shaft-front-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#FF8C6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
@@ -89,7 +89,7 @@
       <stop offset="88%" stop-color="#C46A22" />
       <stop offset="100%" stop-color="#A64E29" />
     </radialGradient>
-    <radialGradient id="s1f498-head-bounce" gradientUnits="userSpaceOnUse" cx="35.65" cy="105.39" r="12.95">
+    <radialGradient id="s1f498-head-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#FF8C6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" />
@@ -122,7 +122,7 @@
   <g id="layer-heart">
     <path d="M 59 109.83 C 56.5 109.83 54.01 108.5 51.36 106.4 C 35.13 93.53 17.27 79.33 17.27 58.35 C 17.27 43.92 28.27 34.17 41.22 34.17 C 49.33 34.17 55.49 38.3 59 44.23 C 62.51 38.3 68.67 34.17 76.78 34.17 C 89.73 34.17 100.73 43.92 100.73 58.35 C 100.73 79.33 82.87 93.53 66.64 106.4 C 63.99 108.5 61.5 109.83 59 109.83 Z" fill="url(#s1f498-heart-base)" />
     <g clip-path="url(#s1f498-clip-heart)">
-      <ellipse cx="59" cy="108.66" rx="37.44" ry="20.28" fill="url(#s1f498-heart-bounce)" />
+      <ellipse cx="59" cy="111.78" rx="37.44" ry="31.2" fill="url(#s1f498-heart-bounce)" />
 
     </g>
   </g>

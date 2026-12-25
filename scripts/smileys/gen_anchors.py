@@ -443,14 +443,14 @@ def g_2764():
              "C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z")
     defs = [clips(("heart", f'<path d="{heart}" />')),
             join(rad("heart-base", f'{USER} cx="56" cy="46" r="76" fx="42" fy="28"', (0, "#FF5454"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")),
-                 rad("heart-bounce", f'{USER} cx="64" cy="116" r="46"', (0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)))]
+                 rad("heart-bounce", T.GLOW_BOX, (0, "#FF78A8", 0.72), (48, "#FF5C8D", 0.34), (100, "#D91E4D", 0)))]
     body = f'''  <g id="layer-heart">
     <path d="{heart}" fill="url(#@heart-base)" />
     <g clip-path="url(#@clip-heart)">
-      <ellipse cx="64" cy="112" rx="48" ry="26" fill="url(#@heart-bounce)" />
+      <ellipse cx="64" cy="116" rx="48" ry="40" fill="url(#@heart-bounce)" />
     </g>
   </g>'''
-    return svg("2764", "Red Heart (U+2764)", "Sillymoji plump lineless red heart emoji shaded with our multi-hue Red Ramp from sunlit peach-coral highlight through vermilion and crimson-berry to a hot rose-pink bottom ambient bounce.", defs, [body])
+    return svg("2764", "Red Heart (U+2764)", "Sillymoji plump lineless red heart emoji shaded with our multi-hue Red Ramp from vermilion through crimson-berry to a hot rose-pink bottom ambient bounce.", defs, [body])
 
 
 @anchor("1f480")
@@ -462,7 +462,7 @@ def g_1f480():
     defs = [clips(("skull", f'<path d="{skull}" />'), ("eye-l", socket(44, 8)), ("eye-r", socket(84, -8)), ("jaw", f'<path d="{jaw}" />')),
             blurs(SHADOW, ("soft", 3.2)),
             "\n".join([rad("base", f'{USER} cx="58" cy="46" r="76" fx="46" fy="24"', (0, "#FAF9FF"), (24, "#FAF9FF"), (52, "#E9EBF6"), (86, "#C5CCE6"), (100, "#A7B2DB")),
-                       rad("bounce", f'{USER} cx="64" cy="122" r="44"', (0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)),
+                       rad("bounce", T.GLOW_BOX, (0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)),
                        rad("cheek", f'{USER} cx="0" cy="0" r="1" gradientTransform="translate(26 84) scale(14 10)"', (0, "#FFC9DA", 0.34), (100, "#FFC9DA", 0)),
                        lin("socket", 'x1="46%" y1="0%" x2="54%" y2="100%"', *T.lens(46)),
                        rad("caustic-l", f'{USER} cx="44" cy="70" r="10"', (0, "#E08A55", 0.5), (100, "#E08A55", 0)),
@@ -471,9 +471,11 @@ def g_1f480():
     body = f'''  <g id="layer-skull">
     <path d="{skull}" fill="url(#@base)" />
     <g clip-path="url(#@clip-skull)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#@bounce)" />
+      <ellipse cx="64" cy="121" rx="50" ry="34" fill="url(#@bounce)" />
       <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
       <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#@cheek)" />
+
+      <path d="M 97.4 18.6 L 90.4 26 L 93.8 32.2 L 87.2 41.5 L 91.8 32.4 L 88.2 25.6 L 95.8 17.2 Z" fill="#7E88B5" fill-opacity="0.85" />
 
       <!-- cool contact shadow cushioning the sockets and nose -->
       <g fill="#7E88B5" fill-opacity="0.26" filter="url(#@blur-shadow)">
@@ -510,7 +512,7 @@ def g_1f480():
       </g>
     </g>
   </g>'''
-    return svg("1f480", "Skull (U+1F480)", "Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.", defs, [body], gap="", end="\n")
+    return svg("1f480", "Skull (U+1F480)", "Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, a hairline crack in the crown, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.", defs, [body], gap="", end="\n")
 
 
 def render(stem):

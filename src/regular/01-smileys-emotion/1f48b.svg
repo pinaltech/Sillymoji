@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f48b desc-1f48b">
   <title id="title-1f48b">Kiss Mark (U+1F48B)</title>
-  <desc id="desc-1f48b">Sillymoji kiss mark: plump lineless red lips with a double cupid's-bow upper lip, a deep wine centre seam, and a gentle tilt, shaded with the Red Ramp.</desc>
+  <desc id="desc-1f48b">Sillymoji kiss mark: plump lineless red lips with a double cupid's-bow upper lip and a deep wine centre seam, shaded with the Red Ramp.</desc>
 
   <defs>
     <filter id="s1f48b-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -14,7 +14,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f48b-lower-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="112.75" r="29.46">
+    <radialGradient id="s1f48b-lower-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />
@@ -27,7 +27,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f48b-upper-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="82.68" r="28.68">
+    <radialGradient id="s1f48b-upper-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF5C8D" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#D91E4D" stop-opacity="0" />

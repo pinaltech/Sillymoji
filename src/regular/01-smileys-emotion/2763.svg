@@ -10,7 +10,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s2763-bar-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="75.18" r="18.86">
+    <radialGradient id="s2763-bar-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -27,7 +27,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s2763-dot-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.92" r="19.32">
+    <radialGradient id="s2763-dot-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -45,7 +45,7 @@
   <g id="layer-dot">
     <path d="M 64 120.87 C 62.66 120.87 61.31 120.16 59.88 119.02 C 51.15 112.09 41.53 104.45 41.53 93.15 C 41.53 85.38 47.45 80.13 54.42 80.13 C 58.79 80.13 62.11 82.36 64 85.55 C 65.89 82.36 69.21 80.13 73.58 80.13 C 80.55 80.13 86.47 85.38 86.47 93.15 C 86.47 104.45 76.85 112.09 68.12 119.02 C 66.69 120.16 65.34 120.87 64 120.87 Z" fill="url(#s2763-dot-base)" />
     <g clip-path="url(#s2763-clip-dot)">
-      <ellipse cx="64" cy="120.24" rx="20.16" ry="10.92" fill="url(#s2763-dot-bounce)" />
+      <ellipse cx="64" cy="121.92" rx="20.16" ry="16.8" fill="url(#s2763-dot-bounce)" />
 
     </g>
   </g>

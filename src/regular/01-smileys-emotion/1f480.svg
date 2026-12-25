@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f480 desc-1f480">
   <title id="title-1f480">Skull (U+1F480)</title>
-  <desc id="desc-1f480">Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.</desc>
+  <desc id="desc-1f480">Sillymoji skull emoji: a plump lineless pearl-white cranium and jaw shaded with periwinkle-lavender hems, a hairline crack in the crown, deep cocoa eye sockets with an amber caustic glow, an inverted-heart nose cavity, and soft plum tooth seams along the jaw.</desc>
 
   <defs>
     <clipPath id="s1f480-clip-skull">
@@ -30,7 +30,7 @@
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f480-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    <radialGradient id="s1f480-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -62,9 +62,11 @@
   <g id="layer-skull">
     <path d="M 64 9 C 92 9 113 27 113 54 C 113 70 105 80 94 85 L 94 100 C 94 110 88 117 78 117 L 50 117 C 40 117 34 110 34 100 L 34 85 C 23 80 15 70 15 54 C 15 27 36 9 64 9 Z" fill="url(#s1f480-base)" />
     <g clip-path="url(#s1f480-clip-skull)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s1f480-bounce)" />
+      <ellipse cx="64" cy="121" rx="50" ry="34" fill="url(#s1f480-bounce)" />
       <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#s1f480-cheek)" />
       <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#s1f480-cheek)" />
+
+      <path d="M 97.4 18.6 L 90.4 26 L 93.8 32.2 L 87.2 41.5 L 91.8 32.4 L 88.2 25.6 L 95.8 17.2 Z" fill="#7E88B5" fill-opacity="0.85" />
 
       <!-- cool contact shadow cushioning the sockets and nose -->
       <g fill="#7E88B5" fill-opacity="0.26" filter="url(#s1f480-blur-shadow)">

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2620 desc-2620">
   <title id="title-2620">Skull and Crossbones (U+2620)</title>
-  <desc id="desc-2620">Sillymoji skull and crossbones: a plump pearl-white skull with deep plum eye sockets and jaw seams resting over two crossed lineless pearl-white bones, all separated by cool periwinkle-lavender hems.</desc>
+  <desc id="desc-2620">Sillymoji skull and crossbones: a plump pearl-white skull with a hairline crack in the crown, deep plum eye sockets and jaw seams resting over two crossed lineless pearl-white bones, all separated by cool periwinkle-lavender hems.</desc>
 
   <defs>
     <filter id="s2620-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -14,7 +14,7 @@
       <stop offset="86%" stop-color="#B5BFE0" />
       <stop offset="100%" stop-color="#98A4D2" />
     </radialGradient>
-    <radialGradient id="s2620-bone-a-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.74" r="35.98">
+    <radialGradient id="s2620-bone-a-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -27,7 +27,7 @@
       <stop offset="86%" stop-color="#B5BFE0" />
       <stop offset="100%" stop-color="#98A4D2" />
     </radialGradient>
-    <radialGradient id="s2620-bone-b-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="116.74" r="35.98">
+    <radialGradient id="s2620-bone-b-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -58,7 +58,7 @@
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s2620-sk-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="122" r="44">
+    <radialGradient id="s2620-sk-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -107,9 +107,11 @@
 <g id="layer-skull">
     <path d="M 64 9 C 92 9 113 27 113 54 C 113 70 105 80 94 85 L 94 100 C 94 110 88 117 78 117 L 50 117 C 40 117 34 110 34 100 L 34 85 C 23 80 15 70 15 54 C 15 27 36 9 64 9 Z" fill="url(#s2620-sk-base)" />
     <g clip-path="url(#s2620-sk-clip-skull)">
-      <ellipse cx="64" cy="121" rx="50" ry="22" fill="url(#s2620-sk-bounce)" />
+      <ellipse cx="64" cy="121" rx="50" ry="34" fill="url(#s2620-sk-bounce)" />
       <ellipse cx="26" cy="84" rx="14" ry="10" fill="url(#s2620-sk-cheek)" />
       <ellipse cx="102" cy="84" rx="14" ry="10" fill="url(#s2620-sk-cheek)" />
+
+      <path d="M 97.4 18.6 L 90.4 26 L 93.8 32.2 L 87.2 41.5 L 91.8 32.4 L 88.2 25.6 L 95.8 17.2 Z" fill="#7E88B5" fill-opacity="0.85" />
 
       <!-- cool contact shadow cushioning the sockets and nose -->
       <g fill="#7E88B5" fill-opacity="0.26" filter="url(#s2620-sk-blur-shadow)">

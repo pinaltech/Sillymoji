@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f479 desc-1f479">
   <title id="title-1f479">Ogre (U+1F479)</title>
-  <desc id="desc-1f479">Sillymoji ogre: a lineless circular vermilion-crimson mask-face with two curved ivory horns, thick furious plum brows over glaring white eyes with glossy irises, flared nostrils, and a wide snarling mouth with ivory fangs and tusks.</desc>
+  <desc id="desc-1f479">Sillymoji ogre: a lineless circular vermilion-crimson mask-face with two curved ivory horns with growth ridges, thick furious plum brows over glaring white eyes with glossy irises, flared nostrils, and a wide snarling mouth with ivory fangs and tusks.</desc>
 
   <defs>
     <radialGradient id="s1f479-horn-l-base" gradientUnits="userSpaceOnUse" cx="27.64" cy="8.25" r="29.18" fx="22.93" fy="0">
@@ -10,7 +10,7 @@
       <stop offset="86%" stop-color="#E0B67A" />
       <stop offset="100%" stop-color="#C48F55" />
     </radialGradient>
-    <radialGradient id="s1f479-horn-l-bounce" gradientUnits="userSpaceOnUse" cx="30" cy="36.75" r="16.89">
+    <radialGradient id="s1f479-horn-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
@@ -23,7 +23,7 @@
       <stop offset="86%" stop-color="#E0B67A" />
       <stop offset="100%" stop-color="#C48F55" />
     </radialGradient>
-    <radialGradient id="s1f479-horn-r-bounce" gradientUnits="userSpaceOnUse" cx="98" cy="36.75" r="16.89">
+    <radialGradient id="s1f479-horn-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
@@ -124,6 +124,7 @@
     <g clip-path="url(#s1f479-clip-horn-r)">
       <ellipse cx="98" cy="36.38" rx="19.64" ry="15" fill="url(#s1f479-horn-r-bounce)" />
     </g>
+    <g clip-path="url(#s1f479-clip-horn-l)" fill="#A8703C" fill-opacity="0.42"><path d="M 10.62 6.63 Q 19.16 11.49 25.2 6.4 Q 19.24 9.91 11.78 4.77 Z" /><path d="M 9.62 16.36 Q 20.35 21.12 28.7 12.2 Q 20.05 19.28 10.78 14.04 Z" /><path d="M 11.95 26.68 Q 24.59 28.21 33.2 17 Q 23.81 26.19 12.45 23.72 Z" /></g><g clip-path="url(#s1f479-clip-horn-r)" fill="#A8703C" fill-opacity="0.42"><path d="M 117.38 6.63 Q 108.84 11.49 102.8 6.4 Q 108.76 9.91 116.22 4.77 Z" /><path d="M 118.38 16.36 Q 107.65 21.12 99.3 12.2 Q 107.95 19.28 117.22 14.04 Z" /><path d="M 116.05 26.68 Q 103.41 28.21 94.8 17 Q 104.19 26.19 115.55 23.72 Z" /></g>
   </g>
 
 <g id="layer-face-sphere">

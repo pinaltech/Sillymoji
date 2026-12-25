@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f64a desc-1f64a">
   <title id="title-1f64a">Speak-no-evil Monkey (U+1F64A)</title>
-  <desc id="desc-1f64a">Sillymoji speak-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes with raised brows, and two plump caramel hands covering its mouth.</desc>
+  <desc id="desc-1f64a">Sillymoji speak-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, and two plump caramel hands covering its mouth.</desc>
 
   <defs>
     <filter id="s1f64a-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -15,7 +15,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f64a-ear-l-bounce" gradientUnits="userSpaceOnUse" cx="20" cy="79.54" r="11.79">
+    <radialGradient id="s1f64a-ear-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -28,7 +28,7 @@
       <stop offset="88%" stop-color="#DDA074" />
       <stop offset="100%" stop-color="#C98B63" />
     </radialGradient>
-    <radialGradient id="s1f64a-ear-in-l-bounce" gradientUnits="userSpaceOnUse" cx="20" cy="74.94" r="7.01">
+    <radialGradient id="s1f64a-ear-in-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
@@ -41,7 +41,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f64a-ear-r-bounce" gradientUnits="userSpaceOnUse" cx="108" cy="79.54" r="11.79">
+    <radialGradient id="s1f64a-ear-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -54,7 +54,7 @@
       <stop offset="88%" stop-color="#DDA074" />
       <stop offset="100%" stop-color="#C98B63" />
     </radialGradient>
-    <radialGradient id="s1f64a-ear-in-r-bounce" gradientUnits="userSpaceOnUse" cx="108" cy="74.94" r="7.01">
+    <radialGradient id="s1f64a-ear-in-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
@@ -67,7 +67,7 @@
       <stop offset="86%" stop-color="#6A3030" />
       <stop offset="100%" stop-color="#54222D" />
     </radialGradient>
-    <radialGradient id="s1f64a-head-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.79" r="39.29">
+    <radialGradient id="s1f64a-head-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -80,7 +80,7 @@
       <stop offset="88%" stop-color="#DDA074" />
       <stop offset="100%" stop-color="#C98B63" />
     </radialGradient>
-    <radialGradient id="s1f64a-patch-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.23" r="28.48">
+    <radialGradient id="s1f64a-patch-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF9DB0" stop-opacity="0.5" />
       <stop offset="50%" stop-color="#FF9DB0" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FF9DB0" stop-opacity="0" />
@@ -125,7 +125,7 @@
       <stop offset="86%" stop-color="#96553A" />
       <stop offset="100%" stop-color="#7A3F33" />
     </radialGradient>
-    <radialGradient id="s1f64a-hand-l-bounce" gradientUnits="userSpaceOnUse" cx="46" cy="119.79" r="18.07">
+    <radialGradient id="s1f64a-hand-l-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.6" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -138,7 +138,7 @@
       <stop offset="86%" stop-color="#96553A" />
       <stop offset="100%" stop-color="#7A3F33" />
     </radialGradient>
-    <radialGradient id="s1f64a-hand-r-bounce" gradientUnits="userSpaceOnUse" cx="82" cy="119.79" r="18.07">
+    <radialGradient id="s1f64a-hand-r-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.6" />
       <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
@@ -154,7 +154,7 @@
     </g>
     <g fill="url(#s1f64a-ear-in-l-base)"><ellipse cx="20" cy="65" rx="8.25" ry="9.6" /></g>
     <g clip-path="url(#s1f64a-clip-ear-in-l)">
-      <ellipse cx="20" cy="74.77" rx="7.37" ry="3.77" fill="url(#s1f64a-ear-in-l-bounce)" />
+      <ellipse cx="20" cy="74.77" rx="7.37" ry="5.83" fill="url(#s1f64a-ear-in-l-bounce)" />
     </g>
     <g fill="url(#s1f64a-ear-r-base)"><circle cx="108" cy="64" r="15" /></g>
     <g clip-path="url(#s1f64a-clip-ear-r)">
@@ -162,7 +162,7 @@
     </g>
     <g fill="url(#s1f64a-ear-in-r-base)"><ellipse cx="108" cy="65" rx="8.25" ry="9.6" /></g>
     <g clip-path="url(#s1f64a-clip-ear-in-r)">
-      <ellipse cx="108" cy="74.77" rx="7.37" ry="3.77" fill="url(#s1f64a-ear-in-r-bounce)" />
+      <ellipse cx="108" cy="74.77" rx="7.37" ry="5.83" fill="url(#s1f64a-ear-in-r-bounce)" />
     </g>
     <g fill="url(#s1f64a-head-base)"><ellipse cx="64" cy="64" rx="50" ry="50" /></g>
     <g clip-path="url(#s1f64a-clip-head)">
@@ -174,7 +174,7 @@
     <g transform="translate(0.8 1.6)" fill="#54222D" fill-opacity="0.24" filter="url(#s1f64a-blur-shadow)"><ellipse cx="46" cy="60" rx="20" ry="20" /><ellipse cx="82" cy="60" rx="20" ry="20" /><ellipse cx="64" cy="86" rx="27" ry="23" /></g>
     <g fill="url(#s1f64a-patch-base)"><ellipse cx="46" cy="60" rx="20" ry="20" /><ellipse cx="82" cy="60" rx="20" ry="20" /><ellipse cx="64" cy="86" rx="27" ry="23" /></g>
     <g mask="url(#s1f64a-clip-patch)">
-      <ellipse cx="64" cy="109.62" rx="33.93" ry="13.55" fill="url(#s1f64a-patch-bounce)" />
+      <ellipse cx="64" cy="109.62" rx="33.93" ry="20.95" fill="url(#s1f64a-patch-bounce)" />
     </g>
   </g>
 
@@ -201,14 +201,14 @@
 
 <g id="layer-hands">
     <g mask="url(#s1f64a-skin-under)"><g filter="url(#s1f64a-blur-shadow)"><g transform="translate(47.2 99.6) rotate(84) scale(1)" fill-opacity="0.42" opacity="1"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="8" stroke-linecap="round" /></g></g></g>
-    <g transform="translate(46 97) rotate(84) scale(1)" stroke="#54222D" stroke-width="2.4" opacity="0.6"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="10.6" stroke-linecap="round" /></g>
+    <g transform="translate(46 97) rotate(84) scale(1)" stroke="#54222D" stroke-width="1.5" opacity="0.6"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="9.6" stroke-linecap="round" /></g>
     <g mask="url(#s1f64a-clip-hand-l)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f64a-hand-l-base)" />
       <ellipse cx="46" cy="119.39" rx="21.43" ry="15.71" fill="url(#s1f64a-hand-l-bounce)" />
 <g transform="translate(46 97) rotate(84) scale(1)" fill="none" stroke="#54222D" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"><path d="M -6.4 -9 L -6.4 -3.5" /><path d="M 0 -13 L 0 -3.5" /><path d="M 6.4 -8 L 6.4 -3.5" /></g>
     </g>
     <g mask="url(#s1f64a-skin-under)"><g filter="url(#s1f64a-blur-shadow)"><g transform="translate(83.2 99.6) rotate(-84) scale(1)" fill-opacity="0.42" opacity="1"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="8" stroke-linecap="round" /></g></g></g>
-    <g transform="translate(82 97) rotate(-84) scale(1)" stroke="#54222D" stroke-width="2.4" opacity="0.6"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="10.6" stroke-linecap="round" /></g>
+    <g transform="translate(82 97) rotate(-84) scale(1)" stroke="#54222D" stroke-width="1.5" opacity="0.6"><rect x="-13" y="-3" width="26" height="21" rx="8.5" fill="#54222D" /><rect x="-13.1" y="-13" width="7" height="17" rx="3.5" fill="#54222D" /><rect x="-6.7" y="-18" width="7" height="22" rx="3.5" fill="#54222D" /><rect x="-0.2999999999999998" y="-17" width="7" height="21" rx="3.5" fill="#54222D" /><rect x="6.1" y="-12" width="7" height="16" rx="3.5" fill="#54222D" /><path d="M 0 10 L 0 -1" fill="none" stroke="#54222D" stroke-width="9.6" stroke-linecap="round" /></g>
     <g mask="url(#s1f64a-clip-hand-r)">
       <rect x="0" y="0" width="128" height="128" fill="url(#s1f64a-hand-r-base)" />
       <ellipse cx="82" cy="119.39" rx="21.43" ry="15.71" fill="url(#s1f64a-hand-r-bounce)" />

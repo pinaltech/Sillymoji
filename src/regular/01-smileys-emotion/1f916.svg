@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f916 desc-1f916">
   <title id="title-1f916">Robot (U+1F916)</title>
-  <desc id="desc-1f916">Sillymoji robot: a plump lineless chrome-silver square head with a glowing pink antenna orb, slate ear bolts, a soft sky-glass visor screen holding two glossy plum eyes with dual catchlights, and a slim grille mouth.</desc>
+  <desc id="desc-1f916">Sillymoji robot: a plump lineless chrome-silver square head with corner rivets, a glowing pink antenna orb on a slate collar, grooved slate ear bolts, a soft sky-glass visor screen holding two glossy plum eyes with dual catchlights, and a slim grille mouth.</desc>
 
   <defs>
     <filter id="s1f916-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -35,7 +35,7 @@
       <stop offset="86%" stop-color="#92A0C4" />
       <stop offset="100%" stop-color="#5C678F" />
     </radialGradient>
-    <radialGradient id="s1f916-stem-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="38.32" r="4.87">
+    <radialGradient id="s1f916-stem-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B8C8F5" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" />
@@ -53,7 +53,7 @@
       <stop offset="86%" stop-color="#92A0C4" />
       <stop offset="100%" stop-color="#5C678F" />
     </radialGradient>
-    <radialGradient id="s1f916-head-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.43" r="35.36">
+    <radialGradient id="s1f916-head-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#B8C8F5" stop-opacity="0.7" />
       <stop offset="46%" stop-color="#B8C8F5" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#B8C8F5" stop-opacity="0" />
@@ -101,12 +101,13 @@
   <g id="layer-fit" transform="translate(0 3.5) scale(1)">
 <g id="layer-ears">
     <ellipse cx="13" cy="74" rx="7.5" ry="13" fill="url(#s1f916-bezel)" /><ellipse cx="115" cy="74" rx="7.5" ry="13" fill="url(#s1f916-bezel)" />
+    <path d="M 10.4 65 Q 8.4 74 10.4 83 M 117.6 65 Q 119.6 74 117.6 83" fill="none" stroke="#2E1E3D" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round" />
   </g>
 
 <g id="layer-antenna">
     <g fill="url(#s1f916-stem-base)"><rect x="60.6" y="20" width="6.8" height="18" rx="3.4" /></g>
     <g clip-path="url(#s1f916-clip-stem)">
-      <ellipse cx="64" cy="38.16" rx="3.04" ry="3.54" fill="url(#s1f916-stem-bounce)" />
+      <ellipse cx="64" cy="38.16" rx="3.04" ry="5.46" fill="url(#s1f916-stem-bounce)" />
       <ellipse cx="63.51" cy="22.57" rx="2.06" ry="2.89" transform="rotate(-10 63.51 22.57)" fill="url(#s1f916-stem-crown)" />
     </g>
     <circle cx="64" cy="14.5" r="9.5" fill="#FF4F86" fill-opacity="0.24" filter="url(#s1f916-blur-shadow)" /><circle cx="64" cy="13.5" r="8.5" fill="url(#s1f916-orb)" />
@@ -116,9 +117,11 @@
 <g id="layer-head">
     <g fill="url(#s1f916-head-base)"><rect x="14" y="34" width="100" height="80" rx="26" /></g>
     <g clip-path="url(#s1f916-clip-head)">
-      <ellipse cx="64" cy="114.71" rx="44.64" ry="15.71" fill="url(#s1f916-head-bounce)" />
+      <ellipse cx="64" cy="114.71" rx="44.64" ry="24.29" fill="url(#s1f916-head-bounce)" />
       <ellipse cx="56.86" cy="45.43" rx="30.36" ry="12.86" transform="rotate(-10 56.86 45.43)" fill="url(#s1f916-head-crown)" />
     </g>
+    <path d="M 55 34 L 73 34 L 73 35 Q 73 38 70 38 L 58 38 Q 55 38 55 35 Z" fill="url(#s1f916-bezel)" />
+    <circle cx="25.5" cy="45.2" r="2.3" fill="#3D4470" fill-opacity="0.55" /><circle cx="25" cy="44.5" r="1.9" fill="#C9D3F0" /><circle cx="103.5" cy="45.2" r="2.3" fill="#3D4470" fill-opacity="0.55" /><circle cx="103" cy="44.5" r="1.9" fill="#C9D3F0" /><circle cx="27.5" cy="102.7" r="2.3" fill="#3D4470" fill-opacity="0.55" /><circle cx="27" cy="102" r="1.9" fill="#C9D3F0" /><circle cx="101.5" cy="102.7" r="2.3" fill="#3D4470" fill-opacity="0.55" /><circle cx="101" cy="102" r="1.9" fill="#C9D3F0" />
   </g>
 
 <g id="layer-visor">

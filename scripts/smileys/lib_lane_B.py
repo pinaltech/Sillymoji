@@ -173,6 +173,10 @@ def _map(box, x, y):
     return bx + (x - 8) / 112 * bw, by + (y - 8) / 112 * bh
 
 
+# tall enough that the box-unit fade is as bright near the bottom edge as the anchor sphere's
+BOUNCE_RY = 34
+
+
 def base_stops(ramp):
     return stops(ramp["base"] if ramp.get("metal") else matte(ramp["base"]))
 
@@ -199,8 +203,7 @@ def volume(doc, name, shapes, ramp, box, blur_ok=True):
     base = f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(76 * S)}" fx="{f(fx)}" fy="{f(fy)}">
 {base_stops(ramp)}
     </radialGradient>'''
-    bcx, bcy = _map(box, 64, 122)
-    bounce = f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="{f(bcx)}" cy="{f(bcy)}" r="{f(44 * S)}">
+    bounce = f'''<radialGradient id="@{name}-bounce" {T.GLOW_BOX}>
 {stops(ramp["bounce"])}
     </radialGradient>'''
     doc.d(f"{name}-base", base)
@@ -215,7 +218,7 @@ def volume(doc, name, shapes, ramp, box, blur_ok=True):
     bex, bey = _map(box, 64, 121)
     return f'''<g fill="url(#@{name}-base)">{inner}</g>
     <g {clip}>
-      <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", 22) * bh / 112)}" fill="url(#@{name}-bounce)" />
+      <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", BOUNCE_RY) * bh / 112)}" fill="url(#@{name}-bounce)" />
 {crown_glow(doc, name, ramp, box)}    </g>'''
 
 
@@ -641,17 +644,16 @@ def heart(doc, name, fam, place=None, extra_clipped=""):
       <stop offset="84%" stop-color="{fm["fall"]}" />
       <stop offset="100%" stop-color="{fm["rim"]}" />
     </radialGradient>''')
-    bx, by = mp(64, 116)
-    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="{f(bx)}" cy="{f(by)}" r="{f(46 * s)}">
+    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" {T.GLOW_BOX}>
       <stop offset="0%" stop-color="{fm["bounce"]}" stop-opacity="0.72" />
       <stop offset="48%" stop-color="{mix(fm["bounce"], fm["core"], 0.35)}" stop-opacity="0.34" />
       <stop offset="100%" stop-color="{fm["fall"]}" stop-opacity="0" />
     </radialGradient>''')
     doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><path d="{d}" /></clipPath>')
-    ex, ey = mp(64, 112)
+    ex, ey = mp(64, 116)
     return d, f'''<path d="{d}" fill="url(#@{name}-base)" />
     <g clip-path="url(#@clip-{name})">
-      <ellipse cx="{f(ex)}" cy="{f(ey)}" rx="{f(48 * s)}" ry="{f(26 * s)}" fill="url(#@{name}-bounce)" />
+      <ellipse cx="{f(ex)}" cy="{f(ey)}" rx="{f(48 * s)}" ry="{f(40 * s)}" fill="url(#@{name}-bounce)" />
 {extra_clipped}
     </g>'''
 
@@ -687,18 +689,17 @@ def volume_masked(doc, name, mask_children, ramp, box, inside=""):
     S = (bw + bh) / 2 / 112
     cx, cy = _map(box, 58, 46)
     fx, fy = _map(box, 46, 24)
-    bcx, bcy = _map(box, 64, 122)
     doc.d(f"{name}-base", f'''<radialGradient id="@{name}-base" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(76 * S)}" fx="{f(fx)}" fy="{f(fy)}">
 {base_stops(ramp)}
     </radialGradient>''')
-    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" gradientUnits="userSpaceOnUse" cx="{f(bcx)}" cy="{f(bcy)}" r="{f(44 * S)}">
+    doc.d(f"{name}-bounce", f'''<radialGradient id="@{name}-bounce" {T.GLOW_BOX}>
 {stops(ramp["bounce"])}
     </radialGradient>''')
     doc.d(f"clip-{name}", f'<mask id="@clip-{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{mask_children}</mask>')
     bex, bey = _map(box, 64, 121)
     return f'''<g mask="url(#@clip-{name})">
       <rect x="0" y="0" width="128" height="128" fill="url(#@{name}-base)" />
-      <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", 22) * bh / 112)}" fill="url(#@{name}-bounce)" />
+      <ellipse cx="{f(bex)}" cy="{f(bey)}" rx="{f(50 * bw / 112)}" ry="{f(ramp.get("bry", BOUNCE_RY) * bh / 112)}" fill="url(#@{name}-bounce)" />
 {crown_glow(doc, name, ramp, box)}{inside}
     </g>'''
 

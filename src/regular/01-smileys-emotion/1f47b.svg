@@ -14,7 +14,7 @@
       <stop offset="86%" stop-color="#C5CCE6" />
       <stop offset="100%" stop-color="#A7B2DB" />
     </radialGradient>
-    <radialGradient id="s1f47b-ghost-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="120.98" r="44.59">
+    <radialGradient id="s1f47b-ghost-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.62" />
       <stop offset="50%" stop-color="#B9B4F5" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" />
@@ -78,7 +78,7 @@
   <g id="layer-ghost">
     <g fill="url(#s1f47b-ghost-base)"><path d="M 22 60 C 22 28 40 8 64 8 C 88 8 106 28 106 60 L 106 104 L 22 104 Z" /><circle cx="36" cy="104" r="14.6" /><circle cx="64" cy="104" r="14.6" /><circle cx="92" cy="104" r="14.6" /><ellipse cx="20" cy="66" rx="7.5" ry="13" transform="rotate(-28 20 66)" /><ellipse cx="108" cy="66" rx="7.5" ry="13" transform="rotate(28 108 66)" /></g>
     <g mask="url(#s1f47b-clip-ghost)">
-      <ellipse cx="64" cy="119.99" rx="51.79" ry="21.8" fill="url(#s1f47b-ghost-bounce)" />
+      <ellipse cx="64" cy="119.99" rx="51.79" ry="33.7" fill="url(#s1f47b-ghost-bounce)" />
     </g>
   </g>
 

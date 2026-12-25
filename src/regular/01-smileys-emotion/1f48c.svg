@@ -19,7 +19,7 @@
       <stop offset="88%" stop-color="#F2A6C6" />
       <stop offset="100%" stop-color="#DE86B2" />
     </radialGradient>
-    <radialGradient id="s1f48c-env-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="107.39" r="36.54">
+    <radialGradient id="s1f48c-env-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#E87DFF" stop-opacity="0.5" />
       <stop offset="46%" stop-color="#E87DFF" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#E87DFF" stop-opacity="0" />
@@ -32,7 +32,7 @@
       <stop offset="84%" stop-color="#C9164B" />
       <stop offset="100%" stop-color="#9C1143" />
     </radialGradient>
-    <radialGradient id="s1f48c-seal-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="86.38" r="17.48">
+    <radialGradient id="s1f48c-seal-bounce" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF78A8" stop-opacity="0.72" />
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
@@ -56,7 +56,7 @@
   <g id="layer-seal">
     <path d="M 64 85.43 C 62.78 85.43 61.57 84.78 60.28 83.76 C 52.37 77.49 43.67 70.57 43.67 60.35 C 43.67 53.32 49.03 48.57 55.34 48.57 C 59.29 48.57 62.29 50.58 64 53.47 C 65.71 50.58 68.71 48.57 72.66 48.57 C 78.97 48.57 84.33 53.32 84.33 60.35 C 84.33 70.57 75.63 77.49 67.72 83.76 C 66.43 84.78 65.22 85.43 64 85.43 Z" fill="url(#s1f48c-seal-base)" />
     <g clip-path="url(#s1f48c-clip-seal)">
-      <ellipse cx="64" cy="84.86" rx="18.24" ry="9.88" fill="url(#s1f48c-seal-bounce)" />
+      <ellipse cx="64" cy="86.38" rx="18.24" ry="15.2" fill="url(#s1f48c-seal-bounce)" />
 
     </g>
   </g>

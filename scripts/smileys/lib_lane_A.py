@@ -511,7 +511,7 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
     H = "M 64.0 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29.0 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64.0 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29.0 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64.0 113.5 Z"
     base = doc.rad("heart-base", 'gradientUnits="userSpaceOnUse" cx="56" cy="46" r="76" fx="42" fy="28"',
                    [(0, "#FF5454"), (26, "#FF5454"), (56, "#EE2B47"), (84, "#C9164B"), (100, "#9C1143")])
-    bounce = doc.rad("heart-bounce", 'gradientUnits="userSpaceOnUse" cx="64" cy="116" r="46"',
+    bounce = doc.rad("heart-bounce", T.GLOW_BOX,
                      [(0, "#FF78A8", .72), (48, "#FF5C8D", .34), (100, "#D91E4D", 0)], True)
     cl = doc.clip(doc.uid("clip-heart-"), f'<path d="{H}" />')
     sh = doc.filt("blur-shadow")
@@ -523,7 +523,7 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
     else:
         cast = f'<g transform="{tf}">{cast}'
     return (cast + f'<path d="{H}" fill="{base}" />'
-            f'<g clip-path="{cl}"><ellipse cx="64" cy="112" rx="48" ry="26" fill="{bounce}" /></g></g>')
+            f'<g clip-path="{cl}"><ellipse cx="64" cy="116" rx="48" ry="40" fill="{bounce}" /></g></g>')
 
 
 # ---------------------------------------------------------------- hands (Shader 1 skin-family ramp)
@@ -767,8 +767,8 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
         out.append(sh_inner)
 
     # yellow on yellow: a translucent burnt-orange edge behind the whole hand and beside every digit that lies on another part
-    edge = f'fill="none" stroke="{HAND_EDGE}" stroke-width="3.2" stroke-linejoin="round"'
-    out.append(f'<g {edge} stroke-opacity="0.9">{all_paths}</g>')
+    edge = f'fill="none" stroke="{HAND_EDGE}" stroke-width="2" stroke-linejoin="round"'
+    out.append(f'<g {edge} stroke-opacity="0.8">{all_paths}</g>')
 
     # 2. Per-part cylindrical shading + clipped internal overlap shadows
     drawn = []
@@ -794,7 +794,7 @@ def hand_v2(doc, parts, face_clip=True, shadow_dx=1.2, shadow_dy=2.2, shadow_op=
                 mk = doc.clip(doc.uid("mask-hu-"), mk_body, kind="mask")
                 out.append(f'<g mask="{mk}">{s_el}</g>')
             ref = f'clip-path="{cl}"' if len(drawn) == 1 else f'mask="{mk}"'
-            out.append(f'<g {ref}><path d="{d_path}" {edge} stroke-opacity="0.68" /></g>')
+            out.append(f'<g {ref}><path d="{d_path}" {edge} stroke-opacity="0.6" /></g>')
         # Main part fill
         out.append(f'<path d="{d_path}" fill="{gid}" />')
         drawn.append(d_path)

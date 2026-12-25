@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f915 desc-1f915">
   <title id="title-1f915">Face with Head-Bandage (U+1F915)</title>
-  <desc id="desc-1f915">Sillymoji face with head bandage on a lineless circular honey-gold sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with a cream gauze patch.</desc>
+  <desc id="desc-1f915">Sillymoji face with head bandage on a lineless circular honey-gold sphere with sad glossy plum eyes, a small downturned mouth, and a white periwinkle-hemmed bandage that wraps around the top of the head, curving with the sphere, with one overlapping turn of cloth and a cream gauze patch with small vent holes.</desc>
 
   <defs>
     <radialGradient id="s1f915-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -107,6 +107,18 @@
     <clipPath id="s1f915-clip-band">
       <path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" />
     </clipPath>
+
+    <clipPath id="s1f915-clip-lap-over">
+      <path d="M 40 14 Q 30 34 31 60 L 31 80 L 128 80 L 128 14 Z" />
+    </clipPath>
+
+    <clipPath id="s1f915-clip-lap-under">
+      <path d="M 40 14 Q 30 34 31 60 L 31 80 L 9.5 80 L 9.5 14 Z" />
+    </clipPath>
+
+    <filter id="s1f915-blur-fine" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="0.9" />
+    </filter>
   </defs>
 
   <g id="layer-face-sphere">
@@ -140,7 +152,7 @@
 
   <g id="layer-bandage">
     <g clip-path="url(#s1f915-clip-face-bandage)"><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.28" filter="url(#s1f915-blur-shadow)" /></g>
-    <g clip-path="url(#s1f915-clip-wrap-bandage)"><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-wrapshade)" /><path d="M 0 54 C 28 13 96 9 128 45" fill="none" stroke="#A7B2DB" stroke-width="3" /></g></g>
-    <g transform="rotate(16 84 34)"><rect x="71" y="24" width="26" height="20" rx="5" transform="translate(0.6 1.8)" fill="#7E88B5" fill-opacity="0.34" filter="url(#s1f915-blur-shadow)" /><rect x="71" y="24" width="26" height="20" rx="5" fill="url(#s1f915-gauze-body)" /><path d="M 77 34 L 91 34 M 84 28 L 84 40" stroke="#C98B63" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round" /></g>
+    <g clip-path="url(#s1f915-clip-wrap-bandage)"><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><g clip-path="url(#s1f915-clip-lap-over)"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g><g clip-path="url(#s1f915-clip-lap-under)"><g transform="translate(0 -3.6)"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g></g><path d="M 40 14 Q 30 34 31 60" transform="translate(-1.4 0)" fill="none" stroke="#7E88B5" stroke-opacity="0.4" stroke-width="3" filter="url(#s1f915-blur-fine)" /><path d="M 40 14 Q 30 34 31 60" fill="none" stroke="#A7B2DB" stroke-width="1.4" /><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-wrapshade)" /><path d="M 0 54 C 28 13 96 9 128 45" fill="none" stroke="#A7B2DB" stroke-width="3" /></g></g>
+    <g transform="rotate(16 84 34)"><rect x="71" y="24" width="26" height="20" rx="5" transform="translate(0.6 1.8)" fill="#7E88B5" fill-opacity="0.34" filter="url(#s1f915-blur-shadow)" /><rect x="71" y="24" width="26" height="20" rx="5" fill="url(#s1f915-gauze-body)" /><path d="M 77 34 L 91 34 M 84 28 L 84 40" stroke="#C98B63" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round" /><g fill="#C98B63" fill-opacity="0.6"><circle cx="75.8" cy="28.4" r="1.1" /><circle cx="75.8" cy="39.6" r="1.1" /><circle cx="92.2" cy="28.4" r="1.1" /><circle cx="92.2" cy="39.6" r="1.1" /></g></g>
   </g>
 </svg>
