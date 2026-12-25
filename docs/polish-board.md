@@ -13,7 +13,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
-- Directory 7, step 4 (workflow run `544bcd60`): a contest, all five artists on the same nine designs. Next: pick the best version (or the original) per design and take it whole.
+- Directory 7, step 7: picked E for `1f9b0 1f9b2 1f9b3`, D for `1f9b1`, originals for the five skin swatches. Merged in `../worktrees/sillymoji-d07-int` (`polish/d07-int`). Running: `spec-reviewer` `d07-spec`. Then paste, CHANGELOG, `land.sh d07`, report, directory 8.
 
 ## Directories
 
@@ -47,7 +47,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 7, children `d07-A` to `d07-E`, all with the same nine designs, worktrees `../worktrees/sillymoji-d07-<L>`, notes `../worktrees/notes/d07-<L>/`.
+`d07-spec` only.
 
 ## Tools of mine, outside the repo
 
