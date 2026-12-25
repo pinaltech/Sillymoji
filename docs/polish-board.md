@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 8 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 9, step 3/4:** lanes from `d09.py`, launching.
+- **Directory 9, step 3/4:** the five artists are running.
 
 ## Directories
 
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run ids below once launched.
+Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run `503c6298-0d9e-4ba1-86ce-cb9ca3a394f6`.
 
 ## Tools of mine, outside the repo
 
