@@ -10,7 +10,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directory 1, step 5/6. Reviewed all lanes: B, D, E approved. Sent back: A `1f9c1` (tangled grooves), `1f36d` (rim crescents), run `5bee95a5`; C `1f356` (blank meat), run `cac5a08a`. Everything else in A and C is approved.
-- Integration worktree `../worktrees/sillymoji-d01-int`, branch `polish/d01-int`: merge B, D, E, then A and C; test `leaf2()` vein and `plate()` wall changes in `food/kit.py`.
+- Integration worktree `../worktrees/sillymoji-d01-int`, branch `polish/d01-int`: B, D, E merged, plus the approved `leaf2()` and `plate()` fixes in `food/kit.py` (committed, looked at). Still to merge: A and C, then regen the directory because of `kit.py`.
+- `spec-reviewer` launched for d01 (label `d01-spec`), input `../worktrees/notes/d01-spec/proposals.md`.
 
 ## Directories
 
