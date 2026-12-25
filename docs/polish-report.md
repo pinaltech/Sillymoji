@@ -47,3 +47,13 @@ A rounding error drew outlined letters up to 20% too large or too small and abou
 - **Decision:** the reviewer also wanted the pale edge around the dark patches of `26bd` removed. I kept it, because it holds the ball's outline on dark backgrounds.
 - **Doubtful:** the zodiac (`2648` to `2653`, `26ce`) and `1f201` are the most visible changes.
 
+## 6. `regular/10-flags`: 172 of 270 designs changed (c58c2cfc, spec 7fb42a7c)
+
+More than expected, because many flags differed from the official design. Each lane compared its flags with the Noto Color Emoji font and, in doubt, with Wikimedia Commons.
+
+- **Changed:** cross and stripe widths (Finland, Iceland, Faroe Islands, Guernsey, Georgia, Aruba), star points and turns (Burundi, Micronesia, Tuvalu, Timor-Leste, Cocos Islands), discs (Bangladesh, Greenland, Japan), real arms instead of generic shields (Serbia, St Helena, Tristan da Cunha, South Georgia, Pitcairn), redrawn emblems (Kiribati, Isle of Man, Hong Kong, Iran, Wales, Chagos Islands). No coloured hairline on white hoists.
+- **Identical flags** (Norway/Svalbard/Bouvet, Spain/Ceuta & Melilla, US/Outlying Islands, Australia/Heard & McDonald, France and five territories, Netherlands/Caribbean Netherlands) share one function and render pixel for pixel the same.
+- **Tried and dropped:** Tristan's gulls, five volcanoes on El Salvador, cow ovals on Andorra, a heavier edge on Guyana.
+- **Spec:** §13.1 (white cloth is the base), §13.3 rules 1 to 4 and 8. Rejected: per-country cross tables, a minimum crest size.
+- **Your call:** the Caribbean Netherlands (`1f1e7-1f1f6`) keeps the Dutch flag, its official one, where Noto shows Bonaire's. Peru (`1f1f5-1f1ea`) keeps its state arms, where Noto shows the civil flag. Oman's hoist band (`1f1f4-1f1f2`) stays a quarter wide, although a 2026 decree may widen it to a third.
+

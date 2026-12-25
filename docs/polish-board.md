@@ -9,11 +9,10 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 5 and the letter scale fix are done and on `main`.
+- Directories 1 to 6 and the letter scale fix are done and on `main`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
-- Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
-- Directory 6, step 7: lanes and first follow-up merged and approved in `../worktrees/sillymoji-d06-int` (163 SVGs changed plus `web-only/flag-northern-cyprus`), spec texts pasted. Running: second `d06-F` round (resumed from 515a5bd4) on 14 flags that the new §13 rules call for. Then look, CHANGELOG, `land.sh d06`, report, directory 7.
+- Directory 7, step 4: a contest, all five artists on the same nine designs. Next: pick the best version (or the original) per design and take it whole.
 
 ## Directories
 
@@ -24,8 +23,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 3 | `regular/07-activities` | 85 | done |
 | 4 | `regular/08-objects` | 268 | done |
 | 5 | `regular/09-symbols` | 224 | done |
-| 6 | `regular/10-flags` | 270 | in progress |
-| 7 | `regular/03-components` | 9 | todo |
+| 6 | `regular/10-flags` | 270 | done |
+| 7 | `regular/03-components` | 9 | in progress |
 | 8 | `regular/01-smileys-emotion` | 172 | todo |
 | 9 | `regular/04-animals-nature` | 161 | todo |
 | 10 | `regular/02-people-body` | 390 | todo |
@@ -47,7 +46,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Second `d06-F` round only.
+Directory 7, children `d07-A` to `d07-E`, all with the same nine designs, worktrees `../worktrees/sillymoji-d07-<L>`, notes `../worktrees/notes/d07-<L>/`.
 
 ## Tools of mine, outside the repo
 
@@ -57,6 +56,7 @@ Second `d06-F` round only.
 - `../worktrees/tools/collect.sh ID DIR RUNPREFIX...` prints all reports, shared requests and proposals of a finished directory and copies the review sheets.
 - `../worktrees/tools/paste_spec.py REPORT.md`, run in the integration worktree, pastes a reviewer report (Current/New pairs and path tables); check its SKIP lines.
 - `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
+- `../worktrees/tools/flagtri2.sh WORKTREE BASE OUT` shows reference, base and current for changed regular flags.
 - `../worktrees/tools/ba.sh OUT FILES...` makes before (HEAD)/after pairs of uncommitted SVGs at 300px; `ba_small.sh` at 130px, `ba_dark.sh` on dark. Write sheets in one step and read them in the next.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
