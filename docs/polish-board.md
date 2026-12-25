@@ -9,16 +9,16 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directory 1 is done and on `main`.
-- Directory 2, step 7: lanes and first follow-up merged and approved in `../worktrees/sillymoji-d02-int` (`polish/d02-int`), accepted spec texts committed there. Running: second follow-up (resumed `d02-F`) on `1f691 1f692 1f694 1f3a2 2708 1f6e9 1f3d6`, which must follow the new rules. Then look, CHANGELOG, `land.sh d02`, report, directory 3 (rerun `d03.py`, then `lanes.py d03.json`).
+- Directories 1 and 2 are done and on `main`.
+- Directory 3, step 4: five artists running. Next is step 5, reviewing every changed design.
 
 ## Directories
 
 | # | Directory | Designs | State |
 |--:|:--|--:|:--|
 | 1 | `regular/05-food-drink` | 132 | done |
-| 2 | `regular/06-travel-places` | 221 | in progress |
-| 3 | `regular/07-activities` | 85 | todo |
+| 2 | `regular/06-travel-places` | 221 | done |
+| 3 | `regular/07-activities` | 85 | in progress |
 | 4 | `regular/08-objects` | 268 | todo |
 | 5 | `regular/09-symbols` | 224 | todo |
 | 6 | `regular/10-flags` | 270 | todo |
@@ -44,7 +44,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Second `d02-F` follow-up only.
+Directory 3, children `d03-A` to `d03-E`, worktrees `../worktrees/sillymoji-d03-<L>`, notes and briefs `../worktrees/notes/d03-<L>/`.
+A balls and rackets (16), B other sport and medals, C festive events, D arts, tickets, ribbons and sewing (12), E games and suits (23).
 
 ## Tools of mine, outside the repo
 
@@ -91,6 +92,7 @@ None yet.
 
 ## Next steps
 
-1. When the d02 artists finish: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Send faults back with `subagent_resume` on the child run id.
-2. Merge the approved lanes into `../worktrees/sillymoji-d02-int`, apply good shared requests, one `spec-reviewer` on all proposals.
-3. Checks (also world, preview and extended regen), squash with `git reset --soft main` into one artwork and one spec commit, `--ff-only`, clean up, report, directory 3.
+The routine that works, per directory (NN):
+1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
+2. Merge all lanes into `../worktrees/sillymoji-dNN-int`, then one fresh `emoji-artist` there fixes the combined fault list and unifies treatments across lanes. At the same time one `spec-reviewer` in a detached copy `sillymoji-dNN-spec` judges all proposals, concatenated in `notes/dNN-spec/proposals.md`.
+3. `paste_spec.py`, resume the follow-up artist for artwork that new rules call for, CHANGELOG, `land.sh`, report, board, next directory. Cut the next lanes while agents run.
