@@ -48,7 +48,7 @@ def main(filters):
     os.makedirs(flaglib.OUT, exist_ok=True)
     n = 0
     for key, (name, phrase, fn) in FLAGS.items():
-        if filters and not any(f.lower() in key for f in filters):
+        if filters and not any(f.lower().removeprefix("flag-") in key for f in filters):
             continue
         layers = fn()
         flaglib.build(f"flag-{key}", f"Flag: {name}", f"Sillymoji flag of {name}: a softly waving cloth with {phrase}, with soft wave shading and periwinkle hem.",

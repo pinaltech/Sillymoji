@@ -1,7 +1,7 @@
 # Polish the whole Sillymoji set
 
 You are the **orchestrator** (claude-bridge/Opus 5.6). Take this emoji set through every directory of
-`src/{regular,preview,extended,extended-preview}/`, one directory after another. In each directory, five
+`src/{regular,preview,extended,extended-preview,web-only}/`, one directory after another. In each directory, five
 artist agents (claude-bridge/Opus 5.6, medium reasoning) audit the glyphs, add detail where it is missing,
 correct what looks off, and go through feedback loops. They may also propose edits to the design
 spec, which a separate reviewer agent (same model and reasoning) judges. You plan, assign, review,
@@ -49,6 +49,7 @@ before the start.
 | 22 | `extended/09-symbols` | 4,785 | waves 10, 8, 11, 18, 7, 13, 5, 6, 9 and smaller shares | §27.2, §19 | Audit by series. Nearly all KEEP |
 | 23 | `extended/10-flags` | 1,128 | `flags/gen_subdiv.py`; letter tiles in waves 13, 3, 5 | §27.2, §13 | Accuracy against the real flag. Never invent detail |
 | 24 | `extended-preview/09-symbols` | 72 | wave 12 | §27.3 | Must match the proposal charts |
+| 25 | `web-only/10-flags` | 3 | `flags/gen_web_only.py` | §27.4, §13 | Accuracy against the real flag. Never give them a code point or put them in a font |
 
 Generator paths are relative to `scripts/`. "Wave 5" is `scripts/extended/waves/wave5_*.py`, with traced outlines in
 `scripts/extended/data/`. Several waves serve several directories, so an artist owns functions there, not whole files.
@@ -62,7 +63,7 @@ is plainly missing beside its neighbours, and don't add a second layer to what t
    uncommitted, ask the owner.
 2. Write the two agent files below and confirm that `subagent_agents` lists both. If it doesn't, the
    project isn't trusted in pi yet: ask the owner.
-3. Write `docs/polish-board.md` with the 24 directories as "todo". Commit it with the agent files, this
+3. Write `docs/polish-board.md` with the 25 directories as "todo". Commit it with the agent files, this
    file and the tool.
 4. Add the lines `node_modules` and `.venv` to `.git/info/exclude`. Worktrees get links with those names, and
    `.gitignore` only covers the directories.
@@ -267,7 +268,7 @@ its loop, commit and write a handover in its notes, then continue with a fresh a
 - Five artists at a time, and only on the current directory. Agents don't launch agents.
 - Don't push, tag, release or publish. Local commits, branches and merges to `main` are approved.
 - Never hand-edit an SVG in `src/`, weaken a lint rule, or raise the parity limit to get a pass.
-- `src/web-only/` is out of scope, and so are new or removed emojis, new names and the brand icon.
+- New or removed emojis, new names and the brand icon are out of scope.
 - Stop and ask the owner only if the model is unavailable, if the same problem has stopped you three times, or if something
   outside this repository, `../worktrees/` and temporary folders would have to change.
 - At a usage or rate limit, wait or run fewer agents. Don't switch models.
