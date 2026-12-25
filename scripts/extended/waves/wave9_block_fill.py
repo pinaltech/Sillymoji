@@ -443,11 +443,12 @@ def flip(pts):
     return [(128 - x, y) for x, y in pts]
 
 
-def speech_d(x, y, w, h, r, tail, tw, tip):
-    """Rounded bubble whose tail leaves the bottom edge between x=tail and x=tail+tw and ends at tip."""
-    lean = 1 if tip[0] > tail + tw / 2 else 0
-    base = [(tail + tw, y + h), tip, (tail, y + h)]
-    return rpoly([(x, y), (x + w, y), (x + w, y + h)] + base + [(x, y + h)], [r, r, r, 3 if lean else 4, 3, 4 if lean else 3, r])
+def speech_d(x, y, w, h, r, tip_y, right=False, tail=None):
+    """Rounded bubble with the proportions of the RGI 1f4ac: its tail starts one corner radius, or `tail`, in from the lower left (or right) corner."""
+    k, tail = r / 26, tail or r
+    pts = [(0, 0), (w, 0), (w, h), (tail + 24 * k, h), (tail - 2 * k, tip_y - y), (tail, h), (0, h)]
+    # rpoly() takes true radii: a blunt corner needs a larger one and the sharp tip a smaller one for the same cut
+    return rpoly([(x + w - px if right else x + px, y + py) for px, py in pts], [r, r, r, 10 * k, 1.3 * k, 3 * k, r])
 
 
 def scallop_d(lobes):
@@ -468,23 +469,47 @@ def scallop_d(lobes):
     return " ".join(out) + " Z"
 
 
+def qpoly(pts, rs):
+    """Quadratic corners like round_poly() of the smileys generator: rpoly() rounds differently, and left/right partners must mirror."""
+    out = []
+    for i, (x, y) in enumerate(pts):
+        ends = []
+        for qx, qy in (pts[i - 1], pts[(i + 1) % len(pts)]):
+            q = math.hypot(qx - x, qy - y)
+            k = min(rs[i], math.dist((x, y), pts[i - 1]) / 2, math.dist((x, y), pts[(i + 1) % len(pts)]) / 2) / q
+            ends.append(f"{objlib.f(x + (qx - x) * k)} {objlib.f(y + (qy - y) * k)}")
+        out.append(f"{'L' if i else 'M'} {ends[0]} Q {objlib.f(x)} {objlib.f(y)} {ends[1]}")
+    return " ".join(out) + " Z"
+
+
+def soft_bubble(g, d, bbox=None, bounce="#B4BDF0", hem=(3.2, 0.54)):
+    """Pearl body with the feathered inner hem of the RGI bubbles 1f5e8 and 1f5ef. The default bounce is quiet, because their glow stays in the tail."""
+    name = f"p{g.k}"
+    P(g, d, dict(RAMPS["bubble"], bounce=bounce), bbox=bbox, shadow=None)
+    g.layer(f"{name}-hem", f'<g clip-path="url(#{g.i(name + "-mask")})"><path d="{d}" fill="none" stroke="{BUBBLE_HEM}" '
+                           f'stroke-opacity="{hem[1]}" stroke-width="{hem[0]}" filter="url(#{g.blur(1.15)})" /></g>')
+
+
 @sym("1f5e9", "right speech bubble: a pearl rounded speech bubble with its tail at the lower right and two slate text lines")
 def _(g):
-    P(g, rpoly(flip([(10, 16), (118, 16), (118, 88), (60, 88), (34, 112), (36, 88), (10, 88)]), [26, 26, 26, 4, 3, 3, 26]), "bubble", hem=BUBBLE_HEM, gloss=True)
-    I(g, ln(30, 40, 98, 40, 7) + ln(30, 62, 72, 62, 7), "#6A759F")
+    soft_bubble(g, qpoly(flip([(10, 16), (118, 16), (118, 88), (60, 88), (34, 112), (36, 88), (10, 88)]), [26, 26, 26, 4, 3, 3, 26]))
+    g.defs.append(f'<linearGradient id="{g.i("line")}" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="100" y2="0">'
+                  '<stop offset="0%" stop-color="#7E88B5" /><stop offset="100%" stop-color="#5C678F" /></linearGradient>')
+    I(g, ln(30, 40, 98, 40, 7) + ln(30, 62, 72, 62, 7), f'url(#{g.i("line")})')
 
 
-@sym("1f5ea", "two speech bubbles: a glossy blue speech bubble with its tail at the lower left in front of a pearl one with its tail at the lower right")
+@sym("1f5ea", "two speech bubbles: a blue speech bubble with its tail at the lower left in front of a pearl one with its tail at the lower right")
 def _(g):
-    P(g, speech_d(44, 12, 76, 56, 22, 80, 18, (102, 90)), "bubble", hem=BUBBLE_HEM, gloss=True)
-    P(g, speech_d(8, 40, 80, 56, 22, 32, 20, (26, 118)), "blue", gloss=True)
+    soft_bubble(g, speech_d(44, 12, 76, 56, 22, 87, right=True))
+    P(g, speech_d(8, 40, 80, 56, 22, 115), "blue", gloss=True)
 
 
-@sym("1f5eb", "three speech bubbles: a blue bubble at the left in front of a purple one below and a pearl one at the upper right")
+@sym("1f5eb", "three speech bubbles: a blue bubble at the left in front of a purple one below, both with tails at the lower left, and a pearl one at the upper right with its tail at the lower right")
 def _(g):
-    P(g, speech_d(58, 10, 62, 46, 18, 95, 13, (111, 76)), "bubble", hem=BUBBLE_HEM, gloss=True)
-    P(g, speech_d(32, 60, 62, 42, 18, 52, 16, (47, 120)), "purple", gloss=True)
-    P(g, speech_d(8, 22, 66, 46, 18, 22, 16, (16, 86)), "blue", gloss=True)
+    # tails sit further out than on 1f4ac, or the blue one sinks into the purple bubble at 16px
+    soft_bubble(g, speech_d(58, 10, 62, 46, 18, 72, right=True, tail=16))
+    P(g, speech_d(32, 60, 62, 42, 18, 117, tail=16), "purple", gloss=True)
+    P(g, speech_d(8, 22, 66, 46, 18, 83, tail=16), "blue", gloss=True)
 
 
 CLOUD_LOBES = [(32, 54, 20), (50, 34, 22), (78, 32, 23), (98, 52, 20), (86, 70, 20), (61, 73, 20), (40, 69, 18)]
@@ -493,9 +518,9 @@ CLOUD_LOBES = [(32, 54, 20), (50, 34, 22), (78, 32, 23), (98, 52, 20), (86, 70, 
 def thought(g, right):
     fl = (lambda x: 128 - x) if right else (lambda x: x)
     lobes = [(fl(x), y, r) for x, y, r in CLOUD_LOBES]
-    P(g, scallop_d(lobes[::-1] if right else lobes), "bubble", hem=BUBBLE_HEM, gloss=True, bbox=(12, 9, 118, 93))
+    soft_bubble(g, scallop_d(lobes[::-1] if right else lobes), bbox=(12, 9, 118, 93), bounce="#A6B1F8")
     for x, y, r in ((30, 101, 9), (15, 114, 6)):
-        P(g, circ(fl(x), y, r), "bubble", hem=BUBBLE_HEM, gloss=True)
+        soft_bubble(g, circ(fl(x), y, r), bounce="#A6B1F8", hem=(2.2, 0.36))
 
 
 sym("1f5ec", "left thought bubble: a pearl cloud-shaped bubble trailing two small pearl circles to the lower left")(lambda g: thought(g, False))
@@ -506,7 +531,7 @@ sym("1f5ed", "right thought bubble: a pearl cloud-shaped bubble trailing two sma
 def _(g):
     pts = star_pts(60, 54, 50, 37, 9)
     pts[8], pts[9] = (92, 114), (72, 90)
-    P(g, rpoly(flip(pts), [3.4] * 8 + [1.6] + [3.4] * 9), "bubble", hem=BUBBLE_HEM, gloss=True)
+    soft_bubble(g, qpoly(flip(pts), [4.4] * 18))
     P(g, strk("M 82 40 L 64 56 L 78 62 L 56 78", 7.5), "red", gloss=False)
 
 
@@ -536,7 +561,7 @@ def _(g):
 @sym("1f5f1", "lightning mood bubble: an orange burst with uneven rounded spikes and a pearl lightning bolt inside")
 def _(g):
     P(g, mood_d(), "orange", gloss=True, crown=0.6)
-    P(g, mood_bolt_d(0.58), "pearl")
+    P(g, mood_bolt_d(0.58), "pearl", shadow=RAMPS["orange"]["deep"])  # the pearl shadow glows on orange (spec 12.8)
 
 
 @sym("1f5f2", "lightning mood: a plump slanted orange lightning bolt")

@@ -437,7 +437,7 @@ def lit(g, name, shape, ramp, bbox=None, shadow="auto", shadow_op=0.22, hem=Fals
         g.defs.append(
             f'<radialGradient id="{base}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .45 * w)}" cy="{f(y0 + .34 * h)}" r="{f(.74 * m)}" fx="{f(x0 + .30 * w)}" fy="{f(y0 + .12 * h)}">'
             f'<stop offset="0%" stop-color="{rp["highlight" if shine else "core"]}" /><stop offset="26%" stop-color="{rp["core"]}" />'
-            f'<stop offset="58%" stop-color="{mix(rp["core"], rp["falloff"], .55)}" /><stop offset="86%" stop-color="{rp["falloff"]}" />'
+            f'<stop offset="58%" stop-color="{rp.get("mid") or mix(rp["core"], rp["falloff"], .55)}" /><stop offset="86%" stop-color="{rp["falloff"]}" />'
             f'<stop offset="100%" stop-color="{mix(rp["falloff"], rp["deep"], .8)}" /></radialGradient>')
     bc = bounce or rp["bounce"]
     g.defs.append(f'<radialGradient id="{bnc}" gradientUnits="userSpaceOnUse" cx="{f(x0 + .5 * w)}" cy="{f(y1 + .03 * h)}" r="{f(.46 * m)}">'

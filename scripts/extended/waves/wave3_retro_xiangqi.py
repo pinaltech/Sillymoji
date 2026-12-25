@@ -337,7 +337,7 @@ def _(g):
 RAMPS["boneblack"] = dict(highlight="#9488B4", core="#5D4D7C", falloff="#453659", deep="#2E1E3D", bounce="#8A5CA6")
 
 
-@sym("1f571", "black skull and crossbones: a slate-black skull with pearl eye sockets, nose and tooth seams over two crossed slate-black bones")
+@sym("1f571", "black skull and crossbones: a slate-black skull with a hairline crack in the crown, pearl eye sockets, nose and tooth seams over two crossed slate-black bones")
 def _(g):
     for x0, y0, x1, y1 in ((22, 38, 106, 104), (106, 38, 22, 104)):
         q = math.hypot(x1 - x0, y1 - y0)
@@ -347,15 +347,16 @@ def _(g):
         for x, y in ((x0, y0), (x1, y1)):
             s.disc(x + nx, y + ny, 7.4).disc(x - nx, y - ny, 7.4)
         P(g, s, "boneblack", gloss=False, bbox=(4, 20, 150, 170))
-        dark_rim(g, s, op=0.85, k=(2.0, 2.4))
+        dark_rim(g, s, op=0.6, k=(1.3, 1.6))
     g.xf = mm(T(19.2, 1), S(0.7))
     skull = "M 64 10 C 94 10 113 31 113 58 C 113 74 106 84 94 90 V 104 C 94 111 89 116 82 116 H 46 C 39 116 34 111 34 104 V 90 C 22 84 15 74 15 58 C 15 31 34 10 64 10 Z"
     P(g, skull, "slate", gloss=True)
-    dark_rim(g, skull, op=0.85, k=(3.2, 3.6))
+    dark_rim(g, skull, op=0.65, k=(1.8, 2.1))
+    I(g, "M 99 17 L 90.4 26 L 93.8 32.2 L 87.2 41.5 L 91.8 32.4 L 88.2 25.6 L 97.4 15.6 Z", RAMPS["slate"]["deep"], clip=skull)
     for x, a in ((43, 8), (85, -8)):
         P(g, Shape().fill(ell(x, 60, 13.5, 15)).tf(R(a, x, 60)), "pearl", sh=False, flat=True)
     I(g, "M 64 77 C 61 77 56 87 58 91 C 59 93 62 92 64 90 C 66 92 69 93 70 91 C 72 87 67 77 64 77 Z", "#E6EAF8")
-    I(g, ln(45, 101, 83, 101, 3.4) + ln(54.5, 101, 54.5, 109, 3.4) + ln(64, 101, 64, 109, 3.4) + ln(73.5, 101, 73.5, 109, 3.4), "#C5CCE6")
+    I(g, ln(45, 101, 83, 101, 3.4) + ln(54.5, 102, 54.5, 109, 3.4) + ln(64, 102, 64, 109, 3.4) + ln(73.5, 102, 73.5, 109, 3.4), "#C5CCE6")
     g.xf = None
 
 

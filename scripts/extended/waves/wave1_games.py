@@ -366,17 +366,20 @@ def _(g):
     P(g, Shape().stroke(d, 9), "gold", sh=False, bbox=(8, 10, 120, 120), shine=False)
 
 
-@sym("2661", "white heart suit: a plump heart drawn as a thick rose outline around a pearl centre")
-def _(g):
-    # outline = the grown heart behind the plain one: a centred stroke would put a round knob in the cleft
-    d = heart_d(64, 64.5, 44.5)
-    P(g, Shape().fill(d, 19), "pink", sh=False, bbox=(8, 13, 120, 114), gloss=True)
-    P(g, d, "pearl", sh=False, gloss=False)
+HEART = "M 64 113.5 C 60.8 113.5 57.6 111.8 54.2 109.1 C 33.4 92.6 10.5 74.4 10.5 47.5 C 10.5 29 24.6 16.5 41.2 16.5 C 51.6 16.5 59.5 21.8 64 29.4 C 68.5 21.8 76.4 16.5 86.8 16.5 C 103.4 16.5 117.5 29 117.5 47.5 C 117.5 74.4 94.6 92.6 73.8 109.1 C 70.4 111.8 67.2 113.5 64 113.5 Z"  # the 2764 master (spec 14.4)
 
 
-@sym("1f394", "heart with tip on the left: a plump red heart whose rounded tip swings to the lower left")
+@sym("2661", "a plump heart drawn as a thick rose outline around a pearl centre")
 def _(g):
-    P(g, "M 63 33 C 59 20 48 12 36 12 C 20 12 8 25 8 43 C 8 70 34 78 32 102 C 31 111 36 117 46 115 C 86 106 120 80 120 44 C 120 25 107 12 91 12 C 77 12 67 20 63 33 Z", "red", sh=False, gloss=True, crown=0.6)
+    P(g, HEART, "pink", sh=False, gloss=True)
+    # HEART offset 9.5px inwards, with the lobes run on to a point: a stroke would put a round knob in the cleft
+    P(g, "M 64 103.6 C 61.8 103.6 59.7 101.4 57 99.2 C 41 86.4 20 70.5 20 47.5 C 20 35.1 28.9 26 41.2 26 C 52 26 61 33.5 64 45 C 67 33.5 76 26 86.8 26 C 99.1 26 108 35.1 108 47.5 C 108 70.5 87 86.4 71 99.2 C 68.3 101.4 66.2 103.6 64 103.6 Z", "pearl", sh=False, gloss=False)
+
+
+@sym("1f394", "a plump red heart whose rounded tip swings to the lower left")
+def _(g):
+    # lobes and cleft of HEART; only the lower half swings
+    P(g, "M 64 29.4 C 59.5 21.8 51.6 16.5 41.2 16.5 C 24.6 16.5 10.5 29 10.5 47.5 C 10.5 68 25.3 76.1 32.5 99 C 35.6 109 39 114.5 48 112.3 C 86 102.9 117.5 79 117.5 47.5 C 117.5 29 103.4 16.5 86.8 16.5 C 76.4 16.5 68.5 21.8 64 29.4 Z", dict(RAMPS["red"], mid="#EE2B47"), sh=False, gloss=True, crown=0.6)
 
 
 def note_head(g, x, y, ramp="purple"):
