@@ -11,7 +11,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - Directories 1 and 2 are done and on `main`.
 - Directory 4 lanes are cut in `../worktrees/tools/d04.py` (rerun for fresh lessons, then `lanes.py d04.json`).
-- Directory 3, step 6/7: five lanes reviewed and merged in `../worktrees/sillymoji-d03-int` (`polish/d03-int`). Running: follow-up `d03-F` (run 11eac473; `1fa85` fringe, `1f94d` net, `1f38e` hair rim) and `spec-reviewer` `d03-spec` (run 0b7f81c3, detached copy). Everything else is approved. Then the usual routine, and directory 4.
+- Directory 3, step 7: all artwork is merged and approved in `../worktrees/sillymoji-d03-int` (67 SVGs changed, lint clean). Waiting only for `spec-reviewer` `d03-spec` (run 0b7f81c3). Then paste, any artwork it calls for, CHANGELOG, `land.sh d03`, report, directory 4.
 
 ## Directories
 
@@ -45,7 +45,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d03-F` and `d03-spec`, see above.
+Only `d03-spec`.
 
 ## Tools of mine, outside the repo
 
