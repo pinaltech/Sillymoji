@@ -12,7 +12,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - Directories 1 to 7 and the letter scale fix are done and on `main`.
 - Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
-- Directory 8, step 4: five artists running (second look). Next is step 5, reviewing every changed design.
+- Directory 8, step 4: five artists running (second look, workflow run `d650cf1b`). Next is step 5, reviewing every changed design.
 
 ## Directories
 
