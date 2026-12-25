@@ -10,7 +10,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directory 1 is done and on `main`.
-- Directory 2, step 4: five artists running. Next is step 5, reviewing every changed design.
+- Directory 2, step 6/7: all five lanes reviewed and merged in `../worktrees/sillymoji-d02-int` (`polish/d02-int`, merge 7433891f). Unused helpers removed. Running: follow-up artist `d02-F` (cwd the integration worktree; `1f304 1f30d 1f6a5 1f6a6`, roofs of `26ea 1f689`, stripes of `1f68c 1f68e 1f690 1f69a 1f69b`) and `spec-reviewer` `d02-spec` (cwd the detached copy `../worktrees/sillymoji-d02-spec`, input `../worktrees/notes/d02-spec/proposals.md`).
+- Then: look at the follow-up, paste accepted texts, checks, squash, land, clean up, directory 3 (`d03.py` still to be written).
 
 ## Directories
 
@@ -44,9 +45,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 2, workflow run `089b7e99-1a2f-4c88-bca5-64ff7bb33849`, five children `d02-A` to `d02-E` (child run ids via `subagent_status`).
-Worktrees `../worktrees/sillymoji-d02-<L>`, branches `polish/d02-<L>`, notes and briefs `../worktrees/notes/d02-<L>/`.
-A buildings (28), B road vehicles (28), C rail, planes, signals, water and air (47), D places (39), E sky and time (79, of which 24 clocks).
+`d02-F` and `d02-spec`, see above. The five d02 artists are done.
 
 ## Tools of mine, outside the repo
 
@@ -62,6 +61,10 @@ A buildings (28), B road vehicles (28), C rail, planes, signals, water and air (
 - Grooves and strands: two or three faint ones per part. More reads as hair.
 - Marks around a tube or can run edge to edge and curve like its visible end.
 - A stacked solid is one wall shape under one top shape. Two shifted copies leave kinks at the ends.
+- Clip stripes, seams and window bars to their part so they run edge to edge. A pill or round cap that stops short, or sticks out, reads as a sticker.
+- Look for a sibling's treatment before inventing one (roof tiles, window bars, door seams): one construction per kind of thing across the whole directory.
+- Rims on dark objects: narrow and quiet. The default `dark_rim()` is too wide for anything under 80px and glows on white.
+- Two dots over a bar, or a seam under two lamps, read as a face. Check every new dot and line against what is already there.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -75,7 +78,7 @@ None yet.
 ## For later directories
 
 - d04 `08-objects`, to follow the new R12: `1f941` (hoop should follow the head's front edge, `media.py`), `1f526` (grip lines, `light.py`), `1f52d` (gold rings, slight curve, `tools.py`).
-- Propose in the next spec review: §06 category table still says "Crisp Wet Glaze" for food, against the matte rule; stale `scripts/lint-svg.ts` and old `src/` paths in §15.5, §27, §28.
+- d05 `09-symbols`, own task for one lane: `symlib.f()` rounds the glyph matrix in `Shape.render()` and `_outline()` to two decimals, so outlined letters are up to 20% too large or small and about 1px off centre. Fix it with six significant digits, keep the letter sizes people see now (adjust the `size` arguments), and correct the centring. Reaches symbols, objects, activities, travel (`$` 1f3e6, `H` 1f3e8, `24` 1f3ea have shifted centres in `travel/build.py` to cancel it) and extended waves. Details in `../worktrees/notes/d02-A/shared.md`.
 
 ## Decisions
 
