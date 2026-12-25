@@ -36,9 +36,9 @@ def eyes_right():
     d = Doc(
         EYES,
         title,
-        "Lineless Sillymoji eyes looking right emoji (RGI directional ZWJ sequence 1F440 200D 27A1): a pair of glossy eyes "
-        "with dark plum lenses turned to the right, shaded with matte-satin ramps lit from the upper left at 315 degrees with unmirrored "
-        "catchlights, a soft bounce and warm contact shadow, no outlines.",
+        "Lineless Sillymoji eyes looking right emoji (RGI directional ZWJ sequence 1F440 200D 27A1): a pair of white eyeballs "
+        "with a periwinkle hem and glossy dark plum lenses turned to the right, lit from the upper left at 315 degrees with unmirrored "
+        "catchlights and a warm amber glow at the bottom of each lens, no outlines.",
     )
     d.add(layer("layer-body-part", *(B.eye_ball(d, 38, 62, 21, 30, (6, 4), "l") + B.eye_ball(d, 90, 62, 21, 30, (6, 4), "r"))))
     return d

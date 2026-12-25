@@ -129,7 +129,7 @@ BODY_SOLID = {
     "1fac1": ("a pair of pink lungs with lobe fissures and a branching airway", B.doc_lungs),
     "1f9b7": ("a white molar tooth with an enamel line above two darker roots", B.doc_tooth),
     "1f9b4": ("an ivory bone with a cleft in each end", B.doc_bone),
-    "1f440": ("a pair of glossy eyes glancing to the left", B.doc_eyes),
+    "1f440": ("a pair of white eyeballs with a periwinkle hem and glossy dark plum lenses turned to the left", B.doc_eyes),
     "1f441": ("a single glossy blue eye", B.doc_eye),
     "1f445": ("a rosy tongue with a centre groove", B.doc_tongue),
     "1f444": ("closed rosy lips", B.doc_mouth),
@@ -174,7 +174,9 @@ def build_hand_or_body(stem, name):
         if fn in ("mech_arm", "mech_leg"):
             pose = B.pose_mech_arm() if fn == "mech_arm" else B.pose_mech_leg()
             return H.build_pose(stem, title, pose, (METAL,), f"Lineless Sillymoji {name.lower()} emoji: {what}, brushed silver metal (Shader 8) lit from the upper left with a periwinkle bounce.")
-        d = Doc(stem, title, f"Lineless Sillymoji {name.lower()} emoji: {what}, shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow, no outlines.")
+        finish = ("lit from the upper left at 315 degrees with unmirrored catchlights and a warm amber glow at the bottom of each lens" if base == "1f440"
+                  else "shaded with matte-satin ramps lit from the upper left at 315 degrees with a soft bounce and warm contact shadow")
+        d = Doc(stem, title, f"Lineless Sillymoji {name.lower()} emoji: {what}, {finish}, no outlines.")
         d.add(layer("layer-body-part", *fn(d)))
         return d
     return None
