@@ -64,3 +64,12 @@ More than expected, because many flags differed from the official design. Each l
 - **Tried and dropped:** neck tendons and a nape fold on `1f9b2`, five strands on `1f9b3`, coils that close a lobe into a ball.
 - **Spec:** the dark hair ramp in §4.5 now shows the real token values; one rule in §21.2 is shorter. Rejected: rules for curls and strand counts.
 
+## 8. `regular/01-smileys-emotion`: 59 of 172 designs changed (a14c3bad, spec 45290426)
+
+A second look: only named faults, no new detail. Eleven more glyphs changed in their description only.
+
+- **Changed:** temple sweat starts at the outline of the face (`1f605 1f613 1f625 1f630 1f975`); the thumbs of seven faces with hands grow out of the palm; shadows of props, brows and clouds no longer fall on the background; violet, red and brown faces have brow and mouth shadows in their own colour instead of orange; seams and cracks reach their edges (`1f48b 1f48c 1f494 2764-200d-1fa79`); one smooth outline on the monkeys' hands.
+- **Kept:** all plain hearts and bubbles, the plain faces, all eyes, brows and expressions.
+- **Tried and dropped:** a round start on the sweat streams, a cover for the hairline behind the tongues (it drew a red frame), a clipped nose tip on `1f47a`.
+- **Spec:** nine proposals accepted with tighter wording: §5.4b (sweat), §12.8 (blushes and shadows are clipped), §12.7 (opaque cloud hem), §07 (the anchors' wider eye halo is locked), Shader 4 (own-colour shadows), §14.4 (`1f4a2` and `1faef` as drawn). Rejected: translucent shade in §12.10, monkey hands, cracked hearts.
+- **Doubtful:** the sweat streams are the most visible change.

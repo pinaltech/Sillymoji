@@ -9,14 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 7 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 8, step 6/7.** The five lanes (44 drawings) are reviewed, approved and merged in `../worktrees/sillymoji-d08-int`
-  (branch `polish/d08-int`, merge 538e611b). Nothing is waiting to be sent back.
-  - Running there: follow-up artist `d08-F`, run `99006b55-3f38-4322-b869-86d5e977fa0f`, brief in its session, notes `../worktrees/notes/d08-F/`:
-    sweat streams on `1f605 1f613 1f625 1f630 1f975`, thumb root in `face_flat_hand()`, `cloud_puffs()` shadow clip, `crown_glow()`
-    units, leaked shadows. Don't commit in that worktree while it runs.
-  - `spec-reviewer` for d08 is finished. Its accepted texts are not pasted yet.
-- Directories 9 and 10 are cut (`d09.py`, `d10.py`), checked, and ready to launch.
+- Directories 1 to 8 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 9, step 3/4:** lanes from `d09.py`, launching.
 
 ## Directories
 
@@ -29,8 +23,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 5 | `regular/09-symbols` | 224 | done |
 | 6 | `regular/10-flags` | 270 | done |
 | 7 | `regular/03-components` | 9 | done |
-| 8 | `regular/01-smileys-emotion` | 172 | in progress |
-| 9 | `regular/04-animals-nature` | 161 | todo |
+| 8 | `regular/01-smileys-emotion` | 172 | done |
+| 9 | `regular/04-animals-nature` | 161 | in progress |
 | 10 | `regular/02-people-body` | 390 | todo |
 | 11 | `preview/02-people-body` | 1 | todo |
 | 12 | `preview/04-animals-nature` | 2 | todo |
@@ -50,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only `d08-F`, see above. The worktrees `sillymoji-d08-A` to `-E` and `-spec` are finished with; `land.sh d08` removes them.
+Directory 9, lanes A to E, worktrees `../worktrees/sillymoji-d09-<lane>`; run ids below once launched.
 
 ## Tools of mine, outside the repo
 
@@ -91,6 +85,7 @@ Only `d08-F`, see above. The worktrees `sillymoji-d08-A` to `-E` and `-spec` are
 - `DARK_RIM` in `objlib.py` takes `(opacity, (dx, dy))` for a narrow object; ask for an entry in shared.md.
 - Letters and digits stay as they are: their size is fixed in the symbols directory.
 - Shadows and blushes are clipped to the surface they fall on: a blur that leaks onto the background is invisible to lint. Scan for soft paint outside the silhouette (`python3 /home/julia/Work/PinalTech/worktrees/tools/leak.py DIR` does it).
+- A contact shadow is a dark shade of the surface's own colour (Shader 4), never orange on violet, red, white or brown.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -101,6 +96,7 @@ Only `d08-F`, see above. The worktrees `sillymoji-d08-A` to `-E` and `-spec` are
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d08: §5.4b (sweat roots), §12.8 (blushes and shadows clipped), §12.7 (opaque cloud hem), §07 (anchor halos locked), Shader 4 (shadow in the surface's own colour), Shader 5 shortened, §14.4 anger symbol and fight cloud. Rejected: translucent shade in §12.10, monkey hands, cracked hearts.
 - d07: §4.5 dark hair row and column title, §21.2 cropped subjects shortened. Rejected: curl and strand rules.
 
 ## Revisit list
@@ -135,12 +131,9 @@ Only `d08-F`, see above. The worktrees `sillymoji-d08-A` to `-E` and `-spec` are
 
 ## Next steps
 
-1. When `d08-F` ends: look at its glyphs (`review.py --base 538e611b sheet`, 460px, both themes) and read its report. Then in `sillymoji-d08-int`:
-   `python3 ../tools/paste_spec.py <artifacts>/b4e0e936-9222-4660-8705-9355ba92e648_spec-reviewer_output.md`, commit, and resume `d08-F` to change the orange
-   brow and mouth shadows of `1f608 1f47f` (violet faces) to dark violet, and of `1f479 1f621 1f92c 1f4a9` to dark crimson or dark brown (Shader 4).
-2. Look, `lint`, `count.py`, CHANGELOG line above "Tidier hair swatches", commit, `land.sh d08 src/regular/01-smileys-emotion "fix(smileys): ..." "docs(spec): ..."`,
-   section 8 in the report, board, commit.
-3. Directory 9: `python3 ../worktrees/tools/d09.py`, `lanes.py d09.json`, then launch five artists. Then directory 10 the same way (step 5 there also needs `tones`).
+1. Directory 9: when all five artists end, follow the routine below. The spec review of d08 already named `1f423` and `1f41b` (both are in the briefs).
+2. Directory 10: `python3 ../worktrees/tools/d10.py`, `lanes.py d10.json`, launch (step 5 there also needs `tones`).
+3. Cut directories 11 to 14 (contests, together five designs) while directory 10 runs.
 
 The routine that works, per directory (NN):
 1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
