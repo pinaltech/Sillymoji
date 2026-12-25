@@ -9,15 +9,15 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directory 1, step 7: accepted spec texts are committed on `polish/d01-int`. One artist (`d01-F`, cwd the integration worktree) makes `1f9c6 1f95a 1f958 1fad3` follow them. Then: look, squash into the final commits, fast-forward `main`, clean up, report.
-- Directory 2 lanes are cut: `../worktrees/tools/d02.py` writes `d02.json`. Rerun it just before the launch so the briefs get the newest lessons, then `lanes.py d02.json`.
+- Directory 1 is done and on `main`.
+- Directory 2, step 4: five artists running. Next is step 5, reviewing every changed design.
 
 ## Directories
 
 | # | Directory | Designs | State |
 |--:|:--|--:|:--|
-| 1 | `regular/05-food-drink` | 132 | in progress |
-| 2 | `regular/06-travel-places` | 221 | todo |
+| 1 | `regular/05-food-drink` | 132 | done |
+| 2 | `regular/06-travel-places` | 221 | in progress |
 | 3 | `regular/07-activities` | 85 | todo |
 | 4 | `regular/08-objects` | 268 | todo |
 | 5 | `regular/09-symbols` | 224 | todo |
@@ -82,6 +82,6 @@ None yet.
 
 ## Next steps
 
-1. When the d01 artists finish: review `sheet` of each worktree at 300px, send faults back, then merge in an integration worktree.
-2. Spec proposals of d01 to one `spec-reviewer`.
-3. Checks, commit, fast-forward `main`, clean up, report, directory 2.
+1. When the d02 artists finish: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Send faults back with `subagent_resume` on the child run id.
+2. Merge the approved lanes into `../worktrees/sillymoji-d02-int`, apply good shared requests, one `spec-reviewer` on all proposals.
+3. Checks (also world, preview and extended regen), squash with `git reset --soft main` into one artwork and one spec commit, `--ff-only`, clean up, report, directory 3.
