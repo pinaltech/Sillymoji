@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 13 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 14, step 7:** picked inukshuk E, committed in `../worktrees/sillymoji-d14-int`. A `spec-reviewer` judges the stone rule. Then paste, land, directory 15.
+- Directories 1 to 14 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 15, step 4:** five artists running (lanes from `d15.py 15`).
 
 ## Directories
 
@@ -29,8 +29,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 11 | `preview/02-people-body` | 1 | done |
 | 12 | `preview/04-animals-nature` | 2 | done |
 | 13 | `preview/05-food-drink` | 1 | done |
-| 14 | `preview/06-travel-places` | 1 | in progress |
-| 15 | `extended/01-smileys-emotion` | 13 | todo |
+| 14 | `preview/06-travel-places` | 1 | done |
+| 15 | `extended/01-smileys-emotion` | 13 | in progress |
 | 16 | `extended/02-people-body` | 29 | todo |
 | 17 | `extended/04-animals-nature` | 9 | todo |
 | 18 | `extended/05-food-drink` | 1 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer` in `sillymoji-d14-spec`.
+Directory 15, lanes A to E, worktrees `../worktrees/sillymoji-d15-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -105,6 +105,7 @@ Only the `spec-reviewer` in `sillymoji-d14-spec`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d14: Shader 6 wording. Rejected: a rule for loose stones.
 - d13: §25.2 shortened. Rejected: glass edge past the liquid line.
 - d12: §12.8 (a contact shadow is never lighter than its surface; `shadow=` in `objlib.P()`), two shortenings.
 - d10: §12.10 (a trim fills the outline), §15.6 (garment parts along the outline, kiss), §15.7 (busts too, hips against the hem), R15 (skin), §15.5 rule 14 shade values, §15 shortened. Rejected: recipes for soles and shirts, thumb shadow, heart shadow.
@@ -127,7 +128,6 @@ Only the `spec-reviewer` in `sillymoji-d14-spec`.
 - d16 `extended/02-people-body`: the dark hands (`1f59a` to `1f59d`, `1f5a0` to `1f5a3`) carry a lavender glow outline all round, while the regular set dropped such glows. Try the narrow inner rim of §20 instead.
 - d19 `extended/06-travel-places`: bring vehicles (`26cd 26d0 26df 1f6f1 1f6f2`), planes (`1f6e6` to `1f6ea`), towers (`26eb 1f6d4`), lighthouse `26ef`, headstone `26fc` and moons in line with their polished regular siblings (door nets, full-length stripes, roof tiles, seams).
 - d15 `extended/01-smileys-emotion`: bubbles `1f5e9 1f5ea 1f5eb 1f5ec 1f5ed 1f5ee` mirror the regular ones; check after d08.
-- d11 to d14 (preview) hold five designs in four directories, all contests; their lanes need `contest: true`.
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
@@ -148,7 +148,6 @@ Only the `spec-reviewer` in `sillymoji-d14-spec`.
 
 ## Next steps
 
-3. Directories 11 to 14 are contests: `python3 ../worktrees/tools/d11.py 11` (or 12, 13, 14), then `lanes.py d11.json` and so on. My own faults on the current art: `1f6da`: the cracks float in mid-stone instead of starting at an edge, and there is no shade under the stones; `1facb`: leaves without veins, short petal veins; `1faca`: round-capped wing lines that float, the second leg is hidden; `1f440-200d-27a1` looks right.
 4. Directories 15 to 19 are cut too: `python3 ../worktrees/tools/d15.py 15` (to 19), then `lanes.py` (17 and 18 are contests). `../worktrees/tools/extmap.py DIR` (with `.venv/bin/python`) maps extended designs to generator lines.
 5. Directories 20 and 21 are cut: `python3 ../worktrees/tools/d20.py 20` (or 21), then `lanes.py`. Directory 22: `python3 ../worktrees/tools/d22.py`. If `/tmp/o7.txt`, `o8` or `o9` are gone, the scripts rebuild them.
 6. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags); `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.

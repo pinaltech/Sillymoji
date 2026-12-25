@@ -113,3 +113,9 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - Five artists, one bottle (`1fa7f`); I took the quietest version. All five saw the same faults: two level bubbles over a round ruby read as a face, the glass edge stopped at the liquid line, and the ruby looked like a cube.
 - **Changed:** the glass wall runs all round, the liquid surface ends at the glass, the ruby has a flat top with facets, the bubbles sit low and off centre, the foot has a seam.
 - **Spec:** one proposal on glass edges rejected, because §25.2 and R20 cover it. One repeated sentence in §25.2 is gone.
+
+## 14. `preview/06-travel-places`: 1 of 1 design changed (fd60d001, spec d12d9065)
+
+- Five artists, one inukshuk (`1f6da`), and five nearly equal answers; I took the calmest.
+- **Changed:** each stone has a lit top and a shaded side like the rock `1faa8`, casts a shadow on the stone it rests on, and two cracks start at an edge instead of five floating strokes.
+- **Spec:** a rule for loose stones was rejected, because existing rules cover it. One sentence in Shader 6 read as if it forbade such planes and is now precise.
