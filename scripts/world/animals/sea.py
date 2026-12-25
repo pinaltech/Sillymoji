@@ -1,4 +1,5 @@
 import math
+import re
 """Amphibian, reptiles, dragons, dinosaurs and marine life (27)."""
 from animals.kit import *
 from reg import sym
@@ -13,6 +14,18 @@ RAMP_SHARK = dict(highlight="#B0C4E0", core="#748EB8", falloff="#4B6691", deep="
 RAMP_SHELL_WARM = dict(highlight="#FFF0D8", core="#F0C79C", falloff="#CF9568", deep="#945B3C", bounce="#F7D8B6")
 RAMP_APERTURE = dict(highlight="#FF9AC2", core="#D64982", falloff="#8F1E50", deep="#520D2E", bounce="#E872A4")
 RAMP_FAR_GREEN = dict(highlight="#78CF8E", core="#209B6A", falloff="#0E735E", deep="#084745", bounce="#4CB88C")
+
+
+def _shift(d, dx, dy):
+    """Translate an absolute M/L/C/Q/Z path."""
+    n = iter(range(10 ** 6))
+    return re.sub(r"-?\d+(?:\.\d+)?", lambda m: f(float(m.group()) + (dy if next(n) % 2 else dx)), d)
+
+
+def _but(belly, dx=0, dy=1.5):
+    """Clip for the coat above a pale belly: it ends 1.5px under the seam, so no dark hairline shows along the shared outline (12.10).
+    `belly` runs clockwise and leaves the silhouette everywhere but at the seam."""
+    return outside(_shift(belly, dx, dy))
 
 
 def _taper_pts(pts, w0, w1):
@@ -104,7 +117,9 @@ def _(g):
     body = _taper_pts(_sample_catmull(pts, segs=6), 24, 6)
     L(g, "M 14 39 L 9 40 L 5 36 M 9 40 L 6 45", 3.0, "red", sh=False, flat=True)
     head_d = "M 12 36 C 12 24 22 17 34 18 C 46 19 52 26 50 34 C 48 44 38 48 28 47 C 18 46 12 43 12 36 Z"
-    P(g, Shape().fill(body).fill(head_d), "green", sh=True, bbox=(12, 14, 118, 118), gloss=True, crown=0.62)
+    # the bend is tighter than the body is wide: a round fillet covers the cusp on its inner edge
+    fillet = "M 91.45 42.91 C 93.7 45.6 92.8 51.5 90.09 53.69 L 98 57 L 100 44 Z"
+    P(g, Shape().fill(body).fill(head_d).fill(fillet), "green", sh=True, bbox=(12, 14, 118, 118), gloss=True, crown=0.62)
     dense = _sample_catmull(pts, segs=6)
     for i in (5, 13, 23, 32, 46, 57, 62):
         (ax, ay), (x, y), (bx, by) = dense[i - 1], dense[i], dense[i + 1]
@@ -114,9 +129,12 @@ def _(g):
         at = lambda k, v: f"{f(x + ux * k - uy * v * hw * 1.15)} {f(y + uy * k + ux * v * hw * 1.15)}"
         w = 0.6 + hw * 0.2
         I(g, f"M {at(-w, -1)} Q {at(w * 0.6, 0)} {at(-w, 1)} L {at(w, 1)} Q {at(w * 2.6, 0)} {at(w, -1)} Z", "#0D696B", op=0.4, clip=body)
-    for x, y, a in ((74, 25, 4), (101, 53, 100), (68, 68, -4), (30, 89, 90), (68, 108, -2)):
-        I(g, Shape().fill(rpoly([(x - 9, y), (x, y - 7.5), (x + 9, y), (x, y + 7.5)], 2.4)).tf(R(a, x, y)), "#E4F76A", clip=body)
-        I(g, Shape().disc(x, y, 2.6), "#0D696B", clip=body)
+    # Diamonds ride the spine and shrink with the body, so the outline never cuts one
+    for i in (9, 19, 27, 39, 51):
+        (ax, ay), (x, y), (bx, by) = dense[i - 1], dense[i], dense[i + 1]
+        h = min(7.5, 0.88 * (12 - 9 * i / (len(dense) - 1)))
+        I(g, Shape().fill(rpoly([(x - 1.2 * h, y), (x, y - h), (x + 1.2 * h, y), (x, y + h)], 0.32 * h)).tf(R(math.degrees(math.atan2(by - ay, bx - ax)), x, y)), "#E4F76A", clip=body)
+        I(g, Shape().disc(x, y, 0.35 * h), "#0D696B", clip=body)
     eye(g, 29, 29, 5.6)
     I(g, Shape().disc(16.5, 33, 1.7), "#0D5A58")
     I(g, "M 13.5 40 Q 22 44 31 40", INKC, w=2.2)
@@ -136,10 +154,11 @@ def _(g):
     # Small fiery golden-orange forehead crest tuft
     P(g, rpoly([(57, 35), (64, 21), (71, 35)], 2.5), "orange", sh=False, bbox=(56, 20, 72, 36))
     # Head & flared snout
-    head(g, "green", cy=72, rx=44, ry=40)
+    muz_d, head_d = ell(64, 93, 31, 20), ell(64, 72, 44, 40)
+    head(g, "green", cy=72, rx=44, ry=40, clip=outside(ell(64, 93.5, 29.5, 19)))
     for x, y in ((55, 40), (64, 40), (73, 40), (59.5, 46.4), (68.5, 46.4), (64, 52.8)):
         I(g, arc(x, y, 3.7, 15, 165), "#0D7F5E", w=1.9, op=0.55)
-    P(g, ell(64, 92, 31, 19), "lime", sh=False, bbox=(33, 73, 95, 111), gloss=False)
+    P(g, muz_d, "lime", sh=False, clip=head_d, bbox=(33, 73, 95, 111), gloss=False)
     # Golden slit dragon eyes with sculpted green brow ridges
     for s in (-1, 1):
         P(g, ell(64 + s * 18, 60, 10.5, 7.8), "yellow", sh=False, bbox=(34, 52, 94, 68), gloss=True)
@@ -163,8 +182,8 @@ def _(g):
     pts = [(40, 40), (62, 36), (90, 34), (105, 52), (92, 72), (62, 74), (36, 82), (34, 100), (54, 110), (80, 106), (98, 92)]
     dense = _sample_catmull(pts, segs=6)
 
-    def leg(x0, y0, x1, y1, ramp, sh):
-        P(g, ribbon_d([(x0, y0), ((x0 + x1) / 2 - 3, (y0 + y1) / 2), (x1, y1)], 13, 9), ramp, sh=sh, bbox=(x1 - 12, y0 - 8, x0 + 12, y1 + 10), gloss=False)
+    def leg(x0, y0, x1, y1, ramp, sh, bend=3, w=(13, 9)):
+        P(g, ribbon_d([(x0, y0), ((x0 + x1) / 2 - bend, (y0 + y1) / 2), (x1, y1)], *w), ramp, sh=sh, bbox=(x1 - 12, y0 - 8, x0 + 12, y1 + 10), gloss=False)
         for dx in (-6, 0, 6):
             L(g, f"M {x1} {y1 + 1} L {x1 + dx - 1} {y1 + 8}", 3.4, RAMP_GOLD_HORN, sh=False, flat=True)
 
@@ -182,7 +201,7 @@ def _(g):
     P(g, "M 98 94 C 99 88 103 85 108 85 C 109 81 111 79 114 77 C 113 84 116 88 112 93 C 109 97 103 98 98 94 Z", "yellow", sh=False, flat=True)
     body = _taper_pts(dense, 23, 8)
     P(g, body, "green", sh=True, bbox=(22, 22, 118, 122), gloss=True, crown=0.62)
-    I(g, smooth_d(pts[1:]), "#9CF568", w=4.6, op=0.7, clip=body)
+    I(g, smooth_d(pts), "#9CF568", w=4.6, op=0.7, clip=body)
     for i in range(8, len(dense) - 3, 2):
         (ax, ay), (x, y), (bx, by) = dense[i - 1], dense[i], dense[i + 1]
         n = math.hypot(bx - ax, by - ay)
@@ -190,7 +209,7 @@ def _(g):
         nx, ny = -uy * 2.8, ux * 2.8
         I(g, rpoly([(x - nx - ux, y - ny - uy), (x + nx - ux, y + ny - uy), (x + nx + ux, y + ny + uy), (x - nx + ux, y - ny + uy)], 0.3), "#12A05F", op=0.75)
     leg(58, 74, 52, 90, "green", True)
-    leg(92, 102, 100, 112, "green", True)
+    leg(92, 102, 100, 112, "green", True, bend=0, w=(12.4, 10.4))
     for d in ("M 40 24 C 48 10 58 8 66 12", "M 46 32 C 56 22 64 22 72 26"):
         L(g, d, 5.4, RAMP_GOLD_HORN, sh=True, flat=False)
     P(g, "M 38 22 C 52 20 60 26 64 34 C 58 34 56 36 60 44 C 52 42 50 44 50 52 C 42 46 36 40 38 22 Z", "orange", sh=True, bbox=(36, 20, 64, 52))
@@ -215,7 +234,7 @@ def _(g):
     # Unified head with distinct snout + graceful neck + plump torso + sweeping tapered outward tail (ZERO drooping seam!)
     body_d = (
         "M 10 24 C 10 17 18 14 28 14 C 36 14 40 19 40 26 "
-        "C 40 36 44 50 54 56 C 70 52 94 56 106 72 "
+        "C 40 37 46 53.9 55 55.4 C 63 56.7 92 50 106 72 "
         "C 112 78 117 82 120 78 C 117 88 106 94 94 92 "
         "C 76 96 58 94 50 86 C 42 74 36 62 30 50 "
         "C 25 40 24 34 22 32 C 15 32 10 29 10 24 Z"
@@ -284,7 +303,7 @@ def _(g):
     # Water fountain spout
     for s in (-1, 1):
         L(g, f"M 44 45 C {44 + s * 1} 26 {44 + s * 6} 13 {44 + s * 15} 14 C {44 + s * 22} 15 {44 + s * 25} 21 {44 + s * 26} 27", 5.2, "glass", sh=False, flat=False, bbox=(16, 10, 72, 48))
-        I(g, f"M 44 42 C {44 + s * 1} 26 {44 + s * 6} 15 {44 + s * 14} 16 C {44 + s * 19} 17 {44 + s * 22} 21 {44 + s * 23} 25", "#E6FCFF", w=1.6, op=0.8)
+        I(g, f"M {44 + s * 0.6} 42 C {44 + s * 1.8} 27 {44 + s * 6.6} 14.2 {44 + s * 14.8} 15 C {44 + s * 21} 16 {44 + s * 23.6} 21 {44 + s * 24.6} 25.4", "#E6FCFF", w=1.6, op=0.8)
         P(g, drop_d(44 + s * 28, 33, 3.4), "glass", sh=False, bbox=(44 + s * 28 - 4, 28, 44 + s * 28 + 4, 38))
         P(g, drop_d(44 + s * 21, 36, 2.3), "glass", sh=False, bbox=(44 + s * 21 - 3, 32, 44 + s * 21 + 3, 40))
     P(g, drop_d(44, 12, 2.4), "glass", sh=False, bbox=(41, 8, 47, 16))
@@ -294,9 +313,10 @@ def _(g):
         f"{fluke_path(106, 59, 22, '107 67')} "
         "C 104 82 96 96 78 102 C 58 108 36 106 24 100 C 14 96 10 88 10 78 Z"
     )
-    P(g, whale_d, "blue", sh=True, bbox=(10, 40, 120, 108), gloss=True, crown=0.7)
+    belly = "M 4 77.8 L 10 82 C 30 96 72 98 96 86 L 108 80 L 112 124 L 0 124 Z"
+    P(g, whale_d, "blue", sh=True, clip=_but(belly), bbox=(10, 40, 120, 108), gloss=True, crown=0.7)
     # Cool ice-blue shaded belly clipped cleanly inside whale_d (separates cleanly on #FFFFFF!)
-    P(g, "M 10 82 C 30 96 72 98 96 86 L 94 110 H 10 Z", RAMP_ICE_BELLY, sh=False, clip=whale_d, bbox=(10, 82, 98, 108), gloss=False, crown=0.45)
+    P(g, belly, RAMP_ICE_BELLY, sh=False, clip=whale_d, bbox=(10, 82, 98, 108), gloss=False, crown=0.45)
     P(g, Shape().fill(ell(62, 84, 15, 7)).tf(R(-20, 62, 84)), "navy", sh=True, bbox=(46, 74, 78, 94), gloss=True)
     eye_s(g, 29, 70, 3.4)
     I(g, "M 14 82 Q 22 90 34 88", INKC, w=2.4)
@@ -310,14 +330,15 @@ def _(g):
         f"{fluke_path(106, 56, 20, '106 68')} "
         "C 102 84 90 100 68 106 C 48 110 30 108 18 100 C 10 95 8 88 8 80 Z"
     )
-    P(g, whale_d, "blue", sh=True, bbox=(8, 36, 122, 110), gloss=True, crown=0.7)
+    belly = "M 0 78.4 L 8 84 C 28 98 72 100 98 84 L 110 76.6 L 114 124 L 0 124 Z"
+    P(g, whale_d, "blue", sh=True, clip=_but(belly), bbox=(8, 36, 122, 110), gloss=True, crown=0.7)
     for x, y, rx, ry in ((40, 52, 4.4, 2.8), (52, 47.6, 2.8, 1.9), (54, 57.4, 3.4, 2.3), (67, 50.4, 4.8, 3), (79, 56.4, 3, 2.1), (73, 64, 4, 2.7), (86, 66.4, 3.8, 2.6)):
         I(g, ell(x, y, rx, ry), "#1558CC", op=0.42)
     # Ice-blue belly strictly clipped inside whale_d (crisp lower edge on #FFFFFF!)
-    P(g, "M 8 84 C 28 98 72 100 98 84 L 100 112 H 8 Z", RAMP_ICE_BELLY, sh=False, clip=whale_d, bbox=(8, 82, 100, 110), gloss=False, crown=0.45)
+    P(g, belly, RAMP_ICE_BELLY, sh=False, clip=whale_d, bbox=(8, 82, 100, 110), gloss=False, crown=0.45)
     # All baleen belly grooves strictly clipped inside whale_d (ZERO vertical seam at x=16!)
     for y in (91, 96, 101):
-        I(g, f"M 10 {y} Q 52 {y + 9} 94 {y - 4}", "#6E8EC4", w=1.6, op=0.68, clip=whale_d)
+        I(g, f"M 6 {y - 1} Q 52 {y + 10} 104 {y - 4.6}", "#6E8EC4", w=1.6, op=0.68, clip=whale_d)
     P(g, Shape().fill(ell(58, 85, 16, 7)).tf(R(-24, 58, 85)), "navy", sh=True, bbox=(42, 74, 74, 96), gloss=True)
     eye_s(g, 24, 68, 3.4)
     I(g, "M 10 82 Q 20 86 34 82", INKC, w=2.4)
@@ -334,11 +355,12 @@ def _(g):
         "C 112 92 112 98 106 98 C 102 94 100 90 99 86 "
         "C 84 74 70 62 56 54 C 44 56 30 56 20 52 C 13 52 10 50 10 47 Z"
     )
-    P(g, dolph_d, "blue", sh=True, bbox=(10, 14, 120, 98), gloss=True, crown=0.68)
+    belly = "M 4 48.9 L 14 50 C 32 52 46 50 58 48 C 72 56 88 71 99.3 86.3 L 88 124 L 0 124 Z"
+    P(g, dolph_d, "blue", sh=True, clip=_but(belly, -0.6, 1.4), bbox=(10, 14, 120, 98), gloss=True, crown=0.68)
     # Soft sky-blue belly clipped strictly inside dolph_d (crisp contour on #FFFFFF!)
-    P(g, "M 14 50 C 32 52 46 50 58 48 C 72 56 88 70 102 86 L 94 96 C 72 80 54 64 36 62 L 14 54 Z", RAMP_ICE_BELLY, sh=False, clip=dolph_d, bbox=(14, 48, 104, 96), gloss=False, crown=0.45)
+    P(g, belly, RAMP_ICE_BELLY, sh=False, clip=dolph_d, bbox=(14, 48, 104, 96), gloss=False, crown=0.45)
     # Smooth downward-sweeping pectoral flipper integrated into lower flank
-    P(g, "M 48 52 C 44 64 46 74 56 76 C 58 68 58 58 54 52 Z", "blue", sh=True, bbox=(44, 52, 60, 76), gloss=False)
+    P(g, "M 47.6 50 C 44 62 45.6 73.6 56 76 C 58.4 68 58.4 58 55.4 50 C 53.6 45.4 49.2 45.4 47.6 50 Z", "blue", sh=True, bbox=(44, 46, 60, 76), gloss=False)
     eye_s(g, 31, 37, 2.8)
     I(g, "M 13 48 Q 22 50 30 46", INKC, w=2.0)
 
@@ -354,12 +376,15 @@ def _(g):
         "C 116 76 120 80 118 88 C 112 86 106 82 102 78 "
         "C 90 92 72 102 48 104 C 28 104 14 96 10 88 C 8 84 8 80 8 76 Z"
     )
-    P(g, orca_d, RAMP_ORCA, sh=True, bbox=(8, 14, 120, 104), gloss=False, crown=0.58)
-    # Iconic white lower belly sweeping smoothly up into classic rear flank saddle patch (ice-blue shaded bottom so crisp on #FFFFFF!)
     belly_flank = (
-        "M 10 80 C 26 90 48 92 62 84 C 72 74 84 70 92 75 "
-        "C 90 84 80 90 70 96 C 54 106 28 106 10 92 Z"
+        "M 4 75.4 L 10 80 C 26 90 48 92 62 84 C 72 74 84 70 92 75 "
+        "C 90 84 80 92 67.5 100.6 L 62 124 L 0 124 Z"
     )
+    # belly_flank inset by 1.5: the saddle turns back on itself, so a shifted copy would open a gap behind it
+    under = "M 4 77 L 9.4 81.6 C 26 91.6 48 93.6 62.8 85.6 C 72.8 75.9 83 72.2 90.1 76.2 C 88 83.2 78.8 90.6 66.2 99.2 L 60 124 L 0 124 Z"
+    P(g, orca_d, RAMP_ORCA, sh=True, clip=_but(under, 0, 0), bbox=(8, 14, 120, 104), gloss=False, crown=0.58)
+    # Iconic white lower belly sweeping smoothly up into classic rear flank saddle patch (ice-blue shaded bottom so crisp on #FFFFFF!)
+    rim_all(g, op=0.52, k=(2.4, 2.8), color="#B8C8FF")
     P(g, belly_flank, RAMP_ICE_BELLY, sh=False, clip=orca_d, bbox=(10, 70, 94, 106), gloss=False, crown=0.45)
     # Crisp oval white eye patch positioned accurately just behind & slightly above the eye!
     P(g, Shape().fill(ell(40, 56, 9.5, 4.8)).tf(R(-12, 40, 56)), "white_fur", sh=False, bbox=(30, 50, 50, 62), gloss=False)
@@ -367,7 +392,6 @@ def _(g):
     P(g, "M 36 80 C 38 94 48 104 58 102 C 58 92 54 84 46 78 Z", RAMP_ORCA, sh=True, bbox=(36, 78, 58, 104), gloss=False, crown=0.55)
     eye_s(g, 24, 64, 3.0)
     I(g, "M 10 78 Q 20 82 30 78", "#E6EEFF", w=1.6, op=0.45)
-    rim_all(g, op=0.52, k=(2.4, 2.8), color="#B8C8FF")
 
 
 @sym("1f9ad", "seal: a streamlined curved grey seal in left-facing view with a unified smooth neck, a tapered rear lifting into two small hind flippers, short swept-back front flippers, plump muzzle pads and subtle whiskers")
@@ -381,8 +405,9 @@ def _(g):
     # Hind flippers and body are one silhouette so no seam shows at the ankle
     paddle = "M 90 80 C 100 80 105 76 113 76 C 121 76 125 81 123 86 C 120 92 106 91 90 90 Z"
     hind = Shape().fill(paddle).tf(R(-58, 96, 85)) + Shape().fill(paddle).tf(R(-8, 96, 85))
-    P(g, Shape().fill(seal_d) + hind, "fur_gray", sh=True, bbox=(18, 22, 134, 122), gloss=True, crown=0.68)
-    P(g, "M 14 72 C 26 90 54 99 92 97 C 88 110 74 112 60 112 H 14 Z", "white_fur", sh=False, clip=seal_d, bbox=(18, 72, 100, 112), gloss=False, crown=0.45)
+    belly = "M 10 66 L 14 72 C 26 90 54 99 92 97 L 104 96.4 L 96 124 L 0 124 Z"
+    P(g, Shape().fill(seal_d) + hind, "fur_gray", sh=True, clip=_but(belly), bbox=(18, 22, 134, 122), gloss=True, crown=0.68)
+    P(g, belly, "white_fur", sh=False, clip=seal_d, bbox=(18, 72, 100, 112), gloss=False, crown=0.45)
     for x, y in ((58, 60), (68, 71), (81, 84), (62, 81)):
         I(g, ell(x, y, 3.2, 2.4), "#5C678F", op=0.52, clip=seal_d)
     # The root fades into the coat: a closed outline at the shoulder reads as an arm
@@ -417,7 +442,6 @@ def fish_shape(g, ramp, belly=None, stripes=None, rx=40, ry=24, tail_c=None, cx=
         P(g, ell(cx, cy + ry * 0.5, rx * 0.9, ry * 0.5), belly, sh=False, clip=cl, bbox=(cx - rx, cy, cx + rx, cy + ry), gloss=False, crown=0.45)
     eye_s(g, cx - rx * 0.6, cy - ry * 0.2, 3.6)
     I(g, f"M {cx - rx + 6} {cy + 4} Q {cx - rx + 12} {cy + 8} {cx - rx + 18} {cy + 4}", INKC, w=2.2)
-    P(g, Shape().fill(ell(cx - 4, cy + 8, 11, 5)).tf(R(20, cx - 4, cy + 8)), ramp, sh=True)
     return cl
 
 
@@ -429,17 +453,18 @@ def _(g):
     I(g, "M 63 41 L 68 33 M 70 42 L 72 33.6", "#191C66", w=2, op=0.6)
     body_d = ("M 16 64 C 16 48 36 39 58 39 C 76 39 86 56 100 59 C 103 61 103 67 100 69 C 86 72 76 89 58 89 "
               "C 36 89 16 80 16 64 Z")
-    P(g, body_d, "blue", bbox=(16, 39, 103, 89), gloss=True, crown=0.7)
-    P(g, ell(58, 80, 40, 14), RAMP_ICE_BELLY, sh=False, clip=body_d, bbox=(16, 64, 98, 90), gloss=False, crown=0.45)
+    belly = "M 18 80 C 18 72.3 35.9 66 58 66 C 80.1 66 98 72.3 98 80 C 98 87.7 80.1 94 58 94 C 35.9 94 18 87.7 18 80 Z"
+    P(g, body_d, "blue", clip=_but(belly), bbox=(16, 39, 103, 89), gloss=True, crown=0.7)
+    P(g, belly, RAMP_ICE_BELLY, sh=False, clip=body_d, bbox=(16, 64, 98, 90), gloss=False, crown=0.45)
     for x, y in ((52, 50), (66, 50), (80, 56), (59, 61), (73, 62)):
         I(g, arc(x - 4, y, 6, -55, 55), "#E6FCFF", w=2.4, op=0.75, clip=body_d)
     eye_s(g, 31, 58, 4.0)
     I(g, "M 40.6 47.6 Q 46.4 56.6 42 64.2", "#1750C4", w=2.2, op=0.55, clip=body_d)
-    I(g, "M 17 68 Q 23 73 30 69", INKC, w=2.2)
+    I(g, "M 17 68 Q 23 73 30 69", INKC, w=2.2, clip=body_d)
     P(g, Shape().fill(ell(52, 73, 11, 5.5)).tf(R(20, 52, 73)), "blue", sh=True)
 
 
-@sym("1f420", "tropical fish: a yellow-orange angelfish in left-facing side view with shaded cream and blue vertical stripes, tall rayed dorsal and anal fins and a rayed fan tail")
+@sym("1f420", "tropical fish: a yellow-orange angelfish in left-facing side view with shaded cream and blue vertical stripes, an orange side fin, tall rayed dorsal and anal fins and a rayed fan tail")
 def _(g):
     P(g, rpoly([(56, 36), (80, 8), (86, 40)], 4), "orange", sh=True)
     P(g, rpoly([(56, 92), (78, 118), (86, 90)], 4), "orange", sh=True)
@@ -452,6 +477,7 @@ def _(g):
     # Soft warm golden-amber bottom & top contour shading over stripes so contour stays unbroken on #FFFFFF!
     soft(g, "M 20 84 Q 56 102 92 84 L 92 98 H 20 Z", "#E37A1E", 0.36, 3.0, clip=cl)
     soft(g, "M 20 34 Q 56 26 92 34 L 92 38 Q 56 32 20 38 Z", "#F2A52C", 0.25, 1.8, clip=cl)
+    P(g, Shape().fill(ell(54, 72, 10, 5.4)).tf(R(24, 54, 72)), "orange", sh=True)
 
 
 @sym("1f421", "blowfish: a round puffed-up yellow-orange pufferfish in left-facing side view covered in short pale spikes, with big glossy eyes, tiny fins, a small pursed mouth and a fan tail")
@@ -486,9 +512,10 @@ def _(g):
         "C 110 84 104 78 98 76 "
         "C 78 92 48 98 22 88 C 14 84 10 79 8 74 Z"
     )
-    P(g, shark_d, RAMP_SHARK, sh=True, bbox=(8, 14, 118, 98), gloss=True, crown=0.65)
+    belly = "M 0 73 L 8 78 C 34 94 70 96 98 76 L 104 124 L 0 124 Z"
+    P(g, shark_d, RAMP_SHARK, sh=True, clip=_but(belly), bbox=(8, 14, 118, 98), gloss=True, crown=0.65)
     # Cool ice-blue underbelly strictly clipped inside shark_d (crisp contour on #FFFFFF!)
-    P(g, "M 8 78 C 34 94 70 96 98 76 L 98 102 H 8 Z", RAMP_ICE_BELLY, sh=False, clip=shark_d, bbox=(8, 74, 100, 98), gloss=False, crown=0.45)
+    P(g, belly, RAMP_ICE_BELLY, sh=False, clip=shark_d, bbox=(8, 74, 100, 98), gloss=False, crown=0.45)
     # Swept pectoral fin
     P(g, "M 54 82 C 62 94 72 106 78 106 C 78 96 76 86 70 80 Z", RAMP_SHARK, sh=True, bbox=(54, 80, 78, 106), gloss=False)
     for x in (40, 45, 50):
@@ -516,13 +543,14 @@ def _(g):
             if idx < len(dense):
                 I(g, Shape().disc(*dense[idx], 1.6), "#F0C8FF", op=0.88)
     # Taller, rounder bulbous octopus mantle raised to cy=46 (y=14..78)
-    P(g, "M 24 54 C 22 14 106 14 104 54 C 102 74 86 80 64 80 C 42 80 26 74 24 54 Z", "purple", sh=True, bbox=(22, 14, 106, 80), gloss=True, crown=0.7)
+    mantle = "M 24 54 C 22 14 106 14 104 54 C 102 74 86 80 64 80 C 42 80 26 74 24 54 Z"
+    P(g, mantle, "purple", sh=True, bbox=(22, 14, 106, 80), gloss=True, crown=0.7)
     for x, y, rx, ry in ((48, 33.4, 5.2, 3.8), (61.4, 30, 3, 2.3), (77, 32.6, 5.8, 4.1), (64, 39.6, 3.6, 2.7), (91.6, 41.6, 2.9, 3.4), (36.4, 42.6, 2.7, 3.3)):
         I(g, ell(x, y, rx, ry), "#5A1FC4", op=0.42)
     eyes(g, 54, 17, 8.0)
     I(g, "M 53 69 Q 64 76 75 69", INKC, w=3.0)
-    blush(g, 37, 65, 7.5, 4.5)
-    blush(g, 91, 65, 7.5, 4.5)
+    for x in (37, 91):
+        soft(g, ell(x, 65, 7.5, 4.5), "#FF6BA6", 0.4, 1.6, clip=mantle)
 
 
 @sym("1f41a", "spiral shell: a warm sand sea-snail shell tilted with its tip to the upper right, plump whorls tapering up the spire, a terracotta spiral band and a wide rose opening framed by a cream lip")
@@ -575,14 +603,14 @@ def _(g):
         cx = 64 + s * 40
         claw = pincer_d(cx, s)
         P(g, claw, "red", sh=True, bbox=(min(cx - 14, cx + 14), 10, max(cx - 14, cx + 14), 35), gloss=True, crown=0.65)
-    # Wide domed crab shell
+        L(g, f"M {64 + s * 11} 50 V 39", 3.6, "red", sh=False, flat=True)
+    # Wide domed crab shell, over the stalk roots
     P(g, ell(64, 74, 37, 27), "red", bbox=(27, 47, 101, 101), gloss=True, crown=0.7)
     for x, y, rx, ry in ((0, 55, 3.6, 2.4), (9, 58.6, 2.1, 1.6), (18, 57.4, 2.9, 2.1)):
         for s in (-1, 1) if x else (1,):
             I(g, ell(64 + s * x, y, rx, ry), "#A8122F", op=0.42)
     # Stalked glossy eyes with crisp white_fur globes
     for s in (-1, 1):
-        L(g, f"M {64 + s * 11} 50 V 39", 3.6, "red", sh=False, flat=True)
         P(g, circ(64 + s * 11, 37, 6), "white_fur", sh=False, hem=True, bbox=(64 + s * 11 - 6, 31, 64 + s * 11 + 6, 43))
         I(g, Shape().disc(64 + s * 11, 37, 3), INKC)
         I(g, Shape().disc(64 + s * 11 - 1.0, 36, 1.0), "#FFFFFF")
@@ -630,15 +658,15 @@ def _(g):
     P(g, body, "orange", sh=True, bbox=(16, 20, 110, 112), gloss=True, crown=0.7)
     # Clean single curved segment stripes (fixed bottom stripe — no U-loop!)
     for d in (
-        "M 70 26 C 68 42 62 54 58 62",
-        "M 88 38 C 82 52 74 62 68 68",
+        "M 72 16 C 70 38 63 52 58 62",
+        "M 98 25 C 85 50 75 61 68 68",
         "M 98 58 C 88 68 80 74 72 78",
-        "M 96 76 C 87 83 78 88 68 92",
+        "M 96 76 C 87 83 78 88 58 95",
     ):
         I(g, d, "#FFD0C0", w=4.2, op=0.85, clip=body)
         I(g, d, "#C93B2B", w=1.6, op=0.45, clip=body)
     P(g, ell(29, 45, 21, 20), "orange", sh=False, bbox=(16, 26, 50, 62), gloss=True, clip=body)
-    I(g, "M 41 24 Q 54 42 45 60", "#C93B2B", w=1.8, op=0.45, clip=body)
+    I(g, "M 37 17 Q 56 40 45 60", "#C93B2B", w=1.8, op=0.45, clip=body)
     eye_s(g, 28, 40, 3.6)
 
 
@@ -658,8 +686,7 @@ def _(g):
     for s in (-1, 1):
         fpts = [(64 + s * 14, 75), (64 + s * 28, 86), (64 + s * 36, 98), (64 + s * 35, 108)]
         arm = Shape().fill(_taper_pts(_sample_catmull(fpts, segs=4), 4.8, 4.0))
-        club = ribbon_d([(64 + s * 36, 100), (64 + s * 36.5, 108), (64 + s * 33, 116)], 5, 5)
-        arm = arm.fill(club).fill(ell(64 + s * 36, 108, 4.6, 8))
+        arm = arm.fill(ell(64 + s * 35.6, 109, 4.8, 9.4))
         P(g, arm, "pink", sh=False, bbox=(22, 74, 106, 120), gloss=False)
         for y in (104, 110):
             I(g, Shape().disc(64 + s * 36, y, 1.5), "#FBD6FF")
@@ -686,9 +713,9 @@ def _(g):
         I(g, f"M 64 76 L {f(64 + 44 * math.cos(rad))} {f(76 + 44 * math.sin(rad))}", "#7E88B5", w=1.8, op=0.45, clip=inner_u)
     lower = "M 14 72 C 12 60 26 56 38 60 C 48 56 80 56 90 60 C 102 56 116 60 114 72 C 110 100 88 114 64 114 C 40 114 18 100 14 72 Z"
     P(g, lower, "rock", sh=True, bbox=(14, 56, 114, 114), gloss=True, crown=0.5)
-    for a in (-42, -20, 0, 20, 42):
-        rad = math.radians(a + 90)
-        I(g, f"M 64 112 L {f(64 + 44 * math.cos(rad))} {f(112 - 36 * math.sin(rad))}", "#3C3258", w=2.0, op=0.35, clip=lower)
+    # One path: separate translucent ribs add up to a dot at the hinge
+    I(g, " ".join(f"M 64 112 L {f(64 + 44 * math.cos(math.radians(a + 90)))} {f(112 - 36 * math.sin(math.radians(a + 90)))}" for a in (-42, -20, 0, 20, 42)),
+      "#3C3258", w=2.0, op=0.35, clip=lower)
     cup = ell(64, 78, 42, 18)
     P(g, cup, "pearl", hem=True, sh=False, bbox=(22, 60, 106, 96), gloss=True, crown=0.5)
     soft(g, ell(64, 80, 32, 12), "#E6BAFF", 0.55, 3, clip=cup)

@@ -89,15 +89,19 @@ def _(g):
     I(g, "M 64 89 V 96 M 53 101 Q 64 108 75 101", INKC, w=2.8)
 
 
-@sym("1f98a", "fox: an orange triangular-cheeked head with big pointed dark-tipped ears, light-mode-safe white lower cheeks and pointed chin, a small plum nose and glossy eyes")
+@sym("1f98a", "fox: an orange triangular-cheeked head with big pointed dark-tipped ears, light-mode-safe white lower cheeks and a narrow chin, a plum nose and glossy eyes")
 def _(g):
+    # orange stops 1.5px under the dark ear tips and the white cheeks, so no orange hairline follows their outline (12.10)
     for s in (-1, 1):
-        ear_pt(g, 64 + s * 31, 40, 30, 38, s * 14, "orange", "white_fur")
-        g.xf = R(s * 14, 64 + s * 31, 40)
-        I(g, f"M {49 + s * 31} 0 V 22.4 Q {64 + s * 31} 13.6 {79 + s * 31} 22.4 V 0 Z", "#6E2A2A", clip=rpoly([(49.2 + s * 31, 40), (78.8 + s * 31, 40), (64 + s * 31, 2.5)], 6.5))
+        x = 64 + s * 31
+        g.xf = R(s * 14, x, 40)
+        P(g, rpoly([(x - 15, 40), (x + 15, 40), (x + 5.92, 17), (x - 5.92, 17)], [6.6, 6.6, 0.01, 0.01]), "orange", bbox=(x - 38, 2, x + 38, 44))
+        P(g, rpoly([(x - 8.4, 39), (x + 8.4, 39), (x, 14.16)], 3.6), "white_fur", sh=False, flat=True)
+        I(g, f"M {x - 15} 0 V 22.4 Q {x} 13.6 {x + 15} 22.4 V 0 Z", "#6E2A2A", clip=rpoly([(x - 15, 40), (x + 15, 40), (x, 2)], 6.6))
         g.xf = None
-    hd = "M 12 56 C 14 36 36 30 64 34 C 92 30 114 36 116 56 C 110 86 90 106 64 116 C 38 106 18 86 12 56 Z"
-    P(g, hd, "orange", bbox=(12, 30, 116, 116), gloss=True, crown=0.7)
+    hd = "M 12 56 C 14 36 36 30 64 34 C 92 30 114 36 116 56 C 110.5 83.6 93.1 102.7 70.1 113.4 C 66.7 115.0 61.3 115.0 57.9 113.4 C 34.9 102.7 17.5 83.6 12 56 Z"
+    P(g, "M 12 56 C 14 36 36 30 64 34 C 92 30 114 36 116 56 C 115.2 60.2 114.1 64.2 112.7 68 C 97 70 80 82 64 98 C 48 82 31 70 15.3 68 C 13.9 64.2 12.8 60.2 12 56 Z",
+      "orange", bbox=(12, 30, 116, 116), gloss=True, crown=0.7)
     # White lower cheeks & chin shaded with light-mode-safe white_fur + hem, clipped cleanly so zero orange leaks at chin
     cheeks = "M 12 66 C 28 66 46 78 64 96 C 82 78 100 66 116 66 C 110 90 90 108 64 118 C 38 108 18 90 12 66 Z"
     P(g, cheeks, "white_fur", hem=True, sh=False, bbox=(12, 66, 116, 116), clip=hd, crown=0.45)
@@ -113,10 +117,10 @@ def _(g):
           "C 96 104 80 114 64 114 C 48 114 32 104 24 89 C 18 85 10 80 11 76 C 13 73 15 70 16 66 Z")
     P(g, hd, "fur_gray", hem=True, bbox=(12, 28, 116, 114), gloss=True, crown=0.6)
     # Clipped dark bandit eye patches + dark forehead bridge stripe (zero overhang past head edge!)
+    I(g, "M 64 24 V 80", "#43273A", w=7.5, clip=hd)
     for s in (-1, 1):
         P(g, Shape().fill(ell(64 + s * 24, 68, 22, 15)).tf(R(s * -14, 64 + s * 24, 68)),
           "plum", sh=False, flat=True, clip=hd)
-    I(g, "M 64 28 V 72", "#3B1A2E", w=7.5, op=0.85, clip=hd)
     # Symmetrical white brow arcs framing the bandit mask
     for s in (-1, 1):
         I(g, f"M {64 + s * 10} 50 Q {64 + s * 24} 44 {64 + s * 38} 54", "#FAF9FF", w=5.0, op=0.92, clip=hd)
@@ -199,9 +203,9 @@ def _(g):
     head(g, "orange", rx=48)
     hcl = ell(64, 70, 48, 42)
     for s in (-1, 1):
-        for x, y, x2, y2 in ((17, 65, 29, 67), (18, 76, 33, 76), (24, 88, 38, 84)):
+        for x, y, x2, y2 in ((11, 64, 29, 67), (11, 76, 33, 76), (13.5, 91, 38, 84)):
             I(g, f"M {64 + s * (64 - x)} {y} L {64 + s * (64 - x2)} {y2}", "#26111F", w=5.0, clip=hcl)
-    I(g, "M 64 29 V 44 M 54 31 L 58 44 M 74 31 L 70 44", "#26111F", w=5, clip=hcl)
+    I(g, "M 64 24 V 44 M 52 24.5 L 58 44 M 76 24.5 L 70 44", "#26111F", w=5, clip=hcl)
     P(g, Shape().disc(48, 89, 15.5).disc(80, 89, 15.5).fill(ell(64, 91, 18, 15)), "white_fur", hem=True, sh=False, flat=False, clip=hcl)
     whisker_dots(g, [(48.6, 86), (43.4, 88.4), (47.4, 91.6)], "#4A3B61", 0.6)
     eyes(g, 62, 19, 7)
@@ -244,11 +248,11 @@ def _(g):
         ear_pt(g, 64 + s * 42, 54, 18, 18, s * 68, "brown", "wood")
     # Tapered curved warm-ivory/slate horns emerging cleanly from BEHIND the wool crown (zero blunt forehead capsules!)
     for s in (-1, 1):
-        h_d = Shape().fill("M 30 42 C 12 38 8 22 18 11 C 21 15 19 26 36 32 Z").tf(S(-1, 1, 64, 0) if s > 0 else IDENT)
+        h_d = Shape().fill("M 30 42 C 12 38 8 22 16.8 12.2 C 17.7 11.2 18.7 11.3 19.1 12.5 C 21 17.4 20.4 26.4 36 32 Z").tf(S(-1, 1, 64, 0) if s > 0 else IDENT)
         bb = (8, 11, 36, 42) if s < 0 else (92, 11, 120, 42)
         P(g, h_d, "sand", hem=True, sh=True, bbox=bb, gloss=True)
     # Shaggy lower jaw & beard tuft
-    jaw = "M 22 62 C 20 90 36 112 52 116 L 64 120 L 76 116 C 92 112 108 90 106 62 Z"
+    jaw = "M 22 62 C 20 90 36 112 52 116 C 56 117 59.6 118.6 64 118.6 C 68.4 118.6 72 117 76 116 C 92 112 108 90 106 62 Z"
     P(g, jaw,
       "brown", sh=True, bbox=(20, 62, 108, 120), gloss=False, crown=0.35)
     # Wide, fluffy scalloped dark-brown wool crown (replaces cleft bald dome!)
@@ -260,7 +264,7 @@ def _(g):
                             (51, 47, 8.6, 202, 330), (77, 47, 8.6, 210, 338)):
         I(g, arc(x, y, k, a0, a1), "#54222D", w=2.2, op=0.42)
     # Warm brown face well inside cheek boundaries
-    P(g, "M 32 62 C 32 52 96 52 96 62 C 94 86 84 106 64 108 C 44 106 34 86 32 62 Z",
+    P(g, "M 32 62 C 32 52 96 52 96 62 C 94 86 84 104 64 105 C 44 104 34 86 32 62 Z",
       "wood", sh=False, bbox=(32, 52, 96, 108), crown=0.45)
     I(g, hairs([(35.6, 112, 43, 101, 3.4, -1), (43, 117.4, 50.4, 107.6, 3.4, -0.8), (54, 120, 58, 111.4, 3, -0.4)], both=True) + hairs([(64, 123, 64, 111, 3.6, 0)]), "#54222D", op=0.5, clip=jaw)
     # Eyes cleanly inside the face (not straddling the outer cheek boundary!)
@@ -279,7 +283,7 @@ def _(g):
         sh_ = Shape().fill(rpoly([(64 + s * x, y) for x, y in (pts if s > 0 else pts[::-1])], 3.2))
         P(g, sh_, "wood", sh=True, gloss=True, bbox=(8, 10, 120, 42))
         I(g, hairs([(64 + s * x0, y0, 64 + s * x1, y1, 2.6, s * b) for x0, y0, x1, y1, b in
-                    ((24, 36.4, 50, 28, 1), (23, 34.6, 46, 20.5, 0.8), (22.6, 33, 38.6, 17, 0.6))]), "#6E3A26", op=0.55)
+                    ((24, 36.4, 50, 28, 1), (23, 34.6, 46, 20.5, 0.8), (22.6, 33, 38.6, 17, 0.6))], pointed=True), "#6E3A26", op=0.55)
         # Longer outward-angled leaf-shaped moose ears with warm tan inners (not bright pink bear ears!)
         ear_pt(g, 64 + s * 25, 48, 17, 26, s * 62, "brown", "sand")
     # Smoothly rounded moose head broadening organically into a bulbous lower muzzle (ZERO flat bottom cutoff!)
@@ -292,7 +296,6 @@ def _(g):
     P(g, ell(64, 101, 21, 13), "brown", sh=False, bbox=(43, 88, 85, 114), crown=0.3)
     for s in (-1, 1):
         I(g, Shape().fill(ell(64 + s * 9.5, 99, 3.0, 4.4)).tf(R(s * -24, 64 + s * 9.5, 99)), "#26111F")
-        I(g, f"M {64 + s * 7} 94 Q {64 + s * 10} 92 {64 + s * 13} 95", "#C07A3E", w=1.6, op=0.6)
     I(g, "M 54 111 Q 64 114 74 111", "#26111F", w=2.2, op=0.65)
     eyes(g, 60, 19, 5.5)
 
@@ -312,37 +315,38 @@ def _(g):
     # rooted in the notches between the forelock discs
     I(g, hairs([(56, 19.6, 60.8, 33, 3, -0.8), (72, 19.6, 67.4, 31, 3, 0.8), (64.4, 15, 63.8, 27, 2.4, 0)]), "#1E1129", op=0.55)
     # Soft 3D warm-cream muzzle with angled nostrils & gentle mouth line
-    P(g, ell(64, 98, 25, 19), "cream", hem=True, sh=False, bbox=(39, 79, 89, 117), crown=0.45)
+    P(g, ell(64, 96.4, 25, 17.6), "cream", hem=True, sh=False, bbox=(39, 79, 89, 114), crown=0.45)
     for s in (-1, 1):
         I(g, Shape().fill(ell(64 + s * 9.5, 97, 3.0, 4.6)).tf(R(s * -22, 64 + s * 9.5, 97)), INKC)
         eye(g, 64 + s * 20, 62, 5.8)
     I(g, "M 55 109 Q 64 113 73 109", INKC, w=2.2, op=0.65)
 
 
-@sym("1f993", "zebra: a pearl-white head with bold plum stripes on the cheeks and forehead, a short upright striped mane, prominent upright ears and a dark muzzle with nostrils")
+@sym("1f993", "zebra: a pearl-white head with bold plum stripes on the cheeks and forehead, a short upright dark mane, prominent upright ears and a dark muzzle with nostrils")
 def _(g):
     P(g, rr(56, 10, 16, 16, 6), "plum", sh=True, bbox=(56, 10, 72, 26))
     for s in (-1, 1):
         P(g, Shape().fill(ell(64 + s * 28, 22, 11, 16)).tf(R(s * 18, 64 + s * 28, 32)), "pearl", hem=True, sh=True, bbox=(22, 6, 106, 40), gloss=False)
         P(g, Shape().fill(ell(64 + s * 28, 23, 5.5, 10)).tf(R(s * 18, 64 + s * 28, 32)), "plum", sh=False, flat=True)
-    cl = "M 34 28 C 24 52 28 90 40 108 C 50 120 78 120 88 108 C 100 90 104 52 94 28 C 82 18 46 18 34 28 Z"
+    cl = "M 34 28 C 24 52 28 90 40 108 C 50 120 78 120 88 108 C 100 90 104 52 94 28 C 88 18 40 18 34 28 Z"
     P(g, cl, "pearl", hem=True, bbox=(24, 18, 104, 120), gloss=True, crown=0.7)
     I(g, "M 64 18 V 56", "#26111F", w=6.4, clip=cl)
     for y0, y1 in ((32, 37), (45, 50)):
         I(g, f"M 24 {y0} Q 40 {y1} 54 {y0 + 2}", "#26111F", w=5.2, clip=cl)
         I(g, f"M 104 {y0} Q 88 {y1} 74 {y0 + 2}", "#26111F", w=5.2, clip=cl)
-    for y0, y1 in ((79, 84), (91, 95)):
-        I(g, f"M 26 {y0} Q 40 {y1} 52 {y0}", "#26111F", w=5.2, clip=cl)
-        I(g, f"M 102 {y0} Q 88 {y1} 76 {y0}", "#26111F", w=5.2, clip=cl)
-    P(g, ell(64, 102, 22, 15), "plum", sh=False, bbox=(42, 87, 86, 117))
+    for y0, y1, x, y2 in ((79, 84, 52, 79), (91, 95.4, 48, 94.4)):   # the last pair ends under the muzzle
+        I(g, f"M 26 {y0} Q 40 {y1} {x} {y2}", "#26111F", w=5.2, clip=cl)
+        I(g, f"M 102 {y0} Q 88 {y1} {128 - x} {y2}", "#26111F", w=5.2, clip=cl)
+    P(g, ell(64, 100.6, 22, 13.8), "plum", sh=False, bbox=(42, 87, 86, 115))
     eyes(g, 64, 19, 6.0)
-    I(g, Shape().disc(56, 102, 2.6) + Shape().disc(72, 102, 2.6), "#B8C2E0", op=0.7)
+    I(g, Shape().disc(56, 101, 2.6) + Shape().disc(72, 101, 2.6), "#B8C2E0", op=0.7)
 
 
 @sym("1f42e", "cow face: a light-mode-safe white head with a brown patch over one eye, curved warm-ochre horns, wide side ears with pink inners, a poll tuft, a big pink muzzle with two nostrils and glossy eyes")
 def _(g):
     for s in (-1, 1):
-        L(g, f"M {64 + s * 22} 30 Q {64 + s * 34} 18 {64 + s * 28} 10", 7.8, "wood", sh=True, flat=False)
+        horn = [bez((64 + s * 19, 33), (64 + s * 29.6, 23), (64 + s * 32, 16), (64 + s * 29.6, 8.8), t / 6) for t in range(7)]
+        P(g, ribbon_d(horn, 8.8, 4.8), "wood", sh=True)
         P(g, Shape().fill(ell(64 + s * 43, 48, 15, 9)).tf(R(s * 18, 64 + s * 43, 48)), "brown", sh=True)
         P(g, Shape().fill(ell(64 + s * 46, 48.6, 9, 4.6)).tf(R(s * 18, 64 + s * 43, 48)), "rose", sh=False, flat=True)
     head(g, "white_fur", cy=64, rx=41, ry=38, hem=True)
@@ -380,8 +384,8 @@ def _(g):
     I(g, tuft_d(39, 89, 24, 36, [(43.6, 42), (50.4, 46), (57, 43.6), (63.4, 50), (70.4, 44.6), (77, 47), (84.6, 41)]), "#43283D", op=0.5, clip=ell(64, 70, 44, 39))
     # Tusks drawn BEHIND the snout so their roots emerge organically with zero flat square cutoffs!
     for s in (-1, 1):
-        P(g, taper_d((64 + s * 12, 95), (64 + s * 30, 97), (64 + s * 39, 86), (64 + s * 34, 70), 8.2, 2.0),
-          "cream", hem=True, sh=True, bbox=(22, 68, 106, 102), gloss=True)
+        tusk = [bez((64 + s * 12, 95), (64 + s * 30, 97), (64 + s * 39, 86), (64 + s * 34, 71), t / 6) for t in range(7)]
+        P(g, ribbon_d(tusk, 7.6, 2.2), "cream", sh=True, bbox=(22, 68, 106, 102), gloss=True)
     P(g, ell(64, 88, 24, 18), "wood", sh=True, bbox=(40, 70, 88, 106), gloss=True)
     I(g, ell(56, 88, 3.4, 5.8), "#26111F")
     I(g, ell(72, 88, 3.4, 5.8), "#26111F")
@@ -402,7 +406,7 @@ def _(g):
     for s in (-1, 1):
         ear_rd(g, 64 + s * 38, 34, 22, "fur_gray", "rose", hem=True)
     head(g, "fur_gray", rx=42, ry=40, cy=74)
-    P(g, "M 44 86 C 52 72 76 72 84 86 C 78 104 50 104 44 86 Z", "white_fur", sh=False, flat=True)
+    P(g, "M 44 86 C 52 72 76 72 84 86 C 78 110 50 110 44 86 Z", "white_fur", sh=False, flat=True)
     eyes(g, 66, 17, 6.4)
     P(g, circ(64, 84, 6), "rose", sh=False)
     I(g, "M 64 90 V 95 M 55 96 Q 64 102 73 96", INKC, w=2.4)
@@ -414,7 +418,7 @@ def _(g):
     for s in (-1, 1):
         ear_rd(g, 64 + s * 34, 30, 11, "sand", "rose")
     head(g, "fur_tan", rx=50, ry=42, cy=72)
-    I(g, "M 58.6 31 Q 64 29.8 69.4 31 C 69.4 40 67.4 48 64 54 C 60.6 48 58.6 40 58.6 31 Z", "#9A5630", op=0.6, clip=ell(64, 72, 50, 42))
+    I(g, "M 58.6 27 L 69.4 27 L 69.4 31 C 69.4 40 67.4 48 64 54 C 60.6 48 58.6 40 58.6 31 Z", "#9A5630", op=0.6, clip=ell(64, 72, 50, 42))
     P(g, Shape().disc(40, 88, 19).disc(88, 88, 19).fill(ell(64, 84, 28, 27)), "white_fur", hem=True, sh=False, bbox=(20, 56, 108, 112), crown=0.45)
     eyes(g, 64, 18, 7.2)
     nose(g, 64, 76, 5.5, 4, "rose")
@@ -486,11 +490,11 @@ def _(g):
     for s in (-1, 1):
         cx = 64 + s * 38
         P(g, circ(cx, 30, 15), "plum", sh=True, bbox=(cx - 15, 15, cx + 15, 45), gloss=True, crown=0.45)
-        dark_rim(g, circ(cx, 30, 15), op=0.55)
+        dark_rim(g, circ(cx, 30, 15), op=0.55, k=(2.0, 2.3))
     head(g, "white_fur", rx=48, hem=True)
     for s in (-1, 1):
         P(g, Shape().fill(ell(64 + s * 20, 64, 11, 15)).tf(R(s * 28, 64 + s * 20, 64)), "plum", sh=False, flat=True)
-    eyes(g, 64, 20, 5.2)
+    eyes(g, 64, 20, 6.3)
     nose(g, 64, 82, 8, 6)
     I(g, "M 64 88 V 94 M 54 96 Q 64 106 74 96", INKC, w=3)
     blush(g, 32, 86, 7, 4.4)

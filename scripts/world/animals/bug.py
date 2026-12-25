@@ -11,6 +11,14 @@ RAMP_ROACH_WING = dict(highlight="#D68758", core="#9E4E2D", falloff="#6E2E1D", d
 RAMP_WEB_DEEP = dict(highlight="#A4B2E8", core="#7D8BC8", falloff="#6470AE", deep="#465288", bounce="#98A6DC")
 
 
+def _rim_on(g, clip, **kw):
+    """rim_all() kept to the dark parts: on yellow, red and blue the cool rim is a pale smear."""
+    rim_all(g, **kw)
+    cid = g.i(f"rc{g.k}")
+    g.defs.append(f'<clipPath id="{cid}"><path d="{clip}" /></clipPath>')
+    g.layers[-1] = g.layers[-1].replace('<g mask=', f'<g clip-path="url(#{cid})"><g mask=', 1).replace("\n  </g>", "</g>\n  </g>")
+
+
 def _taper_tube(pts, w0, w1):
     return ribbon_d(pts, w0, w1)
 
@@ -18,16 +26,15 @@ def _taper_tube(pts, w0, w1):
 @sym("1f40c", "snail: a brown-orange spiral shell with fine growth lines on a warm butter-tan body in left-facing side view, with two bounded eye stalks and a smiling head")
 def _(g):
     # Unified warm butter-tan body + raised neck (reads crisply on #FFFFFF, zero neck seam)
-    body = (
-        Shape()
-        .fill("M 14 96 C 14 88 22 84 40 82 L 100 90 C 112 92 114 104 104 106 L 24 106 C 16 106 14 102 14 96 Z")
-        .fill("M 14 96 C 10 78 13 65 23 61 C 30 62 32 76 31 88 Z")
-    )
+    body = ("M 14 96 C 10 78 13 65 23 61 C 27.9 61.7 30.35 68.8 31 77 C 31.4 81.4 34.6 81.5 40 82.2 L 100 90 "
+            "C 112 92 114 104 104 106 L 24 106 C 16.4 106 15.2 101.4 14 96 Z")
+    # Stalks first: the head covers their roots
+    for d in ("M 18 72 L 12.5 48", "M 25 66 L 28.5 48"):
+        L(g, d, 3.6, RAMP_SNAIL_BODY, sh=False, flat=True)
     P(g, body, RAMP_SNAIL_BODY, sh=True, bbox=(10, 60, 114, 108), gloss=False, crown=0.55)
     I(g, "M 22 99.6 Q 62 102.4 105 98.6", "#A8683A", w=1.8, op=0.5)
-    # Eye stalks with bounded light-mode-safe white_fur eye globes
+    # Bounded light-mode-safe white_fur eye globes
     for x, dx in ((16, -3.5), (25, 3.5)):
-        L(g, f"M {f(x)} 66 L {f(x + dx)} 48", 3.6, RAMP_SNAIL_BODY, sh=False, flat=True)
         P(g, circ(x + dx, 46, 5.2), "white_fur", sh=True, hem=True, bbox=(x + dx - 5.2, 40.8, x + dx + 5.2, 51.2), gloss=False)
         I(g, Shape().disc(x + dx - 1.0, 46, 2.3), INKC)
         I(g, Shape().disc(x + dx - 1.7, 45.1, 0.8), "#FFFFFF")
@@ -66,13 +73,14 @@ def _(g):
     # Wing spots moved strictly inside wing silhouettes and clipped so ZERO pixels spill outside!
     for s in (-1, 1):
         up, lo = _wing_paths(s)
-        for ex, ey in ((36, 68), (38, 88), (26, 100), (13, 98)):
-            I(g, ribbon_d([(64 + s * 6, 66), (64 + s * ex * 0.55, 66 + (ey - 66) * 0.42), (64 + s * ex, ey)], 2.4, 0.9), "#4A16B0", op=0.42, clip=lo)
+        # One path per wing: separate translucent veins add up to a dot where they meet
+        I(g, " ".join(ribbon_d([(64 + s * 6, 66), (64 + s * ex * 0.55, 66 + (ey - 66) * 0.42), (64 + s * ex, ey)], 2.4, 0.9)
+                      for ex, ey in ((36, 68), (38, 88), (26, 100), (13, 98))), "#4A16B0", op=0.42, clip=lo)
         for dx, y, r_ in ((22, 85, 4.8), (33, 76, 3.2)):
             I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=lo)
         fore(g, s, "blue")
-        for ex, ey in ((21, 24), (39, 20), (50, 30), (50, 44), (38, 55)):
-            I(g, ribbon_d([(64 + s * 6, 59), (64 + s * ex * 0.55, 59 + (ey - 59) * 0.42), (64 + s * ex, ey)], 2.6, 0.9), "#0F3FB8", op=0.45, clip=up)
+        I(g, " ".join(ribbon_d([(64 + s * 6, 59), (64 + s * ex * 0.55, 59 + (ey - 59) * 0.42), (64 + s * ex, ey)], 2.6, 0.9)
+                      for ex, ey in ((21, 24), (39, 20), (50, 30), (50, 44), (38, 55))), "#0F3FB8", op=0.45, clip=up)
         for dx, y, r_ in ((24, 38, 5.4), (40, 36, 3.8), (34, 48, 3.0)):
             I(g, ell(64 + s * dx, y, r_, r_), "#FFFFFF", op=0.9, clip=up)
     # Dark-mode-safe body and antennae with cool lavender rim
@@ -82,28 +90,56 @@ def _(g):
         I(g, Shape().disc(64 + s * 22 - 0.8, 13.2, 1.0), "#D6CCF5", op=0.85)
     P(g, ell(64, 68, 4.8, 26), "fur_dark", sh=True, bbox=(59, 42, 69, 94), gloss=True)
     P(g, circ(64, 38, 6.2), "fur_dark", sh=True, bbox=(57, 31, 71, 45), gloss=True)
-    rim_all(g, op=0.45, k=(2.4, 2.8), color="#C6CEFF")
+    _rim_on(g, ell(64, 68, 4.8, 26) + " " + circ(64, 38, 6.2), op=0.45, k=(2.4, 2.8), color="#C6CEFF")
+
+
+RAMP_MONARCH = dict.fromkeys(("highlight", "core", "falloff", "deep", "bounce"), "#331622")
+
+
+def _margin(segs, keys, n=160):
+    """Points around a wing outline as (x, y, inward normal, border width); keys are (outline position 0..1, width)."""
+    line = [bez(*seg, j / n) for seg in segs for j in range(n)] + [segs[-1][3]]
+    out = []
+    for i, (x, y) in enumerate(line):
+        (ax, ay), (cx, cy) = line[max(0, i - 1)], line[min(len(line) - 1, i + 1)]
+        ln, t = math.hypot(cx - ax, cy - ay), i / (len(line) - 1)
+        k = next(j for j in range(1, len(keys)) if t <= keys[j][0])
+        (t0, w0), (t1, w1) = keys[k - 1], keys[k]
+        out.append((x, y, (ay - cy) / ln, (cx - ax) / ln, w0 + (w1 - w0) * (t - t0) / (t1 - t0)))
+    return out
+
+
+def _field_d(margin, s):
+    """Wing area inside the border; offset points that fold back over themselves near the root are dropped."""
+    pts = [(x + nx * w, y + ny * w, w) for x, y, nx, ny, w in margin]
+    keep = [(x, y) for x, y, w in pts if x > 4 and min(math.hypot(x - q[0], y - q[1]) for q in margin) > w - 0.03]
+    return smooth_d([(64 + s * x, y) for x, y in keep[:-6:12] + keep[-1:]]) + " Z"  # open curve: a closed one overshoots at the root corner
+
+
+def _border_spots(margin, t0, t1, n):
+    """n centres on the middle line of the border, evenly spaced between two outline positions."""
+    m = len(margin) - 1
+    mid = [(x + nx * w / 2, y + ny * w / 2) for x, y, nx, ny, w in margin[round(t0 * m):round(t1 * m) + 1]]
+    run = [0]
+    for p, q in zip(mid, mid[1:]):
+        run.append(run[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    return [mid[min(range(len(mid)), key=lambda i: abs(run[i] - run[-1] * k / (n - 1)))] for k in range(n)]
 
 
 @sym("1facc", "monarch butterfly: a front-view monarch with orange wings, complete black borders dotted with cream spots, slender radiating veins, and a slim body with antennae")
 def _(g):
-    wing4(g, "orange", "orange")
-    for s in (-1, 1):
-        up, lo = _wing_paths(s)
-        # hindwing first with its border, veins and spots, then the forewing over it
-        I(g, Shape().stroke(lo, 9.0), "#2B1324", clip=lo, op=0.96)
-        for ex, ey in ((41, 68), (43, 84), (32, 101), (16, 102)):
-            I(g, f"M {64 + s * 6} 66 Q {64 + s * (ex * 0.55)} {(66 + ey) * 0.5} {64 + s * ex} {ey}", "#2B1324", w=2.4, clip=lo, op=0.95)
-        for dx, y in ((41, 69), (41.4, 78), (38.6, 87), (32.6, 95), (24.6, 99)):
-            I(g, Shape().disc(64 + s * dx, y, 1.9), "#FFF3C9", clip=lo)
-        fore(g, s, "orange")
-        I(g, Shape().stroke(up, 9.5), "#2B1324", clip=up, op=0.96)
-        # Slender radiating monarch veins on forewings and hindwings
-        for ex, ey in ((18, 24), (36, 18), (52, 28), (54, 46), (40, 56)):
-            I(g, f"M {64 + s * 6} 60 Q {64 + s * (ex * 0.55)} {(60 + ey) * 0.48} {64 + s * ex} {ey}", "#2B1324", w=2.5, clip=up, op=0.95)
-        # Cream marginal spots nestled neatly inside the dark outer forewing border
-        for dx, y in ((44, 21), (51, 25), (53.6, 32.5), (52.6, 40.5), (46.5, 47.6), (37, 53.2)):
-            I(g, Shape().disc(64 + s * dx, y, 2.0), "#FFF3C9", clip=up)
+    # same outlines as _wing_paths(), measured from the body axis
+    upper = _margin((((4, 60), (20, 8), (60, 6), (58, 40)), ((58, 40), (58, 56), (30, 66), (4, 64))),
+                    ((0, 5), (0.22, 5.4), (0.36, 7), (0.72, 7), (0.86, 5), (1, 4.6)))
+    lower = _margin((((4, 60), (26, 51), (51, 58), (46, 84)), ((46, 84), (40, 112), (10, 110), (4, 74))),
+                    ((0, 4.5), (0.2, 5), (0.34, 6.8), (0.72, 6.8), (0.84, 5), (1, 4.5)))
+    for hind, margin, root, veins in ((True, lower, 63, ((43, 71), (43, 85), (32, 101))), (False, upper, 59, ((52, 28), (55, 40), (50, 49)))):
+        for s in (-1, 1):
+            # the wing is poured dark and the orange laid inside it, so no orange fringe shows around the border
+            P(g, _wing_paths(s)[hind], RAMP_MONARCH, sh=True, flat=True)
+            P(g, _field_d(margin, s), "orange", sh=False, bbox=(10, 54, 118, 110) if hind else (4, 6, 124, 66), gloss=True, crown=0.6)
+            I(g, " ".join(f"M {64 + s * 6} {root} Q {f(64 + s * ex * 0.55)} {f((root + ey) * (0.5 if hind else 0.49))} {64 + s * ex} {ey}" for ex, ey in veins),
+              "#331622", w=2.4, clip=_wing_paths(s)[hind])
     # Body & antennae with soft dark-mode rim visibility
     for s in (-1, 1):
         L(g, f"M {64 + s * 3} 34 Q {64 + s * 12} 14 {64 + s * 22} 14", 2.8, "fur_dark", sh=False, flat=True)
@@ -111,10 +147,15 @@ def _(g):
         I(g, Shape().disc(64 + s * 22 - 0.7, 13.2, 0.9), "#E0D4FF", op=0.8)
     P(g, ell(64, 68, 4.8, 26), "fur_dark", sh=True, bbox=(59, 42, 69, 94), gloss=True)
     P(g, circ(64, 38, 6.2), "fur_dark", sh=True, bbox=(57, 31, 71, 45), gloss=True)
-    rim_all(g, op=0.45, k=(2.4, 2.8), color="#C6CEFF")
+    rim_all(g, op=0.45, k=(1.8, 2.1), color="#C6CEFF")
+    for margin, t0, t1, n in ((lower, 0.32, 0.72, 5), (upper, 0.36, 0.76, 6)):
+        spots = Shape()
+        for x, y in _border_spots(margin, t0, t1, n):
+            spots.disc(64 - x, y, 1.9).disc(64 + x, y, 1.9)
+        I(g, spots, "#FFF3C9")
 
 
-@sym("1f41b", "bug: a green caterpillar arching in left-facing side view made of five round segments with dark green side spots and a smiling head, bright orange-tipped antennae, red cheeks and cleanly spaced orange feet")
+@sym("1f41b", "bug: a green caterpillar arching in left-facing side view made of five round segments with dark green side spots and a smiling head, bright orange-tipped antennae and cleanly spaced orange feet")
 def _(g):
     # Cleanly spaced pairs of tiny orange feet tucked strictly behind body segments 2-5 (zero legs under head!)
     for x, y in ((54, 72), (70, 68), (86, 74), (100, 86)):
@@ -123,13 +164,11 @@ def _(g):
     for i, (x, y) in enumerate(((100, 86), (86, 74), (70, 68), (54, 72))):
         P(g, circ(x, y, 15), "lime" if i % 2 else "green", sh=True, bbox=(x - 15, y - 15, x + 15, y + 15), gloss=True)
         I(g, Shape().fill(ell(x + 6.4, y - 4.4, 2.7, 3.5)).fill(ell(x + 7.4, y + 4.4, 1.7, 2.2)), "#0D7F5E", op=0.6)
+    L(g, "M 28 58 Q 22 46 14 44 M 38 56 Q 42 44 50 40", 2.8, "green", sh=False, flat=True)
     P(g, circ(34, 76, 20), "lime", sh=True, bbox=(14, 56, 54, 96), gloss=True, crown=0.7)
     for dx in (-5, 5):
         eye(g, 30 + dx * 1.6, 72, 5)
     I(g, "M 26 86 Q 34 94 42 86", INKC, w=2.6)
-    blush(g, 20, 84, 5, 3.4)
-    # Antennae with bright warm orange glossy bulbs so they pop vividly on #1E1F22!
-    L(g, "M 28 58 Q 22 46 14 44 M 38 56 Q 42 44 50 40", 2.8, "green", sh=False, flat=True)
     for ax, ay in ((14, 44), (50, 40)):
         P(g, circ(ax, ay, 3.6), "orange", sh=False, bbox=(ax - 4, ay - 4, ax + 4, ay + 4), gloss=True)
 
@@ -146,10 +185,10 @@ def _(g):
     for d in ("M 60 80 L 48 94 L 44 109", "M 65 82 L 66 96 L 67 110", "M 69 80 L 86 94 L 96 108"):
         L(g, d, 4.8, "brown", sh=False, flat=True)
     P(g, ell(64, 76, 13, 11), "brown", bbox=(51, 65, 77, 87), gloss=True)
+    # Elbowed antennae with natural insect bend, rooted behind the head
+    L(g, "M 30 61 L 21 48 L 11 53 M 37 59 L 33 44 L 22 39", 2.9, "brown", sh=False, flat=True)
     P(g, ell(39, 71, 16, 14), "brown", bbox=(23, 57, 55, 85), gloss=True)
     eye_s(g, 31, 67, 3.6)
-    # Elbowed antennae with natural insect bend
-    L(g, "M 30 61 L 21 48 L 11 53 M 37 59 L 33 44 L 22 39", 2.9, "brown", sh=False, flat=True)
     I(g, "M 29 77 Q 35 81 41 77", INKC, w=2)
     rim_all(g, op=0.42, k=(2.4, 2.8), color="#E0BFA8")
 
@@ -161,14 +200,15 @@ def _(g):
         wd = ell(66 + dx, 39, 14, 26)
         g.xf = R(rot, 66 + dx, 56)
         P(g, wd, RAMP_WING, hem=True, sh=True, bbox=(50 + dx, 12, 82 + dx, 66), gloss=True, crown=0.65)
-        I(g, f"M {66 + dx} 58 Q {64 + dx} 40 {66 + dx} 20", "#5C86D6", w=1.6, op=0.55, clip=wd)
-        I(g, f"M {66 + dx} 42 L {73 + dx} 32 M {66 + dx} 46 L {58 + dx} 35", "#5C86D6", w=1.4, op=0.45, clip=wd)
+        I(g, f"M {66 + dx} 58 Q {64 + dx} 40 {66 + dx} 20 M {65 + dx} 42 L {73 + dx} 32 M {65 + dx} 46 L {58 + dx} 35", "#5C86D6", w=1.5, op=0.5, clip=wd)
         g.xf = None
     # Jointed legs tucked cleanly BEHIND abdomen underside (zero blunt caps pasted over yellow stripes!)
     for d in ("M 50 90 L 44 101 L 40 110", "M 66 93 L 62 103 L 59 112", "M 82 91 L 84 102 L 88 110"):
         L(g, d, 4.8, "fur_dark", sh=False, flat=True)
     # Pointed stinger behind abdomen
     P(g, rpoly([(102, 67), (118, 74), (102, 82)], 2), "fur_dark", sh=True, bbox=(102, 66, 118, 83))
+    rim = dict(op=0.48, k=(2.4, 2.8), color="#C6CEFF")
+    dark_rim(g, rpoly([(102, 67), (118, 74), (102, 82)], 2), **rim)
     # Striped yellow abdomen
     cl = ell(70, 74, 36, 25)
     P(g, cl, "yellow", bbox=(34, 49, 106, 99), gloss=True, crown=0.7)
@@ -179,7 +219,8 @@ def _(g):
     P(g, circ(34, 70, 16), "fur_dark", bbox=(18, 54, 50, 86), gloss=True)
     eye(g, 30, 66, 6)
     I(g, "M 26 78 Q 34 84 42 78", "#FFE03D", w=2.4)
-    rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
+    stripes = (f"M {x - 2.1} 57 L {x + 5.9} 57 Q {x + 8.9} 79.5 {x + 4.05} 102 L {x - 4.05} 102 Q {x + 0.8} 79.5 {x - 2.1} 57 Z" for x in (58, 76, 94))
+    _rim_on(g, " ".join((circ(34, 70, 16), *stripes)), **rim)
 
 
 @sym("1fab2", "beetle: a top-view metallic teal-green beetle with grooved wing covers, a clean navy pronotum shield, naturally posed jointed legs and antennae")
@@ -205,10 +246,10 @@ def _(g):
     # Clean separate navy pronotum shield overlapping top of elytra smoothly
     pronotum = "M 40 52 C 41 38 51 34 64 34 C 77 34 87 38 88 52 C 78 56 50 56 40 52 Z"
     P(g, pronotum, "navy", sh=True, bbox=(40, 34, 88, 56), gloss=True, crown=0.65)
-    rim_all(g, op=0.52, k=(2.4, 2.8), color="#C6CEFF")
+    _rim_on(g, circ(64, 29, 12.5) + " " + pronotum, op=0.52, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f41e", "ladybug: a top-view ladybug with a red domed shell split by a centre line and six black spots, shaded face eyes and six dark-mode-safe legs")
+@sym("1f41e", "ladybug: a top-view ladybug with a red domed shell split by a centre line and six black spots, a dark head with two white-ringed eyes, antennae and six jointed legs")
 def _(g):
     # Six jointed legs & antennae in fur_dark + rim_all so they pop cleanly on #1E1F22!
     for s in (-1, 1):
@@ -221,21 +262,20 @@ def _(g):
     for ex in (56, 72):
         I(g, Shape().disc(ex, 29, 3.6), "#FFFFFF")
         I(g, Shape().disc(ex, 28.5, 1.7), "#26111F")
+    # Before the shell, so the cool rim stays off the red
+    rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
     # Red domed shell with spots pulled clear of the middle-left spot
     cl = ell(64, 76, 40, 40)
     P(g, cl, "red", bbox=(24, 36, 104, 116), gloss=True, crown=0.75)
     I(g, "M 64 38 V 116", "#26111F", w=3.4, clip=cl)
     for x, y, r_ in ((46, 60, 6), (82, 60, 6), (40, 82, 6.4), (88, 82, 6.4), (52, 102, 5), (76, 102, 5)):
         I(g, ell(x, y, r_, r_), "#26111F", clip=cl)
-    rim_all(g, op=0.48, k=(2.4, 2.8), color="#C6CEFF")
 
 
 @sym("1f997", "cricket: a green cricket in left-facing side view with a signature high-kneed jumping hind leg with a barred thigh, a segmented abdomen, jointed front/middle legs, long curved antennae and veined wing")
 def _(g):
     # Long sweeping antennae
     L(g, "M 36 56 Q 20 28 8 22 M 42 54 Q 40 26 28 12", 3.4, "green", sh=False, flat=True)
-    # Recessed far-side hind jumping leg (proper inverted-V ^ peeking subtly behind)
-    L(g, "M 74 74 L 94 45 L 106 102", 4.6, RAMP_FAR_GREEN, sh=False, flat=True)
     # Jointed front & middle legs with realistic knee bends
     L(g, "M 48 82 L 42 96 L 37 108", 5.0, "green", sh=False, flat=True)
     L(g, "M 62 84 L 60 97 L 66 109", 5.0, "green", sh=False, flat=True)
@@ -280,7 +320,7 @@ def _(g):
     P(g, wings, RAMP_ROACH_WING, sh=True, bbox=(39, 41, 89, 113), gloss=True, crown=0.68)
     # Subtle diagonal overlapping wing fold clipped strictly inside wings (cockroach wing overlap, not beetle split)
     I(g, "M 66 48 C 68 72 64 94 59 112", "#421814", w=2.0, op=0.62, clip=wings)
-    I(g, "M 48 64 Q 64 68 80 64 M 46 80 Q 64 84 82 80 M 49 96 Q 64 100 79 96", "#421814", w=1.4, op=0.28, clip=wings)
+    I(g, "M 36 62.4 Q 64 69.6 92 62.4 M 36 78.4 Q 64 85.6 92 78.4 M 36 93 Q 64 102 92 93", "#421814", w=1.4, op=0.28, clip=wings)
     # Broad domed reddish-brown pronotum shield tucking over the head
     pronotum = "M 42 45 C 42 29 53 26 64 26 C 75 26 86 29 86 45 C 76 50 52 50 42 45 Z"
     P(g, pronotum, "wood", sh=True, bbox=(42, 26, 86, 50), gloss=True, crown=0.65)
@@ -315,7 +355,7 @@ def _(g):
     rim_all(g, op=0.46, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f578", "spider web: a crisp unified lavender-silver spider web with eight radial threads, three well-spaced scalloped rings and glossy dew drops")
+@sym("1f578", "spider web: a crisp unified lavender-silver spider web with eight radial threads, two well-spaced scalloped rings and four glossy dew drops")
 def _(g):
     web = Shape()
     for i in range(8):
@@ -398,7 +438,7 @@ def _(g):
         I(g, Shape().disc(64 + s * 6, 52, 2.4), INKC)
 
 
-@sym("1f99f", "mosquito: a sleek grey-brown mosquito in left-facing side view with a slender needle proboscis, crisp sky-periwinkle wings, striped abdomen and jointed legs from the thorax")
+@sym("1f99f", "mosquito: a sleek lavender-grey mosquito in left-facing side view with a slender needle proboscis, crisp sky-periwinkle wings, striped abdomen and jointed legs from the thorax")
 def _(g):
     # Sleek tapered needle proboscis
     P(g, _taper_tube([(35, 65), (22, 70), (10, 76)], 5.4, 3.4), "fur_dark", sh=False, bbox=(9, 63, 36, 76), gloss=False)
@@ -431,8 +471,8 @@ def _(g):
         wd = ell(74 + dx, 42 + dy, 12, 26)
         g.xf = R(rot, 66 + dx, 68 + dy)
         P(g, wd, RAMP_WING, hem=True, sh=True, bbox=(56 + dx, 14, 92 + dx, 70), gloss=True, crown=0.65)
-        I(g, f"M {74 + dx} {64 + dy} Q {73 + dx} {44 + dy} {75 + dx} {20 + dy}", "#567FD0", w=1.5, op=0.55, clip=wd)
-        I(g, f"M {74 + dx} {46 + dy} L {82 + dx} {35 + dy} M {74 + dx} {49 + dy} L {66 + dx} {37 + dy}", "#567FD0", w=1.3, op=0.45, clip=wd)
+        I(g, f"M {74 + dx} {64 + dy} Q {73 + dx} {44 + dy} {75 + dx} {20 + dy} M {73.8 + dx} {46 + dy} L {82 + dx} {35 + dy} "
+             f"M {73.8 + dx} {49 + dy} L {66 + dx} {37 + dy}", "#567FD0", w=1.4, op=0.5, clip=wd)
         g.xf = None
     # Six jointed insect legs originating cleanly BEHIND thorax underside (x=52..66, y=80)
     for d in ("M 50 80 L 38 92 L 32 108", "M 61 82 L 59 97 L 53 112", "M 70 82 L 78 96 L 77 112", "M 82 86 L 98 94 L 106 108"):
@@ -455,20 +495,15 @@ def _(g):
 @sym("1fab1", "worm: a pink earthworm curving in a unified tapered S-curve with earthworm ring segments, a smooth clitellum band and seated glossy eyes")
 def _(g):
     # Unified smoothly tapering organic worm silhouette (ZERO pasted head overlap seam!)
-    pts = [(26, 40), (36, 42), (46, 52), (53, 66), (62, 82), (76, 94), (92, 99), (108, 97)]
-    worm_body = _taper_tube(pts, 25, 13)
-    worm_sh = Shape().fill(worm_body).fill(circ(26, 40, 13.5)).fill(circ(108, 97, 6.5))
+    pts = [(26, 40), (36.6, 43.8), (46, 53), (53.4, 66), (62, 82), (76, 94), (92, 99), (108, 97)]
+    worm_body = _taper_tube(pts, 27, 13)
+    worm_sh = Shape().fill(worm_body)
     P(g, worm_sh, "pink", sh=True, bbox=(12, 26, 116, 110), gloss=False, crown=0.46)
     # Curved darker-rose earthworm ring segments clipped cleanly inside body
-    ring_segs = [
-        "M 46 66 Q 55 62 63 59",
-        "M 52 79 Q 62 74 70 71",
-        "M 63 91 Q 71 84 78 81",
-        "M 76 102 Q 82 94 87 89",
-        "M 90 105 Q 94 97 96 91",
-    ]
-    for rd in ring_segs:
-        I(g, rd, "#B82B6B", w=2.2, op=0.45, clip=worm_body)
+    for (x, y), a, hw in (((56, 71.4), 62, 10), ((62.4, 82.4), 55, 9.4), ((71, 91), 40, 8.8), ((82, 96.4), 23, 8.2), ((93.4, 98.8), 2, 7.6)):
+        ux, uy = math.cos(math.radians(a)), math.sin(math.radians(a))
+        ends = [(x - ux * 0.8 + s * uy * (hw + 2), y - uy * 0.8 - s * ux * (hw + 2)) for s in (-1, 1)]
+        I(g, f"M {f(ends[0][0])} {f(ends[0][1])} Q {f(x + ux * 1.6)} {f(y + uy * 1.6)} {f(ends[1][0])} {f(ends[1][1])}", "#B82B6B", w=2.2, op=0.45, clip=worm_body)
     # Smooth lighter clitellum saddle band strictly clipped inside worm_body (no chin bump!)
     I(g, "M 58 47 Q 48 62 32 62", "#FFB4D2", w=13, clip=worm_body)
     # Eyes cleanly seated INSIDE the rounded head contour

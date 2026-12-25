@@ -27,6 +27,11 @@ def rim_all(g, op=0.55, k=(3.0, 3.4), color="#B3BCFF"):
     g.xf = xf
 
 
+def outside(d):
+    """Clip that keeps everything outside the clockwise path d (the frame runs the other way)."""
+    return "M -30 -30 L -30 160 L 160 160 L 160 -30 Z " + d
+
+
 def smooth_d(pts, closed=False, move=True):
     n = len(pts)
     at = (lambda i: pts[i % n]) if closed else (lambda i: pts[max(0, min(n - 1, i))])
@@ -127,8 +132,8 @@ def head(g, fur, cx=64, cy=70, rx=46, ry=42, **kw):
     P(g, ell(cx, cy, rx, ry), fur, bbox=(cx - rx, cy - ry, cx + rx, cy + ry), gloss=True, crown=0.7, **kw)
 
 
-def blush(g, x, y, rx=7, ry=4.5, c="#FF6BA6", op=0.4):
-    soft(g, ell(x, y, rx, ry), c, op, 1.6)
+def blush(g, x, y, rx=7, ry=4.5, c="#FF6BA6", op=0.4, clip=None):
+    soft(g, ell(x, y, rx, ry), c, op, 1.6, clip=clip)
 
 
 def ear_pt(g, x, y, w, h, rot, fur, inner="rose", sh=True, base_y=None, hem=None):

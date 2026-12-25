@@ -3,7 +3,7 @@ import math
 from animals.kit import *
 from animals.kit import _tok
 from reg import sym
-from animals.quad import _far_ramp, quad, belly_patch, ear_f, ear_p, tail_up, spots
+from animals.quad import _far_ramp, quad, ear_f, ear_p, tail_up, spots
 from animals.bird import ticks
 
 
@@ -11,6 +11,7 @@ from animals.bird import ticks
 def _(g):
     for s in (-1, 1):
         ear_rd(g, 64 + s * 46, 68, 9.5, "fur_dark", "rock")
+        dark_rim(g, circ(64 + s * 46, 68, 9.5), op=0.58, k=(1.7, 2.0))
     # Rugged gorilla head with natural tufted crown crest (matte fur, no plastic helmet gloss!)
     head_d = ("M 20 74 C 16 44 26 24 42 16 C 48 10 56 8 64 9 C 72 8 80 10 86 16 "
               "C 102 24 112 44 108 74 C 106 102 88 116 64 116 C 40 116 22 102 20 74 Z")
@@ -41,7 +42,7 @@ def _(g):
         ticks(g, [((64 + s * 9.6, 70.4), (64 + s * 16, 74), (64 + s * 23.4, 70))], "#3C3258", 0.6, w=2.0)
     # Calm sculpted mouth line
     I(g, "M 45 100 Q 64 106 83 100", "#26111F", w=3.2)
-    rim_all(g, op=0.58)
+    dark_rim(g, head_d, op=0.58, k=(2.0, 2.3))
 
 
 @sym("1f9a7", "orangutan: a shaggy copper-orange orangutan head with tousled hair tufts along the crown and hanging side locks, a wide tan face framed by creased cheek flanges, an organic brow ridge, warm dark eyes, small nostrils and a gentle smile")
@@ -52,9 +53,9 @@ def _(g):
             "L 60 112 C 54 119 43 116 41 107 C 39 111 35 115 28 115 C 16 114 13 94 16 74 Z")
     P(g, hair, "orange", bbox=(10, 8, 118, 118), gloss=False, crown=0.4)
     # Soft organic shaggy hair strands clipped strictly inside fur silhouette
-    for d in ("M 28 24 C 20 46 18 76 24 104", "M 38 18 C 30 42 28 74 32 102",
-              "M 90 18 C 98 42 100 74 96 102", "M 100 24 C 108 46 110 76 104 104",
-              "M 54 14 C 52 24 54 32 56 36", "M 74 14 C 76 24 74 32 72 36"):
+    for d in ("M 30 16 C 20 44 18 78 24 118", "M 42 10 C 30 42 28 76 33 118",
+              "M 86 8 C 98 42 100 76 95 118", "M 98 18 C 108 46 110 78 104 118",
+              "M 55 6 C 52 22 54 32 56 36", "M 73 6 C 76 22 74 32 72 36"):
         I(g, d, "#B83428", w=2.4, op=0.36, clip=hair)
     # Wide cheek flanges (characteristic adult orangutan framing)
     P(g, "M 32 42 C 36 28 92 28 96 42 C 106 54 106 78 96 94 C 88 106 76 110 64 110 C 52 110 40 106 32 94 C 22 78 22 54 32 42 Z",
@@ -168,7 +169,7 @@ def _(g):
     trunk = ((35, 50), (30, 76), (16, 86), (19, 106))
     P(g, Shape().fill(coat).fill(ribbon_d(bez_pts(*trunk), 23, 11)), "brown", bbox=(12, 8, 118, 112), gloss=True, crown=0.6)
     trunk_ridges(g, trunk, 22, 11, "#3B1A2E", 0.45)
-    for d in ("M 58 74 Q 57 84 54 92", "M 74 66 Q 74 80 72 94", "M 90 62 Q 91 78 89 94", "M 104 62 Q 107 76 105 90", "M 40 14 Q 48 18 50 26", "M 56 14 Q 62 19 62 27"):
+    for d in ("M 58 74 Q 57 87 52.4 97", "M 74 66 Q 74 84 70.2 99", "M 90 62 Q 91 82 88.2 99", "M 104 62 Q 108 82 104.4 99", "M 40 14 Q 48 18 50 26", "M 56 14 Q 62 19 62 27"):
         I(g, d, "#54222D", w=2.6, op=0.45)
     P(g, "M 64 36 C 76 34 80 46 76 58 C 73 66 64 66 62 58 C 60 50 58 40 64 36 Z", "wood", sh=True, bbox=(58, 34, 80, 66), gloss=False)
     P(g, ribbon_d([(42, 62), (36, 82), (20, 88), (9, 78), (11, 66)], 11, 4), "cream", sh=True, hem=True, bbox=(6, 60, 48, 94), gloss=False)
@@ -205,6 +206,7 @@ def _(g):
             .fill("M 28 42 C 18 42 8 46 8 54 C 8 61 14 63 22 62 L 36 60 Z")
             .disc(37, 26, 13.5))
     P(g, coat, RAMP_POODLE, hem=True, sh=True, bbox=(8, 12, 122, 90), gloss=False, crown=0.6)
+    L(g, "M 28 58 Q 38 69 50 72", 5.0, "pink", sh=False, flat=True, clip="M 30.6 60.7 L 33.2 64.2 L 32.4 74 L 60 80 L 60 56 L 40 56 Z")
     P(g, Shape().disc(48, 46, 8.5).disc(50, 57, 9.5).disc(50, 68, 8.5), RAMP_POODLE_FAR, sh=True, bbox=(40, 38, 60, 78), gloss=False)
     for cx, cy, rx, ry, a0, a1, n in ((37, 26, 13.5, 13.5, -60, 45, 4), (111, 35, 10.5, 10.5, -50, 95, 4), (91, 63, 17, 17, -45, 100, 5), (54, 66, 21, 21, 30, 150, 5),
                                       (45, 109, 10.5, 8.5, -30, 140, 5), (86, 109, 10.5, 8.5, -30, 140, 5), (48, 46, 8.5, 8.5, 0, 180, 4), (50, 57, 9.5, 9.5, 0, 180, 4)):
@@ -213,8 +215,7 @@ def _(g):
     I(g, ell(10.8, 52, 4.0, 3.4), "#26111F")
     I(g, "M 13 59 Q 19 61 25 58", INKC, w=1.9)
     eye_s(g, 30, 45, 3.8)
-    L(g, "M 35 62 Q 40 70 48 73", 5.0, "pink", sh=False, flat=True)
-    P(g, circ(36, 67, 4.2), "gold", sh=True, bbox=(32, 63, 40, 71), gloss=False)
+    P(g, circ(37, 69.4, 4.2), "gold", sh=True, bbox=(33, 65, 41, 73.4), gloss=False)
 
 
 @sym("1f9ae", "guide dog: a golden labrador in left-facing side view with two straight front legs, two angled hind legs, toe lines on the near paws, a white harness with a red chest strap and a dark steel handle sweeping back toward a handler, a floppy ear, a cream muzzle and a happy tongue")
@@ -243,7 +244,7 @@ def _(g):
     L(g, "M 62 38 Q 67 62 62 86", 8, "white_fur", sh=False, hem=True, clip=barrel)
     L(g, "M 62 62 Q 48 72 34 68", 7.6, "white_fur", sh=False, hem=True, clip=barrel)
     L(g, "M 60 63 Q 48 72 34 68", 3.2, "red", sh=False, flat=True, clip=barrel)
-    L(g, "M 60 42 L 84 20 Q 90 14 97 19 L 100 22 Q 105 27 98 33 L 74 43", 4.8, "rock", sh=True, flat=False)
+    L(g, "M 60 42 L 84 20 Q 90 14 97 19 L 100 22 Q 105 27 98 33 L 76 41.6", 4.8, "rock", sh=True, flat=False)
     L(g, "M 86 18 L 99 27", 7.4, "slate", sh=True, flat=True)
     L(g, "M 53 45.5 Q 65 40.5 79 42", 6.4, "white_fur", sh=True, hem=True)
     muzzle(g, 16, 53, 10, 8, "cream")
@@ -287,7 +288,7 @@ def _(g):
         for dx in (-4.5, 0, 4.5):
             I(g, ell(x + dx, 105.5, 2.2, 2.5), "#D9A062", op=0.95)
     # Small pointed tail
-    P(g, "M 98 88 C 108 89 116 92 120 95 C 114 98 104 98 98 95 Z", "lime", sh=True)
+    P(g, "M 98 88 C 108 89 116 92 120 95 C 114 98 104 98 94 92 Z", "lime", sh=True)
     turtle_head = Shape().fill(ell(17, 68, 12.5, 12)).fill(ribbon_d([(20, 72), (30, 80), (44, 82)], 17, 17))
     P(g, turtle_head, "lime", sh=True, bbox=(5, 58, 52, 92), gloss=False)
     I(g, Shape().fill(ell(21, 60.6, 2.4, 1.8)) + Shape().fill(ell(25.4, 66, 2, 2.4)) + Shape().fill(ell(20.4, 68, 1.6, 1.8)), "#4FA81E", op=0.6)
@@ -316,7 +317,8 @@ def _(g):
     for sx in (-1, 1):
         for y, fwd in ((46, -1), (82, 1)):
             x0 = 64 + sx * 10
-            pts = [(x0, y), (64 + sx * 30, y + fwd * -5), (64 + sx * 38, y + fwd * 10)]
+            # the hind foot on the tail side is tucked up, clear of the tail tip
+            pts = [(x0, y), (64 + sx * 30, y + fwd * -5), (64 + sx * 38, y + (4 if sx > 0 and fwd > 0 else fwd * 10))]
             L(g, f"M {pts[0][0]} {pts[0][1]} Q {pts[1][0]} {pts[1][1]} {pts[2][0]} {pts[2][1]}", 6.8, "green", sh=True, flat=False)
             fx, fy = pts[2]
             toes = Shape().disc(fx, fy, 4.8)
@@ -375,7 +377,7 @@ def _(g):
         d = f"M {x} 58 C {x - 7} 78 {x + 7} 92 {x} 104 C {x - 5} 111 {x + 3} 116 {x + 1} 121"
         L(g, d, 3.4, "rose" if i % 2 else "purple", sh=False, flat=True, op=0.72)
     for x in (48, 64, 80):
-        P(g, taper_d((x, 58), (x - 10, 80), (x + 10, 92), (x, 112), 10, 3.5), "pink", sh=False, flat=True, op=0.76)
+        P(g, Shape().fill(taper_d((x, 58), (x - 10, 80), (x + 10, 92), (x, 112), 10, 3.5)).disc(x, 112, 1.75), "pink", sh=False, flat=True, op=0.76)
         I(g, f"M {x} 64 C {x - 7} 82 {x + 7} 92 {x} 107", "#FFE3EE", w=1.5, op=0.72)
     # Translucent jellyfish bell with gentle undulating scallops
     bell = ("M 14 66 C 14 14 114 14 114 66 C 106 60 98 60 90 66 C 82 60 72 60 64 66 "

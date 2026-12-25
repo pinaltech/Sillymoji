@@ -39,6 +39,13 @@ def _far_ramp(fur):
     return "rock"
 
 
+def coat_rim(g, skip=0):
+    """Dark-coat rim light narrow enough for 9px legs; skip leaves out the first parts drawn (gold horns stay warm)."""
+    parts, g.sh = g.sh, g.sh[skip:]
+    rim_all(g, op=0.52, k=(1.4, 1.7), color="#C0CAFF")
+    g.sh = parts
+
+
 def front_leg(x, top, bot, lw, paw=False):
     leg = Shape().fill(rpoly([(x - lw * 0.62, top), (x + lw * 0.62, top), (x + lw * 0.41, bot), (x - lw * 0.41, bot)], lw * 0.28))
     return leg.fill(ell(x - lw * 0.16, bot - lw * 0.1, lw * 0.6, lw * 0.36)) if paw else leg
@@ -101,11 +108,23 @@ def silhouette_d(body, head, hr, xs, bot, lw):
             f"L {p(xs[0] - lw * 0.41 + r, bot)} Q {p(xs[0] - lw * 0.41, bot, xs[0] - lw * 0.41, bot - r)} L {p(lx, ly)} {throat} Z")
 
 
-def belly_patch(g, ramp, body, xs, lw):
-    """Underbelly between the near legs, so each leg stays joined to the flank by its own coat colour."""
+def belly_d(body, xs, lw, inset=0):
+    """Underbelly between the near legs, so each leg stays joined to the flank by its own coat colour. Its lower edge is the belly line of
+    silhouette_d(); with an inset it is the hole to cut in the coat, which ends inside the patch so no dark hairline shows below it (12.10)."""
     bcx, bcy, brx, bry = body
     x0, x1 = min(xs) + lw * 0.45, max(xs) - lw * 0.95
-    P(g, ell((x0 + x1) / 2, bcy + bry * 0.98, (x1 - x0) / 2, bry * 0.5), ramp, sh=False, clip=barrel_d(*body), flat=True)
+    cx, cy, rx, ry = (x0 + x1) / 2, bcy + bry * 0.98, (x1 - x0) / 2 - inset, bry * 0.5 - inset
+    ax, ay = xs[0] + lw * 0.55, bcy + bry * 0.86
+    bx, by = xs[3] - lw * 0.41 - min(lw, 12) * 0.7, bcy + bry * 0.76
+    k = (by - ay) / (bx - ax)
+    # where the belly line cuts the ellipse
+    c = ay + k * (cx - ax) - cy
+    qa, qb, qc = 1 / rx ** 2 + (k / ry) ** 2, 2 * k * c / ry ** 2, (c / ry) ** 2 - 1
+    r_ = math.sqrt(qb * qb - 4 * qa * qc)
+    ends = [(u, c + k * u) for u in ((-qb - r_) / (2 * qa), (-qb + r_) / (2 * qa))]
+    a0, a1 = (math.degrees(math.atan2(v / ry, u / rx)) % 360 for u, v in ends)
+    drop = f" L {f(cx + ends[1][0])} {f(cy + ends[1][1] + 3)} L {f(cx + ends[0][0])} {f(cy + ends[0][1] + 3)}" if inset else ""
+    return arc(cx, cy, rx, a0, a1, ry=ry) + drop + " Z"
 
 
 def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, head=None, hr=16, neck=None,
@@ -144,13 +163,14 @@ def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, he
             unified.fill(ell(x - lw * 0.16, ybot - lift - lw * 0.1, lw * 0.6, lw * 0.36))
     if extra_body is not None:
         unified = unified + extra_body
-    P(g, unified, fur, hem=hm, sh=True, bbox=coat, gloss=True, crown=0.68)
+    P(g, unified, fur, hem=hm, sh=True, bbox=coat, gloss=True, crown=0.68, clip=outside(belly_d(body, xs, lw, 1.5)) if belly else None)
     if hoof:
         hoof_at(xs[0], ybot)
         hoof_at(xs[3], ybot)
 
     if belly:
-        belly_patch(g, belly, body, xs, lw)
+        x0, x1 = min(xs) + lw * 0.45, max(xs) - lw * 0.95
+        P(g, belly_d(body, xs, lw), belly, sh=False, flat=True, bbox=(x0, bcy + bry * 0.48, x1, bcy + bry * 1.48))
 
     if snout:
         sx, sy, srx, sry, ramp = snout
@@ -163,7 +183,7 @@ def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, he
     if eye:
         eye_s(g, hx - hr * 0.1, hy - hr * 0.18, 3.2)
     if rim:
-        rim_all(g, op=0.48, k=(2.2, 2.6), color="#C0CAFF")
+        coat_rim(g)
     return dict(hx=hx, hy=hy, hr=hr, bcx=bcx, bcy=bcy, brx=brx, bry=bry, ybot=ybot, top=top, xs=xs, body_d=barrel_d(bcx, bcy, brx, bry),
                 coat_d=silhouette_d(body, (hx, hy), hr, xs, ybot - lift, lw))
 
@@ -271,7 +291,7 @@ def horn_rings(g, pts, w0, w1, ts, col="#8A4E12", op=0.45):
     d = []
     for t in ts:
         (ax, ay), (x, y), (bx, by) = bez(*pts, t - 0.02), bez(*pts, t), bez(*pts, t + 0.02)
-        n, h = math.hypot(bx - ax, by - ay), (w0 + (w1 - w0) * t) * 0.32
+        n, h = math.hypot(bx - ax, by - ay), (w0 + (w1 - w0) * t) * 0.6
         ux, uy = (bx - ax) / n, (by - ay) / n
         d.append(f"M {f(x - uy * h)} {f(y + ux * h)} Q {f(x + ux * 1.4)} {f(y + uy * 1.4)} {f(x + uy * h)} {f(y - ux * h)}")
     I(g, " ".join(d), col, w=1.6, op=op, clip=ribbon_d(bez_pts(*pts), w0, w1))
@@ -319,14 +339,15 @@ def _(g):
     L(g, "M 54 56 Q 44 60 36 69", 5.2, "fur_dark", sh=False, flat=True, clip=q["coat_d"])
     L(g, "M 72 70 Q 74 78 72 88", 5.2, "fur_dark", sh=False, flat=True, clip=bcl)
     # Contoured orange service vest clipped strictly to the torso (sh=False so zero shadow leaks outside!)
-    P(g, "M 50 36 Q 45 56 51 75 Q 72 80 94 75 Q 100 56 95 36 Z", "orange", sh=False, clip=bcl, bbox=(48, 38, 96, 80), gloss=True)
+    vest_d = "M 50 36 Q 45 56 51 75 Q 72 80 94 75 Q 100 56 95 36 Z"
+    P(g, vest_d, "orange", sh=False, clip=bcl, bbox=(48, 38, 96, 80), gloss=True)
     # Crisp white rescue cross on the orange vest
     I(g, Shape().fill(rr(70, 50, 6, 16, 1)).fill(rr(65, 55, 16, 6, 1)), "#FFFFFF")
     # Distinct brown floppy ear layered cleanly in front
     ear_f("brown", 12, 25)(g, 28, 46, 16)
     paw_toes(g, q, 11, "#5C2820")
     I(g, "M 10.5 57.4 Q 16 60.4 22.4 56.6", "#5C2820", w=1.9, op=0.75)
-    I(g, "M 52 46 H 93.6 M 54 71.4 Q 72 75.6 91.6 71.4", "#FFE08A", w=2.2, op=0.9)
+    I(g, "M 44 46 H 102 M 46 70.2 Q 72 76.8 100 70", "#FFE08A", w=2.2, op=0.9, clip=vest_d)
 
 
 CAT = dict(body=(74, 67, 31, 19), leg=28, lw=9.5, head=(38, 50), hr=13, snout=None, eye=False, paws=True,
@@ -375,30 +396,33 @@ def cat_eyes(g, cx=35, cy=47):
         I(g, ell(x - r * k * 0.34, cy - 1.5 - r * 0.42, r * k * 0.38, r * 0.44), "#FFFFFF", op=0.96)
 
 
-def cat_tail_rings(g, col, op):
-    """Bands cut to the exact width of the CAT tail stroke, so they need no clip, plus a dark tip."""
-    x, y = CAT["body"][0] + CAT["body"][2] - 4, CAT["body"][1] - 6
-    tp = ((x, y + 4), (x + 18, y + 8), (x + 18, y - 20), (x + 12, y - 38))
-
+def tail_rings(g, tp, hw, bands, tip, col, op):
+    """Bands cut to the exact width of a tail stroked along the cubic tp, so they need no clip, plus a dark tip."""
     def side(t, s):
         (ax, ay), (bx, by) = bez(*tp, t - 0.01), bez(*tp, t + 0.01)
         n = math.hypot(bx - ax, by - ay)
         px, py = bez(*tp, t)
-        return px - s * 3.7 * (by - ay) / n, py + s * 3.7 * (bx - ax) / n
+        return px - s * hw * (by - ay) / n, py + s * hw * (bx - ax) / n
 
-    for t0, t1 in ((0.44, 0.52), (0.62, 0.7)):
+    for t0, t1 in bands:
         (ax, ay), (bx, by), (cx, cy), (dx, dy) = side(t0, -1), side(t1, -1), side(t1, 1), side(t0, 1)
+        # the long sides bow with the tail: a straight chord leaves coat on the outer bend and sticks out on the inner one
+        (ox, oy), (ix, iy) = side((t0 + t1) / 2, -1), side((t0 + t1) / 2, 1)
         (mx, my), (nx, ny) = bez(*tp, t1 + 0.05), bez(*tp, t0 + 0.05)
-        I(g, f"M {f(ax)} {f(ay)} L {f(bx)} {f(by)} Q {f(mx)} {f(my)} {f(cx)} {f(cy)} L {f(dx)} {f(dy)} Q {f(nx)} {f(ny)} {f(ax)} {f(ay)} Z", col, op=op)
-    pts = [bez(*tp, t) for t in (0.86, 0.93, 1)]
-    I(g, "M " + " L ".join(f"{f(a)} {f(b)}" for a, b in pts), col, w=7.4, op=op)
+        I(g, f"M {f(ax)} {f(ay)} Q {f(2 * ox - (ax + bx) / 2)} {f(2 * oy - (ay + by) / 2)} {f(bx)} {f(by)} Q {f(mx)} {f(my)} {f(cx)} {f(cy)} "
+             f"Q {f(2 * ix - (cx + dx) / 2)} {f(2 * iy - (cy + dy) / 2)} {f(dx)} {f(dy)} Q {f(nx)} {f(ny)} {f(ax)} {f(ay)} Z", col, op=op)
+    mix = lambda a, b: (a[0] + (b[0] - a[0]) * tip, a[1] + (b[1] - a[1]) * tip)
+    end = [mix(mix(tp[1], tp[2]), mix(tp[2], tp[3])), mix(tp[2], tp[3]), tp[3]]
+    p = lambda *q: " ".join(f"{f(a)} {f(b)}" for a, b in q)
+    I(g, f"M {p(bez(*tp, tip))} C {p(*end)}", col, w=2 * hw, op=op)
 
 
 @sym("1f408", "cat: an orange tabby in left-facing side view, its head in three-quarter view with wide triangular ears rooted in the skull, two glossy eyes, a short cream muzzle, a pink nose, whiskers, angled hind legs with thigh stripes, toe lines on the near paws and a tall curved tail with two rings and a dark tip")
 def _(g):
     q = cat_quad(g, "orange", "cream")
     flank_stripes(g, (67, 79, 91), 40, 63, 3.2, q["coat_d"], "#B8481F", 0.75)
-    cat_tail_rings(g, "#B8481F", 0.75)
+    x, y = q["bcx"] + q["brx"] - 4, q["bcy"] - 6
+    tail_rings(g, ((x, y + 4), (x + 18, y + 8), (x + 18, y - 20), (x + 12, y - 38)), 3.7, ((0.44, 0.52), (0.62, 0.7)), 0.86, "#B8481F", 0.75)
     I(g, "M 108 78 Q 101 81.4 95.6 79.6 M 108 87 Q 102 90 97.6 88.4", "#B8481F", w=3, op=0.7, clip=q["coat_d"])
     for x in (q["xs"][0], q["xs"][3]):
         I(g, f"M {f(x - 4)} 106 V 108.4 M {f(x - 0.6)} 106 V 108.8", INKC, w=1.5, op=0.6)
@@ -418,7 +442,7 @@ def _(g):
         I(g, ell(x - 0.7 * k, 45.5, 1.5 * k, 4.1), "#26111F")
         I(g, Shape().disc(x - 1.9 * k, 43.6, 0.95), "#FFFFFF")
     cat_face(g, "#C4D0FF", "#C4D0FF")
-    rim_all(g, op=0.48, k=(2.2, 2.6), color="#C0CAFF")
+    coat_rim(g)
 
 
 @sym("1f405", "tiger: an orange tiger in left-facing side view, its head in three-quarter view with round ears, two glossy eyes and a short white muzzle, bold stripes on the head, back and legs, a white belly, angled hind legs, toe lines and a striped tail")
@@ -426,22 +450,16 @@ def _(g):
     def t_tail(g, x, y):
         tp = ((x, y), (x + 14, y - 4), (x + 19, y + 18), (x + 10, y + 34))
         L(g, f"M {x} {y} C {x + 14} {y - 4} {x + 19} {y + 18} {x + 10} {y + 34}", 7.6, "orange", sh=True)
-        for t in (0.30, 0.55, 0.78):
-            px, py = bez(*tp, t)
-            I(g, ell(px, py, 4.2, 2.4), "#26111F", op=0.88)
-        px, py = bez(*tp, 1)
-        I(g, Shape().disc(px, py, 3.8), "#26111F")
-    q = quad(g, "orange", None, body=(72, 62, 34, 22), head=(37, 48), hr=14, snout=None, eye=False, tail=t_tail, paws=True)
+        tail_rings(g, tp, 3.8, ((0.29, 0.38), (0.5, 0.59), (0.71, 0.8)), 0.96, "#26111F", 1.0)
+    q = quad(g, "orange", "white_fur", body=(72, 62, 34, 22), head=(37, 48), hr=14, snout=None, eye=False, tail=t_tail, paws=True)
     flank_stripes(g, (61, 71.5, 82, 92.5), 34, 66, 3.4, q["coat_d"])
-    belly_patch(g, "white_fur", (72, 62, 34, 22), q["xs"], 11)
     for i, x in enumerate(q["xs"]):
         if i in (1, 2):
             continue
-        leg_d = hind_d(x, 62, q["ybot"], 11) if i == 3 else rr(x - 5.4, 80, 10.8, 30, 1)
-        I(g, f"M {f(x - 12)} 88 Q {f(x)} 91 {f(x + 14)} 87 M {f(x - 12)} 97 Q {f(x)} 99 {f(x + 14)} 96", "#26111F", w=2.8, op=0.85, clip=leg_d)
+        I(g, f"M {f(x - 12)} 88 Q {f(x)} 91 {f(x + 14)} 87 M {f(x - 12)} 97 Q {f(x)} 99 {f(x + 14)} 96", "#26111F", w=2.8, clip=q["coat_d"])
     paw_toes(g, q, 11)
     cat_head(g, "orange", "cream", "white_fur", cy=46, round_ears=True)
-    I(g, "M 26.4 34.4 L 26.9 37.8 M 32 32.6 L 31.6 38 M 37.6 32.6 L 36 37.2 M 52.6 41.2 L 47.4 42", "#26111F", w=2.8, op=0.88)
+    I(g, "M 26.4 34.4 L 26.9 37.8 M 32 32.6 L 31.6 38 M 37.6 32.6 L 36 37.2 M 52.6 41.2 L 47.4 42", "#26111F", w=2.8)
     cat_eyes(g, cy=46)
     cat_face(g, INKC, "#5C2820", cy=46)
 
@@ -480,17 +498,20 @@ def _(g):
     mane_d = "M 32 22 C 44 18 56 28 60 44 L 54 46 L 60 54 C 52 54 46 48 40 36 Z"
     P(g, mane_d, "fur_dark", sh=True, bbox=(32, 18, 62, 56), gloss=False)
     I(g, "M 43 23 Q 51.4 29 56.4 43 M 40 25 Q 48.6 33 52.6 46", "#A492C6", w=1.8, op=0.6, clip=mane_d)
+
+    def horse_tail(g, x, y):
+        L(g, f"M {x} {y} C {x + 18} {y + 4} {x + 20} {y + 30} {x + 10} {y + 46}", 10, "fur_dark", sh=True)
+        I(g, f"M {x} {y - 1.8} C {x + 20.4} {y + 3} {x + 21} {y + 24} {x + 14} {y + 39} M {x} {y + 2} C {x + 14.6} {y + 6} {x + 16.4} {y + 28} {x + 10.4} {y + 42}", "#A492C6", w=1.8, op=0.6)
     q = quad(g, "brown", None, body=(74, 62, 34, 22), leg=38, lw=8.8, hoof="fur_dark", head=(26, 36), hr=14, neck=24, snout=(-12, 10, 11, 8, "wood"),
          ear=lambda g, hx, hy, hr: (ear_pt(g, hx + hr * 0.08, hy - hr * 0.82, 9.5, 16, -6, "brown", "rose"), ear_pt(g, hx + hr * 0.55, hy - hr * 0.72, 10, 17, 12, "brown", "rose")),
-         tail=lambda g, x, y: L(g, f"M {x} {y} C {x + 18} {y + 4} {x + 20} {y + 30} {x + 10} {y + 46}", 10, "fur_dark", sh=True),
+         tail=horse_tail,
          legx=(48, 59, 89, 100))
-    I(g, "M 118.8 67 Q 122.6 80 118 95 M 115.2 68 Q 119 82 114.8 98", "#A492C6", w=1.8, op=0.6)
     I(g, "M 7.4 49.4 Q 13 52.4 19.4 49.6", "#5A2418", w=1.9, op=0.7)
     I(g, "M 88.6 66 Q 85.4 73 87.6 78 M 53 64 Q 56.8 70 55.8 77", "#5A2418", w=2, op=0.4, clip=q["coat_d"])
 
 
 
-@sym("1f98c", "deer: a tan deer in side view with unified seamless neck, upward-branching antlers, white spots, visible cream-rimmed tail and slender legs")
+@sym("1f98c", "deer: a tan deer in side view with unified seamless neck, upward-branching antlers, white spots, visible white tail and slender legs, with a mouth line and cloven hooves")
 def _(g):
     # Gracefully UPWARD-branching antlers (ZERO downward-hooked tine!)
     L(g, "M 31 28 C 28 20 29 13 34 9 M 29.5 18 L 21 13 M 36 27 C 46 25 53 18 55 10 M 49 21 L 60 20", 5.6, "wood", sh=True, flat=False)
@@ -498,6 +519,8 @@ def _(g):
              ear=lambda g, hx, hy, hr: ear_pt(g, hx + hr * 0.6, hy - hr * 0.5, 9, 16, 46, "fur_tan", "rose"),
              tail=lambda g, x, y: P(g, ell(x + 2, y + 2, 6.5, 8.5), "white_fur", hem=True, sh=False, bbox=(x - 5, y - 7, x + 9, y + 11)),
              legx=(50, 60, 84, 94))
+    cloven(g, q, 7.8, "#1E1129")
+    I(g, "M 15.8 44.4 Q 20.8 46.8 26.4 44", "#7D4920", w=1.8, op=0.75)
     spots(g, ((58, 54), (70, 50), (82, 54), (64, 63), (78, 61), (90, 61)), "#FFF9F0", 2.6, q["body_d"], 0.92)
 
 
@@ -525,13 +548,14 @@ def _(g):
         P(g, ribbon_d(bez_pts(*pts), w0, 3.4), RAMP_GOLD_HORN, sh=True, bbox=(8, 14, 62, 50), gloss=True)
         horn_rings(g, pts, w0, 3.4, (0.34, 0.47, 0.6, 0.73))
     q = quad(g, "fur_dark", "rock", body=(72, 62, 35, 24), leg=30, lw=12.5, hoof="fur_dark", head=(30, 56), hr=17, snout=(-11, 8, 12, 9, "rock"),
-         ear=lambda g, hx, hy, hr: ear_leaf(g, hx + hr * 0.62, hy - hr * 0.4, "fur_dark", "rock"), tail=tail_tuft("fur_dark", "fur_dark"), rim=True)
+         ear=lambda g, hx, hy, hr: ear_leaf(g, hx + hr * 0.62, hy - hr * 0.4, "fur_dark", "rock"), tail=tail_tuft("fur_dark", "fur_dark"))
+    coat_rim(g, skip=2)
     cloven(g, q, 12.5, "#C4B4E4", 0.55)
     I(g, "M 11.6 69 Q 18 72.4 26 68.6", "#2B1840", w=2, op=0.75)
     I(g, fur_edge_d((22, 35), (40, 33), 6.5, (5, 8, 5), 96), "#8B79AE", op=0.6, clip=ell(30, 56, 16.4, 16.4))
 
 
-@sym("1f404", "cow: a light-mode-safe white cow in side view with brown coat patches, visible ears and horns, pink muzzle, integrated soft udder and visible white tail shaft")
+@sym("1f404", "cow: a light-mode-safe white cow in side view with brown coat patches, visible ears and horns, pink muzzle, integrated soft udder and visible white tail shaft, with a mouth line and cloven hooves")
 def _(g):
     def cow_ears(g, hx, hy, hr):
         ear_leaf(g, hx + hr * 0.55, hy - hr * 0.45, "brown", "rose")
@@ -539,13 +563,15 @@ def _(g):
         P(g, ribbon_d(bez_pts(*pts), 8.6, 3.6), RAMP_GOLD_HORN, sh=True, bbox=(10, 22, 54, 48), gloss=False)
     q = quad(g, "white_fur", None, body=(72, 62, 35, 24), leg=30, lw=11.5, hoof="fur_dark", head=(30, 54), hr=17, snout=(-11, 8, 12, 9, "rose"),
              ear=cow_ears, tail=tail_tuft("white_fur", "brown"), hem=True)
-    udder = Shape().fill("M 69 86 Q 79 86.6 87.4 84 C 88 90 84 92.5 78.5 92.5 C 73 92.5 69 91 69 86 Z").fill(rr(73, 89, 3.6, 6.4, 1.8)).fill(rr(80.4, 89, 3.6, 6.4, 1.8))
+    udder = Shape().fill("M 69 84.4 L 87.4 83 C 88 90 84 92.5 78.5 92.5 C 73 92.5 69 91 69 84.4 Z").fill(rr(73, 89, 3.6, 6.4, 1.8)).fill(rr(80.4, 89, 3.6, 6.4, 1.8))
     P(g, udder.tf(T(0, -4)), "rose", sh=False, bbox=(69, 80, 88, 92), gloss=False)
     # Flat brown coat patches clipped cleanly inside the unified torso silhouette!
     cl = q["body_d"]
     P(g, ell(70, 57, 12, 9.5), "brown", sh=False, clip=cl, flat=True)
     P(g, ell(92, 68, 12, 9.5), "brown", sh=False, clip=cl, flat=True)
     P(g, ell(86, 41, 11, 7.5), "brown", sh=False, clip=cl, flat=True)
+    cloven(g, q, 11.5, "#1E1129")
+    I(g, "M 11.6 67 Q 18 70.4 26 66.6", "#A81E5C", w=2, op=0.7)
 
 
 @sym("1f416", "pig: a pink pig in left-facing side view with unified seamless neck, flat tilted snout disc with two matching nostrils, cloven trotters and crisp curly spiral tail, with a mouth line and soft skin folds at the neck, shoulder and thigh")
@@ -572,7 +598,7 @@ def sheep_eye(g, x, y, r=4.1):
     I(g, Shape().disc(x - 1.4, y - 1.1, r * 0.28), "#FFFFFF")
 
 
-@sym("1f40f", "ram: a cream-wool ram in side view with crisp white_fur fleece with rows of wool puffs, big curled golden-sand horns, expressive dark face and depth-recessed hooved legs")
+@sym("1f40f", "ram: a cream-wool ram in side view with crisp white_fur fleece with rows of wool puffs, big curled golden-sand horns, expressive dark face and depth-recessed legs with cloven hooves")
 def _(g):
     # Far-side recessed dark legs + hooves
     for x, leg_ in ((61, front_leg(61, 70, 104.5, 9)), (85, hind_leg(85, 66, 104.5, 9))):
@@ -587,17 +613,18 @@ def _(g):
     P(g, Shape().disc(56, 56, 17).disc(72, 46, 18).disc(90, 52, 17).disc(98, 68, 14).disc(78, 74, 17).disc(58, 74, 14),
       "white_fur", hem=True, sh=True, bbox=(38, 28, 112, 90), gloss=True, crown=0.6)
     wool_scallops(g, (((72, 47), (81, 45), (93, 50)), ((51, 65), (60, 61), (73, 63), (83, 59), (96, 62), (105, 68)), ((51, 79), (63, 76), (73, 79), (87, 75), (96, 78))), "#8291C6", 0.5)
-    P(g, ribbon_d([(29, 42), (26, 31), (32, 21), (43, 19), (50, 24)], 9, 7), RAMP_GOLD_HORN, sh=False, bbox=(22, 14, 64, 56))
+    P(g, ribbon_d([(29, 42), (26, 31), (32, 21), (43, 19), (49, 22.5)], 9, 7), RAMP_GOLD_HORN, sh=False, bbox=(22, 14, 64, 56))
     P(g, Shape().fill(ell(30, 52, 13.5, 14.5)).fill(ell(20.5, 58, 8.5, 6.4)), "fur_dark", sh=True, bbox=(12, 37, 44, 67), gloss=True)
     # near horn: one tapering spiral from the crown, back and round under the ear, tip in the middle
     curl = ((36, 41), (38, 30), (47, 23), (58, 25), (64.5, 35), (62.5, 47), (52, 52.5), (45, 47), (46.5, 39.5), (52, 38.5))
+    coat_rim(g)  # before the horn: gold takes no cool rim
     P(g, ribbon_d(curl, 10.5, 3.6), RAMP_GOLD_HORN, sh=True, bbox=(32, 18, 68, 58), gloss=False)
-    I(g, "M 35 34 L 41.5 36 M 40 25.5 L 44.5 30.5 M 49.5 19.5 L 50.5 26 M 60 22.5 L 56.5 28.5 M 66.5 32.5 L 60.5 34.5 M 66.5 44.5 L 60.5 42.5 M 58.5 53 L 56 48", "#8A4E12", w=1.7, op=0.45)
+    I(g, "M 31 32.8 L 44 36.8 M 37.4 22.6 L 46.3 32.5 M 49 16.4 L 51 28.8 M 62 19 L 55.4 30.4 M 70 31.3 L 58.4 35.2 M 70 45.7 L 58.4 41.8 M 60 56 L 55 46", "#8A4E12", w=1.7, op=0.45, clip=ribbon_d(curl, 10.5, 3.6))
     sheep_eye(g, 25, 49, 4.1)
-    rim_all(g, op=0.42, k=(2.2, 2.6), color="#C0CAFF")
+    cloven(g, dict(xs=(51, 61, 85, 96), ybot=110.4), 9.3, "#C4B4E4", 0.55)
 
 
-@sym("1f411", "ewe: a fluffy white_fur sheep with rows of wool puffs in side view with a protruding purple muzzle, clearly positioned ear, crisp wool tuft and depth-recessed hooved legs")
+@sym("1f411", "ewe: a fluffy white_fur sheep with rows of wool puffs in side view with a protruding purple muzzle, clearly positioned ear, crisp wool tuft and depth-recessed legs with cloven hooves")
 def _(g):
     # Far-side & near-side legs with hooves
     for x, leg_ in ((61, front_leg(61, 70, 104.5, 9)), (85, hind_leg(85, 66, 104.5, 9))):
@@ -618,7 +645,8 @@ def _(g):
     # Crisp white_fur forehead wool tuft (no white notch on #FFFFFF!)
     P(g, Shape().disc(33, 39, 6.2).disc(40, 41, 5.2), "white_fur", hem=True, sh=True, bbox=(26, 32, 46, 47), gloss=True, crown=0.55)
     sheep_eye(g, 25, 51, 4.1)
-    rim_all(g, op=0.42, k=(2.2, 2.6), color="#C0CAFF")
+    coat_rim(g)
+    cloven(g, dict(xs=(51, 61, 85, 96), ybot=110.4), 9.3, "#C4B4E4", 0.55)
 
 
 @sym("1f410", "goat: a warm-ivory white_fur goat in side view with unified neck, two curved horns, drooping leaf ear, neat beard, recessed far legs and cloven hooves, with horn rings")
@@ -631,7 +659,7 @@ def _(g):
         P(g, ribbon_d(bez_pts(*pts), 8, 3.4), RAMP_GOLD_HORN, sh=True, bbox=(22, 14, 62, 44), gloss=False)
         horn_rings(g, pts, 8, 3.4, (0.34, 0.47, 0.6, 0.73))
     P(g, "M 22 54 C 19 62 21 72 27 73 C 33 72 36 63 36 56 Z", "white_fur", hem=True, sh=True, bbox=(17, 54, 37, 78))
-    I(g, "M 26 65 Q 25 68 27 70 M 31 64 Q 31 67 29 69", "#94A4D6", w=1.8, op=0.7)
+    I(g, "M 26 56 Q 25.4 62 26.8 66.4 M 31 56 Q 31 61.4 29.6 65", "#94A4D6", w=1.8, op=0.7)
     P(g, "M 96 56 C 99 47 105 40 111 41 C 113 44 111 46 115 47 C 116 52 112 53 114 56 C 111 61 106 64 100 68 Z", "white_fur", hem=True, sh=True, bbox=(94, 40, 118, 68))
     q = quad(g, "white_fur", None, body=(72, 62, 32, 20), leg=34, lw=8.5, hoof="fur_dark", head=(30, 46), hr=13, snout=(-9, 6, 9, 7, "white_fur"),
          ear=g_ears, hem=True)
@@ -691,7 +719,7 @@ def _(g):
     wool_scallops(g, (((56, 63), (66, 58), (79, 61), (88, 58), (100, 65)), ((50, 73), (59, 71), (72, 75), (82, 72), (94, 75)), ((60, 85), (69, 83), (81, 85))), "#A37A4E", 0.5)
 
 
-@sym("1f992", "giraffe: a yellow giraffe in side view with unified long spotted neck, golden-cream muzzle, short tail tuft well above ground and recessed far legs")
+@sym("1f992", "giraffe: a yellow giraffe in side view with unified long spotted neck, golden-cream muzzle, short tail tuft well above ground and recessed far legs, with a mouth line and cloven hooves")
 def _(g):
     def g_ear(g, hx, hy, hr):
         ear_pt(g, hx + 8.5, hy - hr * 0.35, 8, 12, 62, "yellow", "rose")
@@ -703,6 +731,8 @@ def _(g):
     # Shortened tail ending cleanly around y=96 (well ABOVE y=112 hoof baseline!)
     q = quad(g, "yellow", "cream", body=(78, 72, 29, 19), leg=34, lw=8.0, hoof="brown", head=(32, 24), hr=10, neck=36,
              snout=(-8, 4, 8, 6, "sand"), ear=g_ear, tail=tail_tuft("yellow", "brown", length=24), legx=(58, 68, 89, 99))
+    cloven(g, q, 8.0, "#4A1E16")
+    I(g, "M 19.4 31 Q 23.6 33 28.4 30.6", "#7D4920", w=1.8, op=0.75)
     # Spots along unified neck & torso
     for x, y, r_ in ((44, 33, 4), (45.5, 44, 4.4), (55, 45.5, 3.8), (54, 57, 5)):
         I(g, ell(x, y, r_, r_ * 0.86), "#A8582E", op=0.88, clip=q["coat_d"])
@@ -718,7 +748,9 @@ def _(g):
              tail=lambda g, x, y: L(g, f"M {x} {y + 6} Q {x + 8} {y + 14} {x + 4} {y + 26}", 4, "fur_gray", sh=False),
              legx=(50, 64, 88, 102))
     # Bold warm-ivory-to-slate primary horn + small secondary horn tucked clearly left of the eye!
-    P(g, "M 7.5 68 C 7 57 8.5 46 12.5 37 C 13 35.8 14.4 35.8 15 37 C 19 46 23 56 25 66 C 22 72 11 73.5 7.5 68 Z", RAMP_RHINO_HORN, sh=True, bbox=(8, 38, 24, 71), gloss=True, crown=0.6)
+    horn_d = "M 7.5 68 C 7 57 8.5 46 12.5 37 C 13 35.8 14.4 35.8 15 37 C 19 46 23 56 25 66 C 22 72 11 73.5 7.5 68 Z"
+    P(g, horn_d, RAMP_RHINO_HORN, sh=True, bbox=(8, 38, 24, 71), gloss=True, crown=0.6)
+    I(g, "M 5 58.6 Q 15 64 27 58.8 M 5 51.8 Q 15 56.8 26 52", "#5E564B", w=1.6, op=0.5, clip=horn_d)
     P(g, "M 19.6 62 C 20.6 57 22.4 53 24.6 49.8 C 25.2 49 26.2 49 26.6 50 C 28 54 29 58 29.4 62 C 28 65.6 22 66 19.6 62 Z", RAMP_RHINO_HORN, sh=False, bbox=(20, 52, 30, 66), gloss=False)
     I(g, ell(10.5, 74, 2.6, 2.0), "#26111F")
     eye_s(g, 33, 56, 3.2)
@@ -728,7 +760,6 @@ def _(g):
         y = q["ybot"] - (3.5 if i in (1, 2) else 0)
         for dx in (-4.4, 0, 4.4):
             P(g, ell(x + dx, y - 2.3, 1.9, 2.2), RAMP_RHINO_HORN, sh=False, flat=True)
-    I(g, "M 10 60.2 Q 14 62.4 18 60.8 M 11.4 53.4 Q 15 55.2 19 53.8", "#5E564B", w=1.6, op=0.5)
     I(g, "M 43 75 Q 47 78.4 54.6 77.2 M 42.6 81.6 Q 48 84.6 55 83 M 92 78 Q 98 81.4 106 79 M 92 85 Q 98 88 106 86", "#4A3B61", w=1.9, op=0.35, clip=q["coat_d"])
 
 
@@ -853,7 +884,8 @@ def _(g):
     ear_pt(g, 47, 49, 14, 18, 12, "wood", "sand")
     body_d = ("M 16 70 C 15 62 24 57 29 53 C 34 44 46 42 55 48 C 61 53 66 57 74 59 C 90 64 99 76 97 90 C 96 102 88 108 76 108 "
               "L 46 108 C 38 108 34 101 35 91 C 30 84 17 80 16 70 Z")
-    P(g, body_d, "wood", sh=True, bbox=(16, 44, 99, 108), gloss=False, crown=0.68)
+    P(g, body_d, "wood", sh=True, bbox=(16, 44, 99, 108), gloss=False, crown=0.68,
+      clip=outside("M 5 71 C 20 79.6 33 75.6 43 81.4 C 52.2 88.8 52.4 100 46.6 114 H 5 Z"))
     P(g, "M 10 70 C 22 78 34 74 44 80 C 54 88 54 100 48 114 H 20 Z", "cream", sh=False, clip=body_d, bbox=(16, 68, 54, 108), gloss=False)
     for d, c in (("M 52 48 C 62 60 88 58 104 82", "#54222D"), ("M 52 58 C 62 70 84 70 100 92", "#FFF3C9"), ("M 52 68 C 60 80 80 80 96 102", "#54222D")):
         I(g, d, c, w=4.8, clip=body_d)
@@ -871,8 +903,8 @@ def _(g):
     # Charcoal-brown flat paddle tail strictly inside x<=118 with diagonal cross-hatch scale pattern!
     tail_d = ell(101, 94, 17.5, 9.5)
     P(g, tail_d, "fur_dark", sh=True, bbox=(83, 84, 118, 104), gloss=True, crown=0.55)
-    for x in range(86, 116, 7):
-        I(g, f"M {x - 4} 84 L {x + 8} 104 M {x + 8} 84 L {x - 4} 104", "#26111F", w=1.5, op=0.58, clip=tail_d)
+    I(g, " ".join(f"M {x - 4} 84 L {x + 8} 104 M {x + 8} 84 L {x - 4} 104" for x in range(86, 116, 7)), "#26111F", w=1.5, op=0.58, clip=tail_d)
+    dark_rim(g, tail_d, op=0.52, k=(1.4, 1.7), color="#C0CAFF")
     # Recessed far paws & subtle far ear
     P(g, circ(40, 44, 6.2), _far_ramp("brown"), sh=False)
     P(g, ell(46, 104, 9, 5), _far_ramp("brown"), sh=False)
@@ -899,7 +931,6 @@ def _(g):
     # Short stout near beaver paws
     P(g, ell(40, 105, 10.5, 5.8), "brown", sh=True, bbox=(29, 99, 51, 111))
     P(g, ell(80, 105, 12.0, 5.8), "brown", sh=True, bbox=(68, 99, 92, 111))
-    rim_all(g, op=0.42, k=(2.2, 2.6), color="#D6C2D0")
     I(g, "M 34 104 L 33.4 107 M 38.4 104.4 L 38 107.8", "#3D1814", w=1.7, op=0.65, clip=ell(40, 105, 10.5, 5.8))
     I(g, "M 73.4 104 L 72.8 107 M 78 104.4 L 77.6 107.8", "#3D1814", w=1.7, op=0.65, clip=ell(80, 105, 12, 5.8))
 
@@ -908,7 +939,7 @@ def _(g):
 def _(g):
     # Rounded rear rump curvature on the quill dome (ZERO ruler-flat horizontal cut or sharp corner at (114,98)!)
     pts = []
-    for i in range(27):
+    for i in range(26):
         a = math.radians(-160 + i * 7.6)
         for r_, da in ((44, 0), (34, 3.8)):
             ang = a + math.radians(da)
@@ -937,27 +968,28 @@ def _(g):
     # Narrowed wingspan strictly inside x=10..118 (zero bleed crowding at x=122!)
     for s in (-1, 1):
         wd = (
-            f"M {64 + s * 11} 52 C {64 + s * 36} 26 {64 + s * 55} 30 {64 + s * 54} 44 "
+            f"M {64 + s * 11} 51.1 C {64 + s * 36} 26 {64 + s * 55} 30 {64 + s * 54} 44 "
             f"C {64 + s * 51} 54 {64 + s * 52} 60 {64 + s * 49} 70 "
             f"C {64 + s * 42} 62 {64 + s * 36} 70 {64 + s * 33} 80 "
-            f"C {64 + s * 27} 70 {64 + s * 20} 74 {64 + s * 13} 84 Z"
+            f"C {64 + s * 27} 70 {64 + s * 20} 74 {64 + s * 13} 84 L {64 + s * 5} 60 L {64 + s * 5} 49.5 Z"
         )
         P(g, Shape().fill(wd), "fur_dark", sh=True, bbox=(10, 26, 118, 84), gloss=True)
         wx, wy = 64 + s * 41, 39
-        for tx, ty, bx in ((112.4, 66.4, 4), (96.6, 76, 0), (77.6, 79.6, -3)):
-            ex = 64 + s * (tx - 64)
-            I(g, taper_d((wx, wy), (wx + s * bx, wy + 10), (ex, ty - 12), (ex, ty), 2.8, 1.2), "#A492C6", op=0.6)
+        bones = [taper_d((wx, wy), (wx + s * bx, wy + 10), (64 + s * (tx - 64), ty - 12), (64 + s * (tx - 64), ty), 2.8, 1.2)
+                 for tx, ty, bx in ((112.4, 66.4, 4), (96.6, 76, 0), (77.6, 79.6, -3))]
+        I(g, " ".join(bones), "#A492C6", op=0.6)
     P(g, ell(64, 76, 14.5, 22), "fur_dark", bbox=(49, 54, 79, 98), gloss=True)
     for s in (-1, 1):
         ear_pt(g, 64 + s * 10, 52, 12, 20, s * 10, "fur_dark", "rose")
     P(g, circ(64, 62, 14), "fur_dark", sh=False, bbox=(50, 48, 78, 76), gloss=True)
+    g.sh.append(Shape().fill(circ(64, 62, 14)))  # part of the silhouette, otherwise the rim light crosses the forehead
     # Sharp glowing yellow eyes, pink nose & cute smile arc anchoring both crisp white fangs!
     I(g, Shape().disc(58, 60, 3.2) + Shape().disc(70, 60, 3.2), "#FFE03D")
     I(g, Shape().disc(58, 60, 1.3) + Shape().disc(70, 60, 1.3), "#26111F")
     I(g, Shape().disc(64, 65.5, 2.3), "#FF6BA6")
     I(g, "M 58 69.5 Q 64 72 70 69.5", "#1E1129", w=2.0)
     I(g, rpoly([(59, 69.5), (62, 69.5), (60.5, 74.5)], 0.5) + " " + rpoly([(66, 69.5), (69, 69.5), (67.5, 74.5)], 0.5), "#FFFFFF")
-    rim_all(g, op=0.52, k=(2.4, 2.8), color="#C6CEFF")
+    coat_rim(g)
 
 
 @sym("1f9a5", "sloth: a brown sloth hanging under a wooden branch by its two arms and two legs, claws hooked over the branch, with a shaggy fringe over a pale face and dark eye patches")
@@ -987,9 +1019,9 @@ def _(g):
 @sym("1f9a6", "otter: a brown river otter floating on its back in water, with a broad flat head, cream muzzle and belly, small round ears, paws on its chest, webbed hind feet and a thick tail")
 def _(g):
     P(g, ribbon_d([(86, 84), (104, 84), (114, 72), (114, 56)], 25, 13), "brown", sh=True, bbox=(80, 48, 122, 100), gloss=False)
-    body_d = ("M 34 64 C 52 58 68 66 84 68 C 100 70 108 80 104 90 C 100 100 84 102 64 102 C 42 102 24 94 24 80 Z")
+    body_d = ("M 34 64 C 52 58 68 66 84 68 C 100 70 108 80 104 90 C 100 100 84 102 64 102 C 42 102 24 94 24 80 C 24 73.5 28 67.4 34 64 Z")
     P(g, body_d, "brown", sh=True, bbox=(24, 60, 108, 102), gloss=True, crown=0.65)
-    P(g, "M 30 66 C 50 68 66 76 82 76 C 94 76 100 80 98 86 C 84 94 52 92 34 80 Z", "cream", sh=False, clip=body_d, bbox=(30, 66, 100, 94), gloss=False)
+    P(g, "M 30 66 C 50 68 66 76 82 76 C 94 76 101 80 97.4 86 C 92 94.5 52 92 34 80 C 30.6 77.4 29 71.6 30 66 Z", "cream", sh=False, clip=body_d, bbox=(30, 66, 100, 94), gloss=False)
     for x, y, a in ((86, 66, -12), (101, 72, 22)):
         paw = Shape().fill(rr(x - 5.5, y - 8, 11, 18, 5.5)).disc(x - 4.6, y - 7, 3.4).disc(x, y - 9, 3.6).disc(x + 4.6, y - 7, 3.4).tf(R(a, x, y))
         P(g, paw, "wood", sh=True, bbox=(x - 12, y - 14, x + 12, y + 12), gloss=False)
@@ -1029,13 +1061,13 @@ def _(g):
           clip=ell(x - 1.44, q["ybot"] - 0.9, 5.4, 3.24))
 
 
-@sym("1f998", "kangaroo: a brown kangaroo in side view standing upright with a smooth continuous pear-shaped back spine, integrated tapered forearm with paw, subtle far ear and long tapered tail, with a pouch line and finger and toe lines")
+@sym("1f998", "kangaroo: a brown kangaroo in side view standing upright with a smooth continuous pear-shaped back spine, integrated tapered forearm with paw, subtle far ear and long tapered tail, with a mouth line, a pouch line and finger and toe lines")
 def _(g):
     # Longer smoothly tapered balancing kangaroo tail
-    P(g, "M 68 90 C 92 94 110 101 119 109 C 120 113 117 116 111 116 L 88 113 C 74 110 64 105 58 96 Z", "wood", sh=True, bbox=(58, 90, 120, 116))
+    P(g, "M 68 90 C 92 94 108.6 100.4 117 107.2 C 121.6 110.9 119.4 116.6 111 116 L 88 113 C 74 110 64 105 58 96 Z", "wood", sh=True, bbox=(58, 90, 120, 116))
     # Subtle far ear peeking behind front ear
     ear_pt(g, 50, 22, 8.5, 18, -4, _far_ramp("wood"), None)
-    body_d = ("M 44 40 C 52 40 62 47 72 57 C 85 71 90 92 84 106 C 76 114 58 114 48 106 C 36 92 36 60 44 40 Z")
+    body_d = ("M 44 40 C 52 40 62 47 72 57 C 85 71 90 92 84 106 C 76 114 58 114 48 106 C 38.6 98.5 35.4 62 44 40 Z")
     kanga = (Shape().fill(body_d)
              .fill("M 48 20 C 58 20 62 28 62 36 C 63 45 68 52 76 62 L 56 70 L 41 50 C 41 46 40 44 38 42 Z")
              .fill(ell(48, 32, 13.5, 12.5))
@@ -1046,8 +1078,9 @@ def _(g):
     P(g, "M 64 88 C 76 88 86 98 85 110 C 85 114 81 117 75 117 L 38 117 C 34 117 32 115 33 112 C 34 109 38 108 43 108 L 62 108 C 60 102 58 94 64 88 Z", "wood", sh=True, bbox=(32, 88, 86, 117))
     ear_pt(g, 56, 24, 9.5, 20, 14, "wood", "rose")
     P(g, ribbon_d([(53, 60), (46, 71), (34, 74)], 13, 8), "wood", sh=True, bbox=(28, 52, 60, 80), gloss=False)
-    eye_s(g, 44, 30, 2.8)
+    eye_s(g, 44, 30, 3.2)
     I(g, Shape().disc(21.5, 38, 2.5), "#26111F")
+    I(g, "M 25 42 Q 29.4 44.6 35 42.4", "#5A2A16", w=1.8, op=0.7)
     I(g, "M 38 111.6 L 37 114.6 M 43 111.6 L 42.4 115", "#5A2A16", w=1.7, op=0.65)
     I(g, "M 36 72.6 L 32.8 73 M 36.6 75.4 L 33.6 75.8", "#5A2A16", w=1.5, op=0.65)
 
@@ -1080,10 +1113,10 @@ def _(g):
     P(g, "M 12 78 C 36 86 78 86 106 82 L 106 98 H 12 Z", "fur_dark", sh=False, clip=badger_d, gloss=False)
     P(g, "M 12 50 H 40 C 46 62 56 66 66 66 C 56 72 48 78 46 92 H 12 Z", "fur_dark", sh=False, clip=badger_d, gloss=False)
     I(g, "M 15 65 C 24 55 40 54 54 57 C 62 59 70 60 76 59 C 68 64 58 63 50 62 C 38 60 26 61 17 68 Z", "#FAF9FF", clip=badger_d)
-    I(g, "M 17 76 C 28 72 40 74 50 72 C 56 71 62 70 66 69 C 60 76 52 78 44 78 C 34 79 24 79 17 79 Z", "#FAF9FF", clip=badger_d)
+    I(g, "M 15.4 78 C 27 71.8 40 74 50 72 C 56 71 62 70 66 69 C 60 76 52 78 44 78 C 34 79 24 79.8 15.4 78 Z", "#FAF9FF", clip=badger_d)
     I(g, "M 14 70 Q 28 65 52 66", "#1E1129", w=5.6, clip=badger_d)
     eye_s(g, 28, 66, 3.0)
     I(g, ell(14, 71, 3.0, 2.4), "#1E1129")
     # Small dark round badger ear with pale tip layered cleanly ABOVE stripes!
     ear_rd(g, 42, 53, 5.8, "fur_dark", "white_fur")
-    rim_all(g, op=0.45, k=(2.2, 2.6), color="#C0CAFF")
+    coat_rim(g)
