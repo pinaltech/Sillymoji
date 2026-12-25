@@ -9,8 +9,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directory 1, step 7: all five lanes merged in `../worktrees/sillymoji-d01-int` (`polish/d01-int`), 103 SVGs changed, lint clean, regen clean, whole set looked at. Waiting for `spec-reviewer` run `3561650b` (input `../worktrees/notes/d01-spec/proposals.md`).
-- After its verdicts: paste the accepted texts, commit in the repository's style, fast-forward `main`, clean up.
+- Directory 1, step 7: accepted spec texts are committed on `polish/d01-int`. One artist (`d01-F`, cwd the integration worktree) makes `1f9c6 1f95a 1f958 1fad3` follow them. Then: look, squash into the final commits, fast-forward `main`, clean up, report.
 - Directory 2 lanes are cut: `../worktrees/tools/d02.py` writes `d02.json`. Rerun it just before the launch so the briefs get the newest lessons, then `lanes.py d02.json`.
 
 ## Directories
@@ -45,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only `spec-reviewer` `3561650b`. The d01 artists are done.
+`d01-F` follow-up artist in `../worktrees/sillymoji-d01-int`, notes `../worktrees/notes/d01-F/`.
 
 ## Tools of mine, outside the repo
 
@@ -65,11 +64,16 @@ Only `spec-reviewer` `3561650b`. The d01 artists are done.
 
 ## Accepted spec edits
 
-None yet.
+- d01: R8 (fine specks evenly spread, minimum distance), R12 (marks on a tube curve like its visible end), §25.2 (upright wall is one shape; a box is one silhouette), §06/§25.3 pickle, §25/§25.1/§26 file names, tamale row. All were EDIT verdicts.
 
 ## Revisit list
 
 None yet.
+
+## For later directories
+
+- d04 `08-objects`, to follow the new R12: `1f941` (hoop should follow the head's front edge, `media.py`), `1f526` (grip lines, `light.py`), `1f52d` (gold rings, slight curve, `tools.py`).
+- Propose in the next spec review: §06 category table still says "Crisp Wet Glaze" for food, against the matte rule; stale `scripts/lint-svg.ts` and old `src/` paths in §15.5, §27, §28.
 
 ## Decisions
 
