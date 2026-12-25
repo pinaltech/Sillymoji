@@ -53,6 +53,12 @@ HEM = "#A7B2DB"
 IDENT = (1, 0, 0, 1, 0, 0)
 
 
+def mtx(tf):
+    # letters are 1000-unit outlines scaled by about 0.02: two decimals would resize them by up to 20%
+    g = (lambda v: f"{v:.4g}" if v else "0") if abs(tf[0] * tf[3] - tf[1] * tf[2]) < 0.01 else f
+    return " ".join([g(v) for v in tf[:4]] + [f(v) for v in tf[4:]])
+
+
 def mm(m, n):
     """m applied after n."""
     a, b, c, d, e, f_ = m
@@ -288,7 +294,7 @@ class Shape:
         for p in self.prims:
             kind, geom, bb, w, tf = p[:5]
             tag = p[5] if len(p) == 6 else "path"
-            t = "" if tf == IDENT else f' transform="matrix({" ".join(f(v) for v in tf)})"'
+            t = "" if tf == IDENT else f' transform="matrix({mtx(tf)})"'
             s = math.sqrt(abs(tf[0] * tf[3] - tf[1] * tf[2])) or 1.0
             gw = grow / s
             if kind == "stroke":
@@ -308,7 +314,7 @@ def _outline(self, color, width, extra=""):
         if kind != "fill":
             continue
         tag = p[5] if len(p) == 6 else "path"
-        t = "" if tf == IDENT else f' transform="matrix({" ".join(f(v) for v in tf)})"'
+        t = "" if tf == IDENT else f' transform="matrix({mtx(tf)})"'
         sc = math.sqrt(abs(tf[0] * tf[3] - tf[1] * tf[2])) or 1.0
         out.append(f'<{tag} {geom.replace(" fill-rule=\"evenodd\"", "")} fill="none" stroke="{color}" stroke-width="{f(width / sc)}" stroke-linejoin="round"{t}{extra} />')
     return "".join(out)

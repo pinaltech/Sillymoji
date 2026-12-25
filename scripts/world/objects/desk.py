@@ -37,7 +37,7 @@ LOCK_STEEL = dict(metal=True, highlight="#DCE4F8", core="#B8C6E8", falloff="#798
 def _(g):
     envelope(g, 6, 20, 108, 72)
     P(g, circ(98, 92, 22), "blue", sh=True, bbox=(76, 70, 120, 114), gloss=True)
-    I(g, Shape().glyphs("@", 98, 92, 26, mode="box", grow=0.7), "#FFFFFF")
+    I(g, Shape().glyphs("@", 98, 92, 24.5, mode="box", grow=0.7), "#FFFFFF")
 
 
 @sym("1f4e8", "incoming envelope: a tilted pearl envelope flying to the right with three crisp blue-periwinkle horizontal motion lines on the left")
@@ -324,7 +324,7 @@ def cal(g, num, spiral=False, tear=False):
     P(g, "M 12 26 Q 12 16 22 16 H 106 Q 116 16 116 26 V 44 H 12 Z", "red", sh=False, flat=True)
     for x in (34, 94):
         binder_ring(g, x, 8, 28, 8)
-    I(g, Shape().glyphs(num, 64, 76, 32, grow=2), INKC, op=0.9)
+    I(g, Shape().glyphs(num, 64, 76, 28.5, grow=2), INKC, op=0.9)
     if tear:
         # Dotted perforation under header + curled bottom-right page corner flap
         for i in range(14):

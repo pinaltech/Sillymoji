@@ -172,7 +172,7 @@ def _(g):
     P(g, rr(15, 52, 98, 50, 1), shade, sh=False)
     P(g, rpoly([(8, 47), (64, 10), (120, 47)], [1.5, 5, 1.5]), "sand", gloss=True)
     P(g, circ(64, 32, 9.5), "gold", sh=False)
-    I(g, Shape().glyphs("$", 64.6, 30.9, 9.5, grow=0.5), "#8A3A22")
+    I(g, Shape().glyphs("$", 64, 32, 10.5, grow=0.5), "#8A3A22")
     P(g, rr(8, 46, 112, 11, 1.5), "sand", sh=True)
     for i in range(4):
         P(g, rr(16 + i * 27, 57, 15, 44, 3), "pearl", hem=True, sh=True)
@@ -185,7 +185,7 @@ def _(g):
 def _(g):
     P(g, rr(26, 14, 76, 102, 5), "rose", gloss=True)
     P(g, circ(64, 30, 12), "blue", sh=False)
-    I(g, Shape().glyphs("H", 62.9, 31, 12, grow=0.6), "#FFFFFF")
+    I(g, Shape().glyphs("H", 64, 30, 13, grow=0.6), "#FFFFFF")
     windows(g, grid(35, 48, 4, 4, 11, 9, 16, 13))
     P(g, rr(52, 100, 24, 16, 2), "glass", sh=False)
     I(g, "M 64 104 V 115.2", "#FFFFFF", w=1.6, op=0.8)
@@ -208,7 +208,7 @@ def _(g):
         x = 12 + i * 104 / 6
         P(g, f"M {f(x)} 44 H {f(x + 104 / 6)} V 66 Q {f(x + 52 / 6)} 72 {f(x)} 66 Z", "red" if i % 2 == 0 else "pearl", sh=False, hem=(i % 2 == 1), bbox=(12, 44, 116, 72))
     P(g, rpoly([(12, 32), (116, 32), (116, 48), (12, 48)], [4, 4, 0.5, 0.5]), "green")
-    I(g, Shape().glyphs("24", 65, 39, 9, grow=0.4), "#FFFFFF")
+    I(g, Shape().glyphs("24", 64, 40, 8.5, grow=0.4), "#FFFFFF")
     windows(g, [(20, 78, 52, 30)])
     bars(g, [(20, 78, 52, 30)], 3)
     P(g, rr(80, 78, 28, 38, 3), "glass", sh=False)

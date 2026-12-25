@@ -316,8 +316,8 @@ def joker_card(g, hat, middle, suit, ink):
     g.xf = mm(T(0, 3), S(0.88, 0.88, 64, 70))
     jester(g, hat, middle, suit)
     g.xf = None
-    I(g, Shape().glyphs("J", 35, 19, 12, grow=0.35), ink)
-    I(g, Shape().glyphs("J", 93, 109, 12, grow=0.35).tf(R(180, 93, 109)), ink)
+    I(g, Shape().glyphs("J", 35, 19, 14, grow=0.35), ink)
+    I(g, Shape().glyphs("J", 93, 109, 14, grow=0.35).tf(R(180, 93, 109)), ink)
 
 
 @sym("1f0cf", "joker card: a pearl playing card with a periwinkle edge showing a smiling jester in a purple and red three-pointed hat with gold bells and crisp J corner indices")

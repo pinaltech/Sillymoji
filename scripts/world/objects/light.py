@@ -479,7 +479,7 @@ def note(g, ramp, sym_, op=0.0):
                        for x, sx in ((13, 1), (115, -1)) for y, sy in ((39, 1), (89, -1)))
     I(g, rr(13, 39, 102, 50, 5) + " " + corners, "#FFFFFF", w=2, op=0.45)
     P(g, circ(64, 64, 19), "pearl", sh=False, hem=True)
-    I(g, Shape().glyphs(sym_, 64, 64, 25, mode="box", grow=1.4), INKC, op=0.85)
+    I(g, Shape().glyphs(sym_, 64, 64, 25 if sym_ == "$" else 22.5, mode="box", grow=1.4), INKC, op=0.85)
     for x in (22, 106):
         P(g, circ(x, 64, 6.5), "pearl", sh=False)
 
