@@ -763,12 +763,12 @@ Generators (`objlib.py`, `hands.py`) currently wrap every individual shape in a 
 
 * **Rule:** For any single-path part, paint the base gradient **directly** on the `<path fill="url(...)"/>` and clip its bounce pass inside a single-child `<clipPath>` (matching `1f97a.svg`). *(Implemented in `symlib.lit()` for any single filled primitive: a one-child `<clipPath>` replaces the `<mask>`; the gradient rects are kept inside the clipped group.)*
 * **Rule:** Reserve `<mask>` strictly for genuine multi-shape unions (§12.1) or stroked-path sheens.
-* **Rule:** Group repeated texture strokes (pasta strands, fur ticks, hatch lines) under one semantic `<g id="layer-pasta-strands">` rather than emitting one `<g>` wrapper per path.
+* **Rule:** Group repeated texture strokes (pasta strands, fur ticks, hatch lines) under one semantic `<g id="layer-pasta-strands">` rather than emitting one `<g>` wrapper per path. Translucent strokes of a net, grid, scale pattern or seam that touch or cross share one path or one group opacity (`🏀 🎏`): separate strokes add up to a dot at every joint. Only a woven check (`🫙`) may add up.
 * **Complexity Budget:** Target `≤ 35` paths for standard objects/smileys and `≤ 70` total paths for dense multi-strand compositions (e.g., `🍝` spaghetti). Where seeded-random strands are used, prefer **24–36 well-spaced, bold strands** over `60+` overlapping hairlines so `COLRv1` font tables stay lean and `16px` clarity stays crisp.
 
 ### 12.10 No Dark Fringe Around a Light Part
 
-* **Rule:** Where a light part covers more than `20px` of a darker part's outline (`🌓 🌛`), don't paint the dark part underneath it. Edge pixels mix both layers, and the dark one shows as a hairline on `#FFFFFF`. End the dark part about `1.5px` under the light one. Narrow stripes are exempt.
+* **Rule:** Where a light part covers more than `20px` of a darker part's outline (`🌓 🌛`), don't paint the dark part underneath it. Edge pixels mix both layers, and the dark one shows as a hairline on `#FFFFFF`. End the dark part about `1.5px` under the light one. arrow stripes that cross the outline are exempt; a trim that runs along it (`🎽`) or a cap over a rounded end (`🧨`) is not, however thin
 
 ---
 
@@ -1205,7 +1205,7 @@ All `489` glyphs (`221` Travel & Places, `268` Objects) come from `scripts/world
 An emoji is a stack of **parts** poured through the `objlib.py` satin shader with ramps from `tokens/palette.json` (plus derived `glass`, `wood`, `sand`, `rock`, `storm`, `steel`, `cream`, `brick`, `flame`, `olive`).
 
 * **Internal contact shadows only:** Prefer layer-to-layer shadows clipped to receiving surfaces over global whole-glyph drop shadows (§12.8).
-* **Upright then rotate:** Diagonal tools, pens, instruments and rockets are authored upright and rotated via `g.xf`. *(Note: a `clip=` applied while `g.xf` is active is not transformed; draw clipped detail without `g.xf`.)*
+* **Upright then rotate:** Diagonal tools, pens, instruments and rockets are authored upright and rotated via `g.xf`. *(Note: `clip=` takes one path string, and `g.xf` transforms it together with its detail, so write both in the same upright coordinates.)*
 * **White & emissive parts:** Pearl parts separate via perimeter periwinkle gradients + optional inset hem (§12.7); emissives add a `glow()` radial halo clamped inside `6..122`.
 * **Scenic places** (`🌄 🌅 🌆 🌇 🌃 🌉 🏙 🌁 🏞 🌌`) sit on one `108 × 104`, `rx 20` rounded card with a vertical sky gradient. Windows and stars clear the card's edge and corners by 1.5px or are left out. Buildings run past the card's floor, and the outer ones past its sides, so no sliver of sky shows there.
 * **Lettering** is outlined glyph geometry (§19.2).
@@ -1223,7 +1223,7 @@ Parts are authored freely; `python3 scripts/world/gen.py --refit [STEM…]` rend
 A render review of every Objects, Travel & Places and Activities glyph produced these rules:
 
 * **Parts grow from under the body they belong to.** Handles, grips, fins, tails, roof signs and light bars are drawn *before* the body so its edge hides their roots. A handle floating below a loudspeaker or megaphone (`📢 📣`) is a reject.
-* **No implied faces** (extends §25.2 to every group). Two matching dots or dark ovals above a bar or arc read as eyes. The trackball (`🖲`) puts its ball off-centre with the buttons stacked beside it, the videocassette (`📼`) shows one full and one nearly empty reel with spoked hubs, the confetti ball (`🎊`) has a lit rose lining instead of two dark lenses, and the hatching chick's (`🐣`) shell has one off-centre crack instead of two ticks.
+* **No implied faces** (extends §25.2 to every group). wo matching dots or dark ovals above a bar or arc read as eyes, and two separate X marks side by side do so even without one (`🥊`) The trackball (`🖲`) puts its ball off-centre with the buttons stacked beside it, the videocassette (`📼`) shows one full and one nearly empty reel with spoked hubs, the confetti ball (`🎊`) has a lit rose lining instead of two dark lenses, and the hatching chick's (`🐣`) shell has one off-centre crack instead of two ticks.
 * **A telephone handset is not headphones** (`📞`): one curved piece laid on the diagonal, its ear- and mouthpiece caps both facing inward, ringing arcs between them.
 * **Devices are current products** (`📱 📲 💻`): `smartphone()` has an edge-to-edge screen with a camera cut-out, app icons and a dock; the laptop shows a keyboard and trackpad in perspective.
 * **Wire objects are one wire** (`📎 🖇`, `gem_clip()`): two loose ends and no closed loop. Chains (`⛓`, `chain_strand()`) alternate face-on and edge-on links.
