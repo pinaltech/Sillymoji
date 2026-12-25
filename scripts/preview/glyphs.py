@@ -158,22 +158,43 @@ def _(g):
 
 
 # ------------------------------------------------------------------ Travel & Places: INUKSHUK
-def slab(g, pts, ramp, r=6, cracks=()):
+def slab(g, pts, ramp, ridge, r=6, crack=None, on=(), **kw):
+    """A stone with the planes of 1faa8. ridge: left exit, ridge points, top exit, bottom exit, the exits past the outline.
+    on: (path, ramp) of each stone it rests on, which take its shade."""
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-    P(g, rpoly(pts, r), ramp, sh=True, bbox=(min(xs), min(ys), max(xs), max(ys)))
-    for d in cracks:
-        I(g, d, "#3C3258", w=2.0, op=0.45)
+    x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+    d, deep = rpoly(pts, r), RAMPS[ramp]["deep"]
+    for under, under_ramp in on:
+        soft(g, Shape().fill(d).tf((1, 0, 0, 1, 0.6, 2.8)), RAMPS[under_ramp]["deep"], 0.45, 1.3, clip=under)
+    P(g, d, ramp, sh=True, bbox=(x0, y0, x1, y1), **kw)
+    *lit_edge, top, foot = ridge
+    corner = lit_edge[-1]
+    I(g, poly_d([(x0 - 4, y0 - 4), (x0 - 4, lit_edge[0][1]), *lit_edge, top, (top[0], y0 - 4)]), RAMPS[ramp]["highlight"], op=0.36, clip=d)
+    I(g, poly_d([top, corner, foot, (x1 + 4, y1 + 4), (x1 + 4, y0 - 4)]), deep, op=0.2, clip=d)
+    if crack:
+        I(g, poly_d(crack), deep, op=0.62, clip=d)
+    return d, ramp
 
 
-@sym("1f6da", "inukshuk: a stone figure built of balanced violet-grey and slate-blue slabs, with two stacked-stone legs, a hip and a torso stone, a long horizontal arm stone and a small head stone, standing in a drift of snow")
+@sym("1f6da", "inukshuk: a stone figure built of balanced violet-grey and slate-blue slabs with sunlit tops and shaded right sides, the two longest cracked at the top edge, with two stacked-stone legs, a hip and a torso stone, a long horizontal arm stone and a small head stone, standing in a drift of snow")
 def _(g):
     P(g, "M 18 116 C 18 108 34 104 46 107 C 56 102 72 102 82 107 C 96 104 110 108 110 116 Z", "pearl", sh=True, hem="#7E8BC4", bbox=(18, 103, 110, 121), crown=0.6)
-    slab(g, [(29, 96), (49, 93), (57, 101), (55, 116), (27, 116), (24, 106)], "granite", cracks=("M 48 98 L 45.5 103 L 46 107",))
-    slab(g, [(74, 94), (96, 95), (103, 104), (101, 116), (72, 116), (69, 104)], "granite2")
-    slab(g, [(31, 77), (48, 74), (55, 82), (52, 95), (33, 97), (28, 87)], "granite2")
-    slab(g, [(75, 74), (94, 76), (99, 86), (95, 97), (76, 95), (71, 84)], "granite", cracks=("M 91 80 L 88.5 84",))
-    slab(g, [(30, 59), (60, 57), (96, 58), (101, 67), (94, 77), (34, 78), (26, 69)], "granite", cracks=("M 82 61 L 79.5 66 L 80 69 L 77.5 74",))
-    slab(g, [(47, 42), (78, 41), (84, 50), (79, 60), (49, 60), (43, 52)], "granite2")
-    slab(g, [(10, 28), (44, 24), (92, 25), (117, 29), (119, 38), (104, 43), (26, 44), (9, 39)], "granite", r=5, cracks=("M 33 41 L 35 36 L 34 33", "M 99 28.5 L 96.5 33 L 97 36"))
-    slab(g, [(54, 9), (69, 6), (78, 14), (75, 27), (54, 27), (49, 18)], "granite2")
-    P(g, "M 10 116 C 10 109 20 105 29 108 C 37 111 41 114 49 112 C 58 109 66 111 72 113 C 81 115 88 113 95 109 C 105 105 118 108 118 116 C 118 121 108 122 98 122 L 30 122 C 20 122 10 121 10 116 Z", "pearl", sh=True, hem="#7E8BC4", bbox=(10, 105, 118, 122), crown=0.5)
+    foot_l = slab(g, [(29, 96), (49, 93), (57, 101), (55, 116), (27, 116), (24, 106)], "granite",
+                  [(20, 102), (34, 104), (46, 101.5), (51, 90), (48, 120)])
+    foot_r = slab(g, [(74, 94), (96, 95), (103, 104), (101, 116), (72, 116), (69, 104)], "granite2",
+                  [(65, 106), (80, 102.5), (90, 103.5), (93, 91), (93, 120)])
+    knee_l = slab(g, [(31, 77), (48, 74), (55, 82), (52, 95), (33, 97), (28, 87)], "granite2",
+                  [(24, 89), (36, 85), (47, 84), (48, 70), (45, 100)], on=[foot_l], shadow=None)
+    knee_r = slab(g, [(75, 74), (94, 76), (99, 86), (95, 97), (76, 95), (71, 84)], "granite",
+                  [(67, 82), (79, 85), (88, 84), (92, 71), (89, 101)], on=[foot_r], shadow=None)
+    hip = slab(g, [(30, 59), (60, 57), (96, 58), (101, 67), (94, 77), (34, 78), (26, 69)], "granite",
+               [(22, 69), (48, 66), (70, 67.5), (90, 65), (95, 54), (87, 82)], on=[knee_l, knee_r], shadow=None,
+               crack=[(37, 56), (37.8, 62.6), (35.9, 65.8), (37.8, 71.4), (37.7, 66.2), (39.9, 62.9), (40.4, 56)])
+    torso = slab(g, [(47, 42), (78, 41), (84, 50), (79, 60), (49, 60), (43, 52)], "granite2",
+                 [(39, 52), (53, 50), (73, 51), (78, 37), (71, 64)], on=[hip], shadow=None)
+    arms = slab(g, [(10, 28), (44, 24), (92, 25), (117, 29), (119, 38), (104, 43), (26, 44), (9, 39)], "granite",
+                [(5, 35), (26, 32), (58, 33.5), (104, 32), (112, 24), (98, 48)], r=5, on=[torso], shadow=None,
+                crack=[(95, 22), (93.6, 28.8), (95, 32.2), (93.4, 38), (97.1, 32), (96.2, 28.6), (98.4, 22)])
+    slab(g, [(54, 9), (69, 6), (78, 14), (75, 27), (54, 27), (49, 18)], "granite2",
+         [(45, 20), (56, 16.5), (69, 17), (72, 2), (68, 31)], on=[arms], shadow=None)
+    P(g, "M 10 116 C 10 109 20 105 29 108 C 37 111 41 114 49 112 C 58 109 66 111 72 113 C 81 115 88 113 95 109 C 105 105 118 108 118 116 C 118 121 108 122 98 122 L 30 122 C 20 122 10 121 10 116 Z", "pearl", sh=True, hem="#7E8BC4", bbox=(10, 105, 118, 122), crown=0.5, shadow="#3A3F6A")
