@@ -10,6 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 5 and the letter scale fix are done and on `main`.
+- Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
 - Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
 - Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
 - Directory 6, step 6/7: five lanes (132 flags) reviewed against the references, approved and merged in `../worktrees/sillymoji-d06-int` (`polish/d06-int`). Running: follow-up `d06-F` there (applies all `shared.md` requests: identical flags share one function, curved shields, Iran, Mexico, Hong Kong, Chagos and so on) and `spec-reviewer` `d06-spec` (detached copy).
