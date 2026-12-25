@@ -11,7 +11,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - Directories 1 and 2 are done and on `main`.
 - Directory 4 lanes are cut in `../worktrees/tools/d04.py` (rerun for fresh lessons, then `lanes.py d04.json`).
-- Directory 3, step 4: five artists running (workflow run `c0a24945`). Next is step 5, reviewing every changed design.
+- Directory 3, step 6/7: five lanes reviewed and merged in `../worktrees/sillymoji-d03-int` (`polish/d03-int`). Running: follow-up `d03-F` (run 11eac473; `1fa85` fringe, `1f94d` net, `1f38e` hair rim) and `spec-reviewer` `d03-spec` (run 0b7f81c3, detached copy). Everything else is approved. Then the usual routine, and directory 4.
 
 ## Directories
 
@@ -45,14 +45,14 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 3, children `d03-A` to `d03-E`, worktrees `../worktrees/sillymoji-d03-<L>`, notes and briefs `../worktrees/notes/d03-<L>/`.
-A balls and rackets (16), B other sport and medals, C festive events, D arts, tickets, ribbons and sewing (12), E games and suits (23).
+`d03-F` and `d03-spec`, see above.
 
 ## Tools of mine, outside the repo
 
 - `../worktrees/tools/lanes.py SPEC.json [--check]` checks lane coverage, then makes worktrees, stem files and `brief.md` per lane.
   `../worktrees/tools/d01.py` writes the spec for directory 1; copy it for the next ones. `contest: true` for under 10 designs.
 - Launch with the `subagent` tool, `tasks` with `cwd` per worktree; the task text points at the brief.
+- `../worktrees/tools/collect.sh ID DIR RUNPREFIX...` prints all reports, shared requests and proposals of a finished directory and copies the review sheets.
 - `../worktrees/tools/paste_spec.py REPORT.md`, run in the integration worktree, pastes a reviewer report (Current/New pairs and path tables); check its SKIP lines.
 - `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
@@ -68,6 +68,9 @@ A balls and rackets (16), B other sport and medals, C festive events, D arts, ti
 - Look for a sibling's treatment before inventing one (roof tiles, window bars, door seams): one construction per kind of thing across the whole directory.
 - Rims on dark objects: narrow and quiet. The default `dark_rim()` is too wide for anything under 80px and glows on white.
 - Two dots over a bar, or a seam under two lamps, read as a face. Check every new dot and line against what is already there.
+- Details that failed: paper fringe as ticks (reads as stitches), a net as separate squares, a full second pass of lines on a small handle. Repeated ticks in a row nearly always read as stitches or thorns.
+- `DARK_RIM` in `objlib.py` takes `(opacity, (dx, dy))` for a narrow object; ask for an entry in shared.md.
+- Letters and digits stay as they are: their size is fixed in the symbols directory.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
