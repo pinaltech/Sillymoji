@@ -768,7 +768,7 @@ Generators (`objlib.py`, `hands.py`) currently wrap every individual shape in a 
 
 ### 12.10 No Dark Fringe Around a Light Part
 
-* **Rule:** Where a light part covers more than `20px` of a darker part's outline (`🌓 🌛`), don't paint the dark part underneath it. Edge pixels mix both layers, and the dark one shows as a hairline on `#FFFFFF`. End the dark part about `1.5px` under the light one. arrow stripes that cross the outline are exempt; a trim that runs along it (`🎽`) or a cap over a rounded end (`🧨`) is not, however thin
+* **Rule:** Where a light part covers more than `20px` of a darker part's outline (`🌓 🌛`), don't paint the dark part underneath it. Edge pixels mix both layers, and the dark one shows as a hairline on `#FFFFFF`. End the dark part about `1.5px` under the light one. Narrow stripes that cross the outline are exempt; a trim that runs along it (`🎽`) or a cap over a rounded end (`🧨`) is not, however thin.
 
 ---
 
@@ -1197,7 +1197,7 @@ Ramp choice: blue = navigation and media, red = prohibition/blood type/danger, g
 
 All `489` glyphs (`221` Travel & Places, `268` Objects) come from `scripts/world/gen.py` into `src/regular/06-travel-places/` and `src/regular/08-objects/`. ZWJ stems (`⛓️‍💥`) route to `sequences/` per §16.
 
-* **Dark-bodied objects carry the inner rim.** Any object whose outer edge is mostly below `1.9:1` contrast against `#1E1F22` is listed in `objlib.DARK_RIM`; `finish()` then pours `dark_rim()` (§21.1) over the union of its surface parts. Re-run the edge-contrast audit after adding a dark object. Objects with only one dark part (`✒️ 🕶 👞 🧤 🥾 👢 🔏`) call `dark_rim()` on that part instead, right after it is drawn, so the rim never tints the light parts. Reduce the offset `k` on a small part (`(1.2, 1.2)` on the `8px` crown of `⌚`): a rim that covers more than half of a part turns it lavender on white.
+* **Dark-bodied objects carry the inner rim.** Any object whose outer edge is mostly below `1.9:1` contrast against `#1E1F22` is listed in `objlib.DARK_RIM`; `finish()` then pours `dark_rim()` (§21.1) over the union of its surface parts. Re-run the edge-contrast audit after adding a dark object. Keep the rim off red, gold and white parts: one that stands clear of the dark body is poured with `sh=False` (`💄 🎓`), and an object with only one dark part (`✒️ 🕶 🧤 🥾 🔏 📓`) calls `dark_rim()` on that part instead, right after it is drawn. Reduce the offset `k` on a small part (`(1.2, 1.2)` on the `8px` crown of `⌚`): a rim wider than a third of a part turns it lavender on white.
 * **Attached parts are drawn under the body they grow from** (`📹`'s eyepiece and handle, like `🎣`'s fin): never butted against it with a gap.
 
 ### 20.1 Part-Stack Construction
@@ -1205,7 +1205,7 @@ All `489` glyphs (`221` Travel & Places, `268` Objects) come from `scripts/world
 An emoji is a stack of **parts** poured through the `objlib.py` satin shader with ramps from `tokens/palette.json` (plus derived `glass`, `wood`, `sand`, `rock`, `storm`, `steel`, `cream`, `brick`, `flame`, `olive`).
 
 * **Internal contact shadows only:** Prefer layer-to-layer shadows clipped to receiving surfaces over global whole-glyph drop shadows (§12.8).
-* **Upright then rotate:** Diagonal tools, pens, instruments and rockets are authored upright and rotated via `g.xf`. *(Note: `clip=` takes one path string, and `g.xf` transforms it together with its detail, so write both in the same upright coordinates.)*
+* **Upright then rotate:** Diagonal tools, pens, instruments and rockets are authored upright and rotated via `g.xf`. *(`clip=` takes one path string, written in the same upright coordinates.)*
 * **White & emissive parts:** Pearl parts separate via perimeter periwinkle gradients + optional inset hem (§12.7); emissives add a `glow()` radial halo clamped inside `6..122`.
 * **Scenic places** (`🌄 🌅 🌆 🌇 🌃 🌉 🏙 🌁 🏞 🌌`) sit on one `108 × 104`, `rx 20` rounded card with a vertical sky gradient. Windows and stars clear the card's edge and corners by 1.5px or are left out. Buildings run past the card's floor, and the outer ones past its sides, so no sliver of sky shows there.
 * **Lettering** is outlined glyph geometry (§19.2).
@@ -1223,7 +1223,7 @@ Parts are authored freely; `python3 scripts/world/gen.py --refit [STEM…]` rend
 A render review of every Objects, Travel & Places and Activities glyph produced these rules:
 
 * **Parts grow from under the body they belong to.** Handles, grips, fins, tails, roof signs and light bars are drawn *before* the body so its edge hides their roots. A handle floating below a loudspeaker or megaphone (`📢 📣`) is a reject.
-* **No implied faces** (extends §25.2 to every group). wo matching dots or dark ovals above a bar or arc read as eyes, and two separate X marks side by side do so even without one (`🥊`) The trackball (`🖲`) puts its ball off-centre with the buttons stacked beside it, the videocassette (`📼`) shows one full and one nearly empty reel with spoked hubs, the confetti ball (`🎊`) has a lit rose lining instead of two dark lenses, and the hatching chick's (`🐣`) shell has one off-centre crack instead of two ticks.
+* **No implied faces** (extends §25.2 to every group). Two matching dots or dark ovals above a bar or arc read as eyes, and two separate X marks side by side do so even without one (`🥊`). The trackball (`🖲`) puts its ball off-centre with the buttons stacked beside it, the videocassette (`📼`) shows one full and one nearly empty reel with spoked hubs, the confetti ball (`🎊`) has a lit rose lining instead of two dark lenses, and the hatching chick's (`🐣`) shell has one off-centre crack instead of two ticks.
 * **A telephone handset is not headphones** (`📞`): one curved piece laid on the diagonal, its ear- and mouthpiece caps both facing inward, ringing arcs between them.
 * **Devices are current products** (`📱 📲 💻`): `smartphone()` has an edge-to-edge screen with a camera cut-out, app icons and a dock; the laptop shows a keyboard and trackpad in perspective.
 * **Wire objects are one wire** (`📎 🖇`, `gem_clip()`): two loose ends and no closed loop. Chains (`⛓`, `chain_strand()`) alternate face-on and edge-on links.
@@ -1247,7 +1247,7 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 ### 21.1 Activities
 
 * **Near-black objects separate from dark UI.** Plum/slate bodies (`♠ ♣ ♟ 🎱 🎮`) carry `dark_rim()` (`objlib.py`): the part of the silhouette not covered by a copy of itself shifted up-left `(3, 3.4)`, feathered (`blur 1.1`) and filled `#B3BCFF` at `55%` (`45%` on `🎮`). It sits inside the object on the edge away from the key light, so it never haloes on white.
-* **Hanging and attached parts touch what they hang from.** A cord reaches into the body it holds (`🎐`), and a fin's root is drawn under the body (`🎣`).
+* **Hanging and attached parts touch what they hang from.** A cord reaches into the body it holds (`🎐`).
 * **Props held as a pair show both members.** `🎿` poles stand outside the skis from grip to tip, so the solid disc baskets stay visible; open rings near the tips read as scissor loops.
 * **Emblems contrast with their metal.** Stars on gold (`🏅 🎖 🏆`) use `raised_star()`: a pale fill over a bronze rim. Gold on gold vanishes below `48px`.
 * **Ball markings stop at the seams.** Panel lines and wound strands are clipped to their own sector (`🏐 🧶`); strands that cross read as basketball seams.
