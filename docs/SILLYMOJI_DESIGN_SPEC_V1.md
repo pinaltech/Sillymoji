@@ -755,7 +755,7 @@ Review of `1f35d` (`layer-shadow` in `#4A2A66`) and `1f44d` (two stacked `#C9483
 * **Rule:** Isolated emojis float natively in UI—**do not emit a global drop shadow behind the entire outer silhouette** of objects, food plates, or hands. (Waving flags in §13.1 are the sole narrow exception, using a whisper-soft `22%` `#7E88B5` shadow to sell cloth elevation.)
 * **Rule:** This covers the emotion symbols, bubbles, liquid drops and creature glyphs of the smileys builders too (`shadow_path()` / `sshadow()` behind a whole silhouette).
 * **Rule:** Cast contact shadows **exclusively between overlapping internal layers** (e.g., pasta onto plate well, sauce onto pasta, meatballs onto sauce, curled fingers onto palm, front-row children onto parents' torsos) and always clip them, and any blush, to the receiving surface; lint does not see a blur that leaks onto the background.
-* **Implemented:** `objlib.P(sh=True)` emits a per-part shadow `<g mask="…cs-mask">` in the casting ramp's `deep` hue (cinnamon on bread, not purple); `finish()` defines ONE mask (union of all surface parts), so a shadow that lands on a part drawn later is simply painted over. Single-surface glyphs therefore carry no shadow at all. In `hands.py` every skin group after the first casts a shadow masked to the groups beneath it (`build_pose`, `render_skin(shadow_mask=…)`); the first group never casts. `symlib.lit()` does the same for symbols: `G.surf` lists the surfaces already drawn, a shadow is clipped to the ones it reaches, and the first surface (a tile, sphere or free-standing mark) casts nothing.
+* **Implemented:** `objlib.P(sh=True)` emits a per-part shadow `<g mask="…cs-mask">` in the casting ramp's `deep` hue (cinnamon on bread, not purple); `finish()` defines ONE mask (union of the `sh=True` parts), so a shadow that lands on a part drawn later is simply painted over. Pour every part that receives a shadow with `sh=True`: on an `sh=False` part the shadow is cut to the outline of whatever masked part lies behind it. In `hands.py` every skin group after the first casts a shadow masked to the groups beneath it (`build_pose`, `render_skin(shadow_mask=…)`); the first group never casts. `symlib.lit()` does the same for symbols: `G.surf` lists the surfaces already drawn, a shadow is clipped to the ones it reaches, and the first surface (a tile, sphere or free-standing mark) casts nothing.
 
 ### 12.9 `COLRv1`-Friendly Clipping & DOM Complexity Budgets
 
@@ -1256,7 +1256,7 @@ A render review of every Objects, Travel & Places and Activities glyph produced 
 * **Balls** reuse the `r = 56` three-pass sphere with clipped flat ink markings so satin volume and bounce light stay unbroken.
 * **Awards** use brushed metal ramps (`gold`, `silver`, `bronze`) with outlined glyph numerals (§19.2).
 * **Events and games** are self-lit where glowing, with halos clamped inside `6..122`.
-* **Suits** `♠ ♣ ♟️` are dark plum with a lilac rim light for dark UIs; `♥ ♦` are matte red.
+* **Suits** `♥ ♦` are matte red.
 
 ### 21.2 Components
 
@@ -1285,18 +1285,18 @@ All `161` Animals & Nature glyphs come from `scripts/world/animals/`. Five ZWJ s
 
 * **Four-legged animals stand level (`quad()`).** Head, neck, torso and near legs are one closed outline (`silhouette_d()`), so no notch shows at chest or rump. The torso follows `barrel_d()`: a straight back from withers to rump. The hind leg (`hind_d()`) has a full thigh and a vertical shank under the rump. An elliptical body with the feet drawn forward reads as an animal squatting.
 * **Ears grow out of the skull.** `🐱`'s ears and head are one silhouette; `🦁`'s ears are rooted behind the face, not loose in the mane.
-* **Swimming birds (`🦆 🪿`)** sit in the water: `float_on()` draws the surface over the lower body.
+* **Swimming birds (`🦆 🪿 🦢`)** sit in the water: `float_on()` draws the surface over the lower body.
 * **Fins and flukes share the body ramp** (`🐬`) and are drawn first. Steel-coloured fins read as separate parts.
 * **Bird tails are tapered feathers** fanning from under the back (`🐓` sickle tail, `🐔` short upturned tuft), never a pipe stroke or a flat slab.
 * **Legs and feet attach** (`🐇`): feet and front legs are drawn under the body, never a free-floating oval or a stroke over the body.
 * **Spines, legs and tails root inside the body** (`🐉 🦈`): drawn first so the body hides their bases.
 * **Distinct details:** `🦜` has a big hooked beak, `🫎` has palmate antlers with rounded tines, `🫏`'s mane is a tuft over the poll (not a pill on the forehead), `🐚` is a tilted spire of tapering whorls with a wide aperture (no concentric rings inside it, which read as an eye), and the `🦲` swatch is a whole bald head with ears.
-* **Bellies sit between the near legs** (`belly_patch()`): a shallow dome clipped to the torso, so each leg stays joined to the flank by its coat colour. Never a full oval across the leg tops.
+* **Bellies sit between the near legs** (`belly_d()`): a shallow dome clipped to the torso, so each leg stays joined to the flank by its coat colour. Never a full oval across the leg tops.
 * **Curved necks, tails and horns use `ribbon_d()`**: cubic edges and round ends. Polygon ribbons show facets on wide bends.
 * **Straps and harnesses are clipped to the torso with `sh=False`**, because a clipped part's contact shadow is not clipped with it.
 * **Four-legged animals stand on jointed legs** (`front_leg()`, `hind_leg()`): front legs drop straight from the shoulder; hind legs have a thigh, a tucked knee and a hock that bends backwards. Near legs are part of the torso silhouette, far legs are darker and drawn behind. Never four identical posts.
 * **Full-body cats hold the head in three-quarter view facing left** (`🐈 🐈‍⬛ 🐅 🐆`, `cat_head()`): short muzzle and face shifted left, a narrower far eye, both ears rooted in the skull with the far one behind it. Never a front-on head on a left-facing body, and never a long-snouted profile, which reads as a seal or bear.
-* **A cool rim is for dark coats only** (plum, black, slate). On warm mid and light coats (`🐂 🐎`) a lavender rim reads as a smudged second outline.
+* **A cool rim is for dark coats and dark parts only** (plum, black, slate), with the reduced offset of §20 on thin legs and tails. On warm mid and light coats (`🐂 🐎`) and bright parts (`🐞` shell, `🐃` horns) a lavender rim reads as a smudged second outline.
 * **No sticker badges on animals** (`🐻‍❄️`): the white coat alone separates the polar bear from `🐻`.
 
 ## 23. Weak-Glyph Pass 1 (Resolved)
