@@ -10,7 +10,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 4 and the letter scale fix are done and on `main`.
-- Directory 5, step 4: five artists running. Next is step 5, reviewing every changed design.
+- Directory 6 lanes are cut in `../worktrees/tools/d06.py` (rerun, then `lanes.py d06.json`). Reference flags from the installed Noto font are in `../worktrees/ref-flags/<stem>.png`; `../worktrees/tools/noto_flags.py STEMFILE` extracts them.
+- Directory 5, step 4: five artists running (workflow run `af7e223a`). Next is step 5, reviewing every changed design.
 
 ## Directories
 
@@ -55,6 +56,7 @@ A pictogram and prohibition signs, `fix.py` (27), B arrows and media (46), C mis
 - `../worktrees/tools/collect.sh ID DIR RUNPREFIX...` prints all reports, shared requests and proposals of a finished directory and copies the review sheets.
 - `../worktrees/tools/paste_spec.py REPORT.md`, run in the integration worktree, pastes a reviewer report (Current/New pairs and path tables); check its SKIP lines.
 - `../worktrees/tools/land.sh ID DIR "feat msg" "docs msg"` squashes the integration branch, checks regen, fast-forwards `main` and cleans up. Edit CHANGELOG and docs in the integration worktree and commit first.
+- `../worktrees/tools/ba.sh OUT FILES...` makes before (HEAD)/after pairs of uncommitted SVGs at 300px; `ba_small.sh` at 130px, `ba_dark.sh` on dark. Write sheets in one step and read them in the next.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
 ## Lessons for later briefs
