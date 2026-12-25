@@ -9,11 +9,10 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 6 and the letter scale fix are done and on `main`.
+- Directories 1 to 7 and the letter scale fix are done and on `main`.
 - Directory 10 (people, second look) is cut in `../worktrees/tools/d10.py`.
 - Directory 9 (animals, second look) is cut in `../worktrees/tools/d09.py`.
-- Directory 8 (smileys, second look) is cut in `../worktrees/tools/d08.py`.
-- Directory 7, step 7: picked E for `1f9b0 1f9b2 1f9b3`, D for `1f9b1`, originals for the five skin swatches. Merged in `../worktrees/sillymoji-d07-int` (`polish/d07-int`). Running: `spec-reviewer` `d07-spec`. Then paste, CHANGELOG, `land.sh d07`, report, directory 8.
+- Directory 8, step 4: five artists running (second look). Next is step 5, reviewing every changed design.
 
 ## Directories
 
@@ -25,8 +24,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 4 | `regular/08-objects` | 268 | done |
 | 5 | `regular/09-symbols` | 224 | done |
 | 6 | `regular/10-flags` | 270 | done |
-| 7 | `regular/03-components` | 9 | in progress |
-| 8 | `regular/01-smileys-emotion` | 172 | todo |
+| 7 | `regular/03-components` | 9 | done |
+| 8 | `regular/01-smileys-emotion` | 172 | in progress |
 | 9 | `regular/04-animals-nature` | 161 | todo |
 | 10 | `regular/02-people-body` | 390 | todo |
 | 11 | `preview/02-people-body` | 1 | todo |
@@ -47,7 +46,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d07-spec` only.
+Directory 8, children `d08-A` to `d08-E`, worktrees `../worktrees/sillymoji-d08-<L>`, notes and briefs `../worktrees/notes/d08-<L>/`.
+A and B `gen_lane_A.py` faces (38, 37), C negative faces and anchors (38), D creatures, cats, monkeys (20), E hearts and emotion marks (39).
 
 ## Tools of mine, outside the repo
 
@@ -95,6 +95,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+
+- d07: §4.5 dark hair row and column title, §21.2 cropped subjects shortened. Rejected: curl and strand rules.
 
 ## For later directories
 

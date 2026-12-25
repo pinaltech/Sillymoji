@@ -57,3 +57,10 @@ More than expected, because many flags differed from the official design. Each l
 - **Spec:** §13.1 (white cloth is the base), §13.3 rules 1 to 4 and 8. Rejected: per-country cross tables, a minimum crest size.
 - **Your call:** the Caribbean Netherlands (`1f1e7-1f1f6`) keeps the Dutch flag, its official one, where Noto shows Bonaire's. Peru (`1f1f5-1f1ea`) keeps its state arms, where Noto shows the civil flag. Oman's hoist band (`1f1f4-1f1f2`) stays a quarter wide, although a 2026 decree may widen it to a third.
 
+## 7. `regular/03-components`: 4 of 9 designs changed (21992cb3, spec ae9fba12)
+
+- **How:** five artists drew all nine alone; I took one artist's `1f9b0 1f9b2 1f9b3` and another's `1f9b1`. The five skin swatches are untouched.
+- **Changed:** strands run into the hem notches, curls start at the scalloped edge, ears sit behind the bald head, no tile hairline under the shoulders.
+- **Tried and dropped:** neck tendons and a nape fold on `1f9b2`, five strands on `1f9b3`, coils that close a lobe into a ball.
+- **Spec:** the dark hair ramp in §4.5 now shows the real token values; one rule in §21.2 is shorter. Rejected: rules for curls and strand counts.
+
