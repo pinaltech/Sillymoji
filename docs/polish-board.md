@@ -9,9 +9,9 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 4 and the letter scale fix are done and on `main`.
-- Directory 6 lanes are cut in `../worktrees/tools/d06.py` (rerun, then `lanes.py d06.json`). Reference flags from the installed Noto font are in `../worktrees/ref-flags/<stem>.png`; `../worktrees/tools/noto_flags.py STEMFILE` extracts them.
-- Directory 5, step 7: all five lanes reviewed, approved and merged in `../worktrees/sillymoji-d05-int` (`polish/d05-int`), shared requests applied. Running: `spec-reviewer` `d05-spec` (detached copy). Then paste, CHANGELOG, `land.sh d05`, report, directory 6. The standing part of the reviewer's task is in `../worktrees/tools/spec_task.txt`.
+- Directories 1 to 5 and the letter scale fix are done and on `main`.
+- Directory 7 is prepared in `../worktrees/tools/d07.py` (nine designs, all five artists each make their own version).
+- Directory 6, step 4: five artists running. Next is step 5, reviewing every changed design against `../worktrees/ref-flags/`.
 
 ## Directories
 
@@ -21,8 +21,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 2 | `regular/06-travel-places` | 221 | done |
 | 3 | `regular/07-activities` | 85 | done |
 | 4 | `regular/08-objects` | 268 | done |
-| 5 | `regular/09-symbols` | 224 | in progress |
-| 6 | `regular/10-flags` | 270 | todo |
+| 5 | `regular/09-symbols` | 224 | done |
+| 6 | `regular/10-flags` | 270 | in progress |
 | 7 | `regular/03-components` | 9 | todo |
 | 8 | `regular/01-smileys-emotion` | 172 | todo |
 | 9 | `regular/04-animals-nature` | 161 | todo |
@@ -45,7 +45,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-`d05-spec` only.
+Directory 6, children `d06-A` to `d06-E`, 54 flags each, worktrees `../worktrees/sillymoji-d06-<L>`, notes and briefs `../worktrees/notes/d06-<L>/`.
+A and B `gen_lane_A.py`, C and D `gen_lane_B.py`, E core, fix and the tail of both, plus a consistency look at the whole directory.
 
 ## Tools of mine, outside the repo
 
@@ -89,14 +90,18 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 
+- d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
+
 ## For later directories
 
+- d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes to fix: `1f41f` (d09, pale belly). Not scanned yet: people, flags, preview, extended.
 - d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
 ## Decisions
 
+- d05: `26bd` keeps the pale edge around its dark rim patches; it holds the outline on dark.
 - 2026-12-25: `git status` was clean, so work goes on `main`.
 - 2026-12-25: setup done. Both agents start with the right model, and `restart_self` is available.
 

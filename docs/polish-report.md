@@ -38,3 +38,12 @@ What the polish job in `docs/polish-prompt.md` changed, directory by directory.
 
 A rounding error drew outlined letters up to 20% too large or too small and about 1px off centre. The fix reaches 76 regular and about 1,500 extended glyphs. I looked at all regular ones and at 180 extended ones, including the 120 that change most. To undo it, revert that commit.
 
+## 5. `regular/09-symbols`: 97 of 224 designs changed (2066cdde, spec 0e5d191e)
+
+- **Changed:** geometry only. The 13 zodiac signs are one series of 9px round-ended strokes; media triangles are larger and match their bars; `2795 2796 2797` have equal bars; `2757 2753` and their siblings share cap line, dot and baseline; the eight prohibition signs share ring, slash and clearance; dense kanji have open counters; `2622` follows the official ratios.
+- **Kept:** plain circles, squares and diamonds, straight arrows, digit keycaps, most letter tiles.
+- **Tried and dropped:** a heavier `1f201`, thinner `%` and `&` on `1f523`, 16px bars on the maths signs.
+- **Spec:** accepted R7 (signs of one set match), R18 (clear gap beside a slash), R21 (1.5px on badges), §12.10 (fringes in both directions), §19.1 and §19.2 details. Rejected: per-glyph recipes.
+- **Decision:** the reviewer also wanted the pale edge around the dark patches of `26bd` removed. I kept it, because it holds the ball's outline on dark backgrounds.
+- **Doubtful:** the zodiac (`2648` to `2653`, `26ce`) and `1f201` are the most visible changes.
+
