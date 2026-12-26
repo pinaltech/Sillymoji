@@ -4,7 +4,7 @@ Sillymoji: geometric vector emoji set for Unicode 18.0 by Pinal Technologies. De
 
 ## Design Spec & Tokens
 
-- **Master specification:** `docs/SILLYMOJI_DESIGN_SPEC_V1.md` (~1,460 lines) is normative for grid, lighting, shaders, color ramps, anatomy, font compilation, and QA gates.
+- **Master specification:** `docs/SILLYMOJI_DESIGN_SPEC_V1.md` is normative for grid, lighting, shaders, color ramps, anatomy, font compilation, and QA gates.
 - **Never read the spec whole.** List sections with `rg -n '^## ' docs/SILLYMOJI_DESIGN_SPEC_V1.md`, then read only the section you need:
   - `§02` grid, keylines, safe zones, camera rigs
   - `§03` lighting rig (`315°` upper-left), the shine rule (glass and metal only) and the 9 material shaders
@@ -36,12 +36,12 @@ sillymoji/
 ├── scripts/
 │   ├── tools/                # lint-svg.ts, svg-loop.ts, bbox.ts, build-fonts.ts, build-showcase.ts, sheet.py, qa_people.py, review.py (before/after sheets, escape check, fast lint, parallel regeneration)
 │   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json), shine.py (which surfaces shine)
-│   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, fast_*.py, uvs.py, parity.py, requirements.txt
+│   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, blur.py, fast_*.py, uvs.py, parity.py, requirements.txt
 │   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, hands.py (hands on faces), lib_lane_A/B.py
 │   ├── people/               # gen.py, core.py, hands.py, lane A/B builders
 │   ├── world/                # gen.py, objlib.py, reg.py, fit.json, activities/, animals/, food/, objects/, travel/
 │   ├── symbols/              # gen.py, symlib.py, pics.py, reg.py, groups/
-│   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, trace_*.py and retrace*.py (subdiv_traced.json), ref/
+│   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, trace_*.py and retrace*.py (subdiv_traced.json, charges.json), ref/
 │   ├── preview/              # gen.py, glyphs.py, worklist.txt, fit.json
 │   └── extended/             # gen.py, extract.py, fit.json, worklist*.txt, waves/, data/
 ├── dist/                     # gitignored build outputs (fonts/, web/, qa/)
