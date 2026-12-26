@@ -11,7 +11,7 @@
  *
  * Tracks
  *   web     master SVGs + web-only/, whitespace-minified, + PNG strikes 32/64/128/256 rendered with resvg
- *   colrv1  scripts/font/prep_colr.py (mask -> compound clipPath, blur -> layered expansion) -> nanoemoji glyf_colr_1; strict src/ RGI only
+ *   colrv1  scripts/font/prep_colr.py (mask -> compound clipPath, blur -> gradient or traced levels) -> nanoemoji glyf_colr_1; strict src/ RGI only
  *   extended  src/ + extended/ (Spec 27.2); text-default characters with a valid FE0F sequence are re-bound through cmap 14 (scripts/font/uvs.py)
  *   sbix    master SVGs straight to nanoemoji sbix, strikes 32/64/128/256
  *   cbdt    master SVGs straight to nanoemoji cbdt, strike 128

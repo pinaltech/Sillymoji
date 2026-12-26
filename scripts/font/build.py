@@ -44,7 +44,7 @@ def sources(*names):
     return [(HERE / n).read_bytes() for n in names]
 
 
-COLR_TOOLS = digest(*sources("glyphs.py", "fast_picosvg.py", "prep_colr.py"), *toolchain("nanoemoji", "picosvg", "skia-pathops", "fonttools", "lxml"))
+COLR_TOOLS = digest(*sources("glyphs.py", "fast_picosvg.py", "prep_colr.py", "blur.py"), *toolchain("nanoemoji", "picosvg", "skia-pathops", "fonttools", "lxml", "numpy"))
 # bump the tag when compile_png changes its output; hashing the file would throw away minutes of zopfli work on every edit
 PNG_TOOLS = digest("png2", *toolchain("nanoemoji", "resvg-cli", "pngquant-cli", "zopfli"))
 FONT_TOOLS = digest(*sources("build.py", "glyphs.py", "fast_colr.py", "fast_picosvg.py", "uvs.py", "emoji-variation-sequences.txt"),

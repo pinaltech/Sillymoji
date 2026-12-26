@@ -52,17 +52,38 @@ def compile_colr(svg_path, source, key):
     """Everything about a glyph that does not depend on the other glyphs: its paint tree, font-space outlines and reuse keys."""
     import fast_picosvg, prep_colr
     from nanoemoji import color_glyph
+    from nanoemoji.colors import Color
+    from nanoemoji.paint import CompositeMode, PaintColrLayers, PaintComposite, PaintSolid
     from picosvg.svg import SVG
     from picosvg.svg_reuse import normalize
     from picosvg.svg_types import SVGPath
 
     cfg = font_config("glyf_colr_1")
-    svg = SVG.fromstring(prep_colr.convert(source.decode())).topicosvg()
-    svg.clip_to_viewbox(inplace=True)
-    svg = SVG.fromstring(svg.tostring(pretty_print=True))
-    box = svg.view_box()
-    width = color_glyph._advance_width(box, cfg)
-    layers = color_glyph._painted_layers(svg_path, cfg, svg, width)
+
+    def paint(text):
+        svg = SVG.fromstring(text).topicosvg()
+        svg.clip_to_viewbox(inplace=True)
+        svg = SVG.fromstring(svg.tostring(pretty_print=True))
+        box = svg.view_box()
+        width = color_glyph._advance_width(box, cfg)
+        return box, width, color_glyph._painted_layers(svg_path, cfg, svg, width)
+
+    def group(text):
+        layers = paint(text)[2]
+        return layers[0] if len(layers) == 1 else PaintColrLayers(layers)
+
+    art, fades = prep_colr.convert(source.decode())
+    box, width, layers = paint(art)
+    fades = {Color.fromstring(marker)[:3]: PaintComposite(CompositeMode.SRC_IN, *map(group, docs)) for marker, docs in fades.items()}
+
+    def fade(p):
+        color = getattr(getattr(p, "paint", None), "color", None)
+        out = fades.get(color[:3]) if color else None
+        if out and color.alpha < 1:
+            out = PaintComposite(CompositeMode.SRC_IN, out, PaintSolid(Color(0, 0, 0, color.alpha)))
+        return out or p
+
+    layers = tuple(color_glyph._mutating_traverse(layer, fade) for layer in layers)
     to_font = color_glyph.map_viewbox_to_font_space(box, cfg.ascender, cfg.descender, width, cfg.transform)
     outlines = {}
 

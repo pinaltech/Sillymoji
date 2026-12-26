@@ -1,4 +1,4 @@
-"""Output-identical speedups for the pinned picosvg.
+"""Speedups for the pinned picosvg. They change its output in one case only: a boolean operation that Skia fails on is tried again.
 
 picosvg keeps every path as a string and re-parses / re-prints it on each step, which is ~90% of its run time. Here a path holds its
 parsed commands and prints them only when `d` is read, derived results are memoised, and rewrites that cannot change anything are
@@ -7,6 +7,7 @@ skipped. Call `clear()` between glyphs to bound memory.
 import re
 from functools import lru_cache
 
+import pathops
 from picosvg import svg, svg_meta, svg_path_iter, svg_pathops, svg_types
 from picosvg.geometric_types import Point
 from picosvg.svg_types import SVGPath, SVGShape
@@ -244,6 +245,20 @@ def _path_area(cmds, fill_rule):
     return _area(cmds, fill_rule) if type(cmds) is tuple else _slow_area(cmds, fill_rule)
 
 
+_slow_pathop = svg_pathops._do_pathop
+
+
+def _pathop(op, seqs, fill_rules):
+    # Skia gives up on some near-tangent crossings, and moving one path by a few thousandths of a pixel gets it past them
+    for nudge in (0, 0.003, -0.004, 0.007, -0.011):
+        moved = [[(cmd, tuple(a + nudge for a in args)) for cmd, args in seqs[0]], *seqs[1:]] if nudge else seqs
+        try:
+            return _slow_pathop(op, moved, fill_rules)
+        except pathops.PathOpsError:
+            pass
+    return _slow_pathop(op, seqs, fill_rules)
+
+
 @lru_cache(maxsize=None)
 def _supported(tag, name):
     tag = svg_meta.strip_ns(tag)
@@ -289,6 +304,7 @@ def clear():
 
 
 def install():
+    svg_pathops._do_pathop = _pathop
     svg_types.parse_svg_path = parse_svg_path
     svg_types._next_pos = _next_pos
     svg_pathops.bounding_box = _bounding_box

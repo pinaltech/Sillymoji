@@ -95,7 +95,7 @@ def main():
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         with open(a.out, "w") as f:
-            json.dump(dict(mean=mean, over=over, unshaped=bad, worst=worst), f, indent=1)
+            json.dump(dict(mean=mean, over=over, unshaped=bad, worst=worst, all={s: round(d, 3) for s, d in ok}), f, indent=1)
     if over or bad:
         sys.exit(1)
 

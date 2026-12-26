@@ -1,4 +1,4 @@
-"""Speedups for the serial COLRv1 assembly in the pinned nanoemoji / fontTools (output-identical), and glyph packing (`packed=True` only)."""
+"""Speedups for the serial COLRv1 assembly in the pinned nanoemoji / fontTools, more exact shape reuse, and glyph packing (`packed=True` only)."""
 from fontTools.colorLib import builder
 from fontTools.ttLib.tables import otTables as ot
 
@@ -155,7 +155,7 @@ def install(glyphs, packed=False):
         color_glyph.ufo.lib["public.glyphOrder"].append(glyph.name)  # the glyphOrder property copies the whole list
         return glyph
 
-    donors = largest_donors(glyphs) if packed else None
+    donors = largest_donors(glyphs)
     migrate = write_font._migrate_paths_to_ufo_glyphs
     current = []
 
@@ -214,7 +214,6 @@ def install(glyphs, packed=False):
     write_font.SVGPath = Outline
     write_font._create_glyph = create_glyph
     write_font._migrate_paths_to_ufo_glyphs = migrate_paths
-    if packed:
-        write_font.GlyphReuseCache = Reuse
+    write_font.GlyphReuseCache = Reuse
     write_font._make_ttfont = checked_make_ttfont
     util.load_fully = lambda font: font  # a save + reload that only the formats with an apply_ttfont step need
