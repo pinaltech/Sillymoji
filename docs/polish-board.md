@@ -9,8 +9,12 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 19, the letter scale fix and the centring fix (`mtx()`) are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 20, step 4:** five artists running (lanes from `d20.py 20`).
+- Directories 1 to 19, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 20, step 6/7.** The five lanes (361 of 399 designs, all drawn changes) are reviewed on both themes, approved and merged in `../worktrees/sillymoji-d20-int`
+  (branch `polish/d20-int`, merge 5786c5db). Regen is clean, nothing outside the directory moved. Nothing is waiting to be sent back.
+  - Running there: follow-up `d20-F`, run `70238c1d-0cf7-42eb-8134-00cf4fe52118`, notes `../worktrees/notes/d20-F/`: one-piece wall for regular `1f004`, narrow rim for `265f`,
+    orange shadow under the jokers (`jester()`: `1f0cf 1f0bf 1f0df 1f0e0`), list of glyphs whose hem `symlib.lit()` drops silently.
+  - `spec-reviewer` for d20, run `442f6248-61f2-4092-b212-536613454721`, in the frozen copy `sillymoji-d20-spec`.
 
 ## Directories
 
@@ -44,7 +48,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`, run `bf1798ea-37dd-4e97-9254-836658606d3e`.
+Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
 
 ## Tools of mine, outside the repo
 
@@ -64,6 +68,8 @@ Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`, run `
 - `../worktrees/tools/merge.sh ID` makes the integration worktree and the spec copy; `drawn.sh ID DIR [SIZE]` makes before/after sheets of only the designs whose drawing changed.
 - "Needs attention" and "running 30 min" notices often arrive long after the run has ended: check the status once, then ignore them.
 - `../worktrees/tools/board.py done N start N now '..' lanes '..'` edits this board. A `subagent_steer` follow-up gets lost easily; resume the agent after it ends instead.
+- Notices from the harness ("needs attention", "running 30 min", "completed") are automated and usually late. After a `subagent_wait` ends, read the report file in a later step than the wait.
+- For large series, compact sheets (`--size 200`) of all changed designs per lane are enough, plus `light.png`/`dark.png` of `collect.sh` for small sizes.
 - `lanes.py` reads the lessons below, so rerun `dNN.py` right before `lanes.py dNN.json`. Launch agents only after the worktree exists, never
   in the same step (the agent files are found in the worktree's `.pi/agents`).
 - Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
@@ -83,6 +89,7 @@ Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`, run `
 - Marks around a tube or can run edge to edge and curve like its visible end.
 - A stacked solid is one wall shape under one top shape. Two shifted copies leave kinks at the ends.
 - Clip stripes, seams and window bars to their part so they run edge to edge. A pill or round cap that stops short, or sticks out, reads as a sticker.
+- A traced font outline is often uneven: equal parts must match within 1.5px when turned (§27.2). Draw one and turn it; check the code chart first.
 - Look for a sibling's treatment before inventing one (roof tiles, window bars, door seams): one construction per kind of thing across the whole directory.
 - Rims on dark objects: narrow and quiet. The default `dark_rim()` is too wide for anything under 80px and glows on white.
 - Two dots over a bar, or a seam under two lamps, read as a face. Check every new dot and line against what is already there.
@@ -137,7 +144,6 @@ Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`, run `
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes: flags, preview and extended are not scanned yet.
-- d20 `extended/07-activities`: after the letter fix the corner letters of the playing cards are slightly smaller (`3`, `A`) or larger (`10`). Give all card indices one size.
 
 ## Decisions
 
@@ -153,10 +159,17 @@ Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`, run `
 
 ## Next steps
 
-4. Directories 15 to 19 are cut too: `python3 ../worktrees/tools/d15.py 15` (to 19), then `lanes.py` (17 and 18 are contests). `../worktrees/tools/extmap.py DIR` (with `.venv/bin/python`) maps extended designs to generator lines.
-5. Directories 20 and 21 are cut: `python3 ../worktrees/tools/d20.py 20` (or 21), then `lanes.py`. Directory 22: `python3 ../worktrees/tools/d22.py`. If `/tmp/o7.txt`, `o8` or `o9` are gone, the scripts rebuild them.
-6. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags); `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
-7. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
+1. When `d20-F` ends: `review.py --dir src/regular/07-activities --base 5786c5db --size 400 sheet x`, the same for `src/extended/07-activities` and any other directory it touched;
+   look, read its report. Paste the d20 spec texts (`paste_spec.py`, then read `git diff docs`: delete stray notes, check SKIP lines).
+2. Then in `sillymoji-d20-int`: `count.py src/extended/07-activities` for the final number, a CHANGELOG line at the top of the first `### Extended set` (even card indices and pips, one-piece
+   tile walls, open characters, grooves of the dominoes, chess rims, matching sprite eyes; the regular `1f004 265f 1f0cf` if they changed), commit, `land.sh d20 src/extended/07-activities
+   "fix(extended): ..." "docs(spec): ..."`, section 20 in the report (what changed, kept, dropped, spec, doubtful: the bird on `1f010` lost its odd limb, card pips are a little smaller), board, commit.
+3. Directory 21: run `d20.py 21` again (it re-reads the lessons), `lanes.py d21.json`, launch five artists. Then directory 22: `d22.py`, same way.
+4. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags);
+   `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
+5. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
+
+If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.
 
 The routine that works, per directory (NN):
 1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
