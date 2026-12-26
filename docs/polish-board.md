@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 20, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 21, step 4.** Five artists launched from b6ab4c89. Lanes: A, B, C musical signs by code point, D envelopes, documents, notes, folders, E phones, computers, media.
+- **Directory 21, step 6/7.** All five lanes reviewed on both themes, approved and merged in `../worktrees/sillymoji-d21-int` (branch `polish/d21-int`), 166 of 338 designs. Regen is clean. Running there: follow-up `d21-F` (purple as default in `_classify`, flags of `1d1be 1d1bf 1d1c0`, staff lines of `1d1c4 1d1c5`, pencil shadow on regular `1f4dd`). `spec-reviewer` in `sillymoji-d21-spec`.
 
 ## Directories
 
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Run 47449227-2672-4276-a5d9-97f7581175c4: d21-A to d21-E, worktrees `../worktrees/sillymoji-d21-<lane>`, notes `../worktrees/notes/d21-<lane>/`.
+Only the two runs above (names d21-F and d21 spec in `subagent_status`).
 
 ## Tools of mine, outside the repo
 
