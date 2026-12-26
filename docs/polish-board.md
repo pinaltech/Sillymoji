@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 24, the letter scale fix, the centring fix (6fb0f051) and the owner's requests 1 to 3 about faces are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- Running: the owner's request 4 (faces, second round). Directory 25 (`d25.json`, a contest) comes after it.
+- Directories 1 to 24, the letter scale fix, the centring fix (6fb0f051) and the owner's requests 1 to 3 about faces are done and on `polish/main`. `docs/polish-report.md` has their sections (24 included).
+- Running: the owner's request 4 (`faces-int`, see its section below) and directory 25 (`d25-A` to `d25-D`). Nothing is half merged in the main checkout, no agent waits for an answer.
 
 ## Directories
 
@@ -46,7 +46,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-int (integration of the faces). Directory 25, contest: d25-A to d25-D run, d25-E follows when a slot is free. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A to d25-D (b62acae2-b659-4af2-b30c-729a049c030e); d25-E not launched yet. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+`sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
 
@@ -77,6 +78,8 @@ faces-int (integration of the faces). Directory 25, contest: d25-A to d25-D run,
 - Launch text that works: "Polish lane L of DIR. Your full brief is in <notes>/dNN-L/brief.md: read it first and carry it out completely, following
   your agent instructions. Work only inside your own worktree (your working directory) and your notes folder. Work to the end without
   asking questions, commit to your branch, and finish with the report your instructions describe."
+- `subagent_wait` right after a launch sometimes answers "no active runs": call it again with the run id. Images written in one step are often visible only a second later: read them in the next step.
+- `../worktrees/tools/faceprop.py [STEM ...]` measures how close brows, eyes and mouth come to the edge of the face.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
 ## Lessons for later briefs
@@ -103,6 +106,7 @@ faces-int (integration of the faces). Directory 25, contest: d25-A to d25-D run,
 - A trim, hem or sole along an outline fills the outline itself, and the part under it ends short (§12.10); insetting the trim leaves a dark hairline.
 - `leak.py` over a large directory times out: copy only your changed SVGs to a temporary folder and scan that.
 - A coloured part on white paper takes `shadow=PAPER_SHADE` (`objlib.py`), or its shadow is an orange smudge.
+- Passing every measurement doesn't make a drawing right: look at it at 900px as a stranger would, before small sizes and numbers.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -176,17 +180,31 @@ The `Layout` class in `lib_lane_A.py` holds the values. `1f479` keeps its propor
 
 ## Owner request 4, 26 December: another loop on the edited faces, and port what works
 
-Word for word: "Please do a feedback loop on the edited faces, there's huge obvious mistakes, and also, could some of the changes be ported over to the face emojis? Considering everything"
-So: (1) look for the mistakes in `1f631 1f633 1f92a 1f644 1f640 1faea` (and `1f479`) at 900px and small, fix, review again; My own list at 900px: `1faea` eyes sag like teardrops, pupils drift apart, head like a strawberry; `1f631` hands lumpy, crossed outlines, seams end bluntly, thumbs on the mouth, fingertips at the eyes, brows too low for a scream; `1f92a` scratch on the tongue, smudged tongue edge, grin and brow squeeze the small eye;
-`1f644` cut irises with sharp corners; `1f640` brows nearly join, sharp inner ears, floating whiskers; all: visible line where the shade of the whites starts, 7px mouth heavy beside thin brows. Lesson: approve faces at 900px, not at 300.
-Both critics have answered (`../worktrees/notes/crit-1/answer.md`, `crit-2/answer.md`) and are right. Decisions: brow weights 4.7px over white eyes, 5.6px over dark eyes, 7px for anger; 8px border for all; the six faces are redrawn; about 40 others get the brows; 23 other mistakes are repaired.
-`faces-P` and `faces-R` are merged in `sillymoji-faces-int` (74 faces, approved). Contest judged: `1f631` B, `1f633` C, `1f92a` A, `1f644` B, `1f640` C, `1faea` C on a convex head. One artist (`faces-int`, brief `../worktrees/notes/faces-int/brief.md`) brings them over and repairs what is left. Afterwards: judge at 900px, pick per face, merge by hand (P and R touch the shared libs), cold critic again BEFORE landing, `spec-reviewer`, own commits, report.
-(2) this answers the open question: port to other faces what makes them better (at least the 8px border for brows; not what the study ruled out).
+Word for word: "Please do a feedback loop on the edited faces, there's huge obvious mistakes, and also, could some of the changes be ported over to the face emojis? Considering everything".
+The owner is around now and then and writes into the chat: answer in one sentence, carry on, never wait for them. Keep the earlier wishes in mind (requests 1 to 3 above; "monster face is pretty good tho" is `1f479`).
+
+- Two cold critics answered: `../worktrees/notes/crit-1/answer.md` (the six faces with white eyes) and `crit-2/answer.md` (all others). Both were right; I had approved the faces at 300px and missed the faults. **Judge faces at 900px first, then small.**
+- Decided: brows 4.7px over white eyes, 5.6px over dark eyes, 7px for anger; nothing closer than 8px to the edge of the face; grins and faces without brows stay; `1f924` loses its brows; new cat ears and whiskers; one new hand module `scripts/smileys/hands.py`.
+- `polish/faces-P` (brows, cats, 49 faces) and `polish/faces-R` (23 repairs, new hands, 29 faces) are approved and merged in `../worktrees/sillymoji-faces-int` (branch `polish/faces-int`, merge 99cb7927, 74 faces, regen clean).
+- Contest over the six (`sillymoji-faces-A/-B/-C`) judged: `1f631` B, `1f633` C (mouth not wavy), `1f92a` A with its tongue for `1f61b 1f61c 1f61d 1f60b 1f975`, `1f644` B, `1f640` C on the new cat head, `1faea` C's features on a convex head; `1f479` only the smooth shade in the whites.
+- Running: `faces-int` (ca851d02-dd1f-46da-be00-7c17bc6e8720), brief `../worktrees/notes/faces-int/brief.md`: brings the six over, repairs my list (`1fae0` fold like a scratch, `1f925` nose root, floating tongues of `1f626` to `1f629`, `1f630 1f625`, `1fae5`, `1f974`, `1f913`), loops over all faces.
+
+When it ends:
+1. Look at `six.png` and `all.png` in `../worktrees/notes/faces-int/`, and render the six and every doubtful face yourself at 900px. Ask what a stranger would laugh at. Send faults back with `subagent_resume` (at most twice).
+2. A fresh cold critic (`spec-reviewer` agent with a task like `../worktrees/notes/crit-1/task.md`, all changed faces, detached worktree of `polish/faces-int`) BEFORE landing. Fix what it calls OBVIOUS.
+3. `spec-reviewer` for `../worktrees/notes/faces-int/spec-proposals.md` (task = own intro + `../worktrees/tools/spec_task.txt`): brow weights and 8px border (§02, §5.1, §5.2, §5.3), tongue, hands, lens and paws (§14.2), distorted face (§06), cats, `1f924`; a border for ALL brows was rejected before only because the scope was six faces: say that this has changed.
+4. Paste with `paste_spec.py`, CHANGELOG (merge with the lines on white-eyed faces, the distorted face and the hands under "Emoji"), two commits like 607e5186 and f6b88d5d, regenerate smileys, extended and preview, `git merge --ff-only` into `polish/main`, remove the `faces-*` worktrees and branches.
+5. Report: a section "Your request: another look at the faces", with the table of what was ported and what not and why; correct the sections of requests 1 to 3 where they are out of date (the row "The same for all faces: No", "Open for you", the pictures). New sheets in `.svg-loop/polish/`: the six and all changed faces, start of the job (698a006a) against now.
 
 ## Next steps
 
-1. The faces above.
-3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
+1. The faces, as above.
+2. Directory 25 (contest, 3 flags): `d25-A` to `-D` run (b62acae2-b659-4af2-b30c-729a049c030e). Launch `d25-E` when `faces-int` or one of them has ended (worktree and brief exist, launch text as for the others). Then `contest.sh d25 src/web-only/10-flags`, compare with Commons, pick, `spec-reviewer` only if there are proposals,
+   land (regen: `python3 scripts/flags/gen.py --lane web`), report section 25, board, `drop.sh d25`.
+3. Section 4 of the prompt: revisit list (one round of five lanes, small), text fix of about 6,200 descriptions (own commit), look at all directories once more (one overview sheet each), orange shadows on white paper outside `08-objects`,
+   `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
+   and don't overwrite the uncommitted ones (if they are still uncommitted at the end, leave `main` where it is and say so in the report).
+4. Top of the report: designs changed per directory, best ten changes, spec edits with reasons, the owner's four requests, decisions to undo with commits, open and doubtful points. Sheets in `.svg-loop/polish/`. Clean up, `Status: done`.
 
 If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.
 
