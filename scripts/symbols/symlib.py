@@ -54,8 +54,8 @@ IDENT = (1, 0, 0, 1, 0, 0)
 
 
 def mtx(tf):
-    # letters are 1000-unit outlines scaled by about 0.02: two decimals would resize them by up to 20%
-    g = (lambda v: f"{v:.4g}" if v else "0") if abs(tf[0] * tf[3] - tf[1] * tf[2]) < 0.01 else f
+    # font outlines are scaled by about 0.02 to 0.5: two decimals would resize letters by up to 20% and move traced signs by up to 1.5px
+    g = (lambda v: f"{v:.4g}" if v else "0") if abs(tf[0] * tf[3] - tf[1] * tf[2]) < 0.25 else f
     return " ".join([g(v) for v in tf[:4]] + [f(v) for v in tf[4:]])
 
 
