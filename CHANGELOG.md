@@ -33,7 +33,7 @@ All notable changes to Sillymoji are recorded here.
 - **Pointing hands follow the regular ones:** the ten dark hands lose their blue glow and carry a narrow inner edge instead, every cuff has a hem, and bumps along the wrist are smooth. The foil in the modern pentathlon reads as a foil.
 - **Bubbles and hearts match the regular set:** speech, thought, and anger bubbles mirror their regular partners and lose their drawn outline, `2661` and `1f394` have the shape of the red heart, and the black skull has a crack and a quieter edge.
 - **Speakers and bells:** the right-facing speakers and both bells carry the same seams as their regular versions.
-- **Cat sequences:** the astro cat has a neck, the dino cat's ears sit behind the hood's teeth, and four of the six carry the new tabby markings.
+- **Tidier cats and flowers:** hoods, bands, straps, and glasses on the six costumed cats run to the edge of the head, the ninja cat has its stripes, the astro cat has a neck and a proper collar, and the flower, the bouquet, and the black rosette have creases that grow from the centre.
 
 ### Documentation
 - **Rubric rule `R22`:** surface marks start at an edge, follow the form, and stay inside their own part. `R14` and `R17` also cover props and accidental letters or digits.

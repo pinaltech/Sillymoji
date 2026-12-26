@@ -161,8 +161,8 @@ def cat_tabby(g):
 
 
 @sym("1f431", "cat face: an orange tabby with a round head, three forehead stripes, short cheek stripes, pointed ears with pink inners, a cream muzzle with whisker dots, a small pink nose, long whiskers and big glossy eyes")
-def _(g):
-    P(g, cat_skull(), "orange", bbox=(16, 14, 112, 114), gloss=True, crown=0.7)
+def _(g, shadow="auto"):
+    P(g, cat_skull(), "orange", bbox=(16, 14, 112, 114), gloss=True, crown=0.7, shadow=shadow)
     cat_tabby(g)
     for s in (-1, 1):
         P(g, rpoly([(64 + s * 40.5, 46), (64 + s * 38.5, 24), (64 + s * 20, 38)], [3, 4, 3]), "pink", sh=False, flat=True)
