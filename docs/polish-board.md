@@ -173,6 +173,11 @@ Only the spec-reviewer for d24.
 **Done**: 607e5186 and f6b88d5d on `polish/main`, sections in the report, sheets in `.svg-loop/polish/`. Left open for the owner on purpose: the 8px border for raised brows on about 15 other faces. Mention all three requests at the top of the final report.
 The `Layout` class in `lib_lane_A.py` holds the values. `1f479` keeps its proportions. Don't apply the rules to other faces.
 
+## Owner request 4, 26 December: another loop on the edited faces, and port what works
+
+Word for word: "Please do a feedback loop on the edited faces, there's huge obvious mistakes, and also, could some of the changes be ported over to the face emojis? Considering everything"
+So: (1) look for the mistakes in `1f631 1f633 1f92a 1f644 1f640 1faea` (and `1f479`) at 900px and small, fix, review again; (2) this answers the open question: port to other faces what makes them better (at least the 8px border for brows; not what the study ruled out).
+
 ## Next steps
 
 1. Directory 24 (`d24.py`, `lanes.py d24.json`) as soon as five artist slots are free.
