@@ -316,7 +316,7 @@ def _(g):
         P(g, circ(61, y, 3.8), "pearl", sh=False, flat=True)
 
 
-@sym("26fe", "cup on black square: a white cup of coffee with a handle, a saucer and rising steam on a slate-black rounded square")
+@sym("26fe", "cup on black square: a white cup of dark brown coffee with a lighter crema ring along the edge, a curved handle, a saucer with a ring around its well and three curls of steam on a slate-black rounded square")
 def _(g):
     sq = rr(8, 8, 112, 112, 24)
     P(g, sq, "slate", hem="#9C8CC4", bbox=(8, 8, 120, 120))
@@ -324,14 +324,20 @@ def _(g):
     g.xf = T(3, 0)
     for x in (46, 58, 70):
         I(g, f"M {x} 38 C {x - 6} 31 {x + 6} 25 {x} 18", "#C5CCE6", w=4.6)
-    saucer = ell(61, 98, 45, 10)
-    P(g, saucer, "ceramic", sh=True, bbox=(16, 88, 106, 108))
-    soft(g, ell(61, 96, 27, 6.5), "#5B629E", 0.6, 1.8, clip=saucer)
-    P(g, Shape().stroke("M 84 60 C 106 56 106 84 80 83", 7.5), "ceramic", sh=True, bbox=(80, 54, 104, 88))
+    # the ceramic ramp's own shadow is lighter than the tile and glows there (spec 12.8)
+    tile_shade, china_shade = RAMPS["slate"]["deep"], "#5B629E"
+    P(g, Shape().stroke("M 84 59 C 106 55 106 83 80 82", 7.5), "ceramic", sh=True, bbox=(80, 53, 104, 87), shadow=tile_shade)
+    saucer = ell(61, 97, 45, 10)
+    P(g, saucer, "ceramic", sh=True, bbox=(16, 87, 106, 107), shadow=tile_shade)
+    I(g, Shape().stroke(ell(61, 96.2, 36.5, 6.8), 1.4), "#A7B2DB", op=0.6)
     cup = "M 27 53 H 89 C 89 80 78 97 58 97 C 38 97 27 80 27 53 Z"
-    P(g, cup, "ceramic", sh=True, bbox=(27, 53, 89, 98), crown=0.8)
+    soft(g, Shape().fill(cup).tf(T(1.4, 2.8)), china_shade, 0.6, 1.8, clip=saucer)
+    soft(g, Shape().fill(cup).tf(T(1.4, 2)), china_shade, 0.42, 1.2, clip=tube_outline_d([((84, 59), (106, 55), (106, 83), (80, 82))], [(0, 7.5), (1, 7.5)]))
+    P(g, cup, "ceramic", sh=True, bbox=(27, 53, 89, 98), crown=0.8, shadow=None)
     P(g, ell(58, 53, 31, 9), "pearl", sh=False, bbox=(27, 44, 89, 62))
-    P(g, ell(58, 53.6, 26, 6.4), "coffee", sh=False, bbox=(32, 47, 84, 60))
+    coffee = ell(58, 53.6, 26, 6.4)
+    P(g, coffee, "coffee", sh=False, bbox=(32, 47, 84, 60))
+    I(g, coffee, "#C98A68", w=2.6, op=0.6, clip=coffee)
     g.xf = None
 
 
