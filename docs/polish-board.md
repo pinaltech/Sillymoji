@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-d23-A to d23-E, worktrees `../worktrees/sillymoji-d23-<lane>`, notes `../worktrees/notes/d23-<lane>/`.
+Run 9d41c465-3b70-4a6f-abb6-8cf57f05b905: d23-A to d23-E, worktrees `../worktrees/sillymoji-d23-<lane>`, notes `../worktrees/notes/d23-<lane>/`.
 
 ## Tools of mine, outside the repo
 
