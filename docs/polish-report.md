@@ -171,3 +171,13 @@ A rounding error drew 2,213 traced signs slightly too large or too small and off
 - **Tried and dropped:** smaller pips, a heavier `10`, a long mane line on the knights, lowered glasses on `1f0e5`, snow on the branch tips of `1f0f3`.
 - **Spec:** the rule for one-piece walls in §25.2 now names tiles, and §27.2 has the right hem colour for chess pieces and a rule for sprite eyes. Rejected: a card recipe, domino numbers, extra chess rules.
 - **Doubtful:** the bird on `1f010` lost an odd limb, and the card pips are a little smaller.
+
+## 21. `extended/08-objects`: 168 of 338 designs changed (07bc3f20, spec 8dfeb4b7)
+
+- **Musical signs (112):** all purple, where clefs and a few signs were blue; partners are true mirrors (`1d110 1d111`, `1d10b`), notes with flags share one head, stem and flag shape, tremolo bars one thickness, rests and bars fill whole pixels at 16px, the pedal flower is one petal turned eight times. Compared with the Unicode 18.0 chart: the strokes on `1d1fd 1d1fe` ran the wrong way, `1d1c3` was as long as `1d1c1`, and `1d1d4 1d1d6 1d1db 1d1dd` lacked the line that joins their notes.
+- **Documents and devices (56):** envelopes, pages, folders, phones, disks, printers and keyboards have the folds, seams and caps of their regular siblings; dark objects have a quiet rim; `1f5aa` and `1f5ab` are one drawing in two colours; the gear `26ee` has its handles between the teeth.
+- **Regular glyphs that follow:** `1f4dd 1f4c8 1f4c9 1f4ca 1f4b9 1f0cf` (no orange shadow on white paper).
+- **Kept (165):** most ornaments, note heads, clefs, dynamics letters, speakers and bells. Five more change only their description.
+- **Tried and dropped:** purple strokes on the figured-bass digits (they vanish at 16px), a stronger rim on `1f57f`, a pearl shadow on paper (invisible).
+- **Spec:** §12.8 (shadows of red and orange parts on paper), §20 (rim at 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes and pages.
+- **Doubtful:** `1d1ff` is redrawn after the chart with three staff lines instead of five, and `1d1c3` is small at 16px.

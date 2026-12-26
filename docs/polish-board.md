@@ -5,12 +5,14 @@ Status: running
 The orchestrator's memory for `docs/polish-prompt.md`. Read this first after a summary or restart, then compare with
 `git worktree list` and `subagent_status`.
 
-Working branch: `main` (the checkout was clean at the start, 698a006a).
+Working branch since directory 21: **`polish/main`**, checked out in the main checkout. At 19:24 on 25 December someone rebuilt `assets/showcase-{light,dark}.png` there by hand (no agent did);
+they are uncommitted and must not be touched, committed or reset. `main` stays at 405e6a6e. At the very end, bring `main` up to `polish/main` only if the checkout is clean by then; otherwise say so in the report.
+My tools and briefs use `polish/main` as the base (`review.py --base polish/main`). `land.sh` ignores exactly those two files. The state before the job is 698a006a.
 
 ## Now
 
-- Directories 1 to 20, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 21, step 6/7.** All five lanes reviewed on both themes, approved and merged in `../worktrees/sillymoji-d21-int` (branch `polish/d21-int`), 166 of 338 designs. Regen is clean. Running there: follow-up `d21-F` (purple as default in `_classify`, flags of `1d1be 1d1bf 1d1c0`, staff lines of `1d1c4 1d1c5`, pencil shadow on regular `1f4dd`). `spec-reviewer` in `sillymoji-d21-spec`.
+- Directories 1 to 21, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `polish/main`. `docs/polish-report.md` has their sections.
+- **Directory 22, step 4.** Five artists launched. Lanes by code point: A letterlike, enclosed, CJK; B arrows, shapes, media, currency; C terminal cells and Legacy Computing; D scripts, Braille, hexagrams; E miscellaneous symbols.
 
 ## Directories
 
@@ -36,15 +38,15 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 18 | `extended/05-food-drink` | 1 | done |
 | 19 | `extended/06-travel-places` | 30 | done |
 | 20 | `extended/07-activities` | 399 | done |
-| 21 | `extended/08-objects` | 338 | in progress |
-| 22 | `extended/09-symbols` | 4,785 | todo |
+| 21 | `extended/08-objects` | 338 | done |
+| 22 | `extended/09-symbols` | 4,785 | in progress |
 | 23 | `extended/10-flags` | 1,128 | todo |
 | 24 | `extended-preview/09-symbols` | 72 | todo |
 | 25 | `web-only/10-flags` | 3 | todo |
 
 ## Lanes running
 
-Only the two runs above (names d21-F and d21 spec in `subagent_status`).
+d22-A to d22-E, worktrees `../worktrees/sillymoji-d22-<lane>`, notes `../worktrees/notes/d22-<lane>/`.
 
 ## Tools of mine, outside the repo
 
@@ -100,6 +102,7 @@ Only the two runs above (names d21-F and d21 spec in `subagent_status`).
 - A contact shadow is never lighter than its surface: a white part on a dark one gets `shadow=` in `P()`/`L()` with the `deep` of the surface (§12.8).
 - A trim, hem or sole along an outline fills the outline itself, and the part under it ends short (§12.10); insetting the trim leaves a dark hairline.
 - `leak.py` over a large directory times out: copy only your changed SVGs to a temporary folder and scan that.
+- A coloured part on white paper takes `shadow=PAPER_SHADE` (`objlib.py`), or its shadow is an orange smudge.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -110,6 +113,7 @@ Only the two runs above (names d21-F and d21 spec in `subagent_status`).
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d21: §12.8 (`storm` deep under red and orange parts on paper, `PAPER_SHADE`), §20 (rim 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes, pages.
 - d20: §25.2 (walls of tiles), §27.2 (chess hem, sprite eyes). Rejected: card recipe, domino numbers, hem on every part.
 - d19: §27.2 (equal parts of a traced sign match within 1.5px). Rejected: ban on tracing, painted highlights.
 - d18: §12.8 (a pale part on a dark and a white surface). Rejected: steam colour on dark tiles.
@@ -138,7 +142,7 @@ Only the two runs above (names d21-F and d21 spec in `subagent_status`).
 
 ## For later directories
 
-- Glowing shadows of pale parts (§12.8), use `shadow=`: d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
+- Glowing shadows of pale parts (§12.8), use `shadow=`: d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22: `1ccfc` nostrils must match (`flats=` in `sprite()`, `wave11_legacy_drawn.py:268`).
@@ -159,7 +163,7 @@ Only the two runs above (names d21-F and d21 spec in `subagent_status`).
 
 ## Next steps
 
-1. Review d21 (routine below), land it, report, board. Then directory 22: `python3 ../worktrees/tools/d22.py`, `lanes.py d22.json`, launch.
+1. Review d22 (routine below; audit by series), land it, report, board. The regular directories were not scanned for orange shadows on white paper outside `08-objects`: do it in the final round.
 2. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags);
    `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
 3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
