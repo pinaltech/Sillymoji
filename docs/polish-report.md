@@ -216,3 +216,30 @@ You asked for the awkward white eyes, `1f631` above all, to be redone. All seven
 - **Tried and dropped:** a thin warm rim (four of the five artists; it reads as spectacles), a dark lid line (a second eyebrow), a large pupil with a white ring (sweet, not afraid), smaller pupils on `1f631` (grey at 16px).
 - **Spec:** §5.2 has a rule for eyes with whites; §4.3, §14.1, §14.3 and rubric R3 no longer contradict it; §06 describes the distorted face as it is.
 - To undo it, revert the two commits.
+
+### Your request: the distorted face (607e5186, spec f6b88d5d)
+
+You passed on a check of `1faea`. Three of its four points were right: the eyes were uneven and looked sideways, the head looked melted rather than bent by a lens, and the wavy mouth looked queasy. The spec itself asked for that, so it changed too. The fourth (ink not plum, highlights missing) was not: the ink is the set's `#3B1A2E` and both eyes had both highlights.
+
+- **How:** five artists, each alone, after at least four constructions; I took the one with the round mouth and the smallest pupils, because it shows shock and not sadness.
+- **Now:** one lens formula bends the outline, the whites, the brows and the mouth. Two huge equal eyes look up, and the head is a smooth egg.
+- **Tried and dropped:** a plain circle (wistful), a square-ish barrel (toast), eyes that push the outline out (a frog), pupils cut by the lid (`1f644`), a small frown (sad), no brows.
+
+### Your request: proportions of the faces (607e5186, spec f6b88d5d)
+
+Three artists studied each point on its own, down to 16px and on both themes, and came to the same answers. You said the feedback was mostly about faces with white eyes, so those changed: `1f631 1f633 1f92a 1f644 1f640 1faea`. The ogre `1f479` keeps its proportions, since you liked it.
+
+| Your point | Answer | Why |
+|:--|:--|:--|
+| Brows half as thick as the mouth line | Partly: two thirds, `4.7px` | Half has a contrast of 2.3 to 2.7:1 at 16px and fades; two thirds is the thinnest that averages over 3:1 |
+| An invisible border at the edge of the face | Yes, `8px` | The brows were at -0.2 to 3.7px. At 12px and more the forehead goes bald and the emotion fades |
+| Features closer to the middle | Yes, 2 to 3px a side | Stronger looks cross-eyed |
+| Mouths higher | Yes, 2 to 4px closed, 1.5 to 2px open; `1f92a` stays | Its tilted grin is already high |
+| Blush further in | Yes, 5px | More runs under the eyes |
+| Brows and eyes lower | Yes, eyes 2 to 3px, brows with them | 4px runs into hands and mouth |
+| The same for all faces | No | Angry faces lose their anger, grins run into the eyes, brows would weigh the same as closed eyes |
+
+- **Why the ogre works:** its heavy brows lie on the eyes and point to the middle, which reads as anger. Raised brows have to be light.
+- **Open for you:** the raised and cocked brows of about 15 other faces (`1f632 1f928 1f925 1f913 1f60f` and others) are also under 6px from the edge. Moving them in at full weight looks better in the trial, but I left them, because you weren't sure about other faces. Picture: `.svg-loop/polish/brow-border-other-faces.png`.
+- **The price:** brows on the six faces are paler at 16px than before, and `1f632` has visibly heavier brows than `1f633`.
+- Pictures: `eyes-before-after.png`, `brow-weight-study.png`, `face-proportions-study.png` and `face-proportions-other-faces.png` in `.svg-loop/polish/`.

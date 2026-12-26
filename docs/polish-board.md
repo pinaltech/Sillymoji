@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 23, the letter scale fix, the centring fix (6fb0f051) and the owner's new eyes (c6ee2c25) are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- Running: the owner's requests 2 (contest `dist`: A to D finished and look good, E runs, d782999e-9a0d-4422-a8a0-6b427c4291f0) and 3 (study `prop-A` to `-C`).
+- Directories 1 to 23, the letter scale fix, the centring fix (6fb0f051) and the owner's three requests about faces are done and on `polish/main`. `docs/polish-report.md` has their sections.
+- **Directory 24, step 4.** Five artists launched (`d24.py`).
 
 ## Directories
 
@@ -41,12 +41,12 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 | 21 | `extended/08-objects` | 338 | done |
 | 22 | `extended/09-symbols` | 4,785 | done |
 | 23 | `extended/10-flags` | 1,128 | done |
-| 24 | `extended-preview/09-symbols` | 72 | todo |
+| 24 | `extended-preview/09-symbols` | 72 | in progress |
 | 25 | `web-only/10-flags` | 3 | todo |
 
 ## Lanes running
 
-dist-D second task, in `sillymoji-dist-D` (holds prop-A and dist-D).
+d24-A to d24-E, worktrees `../worktrees/sillymoji-d24-<lane>`, notes `../worktrees/notes/d24-<lane>/`.
 
 ## Tools of mine, outside the repo
 
@@ -114,6 +114,7 @@ dist-D second task, in `sillymoji-dist-D` (holds prop-A and dist-D).
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
 - eyes: §5.2 (eyes with whites), §4.3, §14.1, §14.3, §06, R3. Rejected: rims, iris percentages, warm tooth ramp.
+- faces: §5.2 (layout with white eyes), §5.1, §5.3, §02, §06 (distorted face), R3. Rejected: border for all brows, own section 5.6.
 - d23 (a7dc0c83): §13.1 (`ONE_PIECE`), §13.4 (rectangles), §27.2 (names of colours, whole fields, faceted curves), long list of regions cut. Rejected: thresholds.
 - d22: §27.2 (weight words, separate parts, `50px` on discs, one ramp for turned pairs, no solid outlines, clipped cells, runes), two cuts. Rejected: size table, rings on discs, sprite accents, partner series, dark tiles.
 - d21: §12.8 (`storm` deep under red and orange parts on paper, `PAPER_SHADE`), §20 (rim 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes, pages.
@@ -167,33 +168,14 @@ dist-D second task, in `sillymoji-dist-D` (holds prop-A and dist-D).
 
 **Done**: c6ee2c25 and fe7416f6 on `polish/main`, section in the report, sheet `.svg-loop/polish/eyes-before-after.png`. Mention it at the top of the final report.
 
-## Owner request 2, 25 December: redraw `1faea` (distorted face)
+## Owner requests 2 and 3, 25 December: distorted face, proportions
 
-The owner forwarded a critique: eyes should bulge symmetrically and look up, the warp should be a fisheye and not a melted blob, the mouth says queasy instead of shock; ink and gloss "drift". (The image it names doesn't exist, the owner says.)
-Checked against Emojipedia and the file: points 1 to 3 hold, and §06 of the spec orders the mismatch, so it changes too; point 4 doesn't (ink is `#3B1A2E`, both eyes have hero lens and dots).
-Decision: entry **D** (branch `polish/dist-D`, run 5fe0fc37-4b9a-4bba-ad9a-b9db7efa0bba): the round "o" and the smaller irises say shock, the bent whites show the lens, distinct from `1f644 1f633` at 16px. B, C, E look sad (frown), A has a chin like a strawberry.
-Still to do on D, after the study: brows further from the edge (they are about 2px from it) and in the brow weight of the study, mouth about 3 to 4px higher, then spec-reviewer (§06 line, §5.2 bent white), own commits, section in the report, before/after sheet in `.svg-loop/polish/`.
-Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `-E`, A to D launched at 23:40 (run 7bf014d6-72c5-47a8-97bb-5dbd32d13fd5), E as soon as d23-F has ended. Then the same steps as for the eyes: pick, one more loop, spec-reviewer (§06), own commits, own section in the report.
-
-## Owner request 3, 25 December: proportions of all hero faces (a study first)
-
-Word for word: "Consider if these should be part of new spec and have artists see if this can be considered or why not (with 16px etc) with: eyebrows should be half as thick as the mouth line, the facial features are too outwards, they should be a little
-more condensed towards the center of the face, this would basically make a invisible border for the outest most point a pixel of a facial feature, like the corner of an eyebrow, can be from the yellow edge of a face; move the mouths higher, blush inner on the horizontal, eyebrows and eyes lower together"
-Added later: "the face feedback was given mostly about the faces with whites in the eyes, i am not sure whether it is to be applied to other faces. They also mentioned: 'monster face is pretty good tho'".
-**Scope:** target `1f631 1f633 1f92a 1f644 1f640` (and `1faea` after its contest). `1f479` (ogre) is good: byte-identical. All other hero faces only if the study shows that they get better or that the five would look foreign without it.
-It is a question with a yes/no per point, so: (1) measure today's faces, (2) a study by artists on a sample of faces with variants per point and at 128/48/24/16px on both themes, (3) spec-reviewer, (4) decide per point with the reason,
-(5) if yes: apply it to the target faces, normal review; to others only as said under Scope; spec §05, §14; own section in the report that answers every point, also the ones not done and why.
-Measured (`../worktrees/tools/faceprop.py`, `../worktrees/notes/faceprop-today.txt`): distance to the edge of the sphere, median of 112 faces: brows 8.8px (some touch it), eyes 23, mouths 17.
-**Decision (three studies agree):** entry **A** (`polish/prop-A`) for the five faces: brows 2/3 of the mouth line (4.7px; half falls under 3:1 contrast at 16px), border 8px, 2 to 3px condensing, closed mouths 2 to 4px up, open ones 1.5 to 2, `1f92a` 0, eyes 2 to 3px down, blush 5px in.
-Other faces: no (angry ones lose their anger, grins run into the eyes, brows would weigh the same as closed eyes). Open for the owner, not done: the 8px border at full brow weight for raised and cocked brows (`1f632 1f928 1f925 1f913 1f60f ...`, 15 faces under 6px), pictures `../worktrees/notes/prop-C/q7-border-only.png`.
-prop-A is merged into `sillymoji-dist-D`; the artist of dist-D (resumed) brings `1faea` to the same rules. Next: review, `spec-reviewer` for the proposals of prop-A and dist-D (§5.1, §5.3, new §5.6 or §5.2, §06), land both as own commits, report, before/after sheet.
-Brief of the study: `../worktrees/tools/prop_brief.md` (replace `@L@`), three artists (`prop-A` to `-C`), each alone, worktrees from `polish/main` AFTER `1faea` has landed.
-This lifts "second look only", the locked feature layout and the anchor faces for this subject. Starts after the `dist` contest and d23-F (five artists at a time).
+**Done**: 607e5186 and f6b88d5d on `polish/main`, sections in the report, sheets in `.svg-loop/polish/`. Left open for the owner on purpose: the 8px border for raised brows on about 15 other faces. Mention all three requests at the top of the final report.
+The `Layout` class in `lib_lane_A.py` holds the values. `1f479` keeps its proportions. Don't apply the rules to other faces.
 
 ## Next steps
 
-1. Owner requests 2 and 3 above (contest `dist`, study `prop`).
-2. Directory 24 (`d24.py`, `lanes.py d24.json`) as soon as five artist slots are free.
+1. Directory 24 (`d24.py`, `lanes.py d24.json`) as soon as five artist slots are free.
 3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
 
 If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.
