@@ -178,8 +178,10 @@ Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `
 
 Word for word: "Consider if these should be part of new spec and have artists see if this can be considered or why not (with 16px etc) with: eyebrows should be half as thick as the mouth line, the facial features are too outwards, they should be a little
 more condensed towards the center of the face, this would basically make a invisible border for the outest most point a pixel of a facial feature, like the corner of an eyebrow, can be from the yellow edge of a face; move the mouths higher, blush inner on the horizontal, eyebrows and eyes lower together"
+Added later: "the face feedback was given mostly about the faces with whites in the eyes, i am not sure whether it is to be applied to other faces. They also mentioned: 'monster face is pretty good tho'".
+**Scope:** target `1f631 1f633 1f92a 1f644 1f640` (and `1faea` after its contest). `1f479` (ogre) is good: byte-identical. All other hero faces only if the study shows that they get better or that the five would look foreign without it.
 It is a question with a yes/no per point, so: (1) measure today's faces, (2) a study by artists on a sample of faces with variants per point and at 128/48/24/16px on both themes, (3) spec-reviewer, (4) decide per point with the reason,
-(5) if yes: change the shared helpers of both smileys lanes, roll out over all hero faces of `01-smileys-emotion` (and whatever imports them), five lanes, normal review; spec §05, §14; own section in the report that answers every point, also the ones not done and why.
+(5) if yes: apply it to the target faces, normal review; to others only as said under Scope; spec §05, §14; own section in the report that answers every point, also the ones not done and why.
 Measured (`../worktrees/tools/faceprop.py`, `../worktrees/notes/faceprop-today.txt`): distance to the edge of the sphere, median of 112 faces: brows 8.8px (some touch it), eyes 23, mouths 17.
 Brief ready: `../worktrees/tools/prop_brief.md` (replace `@L@`), three artists (`prop-A` to `-C`), each alone, worktrees from `polish/main` AFTER `1faea` has landed.
 This lifts "second look only", the locked feature layout and the anchor faces for this subject. Starts after the `dist` contest and d23-F (five artists at a time).
