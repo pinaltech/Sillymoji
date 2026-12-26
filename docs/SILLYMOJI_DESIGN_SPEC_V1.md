@@ -218,7 +218,7 @@ Source: `face` in `tokens/palette.json`, read through `scripts/lib/tokens.py`. T
 
 ### 4.3 Light-Mode-Safe White & Neutral Object Ramp
 
-White shapes (clouds, ghosts, standalone teeth, eyeballs, snowmen, rice, paper, doves) separate crisply on `#FFFFFF` UI without black or opaque outer outlines via cool periwinkle-lavender gradient hems:
+White shapes (clouds, ghosts, standalone teeth and eyeballs, snowmen, rice, paper, doves) separate crisply on `#FFFFFF` UI without black or opaque outer outlines via cool periwinkle-lavender gradient hems:
 
 | Token | Hex | Role | Usage |
 | --- | --- | --- | --- |
@@ -282,7 +282,7 @@ Sillymoji's expressive consistency relies on strict structural separation betwee
 
 ### 5.2 The Four-Tier Eye System
 
-1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFFBEC` at `76%`, §14.1), shaded cocoa-plum with `#E08A55` (`54%`) caustic + `#2A0E18` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights.
+1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFFBEC` at `76%`, §14.1), shaded cocoa-plum with `#E08A55` (`54%`) caustic + `#2A0E18` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights. **Eyes with whites** (`😱 😳 🤪 🙄 🙀 👹 🫪`, `white_eye()` in `scripts/smileys/lib_lane_A.py`) set a smaller lens, without the halo, as the iris of a plain white oval: no outline, no hem, shaded only at the bottom or under an overlapping brow. The iris keeps at least `1.5px` of white all round or is clearly cut by the edge (`🙄`), never tangent, and its catchlight stays whole.
 2. **Tier 2 — Standard Friendly Hero Eyes (`😀 🙂 🫫`):** Compact vertical ovals (`rx="8.6–8.8" ry="11.5–11.6"`, `cy="52–58.5"`). Subtle lower-crescent halo (`62%`), cocoa-plum base, amber lower glow (`46%`), and scaled dual catchlights (`rx="2.9" ry="3.7"` oval + `r="1.6"` dot).
 3. **Tier 3 — Open-Ended Tubular Closed Hero Eyes (`😭 😊 😌`):** Built using the **Clipped Feathered Tubular Ink** recipe—clean, open-ended rounded-cap capsule arcs (never pinched into sharp almond tips, and never curling closed at the ends).
 * *Differentiating Closed Eyes from Eyebrows:* When both appear together (as in `😭`), closed eyes remain unmistakably distinct from eyebrows through three simultaneous cues: (a) **sleeker stroke thickness** (`~4.7px` after the §14.2 closed-eye scale, vs. `6.6px–7.2px` brows), (b) **symmetric upward arch (`⌒`)** spanning `~24px` over the eye socket vs. the angled, one-sided brows (`~23–25px`), and (c) **horizontal alignment** directly above the cheek/tear origin with `>= 10px` vertical breathing room below the brows.
@@ -349,7 +349,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 ### Group-by-Group Production Directives
 
 1. **Smileys & Emotion (`172`):** Anchor every face on the shared honey sphere of the reference faces (`1f979`, `1f600`, `1f60a`, `1f62d`, `1faeb`). Swap base ramps for non-yellow states (`🥶` Blue, `🥵` Red-Tangerine, `🤢` Green, `😈` Purple).
-* *Distorted Face (`🫪`, `1faea`, Emoji 17.0):* A bloated face pressed against a fisheye lens, and an exception to the `r=56` circle: a lopsided pear outline swollen at the cheeks, inside `4..124`. Everything is mismatched. The left eye is giant (about `25 × 28` radii, `-12°`) and bursts past the outline to `x ≈ 6`; the right is small (`16 × 19`, `+14°`) and lower. Large and small pupils drift apart, catchlights upper-left on both. Uneven puffed cheeks (`puffed_cheek()`, the right one larger with a 20% dimmer highlight) push the lower eye rims up and squash a tilted wavy mouth off-center. One thin stretched brow sits high, one kinked brow lower. Never a symmetrical upward stare (reads as `🙄`) or level matching eyes over a flat mouth (reads as `😳`).
+* *Distorted Face (`🫪`, `1faea`, Emoji 17.0):* A bloated face pressed against a fisheye lens, and an exception to the `r=56` circle: a lopsided pear outline swollen at the cheeks, inside `4..124`. Everything is mismatched. The left eye is giant, the right about half as wide and lower, and their irises drift apart. The mouth is small, tilted and wavy. One brow sits high, the other lower. Never a symmetrical upward stare (reads as `🙄`) or level matching eyes over a flat mouth (reads as `😳`).
 * *Cracking Face (`U+1FAEB`, Emoji 18.0):* Composed `🙂` expression (`Tier 2` eyes + closed smile capsule) on a sphere with four holes broken out of the rim along the diagonals (over a quarter of the sphere, deepest at the upper right and lower left), one jagged remnant of each slab drifting beside its hole (`28%–45%` of the hole, the rest is gone), and long tapered cracks running in from the breaks, in flat plum ink (R15).
 * *Heart Family (`❤️` + 11 colorways):* Unified plump master silhouette (`107 × 97`, soft rounded apex at `y=113.5`), swapping only the `<defs>` ramp per color.
 
@@ -841,7 +841,7 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 * The halo ellipse has **zero outward X offset** and the **same width as the lens**.
 * It is **clipped to the region below the lens' horizontal midline**, so only a thin lower crescent is visible.
 * The warm grounding shadow behind it receives the **same lower-only clip**.
-* No halo, catchlight or sclera white may ever extend beyond the lens' leftmost and rightmost extremes.
+* No halo, catchlight or white may ever extend beyond the lens' leftmost and rightmost extremes; only eyes with whites (§5.2) show white around it.
 * For half-lidded eyes the catchlight is pushed **below the lid line** so it never sits on the skin.
 
 ### 14.2 Expression Construction Rules
@@ -879,7 +879,7 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 
 * **Cat ears are part of the head silhouette.** Ear bases are tucked **inside** the head circle and the outer ear edge leaves the circle **tangentially**. A flat "shelf" where an ear meets the cheek is a rejection. Inner ear = pink gradient; whiskers = `2` strokes per side, `≥2.4px`, warm brown.
 * Monkey faces: brown plush ramp (Brown/Wood family), cream muzzle and eye patches, plum eyes with Tier-2 catchlights; hands are plump mitten hands with **unambiguous coverage** (eyes / ears / mouth). Finger seams run only between the touching fingers and stop at the palm's top edge, and there is no thumb crease (§15.5 D.15). The two hands touch only at an edge: `🙈`'s thumbs point outward, and `🙊`'s hands meet fingertip to fingertip over the mouth with the thumbs tucked, never crossing (§15.5 E.16).
-* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements carry the periwinkle hem. `👺`'s long nose grows from a broad base with one nostril between the eyes and tapers to a small rounded tip at the lower-left edge of the face. It has no bulb, and it stays clear of the pupils and the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its gold eyes are `28 × 25` with plum pupils of `13.2 × 15.6`.
+* Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements on the outline carry the periwinkle hem. `👺`'s long nose grows from a broad base with one nostril between the eyes and tapers to a small rounded tip at the lower-left edge of the face. It has no bulb, and it stays clear of the pupils and the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its gold eyes are `28 × 25` with plum pupils of `13.2 × 15.6`.
 * **Detail on creature faces goes on hard or layered parts, not on blank skin, fur or cloth.** Horns carry three tapered growth ridges, the same set on `😈 👿 👹`. `💀` has one unbranched crack from the crown edge, and `☠️` inherits it. `💩` has fold grooves along its tiers, `👺` has two strands in each white brow, and `🤖` has corner rivets, an antenna collar and grooved ear bolts. Tried and removed: crown stripes on the cat faces (they read as claw marks, then as stuck-on tabs, and crowd the brows of `🙀 😿`), hem folds on `👻` (a bib, then tusks) and curl seams on `🤡` hair (dirt, because only a sliver of hair shows).
 
 ### 14.4 Hearts and Emotion Symbols
