@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-dist-E and prop-A to prop-C. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+Study prop-A to prop-C (run 0cd3c49a-1eac-4e40-99ad-2aca598131c2). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`. The `dist-*` worktrees stay until D has landed.
 
 ## Tools of mine, outside the repo
 
@@ -171,6 +171,8 @@ dist-E and prop-A to prop-C. Worktrees `../worktrees/sillymoji-<name>`, notes `.
 
 The owner forwarded a critique: eyes should bulge symmetrically and look up, the warp should be a fisheye and not a melted blob, the mouth says queasy instead of shock; ink and gloss "drift". (The image it names doesn't exist, the owner says.)
 Checked against Emojipedia and the file: points 1 to 3 hold, and §06 of the spec orders the mismatch, so it changes too; point 4 doesn't (ink is `#3B1A2E`, both eyes have hero lens and dots).
+Decision: entry **D** (branch `polish/dist-D`, run 5fe0fc37-4b9a-4bba-ad9a-b9db7efa0bba): the round "o" and the smaller irises say shock, the bent whites show the lens, distinct from `1f644 1f633` at 16px. B, C, E look sad (frown), A has a chin like a strawberry.
+Still to do on D, after the study: brows further from the edge (they are about 2px from it) and in the brow weight of the study, mouth about 3 to 4px higher, then spec-reviewer (§06 line, §5.2 bent white), own commits, section in the report, before/after sheet in `.svg-loop/polish/`.
 Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `-E`, A to D launched at 23:40 (run 7bf014d6-72c5-47a8-97bb-5dbd32d13fd5), E as soon as d23-F has ended. Then the same steps as for the eyes: pick, one more loop, spec-reviewer (§06), own commits, own section in the report.
 
 ## Owner request 3, 25 December: proportions of all hero faces (a study first)
