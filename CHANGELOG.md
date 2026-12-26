@@ -2,7 +2,7 @@
 
 All notable changes to Sillymoji are recorded here.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-26
 
 ### Emoji
 - **436 weak emojis repaired or redrawn:** every design was judged by its picture alone, and those that were hard to recognise are drawn again around the part that names them. Deer, goat, llama, giraffe, camels, hippo, and rhino have the heads of their species, wrestlers grapple, swimmers lie in the water, and pointing, pinching, and clapping hands read at a glance. The Statue of Liberty, monorail, railway track, card index, sandal, and sari are new drawings.
