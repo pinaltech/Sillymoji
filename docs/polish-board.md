@@ -169,6 +169,9 @@ Prepared: `python3 ../worktrees/tools/eyes.py`, `lanes.py eyes.json` (contest, i
 This lifts "second look only" and any lock on eye whites for `1f631` and every face that shares its eye construction. Plan: list those faces, write the brief, run it as a contest of five artists
 as soon as the d23 lanes are finished (five artists at a time), review on both themes at all sizes, spec-reviewer for §05/§14 changes, land it as its own commit, own section in the report.
 
+Decision: entry **B** is taken whole for all seven faces (plain white ovals, no rim, hero lens as iris: fits the lineless set, clearest white and darkest iris at 16px; the rims of A, C, D, E read as spectacles, warm white of C looks yellowed).
+B is in one more loop (iris sizes of `1f633 1f644 1f631 1f640`); `spec-reviewer` judges its proposals and the drawing in `sillymoji-eyes-spec`. Then: paste the texts into `sillymoji-eyes-B`, CHANGELOG line, squash onto `polish/main` as its own two commits, regenerate `smileys` and check the extended set, remove the `eyes-*` worktrees, own section in the report with a before/after sheet in `.svg-loop/polish/`.
+
 ## Next steps
 
 1. Review d23 with `subcmp.py` (routine below), land it, report, board.
