@@ -143,3 +143,9 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - **Flowers:** creases start under the centre on `2698` and `1f3f6`, the paper of `1f395` has a pale rim, long folds and a band cut at its edge.
 - **Spec:** R12 now names straps and glasses arms. Three history notes in §27.2 are gone. Rejected: a costume rule, shorter whiskers.
 - **Doubtful:** the ninja cat's stripes and the bouquet's rim are the most visible additions.
+
+## 18. `extended/05-food-drink`: 1 of 1 design changed (b502a2b0, spec c108a110)
+
+- Five artists, one cup (`26fe`). I took the version in which the cup rests on its saucer; the wide loose shadow made it hover before.
+- **Changed:** no pale glow around cup, handle and saucer; crema ring on the coffee and an inner ring on the saucer, as on `2615`.
+- **Spec:** §12.8 covers a white part that lies on a dark and a white surface at once. Rejected: one dark colour for both, a steam colour.

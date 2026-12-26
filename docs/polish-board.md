@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 17 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 18, step 7:** picked cup E, committed in `../worktrees/sillymoji-d18-int`. `spec-reviewer` running. Then paste, land, directory 19.
+- Directories 1 to 18 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 19, step 4:** five artists running (lanes from `d15.py 19`).
 
 ## Directories
 
@@ -33,8 +33,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 15 | `extended/01-smileys-emotion` | 13 | done |
 | 16 | `extended/02-people-body` | 29 | done |
 | 17 | `extended/04-animals-nature` | 9 | done |
-| 18 | `extended/05-food-drink` | 1 | in progress |
-| 19 | `extended/06-travel-places` | 30 | todo |
+| 18 | `extended/05-food-drink` | 1 | done |
+| 19 | `extended/06-travel-places` | 30 | in progress |
 | 20 | `extended/07-activities` | 399 | todo |
 | 21 | `extended/08-objects` | 338 | todo |
 | 22 | `extended/09-symbols` | 4,785 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer` in `sillymoji-d18-spec`.
+Directory 19, lanes A to E, worktrees `../worktrees/sillymoji-d19-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -105,6 +105,7 @@ Only the `spec-reviewer` in `sillymoji-d18-spec`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d18: §12.8 (a pale part on a dark and a white surface). Rejected: steam colour on dark tiles.
 - d17: R12 (straps, glasses arms), §27.2 shortened. Rejected: costume rule, `fill(d, r)` note, shorter whiskers.
 - d16: §15.2 (gloves: inner rim), §27.2 hands, §14.2 shortened. Rejected: stick figures, one outline per pose.
 - d15: §14.4 (extended hearts), §27.2 (soft bubble hems, two lines deleted). Rejected: tail recipe, rim limit for `1f571`.
@@ -129,7 +130,7 @@ Only the `spec-reviewer` in `sillymoji-d18-spec`.
 
 ## For later directories
 
-- Glowing shadows of pale parts (§12.8), use `shadow=`: d18 `26fe` (saucer, cup, handle on `slate`; keep it light on the saucer), d19 `26eb` (walls in `tier()`: `slate` roofs, `rock` base),
+- Glowing shadows of pale parts (§12.8), use `shadow=`: d19 `26eb` (walls in `tier()`: `slate` roofs, `rock` base),
   d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
 - d19 `extended/06-travel-places`: bring vehicles (`26cd 26d0 26df 1f6f1 1f6f2`), planes (`1f6e6` to `1f6ea`), towers (`26eb 1f6d4`), lighthouse `26ef`, headstone `26fc` and moons in line with their polished regular siblings (door nets, full-length stripes, roof tiles, seams).
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
