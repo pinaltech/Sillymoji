@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-Only the two runs above (labels d22-F and d22 spec in `subagent_status`).
+Follow-up d22-F, second task (run 2c1ce3c7-a01d-4842-93d4-3ecbfef5ada2) in `sillymoji-d22-int`. The spec texts are pasted there, uncommitted.
 
 ## Tools of mine, outside the repo
 
