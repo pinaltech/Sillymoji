@@ -12,7 +12,10 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Now
 
 - Directories 1 to 22, the letter scale fix, the centring fix (6fb0f051) and the white-edge fix for directory 23 (5d288033) are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- **Directory 23, step 4.** Five artists launched, lanes by country (see `d23.py`).
+- **Directory 23, step 5.** Lanes A (117 flags), B (108) and D (71) are reviewed and approved, not merged. C and E still run. `subdiv_traced.json` is one line: merge it by key (load each lane's file, take the keys that differ from the base).
+  Follow-up d23-F after the merge: colour picker `ckey()`/`_snap()` (navy, maroon, brown and tan fall into bright ramps: `shared.md` of lanes B and D; compare all flags, keep only what gets closer to the original), recipes that spoil newer
+  traces (`retrace.py` against `retrace_charges.py`; lane A's `repair.py` and lane D's `fix.py` are only in the notes folders), `subcmp.py` can't read gif/jpg sources.
+- **Owner's eyes:** contest `eyes`, A, B, C run (48ce7278-f637-4dd7-8ec3-e3bcd9953030), D and E to be launched when d23-C and d23-E have ended.
 
 ## Directories
 
