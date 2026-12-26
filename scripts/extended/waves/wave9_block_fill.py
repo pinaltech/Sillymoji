@@ -142,16 +142,19 @@ def _(g):
     Z(g, Shape().fill(rr(48, 8, 32, 112, 7)).fill(rr(18, 28, 92, 32, 7)), "gold", bbox=(18, 8, 110, 120))
 
 
-objlib.DARK_RIM.update({"1f588": 0.85, "1f5b8": 0.5, "1f572": 0.5, "1f5a9": 0.75, "1f5ad": 0.75})
+objlib.DARK_RIM.update({"1f5b8": 0.5, "1f572": 0.5, "1f5a9": 0.5, "1f5ad": 0.5})
 
 
 # ------------------------------------------------------------------------------ office & desk objects
-@sym("1f56e", "a closed red hardback book with a darker spine, pearl page edges at the right and a gold title label")
+@sym("1f56e", "a closed red hardback book with a brick-red spine, pearl page edges at the right and a gold title label")
 def _(g):
-    P(g, rr(24, 8, 82, 112, 8), "red", gloss=True, bbox=(24, 8, 106, 120))
-    P(g, rr(24, 8, 17, 112, 8), "brick", sh=False, bbox=(24, 8, 41, 120))
-    I(g, "M 41 12 V 116", "#26111F", w=2.2, op=0.35)
-    P(g, rr(96, 13, 10, 102, 3), "pearl", sh=False, hem=BUBBLE_HEM)
+    cover = rr(24, 8, 80, 112, 8)
+    P(g, cover, "red", gloss=True, bbox=(24, 8, 104, 120))
+    P(g, rr(20, 4, 22.1, 120, 0), "brick", sh=False, bbox=(24, 8, 41, 120), clip=cover)
+    I(g, "M 41 6 V 122", "#26111F", w=2.2, op=0.35, clip=cover)
+    # page block of the RGI books 1f4d5
+    P(g, rr(97, 12, 9, 104, 3), "pearl", sh=False, hem=True)
+    I(g, "M 100.3 13.5 V 114.5 M 102.8 13.5 V 114.5", "#A7B2DB", w=0.9, op=0.8)
     P(g, rr(49, 28, 40, 24, 4), "gold", sh=False, bbox=(49, 28, 89, 52), shine=False)
     I(g, strk("M 57 36 H 81 M 57 44 H 74", 3), "#8A1040", op=0.6)
 
@@ -174,13 +177,15 @@ def _(g):
     Z(g, Shape().ring(64, 64, 50, 12) + ln(30, 30, 98, 98, 8), "red", bbox=(8, 8, 120, 120), sh=True)
 
 
-@sym("1f581", "an open silver clamshell mobile phone with a glass screen above the hinge and a slate keypad below")
+@sym("1f581", "an open silver clamshell mobile phone with an earpiece and a glass screen above the hinge and a slate keypad below")
 def _(g):
     P(g, rr(36, 6, 56, 54, 12), "silver", sh=True, bbox=(36, 6, 92, 60), gloss=True)
-    P(g, rr(44, 14, 40, 32, 5), "glass", sh=False, bbox=(44, 14, 84, 46), gloss=True)
-    P(g, rr(58, 50, 12, 4, 2), "slate", sh=False, bbox=(58, 50, 70, 54), gloss=False, flat=True)
+    P(g, rr(44, 18, 40, 32, 5), "glass", sh=False, bbox=(44, 18, 84, 50), gloss=True)
+    P(g, rr(58, 10.5, 12, 3.6, 1.8), "slate", sh=False)
     P(g, rr(36, 66, 56, 56, 12), "silver", sh=True, bbox=(36, 66, 92, 122), gloss=True)
-    P(g, rr(38, 56, 52, 12, 6), "slate", sh=True, bbox=(38, 56, 90, 68), gloss=True)
+    hinge = rr(38, 56, 52, 12, 6)
+    P(g, hinge, "slate", sh=True, bbox=(38, 56, 90, 68), gloss=True)
+    dark_rim(g, hinge, op=0.5, k=(1.4, 1.7))
     P(g, rr(50, 72, 28, 9, 4.5), "blue", sh=False, bbox=(50, 72, 78, 81), gloss=True)
     keys = Shape()
     for j in range(3):
@@ -189,41 +194,51 @@ def _(g):
     P(g, keys, "slate", sh=False, bbox=(46, 86, 82, 113), gloss=False)
 
 
-@sym("1f588", "a plum-black pushpin tilted to the lower left with a steel needle")
+@sym("1f588", "a plum-black pushpin with a tapered body between a flat cap and a wide collar, tilted to the lower left on a pointed steel needle")
 def _(g):
     g.xf = R(35, 64, 64)
-    P(g, Shape().line(64, 62, 64, 120, 4), "steel", sh=True, bbox=(60, 62, 68, 120), gloss=True)
-    P(g, rr(36, 52, 56, 13, 6.5), "plum", sh=True, bbox=(36, 52, 92, 65), gloss=True)
-    P(g, rpoly([(52, 22), (76, 22), (80, 56), (48, 56)], 4), "plum", sh=True, bbox=(48, 22, 80, 56), gloss=True)
-    P(g, rr(42, 8, 44, 18, 9), "plum", sh=True, bbox=(42, 8, 86, 26), gloss=True)
+    needle = "M 60.8 62 H 67.2 L 65.2 120.5 Q 64 122.5 62.8 120.5 Z"
+    body = "M 52 20 H 76 L 80 56 H 48 Z"
+    collar, cap = rr(36, 52, 56, 13, 6.5), rr(42, 8, 44, 18, 9)
+    P(g, needle, "steel", sh=True, bbox=(60, 62, 68, 120), gloss=True)
+    for d, bb in ((body, (48, 22, 80, 56)), (collar, (36, 52, 92, 65)), (cap, (42, 8, 86, 26))):
+        P(g, d, "plum", sh=True, bbox=bb, gloss=True)
+        dark_rim(g, d, op=0.75, k=(1.6, 1.8))
     g.xf = None
 
 
-@sym("1f589", "a blue-lacquered pencil pointing to the lower left with a pink eraser, silver ferrule and sharpened wooden tip")
+@sym("1f589", "a blue-lacquered hexagonal pencil pointing to the lower left with a pink eraser, a grooved silver ferrule, a scalloped paint edge, a sharpened wood cone and a graphite tip")
 def _(g):
     g.xf = R(45, 64, 64)
     P(g, rr(54, 4, 20, 16, 6), "pink", sh=True, bbox=(54, 4, 74, 20), gloss=True)
-    P(g, rr(53, 16, 22, 12, 2.5), "silver", sh=True, bbox=(53, 16, 75, 28), gloss=True)
-    P(g, rr(54, 26, 20, 66, 2), "blue", sh=True, bbox=(54, 26, 74, 92), gloss=True)
-    I(g, strk("M 64 30 V 88", 2.2), "#FFFFFF", op=0.35)
-    P(g, rpoly([(54, 92), (74, 92), (64, 120)], 2), "sand", sh=True, bbox=(54, 92, 74, 120))
-    P(g, rpoly([(60, 108), (68, 108), (64, 120)], 1.2), "plum", sh=False, bbox=(60, 108, 68, 120))
+    ferrule = rr(53, 16, 22, 12, 2.5)
+    P(g, ferrule, "silver", sh=True, bbox=(53, 16, 75, 28), gloss=True)
+    I(g, "M 50 20 H 78 M 50 24 H 78", "#5C678F", w=1.4, op=0.7, clip=ferrule)
+    P(g, "M 54 90 H 74 L 67.5 109.5 H 60.5 Z", "sand", sh=True, bbox=(54, 90, 74, 120))
+    I(g, rpoly([(60, 108), (68, 108), (64, 120)], [0, 0, 2]), "#43283D")
+    # one scallop of paint per facet, as on the RGI pencil 270f
+    paint = "M 54 28 H 74 V 91 Q 71 93.6 68 91 Q 64 94.4 60 91 Q 57 93.6 54 91 Z"
+    P(g, paint, "blue", sh=True, bbox=(54, 26, 74, 92), gloss=True)
+    I(g, "M 60 28 V 96 M 68 28 V 96", "#2D32A6", w=1.5, op=0.45, clip=paint)
     g.xf = None
 
 
-@sym("1f5a6", "a slate keyboard with rows of pearl keys and a pearl mouse on a curving cord")
+@sym("1f5a6", "a slate keyboard with rows of pearl keys and a space bar, and a pearl mouse on a curving cord")
 def _(g):
     L(g, "M 106 70 C 106 36 62 32 62 66", 4.5, "steel", sh=False, bbox=(60, 40, 108, 70))
     board = rpoly([(10, 60), (84, 60), (88, 102), (6, 102)], 8)
     P(g, board, "slate", sh=True, bbox=(6, 60, 88, 102), gloss=False)
-    dark_rim(g, board, op=0.75)
+    dark_rim(g, board, op=0.5, k=(2.2, 2.5))
     keys = Shape()
-    for j, (y, n, x0) in enumerate(((66, 6, 16), (77, 6, 14), (88, 6, 12))):
-        for i in range(n):
-            keys.fill(rr(x0 + i * 11.5, y, 9.5, 8, 2.5))
+    for y, p in ((66, 11.2), (77, 11.55), (88, 11.9)):
+        w, x0 = p - 2, 47 - 3 * p + 1
+        for i in range(6) if y < 88 else (0, 5):
+            keys.fill(rr(x0 + i * p, y, w, 8, 2.5))
+    keys.fill(rr(x0 + p, y, 4 * p - 2, 8, 2.5))
     P(g, keys, "pearl", sh=False, bbox=(12, 66, 82, 96), gloss=False)
-    P(g, ell(106, 84, 14, 19), "pearl", hem=True, sh=True, bbox=(92, 65, 120, 103), gloss=True)
-    I(g, strk("M 106 66 V 80 M 93 80 Q 106 84 119 80", 2), "#A7B2DB", op=0.9)
+    shell = ell(106, 84, 14, 19)
+    P(g, shell, "pearl", hem=True, sh=True, bbox=(92, 65, 120, 103), gloss=True)
+    I(g, strk("M 106 60 V 81.5 M 88 79 Q 106 84 124 79", 2), "#A7B2DB", op=0.9, clip=shell)
 
 
 def monitor(g, cx, cy):
@@ -231,7 +246,7 @@ def monitor(g, cx, cy):
     P(g, rr(cx - 4, cy + 12, 8, 8, 1.5), "slate", sh=True, bbox=(cx - 4, cy + 12, cx + 4, cy + 20), gloss=False)
     case = rr(cx - 21, cy - 16, 42, 30, 6)
     P(g, case, "slate", sh=True, bbox=(cx - 21, cy - 16, cx + 21, cy + 14), gloss=False)
-    dark_rim(g, case, op=0.75, k=(2.2, 2.6))
+    dark_rim(g, case, op=0.5, k=(1.8, 2.1))
     P(g, rr(cx - 16, cy - 11, 32, 20, 3), "glass", sh=False, bbox=(cx - 16, cy - 11, cx + 16, cy + 9), gloss=True)
 
 
@@ -257,41 +272,33 @@ def _(g):
     P(g, op, "orange", sh=False, bbox=(82, 50, 94, 113), gloss=True)
 
 
-@sym("1f5ab", "a white hard-shell floppy disk: a pearl case with a steel shutter and a pearl label ruled in periwinkle")
-def _(g):
-    P(g, rpoly([(14, 12), (102, 12), (116, 26), (116, 116), (14, 116)], 9), "pearl", hem=True, sh=True, bbox=(14, 12, 116, 116), gloss=True)
-    P(g, rr(38, 12, 52, 34, 3), "steel", sh=True, bbox=(38, 12, 90, 46), gloss=True)
-    P(g, rr(72, 18, 10, 22, 2.5), "slate", sh=False, bbox=(72, 18, 82, 40), gloss=False, flat=True)
-    P(g, rr(28, 62, 74, 46, 5), "storm", sh=True, bbox=(28, 62, 102, 108), gloss=False)
-    I(g, strk("M 36 76 H 94 M 36 88 H 94 M 36 100 H 76", 2.4), "#5C678F", op=0.55)
-    P(g, rr(18, 104, 6, 8, 2), "blue", sh=False, bbox=(18, 104, 24, 112), gloss=False, flat=True)
-
-
 @sym("1f5ad", "a slate tape cartridge with a pearl label along the top and a window showing a full and a nearly empty tape reel")
 def _(g):
     P(g, rr(8, 16, 112, 96, 11), "slate", sh=True, bbox=(8, 16, 120, 112), gloss=False)
     P(g, rr(18, 25, 92, 22, 4), "pearl", sh=False, bbox=(18, 25, 110, 47), gloss=False)
-    P(g, rr(18, 25, 92, 7, 3), "red", sh=False, flat=True)
+    P(g, "M 18 25 H 110 V 32.5 H 18 Z", "red", sh=False, clip=rr(18, 25, 92, 22, 4))
     I(g, "M 26 39.5 H 82", "#9CA8D6", w=3)
     win = rr(18, 54, 92, 48, 7)
     P(g, win, "glass", sh=False, bbox=(18, 54, 110, 102), gloss=False)
-    I(g, "M 36 98 L 92 91", "#6E3A26", w=2.6)  # tape running between the reels
+    I(g, "M 47 97.5 L 91.6 90.6", "#6E3A26", w=2.6)  # tape running between the reels
     # a full and an empty reel: two equal ones read as a pair of eyes
     for x, y, r_ in ((44, 78, 21), (90, 80, 12)):
-        P(g, circ(x, y, r_), "brown", sh=True, bbox=(x - r_, y - r_, x + r_, y + r_), gloss=False)
+        P(g, circ(x, y, r_), "brown", sh=True, bbox=(x - r_, y - r_, x + r_, y + r_), gloss=False, shadow=RAMPS["glass"]["deep"])
         P(g, circ(x, y, 7), "pearl", sh=False, gloss=False)
         for k in range(3):
             a = math.radians(k * 120 - 90)
             I(g, f"M {f(x + 3 * math.cos(a))} {f(y + 3 * math.sin(a))} L {f(x + 6 * math.cos(a))} {f(y + 6 * math.sin(a))}", "#5C678F", w=2)
 
 
-@sym("1f5b7", "a silver fax machine with a slate handset, a keypad and a printed page feeding out of the top")
+@sym("1f5b7", "a silver fax machine with a slate handset resting along its left side, a small screen, a blue button, a keypad and a printed page feeding out of a slot in the top")
 def _(g):
     P(g, rr(50, 8, 52, 52, 3), "pearl", hem=True, sh=True, bbox=(50, 8, 102, 60), gloss=False)
     I(g, strk("M 58 20 H 94 M 58 30 H 94 M 58 40 H 82", 2.6), "#9CA8D6", op=0.9)
     P(g, rr(8, 50, 112, 62, 14), "silver", sh=True, bbox=(8, 50, 120, 112), gloss=True)
-    P(g, rr(46, 52, 62, 8, 4), "plum", sh=False, bbox=(46, 52, 108, 60), gloss=False, flat=True)
-    P(g, rr(14, 42, 24, 64, 11), "slate", sh=True, bbox=(14, 42, 38, 106), gloss=True)
+    P(g, rr(45, 47, 62, 12, 5), "slate", sh=True)
+    hand = Shape().fill(rr(19, 52, 12, 44, 6)).fill(rr(14, 42, 24, 21, 8)).fill(rr(14, 85, 24, 21, 8))
+    P(g, hand, "slate", sh=True, bbox=(14, 42, 38, 106))
+    dark_rim(g, hand, op=0.5, k=(1.8, 2.1))
     P(g, rr(50, 68, 26, 12, 3), "lime", sh=False, bbox=(50, 68, 76, 80), gloss=True)
     keys = Shape()
     for j in range(2):
@@ -301,33 +308,36 @@ def _(g):
     P(g, rr(50, 86, 26, 8, 4), "blue", sh=False, bbox=(50, 86, 76, 94), gloss=True)
 
 
-@sym("1f5b8", "an optical disc icon: a silver disc with a pearl centre ring on a navy rounded square")
+@sym("1f5b8", "an optical disc icon: a silver disc with faint rainbow bands and a pearl centre ring on a navy rounded square")
 def _(g):
     P(g, rr(10, 10, 108, 108, 24), "navy", sh=True, bbox=(10, 10, 118, 118), gloss=True)
-    P(g, circ(64, 64, 42), "silver", sh=True, bbox=(22, 22, 106, 106), gloss=True)
-    I(g, Shape().ring(64, 64, 30, 2), "#B8C8F5", op=0.6)
+    P(g, circ(64, 64, 42), "silver", sh=True, bbox=(22, 22, 106, 106), gloss=True, shadow=RAMPS["navy"]["deep"])
+    for a0, a1, c, op in ((-60, -10, "#DE6BFF", 0.4), (-10, 30, "#5CEAD4", 0.36), (120, 170, "#FF6BA6", 0.32), (170, 215, "#9CA8FF", 0.36)):
+        I(g, arc(64, 64, 40.5, a0, a1) + " L 64 64 Z", c, op=op)
     P(g, circ(64, 64, 15), "pearl", sh=False, bbox=(49, 49, 79, 79), gloss=False)
     P(g, circ(64, 64, 6), "navy", sh=False, bbox=(58, 58, 70, 70), gloss=False, flat=True)
 
 
 def frame(g):
     P(g, Shape().fill(rr(8, 16, 112, 96, 12), 0), "gold", sh=True, bbox=(8, 16, 120, 112), gloss=True)
+    # the mitre joints of 1f5bc
+    I(g, "M 14 22 L 25 33 M 114 22 L 103 33 M 14 106 L 25 95 M 114 106 L 103 95", "#A64E29", w=1.4, op=0.5)
     for x, y in ((14, 22), (114, 22), (14, 106), (114, 106)):
         P(g, circ(x, y, 7), "gold", sh=True, bbox=(x - 7, y - 7, x + 7, y + 7), gloss=True)
     P(g, rr(24, 32, 80, 64, 4), "brown", sh=False, bbox=(24, 32, 104, 96), gloss=False, flat=True)
 
 
-@sym("1f5bd", "a gold picture frame with corner bosses holding a grid of six glass tiles")
+@sym("1f5bd", "a gold picture frame with mitred corners under round bosses, holding a grid of six glass tiles")
 def _(g):
     frame(g)
     t = Shape()
     for j in range(2):
         for i in range(3):
-            t.fill(rr(28 + i * 25, 36 + j * 29, 22, 26, 3))
+            t.fill(rr(28 + i * 25, 36 + j * 29.5, 22, 26.5, 3))
     P(g, t, "glass", sh=False, bbox=(28, 36, 100, 92), gloss=True)
 
 
-@sym("1f5be", "a gold picture frame with corner bosses around a pearl panel crossed by a red X")
+@sym("1f5be", "a gold picture frame with mitred corners under round bosses, around a pearl panel crossed by a red X")
 def _(g):
     frame(g)
     P(g, rr(28, 36, 72, 56, 3), "pearl", sh=False, bbox=(28, 36, 100, 92), gloss=False)
@@ -337,20 +347,21 @@ def _(g):
 # ------------------------------------------------------------------------------ notes, documents and pages  U+1F5C5-1F5D0
 def sheet(g, x, y, w, h, ramp, fold, lines, firm=False):
     pearl = ramp == "pearl"
-    hem = BUBBLE_HEM if firm else True if pearl else "#C9641E"  # keeps stacked yellow sheets apart
+    hem = BUBBLE_HEM if pearl else "#C9641E"  # keeps stacked yellow sheets apart
     ink = "#9CA8D6" if pearl else "#E8782A"
+    k = 15
     if fold:
-        k = 15
         P(g, rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4]), ramp, hem=hem, sh=True, bbox=(x, y, x + w, y + h), gloss=False)
-        P(g, rpoly([(x + w - k, y), (x + w - k, y + k), (x + w, y + k)], [1, 2.5, 1]), "storm" if pearl else "orange", sh=False, bbox=(x + w - k, y, x + w, y + k), gloss=False)
     else:
         P(g, rr(x, y, w, h, 4), ramp, hem=hem, sh=True, bbox=(x, y, x + w, y + h), gloss=False)
     if firm:
-        # a blank page has no marks, so outline and lower-right band carry it on #FFFFFF at 16px
-        k = 15 if fold else 4
-        edge = rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4])
-        I(g, Shape().stroke(edge, 2.4), BUBBLE_HEM, op=0.65)
+        # a blank page has no marks, so a second hem and a lower-right band carry it on #FFFFFF at 16px
+        edge = rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4]) if fold else rr(x, y, w, h, 4)
+        I(g, Shape().stroke(edge, 3.6), BUBBLE_HEM, op=0.6, clip=edge)
         dark_rim(g, edge, op=0.6, k=(3.4, 3.8), color=BUBBLE_HEM)
+    if fold:
+        P(g, rpoly([(x + w - k, y), (x + w - k, y + k), (x + w, y + k)], [1, 2.5, 1]), "storm" if pearl else "orange", sh=True, shadow=RAMPS[ramp]["deep"],
+          bbox=(x + w - k, y, x + w, y + k), gloss=False)
     if lines:
         n = max(2, int((h - 24) // 11))
         s = Shape()
@@ -402,19 +413,19 @@ def button(g, ramp):
     P(g, rr(12, 12, 104, 104, 24), ramp, sh=True, bbox=(12, 12, 116, 116), gloss=True, crown=0.5)
 
 
-@sym("1f5d5", "minimize: a glossy blue window-control button with a pearl bar along the bottom")
+@sym("1f5d5", "minimize: a blue window-control button with a pearl bar along the bottom")
 def _(g):
     button(g, "blue")
     P(g, rr(34, 78, 60, 14, 6), "pearl", sh=False, bbox=(34, 78, 94, 92), gloss=False)
 
 
-@sym("1f5d6", "maximize: a glossy blue window-control button with a pearl window frame")
+@sym("1f5d6", "maximize: a blue window-control button with a pearl window frame")
 def _(g):
     button(g, "blue")
     P(g, Shape().stroke(rr_d(36, 36, 56, 56, 6), 7).fill(rr(32.5, 32.5, 63, 18, 6)), "pearl", sh=False, bbox=(32, 32, 96, 96), gloss=False)
 
 
-@sym("1f5d7", "overlap: a glossy blue window-control button with two overlapping pearl window frames")
+@sym("1f5d7", "overlap: a blue window-control button with two overlapping pearl window frames")
 def _(g):
     button(g, "blue")
     # the back frame stops short of the front one; covering it with a blue patch never matches the button's gradient
@@ -422,7 +433,7 @@ def _(g):
     P(g, Shape().stroke(rr_d(34, 56, 42, 38, 5), 6).fill(rr(31, 53, 48, 12, 5)), "pearl", sh=False, bbox=(30, 52, 80, 98), gloss=False)
 
 
-@sym("1f5d9", "cancellation X: a glossy red window-control button with a bold pearl X")
+@sym("1f5d9", "cancellation X: a red window-control button with a bold pearl X")
 def _(g):
     button(g, "red")
     P(g, ln(42, 42, 86, 86, 13) + ln(86, 42, 42, 86, 13), "pearl", sh=False, bbox=(34, 34, 94, 94), gloss=False)

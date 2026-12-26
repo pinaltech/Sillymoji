@@ -266,8 +266,45 @@ for _cp, _a in zip(T.TRI, (180, 0, 270, 90)):
 
 # ------------------------------------------------------------------------------ sheet music
 NOTES = (0x1D15D, 0x1D15E, 0x1D15F, 0x1D160, 0x1D161)  # drawn: the font's stems vanish at 16px
+
+
+def segno():
+    """The font's upper hook and bowl, turned half a circle for the lower ones, which are narrower in the font."""
+    half = ("Q 147 -507 99.5 -560.5 Q 52 -614 52 -677 Q 52 -718 72.5 -755 Q 93 -792 127.5 -815.5 Q 162 -839 204 -839 Q 252 -839 285 -811 "
+            "Q 318 -783 318 -739 Q 318 -717 301.5 -704 Q 285 -691 265 -691 Q 242 -691 229.5 -700 Q 217 -709 212 -724 L 203 -752 "
+            "Q 198 -768 190 -778 Q 182 -788 165 -788 Q 143 -788 128 -766.5 Q 113 -745 113 -720 Q 113 -678 150 -642 Q 187 -607 300 -560 "
+            "L 482 -833 L 536 -833 L 348 -538").split()
+    turned_half, i = [], 0
+    for t in half:
+        if t.isalpha():
+            turned_half.append(t)
+        else:
+            turned_half.append(f"{(586 if i % 2 == 0 else -1000) - float(t):g}")
+            i += 1
+    k = 0.15
+    m = (k, 0, 0, k, 64 - 293 * k, 64 + 500 * k)
+    return Shape().fill(" ".join(["M 238 -462", *half, *turned_half, "Z"]), 1.0 / k).disc(86, -413, 49, 1.0 / k).disc(500, -587, 49, 1.0 / k).tf(m)
+
+
+def coda():
+    """An oval on a cross; the font's counters have flat facets."""
+    ring = f"{symlib.arc(64, 64, 32.7, 0, 360, ry=39.4)} Z {symlib.arc(64, 64, 17.4, 0, 360, ry=33)} Z"
+    return Shape().fill(ring, eo=True).fill(rr(60.3, 13.5, 7.4, 101, 0.5)).fill(rr(19.9, 60.3, 88.2, 7.4, 0.5))
+
+
+def fermata():
+    """The font's arch over a round dot, like the dots of every other sign; its own dot is a lumpy oval."""
+    arch = "M" + symlib.GLYPHS[chr(0x1D110)][1].split("M")[1]
+    k = 0.15
+    return Shape().fill(arch, 1.0 / k).disc(378.5, -698, 52, 0).tf((k, 0, 0, k, 64 - 379 * k, 64 + 824 * k))
+
+
+SIGNS = {0x1D10B: segno, 0x1D10C: coda, 0x1D110: fermata}
 for _cp, _r, _sz in T.MUSIC:
-    if _cp not in NOTES:
+    if _cp in SIGNS:
+        sym(f"{_cp:x}", look(_cp, f"a satin {_r} music notation glyph"))(
+            lambda g, sign=SIGNS[_cp], r=_r: Z(g, sign(), r, bbox=(14, 14, 114, 114) if sign is fermata else None, gloss=False))
+    elif _cp not in NOTES:
         sym(f"{_cp:x}", look(_cp, f"a satin {_r} music notation glyph"))(
             lambda g, cp=_cp, r=_r, sz=_sz: fglyph(g, cp, r, sz, 3.0 if cp == 0x1D11E else 1.0, gloss=False))
 
@@ -296,16 +333,39 @@ def _(g):
     Z(g, turned((64, 64, 45, 31, 0), (64, 64, 18, 22, -38)), "purple", bbox=(19, 33, 109, 95), gloss=False)
 
 
+# flags on the stem: (pitch, root height, drop of an upper flag, drop of the last flag)
+FLAGS = {1: (0, 27, 0, 68), 2: (25, 16, 40, 54), 3: (18.5, 12, 33, 46), 4: (15.5, 9.8, 29, 40), 5: (13, 7.8, 26, 35)}
+
+
+def note_flags(stem, n):
+    """`n` flags at one pitch down a 10px stem whose top is y=7: the upper ones taper to a tip, the last one has the full tail."""
+    pitch, root, short, long = FLAGS[n]
+    x, s = stem, Shape()
+    for i in range(n):
+        y = 9 + i * pitch
+        if i < n - 1:
+            h = short
+            s.fill(f"M {x} {y + 3:.1f} L {x + 4.2} {y + 3:.1f} C {x + 6} {y + h * .42:.1f} {x + 35} {y + h * .38:.1f} {x + 33} {y + h:.1f} L {x + 31} {y + h:.1f} "
+                   f"C {x + 27} {y + root + h * .3:.1f} {x + 16} {y + root + 1:.1f} {x} {y + root:.1f} Z", 1.6)
+        else:
+            h = long
+            s.fill(f"M {x} {y + 3:.1f} L {x + 4.2} {y + 3:.1f} C {x + 6} {y + h * .32:.1f} {x + 33} {y + h * .3:.1f} {x + 33} {y + h * .64:.1f} "
+                   f"C {x + 33} {y + h * .78:.1f} {x + 30} {y + h * .9:.1f} {x + 26} {y + h:.1f} L {x + 22.5} {y + h:.1f} "
+                   f"C {x + 25} {y + h * .9:.1f} {x + 26} {y + h * .8:.1f} {x + 26} {y + h * .68:.1f} "
+                   f"C {x + 26} {y + h * .52:.1f} {x + 15} {y + root + 2:.1f} {x} {y + root:.1f} Z", 1.6)
+    return s
+
+
+def note(x, flags=0, hollow=False):
+    head = [(x, 100, 24, 18, -22)] + ([(x - .5, 100, 15, 7.8, -34)] if hollow else [])  # a wider opening is cut by the stem
+    s = turned(*head) + Shape().line(x + 18, 12, x + 18, 94, 10)
+    return s + note_flags(x + 18, flags) if flags else s
+
+
 for _cp, _x, _flags, _what in ((0x1D15E, 56, 0, "an open note head with a stem"), (0x1D15F, 56, 0, "a solid note head with a stem"),
                                (0x1D160, 44, 1, "a solid note head with a stem and one flag"), (0x1D161, 44, 2, "a solid note head with a stem and two flags")):
     def _note(g, cp=_cp, x=_x, flags=_flags):
-        ovals = [(x, 100, 24, 18, -22)] + ([(x, 100, 16, 8, -34)] if cp == 0x1D15E else [])
-        stem = x + 18
-        s = turned(*ovals) + Shape().line(stem, 12, stem, 94, 10)
-        for i in range(flags):
-            y, h, w = 13 + i * 30, 46 if flags == 1 else 36, 11 if flags == 1 else 10
-            s.stroke(f"M {stem} {y} C {stem + 4} {y + h * .4:.1f} {stem + 34} {y + h * .44:.1f} {stem + 27} {y + h}", w)
-        Z(g, s, "purple", bbox=(x - 24, 8, x + (52 if flags else 24), 120), gloss=False)
+        Z(g, note(x, flags, cp == 0x1D15E), "purple", bbox=(x - 24, 8, x + (52 if flags else 24), 120), gloss=False)
     sym(f"{_cp:x}", look(_cp, f"{_what} in satin purple"))(_note)
 
 

@@ -147,15 +147,15 @@ def _(g):
 
 
 # ----------------------------------------------------------------- writing
-def pencil_body(g):
-    P(g, rr(54, 6, 20, 16, 6), "pink", sh=True)
+def pencil_body(g, shadow="auto"):
+    P(g, rr(54, 6, 20, 16, 6), "pink", sh=True, shadow=shadow)
     ferrule = rr(52, 20, 24, 12, 2)
-    P(g, ferrule, "steel", sh=True)
+    P(g, ferrule, "steel", sh=True, shadow=shadow)
     I(g, "M 50 24 H 78 M 50 28 H 78", "#5C678F", w=1.4, op=0.7, clip=ferrule)
-    P(g, poly_d([(54, 93), (74, 93), (64, 122)]), "sand", sh=True)
+    P(g, poly_d([(54, 93), (74, 93), (64, 122)]), "sand", sh=True, shadow=shadow)
     I(g, poly_d([(59.8, 110), (68.2, 110), (64, 122)]), "#43283D")
     # sharpening leaves one scallop of paint per facet
-    P(g, "M 54 30 H 74 V 94 Q 71 96.6 68 94 Q 64 97.4 60 94 Q 57 96.6 54 94 Z", "yellow", sh=True, bbox=(54, 30, 74, 94))
+    P(g, "M 54 30 H 74 V 94 Q 71 96.6 68 94 Q 64 97.4 60 94 Q 57 96.6 54 94 Z", "yellow", sh=True, shadow=shadow, bbox=(54, 30, 74, 94))
     I(g, "M 60 32 V 94 M 68 32 V 94", "#E38D1E", w=1.6, op=0.55)
 
 
@@ -247,7 +247,7 @@ def _(g):
     P(g, round_top(14, 10, 86, 16, 8), "orange", sh=False, flat=True)
     lines(g, 26, 88, (42, 56, 70, 84, 98))
     g.xf = mm(T(26, 18), mm(R(45, 64, 64), S(0.62, 0.62, 64, 64)))
-    pencil_body(g)
+    pencil_body(g, PAPER_SHADE)
     g.xf = None
 
 
@@ -378,13 +378,13 @@ def chart_card(g):
 @sym("1f4c8", "chart increasing: a pearl card with a thick green line rising to the upper right and ending in an arrow head")
 def _(g):
     chart_card(g)
-    P(g, Shape().stroke("M 20 92 L 46 62 L 64 76 L 97 38.5", 8).fill(rpoly([(108, 26), (86, 28), (104, 48)], 3)), "green", sh=True, flat=True)
+    P(g, Shape().stroke("M 20 92 L 46 62 L 64 76 L 97 38.5", 8).fill(rpoly([(108, 26), (86, 28), (104, 48)], 3)), "green", sh=True, shadow=PAPER_SHADE, flat=True)
 
 
 @sym("1f4c9", "chart decreasing: a pearl card with a thick red line sloping down to the lower right and ending in an arrow head")
 def _(g):
     chart_card(g)
-    P(g, Shape().stroke("M 20 36 L 46 62 L 64 50 L 97 87", 8).fill(rpoly([(108, 100), (86, 98), (104, 78)], 3)), "red", sh=True, flat=True)
+    P(g, Shape().stroke("M 20 36 L 46 62 L 64 50 L 97 87", 8).fill(rpoly([(108, 100), (86, 98), (104, 78)], 3)), "red", sh=True, shadow=PAPER_SHADE, flat=True)
 
 
 @sym("1f4ca", "bar chart: a pearl card with four vertical bars of different heights in blue, green, orange and red on a baseline")
@@ -392,7 +392,7 @@ def _(g):
     chart_card(g)
     for i, (h, c) in enumerate(((30, "blue"), (52, "green"), (40, "orange"), (66, "red"))):
         x, y = 21 + i * 23, 100 - h
-        P(g, round_top(x, y, 17, h + 1, 4), c, sh=True)
+        P(g, round_top(x, y, 17, h + 1, 4), c, sh=True, shadow=PAPER_SHADE)
     I(g, "M 14 102 H 114", "#5C678F", w=2.4)
 
 

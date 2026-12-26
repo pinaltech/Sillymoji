@@ -4,7 +4,7 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, kanji, TILE_INK, TILE_GROW
 from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
-from objects.media import bell_moulding, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
+from objects.media import bell_moulding, desk_phone, grip_grooves, rim_seam  # also registers the RGI phones, printers and disks reused by REG[stem]
 from reg import REG, sym
 from travel.ground import arch, stripe, windscreen
 
@@ -53,16 +53,17 @@ def _(g):
 
 @sym("1f5b3", "old personal computer: a cream beige desktop case under a boxy CRT monitor showing a green prompt")
 def _(g):
-    P(g, rr(14, 86, 100, 28, 6), "cream", hem=True, sh=True, bbox=(14, 86, 114, 114), gloss=True)
+    P(g, rr(42, 78, 44, 14, 3), "sand", sh=False)
+    P(g, rr(14, 86, 100, 28, 6), "cream", hem="#C98A55", sh=True, bbox=(14, 86, 114, 114), gloss=True)
     P(g, rr(76, 96, 28, 5, 2.5), "plum", sh=False, bbox=(76, 96, 104, 101), gloss=False, flat=True)
     P(g, circ(26, 100, 3.5), "green", sh=False, bbox=(22, 96, 30, 104), gloss=True)
-    P(g, rr(24, 8, 80, 76, 12), "cream", hem=True, sh=True, bbox=(24, 8, 104, 84), gloss=True)
+    P(g, rr(24, 8, 80, 76, 12), "cream", hem="#C98A55", sh=True, bbox=(24, 8, 104, 84), gloss=True)
     P(g, rr(34, 18, 60, 52, 8), "navy", sh=False, bbox=(34, 18, 94, 70), gloss=True)
     I(g, "M 44 34 L 54 42 L 44 50", "#5CEAD4", w=4)
     I(g, "M 60 52 H 76", "#5CEAD4", w=4)
 
 
-@sym("1f5b4", "hard disk: an open steel hard drive standing upright, with a mirror platter, a slate read arm reaching in from the lower right and corner screws")
+@sym("1f5b4", "hard disk: an open steel hard drive standing upright, with a mirror platter, a slate read arm reaching in from the lower right, a green label and corner screws")
 def _(g):
     # upright 3.5 inch proportions: a landscape case with a round pivot reads as a record player
     P(g, rr(19, 6, 90, 116, 9), "steel", hem=True, sh=True, bbox=(19, 6, 109, 122), gloss=False)
@@ -75,7 +76,7 @@ def _(g):
     P(g, circ(64, 51, 12), "steel", sh=True, bbox=(52, 39, 76, 63), gloss=False)
     P(g, circ(64, 51, 4), "slate", sh=False, flat=True)
     P(g, rr(68, 92, 34, 23, 5), "slate", sh=True, bbox=(68, 92, 102, 115), gloss=False)
-    P(g, rpoly([(76, 105), (94, 94), (52, 65), (47, 69)], 2), "slate", sh=True, bbox=(47, 65, 94, 105), gloss=False)
+    P(g, Shape().fill(rpoly([(78.5, 107.3), (91.5, 90.7), (52, 65), (47, 69)], 2)).disc(85, 99, 10.5), "slate", sh=True, bbox=(47, 65, 95.5, 109.5), gloss=False)
     P(g, circ(85, 99, 6), "silver", sh=False, bbox=(79, 93, 91, 105), gloss=False)
     P(g, rr(28, 100, 30, 13, 3), "green", sh=False, bbox=(28, 100, 58, 113), gloss=False)
     I(g, Shape().disc(27, 14, 2.8).disc(101, 14, 2.8).disc(27, 91, 2.8), "#5C678F")
@@ -89,33 +90,38 @@ def _(g):
     P(g, rr(78, 98, 28, 6, 3), "plum", sh=False, flat=True)
     g.xf = mm(T(0, -31), S(0.82, 0.82, 64, 112))
     desk_phone(g, CURVED_HANDSET, (8, 23, 120, 60))
+    I(g, "M 0 50 Q 20 53.5 40 50 M 128 50 Q 108 53.5 88 50", "#8F1245", w=1.8, op=0.4, clip=CURVED_HANDSET)
+    I(g, "M 0 110 H 128", "#8F1245", w=1.8, op=0.4, clip=rr(8, 76, 112, 40, 14))
     g.xf = None
 
 
-@sym("1f5d4", "desktop window: a pearl application window with a blue title bar, three round buttons and soft content lines")
+@sym("1f5d4", "desktop window: a pearl application window with a blue title bar, three round buttons above a sky-glass picture and four text lines")
 def _(g):
     P(g, rr(10, 16, 108, 96, 12), "pearl", hem=True, sh=True, bbox=(10, 16, 118, 112), gloss=False)
     P(g, "M 10 28 Q 10 16 22 16 H 106 Q 118 16 118 28 V 38 H 10 Z", "blue", sh=False, bbox=(10, 16, 118, 38), gloss=True)
     for x, c in ((24, "red"), (38, "yellow"), (52, "green")):
         P(g, circ(x, 27, 4.5), c, sh=False, bbox=(x - 5, 22, x + 5, 32), gloss=False, flat=True)
-    P(g, rr(22, 50, 52, 40, 5), "glass", sh=False, bbox=(22, 50, 74, 90), gloss=False, flat=True)
-    for y, w in ((52, 24), (66, 20), (80, 14)):
+    P(g, rr(22, 50, 52, 48, 5), "glass", sh=False, bbox=(22, 50, 74, 98), gloss=False, flat=True)
+    for y, w in ((53, 22), (67, 18), (81, 22), (95, 12)):
         I(g, Shape().line(84, y, 84 + w, y, 6), "#9CA8D6", op=0.9)
 
 
 def horn(g, ox=0):
-    P(g, rr(30 + ox, 76, 14, 30, 5), "slate", sh=True, bbox=(30 + ox, 76, 44 + ox, 106), gloss=True)
-    P(g, rr(14 + ox, 46, 24, 34, 6), "red", sh=True, bbox=(14 + ox, 46, 38 + ox, 80), gloss=True)
-    P(g, f"M {36 + ox} 46 L {86 + ox} 18 Q {94 + ox} 14 {94 + ox} 24 V 96 Q {94 + ox} 106 {86 + ox} 102 L {36 + ox} 80 Z", "red", sh=True, bbox=(36 + ox, 14, 94 + ox, 106), gloss=True, r=2)
-    P(g, rr(86 + ox, 18, 12, 82, 6), "yellow", sh=False, bbox=(86 + ox, 18, 98 + ox, 100), gloss=True)
+    grip = rr(30 + ox, 70, 14, 36, 5)
+    P(g, grip, "slate", sh=True, bbox=(30 + ox, 76, 44 + ox, 106), gloss=True)
+    grip_grooves(g, grip, (89, 94.5, 100))
+    cone = rpoly([(x + ox, y) for x, y in ((14, 46), (38, 46), (92, 15), (92, 105), (38, 80), (14, 80))], [6, 5, 2, 2, 5, 6])
+    P(g, cone, "red", sh=True, bbox=(14 + ox, 15, 94 + ox, 105), gloss=True)
+    rim_seam(g, cone, 37 + ox, "#7A1040")
+    P(g, rr(86 + ox, 14, 12, 92, 6), "yellow", sh=False, bbox=(86 + ox, 14, 98 + ox, 106), gloss=True)
 
 
-@sym("1f56b", "bullhorn: a red megaphone with a gold flared rim, a body and a slate handle")
+@sym("1f56b", "bullhorn: a red megaphone with a gold flared rim, a seam behind the horn and a ridged slate handle")
 def _(g):
     horn(g, 4)
 
 
-@sym("1f56c", "bullhorn with sound waves: a red megaphone with three gold curved sound waves in front of its rim")
+@sym("1f56c", "bullhorn with sound waves: a red megaphone with a gold flared rim, a ridged slate handle and three gold curved sound waves in front")
 def _(g):
     horn(g, -14)
     for i, r_ in enumerate((14, 28, 42)):
@@ -141,23 +147,32 @@ def _(g):
         Z(g, strk(arc(64, 56, 53, a0 + 4 * (1 if a0 > 0 else -1), a1 + 4 * (1 if a0 > 0 else -1)), 7), "orange", bbox=(4, 20, 124, 100), gloss=False)
 
 
-@sym("1f584", "envelope with lightning: a pearl envelope with a slate flap and a yellow lightning bolt across its corner")
+def envelope_seams(g, x, y, w, h, r):
+    """Flap and lower folds of the RGI envelope 2709, cut off at the paper's edge."""
+    d = rr(x, y, w, h, r)
+    I(g, f"M {x - 2} {y + h} L {f(x + w * 0.37)} {f(y + h * 0.44)} M {x + w + 2} {y + h} L {f(x + w * 0.63)} {f(y + h * 0.44)}", "#B9C2E4", w=2.2, clip=d)
+    I(g, f"M {x - 2} {y + 2} L {f(x + w / 2)} {f(y + h * 0.56)} L {x + w + 2} {y + 2}", "#9CA8D6", w=3.4, clip=d)
+
+
+@sym("1f584", "envelope with lightning: a pearl envelope with a V-shaped flap seam, two lower folds and a yellow lightning bolt across its corner")
 def _(g):
-    P(g, rr(8, 26, 104, 72, 10), "pearl", hem=True, sh=True, bbox=(8, 26, 112, 98), gloss=False)
-    I(g, "M 14 34 L 60 68 L 106 34", "#9CA8D6", w=5)
-    P(g, bolt_d(98, 82, 1.25), "yellow", sh=True, bbox=(70, 52, 126, 118), gloss=True)
+    P(g, rr(8, 26, 104, 72, 10), "pearl", hem="#7E8BC4", sh=True, bbox=(8, 26, 112, 98), gloss=False)
+    envelope_seams(g, 8, 26, 104, 72, 10)
+    P(g, bolt_d(98, 82, 1.25), "yellow", sh=True, shadow=RAMPS["pearl"]["deep"], bbox=(70, 52, 126, 118), gloss=True)
 
 
-@sym("1f585", "flying envelope: a pearl envelope lifted by two feathered wings, with three soft speed lines below")
+@sym("1f585", "flying envelope: a pearl envelope with a V-shaped flap seam and two lower folds, lifted by two feathered wings, with three soft speed lines below")
 def _(g):
     wing = "M 82 70 C 84 40 98 14 119 11 C 124 21 121 30 114 35 C 121 37 120 47 110 51 C 114 56 108 67 96 70 Z"
     for sx in (1, -1):
         s = Shape().fill(wing, 2).tf((sx, 0, 0, 1, 64 - sx * 64, 0))
         P(g, Shape().fill(wing).tf((sx, 0, 0, 1, 64 - sx * 64, 0)), "storm", hem="#7E8BC4", sh=True, bbox=s.bbox(), gloss=False)
-        I(g, Shape().stroke("M 114 35 C 106 38 100 41 95 47 M 110 51 C 104 53 100 55 96 59", 2.4).tf((sx, 0, 0, 1, 64 - sx * 64, 0)), "#7E8BC4", op=0.75)
+        g.xf = (sx, 0, 0, 1, 64 - sx * 64, 0)
+        I(g, "M 118 33.5 C 106 38 100 41 95 47 L 86 59 M 114 49.7 C 104 53 100 55 96 59", "#7E8BC4", w=2.4, op=0.75, clip=wing)
+        g.xf = None
     g.xf = R(-8, 64, 66)
     P(g, rr(30, 46, 68, 48, 8), "pearl", hem="#7E8BC4", sh=True, bbox=(30, 46, 98, 94), gloss=False)
-    I(g, "M 35 53 L 64 75 L 93 53", "#9CA8D6", w=4.4)
+    envelope_seams(g, 30, 46, 68, 48, 8)
     g.xf = None
     for x, y0, y1 in ((46, 106, 113), (64, 104, 119), (82, 102, 109)):
         I(g, f"M {x} {y0} V {y1}", "#9CA8D6", w=5, op=0.8)

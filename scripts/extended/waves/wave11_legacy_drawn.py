@@ -11,8 +11,8 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol
 from waves.wave4_tarot_arcade import sprite, SAUCER
-from waves.wave5_pictographs import tablet
-from waves.wave10_block_fill2 import bake
+from waves.wave5_pictographs import tablet, note_flags, FLAGS
+from waves.wave10_block_fill2 import bake, bars, diagonals, frame, outline_shape, slant
 from food.kit import ball
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -56,7 +56,28 @@ for _cp in T.ADW:
         sym(f"{_cp:x}", f"{T.name(_cp)}: lime terminal graphics on a plum terminal tablet")(lambda g, cp=_cp: adw(g, cp))
 
 # ------------------------------------------------------------------------------ musical combining marks & controls
-MARK_WEIGHT = {0x1D166: 3.5, 0x1D1AD: 2, 0x1D18A: 3, 0x1D18B: 3, 0x1D1AB: 2, 0x1D16E: 2, 0x1D16F: 2, 0x1D170: 1.2}  # strokes under 1px at 16px
+MARK_WEIGHT = {0x1D18A: 3, 0x1D18B: 3, 0x1D1AB: 2}  # strokes under 1px at 16px
+
+
+def flag_mark(n):
+    """The flags of the drawn notes with a piece of their stem."""
+    pitch, root, _, _ = FLAGS[n]
+    foot = 9 + (n - 1) * pitch + root + .8
+    s = pol([(45, 7), (55, 7), (55, foot), (45, foot)], [4.5, 4.5, .01, 1.5]) + note_flags(50, n)
+    b = s.bbox()
+    return s.tf(mm(TR(64, 64), mm(S(1.12), TR(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2))))
+
+
+DRAWN_MARKS = {
+    # the traced ring closes up around the string
+    0x1D1AD: Shape().ring(64, 84, 19.5, 8).fill(rr(60, 20, 8, 66, 1.5)),
+    0x1D165: bars((56, 22, 8, 84)), 0x1D166: bars((56, 22, 8, 84)) + diagonals(60, 64, 22, 8),
+    0x1D167: slant(64, 68, 34, 1), 0x1D168: slant(64, 68, 34, 2), 0x1D169: slant(64, 68, 34, 3),
+    **{0x1D16D + n: flag_mark(n) for n in FLAGS},
+    0x1D17D: bars((24, 56, 80, 16)), 0x1D182: bars((24, 72, 80, 16)).disc(64, 52, 10),
+    # the font cuts a bevel off the corner
+    0x1D187: outline_shape([("M50 -1011.5 L493 -799 L476 -768 L85 -957 V-768 H50 Z", False)], 84, 2.0),
+}
 for _cp in T.MARKS:
     if _cp in T.CONTROLS or chr(_cp) not in symlib.GLYPHS:
         continue
@@ -65,7 +86,7 @@ for _cp in T.MARKS:
             lambda g: Z(g, Shape().disc(64, 64, 19), "purple", bbox=(45, 45, 83, 83), gloss=False))
         continue
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple music mark")(
-        lambda g, cp=_cp: Z(g, Shape().fill(rr(56, 22, 8, 84, 1.5)) if cp == 0x1D165 else text_shape(chr(cp), 64, 64, 84, "box", 2.0 + MARK_WEIGHT.get(cp, 0)), "purple", bbox=(14, 14, 114, 114), gloss=False))
+        lambda g, cp=_cp: Z(g, DRAWN_MARKS.get(cp) or text_shape(chr(cp), 64, 64, 84, "box", 2.0 + MARK_WEIGHT.get(cp, 0)), "purple", bbox=(14, 14, 114, 114), gloss=False))
 
 
 def music_control(g, kind, begin):
@@ -74,8 +95,8 @@ def music_control(g, kind, begin):
     if kind != "beam":
         dx = 7 if begin else -7  # the heavier arcs need more room
     if kind == "beam":
-        sh = pol([(44, 38), (90, 28), (90, 41), (44, 51)], 1.5) + pol([(44, 42), (49, 42), (49, 90), (44, 90)], 1) + pol([(85, 32), (90, 32), (90, 81), (85, 81)], 1)
-        for x, y in ((39.5, 90), (80.5, 81)):
+        sh = pol([(44, 38), (90, 28), (90, 41), (44, 51)], [1.5, 1.5, .01, .01]) + pol([(44, 42), (50, 42), (50, 89), (44, 89)], .01) + pol([(84, 32), (90, 32), (90, 80), (84, 80)], .01)
+        for x, y in ((40.4, 90), (80.4, 81)):
             sh = sh + Shape().fill(ell(x, y, 10, 7.5)).tf(R(-20, x, y))
     elif kind == "tie":
         sh = strk("M 38 72 Q 64 50 90 72", 10)
@@ -86,7 +107,7 @@ def music_control(g, kind, begin):
     Z(g, sh.tf(TR(dx, 0)), "purple", bbox=(24, 24, 104, 100), gloss=False)
     x = 22 if begin else 106
     d = 8 if begin else -8
-    Z(g, strk(f"M {x + d} 24 L {x} 24 L {x} 104 L {x + d} 104", 5 if kind == "beam" else 6.5), "blue", bbox=(14, 18, 114, 110))
+    Z(g, strk(f"M {x + d} 24 L {x} 24 L {x} 104 L {x + d} 104", 6.5), "blue", bbox=(14, 18, 114, 110))
 
 
 for _i, _k in enumerate(("beam", "beam", "tie", "tie", "slur", "slur", "phrase", "phrase")):
@@ -272,76 +293,50 @@ for _cp, _rows, _pal in ((0x1CCFA, SNAKE, {"#": "green", "e": "yellow"}), (0x1CC
 PURPLE_BOX = (14, 10, 114, 118)
 
 
-def flat_shape(cx, cy, s=1.0, rev=False):
-    k = -1 if rev else 1
-    stem = ln(cx - k * 10 * s, cy - 44 * s, cx - k * 10 * s, cy + 22 * s, 8 * s)
-    bowl = strk(f"M {cx - k * 10 * s} {cy + 2 * s} C {cx + k * 6 * s} {cy - 14 * s} {cx + k * 22 * s} {cy - 2 * s} {cx + k * 8 * s} {cy + 10 * s} "
-                f"L {cx - k * 10 * s} {cy + 22 * s}", 7.5 * s)
-    return stem + bowl
-
-
-def sharp_shape(cx, cy, stems, s=1.0):
-    sh = Shape()
-    w = 16 * (stems - 1) + 26
-    for i in range(stems):
-        x = cx - 8 * (stems - 1) + 16 * i
-        sh = sh + ln(x, cy - 40 * s, x, cy + 40 * s, 7.5 * s)
-    for dy in (-14, 14):
-        sh = sh + ln(cx - w / 2, cy + dy * s + 5, cx + w / 2, cy + dy * s - 5, 9 * s)
-    return sh
-
-
 def arrow_head(x, y, up):
     d = -1 if up else 1
     return pol([(x - 13, y), (x + 13, y), (x, y + d * 18)], 2)
 
 
-def arrow_sharp(stems, up):
-    """The arrow is the end of one stem: the right one pointing up, the left one pointing down (chart 1D1EF-1D1F2)."""
-    xs = [64 - 8 * (stems - 1) + 16 * i for i in range(stems)]
-    arrow = xs[-1] if up else xs[0]
-    top, bottom = (32, 110) if up else (18, 96)
-    if stems == 1:
-        top, bottom = (26, 112) if up else (16, 102)
-    mid = 70 if up else 58
-    sh = arrow_head(arrow, 28 if up else 100, up)
-    for x in xs:
-        y0, y1 = (26 if up and x == arrow else top), (102 if not up and x == arrow else bottom)
-        sh = sh + ln(x, y0, x, y1, 8.5)
-    w = 16 * (stems - 1) + 30
-    for dy in (-14, 14):
-        sh = sh + ln(64 - w / 2, mid + dy + 5, 64 + w / 2, mid + dy - 5, 10)
+def sharp_shape(stems, arrow=None):
+    """Thin stems and thick rising beams like 266F.  The arrow is the end of one stem: the right one pointing up, the left one down."""
+    top, bottom, mid = {"up": (32, 114, 71), "down": (14, 96, 57), None: (12, 116, 64)}[arrow]
+    slope, half = 0.22, 9 * (stems - 1) + (13 if stems > 1 else 18)
+    sh = Shape()
+    for i in range(stems):
+        x = 64 - 9 * (stems - 1) + 18 * i
+        y0, y1 = top - slope * (x - 64), bottom - slope * (x - 64)
+        if arrow == "up" and i == stems - 1:
+            y0, sh = 24, sh + arrow_head(x, 28, True)
+        elif arrow == "down" and i == 0:
+            y1, sh = 104, sh + arrow_head(x, 100, False)
+        sh = sh + pol([(x - 4.25, y0), (x + 4.25, y0), (x + 4.25, y1), (x - 4.25, y1)], 2.5)
+    for cy in (mid - 16, mid + 16):
+        rise = slope * half
+        sh = sh + pol([(64 - half, cy + rise - 7.5), (64 + half, cy - rise - 7.5), (64 + half, cy - rise + 7.5), (64 - half, cy + rise + 7.5)], 2.5)
     return sh
 
 
-def arrow_flat(pair, arrow):
-    """Flat bowls hung on one stem; an arrow is that stem's end."""
-    s = {"up": 1.25, "down": 1.15, None: 1.35}[arrow]
-    x = 64 if pair else 76
-    cy = {"up": 114 - 22 * s, "down": 86 - 22 * s, None: 64 + 11 * s}[arrow]
-    sh = flat_shape(x - 10 * s, cy, s, rev=True)
-    if pair:
-        sh = sh + flat_shape(x + 10 * s, cy, s)
-    if arrow == "up":
-        sh = sh + ln(x, 28, x, cy, 8 * s) + arrow_head(x, 28, True)
-    elif arrow == "down":
-        sh = sh + ln(x, cy, x, 100, 8 * s) + arrow_head(x, 100, False)
+def flat_shape(pair, arrow):
+    """266D mirrored, alone or back to back with 266D on one stem; an arrow is that stem's end."""
+    kx, ky = {(False, False): (1, 1), (False, True): (0.7, 0.78), (True, False): (0.7, 0.9), (True, True): (0.62, 0.78)}[pair, bool(arrow)]
+    w = 11 * (1 if ky == 1 else 0.8)
+    x = 64 if pair else 82 if arrow else 91.5
+    top = 24 if arrow == "up" else 10 if arrow == "down" else 12 if pair else 8
+    foot = {"up": 118, "down": 92, None: 116 if pair else 118.5}[arrow] - w / 2  # the round stroke ends are the tip
+    end = 104 if arrow == "down" else foot
+    sh = pol([(x - w / 2, top), (x + w / 2, top), (x + w / 2, end), (x - w / 2, end)], [4, 4, 0.1, 0.1])
+    for side in (-1, 1) if pair else (-1,):
+        sx = side * kx
+        sh = sh + strk(f"M {x + side if arrow == 'down' else x} {foot} C {x + 35.5 * sx} {foot - 15 * ky} {x + 58.5 * sx} {foot - 30 * ky} {x + 54.5 * sx} {foot - 48 * ky} "
+                       f"C {x + 50.5 * sx} {foot - 66 * ky} {x + 21.5 * sx} {foot - 63 * ky} {x + side} {foot - 39 * ky}", w)
+    if arrow:
+        sh = sh + arrow_head(x, 28 if arrow == "up" else 100, arrow == "up")
     return sh
 
 
 def accidental(g, kind, arrow=None):
-    if kind == "reversed flat and flat":
-        sh = arrow_flat(True, arrow)
-    elif arrow and kind == "reversed flat":
-        sh = arrow_flat(False, arrow)
-    elif arrow:
-        sh = arrow_sharp(1 if kind == "half sharp" else 3, arrow == "up")
-    elif kind == "half sharp":
-        sh = sharp_shape(56, 60, 1)
-    elif kind == "one and a half sharp":
-        sh = sharp_shape(50, 60, 3)
-    else:
-        sh = flat_shape(60, 70, 1.0, rev=True)
+    sh = flat_shape("and" in kind, arrow) if "flat" in kind else sharp_shape(1 if kind == "half sharp" else 3, arrow)
     Z(g, sh, "purple", bbox=PURPLE_BOX, gloss=False)
 
 
@@ -352,25 +347,25 @@ for _cp, _k, _a in ((0x1D1EB, "half sharp", None), (0x1D1EC, "one and a half sha
     _look = "reversed flat and flat sharing one stem" if _k == "reversed flat and flat" else _k
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple {_look}" + (f", a stem ending in an arrowhead pointing {_a}" if _a else ""))(lambda g, k=_k, a=_a: accidental(g, k, a))
 
-# where the chart crosses each digit: foot, crossbar end, top flag, ascender, top bar, tail
-FIGURE_TICK = {"2": (84, 82, 84, 118), "4": (91, 66, 91, 106), "5": (83, 10, 83, 47), "6": (65, 12, 96, 43), "7": (57, 10, 57, 47), "9": (32, 82, 63, 116)}
+# digit x, cap height and stroke, where the chart crosses each digit: foot, crossbar, top flag, ascender, top bar, tail
+FIGURE = {"2": (64, 84, (81, 84, 81, 118)), "4": (54, 78, (100, 63, 100, 102)), "5": (64, 84, (79, 10, 79, 41)),
+          "6": (64, 84, (65, 12, 96, 43)), "7": (64, 84, (57, 10, 57, 47)), "9": (64, 84, (32, 82, 63, 116))}
+FIGURE_LOW = {"5": (58, 94, (54, 80, 106, 111)), "7": (64, 94, (38, 56, 100, 92))}
 for _cp, _dg, _low in ((0x1D1F7, "2", False), (0x1D1F8, "4", False), (0x1D1F9, "5", False), (0x1D1FA, "6", False), (0x1D1FB, "7", False),
                        (0x1D1FC, "9", False), (0x1D1FD, "5", True), (0x1D1FE, "7", True)):
     def _fb(g, dg=_dg, low=_low):
-        if low:
-            Z(g, text_shape(dg, 64, 64, 94, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
-            Z(g, ln(22, 109, 106, 75, 10), "blue", bbox=PURPLE_BOX, gloss=False)
-        else:
-            Z(g, text_shape(dg, 64, 64, 84, "cap", 2.4), "purple", bbox=PURPLE_BOX, gloss=False)
-            Z(g, ln(*FIGURE_TICK[dg], 11), "blue", bbox=PURPLE_BOX, gloss=False)
+        x, cap, stroke = (FIGURE_LOW if low else FIGURE)[dg]
+        sh = text_shape(dg, x, 64, cap, "cap", 2.4)
+        if dg == "4":
+            sh = sh.fill(rr(76, 72.9, 38, 17, 5))  # the crossbar runs on through the stroke
+        Z(g, sh, "purple", bbox=PURPLE_BOX, gloss=False)
+        Z(g, ln(*stroke, 10 if low else 11), "blue", bbox=PURPLE_BOX, gloss=False)
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin purple figured-bass digit {_dg} crossed by a {'blue low stroke' if _low else 'short blue stroke'}")(_fb)
 
 
-@sym("1d1ff", "musical symbol longa rest: a tall satin purple block spanning two spaces of a thin blue staff")
+@sym("1d1ff", "musical symbol longa rest: a satin purple block that fills two staff spaces, with three staff lines running out on both sides")
 def _(g):
-    for y in (12, 36, 60, 84, 108):
-        Z(g, ln(14, y, 114, y, 8), "blue", bbox=PURPLE_BOX, gloss=False)
-    Z(g, Shape().fill(rr(48, 36, 32, 48, 2)), "purple", bbox=PURPLE_BOX, gloss=False)
+    Z(g, frame((8, 24, 112, 8), (8, 56, 112, 8), (8, 88, 112, 8), (32, 24, 64, 72)), "purple", bbox=PURPLE_BOX, gloss=False)
 
 
 sym("1d127", "musical symbol combining stress: a satin purple slanted accent stroke thickening as it rises to the right")(

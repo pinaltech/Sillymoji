@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5d4 desc-1f5d4">
   <title id="title-1f5d4">Desktop window (U+1F5D4)</title>
-  <desc id="desc-1f5d4">Sillymoji desktop window: desktop window: a pearl application window with a blue title bar, three round buttons and soft content lines</desc>
+  <desc id="desc-1f5d4">Sillymoji desktop window: desktop window: a pearl application window with a blue title bar, three round buttons above a sky-glass picture and four text lines</desc>
 
   <defs>
     <clipPath id="s1f5d4-p0-mask"><path d="M 10 28 C 10 21.28 15.28 16 22 16 L 106 16 C 112.72 16 118 21.28 118 28 L 118 100 C 118 106.72 112.72 112 106 112 L 22 112 C 15.28 112 10 106.72 10 100 Z" /></clipPath>
@@ -18,10 +18,10 @@
     <clipPath id="s1f5d4-p4-mask"><path d="M 52 22.5 C 54.49 22.5 56.5 24.51 56.5 27 C 56.5 29.49 54.49 31.5 52 31.5 C 49.51 31.5 47.5 29.49 47.5 27 C 47.5 24.51 49.51 22.5 52 22.5 Z" /></clipPath>
     <linearGradient id="s1f5d4-p4-base" gradientUnits="userSpaceOnUse" x1="47" y1="22" x2="57" y2="32"><stop offset="0%" stop-color="#C8FA75" /><stop offset="45%" stop-color="#3BD466" /><stop offset="100%" stop-color="#12A67C" /></linearGradient>
     <radialGradient id="s1f5d4-p4-bounce" gradientUnits="userSpaceOnUse" cx="52" cy="32.3" r="4.6"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f5d4-p5-mask"><path d="M 22 55 C 22 52.2 24.2 50 27 50 L 69 50 C 71.8 50 74 52.2 74 55 L 74 85 C 74 87.8 71.8 90 69 90 L 27 90 C 24.2 90 22 87.8 22 85 Z" /></clipPath>
-    <linearGradient id="s1f5d4-p5-base" gradientUnits="userSpaceOnUse" x1="22" y1="50" x2="74" y2="90"><stop offset="0%" stop-color="#E6FCFF" /><stop offset="45%" stop-color="#9BEBFF" /><stop offset="100%" stop-color="#4BB6FF" /></linearGradient>
-    <radialGradient id="s1f5d4-p5-bounce" gradientUnits="userSpaceOnUse" cx="48" cy="91.2" r="23.92"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
-    <radialGradient id="s1f5d4-p5-crown" gradientUnits="userSpaceOnUse" cx="39.68" cy="56.8" r="16.64"><stop offset="0%" stop-color="#F4FEFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6FCFF" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1f5d4-p5-mask"><path d="M 22 55 C 22 52.2 24.2 50 27 50 L 69 50 C 71.8 50 74 52.2 74 55 L 74 93 C 74 95.8 71.8 98 69 98 L 27 98 C 24.2 98 22 95.8 22 93 Z" /></clipPath>
+    <linearGradient id="s1f5d4-p5-base" gradientUnits="userSpaceOnUse" x1="22" y1="50" x2="74" y2="98"><stop offset="0%" stop-color="#E6FCFF" /><stop offset="45%" stop-color="#9BEBFF" /><stop offset="100%" stop-color="#4BB6FF" /></linearGradient>
+    <radialGradient id="s1f5d4-p5-bounce" gradientUnits="userSpaceOnUse" cx="48" cy="99.44" r="23.92"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s1f5d4-p5-crown" gradientUnits="userSpaceOnUse" cx="39.68" cy="58.16" r="16.64"><stop offset="0%" stop-color="#F4FEFF" stop-opacity="0.5" /><stop offset="100%" stop-color="#E6FCFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
@@ -43,12 +43,15 @@
     <g clip-path="url(#s1f5d4-p5-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5d4-p5-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5d4-p5-bounce)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5d4-p5-crown)" /></g>
   </g>
   <g id="layer-i7">
-    <path d="M 84 52 L 108 52" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+    <path d="M 84 53 L 106 53" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
   </g>
   <g id="layer-i8">
-    <path d="M 84 66 L 104 66" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+    <path d="M 84 67 L 102 67" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
   </g>
   <g id="layer-i9">
-    <path d="M 84 80 L 98 80" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+    <path d="M 84 81 L 106 81" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  </g>
+  <g id="layer-i10">
+    <path d="M 84 95 L 96 95" fill="none" stroke="#9CA8D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
   </g>
 </svg>

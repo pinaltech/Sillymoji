@@ -535,7 +535,7 @@ def _(g):
     P(g, rr(8, 16, 112, 92, 10), "pearl", hem=True, bbox=(8, 16, 120, 108))
     for y in (40, 62, 84):
         I(g, f"M 18 {y} H 108", PAGE, w=1.6, op=0.8)
-    L(g, "M 20 88 L 44 60 L 62 72 L 98 36", 7, "green", sh=True, flat=True)
+    L(g, "M 20 88 L 44 60 L 62 72 L 98 36", 7, "green", sh=True, shadow=PAPER_SHADE, flat=True)
     P(g, rpoly([(106, 26), (86, 28), (102, 46)], 3), "green", sh=False, flat=True)
-    P(g, circ(98, 92, 22), "gold", sh=True, bbox=(76, 70, 120, 114), gloss=True)
+    P(g, circ(98, 92, 22), "gold", sh=True, shadow=PAPER_SHADE, bbox=(76, 70, 120, 114), gloss=True)
     I(g, Shape().glyphs("¥", 98, 92, 22, grow=1.4), "#A64E29")

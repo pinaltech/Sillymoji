@@ -3,14 +3,14 @@
   <desc id="desc-1f5c0">Sillymoji folder: folder: a closed blue file folder with a raised tab</desc>
 
   <defs>
-    <clipPath id="s1f5c0-p0-mask"><path d="M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 99 Q 120 108 111 108 H 17 Q 8 108 8 99 Z" /></clipPath>
+    <clipPath id="s1f5c0-p0-mask"><path d="M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 54 H 8 Z" /></clipPath>
     <radialGradient id="s1f5c0-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="50.58" r="82.88" fx="41.6" fy="31.44"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f5c0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.61" r="51.52"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
     <filter id="s1f5c0-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s1f5c0-p1-mask"><path d="M 8 53 C 8 47.96 11.96 44 17 44 L 111 44 C 116.04 44 120 47.96 120 53 L 120 99 C 120 104.04 116.04 108 111 108 L 17 108 C 11.96 108 8 104.04 8 99 Z" /></clipPath>
     <radialGradient id="s1f5c0-p1-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="65.76" r="82.88" fx="41.6" fy="51.68"><stop offset="0%" stop-color="#5CC4FF" /><stop offset="26%" stop-color="#5CC4FF" /><stop offset="58%" stop-color="#49A7FA" /><stop offset="86%" stop-color="#3A8FF5" /><stop offset="100%" stop-color="#2E6BF1" /></radialGradient>
     <radialGradient id="s1f5c0-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="109.92" r="51.52"><stop offset="0%" stop-color="#9CA8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#9CA8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#9CA8FF" stop-opacity="0" /></radialGradient>
-    <mask id="s1f5c0-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 99 Q 120 108 111 108 H 17 Q 8 108 8 99 Z" fill="#FFFFFF" /><path d="M 8 53 C 8 47.96 11.96 44 17 44 L 111 44 C 116.04 44 120 47.96 120 53 L 120 99 C 120 104.04 116.04 108 111 108 L 17 108 C 11.96 108 8 104.04 8 99 Z" fill="#FFFFFF" /></mask>
+    <mask id="s1f5c0-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 54 H 8 Z" fill="#FFFFFF" /><path d="M 8 53 C 8 47.96 11.96 44 17 44 L 111 44 C 116.04 44 120 47.96 120 53 L 120 99 C 120 104.04 116.04 108 111 108 L 17 108 C 11.96 108 8 104.04 8 99 Z" fill="#FFFFFF" /></mask>
   </defs>
 
   <g id="layer-p0">

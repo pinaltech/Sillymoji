@@ -36,6 +36,7 @@ RAMPS["fire"] = dict(highlight="#FFFCE0", core="#FFE03D", falloff="#FF832B", dee
 RAMPS["skin"] = dict(highlight="#FFE3C7", core="#EDB58E", falloff="#CC8264", deep="#B0615B", bounce="#EB8F9B")
 
 INKC = "#3B1A2E"
+PAPER_SHADE = RAMPS["storm"]["deep"]  # contact shadow on white paper, where a coloured one leaves a tinted smudge
 SHADOW = "#4A2A66"
 
 

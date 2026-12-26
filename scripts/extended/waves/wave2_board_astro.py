@@ -122,7 +122,7 @@ def _(g):
 
 @sym("266d", "music flat sign: a purple flat accidental with a tall stem and a thick looping bowl")
 def _(g):
-    Z(g, Shape().fill(rr(33, 8, 11, 111, 5)) + strk("M 38.5 113 C 74 98 97 83 93 65 C 89 47 60 50 38.5 74", 11), "purple", bbox=(33, 8, 99, 119), gloss=False)
+    Z(g, pol([(33, 8), (44, 8), (44, 113), (33, 113)], [5, 5, 0.1, 0.1]) + strk("M 38.5 113 C 74 98 97 83 93 65 C 89 47 60 50 39.5 74", 11), "purple", bbox=(33, 8, 99, 119), gloss=False)
 
 
 @sym("266e", "music natural sign: a purple natural accidental with two offset stems and two sloping bars")
@@ -471,7 +471,8 @@ def _(g):
     for a in (-45, 135):
         x, y = 64 + 52 * math.cos(math.radians(a)), 64 + 52 * math.sin(math.radians(a))
     P(g, ln(30, 98, 98, 30, 13), "red", sh=False, bbox=(20, 20, 108, 108), gloss=True)
-    P(g, gear_d(64, 64, 40, 30, 8), "steel", hem=True, sh=True, bbox=(24, 24, 104, 104), gloss=True)
+    # half a tooth of turn: the handles leave through a gap instead of behind a tooth
+    P(g, Shape().fill(gear_d(64, 64, 40, 30, 8)).tf(R(22.5, 64, 64)), "steel", hem=True, sh=True, bbox=(24, 24, 104, 104), gloss=True)
     P(g, circ(64, 64, 11), "plum", sh=False, bbox=(53, 53, 75, 75), gloss=True)
     for x, y in ((28, 100), (100, 28)):
         P(g, circ(x, y, 12), "red", sh=True, bbox=(x - 12, y - 12, x + 12, y + 12), gloss=True)

@@ -166,7 +166,7 @@ def _classify(cp):
         return ("squared", SQUARED[cp][1], 0, 0, SUB[b], "Symbols")
     sub, group = SUB[b], ("Objects" if b == "music" else "Symbols")
     if b == "music":
-        return ("bare", "blue" if "clef" in n else "purple", 100, 1.2, sub, group)
+        return ("bare", "purple", 100, 1.2, sub, group)
     if b == "legacy":
         return ("term", "lime", 0, 0.8, sub, group)
     if b == "tech":

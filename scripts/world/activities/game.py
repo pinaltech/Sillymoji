@@ -300,17 +300,20 @@ def _(g):
 def jester(g, hat, middle, suit, skin="skin"):
     head, neck = circ(64, 75, 16), rr(58, 84, 12, 16, 4)
     bells = [circ(x, y, 5) for x, y in ((38, 27), (64, 18), (90, 27))]
-    # head and bells shade the pearl card from under the neck and hat: periwinkle cast over those turns skin and red dirty
+    collar = rpoly([(40, 97), (50, 91), (57, 99), (64, 93), (71, 99), (78, 91), (88, 97), (86, 111), (42, 111)], 2.5)
+    cap = "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z"
+    # one shade on the pearl card, under the whole figure: cast over neck and face it turns skin dirty, and a red one stains the card
     shade = Shape()
-    for d in (head, *bells):
+    for d in (head, cap, collar, *bells):
         shade.fill(d)
-    soft(g, shade.tf(T(1, 1.8)), "#7E8BC4", 0.22, 1.6)
+    soft(g, shade.tf(T(1, 1.8)), PAPER_SHADE, 0.22, 1.6)
     P(g, neck, skin, sh=False, flat=True)
     soft(g, Shape().fill(head).tf(T(1, 1.8)), RAMPS[skin]["deep"], 0.22, 1.6, clip=neck)
-    P(g, rpoly([(40, 97), (50, 91), (57, 99), (64, 93), (71, 99), (78, 91), (88, 97), (86, 111), (42, 111)], 2.5), suit, sh=True)
+    P(g, collar, suit, sh=True, shadow=None)
     P(g, head, skin, sh=True, flat=False, shadow=None)
     # Three-pointed jester hat raised cleanly clear of forehead and eyes
-    P(g, "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z", hat, sh=True, gloss=True)
+    soft(g, Shape().fill(cap).tf(T(1, 1.8)), RAMPS[hat]["deep"], 0.22, 1.6, clip=head)
+    P(g, cap, hat, sh=True, gloss=True, shadow=None)
     P(g, "M 64 20 L 73 42 L 64 56 L 55 42 Z", middle, sh=False, flat=True)
     P(g, "M 47 63 Q 64 57 81 63 L 82 57 Q 64 51 46 57 Z", "gold", sh=False, flat=True)
     for bell in bells:

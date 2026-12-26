@@ -457,7 +457,7 @@ def beamed_stems(g, beams, foot, ramp="purple"):
 
 @sym("266a", "eighth note: a purple eighth note with a plump tilted oval head, a straight stem and a curved flag")
 def _(g):
-    s = Shape().fill(rr(50, 10, 10, 90, 4)).fill("M 52 12 C 72 18 96 32 93 62 C 86 48 74 45 52 45 Z", 2)
+    s = Shape().fill(rr(50, 10, 10, 89, 4)).fill("M 56 10 C 64 30 92 36 94 66 C 84 50 68 52 56 42 Z")
     P(g, s, "purple", sh=False, bbox=(50, 10, 95, 100), gloss=False)
     P(g, Shape().fill(ell(44, 99, 18, 13)).tf(R(-22, 44, 99)), "purple", sh=False, bbox=(26, 85, 62, 113), gloss=True)
 
@@ -473,8 +473,8 @@ def _(g):
 @sym("1f946", "rifle: a scoped hunting rifle in side profile, tilted upward, with a walnut stock and fore-end, a steel barrel and receiver and a brass front sight")
 def _(g):
     g.xf = mm(T(4, 4), mm(R(-36, 64, 64), S(1.1, 1.1, 64, 64)))
-    P(g, "M 46 55 L 10 60 C 6 60 4 62 4 66 L 4 80 C 4 84 8 86 12 84 L 34 73 C 38 71 42 70 46 70 Z", "wood", sh=True, bbox=(4, 55, 46, 86), gloss=True)
-    P(g, rr(2, 60, 7, 25, 3), "plum", sh=False, bbox=(2, 60, 9, 85), gloss=False)
+    P(g, "M 46 55 L 7.5 60.3 V 85 Q 9.8 85.1 12 84 L 34 73 C 38 71 42 70 46 70 Z", "wood", sh=True, bbox=(4, 55, 46, 86), gloss=True)
+    P(g, "M 9 60.1 L 6.5 60.4 C 3.5 60.8 2 62.8 2 65.5 V 80 C 2 83.5 5 85.4 9 85.1 Z", "plum", sh=False, bbox=(2, 60, 9, 85), gloss=False)
     P(g, rr(50, 60, 48, 9, 4.5), "wood", sh=True, bbox=(50, 60, 98, 69), gloss=True)
     P(g, rr(58, 56, 62, 7, 3.5), "steel", sh=True, bbox=(58, 56, 120, 63), gloss=True)
     P(g, rr(40, 52, 26, 16, 3), "steel", sh=True, bbox=(40, 52, 66, 68), gloss=True)

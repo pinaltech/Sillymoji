@@ -3,12 +3,12 @@
   <desc id="desc-1d15b">Sillymoji musical symbol cluster notehead black: musical symbol cluster notehead black: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d15b-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -808H311V0H50Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9.7" stroke-linejoin="round" transform="matrix(0.1238 0 0 0.1238 41.66 114)" /></mask>
+    <clipPath id="s1d15b-p0-mask"><path d="M 48 17.5 C 48 16.66 48.66 16 49.5 16 L 78.5 16 C 79.34 16 80 16.66 80 17.5 L 80 110.5 C 80 111.34 79.34 112 78.5 112 L 49.5 112 C 48.66 112 48 111.34 48 110.5 Z" /></clipPath>
     <radialGradient id="s1d15b-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d15b-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d15b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d15b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15b-p0-bounce)" /></g>
+    <g clip-path="url(#s1d15b-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d15b-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d15b-p0-bounce)" /></g>
   </g>
 </svg>

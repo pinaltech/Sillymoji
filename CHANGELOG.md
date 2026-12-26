@@ -30,6 +30,7 @@ All notable changes to Sillymoji are recorded here.
 - **The inukshuk looks like stone:** its stones have lit and shaded sides, rest on each other, and crack from their edges.
 
 ### Extended set
+- **Even musical signs, tidier documents and devices:** 168 of the 338 emojis change. Musical signs are all purple, with even bars, one flag shape on every note, and stroke directions that match the Unicode charts. Envelopes, pages, phones, disks, and keyboards gain the folds, seams, and caps of their regular siblings, and dark devices lose their wide pale edge. Coloured parts on white paper no longer leave an orange smudge, in the regular charts and memo either.
 - **Even cards, tiles, and chess pieces:** 364 of the 399 emojis change. Playing cards have one index size and evenly spaced pips, mahjong tiles have a one-piece green wall and open characters, domino grooves run edge to edge, all chess pieces share one narrow rim, and pixel sprites have matching eyes. The regular mahjong tile, pawn, and joker follow.
 - **About 2,200 signs sit in the middle of their square:** a rounding error had moved and resized them, by up to 5px in the worst cases.
 - **Travel signs and buildings match the regular set:** 28 of the 30 emojis change. Cars, planes, trains, and pagodas gain the doors, seams, and roof tiles of their regular siblings, the four rockets and the snowflakes are exactly regular, and the stupa has no gaps.

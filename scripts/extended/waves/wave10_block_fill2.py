@@ -10,7 +10,7 @@ import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji
 from waves.wave2_board_astro import Z, badge_line
-from waves.wave5_pictographs import tablet
+from waves.wave5_pictographs import tablet, fermata, note, note_flags, turned
 from waves import wave10_enclosed
 from food.kit import ball
 from objlib import *  # noqa: F401,F403
@@ -142,6 +142,11 @@ def bars(*rects):
     return s
 
 
+def frame(*rects):
+    """Bars that cross, as one outline: overlapping rects show a hairline step where their edges blend twice."""
+    return Shape().fill(union_d([(x + 1.5, y + 1.5, x + w - 1.5, y + h - 1.5) for x, y, w, h in rects]), 3)
+
+
 def staff(ys):
     return bars(*((8, y, 112, 8) for y in ys))
 
@@ -156,25 +161,119 @@ RULED = {
     0x1D107: bars((80, 12, 24, 104), (56, 12, 8, 104)).disc(36, 50, 9).disc(36, 78, 9),
     0x1D116: staff((56,)), 0x1D117: staff((48, 72)), 0x1D118: staff((32, 56, 80)), 0x1D119: staff((24, 48, 72, 96)),
     0x1D11A: staff((8, 32, 56, 80, 104)), 0x1D11B: staff((16, 32, 48, 64, 80, 96)),
-    0x1D125: bars((40, 12, 16, 104), (72, 12, 16, 104)), 0x1D126: Shape().stroke(rrect_d(44, 16, 40, 96, 1), 8),
+    0x1D125: bars((40, 12, 16, 104), (72, 12, 16, 104)),
+    0x1D126: Shape().fill(rr(40, 12, 48, 104, 1.5) + " M 48 20 H 80 V 108 H 48 Z", eo=True),
+    # rests: the bars overlap by 4 so that no seam shows; the whole rest hangs from its line, the half rest stands on it
+    0x1D129: bars((16, 32, 8, 56), (104, 32, 8, 56), (20, 48, 88, 24)), 0x1D13A: bars((8, 40, 112, 8), (8, 80, 112, 8), (32, 44, 64, 40)),
+    0x1D13B: bars((8, 56, 112, 8), (32, 60, 64, 20)), 0x1D13C: bars((8, 64, 112, 8), (32, 48, 64, 20)),
     0x1D192: Shape().stroke("M 116 34 L 14 64 L 116 94", 8), 0x1D193: Shape().stroke("M 12 34 L 114 64 L 12 94", 8),
-    0x1D1A0: bars((56, 12, 12, 104)), 0x1D1C1: bars((56, 12, 10, 104)), 0x1D1C2: bars((56, 29, 10, 70)),
+    0x1D1A0: bars((56, 16, 16, 96)),
+    # mensural rests: one stroke, three, two and one staff spaces long
+    0x1D1C1: bars((56, 12, 16, 104)), 0x1D1C2: bars((56, 29, 16, 70)), 0x1D1C3: bars((56, 46, 16, 36)),
+    0x1D1C6: frame((40, 40, 48, 16), (40, 40, 16, 48)),
     # box lines and horizontal scan lines differ only by their place in the character cell
     0x23B8: bars((24, 12, 8, 104)), 0x23B9: bars((96, 12, 8, 104)),
     0x23BA: bars((16, 16, 96, 8)), 0x23BB: bars((16, 40, 96, 8)), 0x23BC: bars((16, 80, 96, 8)), 0x23BD: bars((16, 104, 96, 8)),
     # a semibrevis rest hangs from the staff line, a minima rest stands on it
-    0x1D1C4: bars((16, 56, 96, 8), (56, 60, 16, 36)), 0x1D1C5: bars((16, 56, 96, 8), (56, 24, 16, 36)),
+    0x1D1C4: frame((8, 56, 112, 8), (56, 60, 16, 28)), 0x1D1C5: frame((8, 56, 112, 8), (56, 32, 16, 28)),
+    0x1D1B6: frame((16, 80, 8, 40), (16, 88, 96, 8), (16, 104, 96, 8), (104, 8, 8, 112)),
+    0x1D1B7: frame((40, 80, 8, 40), (40, 88, 48, 8), (40, 104, 48, 8), (80, 8, 8, 112)),
+    0x1D1B8: frame((8, 32, 8, 56), (112, 32, 8, 56), (8, 40, 112, 8), (8, 72, 112, 8)),
+    0x1D1E0: frame((40, 24, 44, 32), (40, 72, 44, 32), (80, 12, 8, 104)),
+    0x1D1E1: bars((8, 36, 8, 56), (112, 36, 8, 56)) + frame((24, 36, 8, 56), (96, 36, 8, 56), (24, 40, 80, 16), (24, 72, 80, 16)),
 }
 # the chart form is a dashed box; an oval replaces the placeholder words, which were unreadable
 _NULL = bars(*((x, y, 24, 8) for y in (16, 104) for x in (16, 52, 88)), *((x, y, 8, 24) for x in (16, 104) for y in (16, 52, 88)))
 RULED[0x1D159] = _NULL + Shape().stroke(ell(64, 64, 27, 19), 10).tf(R(-20, 64, 64))
+
+
+def slant(cx, w, rise, n):
+    """Tremolo beams: one 16px bar at one 26px pitch, however many there are."""
+    s = Shape()
+    for i in range(n):
+        y = 64 + (i - (n - 1) / 2) * 26
+        s = s.fill(poly_d([(cx - w / 2, y + rise / 2 - 8), (cx + w / 2, y - rise / 2 - 8), (cx + w / 2, y - rise / 2 + 8), (cx - w / 2, y + rise / 2 + 8)]), 1.5)
+    return s
+
+
+def diagonals(cx, cy, reach, w):
+    """Two crossed bars with square ends; the font's are bent and end at uneven angles."""
+    s = Shape()
+    for deg in (45, -45):
+        s = s + Shape().fill(rr(cx - reach, cy - w / 2, 2 * reach, w, 1.5)).tf(R(deg, cx, cy))
+    return s
+
+
+def ripple(y0, folds, step, foot=None):
+    """Arpeggio line: half waves of one height; it ends in a quarter wave, or runs straight down to `foot`."""
+    k, pts = 7, [(64 + (6.5 if i % 2 == 0 else -6.5), y0 + (i + .5) * step) for i in range(folds)]
+    d = f"M 64 {y0} Q 70.5 {y0 + step * .2:.2f} {pts[0][0]} {pts[0][1]:.2f}"
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        d += f" C {x1} {y1 + k:.2f} {x2} {y2 - k:.2f} {x2} {y2:.2f}"
+    x, y = pts[-1]
+    end = f" C {x} {y + 6:.2f} 64 {y + 5:.2f} 64 {y + 13:.2f} V {foot}" if foot else f" Q {x} {y + step * .3:.2f} 64 {y + step * .5:.2f}"
+    return Shape().stroke(d + end, 8.5)
+
+
+RULED.update({
+    0x1D143: diagonals(64, 64, 64.9, 13), 0x1D145: Shape().ring(64, 64, 44.5, 12) + diagonals(64, 64, 45, 12),
+    0x1D15A: Shape().fill(rr(48, 16, 32, 96, 1.5) + " " + rr(56, 24, 16, 80, .5), eo=True), 0x1D15B: bars((48, 16, 32, 96)),
+    # the head is the whole note's, between two pairs of bars
+    0x1D15C: bars(*((x, 32, 8, 64) for x in (8, 24, 96, 112))) + turned((64, 64, 35, 24, 0), (64, 64, 14, 17, -38)),
+    0x1D162: note(44, 3), 0x1D163: note(44, 4), 0x1D164: note(44, 5),
+    0x1D16A: slant(64, 88, 28, 1), 0x1D16B: slant(64, 88, 28, 2), 0x1D16C: slant(64, 88, 28, 3),
+    0x1D183: ripple(14, 8, 12.5), 0x1D184: ripple(14, 5, 12.5, 92) + Shape().fill(poly_d([(51, 88), (77, 88), (64, 114)]), 3),
+    0x1D195: note(44, 1).tf(S(.88, .88, 64, 64)),
+    0x1D194: note(44, 1).tf(S(.88, .88, 64, 64)) + Shape().fill(rr(34, 52.5, 73, 7, 1.5)).tf(R(-30, 65, 56)),
+    0x1D199: text_shape(chr(0x1D197), 64, 64, 100, "box", 1.2).fill(rr(60, 29, 8, 70, 1.5)),
+})
+
+
+def mensural(flags=0, hollow=False):
+    """Diamond-headed note on the stem and flags of the modern notes, 4px left of centre so the stem fills a pixel at 16px."""
+    x = 60
+    diamond = lambda h, r: rpoly([(x, 98 - h), (x + h, 98), (x, 98 + h), (x - h, 98)], r)
+    s = Shape().fill(diamond(22, 2) + (" " + diamond(10.5, 1) if hollow else ""), eo=True).line(x, 12, x, 81, 10)
+    return s + note_flags(x, flags) if flags else s
+
+
+RULED.update({0x1D1BB: mensural(0, True), 0x1D1BC: mensural(), 0x1D1BD: mensural(1, True), 0x1D1BE: mensural(1),
+              0x1D1BF: mensural(2, True), 0x1D1C0: mensural(2)})
 # extra outline weight for traced signs whose thin strokes drop below a pixel at 16px, limited by the smallest counter
-HEAVIER = {0x1D1B0: 4.5, 0x1D1B6: 4.5, 0x1D1B7: 4.5, 0x1D1BB: 3.5, 0x1D1BD: 3, 0x1D1BF: 3}
-HEAVIER.update({c: 3 for c in (0x1D115, 0x1D12C, 0x1D12D, 0x1D1B8, 0x1D1D2, 0x1D1DF, 0x1D1E8, 0x1D114, 0x1D183, 0x1D184, 0x1D1A6, 0x1D1A7,
-                               0x1D1BC, 0x1D1BE, 0x1D1C0)})
-HEAVIER.update({c: 2 for c in (0x1D12B, 0x1D12E, 0x1D12F, 0x1D133, 0x1D13F, 0x1D140, 0x1D141, 0x1D142, 0x1D162, 0x1D194,
-                               0x1D195, 0x1D1E9, 0x1D1EA, 0x1D11C, 0x1D11D, 0x1D1D3, 0x1D1D5)})
-HEAVIER.update({c: 1.2 for c in (0x1D130, 0x1D131, 0x1D1D7, 0x1D1DB, 0x1D138, 0x1D139, 0x1D163, 0x1D164, 0x1D1AE)})
+HEAVIER = {0x1D1B0: 4.5}
+HEAVIER.update({c: 3 for c in (0x1D115, 0x1D12C, 0x1D12D, 0x1D1D2, 0x1D1DF, 0x1D1E8, 0x1D114, 0x1D1A6, 0x1D1A7)})
+HEAVIER.update({c: 2 for c in (0x1D12B, 0x1D12E, 0x1D12F, 0x1D133, 0x1D13F, 0x1D140, 0x1D141, 0x1D142, 0x1D1E9, 0x1D1EA, 0x1D11C, 0x1D11D, 0x1D1D3, 0x1D1D5)})
+HEAVIER.update({c: 1.2 for c in (0x1D130, 0x1D131, 0x1D1D7, 0x1D1DB, 0x1D138, 0x1D139, 0x1D135, 0x1D1AE)})
+
+
+HEAVIER.update({0x1D1A8: 3, 0x1D1D1: 2, 0x1D1D9: 2, 0x1D1DA: 3, 0x1D1DC: 2, 0x1D1E2: 3, 0x1D1E6: 1.5})
+_PETAL = "M 60 52 V 43 C 60 37 51.5 34 51.5 25.3 C 51.5 18.4 57 12.8 64 12.8 C 71 12.8 76.5 18.4 76.5 25.3 C 76.5 34 68 37 68 43 V 52 Z"
+RULED[0x1D1AF] = Shape().ring(64, 64, 13, 9)
+for _i in range(8):
+    RULED[0x1D1AF] += Shape().fill(_PETAL).tf(R(45 * _i, 64, 64))
+# signs whose traced corners and stroke ends came out uneven
+RULED[0x1D19C] = Shape().fill(rpoly([(14, 77), (66.8, 24.3), (114, 72.6), (84, 103.2), (44, 64.4), (14, 94.4)], [0.6, 2.5, 2.5, 2.5, 2.5, 0.6]))
+RULED[0x1D19D] = Shape().fill(rpoly([(14, 75.3), (57.3, 32), (89.5, 63.7), (114, 39.8), (114, 53.1), (71.2, 95.9), (38.4, 64.2), (14, 88.6)], [0.6, 2.5, 2.5, 0.6, 0.6, 2.5, 2.5, 0.6]))
+RULED[0x1D1B3] = Shape().stroke("M 18.5 81 C 42 36 86 36 109.5 81 C 80 71.5 48 71.5 18.5 81 Z", 8)
+RULED[0x1D1CF] = Shape()
+for _i, _a in ((-14, 45), (14, 45), (-14, -45), (14, -45)):
+    RULED[0x1D1CF] += Shape().fill(rr(59.5, 19, 9, 90, 1)).tf(mm(TR(_i, 0), R(_a, 64, 64)))
+# on the canvas: offsets per contour that keep the gaps open in "Ped." and the chant neumes, and the thin line that joins the two notes of a podatus
+NUDGE = {0x1D1AE: ((2.2, 0), *((-1.8, 0),) * 3), 0x1D1D1: ((-2, 0), (2, 0)), 0x1D1D7: ((-2, 0), (2.5, 2), (0.5, 0)), 0x1D1DB: ((0, 0), (-2.5, 0), (-2.5, 0), (-2, -1))}
+JOIN = {0x1D1D4: (80, 54, 87.6, 74), 0x1D1D6: (95, 44, 101.6, 60), 0x1D1DB: (41, 58, 46.1, 74), 0x1D1DD: (43, 54, 49, 72)}
+
+
+def neume(cp, size, grow):
+    d = symlib.GLYPHS[chr(cp)][1]
+    x0, y0, x1, y1 = symlib.path_bbox(d)
+    k = size / max(x1 - x0, y1 - y0)
+    marks = re.findall(r"M[^M]*", d)
+    d = " ".join(bake(m, lambda x: 64 + (x - (x0 + x1) / 2) * k + dx, lambda y: 64 + (y - (y0 + y1) / 2) * k + dy)
+                 for m, (dx, dy) in zip(marks, NUDGE.get(cp, ((0, 0),) * len(marks))))
+    if cp in JOIN:
+        a, b, c, e = JOIN[cp]
+        d += f" M {a} {b} H {c} V {e} H {a} Z"
+    return Shape()._add("fill", f'd="{d}"', symlib.path_bbox(d), grow)
 
 
 def eight(cy, cx):
@@ -212,8 +311,28 @@ def outline_shape(parts, size, grow):
     return sh
 
 
-OTTAVA = {0x1D11F: (0x1D11E, 78, 80, 18, 64), 0x1D120: (0x1D11E, 53, 80, 110.75, 66),
+OTTAVA = {0x1D11F: (0x1D11E, 78, 80, 18, 64), 0x1D120: (0x1D11E, 51, 80, 110.75, 66),
           0x1D123: (0x1D122, 78, 80, 18, 60), 0x1D124: (0x1D122, 49, 80, 109, 66)}
+
+
+def double_sharp_d(half=50, notch=16.8, straight=20, k=0.5523):
+    """One side of the square with its notch, turned four times."""
+    n, y, b = notch, -half + straight, 13.2
+    side = [("L", [(-n, -half)]), ("L", [(-n, y)]), ("C", [(-n, y + k * b), (-k * n, y + b), (0, y + b)]),
+            ("C", [(k * n, y + b), (n, y + k * b), (n, y)]), ("L", [(n, -half)]), ("L", [(half, -half)])]
+    out = [f"M {64 - half} {64 - half}"]
+    for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        out += [cmd + " " + " ".join(f"{64 + c * x - s * y:.2f} {64 + s * x + c * y:.2f}" for x, y in pts) for cmd, pts in side]
+    return " ".join(out) + " Z"
+
+
+def ottava_word(ch, size, grow):
+    """Moves the letters of 15ma and 15mb off the 5, whose bowl they touch, at the scale of the font's own setting."""
+    parts = re.findall(r"M[^M]*", symlib.GLYPHS[ch][1])
+    x0, _, x1, _ = symlib.path_bbox(" ".join(parts))
+    digits, letters = ([d for d in parts if (symlib.path_bbox(d)[0] > 470) == late] for late in (False, True))
+    return outline_shape([(" ".join(digits), False), (bake(" ".join(letters), lambda x: x + 20, lambda y: y), False)],
+                         size * (x1 - x0 + 20) / (x1 - x0), grow)
 
 
 SPIRIT_SPLIT = 940  # font units: S and P sit to the right of this in U+1F747
@@ -321,6 +440,18 @@ def draw(g, cp, style, ramp, size, grow):
         return
     if cp in RULED:
         Z(g, RULED[cp], ramp, bbox=(14, 14, 114, 114), gloss=False)
+        return
+    if cp == 0x1D111:
+        Z(g, fermata().tf((1, 0, 0, -1, 0, 128)), ramp, bbox=(14, 14, 114, 114), gloss=False)
+        return
+    if cp == 0x1D12A:  # the font's four notches all differ
+        Z(g, Shape().fill(double_sharp_d(), 1.2), ramp, bbox=(14, 14, 114, 114), gloss=False)
+        return
+    if cp in (0x1D138, 0x1D139):
+        Z(g, ottava_word(ch, size, grow + HEAVIER[cp]), ramp, bbox=(14, 14, 114, 114), gloss=False)
+        return
+    if cp in NUDGE or cp in JOIN:
+        Z(g, neume(cp, size, grow + HEAVIER.get(cp, 0)), ramp, bbox=(14, 14, 114, 114), gloss=False)
         return
     if 0x1D100 <= cp <= 0x1D1FF:
         Z(g, text_shape(ch, 64, 64, size, "box", grow + HEAVIER.get(cp, 0)), ramp, bbox=(14, 14, 114, 114), gloss=cp in SOLID_MUSIC)

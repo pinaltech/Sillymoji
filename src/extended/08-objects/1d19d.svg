@@ -3,12 +3,12 @@
   <desc id="desc-1d19d">Sillymoji musical symbol ornament stroke-3: musical symbol ornament stroke-3: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d19d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M170 -377 67 -468Q52 -482 42 -482Q35 -482 24 -470L-37 -396V-454L88 -604Q93 -609 97 -610.5Q101 -612 104 -612Q106 -612 110.5 -611Q115 -610 120 -605L243 -497L319 -588V-532L195 -381Q189 -374 181 -374Q175 -374 170 -377Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.27" stroke-linejoin="round" transform="matrix(0.2809 0 0 0.2809 24.39 202.48)" /></mask>
+    <clipPath id="s1d19d-p0-mask"><path d="M 14 75.55 C 14 75.41 14.08 75.22 14.18 75.12 L 55.55 33.75 C 56.53 32.77 58.08 32.77 59.07 33.74 L 87.75 61.98 C 88.73 62.94 90.27 62.95 91.25 61.99 L 112.98 40.79 C 113.55 40.24 114 40.43 114 41.22 L 114 52.85 C 114 52.99 113.92 53.18 113.82 53.28 L 72.94 94.16 C 71.96 95.14 70.42 95.15 69.43 94.19 L 40.17 65.91 C 39.18 64.95 37.64 64.96 36.66 65.94 L 15.02 87.58 C 14.45 88.15 14 87.96 14 87.15 Z" /></clipPath>
     <radialGradient id="s1d19d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
     <radialGradient id="s1d19d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d19d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d19d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d19d-p0-bounce)" /></g>
+    <g clip-path="url(#s1d19d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d19d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d19d-p0-bounce)" /></g>
   </g>
 </svg>

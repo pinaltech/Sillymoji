@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f5b5 desc-1f5b5">
   <title id="title-1f5b5">Screen (U+1F5B5)</title>
-  <desc id="desc-1f5b5">Sillymoji screen: screen: a wide flat screen in a silver bezel with a glowing sky-glass display on a short stand</desc>
+  <desc id="desc-1f5b5">Sillymoji screen: screen: a wide flat screen in a silver bezel with a glowing blue display with two soft hills on a short stand</desc>
 
   <defs>
     <clipPath id="s1f5b5-p0-mask"><path d="M 38 107 C 38 104.2 40.2 102 43 102 L 85 102 C 87.8 102 90 104.2 90 107 L 90 107 C 90 109.8 87.8 112 85 112 L 43 112 C 40.2 112 38 109.8 38 107 Z" /></clipPath>
@@ -19,8 +19,8 @@
     <clipPath id="s1f5b5-p5-mask"><path d="M 13 29 C 13 26.76 14.76 25 17 25 L 111 25 C 113.24 25 115 26.76 115 29 L 115 81 C 115 83.24 113.24 85 111 85 L 17 85 C 14.76 85 13 83.24 13 81 Z" /></clipPath>
     <radialGradient id="s1f5b5-p5-base" gradientUnits="userSpaceOnUse" cx="58.9" cy="45.4" r="75.48" fx="43.6" fy="32.2"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s1f5b5-p5-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="86.8" r="46.92"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
-    <filter id="s1f5b5-blur-6" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="6" /></filter>
-    <clipPath id="s1f5b5-sc7"><path d="M 13 29 C 13 26.76 14.76 25 17 25 L 111 25 C 113.24 25 115 26.76 115 29 L 115 81 C 115 83.24 113.24 85 111 85 L 17 85 C 14.76 85 13 83.24 13 81 Z" /></clipPath>
+    <clipPath id="s1f5b5-ic7"><path d="M 13 29 C 13 26.76 14.76 25 17 25 L 111 25 C 113.24 25 115 26.76 115 29 L 115 81 C 115 83.24 113.24 85 111 85 L 17 85 C 14.76 85 13 83.24 13 81 Z" /></clipPath>
+    <clipPath id="s1f5b5-ic8"><path d="M 13 29 C 13 26.76 14.76 25 17 25 L 111 25 C 113.24 25 115 26.76 115 29 L 115 81 C 115 83.24 113.24 85 111 85 L 17 85 C 14.76 85 13 83.24 13 81 Z" /></clipPath>
     <filter id="s1f5b5-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
     <mask id="s1f5b5-cs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 38 107 C 38 104.2 40.2 102 43 102 L 85 102 C 87.8 102 90 104.2 90 107 L 90 107 C 90 109.8 87.8 112 85 112 L 43 112 C 40.2 112 38 109.8 38 107 Z" fill="#FFFFFF" /><path d="M 55 92 C 55 90.88 55.88 90 57 90 L 71 90 C 72.12 90 73 90.88 73 92 L 73 104 C 73 105.12 72.12 106 71 106 L 57 106 C 55.88 106 55 105.12 55 104 Z" fill="#FFFFFF" /><path d="M 6 27 C 6 21.96 9.96 18 15 18 L 113 18 C 118.04 18 122 21.96 122 27 L 122 85 C 122 90.04 118.04 94 113 94 L 15 94 C 9.96 94 6 90.04 6 85 Z" fill="#FFFFFF" /></mask>
   </defs>
@@ -43,10 +43,13 @@
   <g id="layer-p5">
     <g clip-path="url(#s1f5b5-p5-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p5-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f5b5-p5-bounce)" /></g>
   </g>
-  <g id="layer-soft7">
-    <g clip-path="url(#s1f5b5-sc7)"><g filter="url(#s1f5b5-blur-6)" opacity="0.5"><path d="M 88 56 C 104.57 56 118 69.43 118 86 C 118 102.57 104.57 116 88 116 C 71.43 116 58 102.57 58 86 C 58 69.43 71.43 56 88 56 Z" fill="#6FF0E0" /></g></g>
+  <g id="layer-i7">
+    <g clip-path="url(#s1f5b5-ic7)"><path d="M 8 69 C 32 53 48 70 70 60 C 88 51 102 58 120 51 V 90 H 8 Z" fill="#6FF0E0" opacity="0.22" /></g>
   </g>
-  <g id="layer-hl8">
+  <g id="layer-i8">
+    <g clip-path="url(#s1f5b5-ic8)"><path d="M 8 79 C 36 66 58 83 84 72 C 98 66 108 69 120 66 V 90 H 8 Z" fill="#6FF0E0" opacity="0.26" /></g>
+  </g>
+  <g id="layer-hl9">
     <g filter="url(#s1f5b5-blur-09)" opacity="0.7"><path d="M 22 34 H 50" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></g>
   </g>
 </svg>

@@ -158,7 +158,7 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ alarm bell (Unicode 17)
-@sym("1fbfa", "alarm bell symbol: a gold bell with a red ringing arcs on both sides")
+@sym("1fbfa", "alarm bell symbol: a gold bell with two red ringing arcs on each side")
 def _(g):
     bell(g, 64, 22, 0.84)
     arcs = Shape()
