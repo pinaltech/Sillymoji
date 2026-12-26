@@ -46,7 +46,9 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A 86695b11, d25-B 49478491, d25-C da6cc586, d25-D ce684540 (each its own run since the restart; the wrapper b62acae2 is stopped, that is harmless); d25-E 48c9cd77 (launched). d25-B and d25-C ended: both move and shrink the star of Northern Cyprus (1.283 r, 0.50 r), C also evens the crescent's gaps and takes Somaliland's star from 9 to 8; South Ossetia stays. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+d25: contest judged, `polish/d25-D` won for both changed flags (Northern Cyprus, Somaliland; South Ossetia stays) and is `polish/d25-int`; spec-reviewer 2e8fa186 judges two proposals on star sizes. Then CHANGELOG, land, report section 25, `drop.sh d25`.
+Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A to D launched, E when a place is free. Run ids: see `subagent_status`.
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
@@ -150,7 +152,7 @@ faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A 86695b11, d25-B 49478491
 - d22, low priority: `2717 2718` have ragged brush ends beside the smooth `2713 2714`; `236f` bars stand 1.5px off the frame (check the chart: join or 3px apart).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
-- Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): groups 02 to 09 and flags of `regular` looked at, nothing stands out as over-detailed. One find: `1f38c` crossed flags have no poles, and its description says "with soft wave shading and periwinkle hem" twice.
+- Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): groups 02 to 09 and flags of `regular` looked at, nothing stands out as over-detailed. One find: `1f38c` has no poles on purpose (§13.4), but its description says "with soft wave shading and periwinkle hem" twice.
 
 ## For later directories
 
