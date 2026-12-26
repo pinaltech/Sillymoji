@@ -42,11 +42,11 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 | 22 | `extended/09-symbols` | 4,785 | done |
 | 23 | `extended/10-flags` | 1,128 | done |
 | 24 | `extended-preview/09-symbols` | 72 | done |
-| 25 | `web-only/10-flags` | 3 | todo |
+| 25 | `web-only/10-flags` | 3 | in progress |
 
 ## Lanes running
 
-Launched 26 December: faces-A, faces-B, faces-C, faces-P, faces-R: worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+faces-int (integration of the faces). Directory 25, contest: d25-A to d25-D run, d25-E follows when a slot is free. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 
 ## Tools of mine, outside the repo
 
@@ -180,7 +180,7 @@ Word for word: "Please do a feedback loop on the edited faces, there's huge obvi
 So: (1) look for the mistakes in `1f631 1f633 1f92a 1f644 1f640 1faea` (and `1f479`) at 900px and small, fix, review again; My own list at 900px: `1faea` eyes sag like teardrops, pupils drift apart, head like a strawberry; `1f631` hands lumpy, crossed outlines, seams end bluntly, thumbs on the mouth, fingertips at the eyes, brows too low for a scream; `1f92a` scratch on the tongue, smudged tongue edge, grin and brow squeeze the small eye;
 `1f644` cut irises with sharp corners; `1f640` brows nearly join, sharp inner ears, floating whiskers; all: visible line where the shade of the whites starts, 7px mouth heavy beside thin brows. Lesson: approve faces at 900px, not at 300.
 Both critics have answered (`../worktrees/notes/crit-1/answer.md`, `crit-2/answer.md`) and are right. Decisions: brow weights 4.7px over white eyes, 5.6px over dark eyes, 7px for anger; 8px border for all; the six faces are redrawn; about 40 others get the brows; 23 other mistakes are repaired.
-Running: `faces-A`, `-B`, `-C` (contest over the six), `faces-P` (port), `faces-R` (repairs). Briefs: `../worktrees/tools/faces2.py`. Afterwards: judge at 900px, pick per face, merge by hand (P and R touch the shared libs), cold critic again BEFORE landing, `spec-reviewer`, own commits, report.
+`faces-P` and `faces-R` are merged in `sillymoji-faces-int` (74 faces, approved). Contest judged: `1f631` B, `1f633` C, `1f92a` A, `1f644` B, `1f640` C, `1faea` C on a convex head. One artist (`faces-int`, brief `../worktrees/notes/faces-int/brief.md`) brings them over and repairs what is left. Afterwards: judge at 900px, pick per face, merge by hand (P and R touch the shared libs), cold critic again BEFORE landing, `spec-reviewer`, own commits, report.
 (2) this answers the open question: port to other faces what makes them better (at least the 8px border for brows; not what the study ruled out).
 
 ## Next steps
