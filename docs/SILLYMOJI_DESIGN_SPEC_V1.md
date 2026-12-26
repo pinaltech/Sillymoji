@@ -74,7 +74,7 @@ To prevent conflicting spatial languages inside one keyboard picker, every Silly
 
 | Render Size | Scale Factor | Primary Stroke Floor (`128px` Master) | Minimum Landmark Gap | Acceptance Standard |
 | --- | --- | --- | --- | --- |
-| **`16px`** *(Inline Chat / Reactions)* | `0.125×` | `5.8px–7.2px` hero strokes (`0.73–0.90px` rendered), `4.7px` for closed eyes and brows over white eyes; `2.0px–2.2px` secondary smiles | `12px` between major hero landmarks; `5.4px` minimum brow/eye separation (white eyes: §5.2) | Instant silhouette and emotion recognition without dark features fusing |
+| **`16px`** *(Inline Chat / Reactions)* | `0.125×` | `5.8px–7.2px` hero strokes (`0.73–0.90px` rendered), `4.7px` for closed eyes; brows: §5.3; `2.0px–2.2px` secondary smiles | `12px` between major hero landmarks; skin visible between brow and eye, except in anger | Instant silhouette and emotion recognition without dark features fusing |
 | **`24px`** *(Messaging / Picker)* | `0.1875×` | `3.5px–4.5px` secondary structural elements (`0.66–0.84px` rendered) | `6px` between sub-elements | Honey-to-amber transition, soft bottom bounce, dual catchlights, and pool glints read cleanly |
 | **`48px–128px`** *(Jumbo / Hero UI)* | `0.375×–1.0×` | `1.2px–2.5px` specular bevels, fracture lips, and meniscus ripples | Full multi-layer craft | Feathered ridge sheens, translucent socket halos, amber eye caustics, and warm contact shadows feel silky and tactile |
 
@@ -276,16 +276,16 @@ Sillymoji's expressive consistency relies on strict structural separation betwee
 | --- | --- | --- |
 | **Head Silhouette** | Pure mathematical circle (`cx="64" cy="64" r="56"`, ratio `1.00`) | Elongated natural vertical oval (`rx/ry ≈ 0.81–0.83`; e.g., `17 × 21` adults, `15 × 18` children in group scenes) |
 | **Eye Detail** | Full glossy lenses (amber caustics, lower-crescent halos, dual catchlights) or sculpted open-ended closed arcs | **Minimal clean ovals:** simple 2-stop warm plum (`#2D1324` → `#451F38`), **zero halos, zero caustics, zero catchlights** |
-| **Mouth Weight** | Plump `6.8px–7.4px` clipped beveled capsules (closed) or richly framed D-cavities (open) | **Thinner, delicate smiles:** `2.0px–2.2px` round-capped solid `#3B1A2E` strokes in multi-person scenes (`2.8px–3.4px` on solo busts) |
-| **Eyebrows** | Expressive `6.6px–7.2px` clipped beveled capsules whenever emotion calls for them (`4.7px` over white eyes, §5.2) | Omitted on neutral multi-person/family portraits to keep micro-scale readability spotless |
+| **Mouth Weight** | Plump `6.8px–7.4px` clipped beveled capsules (closed; a flat one centred at `y = 84` or `92`, since at `88` it smears over two pixel rows at `16px`) or richly framed D-cavities (open) | **Thinner, delicate smiles:** `2.0px–2.2px` round-capped solid `#3B1A2E` strokes in multi-person scenes (`2.8px–3.4px` on solo busts) |
+| **Eyebrows** | Expressive clipped beveled capsules whenever emotion calls for them (weights: §5.3) | Omitted on neutral multi-person/family portraits to keep micro-scale readability spotless |
 | **Ears & Neck** | Always omitted (clean floating sphere) | Included as soft lineless tinted ovals (`sfam-skin-ear`) and subtle curved collar shadows |
 
 ### 5.2 The Four-Tier Eye System
 
-1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFFBEC` at `76%`, §14.1), shaded cocoa-plum with `#E08A55` (`54%`) caustic + `#2A0E18` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights. **Eyes with whites** (`😱 😳 🤪 🙄 🙀 👹 🫪`, `white_eye()` in `scripts/smileys/lib_lane_A.py`) set a smaller lens, without the halo, as the iris of a plain white oval (bent by the lens on `🫪`): no outline, no hem, shaded only at the bottom or under an overlapping brow. The iris keeps at least `1.5px` of white all round or is clearly cut by the edge (`🙄`), never tangent, and its catchlight stays whole. *Layout of these faces* (`👹` is exempt: angry brows press on the eyes, stay heavy and may reach the edge): brows are `4.7px` thick as drawn, since heavier ones make fear look stern and half of the `7px` mouth line fades at `16px`. Brows, eyes and mouth keep `8px` (scaled with the face) to the edge of the face; hands, tears and a hanging tongue may cross it. Shorten a brow before moving it in, or the pair reads as one bar, and move brow and eye together so that skin stays between them. A flat mouth is centred at `y = 90–91` (at `88` it smears over two pixel rows at `16px`), blush at `x = 28` and `100`.
+1. **Tier 1 — Oversized Expressive Hero Eyes (`🥺 🥹 😨`):** Plump vertical ovals (`rx="15" ry="16.5"`) centered slightly below equator (`cy="68.5"`, `14px` bridge gap). Framed underneath by the lower-crescent cream-pink halo (`#FFFBEC` at `76%`, §14.1), shaded cocoa-plum with `#E08A55` (`54%`) caustic + `#2A0E18` (`36%`) Fresnel rim, and finished with large `-22°` upper-left oval + lower-right dot catchlights. **Eyes with whites** (`😱 😳 🤪 🙄 🙀 👹 🫪`, `white_eye()` in `scripts/smileys/lib_lane_A.py`) set a smaller lens, without the halo, as the iris of a plain white oval (on `🫪` a round ball shaded along its whole rim): no outline, no hem, shaded only at the bottom or under an overlapping brow, with no visible line where the shade starts. The iris is whole, with white all round: cut by the edge with no lid over it, it looks like a clipping mistake. Only a brow may cover it (`👹`).
 2. **Tier 2 — Standard Friendly Hero Eyes (`😀 🙂 🫫`):** Compact vertical ovals (`rx="8.6–8.8" ry="11.5–11.6"`, `cy="52–58.5"`). Subtle lower-crescent halo (`62%`), cocoa-plum base, amber lower glow (`46%`), and scaled dual catchlights (`rx="2.9" ry="3.7"` oval + `r="1.6"` dot).
 3. **Tier 3 — Open-Ended Tubular Closed Hero Eyes (`😭 😊 😌`):** Built using the **Clipped Feathered Tubular Ink** recipe—clean, open-ended rounded-cap capsule arcs (never pinched into sharp almond tips, and never curling closed at the ends).
-* *Differentiating Closed Eyes from Eyebrows:* When both appear together (as in `😭`), closed eyes remain unmistakably distinct from eyebrows through three simultaneous cues: (a) **sleeker stroke thickness** (`~4.7px` after the §14.2 closed-eye scale, vs. `6.6px–7.2px` brows), (b) **symmetric upward arch (`⌒`)** spanning `~24px` over the eye socket vs. the angled, one-sided brows (`~23–25px`), and (c) **horizontal alignment** directly above the cheek/tear origin with `>= 10px` vertical breathing room below the brows.
+* *Differentiating Closed Eyes from Eyebrows:* When both appear together (as in `😭`), closed eyes remain unmistakably distinct from eyebrows through three simultaneous cues: (a) **sleeker stroke thickness** (`~4.7px` after the §14.2 closed-eye scale, vs. `6.6px` brows), (b) **symmetric upward arch (`⌒`)** spanning `~24px` over the eye socket vs. the angled, one-sided brows (`~23–25px`), and (c) **horizontal alignment** directly above the cheek/tear origin with `>= 10px` vertical breathing room below the brows.
 
 
 4. **Tier 4 — Minimal Secondary Eyes (`👨‍👩‍👧‍👦 👩 👨 👧 👦`):** Clean vertical ellipses (`rx="2.3–2.45" ry="2.9–3.15"` in group scenes; `rx="3.6" ry="4.6"` on solo busts) filled with a quiet two-stop warm-plum gradient (`#2D1324` → `#451F38`). Zero catchlight dots, zero lower halos, zero caustics.
@@ -301,7 +301,7 @@ Heavy-lidded and half-lidded eyes (`😒 😏 😔 😓 🤒 🤢 🤥 🫩`) ca
 
 ### 5.3 Eyebrow Curvature Taxonomy
 
-Every eyebrow in Sillymoji is a single continuous quadratic Bezier (`Q`) converted to a uniform `6.6px–7.2px` closed rounded capsule (`4.7px` over white eyes, §5.2) with clipped upper-ridge sheen. Zero S-waves, zero tapered calligraphy tips, zero upturned outer hooks.
+Every eyebrow in Sillymoji is a single continuous quadratic Bezier (`Q`) converted to a closed rounded capsule of even weight with clipped upper-ridge sheen: about `5.6px` over dark eyes, `4.7px` over white eyes and glasses, `7px` in anger (`😠 😡 😤 🤬 😈 👿 😾`). `😭` keeps `6.6px`, so that its brows differ from its closed eyes. Except in anger, a brow is lighter than the mouth line. Zero S-waves, zero tapered calligraphy tips, zero upturned outer hooks. **Border:** brows, eyes and mouth keep `8px` (scaled with the face) to the edge of every hero face; hands, tears, tongues and props may cross it. Shorten a brow before moving it in, or the pair reads as one bar; shorten an angry one from its outer end only, so that it still presses on the eye. `raised()`, `worried()` and `angry()` in `scripts/smileys/lib_lane_A.py` do this. `👹 👺` are exempt from weight and border.
 
 **Pair Rule (mandatory):** Eyebrows always come as a matched **pair or not at all**. A single lone brow is banned—it reads as a missing feature. One-sided emotions (smirk `😏`, wry `😼`, woozy `🥴`) are expressed by *differentiating* the two brows (one raised arch + one lower flat/tilted brow, offset `>= 8px` vertically), never by deleting one. Glyphs whose eyes are squeezed into chevrons or closed arcs that occupy the brow zone (`😆 😂`) omit brows entirely. There are no exceptions: even hand-covered faces (`🫣`) keep both brows, with the covered side's brow riding just above the fingertips. `bun run lint` enforces exactly 2 brow capsules per `layer-eyebrows` (`eyebrow-pair`).
 
@@ -315,7 +315,7 @@ Open mouths are the #1 source of uncanny-valley artifacts in vector emoji design
 
 1. **Clean D-Shape Cavity with Plum Lip Framing:** The mouth silhouette uses a gentle, happy downward-dipping upper curve (`Q 64.0 75.2` from `y=71.9` corners) sweeping into a deep friendly U-curve bottom (`y=103.8`). Always stroke the mouth path *inside* its own `<clipPath>` with `#3F1824` (`stroke-width="2.6"`) so the upper lip cleanly frames the teeth and prevents a pasted-denture look. Never put a pale white rim outside the mouth.
 2. **Slim, Tucked Upper Tooth Bar:** Teeth sit recessed inside the upper mouth rim (`~6.5px` visible height, `#FFFFFF` → `#DDE3F3`) following the exact gentle smile curve, casting a soft `32%` `#1D0B17` shadow (`blur 1.1`) onto the cavity directly underneath. Never draw vertical tooth divider lines and never let teeth exceed `28%` of total mouth height. Clenched mouths (two tooth rows with a bite line: `😁 😫 😬 🥶`) are the exception: they carry short, pale tooth ticks that touch neither the lip nor the bite line.
-3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`) shaded in warm coral (`#FFA595` → `#FF7A72` → `#DB4A55`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
+3. **Smooth Single-Arch Tongue:** Always use one clean, friendly rounded dome (`<ellipse cx="64" cy="102.8" rx="19.5" ry="10.4" />`), rising from the floor of the mouth where the lip line cuts it, shaded in warm coral (`#FFA595` → `#FF7A72` → `#DB4A55`). Never use double-humped heart/cleft tongue shapes or harsh floating white gloss spots inside the mouth.
 4. **Wailing Open Mouth (`😭`):** Rounded vertical teardrop cavity (`25 × 25.5`, `x: 51.5..76.5`, `y: 76.4..102.0`) with a single smooth lower coral tongue dome (`rx="11.5" ry="7.6"`), leaving `~9px` chin clearance above bottom tear pools.
 
 ### 5.4b Cheek-Hugging Tears & Sweat (`😂 🤣 😹 😢 😿 🥲`; sweat `😅 😥 😓 😰 🥵`)
@@ -349,7 +349,7 @@ All single-eye and tears-of-joy tears (everything except the `😭` waterfall/po
 ### Group-by-Group Production Directives
 
 1. **Smileys & Emotion (`172`):** Anchor every face on the shared honey sphere of the reference faces (`1f979`, `1f600`, `1f60a`, `1f62d`, `1faeb`). Swap base ramps for non-yellow states (`🥶` Blue, `🥵` Red-Tangerine, `🤢` Green, `😈` Purple).
-* *Distorted Face (`🫪`, `1faea`, Emoji 17.0):* A shocked face seen through a fisheye lens, and an exception to the `r=56` circle. One radial map (`fisheye()`) bends outline, whites, brows and mouth, so the middle swells and the rim shrinks. The outline is a smooth, symmetrical egg, broadest at the eyes. Two equal white eyes, the largest of the set, nearly meet and look up, with the irises whole inside the white (cut by the edge they read as `🙄`). Raised brows, and a tiny round open mouth: a flat one reads as `😳`, a wavy one or a lumpy outline as queasy.
+* *Distorted Face (`🫪`, `1faea`, Emoji 17.0):* A shocked face seen through a fisheye lens, and an exception to the `r=56` circle. The head (`swollen_head()`) is convex all round, broad at the eyes and a little narrower at a soft chin: hollow sides read as an alien, an even oval as a squashed ball. Two equal round eyeballs, the largest of the set, nearly meet, and their small irises look up. Raised brows bend round them, and the mouth is open: a flat one reads as `😳`, a wavy one as queasy.
 * *Cracking Face (`U+1FAEB`, Emoji 18.0):* Composed `🙂` expression (`Tier 2` eyes + closed smile capsule) on a sphere with four holes broken out of the rim along the diagonals (over a quarter of the sphere, deepest at the upper right and lower left), one jagged remnant of each slab drifting beside its hole (`28%–45%` of the hole, the rest is gone), and long tapered cracks running in from the breaks, in flat plum ink (R15).
 * *Heart Family (`❤️` + 11 colorways):* Unified plump master silhouette (`107 × 97`, soft rounded apex at `y=113.5`), swapping only the `<defs>` ramp per color.
 
@@ -403,7 +403,7 @@ Eleven finalized production SVGs are the **original reference emojis**. They anc
 | **`1f3b8.svg`** | `U+1F3B8` | **Object Anchor:** Guitar. Diagonal figure-eight orange body, plum sound hole and rosette, fretted wood neck, steel pegs and strings (§20) | `15..111 × 10..116` (Zero bleed) |
 | **`1f1fa-1f1f8.svg`** | Flag RIS | **Flag Anchor:** Flag: United States. Shared `116 × 84` waving cloth, simplified heraldry (7 stripes, 13 rounded stars), wave shading pass, periwinkle hem (§13) | `6..121 × 22..105` cloth; shadow tail clipped to `4..124` (§13.1) |
 
-The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). The slightly wider, unclipped eye halo of `1f600 1f979 1faeb` and `1f97a` is locked too; never copy it to another face (§14.1). Exception: the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
+The first seven anchors are frozen masters: their geometry is fixed, and their colours follow the `face`, `eye` and `mouth` tokens (§4.1–4.2). The slightly wider, unclipped eye halo of `1f600 1f979 1faeb` and `1f97a` is locked too; never copy it to another face (§14.1). Exceptions: the brows of `1f62d` and `1f979` follow §5.3, and the closed-eye groups of `1f60a` and `1f62d` carry the §14.2 closed-eye scale as a `transform` about each arc's centre, so they match the generated faces. `1fae0`, `1f35d`, `1f3b8`, and `1f1fa-1f1f8` stay generator-built so shared-helper fixes still reach them; after touching `lib_lane_A.py`, `objlib.py`/`symlib.py`, or `flaglib.py`, re-inspect these four before changing any other glyph.
 
 ### Shared Honey-Sphere Implementation (quoted from `1f97a.svg`; identical in `1f979.svg` and every yellow face)
 
@@ -426,10 +426,10 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
       <ellipse cx="86" cy="68.5" rx="15" ry="16.5" />
     </clipPath>
     <clipPath id="s1f97a-clip-brow-l">
-      <path d="M 26.33 42.96 Q 37.27 40.90 44.00 32.54 A 3.60 3.60 0 0 1 49.60 37.06 Q 41.13 47.50 27.67 50.04 A 3.60 3.60 0 0 1 26.33 42.96 Z" />
+      <path d="M 28.47 43.25 Q 38.50 41.34 44.73 33.64 A 2.80 2.80 0 0 1 49.07 37.16 Q 41.50 46.46 29.53 48.75 A 2.80 2.80 0 0 1 28.47 43.25 Z" />
     </clipPath>
     <clipPath id="s1f97a-clip-brow-r">
-      <path d="M 84.00 32.54 Q 90.73 40.90 101.67 42.96 A 3.60 3.60 0 0 1 100.33 50.04 Q 86.87 47.50 78.40 37.06 A 3.60 3.60 0 0 1 84.00 32.54 Z" />
+      <path d="M 83.27 33.64 Q 89.50 41.34 99.53 43.25 A 2.80 2.80 0 0 1 98.47 48.75 Q 86.50 46.46 78.93 37.16 A 2.80 2.80 0 0 1 83.27 33.64 Z" />
     </clipPath>
     <clipPath id="s1f97a-clip-mouth">
       <path d="M 52.40 97.71 Q 64.00 86.09 75.60 97.71 A 3.60 3.60 0 0 1 70.40 102.69 Q 64.00 95.51 57.60 102.69 A 3.60 3.60 0 0 1 52.40 97.71 Z" />
@@ -534,18 +534,18 @@ Every circular face in Sillymoji clones `<defs>` prefixes (`s[codepoint]-*`) and
   
   <g id="layer-eyebrows">
     <g id="brow-left">
-      <path d="M 27.0 48.2 Q 39.2 45.9 46.8 36.5" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
+      <path d="M 29.0 47.7 Q 40.0 45.6 46.9 37.1" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
       <g clip-path="url(#s1f97a-clip-brow-l)">
-        <path d="M 26.33 42.96 Q 37.27 40.90 44.00 32.54 A 3.60 3.60 0 0 1 49.60 37.06 Q 41.13 47.50 27.67 50.04 A 3.60 3.60 0 0 1 26.33 42.96 Z" fill="#3B1A2E" />
-        <path d="M 27.0 44.3 Q 38.6 42.0 45.8 33.0" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.0" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
+        <path d="M 28.47 43.25 Q 38.50 41.34 44.73 33.64 A 2.80 2.80 0 0 1 49.07 37.16 Q 41.50 46.46 29.53 48.75 A 2.80 2.80 0 0 1 28.47 43.25 Z" fill="#3B1A2E" />
+        <path d="M 29.0 44.3 Q 39.5 42.2 46.1 34.0" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
       </g>
     </g>
 
     <g id="brow-right">
-      <path d="M 81.2 36.5 Q 88.8 45.9 101.0 48.2" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
+      <path d="M 81.1 37.1 Q 88.0 45.6 99.0 47.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f97a-blur-shadow)" />
       <g clip-path="url(#s1f97a-clip-brow-r)">
-        <path d="M 84.00 32.54 Q 90.73 40.90 101.67 42.96 A 3.60 3.60 0 0 1 100.33 50.04 Q 86.87 47.50 78.40 37.06 A 3.60 3.60 0 0 1 84.00 32.54 Z" fill="#3B1A2E" />
-        <path d="M 82.2 33.0 Q 89.4 42.0 101.0 44.3" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="3.0" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
+        <path d="M 83.27 33.64 Q 89.50 41.34 99.53 43.25 A 2.80 2.80 0 0 1 98.47 48.75 Q 86.50 46.46 78.93 37.16 A 2.80 2.80 0 0 1 83.27 33.64 Z" fill="#3B1A2E" />
+        <path d="M 81.9 34.0 Q 88.5 42.2 99.0 44.3" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1f97a-blur-ridge)" />
       </g>
     </g>
   </g>
@@ -846,19 +846,15 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
 
 ### 14.2 Expression Construction Rules
 
-* **Tilted expressions** (`🤣`; also the rotated smile of `🙃` and the head-shaking faces): rotate the *features group* only (eyes, brows, mouth, blush). If glossy eyes rotate with it, turn their catchlights back with `eye(tilt=…)`. `🤪` tilts only its mouth and tongue (`27°` to the left); its mismatched white eyes stay upright, with pupils pointing in opposite directions. The face base gradient and bounce stay **un-rotated** so the `315°` key light never moves. Liquids (tears) live in **world space** so they fall down-and-outward whatever the tilt.
+* **Tilted expressions** (`🤣`; also the rotated smile of `🙃` and the head-shaking faces): rotate the *features group* only (eyes, brows, mouth, blush). If glossy eyes rotate with it, turn their catchlights back with `eye(tilt=…)`. `🤪` tilts only its mouth and tongue (`20°` to the left); its mismatched white eyes stay upright, with pupils pointing in opposite directions. The face base gradient and bounce stay **un-rotated** so the `315°` key light never moves. Liquids (tears) live in **world space** so they fall down-and-outward whatever the tilt.
 * **Squeezed chevron eyes** (`🤣 😆 😝`): a single `>`/`<` stroke `≈7px` with round caps and joins, masked sheen (§12.1), `+1.7px` soft shadow.
 * **Brow omission is deliberate** on faces whose meaning is carried by the mouth or eyes alone. `🫤` (face with diagonal mouth) has **no eyebrows**: the lopsided mouth is the entire expression, and a lone raised brow made it read as `🤨`.
 * **Kiss mouths** (`😗 😘 😙 😚 😽`): one plum ink stroke with two lobes pushed to the right, from `kiss_d()` in `scripts/lib/mouths.py`. The lower lip is the smaller lobe, so it does not read as a digit 3. Never a ring or an open oval: those read as a gasp or a doughnut.
 * **Hands on faces** (`🤭 🫢 🫣 🤫 🤔 🫡 🤗`): hands use the yellow skin ramp shaded to a **deeper amber edge** so they separate from the yellow face, cast a soft contact shadow onto the face, follow §15.3 staggered-finger anatomy, and must **not** cover features the emoji is meant to show (`🤗` hands sit outward and low so the open smile stays visible).
-* **Hand shapes on faces:** every hand on a smiley is built from one of two helpers in `scripts/smileys/gen_lane_A.py`. Stacked horizontal finger bars are banned here too (§15.5 C.12).
-  * `face_flat_hand()`: the back of a flat hand with the four fingers held together side by side, the palm drawn last over their roots, and the thumb along the index side. Used for `🫡 🤭 🫢 😱 🥱`.
-  * `face_point_fist()`: a palm-view fist with the index raised. The curled fingers are staggered knuckle stubs side by side, and the thumb folds across them. Used for `🤔 🤫`.
-  * No white gloss blobs on skin (`🫣`).
-  * **Edge line:** yellow on yellow needs more than a shadow. `hand_v2()` draws a translucent burnt-orange edge (`HAND_EDGE`, `1px` visible at `80%`, `60%` between digits) behind the whole hand and beside each digit that lies on another part. The palm gets no edge where it covers the finger roots. Monkey hands get a thinner one (`~0.8px`) in dark brown. The heavier `1.6px` line dates from the glossy ramps; on matte faces it reads as a sticker outline. Never drop the line altogether: without it the hands melt into the face at `48px`. This is the one exception to §12.7.
-  * `😱` hands follow the cheek contour (wrists in, fingertips out). `🥱` holds a hand in front of the lower half of the open mouth and has no tear.
-  * `face_flat_hand(split=…)` parts the fingertips into a V between middle and ring finger while the roots stay inside the palm. `🫣` uses it so the eye peeks through the gap; `🤗` uses a slight split for open, offered hands (neither is hand-built with crease lines).
-* **Tongue out (`😛 😜 😝 🤪 😋 🥵`):** use `tongue_out()` (or `grin_tongue()` for the standard grin). The tongue is one shape swept along a root-bend-tip curve. Its broad base lies on the mouth floor under the lip seam and fades into the throat; it narrows where it crosses the lower lip, covers the seam there, then swells to a rounded tip. The berry edge line (`1.1px`) exists only outside the mouth and fades in at the lip. No sheen stroke: the tongue is matte. Rejects: a closed outline visible inside the cavity (reads as a sticker), and a tab pasted under a closed smile line. `😋` is the one closed mouth: its tongue starts at the middle of the ink line, laps over the lower half of it, runs square to the curve at that point, and is shaded where the lips part (`cast=`). Animals follow the same logic: `🐶 🦮` have an open mouth behind the tongue.
+* **Hand shapes on faces:** every hand on a yellow face comes from `scripts/smileys/hands.py`: one union of parts under one gradient, never a palm laid over the fingers like a plate. Where a digit runs over the hand, its contour goes on as a crease that thins to nothing. Stacked horizontal finger bars are banned here too (§15.5 C.12); only the curled fingers of `🤔` lie in a row, each shorter than the one above.
+  * **Edge line:** one opaque line (`EDGE`, `1px` visible) runs round the union, the same on and off the face. Without it the hands melt into the face at `48px`; at `1.6px` it reads as a sticker outline. Monkey hands get a thinner one (`~0.8px`) in dark brown. This is the one exception to §12.7.
+  * Hands on the cheeks (`😱`) press on them, heel at the jaw and fingertips up, with `2px` of skin to the eyes and `4px` to the mouth. `🫡` salutes with the right hand, on the left of the picture. `🥱` holds a hand in front of the lower half of the open mouth and has no tear.
+* **Tongue out (`😛 😜 😝 🤪 😋 🥵`):** use `tongue_out()` (or `grin_tongue()` for the standard grin). The tongue is one shape swept along a root-bend-tip curve. Its sides are near parallel: it is widest where it crosses the lower lip and covers the seam, then narrows a little to a round tip. Fill, edge line and crease fade in together inside the mouth, so no back end shows and no line starts or ends on the skin. No sheen stroke: the tongue is matte. Rejects: a closed outline visible inside the cavity (reads as a sticker), a waist at the lip (a slab of meat), and a tab pasted under a closed smile line. `😋` is the one closed mouth: its tongue comes out from under the ink line, which is drawn over it and shades it (`cast=`). Animals follow the same logic: `🐶 🦮` have an open mouth behind the tongue.
 * **Sibling grins must differ at `16px`:**
   * `😃` has visibly bigger eyes than `😀` (`rx 10.6 × ry 15.2` vs. Tier-2).
   * `😁` and `😄` have smiling closed-eye arcs, never open eyes.
@@ -866,18 +862,18 @@ Review feedback showed the cream socket halo reading as "white overlapping the r
   * `🤭` giggles: smiling arcs and blush behind the hand.
 * **Winks (`😉 😘 😜`, brand icon):** the closed eye is sized and placed from the open lens beside it (`rx`, `ry`, centre `cy`), never drawn at full both-eyes-closed size. Build it with `wink_eye()` in `scripts/smileys/gen_lane_A.py`: arc apex at `cy − 0.35·ry` (about `4px` above the lens centre), chord `2·rx + 1` (the lens width), rise `ry`, ink `r = 2.8`. A full-size arc (`w 22`, `r 3.4`) with its apex below the lens centre reads as a dropped, heavier eye. The chord floor keeps the arc at the R1 `21%` minimum.
 * **Closed-eye pairs** (smiling arcs `😄 😁 😂 😊 🥰 😋 🤗 🤭 😙 🥳 😸 😽`, downward arcs `☺️ 😚 😮‍💨 😌 😪 😴 😞 🥱 🤤`) use the same smaller scale: chord `×0.83`, rise `×0.8`, ink radius `×0.8` against the old `22px`/`r 3.6` arcs (`CLOSED_*` in `gen_lane_A.py`, `closed_arcs()` in `gen_lane_B.py`). Each arc keeps its visual centre, so the eyes do not move. Downward arcs add `1px` to the chord to stay above the R1 `21%` floor. Squeezed chevrons and line eyes (`😆 😝 🤣 😑`) are not closed arcs and keep their size.
-* **Closed eyes never sit under brows** (`😮‍💨 😞`): two dark bars per eye read as stacked brows (§5.2). `😞` shows disappointment with drooping closed arcs and a frown alone. Exceptions: `😭` (§5.2) and `🤤`, whose raised brows arch the opposite way to the closed eyes and keep `>= 10px` of clear skin above them.
+* **Closed eyes never sit under brows** (`😮‍💨 😞 🤤`): two dark bars per eye read as stacked brows (§5.2). `😞` shows disappointment with drooping closed arcs and a frown alone. The one exception is `😭` (§5.2).
 * **`😩` is half-lidded** (brows act as lids, no lid stroke), so it differs from the wide-eyed `😨` at `16px`.
 * **Props never shrink the face.** A face that carries a prop (Zzz, party hat, halo, hearts, hair puffs, tufts, mask straps; also `👺 🤡 😷`) stays at scale `≥ 0.88` (`r ≥ 49`) and lets the prop overlap the face or use the trim zone. Only the head-motion faces (`🙂‍↔️ 🙂‍↕️`), whose arcs need the side margin, go down to `0.76`. A face at `0.8` or less next to its siblings reads as a different, smaller emoji.
 * **Marks that sit on the UI background, not on the face, use a mid-value colour.** The head-motion arcs of `🙂‍↔️ 🙂‍↕️` are rose `#F25782` with a `#FFC2D3` ridge, the same colour as the People motion lines. Plum face ink is reserved for features drawn on the face, because it disappears on `#1E1F22`.
 * **Near-black objects get an inner rim.** `🖤` carries a periwinkle (`#B3BCFF`, `50%`, `5px`, `blur 1.2`) rim stroke clipped inside the heart and shifted up-left, so only the lower-right edge (away from the key light) lights up. It separates the heart from dark UI at `16px` and never haloes on white.
-* **Steam and breath puffs (`😤 😮‍💨`)** sit clear of the mouth corners. `😤` steam leaves two small nostrils as thin jets that swell into puffs over the cheeks, never as loose clouds.
+* **Steam and breath (`😤 😮‍💨`):** `😤` has two small nostrils on the skin; just below each, a thin jet starts and swells into a puff over the cheek, clear of the mouth corners. The breath of `😮‍💨` starts at the lips, with no skin between. Never loose clouds.
 * **Folds in clouds on faces (`😶‍🌫️ 😮‍💨 😤`):** a few tapered folds show that the lobes overlap. Each fold starts at a notch in the outline, follows the rim of the front lobe for about `40–60°` over the lobe behind it, and fades to a point. Use periwinkle (`#A7B2DB` or the cloud's own hem colour), at most `2px` wide, and at most one fold per notch. Stagger the notches: folds that face each other read as a ring, and folds in line read as an S. No full circle arcs and no fold that starts inside the cloud.
 * **Props that overflow** (hats, hearts, clouds, tissues, tears) may use the `4..124` trim zone but must keep every blur tail inside the guard (§12.2).
 
 ### 14.3 Cat, Monkey and Creature Faces
 
-* **Cat ears are part of the head silhouette.** Ear bases are tucked **inside** the head circle and the outer ear edge leaves the circle **tangentially**. A flat "shelf" where an ear meets the cheek is a rejection. Inner ear = pink gradient; whiskers = `2` strokes per side, `≥2.4px`, warm brown.
+* **Cat ears are part of the head silhouette.** Ear bases are tucked **inside** the head circle and both ear edges run into the head in a soft bend, with no straight line from tip to cheek and no hollow under the ear. A flat "shelf" where an ear meets the cheek is a rejection. Inner ear = pink gradient with round corners, ending before the skull. Whiskers = `2` per side in opaque warm brown, `2.6px` at a round root on the cheek and tapering to a point outside the face.
 * Monkey faces: brown plush ramp (Brown/Wood family), cream muzzle and eye patches, plum eyes with Tier-2 catchlights; hands are plump mitten hands with **unambiguous coverage** (eyes / ears / mouth). Finger seams run only between the touching fingers and stop at the palm's top edge, and there is no thumb crease (§15.5 D.15). The two hands touch only at an edge: `🙈`'s thumbs point outward, and `🙊`'s hands meet fingertip to fingertip over the mouth with the thumbs tucked, never crossing (§15.5 E.16).
 * Creature faces (`👹 👺 👽 👾 🤖 💩 🤡 👻`): follow the same sphere and bounce logic with their own colour family; white elements on the outline carry the periwinkle hem. `👺`'s long nose grows from a broad base with one nostril between the eyes and tapers to a small rounded tip at the lower-left edge of the face. It has no bulb, and it stays clear of the pupils and the mouth. It is lit a step brighter than the face and casts a deep shadow, so it reads as a protruding snout rather than a capsule stuck on. Its gold eyes are `28 × 25` with plum pupils of `13.2 × 15.6`.
 * **Detail on creature faces goes on hard or layered parts, not on blank skin, fur or cloth.** Horns carry three tapered growth ridges, the same set on `😈 👿 👹`. `💀` has one unbranched crack from the crown edge, and `☠️` inherits it. `💩` has fold grooves along its tiers, `👺` has two strands in each white brow, and `🤖` has corner rivets, an antenna collar and grooved ear bolts. Tried and removed: crown stripes on the cat faces (they read as claw marks, then as stuck-on tabs, and crowd the brows of `🙀 😿`), hem folds on `👻` (a bib, then tusks) and curl seams on `🤡` hair (dirt, because only a sliver of hair shows).
@@ -945,7 +941,7 @@ A full render review of every hand found the same handful of construction mistak
 5. **`ext` must survive re-placement.** Two-hand compositions copy parts through `placed()`/`xf_part()`, which must carry the `ext` flag; check two-hand glyphs (`🙌 👐 🤲 👏`) after any change to the hand kit.
 
 6a. **A digit's shading only shows where that digit is visible (enforced in `render_skin`).** Each digit's shade stroke is masked to the digit minus every part drawn after it, with a feathered (`blur 1.8`) edge. Without this mask, the shading of a finger or thumb that is `ext` (under the palm) painted straight through the palm, and the digit read as lying on top of the hand.
-6b. **One continuous body gets one gradient.** If a body is split into several groups only for draw order (the heel of a side-on fist and the thumb pad drawn over the finger rolls, or `💪`'s arm and its fist), give them the same `Group(share=...)` key. They then share one gradient box, so the join shows no colour seam. That body's contact shadow lands only on the parts it actually covers (`shadow_on=`), never on its own other half. The smiley hands (`hand_v2`) use one gradient box for the whole hand for the same reason.
+6b. **One continuous body gets one gradient.** If a body is split into several groups only for draw order (the heel of a side-on fist and the thumb pad drawn over the finger rolls, or `💪`'s arm and its fist), give them the same `Group(share=...)` key. They then share one gradient box, so the join shows no colour seam. That body's contact shadow lands only on the parts it actually covers (`shadow_on=`), never on its own other half. The smiley hands use one gradient box for the whole hand for the same reason.
 
 **B. Thumbs**
 
@@ -954,7 +950,7 @@ A full render review of every hand found the same handful of construction mistak
 8. **A folded thumb is short and flat** (`thumb_fold()`): it lies across the curled index/middle fingers and ends around the middle finger. It is never a long diagonal sausage, and never ends in a round bulb at either end. Such a thumb reads as phallic, which happened on `✊`.
 9. **The back view tucks the thumb along the side** of the hand (no thumb across the back). It is `ext`, drawn *under* the back of the hand, so only its outer curve shows past the edge (`👆 👇 👈 👉`).
 9a. **A loop made by two digits (`👌`) sits outside the palm.** The index curls out of the palm's upper-left edge and the thumb rises from the thenar side, meeting at the far side with a clear hole. Both roots are inside the palm, and the loop chains carry no sheen. A loop centred on the palm edge is half covered and reads as a knob.
-9b. **A folded thumb on a smiley fist (`🤔 🤫`)** follows rules 2, 3 and 8.
+9b. **A folded thumb on a smiley fist (`🤫`)** follows rules 2, 3 and 8.
 
 9c. **Wrists.** A hand without a sleeve has no wrist: the palm closes in the rounded heel of rule 7. A hand with a cuff always has one: the palm narrows into a straight wrist that runs **inside** the cuff, and the cuff is drawn over it (`👆 👇 👈 👉 🫱 🫲 🫳 🫴 🤛 🤜 🫵`). A ball-shaped palm resting against a sleeve is a reject. Every cuff carries one hem seam (`hem_seam()`): a single line in the ramp's shadow colour, `1.5px`, opacity `.42`, parallel to the opening the hand comes out of, at 30% of the cuff's depth and clipped to the cuff. No buttons, stitches or second line.
 
@@ -982,7 +978,7 @@ A full render review of every hand found the same handful of construction mistak
 
 **F. Review gate (required before a hand change is accepted)**
 
-* **Automated audit:** `build_pose()` runs `audit_pose()` on every lane B hand and body pose and refuses to write the glyph if a group has an ellipse centred on its palm after the palm (thenar disc, A.4), or a digit longer than `20` units drawn after the palm with its root inside and its tip outside (an extended digit lying on the hand, A.1). `melt()` digits and short curled stubs (C.10) are exempt. Smiley hands (`hand_v2`) are not audited yet.
+* **Automated audit:** `build_pose()` runs `audit_pose()` on every lane B hand and body pose and refuses to write the glyph if a group has an ellipse centred on its palm after the palm (thenar disc, A.4), or a digit longer than `20` units drawn after the palm with its root inside and its tip outside (an extended digit lying on the hand, A.1). `melt()` digits and short curled stubs (C.10) are exempt. Smiley hands are not audited yet.
 
 * Render every touched hand glyph at **≥ 300px and at 16px**, plus at least two Fitzpatrick tones including `1f3ff`. Changes to shared helpers (`open_hand`, `point_hand`, `melt`, `thumb_fold`, `Group`, `xf_part`) require re-rendering **all** hand glyphs, not only the one being fixed.
 * Check every rule of A to E, and look for blotches.
@@ -1078,7 +1074,7 @@ sillymoji/
 │   ├── lib/                           # refit.py (shared 4px bleed-guard refit helper), tokens.py (hero-face values from palette.json)
 │   ├── font/                          # setup.sh, prep_colr.py, uvs.py, parity.py, requirements.txt
 │   ├── flags/                         # gen.py, flaglib.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, ref/
-│   ├── smileys/                       # gen.py, gen_anchors.py, lib_lane_A/B.py, gen_lane_A/B.py, gen_1f923.py
+│   ├── smileys/                       # gen.py, gen_anchors.py, hands.py, lib_lane_A/B.py, gen_lane_A/B.py, gen_1f923.py
 │   ├── world/                         # gen.py, objlib.py, reg.py, fit.json, activities/, animals/, food/, objects/, travel/
 │   ├── symbols/                       # gen.py, symlib.py, pics.py, reg.py, groups/
 │   ├── people/                        # gen.py, core.py, hands.py, troll_lane_B.py, lane A/B builders
@@ -1337,7 +1333,7 @@ Split the whisker helper into `whiskers(g, cx, y, ln, spread, gap)` (fanning out
 | `🚼` `🚸` | Side-view crawling baby; two children holding hands over zebra stripes. |
 | `🌬️` | Puffed-cheek wind face blowing thick curling streams and leaves. |
 | `🧿` | Teardrop glass talisman with gold loop and concentric rings. |
-| `🤧 🤫 🫥 😶‍🌫️ 🧜` | Arcing sneeze droplets; vertical finger beside visible lips; wider-spaced plum dots on pearl underlay; fuller scalloped cloud bank; larger two-lobed mermaid fluke. |
+| `🤧 🤫 🫥 😶‍🌫️ 🧜` | Arcing sneeze droplets; vertical finger beside visible lips; short amber dashes with no fill; fuller scalloped cloud bank; larger two-lobed mermaid fluke. |
 | Dark skin + dark hair | Lightened dark-hair ramp (`highlight #80627C`, `mid #583754`, `shadow #4F3350`, `core #46304E`), no rim light across all People files. |
 | Flags `🇦🇱 🇦🇶 🇧🇹 🇲🇽 🏴󠁧󠁢󠁷󠁬󠁳󠁿` | Hand-authored eagle, Antarctic continent, horned Bhutan dragon, Mexican eagle/nopal/snake, and Welsh dragon passant (`scripts/flags/gen_fix.py`). |
 
