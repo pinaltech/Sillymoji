@@ -83,6 +83,8 @@ Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D`
 - `../worktrees/tools/faceprop.py [STEM ...]` measures how close brows, eyes and mouth come to the edge of the face.
 - The 64-launch cap counts per run tree (one launch call), so it doesn't limit the job.
 
+- 26 December, 02:45: load average 240 from other projects of the owner (Rust builds, Blender, voice recording). Not ours, leave them. Commands take several times longer: raise timeouts.
+
 ## Lessons for later briefs
 
 - Scattered marks (freckles, crumbs, grains): plain random placement clumps. Space them (`scatter()` in `food/bake.py`), keep them whole and off edges, hems and holes.
@@ -151,7 +153,7 @@ Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D`
 - d22, low priority: `2717 2718` have ragged brush ends beside the smooth `2713 2714`; `236f` bars stand 1.5px off the frame (check the chart: join or 3px apart).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
-- Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): groups 02 to 09 and flags of `regular` looked at, nothing stands out as over-detailed. One find: `1f38c` has no poles on purpose (§13.4), but its description says "with soft wave shading and periwinkle hem" twice.
+- Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): all directories except the smileys looked at (samples of the extended symbols and flags), nothing stands out as over-detailed. One find: `1f38c` has no poles on purpose (§13.4), but its description says "with soft wave shading and periwinkle hem" twice.
 
 ## For later directories
 
