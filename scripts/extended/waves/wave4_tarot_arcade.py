@@ -242,6 +242,9 @@ TRUMPS = ["fool", "individual", "childhood", "youth", "maturity", "old age", "mo
 ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"]
 SCENE = rr_d(35, 43, 58, 66, 6)
 RAMPS["hairgrey"] = dict(highlight="#FFFFFF", core="#DCE1F4", falloff="#B4BEE2", deep="#7E8DC2", bounce="#C5CCF2")
+HAIR_HEM = "#BCC6E4"
+# snow beside the pearl card needs its own blue shade to keep an edge
+RAMPS["snowfield"] = dict(highlight="#FFFFFF", core="#EDF2FF", falloff="#C6D3F7", deep="#93A7E0", bounce="#D3DDFB")
 
 
 def spokes(n, cx, cy, r0, r1, w, off=0):
@@ -260,8 +263,9 @@ def land(g, d, ramp):
     P(g, d, ramp, sh=False, clip=SCENE, bbox=(35, 80, 93, 112))
 
 
-def tarot_face(g, cx, cy, r, smile=True):
+def tarot_face(g, cx, cy, r, smile=True, drop=0):
     P(g, circ(cx, cy, r), "yellow", sh=False, bbox=(cx - r, cy - r, cx + r, cy + r))
+    cy += drop
     I(g, Shape().fill(ell(cx - r * 0.36, cy, r * 0.12, r * 0.17)).fill(ell(cx + r * 0.36, cy, r * 0.12, r * 0.17)), INKC)
     if smile:
         I(g, f"M {cx - r * 0.34:.2f} {cy + r * 0.38:.2f} Q {cx} {cy + r * 0.72:.2f} {cx + r * 0.34:.2f} {cy + r * 0.38:.2f}", INKC, w=r * 0.13)
@@ -295,8 +299,8 @@ def ic_childhood(g):
 
 def ic_youth(g):
     tarot_face(g, 64, 81, 27)
-    P(g, "M 36 72 C 34 36 94 36 92 72 C 76 62 52 62 36 72 Z", "red", sh=False, bbox=(36, 44, 92, 72), gloss=True, r=2)
-    P(g, "M 40 68 C 52 60 76 60 88 68 C 92 74 88 75 82 73 C 70 69 58 69 46 73 C 40 75 36 74 40 68 Z", "blue", sh=False, bbox=(38, 61, 90, 75))
+    P(g, "M 37 68 C 37 36 91 36 91 68 C 76 62 52 62 37 68 Z", "red", sh=False, bbox=(36, 44, 92, 72), gloss=True)
+    P(g, "M 36.6 65.6 C 52 58.8 76 58.8 91.4 65.6 C 92.4 68 92.5 71 92 74 C 76 67.2 52 67.2 36 74 C 35.5 71 35.6 68 36.6 65.6 Z", "blue", sh=False, bbox=(36, 60, 92, 74), r=1)
     P(g, circ(64, 45, 3.4), "blue", sh=False, bbox=(60, 41, 68, 49))
 
 
@@ -310,9 +314,12 @@ def ic_maturity(g):
 
 def ic_old_age(g):
     for x in (40, 88):
-        P(g, circ(x, 74, 9), "hairgrey", hem=True, sh=False, bbox=(x - 9, 65, x + 9, 83))
+        I(g, circ(x, 74, 9), HAIR_HEM)
+        P(g, circ(x, 74, 7.6), "hairgrey", sh=False, bbox=(x - 9, 65, x + 9, 83))
     tarot_face(g, 64, 77, 26)
-    P(g, Shape().disc(48, 55, 9).disc(64, 51, 10).disc(80, 55, 9), "hairgrey", hem=True, sh=False, bbox=(39, 41, 89, 64))
+    # the hem is a larger copy underneath: a hem on each puff would cross its neighbours at the joins
+    I(g, Shape().disc(48, 55, 9).disc(64, 51, 10).disc(80, 55, 9), HAIR_HEM)
+    P(g, Shape().disc(48, 55, 7.6).disc(64, 51, 8.6).disc(80, 55, 7.6), "hairgrey", sh=False, bbox=(39, 41, 89, 64))
     I(g, Shape().ring(54.6, 76, 7, 2.4).ring(73.4, 76, 7, 2.4).line(61.6, 75, 66.4, 75, 2.4), "#6D4AC4")
 
 
@@ -350,12 +357,16 @@ def ic_night(g):
 
 
 def ic_earth_air(g):
-    I(g, "M 38 58 H 66 C 76 58 76 46 67 46 C 61 46 60 52 64 53", "#6B98F5", w=4.6)
-    I(g, "M 44 68 H 82 C 92 68 92 56 84 56 C 79 56 78 61 81 62", "#6B98F5", w=4.6)
+    I(g, "M 38 57 H 66 C 76 57 76 45.5 67 45.5 C 61 45.5 60 51 64 52", "#6B98F5", w=4.6)
+    I(g, "M 44 66 H 82 C 92 66 92 54 84 54 C 79 54 78 59 81 60", "#6B98F5", w=4.6)
+    L(g, "M 64 92 V 82.5", 3.6, "green", sh=False)
     P(g, "M 35 109 C 36 92 50 86 64 86 C 78 86 92 92 93 109 Z", "brown", sh=False, bbox=(35, 86, 93, 109), r=2)
-    L(g, "M 64 90 V 77", 3.6, "green", sh=False)
-    P(g, "M 64 82 C 52 84 48 78 48 73 C 58 71 64 75 64 82 Z", "leaf", sh=False, r=1.5)
-    P(g, "M 64 80 C 76 82 80 76 80 72 C 70 70 64 73 64 80 Z", "green", sh=False, r=1.5)
+    for x, y, r in ((50, 97, 1.5), (58, 103, 1.2), (67, 95, 1.2), (74, 102, 1.6), (83, 99, 1.1), (43, 104, 1.1)):
+        I(g, Shape().disc(x, y, r), "#4A2618", op=0.38)
+    for d, rib, ramp in (("M 65 83 C 52 85 48 79 48 74 C 58 72 65 76 65 83 Z", "M 66 83 Q 58 79 51 76.5", "leaf"),
+                         ("M 63 82 C 76 83.5 80 77 80 73 C 70 71 63 74 63 82 Z", "M 62 82 Q 70 77.5 77 75.5", "green")):
+        P(g, d, ramp, sh=False, r=1.5)
+        I(g, rib, "#0D696B", w=1.1, op=0.38, clip=d)
 
 
 def ic_water_fire(g):
@@ -366,17 +377,20 @@ def ic_water_fire(g):
 
 
 def ic_dance(g):
-    Z(g, strk("M 60 71 L 46 60 L 50 46 M 66 71 L 80 66 L 88 54", 5), "yellow", bbox=(44, 44, 92, 76))
-    Z(g, strk("M 60 92 L 56 109 M 68 90 L 84 98 L 92 92", 5), "yellow", bbox=(52, 88, 94, 112))
+    Z(g, strk("M 60 71 L 48.5 62 Q 45.8 59.8 46.7 56.5 L 50 46 M 66 71 L 77.5 67 Q 80 66 81.6 63.6 L 88 54", 5), "yellow", bbox=(44, 44, 92, 76))
+    Z(g, strk("M 60 92 L 56 109 M 68 90 L 81.5 96.8 Q 84 98 86.2 96.4 L 92 92", 5), "yellow", bbox=(52, 88, 94, 112))
+    I(g, ln(64, 63, 64, 73, 6), "#FFA92F")
     P(g, "M 57 69 H 69 L 70 80 C 78 86 84 90 86 96 C 74 100 54 101 42 97 C 46 90 54 86 57 80 Z", "red", sh=False, bbox=(42, 69, 86, 100), r=2.5, gloss=True)
-    P(g, circ(64, 57, 9.5), "yellow", sh=False, bbox=(54, 47, 74, 67))
+    tarot_face(g, 64, 57, 9.5, drop=1.6)
     P(g, "M 54 57 C 53 45 74 43 74 56 C 68 55 62 54 59 51 C 58 54 56 56 54 57 Z", "brown", sh=False, r=1)
     P(g, circ(72, 47, 4.6), "brown", sh=False)
 
 
 def ic_shopping(g):
     I(g, "M 53 64 V 57 C 53 44 75 44 75 57 V 64", "#8A2A5E", w=4.4)
-    P(g, rpoly([(41, 61), (87, 61), (92, 108), (36, 108)], 5), "pink", sh=False, bbox=(36, 61, 92, 108), gloss=False)
+    bag = rpoly([(41, 61), (87, 61), (92, 108), (36, 108)], 5)
+    P(g, bag, "pink", sh=False, bbox=(36, 61, 92, 108), gloss=False)
+    I(g, "M 34 67.5 H 94", RAMPS["pink"]["deep"], w=1.4, op=0.32, clip=bag)
     P(g, Shape().fill(heart_d(64, 87, 12)), "pearl", sh=False, flat=True)
 
 
@@ -384,7 +398,7 @@ def ic_open_air(g):
     scene(g, (0, "#6EC6FF"), (100, "#D9F4FF"))
     P(g, circ(80, 55, 7), "yellow", sh=False, bbox=(73, 48, 87, 62))
     P(g, rr(43, 86, 5, 14, 1.5), "wood", sh=False)
-    P(g, Shape().fill(rpoly([(45.5, 50), (56, 74), (35, 74)], 3)).fill(rpoly([(45.5, 62), (58, 90), (33, 90)], 3)), "leaf", sh=False, bbox=(35, 52, 56, 90))
+    P(g, Shape().fill(rpoly([(45.5, 50), (56, 74), (35, 74)], 3)).fill(rpoly([(45.5, 62), (58, 90), (33, 90)], 3)), "leaf", sh=False, clip=SCENE, bbox=(35, 52, 56, 90))
     land(g, "M 30 98 C 50 92 76 92 98 98 V 114 H 30 Z", "green")
     P(g, rpoly([(68, 68), (90, 103), (46, 103)], 3), "orange", sh=False, bbox=(46, 68, 90, 103))
     P(g, rpoly([(68, 82), (76, 103), (60, 103)], 1.5), "plum", sh=False, flat=True)
@@ -394,6 +408,9 @@ def ic_visual_arts(g):
     g.xf = mm(T(-3, 10), S(0.54, 0.52, 64, 64))
     d = "M 64 10 C 108 10 124 44 112 74 C 104 96 80 88 78 100 C 74 118 40 122 22 104 C 2 84 6 36 28 20 C 38 12 50 10 64 10 Z"
     P(g, Shape().fill(d + " " + circle_d(44, 86, 9), eo=True), "wood", sh=False, bbox=(6, 10, 118, 118))
+    # the hole runs the other way round, so the non-zero clip keeps the grain out of it
+    I(g, "M 0 48 C 30 38 88 52 128 42 M 0 76 C 36 68 76 84 128 72 M 0 108 C 28 98 60 112 90 104", RAMPS["wood"]["deep"], w=2, op=0.18,
+      clip=d + " " + arc(44, 86, 9, 270, -90) + " Z")
     for x, y, c in ((26, 60, "red"), (38, 34, "yellow"), (64, 27, "blue"), (90, 36, "green")):
         P(g, circ(x, y, 10.5), c, sh=False, bbox=(x - 11, y - 11, x + 11, y + 11))
     g.xf = R(36, 77, 80)
@@ -403,11 +420,13 @@ def ic_visual_arts(g):
     g.xf = None
 
 
-def season(g, sky, ground, crown):
+def season(g, sky, ground, crown, sun=False):
     """One tree in one frame for all four seasons, so the set reads as a sequence."""
     scene(g, *sky)
+    if sun:
+        P(g, circ(84, 53, 6.5), "yellow", sh=False, bbox=(77, 46, 91, 60))
     land(g, "M 30 100 C 50 94 78 94 98 100 V 114 H 30 Z", ground)
-    s = strk("M 64 104 V 78", 7) + strk("M 64 86 L 51 71 M 64 84 L 77 69 M 64 80 V 60 M 54 75 L 45 73 M 74 73 L 83 73", 4)
+    s = Shape().fill(rpoly([(59.6, 106), (62, 58), (66, 58), (68.4, 106)], 2)) + strk("M 64 85 L 50 70 M 64 83 L 78 67 M 56 76.4 L 45 74 M 71 75 L 83 72.4", 4)
     P(g, s, "wood", sh=False, bbox=(44, 58, 84, 106))
     if crown:
         P(g, Shape().disc(64, 60, 14).disc(50, 69, 11).disc(78, 69, 11).disc(64, 73, 13), crown, sh=False, bbox=(39, 46, 89, 86))
@@ -418,8 +437,8 @@ def ic_spring(g):
     for x, y in ((56, 58), (70, 55), (48, 70), (64, 72), (79, 68)):
         I(g, petal5(x, y, 2.3), "#FFFFFF")
         I(g, Shape().disc(x, y, 1.3), "#FFC629")
-    for x, y in ((42, 98), (56, 104), (84, 101)):
-        I(g, petal5(x, y, 2), "#FF6BA6")
+    for x, y in ((42, 102), (52, 104), (84, 102)):
+        I(g, petal5(x, y, 2).disc(x, y, 1), "#FF6BA6")
 
 
 def petal5(x, y, r):
@@ -431,8 +450,7 @@ def petal5(x, y, r):
 
 
 def ic_summer(g):
-    season(g, ((0, "#2E9BFF"), (100, "#BDEBFF")), "green", "green")
-    P(g, circ(84, 53, 6.5), "yellow", sh=False, bbox=(77, 46, 91, 60))
+    season(g, ((0, "#2E9BFF"), (100, "#BDEBFF")), "green", "green", sun=True)
     for x, y in ((54, 62), (69, 58), (48, 73), (64, 76), (79, 72)):
         P(g, circ(x, y, 3.2), "red", sh=False, bbox=(x - 3, y - 3, x + 3, y + 3))
 
@@ -444,8 +462,8 @@ def ic_autumn(g):
 
 
 def ic_winter(g):
-    season(g, ((0, "#6E8FE8"), (100, "#C9DAFF")), "pearl", None)
-    I(g, strk("M 45 71 L 52 70 M 76 67 L 84 71 M 64 58 V 61", 3.6), "#FFFFFF")
+    season(g, ((0, "#6E8FE8"), (100, "#C9DAFF")), "snowfield", None)
+    I(g, strk("M 44.8 72 L 49 73 M 83.2 70.4 L 78.6 71.4", 3.4) + ln(64, 59.6, 64, 62.5, 4), "#FFFFFF")
     for x, y in ((44, 54), (55, 60), (74, 52), (86, 60), (42, 86), (54, 92), (76, 88), (87, 84)):
         I(g, Shape().disc(x, y, 2.3), "#FFFFFF")
 
@@ -454,15 +472,17 @@ def ic_game(g):
     for a, ramp, mk in ((-15, "cardblack", spade_shape), (15, "cardred", heart_shape)):
         g.xf = mm(T(-12 if a < 0 else 12, 0 if a < 0 else 4), R(a, 64, 74))
         P(g, rr(49, 51, 30, 46, 5), "pearl", hem="#7E8BC4", sh=True, bbox=(49, 51, 79, 97))
-        P(g, mk(64 if a > 0 else 60, 73, 9.5), ramp, sh=False, gloss=False)
+        P(g, mk(64 if a > 0 else 61, 73, 8.7), ramp, sh=False, gloss=False)
         g.xf = None
 
 
 def ic_collective(g):
-    for x, ramp in ((47, "green"), (81, "orange")):
-        shoulders(g, x, 74, 13, 109, ramp)
-        tarot_face(g, x, 63, 11)
-    P(g, "M 45 109 V 98 C 45 86 53 82 64 82 C 75 82 83 86 83 98 V 109 Z", "blue", sh=True, bbox=(45, 82, 83, 109), r=2)
+    front = "M 45 109 V 98 C 45 86 53 82 64 82 C 75 82 83 86 83 98 V 109 Z"
+    for x, ramp in ((46, "green"), (82, "orange")):
+        shoulders(g, x, 71, 13, 109, ramp)
+        soft(g, front, RAMPS[ramp]["deep"], 0.4, 1.6, clip=rr(x - 13, 84, 26, 24.4, 1))
+        tarot_face(g, x, 61, 11)
+    P(g, front, "blue", sh=False, bbox=(45, 82, 83, 109), r=2)
     tarot_face(g, 64, 72, 14)
 
 
@@ -504,7 +524,7 @@ def rot90(grid):
     return [[grid[n - 1 - c][r] for c in range(n)] for r in range(n)]
 
 
-def sprite(g, rows, pal, rot=0, flip=False, cell=9):
+def sprite(g, rows, pal, rot=0, flip=False, cell=9, flats={}):
     grid = build_grid(rows)
     if flip:
         grid = [r[::-1] for r in grid]
@@ -517,7 +537,9 @@ def sprite(g, rows, pal, rot=0, flip=False, cell=9):
             for c in range(12):
                 if grid[r][c] == ch:
                     s = s.fill(rr_d(x0 + c * cell + 0.4, x0 + r * cell + 0.4, cell - 0.8, cell - 0.8, 1.6))
-        if s.prims:
+        if s.prims and ch in flats:
+            I(g, s, flats[ch])
+        elif s.prims:
             P(g, s, ramp, sh=False, bbox=None, gloss=(ch == "#"), flat=(ch != "#"))
 
 
@@ -553,9 +575,19 @@ def accent(ramp):
     return dict(rp, highlight=mix(rp["highlight"], rp["core"], 0.75))
 
 
-def sp(stem, name, rows, main, rot=0, flip=False, pal=None):
-    p = {k: r if k == "#" else accent(r) for k, r in (pal or PAL(main)).items()}
-    sym(f"{stem:x}", f"{name}: a chunky pixel-art sprite in satin {main} blocks")(lambda g: sprite(g, rows, p, rot, flip))
+# Matte steel: a hotspot whites out the hull on #FFFFFF.
+RAMPS["hull"] = dict(RAMPS["steel"], highlight="#D4DDF2", core="#B9C4E6")
+
+
+EYE = {"pearl": RAMPS["pearl"]["bounce"], "yellow": RAMPS["yellow"]["core"]}
+
+
+def sp(stem, name, rows, main, rot=0, flip=False, pal=None, eye=None):
+    """`eye` names the cells that are eyes: one flat colour, because light across the sprite gives a pair two colours."""
+    pal = pal or PAL(main)
+    p = {k: r if k == "#" else accent(r) for k, r in pal.items()}
+    flats = {eye: EYE[pal[eye]]} if eye else {}
+    sym(f"{stem:x}", f"{name}: a chunky pixel-art sprite in satin {main} blocks")(lambda g: sprite(g, rows, p, rot, flip, flats=flats))
 
 
 sp(0x1CC00, "up-pointing go-kart", GOKART, "red", pal={"#": "red", "o": "yellow"})
@@ -565,28 +597,28 @@ sp(0x1CC03, "right-pointing stick figure", STICK, "blue", rot=1)
 sp(0x1CC04, "down-pointing stick figure", STICK, "blue", rot=2)
 sp(0x1CC4A, "flying saucer with beams", SAUCER_BEAMS, "purple", pal={"#": "purple", "o": "yellow"})
 sp(0x1CC4B, "flying saucer without beams", SAUCER, "purple", pal={"#": "purple", "o": "yellow"})
-sp(0x1CC4C, "alien monster open jaws", MON_OPEN, "green")
-sp(0x1CC4D, "alien monster closed jaws", MON_CLOSED, "green")
-sp(0x1CC4E, "alien squid open tentacles", SQUID_OPEN, "teal")
-sp(0x1CC4F, "alien squid closed tentacles", SQUID_CLOSED, "teal")
-sp(0x1CC50, "alien crab stepping right", CRAB_R, "orange")
-sp(0x1CC51, "alien crab stepping left", CRAB_R, "orange", flip=True)
-sp(0x1CC52, "alien spider crouching", SPIDER_C, "pink")
-sp(0x1CC53, "alien spider spread", SPIDER_S, "pink")
-sp(0x1CC54, "alien monster step 1", OCTO_1, "lime")
-sp(0x1CC55, "alien monster step 2", OCTO_2, "lime")
+sp(0x1CC4C, "alien monster open jaws", MON_OPEN, "green", eye="o")
+sp(0x1CC4D, "alien monster closed jaws", MON_CLOSED, "green", eye="o")
+sp(0x1CC4E, "alien squid open tentacles", SQUID_OPEN, "teal", eye="o")
+sp(0x1CC4F, "alien squid closed tentacles", SQUID_CLOSED, "teal", eye="o")
+sp(0x1CC50, "alien crab stepping right", CRAB_R, "orange", eye="o")
+sp(0x1CC51, "alien crab stepping left", CRAB_R, "orange", flip=True, eye="o")
+sp(0x1CC52, "alien spider crouching", SPIDER_C, "pink", eye="o")
+sp(0x1CC53, "alien spider spread", SPIDER_S, "pink", eye="o")
+sp(0x1CC54, "alien monster step 1", OCTO_1, "lime", eye="o")
+sp(0x1CC55, "alien monster step 2", OCTO_2, "lime", eye="o")
 for _k, _n in enumerate(("left-pointing", "up-pointing", "right-pointing", "down-pointing")):
     _r = (3, 0, 1, 2)[_k]
-    sp(0x1CC56 + _k, f"{_n} rocket ship", ROCKET, "steel", rot=_r, pal={"#": "steel", "o": "red", "e": "glass", "f": "yellow"})
+    sp(0x1CC56 + _k, f"{_n} rocket ship", ROCKET, "steel", rot=_r, pal={"#": "hull", "o": "red", "e": "glass", "f": "yellow"})
     sp(0x1CC60 + _k, f"{_n} atomic bomb", BOMB, "slate", rot=_r, pal={"#": "bombblack", "o": "yellow", "r": "red"})
-    sp(0x1CC70 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with open mouth", SNAKE_OPEN, "green", rot=_r, pal={"#": "green", "e": "yellow"})
-    sp(0x1CC74 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with closed mouth", SNAKE_CLOSED, "green", rot=_r, pal={"#": "green", "e": "yellow"})
+    sp(0x1CC70 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with open mouth", SNAKE_OPEN, "green", rot=_r, pal={"#": "green", "e": "yellow"}, eye="e")
+    sp(0x1CC74 + _k, f"{('left', 'up', 'right', 'down')[_k]}-facing snake head with closed mouth", SNAKE_CLOSED, "green", rot=_r, pal={"#": "green", "e": "yellow"}, eye="e")
 sp(0x1CC64, "mushroom cloud", MUSHROOM, "orange", pal={"#": "orange", "o": "yellow"})
-sp(0x1CC92, "left-facing fish", FISH, "blue", pal={"#": "blue", "e": "pearl"})
-sp(0x1CC93, "right-facing fish", FISH, "blue", flip=True, pal={"#": "blue", "e": "pearl"})
-sp(0x1CC94, "left-facing fish with open mouth", FISH_OPEN, "blue", pal={"#": "blue", "e": "pearl"})
-sp(0x1CC95, "right-facing fish with open mouth", FISH_OPEN, "blue", flip=True, pal={"#": "blue", "e": "pearl"})
-sp(0x1CC96, "flapping bird", BIRD, "teal", pal={"#": "teal", "o": "pearl"})
+sp(0x1CC92, "left-facing fish", FISH, "blue", pal={"#": "blue", "e": "pearl"}, eye="e")
+sp(0x1CC93, "right-facing fish", FISH, "blue", flip=True, pal={"#": "blue", "e": "pearl"}, eye="e")
+sp(0x1CC94, "left-facing fish with open mouth", FISH_OPEN, "blue", pal={"#": "blue", "e": "pearl"}, eye="e")
+sp(0x1CC95, "right-facing fish with open mouth", FISH_OPEN, "blue", flip=True, pal={"#": "blue", "e": "pearl"}, eye="e")
+sp(0x1CC96, "flapping bird", BIRD, "teal", pal={"#": "teal", "o": "pearl"}, eye="o")
 
 
 @sym("1cc6f", "black neutral face: a plum-black ball with two pearl oval eyes and a straight pearl mouth")
@@ -594,7 +626,7 @@ def _(g):
     ball(g, 64, 64, 56, "plum", sh=False, crown=0.5, hem="#9C8CC4")
     dark_rim(g, circ(64, 64, 56))
     for x in (44, 84):
-        P(g, ell(x, 52, 7, 11), "pearl", sh=False, bbox=(x - 7, 41, x + 7, 63), gloss=False, flat=True)
+        P(g, ell(x, 53, 8.6, 11.6), "pearl", sh=False, bbox=(x - 8.6, 41.4, x + 8.6, 64.6), gloss=False, flat=True)
     Z(g, ln(42, 90, 86, 90, 8), "pearl", bbox=(38, 84, 90, 96))
 
 

@@ -1,7 +1,7 @@
 """Sillymoji Extended set, wave 3 (Spec 27.2): power/UI/retro tech, hands/faces/figures, alchemy, vehicles & objects, checkboxes/flags/crosses, Xiangqi."""
 import math
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, text_shape, rr_d, kanji
+from waves.wave1_games import INK, text_shape, rr_d, kanji, TILE_INK, TILE_GROW
 from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel, side_car  # noqa: F401
 from objlib import *  # noqa: F401,F403
 from objects.media import bell_moulding, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
@@ -458,10 +458,10 @@ XQ_NAMES = ["general", "mandarin", "elephant", "horse", "chariot", "cannon", "so
 
 
 def xq(g, ch, red):
-    P(g, circ(64, 70, 54), "wood", sh=False, bbox=(10, 16, 118, 124), gloss=False, crown=0.4)
+    P(g, arc(64, 70, 54, 0, 180) + " L 10 62 H 118 Z", "wood", sh=False, bbox=(10, 16, 118, 124), gloss=False, crown=0.4)
     P(g, circ(64, 62, 54), "sand", hem=True, sh=False, bbox=(10, 8, 118, 116), gloss=True, crown=0.55)
     I(g, Shape().ring(64, 62, 43, 3.6), "#C21B4B" if red else "#2B1A40", op=0.55)
-    kanji(g, ch, 64, 62, 54, "cardred" if red else "chessb", 1.5)
+    kanji(g, ch, 64, 62, 54, TILE_INK["red"] if red else "chessb", TILE_GROW)
 
 
 for _i in range(7):

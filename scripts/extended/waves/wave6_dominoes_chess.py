@@ -2,7 +2,7 @@
 (U+1FA00-1FA53) and the I Ching 64 Hexagrams (U+4DC0-4DFF).  Everything is generated parametrically."""
 import math, unicodedata
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, chess_paint, chess_shape, chess_union, knight_head, knight_marks, rr_d, CHESS_FOOT
+from waves.wave1_games import INK, chess_paint, chess_shape, chess_text, chess_union, knight_head, knight_marks, rr_d, CHESS_FOOT, CHESS_SIDE
 from waves.wave2_board_astro import Z, ln, strk, pol, crown_d  # noqa: F401
 from objlib import *  # noqa: F401,F403
 from reg import sym
@@ -21,13 +21,12 @@ def domino(g, a, b, vertical, back=False):
         dark_rim(g, rr(6, 26, 116, 76, 16), op=0.7, color="#7E8BC4")
         I(g, Shape().stroke(rr_d(6, 26, 116, 76, 16), 7), "#7E8BC4", op=0.6, clip=rr_d(6, 26, 116, 76, 16))
     if back:
-        P(g, rr(14, 34, 100, 60, 10), "cardback", sh=False, bbox=(14, 34, 114, 94), gloss=True)
         I(g, Shape().stroke(rr_d(18, 38, 92, 52, 8), 2.4), "#DDE3F3", op=0.7)
         P(g, rpoly([(64, 44), (82, 64), (64, 84), (46, 64)], 3), "gold", sh=False, bbox=(46, 44, 82, 84), gloss=True)
     else:
-        I(g, Shape().stroke("M 64 36 V 92", 3.2), "#9CA8D6", op=0.8)
+        I(g, rr(62.4, 29.5, 3.2, 69, 0), "#9CA8D6", op=0.8)
         for side, n in ((-1, a), (1, b)):
-            cx = 64 + side * 29
+            cx = 64 + side * 28    # midway between the groove and the inner edge of the hem
             for dx, dy in PIPXY[n]:
                 x, y = cx + dx * (16.5 if n == 6 else 15), 64 + dy * 16
                 P(g, circ(x, y, 6.6), "plum", sh=False, bbox=(x - 7, y - 7, x + 7, y + 7), gloss=True)
@@ -38,7 +37,7 @@ def domino(g, a, b, vertical, back=False):
 def _dom(vertical):
     base = 0x1F062 if vertical else 0x1F030
     ori = "vertical" if vertical else "horizontal"
-    sym(f"{base:x}", f"domino tile {ori} back: an indigo domino tile back with a gold diamond")(lambda g: domino(g, 0, 0, vertical, True))
+    sym(f"{base:x}", f"domino tile {ori} back: an indigo domino tile back with a gold diamond inside a pearl line frame")(lambda g: domino(g, 0, 0, vertical, True))
     k = 1
     for a in range(7):
         for b in range(7):
@@ -77,12 +76,6 @@ def equihopper_shape():
     return s.fill(rr(54, 46, 20, 36, 8))
 
 
-def upper_hem(g, s, col):
-    """lit() skips the hem on many-part and tight-cornered shapes, which sinks black pieces into #1E1F22."""
-    if col is False:
-        dark_rim(g, s, op=0.85, k=(-2.2, -2.2), color="#9C8CC4")
-
-
 def queen_knight(g, col):
     """Chart form: a whole knight in front of a queen's coronet fanned above its ears."""
     def at(a, r):
@@ -95,19 +88,16 @@ def queen_knight(g, col):
             pts.append(at(a + 16, 32))
     pts += [at(-6, 32), (76, 84)]
     crown = Shape().fill(rpoly(pts, 1.5))
-    for a in tips:
-        crown.disc(*at(a, 50), 6.4)
+    crown.fill(" ".join(circ(*at(a, 50), 6.4) for a in tips))
     place = S(0.84, 0.84, 56, 101)
     jaw = "C 50 58 61 56 58 63 C 52 74 42 84 40 100"    # one tangent through the jaw, no kink
     head = Shape().fill(CHESS_FOOT) + knight_head(Shape(), jaw=jaw).tf(place)
     chess_paint(g, crown, col, name="crown")
-    upper_hem(g, crown, col)
     mid, blur = g.i("behind"), g.blur(1.6)
     g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{crown.render("#FFFFFF")}</mask>')
     shade = head.render("#8F6C3E" if col else "#1E1129", grow=2.0)
     g.layer("contact", f'<g mask="url(#{mid})"><g transform="translate(1 1)" filter="url(#{blur})" opacity="{0.45 if col else 0.8}">{shade}</g></g>')
     ink = chess_paint(g, head, col)
-    upper_hem(g, head, col)
     g.xf = place
     knight_marks(g, ink)
 
@@ -117,15 +107,15 @@ def compound_knight(g, col, extra):
     if extra == "queen":
         return queen_knight(g, col)
     place = mm((1, 0, 0, 1, 0, -8), S(0.9, 0.9, 64, 100))
-    s = knight_head(Shape(), flare=extra == "rook").tf(place)
+    s = knight_head(Shape()).tf(place)
     if extra == "rook":
-        s.fill(rr(32, 89, 64, 13, 5)).fill("M 27 99 H 101 V 119 H 85 V 111 H 72 V 119 H 56 V 111 H 43 V 119 H 27 Z", 3)
+        s.fill(rr(32, 89, 64, 13, 5)).fill(rpoly([(25.5, 97.5), (102.5, 97.5), (102.5, 120.5), (83.5, 120.5), (83.5, 112.5), (73.5, 112.5),
+                                                     (73.5, 120.5), (54.5, 120.5), (54.5, 112.5), (44.5, 112.5), (44.5, 120.5), (25.5, 120.5)],
+                     [1.6, 1.6, 1.6, 1.6, 0.4, 0.4, 1.6, 1.6, 0.4, 0.4, 1.6, 1.6]))
     else:
-        s.fill(rr(36, 89, 56, 12, 5)).fill("M 16 107 C 31 96 52 107 64 99 C 76 107 97 96 112 107 Q 117 110 114 113 L 110 117 Q 108 119 105 117 "
-                                           "C 95 110 81 120 71 114 L 64 107 L 57 114 C 47 120 33 110 23 117 Q 20 119 18 117 L 14 113 Q 11 110 16 107 Z", 2)
+        s.fill(rr(36, 89, 56, 16, 5)).fill("M 17 108 C 31.5 97 52 108 64 100.2 C 76 108 96.5 97 111 108 Q 115.2 111.2 112.8 113 L 109.5 116 Q 108 117.6 105.5 116 "
+                                           "C 95 109 81 118.8 71.6 113.2 L 64 105.6 L 56.4 113.2 C 47 118.8 33 109 22.5 116 Q 20 117.6 18.5 116 L 15.2 113 Q 12.8 111.2 17 108 Z", 4)
     ink = chess_paint(g, s, col)
-    if extra == "bishop":
-        upper_hem(g, s, col)
     g.xf = place
     knight_marks(g, ink)
 
@@ -143,10 +133,23 @@ def fairy(g, col, piece, ang):
     g.xf = None
 
 
+FAIRY_LOOK = {"queen": "in front of a crown of five points tipped with balls", "rook": "on an upturned battlement", "bishop": "on the two curled ribbons of a bishop's foot"}
+
+
+def fairy_text(piece, side, ang):
+    body, rim = CHESS_SIDE[side]
+    if piece == "equihopper":
+        text = f"{body} bow tie with a small knot and a rounded bar at each end, edged with {rim} rim"
+    elif "-" in piece:
+        text = f"{body} horse head with a mane line down its neck, {FAIRY_LOOK[piece.split('-')[1]]}, edged with {rim} rim"
+    else:
+        text = chess_text(piece, side)
+    return text + (f", turned {ang} degrees{'' if ang == 180 else ' clockwise'}" if ang else "")
+
+
 for _cp in range(0x1FA00, 0x1FA54):
     _col, _pc, _ang, _nm = parse(_cp)
-    sym(f"{_cp:x}", f"{_nm}: a lineless {_col if isinstance(_col, str) else ('ivory' if _col else 'plum-black')} fairy chess piece{(' turned or rotated ' + str(_ang) + ' degrees') if _ang else ''}, satin shaded")(
-        lambda g, c=_col, p=_pc, a=_ang: fairy(g, c, p, a))
+    sym(f"{_cp:x}", f"{_nm}: {fairy_text(_pc, _col, _ang)}")(lambda g, c=_col, p=_pc, a=_ang: fairy(g, c, p, a))
 
 # ------------------------------------------------------------------------------ I Ching hexagrams  U+4DC0-4DFF (King Wen order)
 TRI = {"H": (1, 1, 1), "L": (1, 1, 0), "F": (1, 0, 1), "T": (1, 0, 0), "W": (0, 1, 1), "A": (0, 1, 0), "M": (0, 0, 1), "E": (0, 0, 0)}

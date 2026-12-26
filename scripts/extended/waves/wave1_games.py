@@ -18,7 +18,7 @@ import symlib  # noqa: E402
 sys.path.insert(0, EXT_DIR)
 from data import cjk_data  # noqa: E402
 symlib.GLYPHS.update(cjk_data.GLYPHS)
-from activities.game import joker_card  # noqa: E402
+from activities.game import TILE_WALL, joker_card  # noqa: E402
 from food.kit import ball  # noqa: E402
 from food.ware import RAMPS as _R  # noqa: E402,F401  (cutlery ramp)
 from reg import sym  # noqa: E402
@@ -81,41 +81,57 @@ CHESS = [("king", True), ("queen", True), ("rook", True), ("bishop", True), ("kn
 
 CHESS_FOOT = rr(28, 98, 72, 18, 8)
 CHESS_SKIRT = "M 50 58 C 52 78 46 90 36 100 H 92 C 82 90 76 78 78 58 Z"
+CHESS_RIM = (1.8, 2.1)  # the queen's points and the king's cross are only 6px wide
 # per side: ramp, hem, rim options, ink
-CHESS_STYLE = {True: ("chessw", "#B8945C", dict(op=0.5, color="#A87C45", k=(2.4, 2.8)), INKC),
-               False: ("plum", "#B7A9D9", dict(op=0.7, k=(2.6, 3.0)), "#C9B8E8"),
-               "n": ("chessn", "#2E7A70", dict(op=0.5, color="#1F5C5A", k=(2.4, 2.8)), "#E6FFF8")}
+CHESS_STYLE = {True: ("chessw", "#B8945C", dict(op=0.5, color="#A87C45", k=CHESS_RIM), INKC),
+               False: ("plum", "#B7A9D9", dict(op=0.8, k=CHESS_RIM), "#C9B8E8"),
+               "n": ("chessn", "#2E7A70", dict(op=0.5, color="#1F5C5A", k=CHESS_RIM), "#E6FFF8")}
+CHESS_SIDE = {True: ("an ivory", "a warm tan"), False: ("a dark plum", "a lilac"), "n": ("a teal", "a deep teal")}
+CHESS_LOOK = {"king": "a flared crown topped by a cross", "queen": "a crown of five points tipped with balls",
+              "rook": "a battlement of three merlons", "bishop": "a slanted cut in its oval mitre and a ball on top",
+              "knight": "a horse head and a mane line down its neck", "pawn": "a round head"}
+
+
+def chess_text(kind, side):
+    body, rim = CHESS_SIDE[side]
+    stand = "on a wide rounded base" if kind == "knight" else "on a collar, a tapering body and a wide rounded base"
+    return f"{body} {kind} with {CHESS_LOOK[kind]}, {stand}, edged with {rim} rim"
 
 
 KNIGHT_JAW = "C 50 58 56 58 62 54 C 54 68 42 82 40 100"
 
 
-def knight_head(s, jaw=KNIGHT_JAW, flare=True):
+def knight_head(s, jaw=KNIGHT_JAW):
     """Left-facing horse head and neck, to be set on a foot."""
-    s.fill(f"M 90 100 C 92 78 96 58 84 42 C 78 34 68 28 60 24 L 54 10 L 46 22 C 34 30 22 46 18 62 C 17 68 24 70 30 66 L 44 54 {jaw} Z", 5)
-    return s.fill("M 41 90 C 40 96 37 99 33 101 H 97 C 93 99 90 96 90 90 Z") if flare else s
+    return s.fill(f"M 90 100 C 92 78 96 58 84 42 C 78 34 68 28 60 24 L 54 10 L 46 22 C 34 30 22 46 18 62 C 17 68 24 70 30 66 L 44 54 {jaw} Z", 5)
 
 
 def knight_marks(g, ink):
     I(g, Shape().disc(50, 35, 3.4), ink)
-    I(g, "M 64 23 C 79 31 88 46 86 66", ink, w=3.4, op=0.4)
+    I(g, Shape().fill("M 61.5 24.5 C 77.5 32 88 46 85.5 70 C 84 50 76.5 36.5 61.5 24.5 Z", 0.8), ink, op=0.4)
     I(g, Shape().fill(ell(24, 61, 2.4, 1.7)), ink, op=0.8)
 
 
+def bishop_mark(g, ink):
+    I(g, "M 60 36 L 82 14", ink, w=4.2, clip=ell(64, 38, 18, 24))
+
+
+# lit() draws its hem only on shapes of up to 8 parts with a rounding of 0 or at least 3.5: the queen's balls share one path, and
+# battlements and coronet round their corners in the path itself
 def chess_shape(kind):
     s = Shape().fill(CHESS_FOOT)
     if kind == "pawn":
         s.fill(CHESS_SKIRT).disc(64, 30, 20).fill(rr(42, 48, 44, 12, 6))
     elif kind == "rook":
         s.fill("M 49 46 H 79 C 79 72 82 90 92 100 H 36 C 46 90 49 72 49 46 Z")
-        s.fill("M 38 15 H 50 V 26 H 58.5 V 15 H 69.5 V 26 H 78 V 15 H 90 V 46 H 38 Z", 2).fill(rr(43, 44, 42, 11, 5))
+        s.fill(rpoly([(37, 14), (51, 14), (51, 25), (57.5, 25), (57.5, 14), (70.5, 14), (70.5, 25), (77, 25), (77, 14), (91, 14), (91, 47), (37, 47)],
+                     [1.4, 1.4, 0.4, 0.4, 1.4, 1.4, 0.4, 0.4, 1.4, 1.4, 1.4, 1.4])).fill(rr(43, 44, 42, 11, 5))
     elif kind == "bishop":
         s.fill(CHESS_SKIRT).disc(64, 11, 6.5).fill(ell(64, 38, 18, 24)).fill(rr(42, 56, 44, 12, 6))
     elif kind == "queen":
         s.fill(CHESS_SKIRT).fill(rr(39, 50, 50, 11, 5.5))
         s.fill(rpoly([(47, 54), (27, 25), (33, 22), (42, 37), (45, 17), (50, 17), (55.5, 35), (61.5, 13), (66.5, 13), (72.5, 35), (78, 17), (83, 17), (86, 37), (95, 22), (101, 25), (81, 54)], 1.5))
-        for x, y in ((30, 23), (47, 16), (64, 12), (81, 16), (98, 23)):
-            s.disc(x, y, 6.2)
+        s.fill(" ".join(circ(x, y, 6.2) for x, y in ((30, 23), (47, 16), (64, 12), (81, 16), (98, 23))))
     elif kind == "king":
         s.fill(CHESS_SKIRT).fill(rr(39, 49, 50, 11, 5.5))
         s.fill(rr(59.5, 5, 9, 27, 3)).fill(rr(50, 11, 28, 9, 3))
@@ -138,7 +154,7 @@ def chess_union(g, kind, white):
     """One silhouette per piece, on the foot of the RGI pawn 265f."""
     ink = chess_paint(g, chess_shape(kind), white)
     if kind == "bishop":
-        I(g, "M 58 38 L 72 24", ink, w=4.2)
+        bishop_mark(g, ink)
     elif kind == "knight":
         knight_marks(g, ink)
 
@@ -150,50 +166,61 @@ for _i, (_k, _w) in enumerate(CHESS):
         def b(g):
             chess_union(g, k, w)
         return b
-    sym(_stem, f"{'white' if _w else 'black'} chess {_k}: a lineless {'ivory' if _w else 'plum-black'} chess {_k} standing on a flowing rounded base, satin shaded from the upper left")(_mk())
+    sym(_stem, f"{'white' if _w else 'black'} chess {_k}: {chess_text(_k, _w)}")(_mk())
 
 
 # ------------------------------------------------------------------------------ playing cards
 RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "C", "Q", "K"]
-CARD_INK = {"cardred": dict(RAMPS["cardred"], highlight="#FF6F62"), "cardblack": dict(RAMPS["cardblack"], highlight="#5E4A7C")}  # pips must share one colour across the card
-PIP_XY = {
-    2: [(64, 30), (64, 98)], 3: [(64, 30), (64, 64), (64, 98)], 4: [(51, 32), (77, 32), (51, 96), (77, 96)],
-    5: [(51, 32), (77, 32), (64, 64), (51, 96), (77, 96)], 6: [(51, 30), (77, 30), (51, 64), (77, 64), (51, 98), (77, 98)],
-    7: [(50, 29), (78, 29), (64, 46), (50, 63), (78, 63), (50, 99), (78, 99)],
-    8: [(50, 29), (78, 29), (64, 46), (50, 63), (78, 63), (64, 82), (50, 99), (78, 99)],
-    9: [(50, 27), (78, 27), (50, 51), (78, 51), (64, 64), (50, 77), (78, 77), (50, 101), (78, 101)],
-    10: [(50, 27), (78, 27), (64, 39), (50, 51), (78, 51), (50, 77), (78, 77), (64, 89), (50, 101), (78, 101)],
+CARD_INK = {"cardred": dict(RAMPS["cardred"], highlight="#FF6F62"), "cardblack": dict(RAMPS["cardblack"], highlight="#5E4A7C")}
+# narrower than CARD_INK: one pour covers the whole card, and both corner indices must stay the same colour
+PIP_INK = {"cardred": dict(highlight="#F85456", core="#F0384A", falloff="#D92A4B", deep="#C21B4B", bounce="#F4486A"),
+           "cardblack": dict(highlight="#4E3C6A", core="#3E2E58", falloff="#35244C", deep="#2B1A40", bounce="#523A6C")}
+PIP_SCALE = {"clubs": 0.92}  # three lobes and a stem fill more than the other suits at the same size
+# rank: (pip size, column offset from x=64, row centres of the columns, row centres in the middle)
+PIP_ROWS = {
+    "2": (10.5, 0, (), (30, 98)), "3": (10.5, 0, (), (30, 64, 98)),
+    "4": (8.8, 13, (30, 98), ()), "5": (8.8, 13, (30, 98), (64,)), "6": (8.8, 13, (30, 64, 98), ()),
+    "7": (7.8, 14.8, (28, 64, 100), (46,)), "8": (7.8, 14.8, (28, 64, 100), (46, 82)),
+    "9": (6.6, 15.2, (28, 52, 76, 100), (64,)), "10": (6.6, 15.2, (28, 52, 76, 100), (40, 88)),
 }
+
+
+def pip(suit, x, y, s, turned=False):
+    """Suit sign whose box is centred on (x, y), so upright and turned pips keep equal gaps."""
+    s *= PIP_SCALE.get(suit, 1)
+    b = PIP[suit](0, 0, 1).bbox()
+    shp = PIP[suit](x, y - s * (b[1] + b[3]) / 2, s)
+    return shp.tf(R(180, x, y)) if turned else shp
+
+
+def card_rank(rank, cx, cy, cap, grow):
+    """Rank whose body, not the tail of the Q, is centred on cy."""
+    if rank == "10":
+        return spaced(rank, cx, cy, cap, 1.6, grow - 0.1).tf(S(0.72, 1, cx, cy))
+    return spaced(rank, cx, cy + (cap * 70 / 712 if rank == "Q" else 0), cap, 0, grow)
 
 
 def card_face(g, suit, rank):
     red = suit in ("hearts", "diamonds")
     ramp = "cardred" if red else "cardblack"
-    flat = CARD_INK[ramp]
+    flat = PIP_INK[ramp]
     P(g, rr(22, 6, 84, 116, 11), "pearl", hem=True, bbox=(22, 6, 106, 122), gloss=False)
-    mk = PIP[suit]
     # Index and pips own separate columns: index x 25..39, pips x 41..87.
-    ten = rank == "10"
-    idx = spaced(rank, 32.8 if ten else 32.5, 20, 10 if ten else 11.5, 2, 0.2 if ten else 0.6) + mk(32.5, 34, 5)
-    P(g, idx, flat, sh=False, bbox=(25, 12, 40, 42), gloss=False, flat=True)
-    P(g, idx.tf(R(180, 64, 64)), flat, sh=False, bbox=(88, 86, 103, 116), gloss=False, flat=True)
+    idx = card_rank(rank, 32.5, 20, 11.5, 0.6) + pip(suit, 32.5, 35.6, 4.7)
+    marks = idx + idx.tf(R(180, 64, 64))
     if rank == "A":
-        P(g, mk(64, 62, 23), ramp, sh=False, bbox=(40, 36, 88, 94), gloss=True)
+        P(g, pip(suit, 64, 64, 23), ramp, sh=False, bbox=(40, 36, 88, 94), gloss=True)
     elif rank in ("J", "C", "Q", "K"):
-        panel = "#FFE3E4" if red else "#E2DEF6"
-        P(g, rr(43, 14, 42, 100, 8), dict(highlight=panel, core=panel, falloff=panel, deep=panel, bounce=panel), sh=False, flat=True)
-        I(g, Shape().stroke(rr_d(43, 14, 42, 100, 8), 2), flat["core"], op=0.45)
-        P(g, spaced(rank, 64, 64, 32, 0, 1.4), ramp, sh=False, bbox=(44, 46, 84, 82), gloss=True)
-        for s in (mk(64, 29, 7.5), mk(64, 29, 7.5).tf(R(180, 64, 64))):
-            P(g, s, flat, sh=False, gloss=False, flat=True)
+        panel, frame = ("#FFE3E4", "#F8A0AB") if red else ("#E2DEF6", "#9C93B8")
+        I(g, rr(42, 13, 44, 102, 9), frame)
+        I(g, rr(44, 15, 40, 98, 7), panel)
+        P(g, card_rank(rank, 64, 64, 32, 1.4), ramp, sh=False, bbox=(44, 46, 92, 92) if rank == "Q" else (44, 46, 84, 82), gloss=True)
+        marks = marks + pip(suit, 64, 29.5, 7.5) + pip(suit, 64, 98.5, 7.5, turned=True)
     else:
-        n = int(rank)
-        s = 10.5 if n <= 3 else 9 if n <= 6 else 8 if n <= 8 else 6.7
-        sh = Shape()
-        for x, y in PIP_XY[n]:
-            shp = mk(x, y, s)
-            sh = sh + (shp.tf(R(180, x, y)) if y > 64 else shp)
-        P(g, sh, flat, sh=False, bbox=(36, 18, 92, 110), gloss=False, flat=True)
+        s, dx, rows, middle = PIP_ROWS[rank]
+        for x, y in [(64 + k * dx, y) for y in rows for k in (-1, 1)] + [(64, y) for y in middle]:
+            marks = marks + pip(suit, x, y, s, turned=y > 64)
+    P(g, marks, flat, sh=False, bbox=(22, 12, 106, 116), gloss=False, flat=True)
 
 
 def rr_d(x, y, w, h, r):
@@ -207,19 +234,32 @@ def _mkcard(suit, rank):
 
 
 _names = {"A": "ace", "J": "jack", "C": "knight", "Q": "queen", "K": "king"}
+
+
+def _card_desc(suit, rank):
+    one, ink, tint = suit[:-1], *(("red", "pink") if suit in ("hearts", "diamonds") else ("plum-black", "lilac"))
+    if rank == "A":
+        art = f"one large {ink} {one}"
+    elif rank in _names:
+        art = f"a framed {tint} panel holding a large {ink} {rank} between two {suit}, the lower one turned"
+    else:
+        art = f"{rank} {ink} {suit}, those in the lower half turned"
+    return f"{_names.get(rank, rank)} of {suit}: a pearl playing card with {art}, the rank {rank} over a small {one} in the upper left corner and turned in the lower right"
+
+
 for _s, _base in (("spades", 0x1F0A0), ("hearts", 0x1F0B0), ("diamonds", 0x1F0C0), ("clubs", 0x1F0D0)):
     for _i, _r in enumerate(RANKS):
-        sym(f"{_base + 1 + _i:x}", f"{_names.get(_r, _r)} of {_s}: a pearl playing card with {'red' if _s in ('hearts', 'diamonds') else 'plum-black'} {_s} pips, corner indices and a rounded edge")(_mkcard(_s, _r))
+        sym(f"{_base + 1 + _i:x}", _card_desc(_s, _r))(_mkcard(_s, _r))
 
 
-@sym("1f0a0", "playing card back: a pearl-bordered playing card whose back is a deep indigo field with a pearl diamond lattice and a central gold rosette")
+@sym("1f0a0", "playing card back: a pearl-bordered playing card whose back is a deep indigo field with a pearl diamond lattice and a gold disc in the middle bearing an eight-pointed indigo star")
 def _(g):
     P(g, rr(22, 6, 84, 116, 11), "pearl", hem=True, bbox=(22, 6, 106, 122), gloss=False)
     P(g, rr(30, 14, 68, 100, 7), "cardback", sh=False, bbox=(30, 14, 98, 114), gloss=True)
-    for k in range(-5, 6):
-        I(g, f"M {64 + k * 14 - 40} 14 L {64 + k * 14 + 40} 114", "#DDE3F3", w=1.6, op=0.5, clip=rr_d(30, 14, 68, 100, 7))
-        I(g, f"M {64 + k * 14 + 40} 14 L {64 + k * 14 - 40} 114", "#DDE3F3", w=1.6, op=0.5, clip=rr_d(30, 14, 68, 100, 7))
-    P(g, circ(64, 64, 15), "gold", sh=False, bbox=(49, 49, 79, 79), gloss=True)
+    # one path: separate translucent lines add up to bright dots where they cross
+    lattice = " ".join(f"M {64 + k * 14 - e} 14 L {64 + k * 14 + e} 114" for k in range(-5, 6) for e in (40, -40))
+    I(g, lattice, "#DDE3F3", w=1.6, op=0.5, clip=rr_d(30, 14, 68, 100, 7))
+    P(g, circ(64, 64, 15), "gold", sh=False, bbox=(49, 49, 79, 79), shine=False)
     P(g, star_d(64, 64, 11, 0.5, 8, 1.5), "cardback", sh=False, bbox=(53, 53, 75, 75), gloss=False, flat=True)
 
 
@@ -236,7 +276,7 @@ def _(g):
 # ------------------------------------------------------------------------------ mahjong tiles
 def tile(g, back=False):
     """Same body as the RGI red dragon 1f004; leaves g.xf on the face, whose centre is x=62."""
-    P(g, rr(26, 14, 80, 106, 10), "green", bbox=(26, 14, 106, 120), gloss=True)
+    P(g, TILE_WALL, "green", bbox=(26, 14, 106, 120), gloss=True)
     P(g, rr(22, 8, 80, 104, 10), "jade" if back else "pearl", hem=not back, sh=back, bbox=(22, 8, 102, 112), gloss=True)
     g.xf = T(-2, 0)
 
@@ -246,9 +286,9 @@ def kanji(g, ch, cx, cy, size, ramp, grow=1.2):
 
 
 def dots_layout(n):
-    L = {1: [(64, 60)], 2: [(64, 34), (64, 86)], 3: [(43, 31), (64, 60), (85, 89)], 4: [(44, 34), (84, 34), (44, 86), (84, 86)],
+    L = {1: [(64, 60)], 2: [(64, 34), (64, 86)], 3: [(43, 31), (64, 60), (85, 89)], 4: [(44, 32), (84, 32), (44, 88), (84, 88)],
          5: [(44, 32), (84, 32), (64, 60), (44, 88), (84, 88)], 6: [(46, 28), (82, 28), (46, 60), (82, 60), (46, 92), (82, 92)],
-         7: [(38, 26), (62, 36), (86, 46), (46, 76), (82, 76), (46, 98), (82, 98)], 8: [(46, 24), (82, 24), (46, 48), (82, 48), (46, 72), (82, 72), (46, 96), (82, 96)],
+         7: [(40, 25), (64, 34), (88, 43), (46, 71), (82, 71), (46, 95), (82, 95)], 8: [(46, 24), (82, 24), (46, 48), (82, 48), (46, 72), (82, 72), (46, 96), (82, 96)],
          9: [(38, 30), (64, 30), (90, 30), (38, 60), (64, 60), (90, 60), (38, 90), (64, 90), (90, 90)]}
     return L[n]
 
@@ -273,18 +313,18 @@ def bamboo_tile(g, n):
         g.xf = mm(T(-3, 0), S(0.84, 0.84, 66, 66))
         P(g, rpoly([(46, 80), (56, 90), (30, 112), (24, 106)], 4), "blue", sh=False)
         P(g, rpoly([(50, 86), (62, 92), (48, 116), (40, 112)], 4), "red", sh=False)
-        P(g, "M 44 84 C 40 60 52 40 70 38 C 84 36 92 48 88 60 C 98 56 104 58 106 63 C 100 68 94 70 90 74 C 86 92 66 100 44 84 Z", "green", sh=False, bbox=(40, 36, 108, 100), gloss=True, r=2)
-        P(g, "M 54 76 C 56 62 68 58 80 66 C 78 80 66 88 54 76 Z", "blue", sh=False, r=2, flat=True)
-        P(g, rpoly([(86, 38), (106, 46), (88, 54)], 3), "orange", sh=False, flat=True)
-        P(g, circ(78, 42, 14), "green", sh=False, bbox=(64, 28, 92, 56), gloss=True)
         for x, y in ((66, 22), (76, 17), (86, 21)):
             L(g, f"M 77 32 L {x} {y}", 2.4, "green", sh=False, flat=True)
             P(g, circ(x, y, 3.4), "red", sh=False, flat=True)
+        P(g, "M 44 84 C 40 60 52 40 70 38 C 86 37 94 50 92 64 C 90 90 66 100 44 84 Z", "green", sh=False, bbox=(40, 36, 108, 100), gloss=True, r=2)
+        P(g, "M 51 83 C 52 66 62 57 73 57 C 83 57 86 66 80 74 C 73 83 62 86 51 83 Z", "blue", sh=False, r=2, flat=True)
+        P(g, rpoly([(86, 38), (106, 46), (88, 54)], 3), "orange", sh=False, flat=True)
+        P(g, circ(78, 42, 14), "green", sh=False, bbox=(64, 28, 92, 56), gloss=True)
         I(g, Shape().disc(82, 40, 3.2), INK)
         return
     lay = {2: [(64, 34), (64, 86)], 3: [(64, 34), (44, 86), (84, 86)], 4: [(44, 34), (84, 34), (44, 86), (84, 86)], 5: [(42, 34), (86, 34), (64, 60), (42, 86), (86, 86)],
            6: [(40, 34), (64, 34), (88, 34), (40, 86), (64, 86), (88, 86)], 7: [(64, 27), (40, 60), (64, 60), (88, 60), (40, 93), (64, 93), (88, 93)],
-           8: [(37, 34), (55, 34, -24), (73, 34, 24), (91, 34), (37, 86), (55, 86, 24), (73, 86, -24), (91, 86)],
+           8: [(36, 34), (53.2, 34, -16), (74.8, 34, 16), (92, 34), (36, 86), (53.2, 86, 16), (74.8, 86, -16), (92, 86)],
            9: [(40, 27), (64, 27), (88, 27), (40, 60), (64, 60), (88, 60), (40, 93), (64, 93), (88, 93)]}[n]
     h, w = (24, 5) if n in (7, 9) else (38, 5) if n in (6, 8) else (36, 8.5) if n == 5 else (42, 9.5)
     for i, (x, y, *rot) in enumerate(lay):
@@ -309,15 +349,20 @@ def characters_tile(g, n):
     kanji(g, "萬", 64, 84, 44, CARD_INK["cardred"], 0.3)
 
 
+# A pale upper left sinks into the pearl face, and more growth than this closes the counters of the dense characters.
+TILE_INK = {"red": CARD_INK["cardred"], "green": dict(RAMPS["green"], highlight="#58C94A"), "blue": dict(RAMPS["blue"], highlight="#55BEFF"), "amber": "kanjiamber"}
+TILE_GROW = 0.3
+
+
 def wind_tile(g, ch):
     tile(g)
-    kanji(g, ch, 64, 60, 53 if ch == "西" else 60, "chessb", 1.2)
+    kanji(g, ch, 64, 60, 53 if ch == "西" else 60, "chessb", TILE_GROW)
 
 
 MJ = {}
 for _i, _c in enumerate("東南西北"):
     MJ[0x1F000 + _i] = lambda g, c=_c: wind_tile(g, c)
-MJ[0x1F005] = lambda g: (tile(g), kanji(g, "發", 64, 60, 62, "green", 0.8))
+MJ[0x1F005] = lambda g: (tile(g), kanji(g, "發", 64, 60, 62, TILE_INK["green"], TILE_GROW))
 
 
 def white_dragon(g):
@@ -331,13 +376,13 @@ for _n in range(9):
     MJ[0x1F007 + _n] = lambda g, n=_n + 1: characters_tile(g, n)
     MJ[0x1F010 + _n] = lambda g, n=_n + 1: bamboo_tile(g, n)
     MJ[0x1F019 + _n] = lambda g, n=_n + 1: circles_tile(g, n)
-for _i, (_c, _r) in enumerate((("梅", "cardred"), ("蘭", "green"), ("竹", "green"), ("菊", "kanjiamber"), ("春", "green"), ("夏", "cardred"), ("秋", "kanjiamber"), ("冬", "blue"))):
-    MJ[0x1F022 + _i] = lambda g, c=_c, r=_r: (tile(g), kanji(g, c, 64, 60, 60, r, 0.8))
+for _i, (_c, _r) in enumerate(zip("梅蘭竹菊春夏秋冬", ("red", "green", "green", "amber", "green", "red", "amber", "blue"))):
+    MJ[0x1F022 + _i] = lambda g, c=_c, r=TILE_INK[_r]: (tile(g), kanji(g, c, 64, 60, 60, r, TILE_GROW))
 
 
 def joker_tile(g):
     tile(g)
-    P(g, star_d(64, 62, 36, 0.5, 5, 5), "gold", sh=False, bbox=(28, 26, 100, 98), gloss=True)
+    P(g, star_d(64, 62, 36, 0.5, 5, 5), "gold", sh=False, bbox=(28, 26, 100, 98), shine=False)
     P(g, text_shape("J", 64, 64, 24, "cap", 1.0), "cardred", sh=False, bbox=(52, 50, 76, 78), gloss=False, flat=True)
 
 
@@ -349,8 +394,24 @@ def back_tile(g):
 
 MJ[0x1F02A] = joker_tile
 MJ[0x1F02B] = back_tile
+COUNT = "one two three four five six seven eight nine".split()
+MJ_FACE = {0x1F005: "the green character fa", 0x1F006: "a blue frame with a thin pale blue frame inside it", 0x1F010: "a green bird with a red-tipped crest, an orange beak, a blue wing and a blue and a red tail feather",
+           0x1F014: "four green bamboo canes around a red one", 0x1F016: "a red bamboo cane over two rows of three green ones",
+           0x1F017: "eight green bamboo canes, the inner ones leaning into an M above and a W below", 0x1F018: "nine bamboo canes in a blue, a red and a green column",
+           0x1F019: "one large green circle with a pale ring and a red centre", 0x1F01A: "a blue circle above a green one, each with a pale ring and a red centre",
+           0x1F02A: "a yellow star with a red letter J"}
+for _i, _t in enumerate(("east", "south", "west", "north")):
+    MJ_FACE[0x1F000 + _i] = f"the plum-black character for {_t}"
+for _i, _t in enumerate(COUNT):
+    MJ_FACE[0x1F007 + _i] = f"the plum-black numeral {_t} above the red character for ten thousand"
+    MJ_FACE.setdefault(0x1F010 + _i, f"{_t} green bamboo canes with raised nodes")
+    MJ_FACE.setdefault(0x1F019 + _i, f"{_t} blue, green and red circles with pale rings")
+for _i, _t in enumerate(("red character for plum blossom", "green character for orchid", "green character for bamboo", "amber character for chrysanthemum",
+                         "green character for spring", "red character for summer", "amber character for autumn", "blue character for winter")):
+    MJ_FACE[0x1F022 + _i] = f"the {_t}"
 for _cp, _fn in MJ.items():
-    sym(f"{_cp:x}", f"mahjong tile: an ivory mahjong tile with a jade-green back edge and its face artwork in bold outlined geometry")(lambda g, fn=_fn: (fn(g), setattr(g, "xf", None)))
+    _d = f"a pearl tile with a green edge showing {MJ_FACE[_cp]}" if _cp != 0x1F02B else "the jade-green back of a tile with an ivory frame and an ivory diamond"
+    sym(f"{_cp:x}", f"mahjong tile: {_d}")(lambda g, fn=_fn: (fn(g), setattr(g, "xf", None)))
 
 
 # ------------------------------------------------------------------------------ classic dingbats

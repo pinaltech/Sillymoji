@@ -294,19 +294,27 @@ sym("2663", "club suit: a dark plum club made of three round lobes and a flared 
 def _(g):
     sh_ = Shape().disc(64, 30, 20).fill(rr(42, 48, 44, 12, 6)).fill("M 50 58 C 52 78 46 90 36 100 H 92 C 82 90 76 78 78 58 Z").fill(rr(28, 98, 72, 18, 8))
     lit(g, "p", sh_, "plum", bbox=(28, 10, 100, 116), shadow=None, gloss=True, hem="#B7A9D9")
-    dark_rim(g, sh_)
+    dark_rim(g, sh_, op=0.8, k=(1.8, 2.1))
 
 
 def jester(g, hat, middle, suit, skin="skin"):
-    P(g, rr(58, 84, 12, 16, 4), skin, sh=False, flat=True)
+    head, neck = circ(64, 75, 16), rr(58, 84, 12, 16, 4)
+    bells = [circ(x, y, 5) for x, y in ((38, 27), (64, 18), (90, 27))]
+    # head and bells shade the pearl card from under the neck and hat: periwinkle cast over those turns skin and red dirty
+    shade = Shape()
+    for d in (head, *bells):
+        shade.fill(d)
+    soft(g, shade.tf(T(1, 1.8)), "#7E8BC4", 0.22, 1.6)
+    P(g, neck, skin, sh=False, flat=True)
+    soft(g, Shape().fill(head).tf(T(1, 1.8)), RAMPS[skin]["deep"], 0.22, 1.6, clip=neck)
     P(g, rpoly([(40, 97), (50, 91), (57, 99), (64, 93), (71, 99), (78, 91), (88, 97), (86, 111), (42, 111)], 2.5), suit, sh=True)
-    P(g, circ(64, 75, 16), skin, sh=True, flat=False)
+    P(g, head, skin, sh=True, flat=False, shadow=None)
     # Three-pointed jester hat raised cleanly clear of forehead and eyes
     P(g, "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z", hat, sh=True, gloss=True)
     P(g, "M 64 20 L 73 42 L 64 56 L 55 42 Z", middle, sh=False, flat=True)
     P(g, "M 47 63 Q 64 57 81 63 L 82 57 Q 64 51 46 57 Z", "gold", sh=False, flat=True)
-    for x, y in ((38, 27), (64, 18), (90, 27)):
-        P(g, circ(x, y, 5), "gold", sh=True)
+    for bell in bells:
+        P(g, bell, "gold", sh=True, shadow=None)
     I(g, Shape().disc(58, 74, 2.5) + Shape().disc(70, 74, 2.5), INKC)
     I(g, "M 57 82 Q 64 88 71 82", "#E53650", w=2.6)
 
@@ -325,9 +333,14 @@ def _(g):
     joker_card(g, "purple", "red", "red", "#E53650")
 
 
+# The green back as one wall: tangent to the face corners at the upper right and lower left, and tucked under the face elsewhere.
+TILE_WALL = ("M 100.32 12.45 " + arc(96, 24, 10, -33.69, 0).replace("M", "L", 1) + " " + arc(96, 110, 10, 0, 90).replace("M", "L", 1)
+             + " " + arc(36, 110, 10, 90, 153.43).replace("M", "L", 1) + " L 23.06 106.47 L 32 102 L 92 18 Z")
+
+
 @sym("1f004", "mahjong red dragon tile: a pearl tile with a green edge showing the bold red character zhong")
 def _(g):
-    P(g, rr(26, 14, 80, 106, 10), "green", bbox=(26, 14, 106, 120), gloss=True)
+    P(g, TILE_WALL, "green", bbox=(26, 14, 106, 120), gloss=True)
     P(g, rr(22, 8, 80, 104, 10), "pearl", hem=True, bbox=(22, 8, 102, 112), gloss=True)
     I(g, Shape().glyphs("中", 62, 60, 62, mode="box", grow=2.6), "#E53650")
 

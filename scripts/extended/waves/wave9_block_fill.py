@@ -5,7 +5,7 @@ Abstract marks (Roman weight signs, shadowed circles, crosses formee, half-circl
 outlines (SIL OFL, extract.py --target fonts5 -> font_data5.py); everything else is drawn."""
 import math
 from waves.wave1_games import *  # noqa: F401,F403
-from waves.wave1_games import INK, text_shape, rr_d, chess_paint, CHESS_FOOT, CHESS_SKIRT
+from waves.wave1_games import INK, text_shape, rr_d, chess_paint, CHESS_FOOT, CHESS_SIDE, CHESS_SKIRT
 from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
 from waves.wave3_retro_xiangqi import box  # noqa: F401
 from waves.wave5_pictographs import tablet
@@ -39,19 +39,22 @@ def shatranj(g, kind, white):
         I(g, ln(54, 23, 74, 43, 5.5) + ln(74, 23, 54, 43, 5.5), ink)
     else:
         s.fill("M 52 56 C 54 78 48 90 38 100 H 92 C 82 90 78 78 80 56 Z")
-        s.fill(taper_d((52, 40), (30, 50), (30, 94), (17, 90), 28, 12)).disc(17, 90, 6).disc(66, 42, 27).fill(ell(88, 48, 18, 24))
+        s.fill("M 48.3 24.3 C 41 31.5 31 42 25 62 C 23 70 21 77 19.6 84 C 19.4 85.5 18.5 86 17 86 C 14.8 86 13 87.8 13 90 C 13 92.6 15.5 94.5 19 94.5 "
+               "C 28 94.5 32.5 84 37 75 C 41 67 44 62 50 56 L 60 40 Z", 4).disc(66, 42, 27).fill(ell(88, 48, 18, 24))
         ink = chess_paint(g, s, white)
-        I(g, "M 82 26 C 70 36 68 58 82 71", ink, w=3.4, op=0.55)
-        tusk = "M 55 61 C 54 74 46 83 34 82 C 42 77 45 70 45 59 Z"
-        I(g, Shape().stroke(tusk, 4.0), "#8F6C3E", op=0.75)
+        ear = ell(88, 48, 18, 24)
+        I(g, "M 86.4 24.1 C 60 24 60 60 79.6 69.7 C 69.5 61 70.5 34 86.4 24.1 Z", ink, op=0.55, clip=ear)
+        tusk = "M 55 61.5 C 54 74 46 83 34 82 C 40.5 77 43 70 44 59.5 Q 49.5 58.5 55 61.5 Z"
+        I(g, Shape().fill(tusk, 3.4), "#A9844F")
         I(g, tusk, "#FFFDF4")
         I(g, Shape().disc(58, 36, 3.6), ink)
 
 
-sym("1fa54", "a lineless ivory shatranj ferz: an orb marked with a saltire on a bell neck and round plinth, satin shaded")(lambda g: shatranj(g, "ferz", True))
-sym("1fa55", "a lineless ivory shatranj alfil: an elephant head with a curled trunk, ear and tusk on a round plinth")(lambda g: shatranj(g, "alfil", True))
-sym("1fa56", "a lineless plum-black shatranj ferz: an orb marked with a saltire on a bell neck and round plinth, satin shaded")(lambda g: shatranj(g, "ferz", False))
-sym("1fa57", "a lineless plum-black shatranj alfil: an elephant head with a curled trunk, ear and tusk on a round plinth")(lambda g: shatranj(g, "alfil", False))
+SHATRANJ_LOOK = {"ferz": "a round head marked with a diagonal cross, on a collar, a tapering body and a wide rounded base",
+                 "alfil": "an elephant head, a curled trunk, a tusk and a large ear, on a wide rounded base"}
+for _i, (_k, _w) in enumerate((("ferz", True), ("alfil", True), ("ferz", False), ("alfil", False))):
+    sym(f"{0x1FA54 + _i:x}", f"{'white' if _w else 'black'} chess {_k}: {CHESS_SIDE[_w][0]} shatranj {_k} with {SHATRANJ_LOOK[_k]}, edged with {CHESS_SIDE[_w][1]} rim")(
+        lambda g, k=_k, w=_w: shatranj(g, k, w))
 
 
 # ------------------------------------------------------------------------------ airplanes & rounded triangle
