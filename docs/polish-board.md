@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 17 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 18, step 4:** contest of five artists running (one design, `26fe`, `d15.py 18`).
+- **Directory 18, step 7:** picked cup E, committed in `../worktrees/sillymoji-d18-int`. `spec-reviewer` running. Then paste, land, directory 19.
 
 ## Directories
 
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 18, lanes A to E, worktrees `../worktrees/sillymoji-d18-<lane>`, run `2054f3fa-27a6-4d2a-8736-d9e9dcaefd5b`.
+Only the `spec-reviewer` in `sillymoji-d18-spec`.
 
 ## Tools of mine, outside the repo
 
