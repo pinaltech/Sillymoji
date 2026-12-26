@@ -212,6 +212,50 @@ def traced_layers(code):
     return out, (base or (out[0][1] if out else "pearl"))
 
 
+def _inside(p, polys, rule):
+    x, y = p
+    n = 0
+    for ps in polys:
+        for (xa, ya), (xb, yb) in zip(ps, ps[1:] + ps[:1]):
+            if (ya > y) != (yb > y) and x < xa + (y - ya) * (xb - xa) / (yb - ya):
+                n += 1 if yb > ya else -1
+    return n % 2 == 1 if rule == "evenodd" else n != 0
+
+
+def white_edges(layers, base):
+    """Let the pearl base show where a white field runs along the cloth's outline (spec 13.1).
+
+    A coloured base under white shows as a hairline there.  It becomes a layer with the white fields cut out of it: even-odd
+    with a frame wider than anything on the cloth, so no edge of it falls on the outline.
+    """
+    if base == "pearl":
+        return layers, base
+    subs = [(emblem.subs(it[0]), it[4] if len(it) > 4 else "nonzero", it[1]) for it in layers]
+    edge = [i for i, (polys, _, _) in enumerate(subs) if any(_on_edge(emblem.bbox(p)) for p in polys)]
+    e, rim = 0.4, []
+    for a, b in (((X0, Y0), (X0 + W, Y0)), ((X0 + W, Y0), (X0 + W, Y0 + H)), ((X0 + W, Y0 + H), (X0, Y0 + H)), ((X0, Y0 + H), (X0, Y0))):
+        k = int(math.dist(a, b))
+        rim += [(min(max(a[0] + (b[0] - a[0]) * j / k, X0 + e), X0 + W - e), min(max(a[1] + (b[1] - a[1]) * j / k, Y0 + e), Y0 + H - e)) for j in range(k)]
+    top = [next((i for i in reversed(edge) if _inside(p, *subs[i][:2])), None) for p in rim]
+    runs, white = [], {i for i in edge if subs[i][2] == "pearl"}
+    start = next((j for j in range(len(top)) if top[j] != top[j - 1]), 0)
+    for i in top[start:] + top[:start]:
+        if runs and runs[-1][0] == i:
+            runs[-1][1] += 1
+        else:
+            runs.append([i, 1])
+    fields = sorted({i for i, n in runs if i in white and n > 30})
+    if not fields:
+        return layers, base
+    frame = [(X0 - 60, Y0 - 60), (X0 + W + 60, Y0 - 60), (X0 + W + 60, Y0 + H + 60), (X0 - 60, Y0 + H + 60)]
+    out = [([frame] + [p for i in fields for p in subs[i][0]], base, None, "m", "evenodd")]
+    for i, it in enumerate(layers):
+        if i in fields and all(j in fields or subs[j][2] == "pearl" for j in range(i)):
+            continue        # nothing coloured lies under it: the base itself is the white
+        out.append(it)
+    return out, "pearl"
+
+
 # Left out because no flag could be confirmed (Wikidata and Commons, December 2026):
 # frges (only a logo) and ngkt (only the name on white) have no real flag design either.
 # fi10, fi12, fi14, ke41, ngeb, ngkd, ngta, pa8, uymo, uyta
@@ -364,6 +408,7 @@ def build_one(code, name):
     L, bk = traced_layers(code)
     aspect = TRACED[code][0]["aspect"]
     L = settle(code, L, W / H if aspect > 3 else aspect)
+    L, bk = white_edges(L, bk)
     title = f"Flag: {name} ({title_codes(stem)})".replace("&", "and")
     desc = f"Sillymoji flag of {name} subdivision tag sequence: a softly waving stylised cloth in the regional colours, with soft wave shading and periwinkle hem.".replace("&", "and")
     used = []
