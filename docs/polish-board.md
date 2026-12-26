@@ -47,7 +47,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Lanes running
 
 Run 0b5e3782-47c3-4abb-a28d-7601522f1e9b: d22-A to d22-E, worktrees `../worktrees/sillymoji-d22-<lane>`, notes `../worktrees/notes/d22-<lane>/`.
-I am preparing the shared base fix of directory 23 myself in `../worktrees/sillymoji-d23-pre` (branch `polish/d23-pre`): pearl base for flags whose outline is white (§13.1) in `gen_subdiv.py`.
+
 
 ## Tools of mine, outside the repo
 
@@ -144,7 +144,7 @@ I am preparing the shared base fix of directory 23 myself in `../worktrees/silly
 ## For later directories
 
 - Glowing shadows of pale parts (§12.8), use `shadow=`: d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
-- d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
+- d23 `extended/10-flags`: the white-field base is fixed (`white_edges()` in `gen_subdiv.py`, 137 flags, on `polish/main`; count them in the report and the CHANGELOG line). Check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22: `1ccfc` nostrils must match (`flats=` in `sprite()`, `wave11_legacy_drawn.py:268`).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
@@ -165,7 +165,7 @@ I am preparing the shared base fix of directory 23 myself in `../worktrees/silly
 ## Next steps
 
 1. Review d22 (routine below; audit by series), land it, report, board. The regular directories were not scanned for orange shadows on white paper outside `08-objects`: do it in the final round.
-2. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags);
+2. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`, then `lanes.py d23.json`; the shared base fix has landed.
    `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
 3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
 
