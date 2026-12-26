@@ -47,7 +47,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Lanes running
 
 faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
-Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A 140805be, B dc6828a4, C d07cb4e0, D cfebb56f launched; E when a place is free (its brief also has seven flags whose emblems are off the official size).
+Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A (26 designs, 904c1bb1) and C (57 designs, 4b23cf42) are finished and approved; B dc6828a4, D cfebb56f, E 594e23f5 run (E also has seven flags whose emblems are off the official size).
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
