@@ -1553,7 +1553,7 @@ Sequences (ZWJ, skin tones, flags, keycaps, `FE0F`) come from the `GSUB` ligatur
 
 ### 29.4 Gate 7 — `COLRv1` Parity
 
-`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for `Sillymoji-COLRv1.ttf`: **mean about `0.2`, max about `0.6`, `0` of `3,972` glyphs ≥ `2.5`**. Per-glyph data: `all` in `dist/qa/colrv1-parity.json`. The extended font scores a mean of about `0.3` over its own glyphs (`--src src/extended`), and no drawn glyph reaches `1`. The invisible musical controls `1d173`–`1d17a` read `11`–`16` because HarfBuzz hides them.
+`scripts/font/parity.py FONT [--step N]` shapes every stem with HarfBuzz, renders the compiled glyph with `blackrenderer`/Skia and the master with `resvg`, supersamples both `4×`, box-filters to `48 px` and reports mean CIE76 ΔE over white. Result for `Sillymoji-COLRv1.ttf`: **mean about `0.2`, max about `0.6`, `0` of `3,972` glyphs ≥ `2.5`**. Per-glyph data: `all` in `dist/qa/colrv1-parity.json`. The extended font scores a mean of about `0.3` over its own glyphs (`--src src/extended`), and no drawn glyph reaches `1`. The invisible musical controls `1d173`–`1d17a` read `12`–`18` because HarfBuzz hides them.
 
 ### 29.5 Known Limitations
 

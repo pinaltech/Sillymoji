@@ -1,8 +1,8 @@
 # Polish report
 
-All 25 directories are finished, plus one repair round over the whole set and your four requests about the faces.
+All 25 directories are finished, plus one repair round over the whole set, your four requests about the faces, and your request to fix the weak emojis.
 
-**6,451 of 8,744 designs differ from the start of the job** (skin tones not counted). That is far more than the "most glyphs stay untouched" you asked for, for two reasons. In the extended symbols a rounding error had moved and resized about 2,200 signs, which now sit in the middle without looking any different. And many flags and signs differed from the official drawing. In the regular set, 1,318 of 1,932 designs changed, mostly by details of a pixel or two.
+**6,561 of 8,744 designs differ from the start of the job** (skin tones not counted). That is far more than the "most glyphs stay untouched" you asked for, for two reasons. In the extended symbols a rounding error had moved and resized about 2,200 signs, which now sit in the middle without looking any different. And many flags and signs differed from the official drawing. In the regular set, 1,421 of 1,932 designs changed, mostly by details of a pixel or two.
 
 ## One step is left for you
 
@@ -16,22 +16,35 @@ git switch main && git merge --ff-only polish/showcase
 ## Checks
 
 - `check:generated` passes: every SVG matches its generator.
-- All fonts and the web bundle are rebuilt in `dist/`, with and without the preview sets. `qa:parity` passes: 3,972 glyphs, mean difference 0.27, highest 2.33 (`1f49e`), limit 2.5.
+- All fonts and the web bundle are rebuilt in `dist/`, with and without the preview sets. `qa:parity` passes: 3,972 glyphs, mean difference 0.21, highest 0.56 (`1f38e`), limit 2.5. Before your last request it was 0.27 and 2.33.
 - That check caught two faults that only showed in the font, both fixed (a4467259): the chess pawn had a lavender head, and a line ran across the goblin's nose.
 - The extended font isn't covered by the check. I ran it anyway: only `1d173` to `1d17a` are over the limit, because text engines hide these invisible control characters.
 
+## Your request: the weak emojis
+
+436 designs are redrawn or repaired. Pictures, before (f154c389) and now, in `.svg-loop/polish/`: `weak-emojis-1.png` (animals and food), `weak-emojis-2.png` (places and objects), `weak-emojis-3.png` (people, faces, signs, flags), and `weak-emojis-doubtful.png`.
+
+- **How:** twelve critics who knew neither the rules nor the history looked at the regular set, large and at 16px, and named about 110 weak entries, many of them whole families. Artists redrew those and went through the extended set. Three more critics checked 380 results, found 322 fine and named the faults of the rest, which are repaired.
+- **By directory:** people 109, travel 66, objects 54, smileys 32, animals 27, food 22, flags 21, symbols 20, activities 16; extended set 69, among them 31 regional flags.
+- **Best changes:** animals with the heads of their species (`1f9a1 1f9a7 1f412 1f9ab 1f42a 1f99b 1f40e`), wrestlers who grapple (`1f93c`), swimmers in the water (`1f3ca`), cars that are not buses (`1f698 1f694`), the track (`1f6e4`), the airline seat (`1f4ba`), shoes that can stand (`1f460 1f461`), the card index (`1f4c7`), the joker (`1f0cf`), and the dragon of Bhutan.
+- **Faces:** glasses, monocle, stars, the long nose and hands are bigger and darker or paler than the face, so they show at 16px.
+- **Fonts:** the converter drew blurs in three steps and some fades solid. It now draws both as the SVG files do, which removes that limitation (`1f96d 1f49e`).
+- **Descriptions:** the 350 that still said the name twice are fixed, and hair and beards read as a phrase ("person with white hair").
+- **Tried and dropped:** a lilac rim on `2714`, six crackers for `1f9e8`, wide-open halves of `1f38a` (a mushroom, then beetle wings), toes on `1f9d8` (beads, then a fist), poles on `1f38c` (§13.4 rules them out), other fizz on `1f37e`, scales on Bhutan's dragon.
+- **Kept although a critic named them:** `1f48b 1f4a8 1f37e 1f945 1f4ec`. For `1f37e` and `1f945` every other version looked worse; the others read well enough as they are.
+
 ## Unfinished or uncertain
 
-- At 16px, hands fade into the faces, and `1f913` and `1f978` are crowded.
-- The font draws soft blurs as three steps. You can see them on the mango `1f96d`, and the fading arcs of `1f49e` are solid there. The font converter works that way; the SVG and PNG files are fine.
-- `231b 23f3`: the glare runs slightly outside the glass. `1f48d`: fine lines stick out of the diamond by about 1px, visible on dark.
-- About 350 descriptions still repeat part of the name in other words ("radio button: pearl radio button: ...").
-- Not every design of the extended symbols and flags was looked at one by one in the final pass, only samples. Each was checked in its own directory's round, there partly by measuring.
+- **Weak at 16px:** the hands of `1f927` and `1fae1`, `1f978` (busy), `1f38c` (pale on white), the digits of `1f51e`, `1f10f`, `1f5bf` (dim on dark), and the arms of Andorra, Moldova and Montserrat, which are only a patch. `1f64d` and `1f64e` look alike there.
+- The seals of three regional flags (`idnt idsu ngke`) keep a few crumbs of letters.
+- `1f56e` is drawn as a closed book; Noto draws an open one.
+- Not every design of the extended symbols and flags was looked at one by one at large size, only on contact sheets. Each was checked in its own directory's round, there partly by measuring.
 
 ## Look at these first
 
 Before (start of the job) and now, in `.svg-loop/polish/`:
 
+- `weak-emojis-1.png` to `-3.png` and `weak-emojis-doubtful.png`: your last request, against the state before it
 - `faces-six-before-after.png` and `faces-all-before-after.png`: your requests about the faces
 - `strongest.png`: 20 of the best changes
 - `doubtful.png`: 20 changes you may not like
@@ -41,16 +54,16 @@ Before (start of the job) and now, in `.svg-loop/polish/`:
 
 | Directory | Changed | All | | Directory | Changed | All |
 |:--|--:|--:|:--|:--|--:|--:|
-| `regular/01-smileys-emotion` | 111 | 172 | | `extended/01-smileys-emotion` | 10 | 13 |
-| `regular/02-people-body` | 215 | 390 | | `extended/02-people-body` | 23 | 29 |
+| `regular/01-smileys-emotion` | 116 | 172 | | `extended/01-smileys-emotion` | 10 | 13 |
+| `regular/02-people-body` | 254 | 390 | | `extended/02-people-body` | 23 | 29 |
 | `regular/03-components` | 4 | 9 | | `extended/04-animals-nature` | 9 | 9 |
-| `regular/04-animals-nature` | 119 | 161 | | `extended/05-food-drink` | 1 | 1 |
-| `regular/05-food-drink` | 107 | 132 | | `extended/06-travel-places` | 28 | 30 |
-| `regular/06-travel-places` | 164 | 221 | | `extended/07-activities` | 372 | 399 |
-| `regular/07-activities` | 71 | 85 | | `extended/08-objects` | 323 | 338 |
-| `regular/08-objects` | 224 | 268 | | `extended/09-symbols` | 3,533 | 4,785 |
-| `regular/09-symbols` | 125 | 224 | | `extended/10-flags` | 811 | 1,128 |
-| `regular/10-flags` | 178 | 270 | | `extended-preview/09-symbols` | 17 | 72 |
+| `regular/04-animals-nature` | 124 | 161 | | `extended/05-food-drink` | 1 | 1 |
+| `regular/05-food-drink` | 111 | 132 | | `extended/06-travel-places` | 28 | 30 |
+| `regular/06-travel-places` | 192 | 221 | | `extended/07-activities` | 372 | 399 |
+| `regular/07-activities` | 72 | 85 | | `extended/08-objects` | 323 | 338 |
+| `regular/08-objects` | 232 | 268 | | `extended/09-symbols` | 3,533 | 4,785 |
+| `regular/09-symbols` | 131 | 224 | | `extended/10-flags` | 818 | 1,128 |
+| `regular/10-flags` | 185 | 270 | | `extended-preview/09-symbols` | 17 | 72 |
 | `web-only/10-flags` | 2 | 3 | | `preview` (all four) | 4 | 5 |
 
 The sections below count per round, so their numbers are lower: later rounds touched more designs.
@@ -60,7 +73,7 @@ The sections below count per round, so their numbers are lower: later rounds tou
 1. **The faces with white eyes** (`1f631 1f633 1f92a 1f644 1f640 1faea`): clean eyes, and each one says its name.
 2. **Hands on faces**: bent fingers, creases and wrists instead of gloves (`1f914 1f917 1f927 1f92d 1fae1`).
 3. **Flags that match the real ones:** Serbia, Kiribati, Isle of Man, and the widths, stars and arms of about 170 others.
-4. **Regional flags:** 811 of them, with missing parts of coats of arms back and brown and navy no longer turned into red and blue.
+4. **Regional flags:** 818 of them, with missing parts of coats of arms back and brown and navy no longer turned into red and blue.
 5. **The world map** `1f5fa` shows real continents.
 6. **The bento** `1f371` is one box with a broccoli; the pie `1f967` has a woven lattice.
 7. **Jeans, drum and books** (`1f456 1f941 1f4da`) are built like the real things.
@@ -70,7 +83,7 @@ The sections below count per round, so their numbers are lower: later rounds tou
 
 ## Rules that changed
 
-The design spec is as many lines as before and 2% more words; the rubric is 13% longer. The rules that matter, each with the mistake it stops:
+The design spec has 1% more words than before, the rubric 14% more. The rules that matter, each with the mistake it stops:
 
 - **A contact shadow is a dark shade of the surface it falls on** (§12.8, Shader 4): white parts glowed on dark ones, and red ones stained white ones.
 - **No coloured hairline along an edge; trims fill the outline** (§12.10).
@@ -88,9 +101,12 @@ Every accepted and rejected proposal is named in the sections below.
 |:--|:--|
 | Brows, hands, cats and tongues on 87 faces | revert 990eb3cb and a544df49 |
 | `1fae5` is a dashed outline without a disc; `1f640` has no paws; `1f924` has no brows | part of 990eb3cb |
-| Freckles on apple, mango and olive (`1f34e 1f96d 1fad2`) | part of e7ba75de |
+| The 436 redrawn weak designs | revert 15552d07; for one design take its old generator code and SVG from c3e7dd63 |
+| Paler hands on faces, red stars on `1f929`, eyes in white lenses (`1f913 1f978`) | part of 15552d07 |
+| `2714` is violet, `1f9e8` is one cracker, `1f0cf` a jester in a cap, `1fad2` a green and a purple olive | part of 15552d07 |
+| The new font converter | revert e158433a |
 | Chequer stripe on the taxi `1f695`, real coastlines on `1f5fa` | part of 61ef7293 |
-| Red bands on the boomerang `1fa83`, flower on `1f4d4`, hills on the screen `1f5a5` | part of 77aa6e50 |
+| Flower on `1f4d4`, hills on the screen `1f5a5` | part of 77aa6e50 |
 | Outlined letters at their true size, up to 20% different | revert e9adb352 |
 | 2,213 traced signs centred | revert 6fb0f051 |
 | Softer finger shading on the two darkest skin tones | see section 10 |
@@ -105,7 +121,7 @@ Every accepted and rejected proposal is named in the sections below.
 - **Shared code:** `plate()` has no notch at its ends, and leaf veins start inside the leaf (`food/kit.py`).
 - **Tried and dropped:** creases on `1f356` (the original strokes are back), dense piping on `1f9c1`, a spiral through the rim on `1f36d`, a hollow spoon on `1f963`.
 - **Spec:** seven proposals, all accepted with tighter wording: R8 (even specks), R12 (marks on a tube follow its visible end), §25.2 (one-piece walls and boxes), the pickle and tamale entries, file names in §25 and §26.
-- **Doubtful:** freckles on the red apple (`1f34e`), mango (`1f96d`) and olive (`1fad2`) are the additions most likely to be noticed. The strokes on `1f356` still float, against R22, because every anchored version looked worse.
+- **Doubtful:** the freckles this round put on apple, mango and olive (`1f34e 1f96d 1fad2`) are gone again. The strokes on `1f356` still float, against R22, because every anchored version looked worse.
 
 ## 2. `regular/06-travel-places`: 152 of 221 designs changed (61ef7293, spec c3639ead)
 
@@ -129,7 +145,7 @@ Every accepted and rejected proposal is named in the sections below.
 - **Extended:** `1f568 1f569 1f56a 1f56d 1fbfa` follow their regular siblings.
 - **Tried and dropped:** engraved lines on banknotes, a toe seam on `1f45f`, feather barbs on `1f3f9`, a switch on `1f3a4`, shortened ribs on `1fa7b`.
 - **Spec:** accepted R22 (clothes and bags), R12 (labels and book bands), R13 (liquids stay level), §20 (rims stay off light parts and under a third of a part). Rejected: recipes for back panels, binder rings, drum hoops, horn rims and wood grain, eyeball holes.
-- **Doubtful:** the red bands on the boomerang (`1fa83`), the flower on `1f4d4` and the screen hills on `1f5a5` are the additions most likely to be noticed.
+- **Doubtful:** the flower on `1f4d4` and the screen hills on `1f5a5` are the additions most likely to be noticed.
 
 ### Letters and digits in the whole set (e9adb352)
 
@@ -328,7 +344,7 @@ Two faults had been found one by one in several directories, so five artists sea
 - **Coloured hairlines:** a lower part that showed along the edge of an upper one, on about 60 designs, among them 28 flags. Three regional flags had the frame of the source picture traced along with them.
 - **Single repairs:** the bento box `1f371` is one box again, the test tube `1f9ea` shows its glass, goggle straps wrap the hat, the ballot crosses `2717 2718` are smooth, and three regional flags are light blue again, not cobalt.
 - **Emblem sizes, measured on Wikimedia Commons:** Chile, Cuba, Curaçao, Azerbaijan and Pakistan have the official size; Jordan's star stays 16% and Tunisia's disc 11% over it, because they fade or close up at 16px.
-- **Left as it is:** `1f913 1f978` are still crowded at 16px; the crossed flags `1f38c` have no poles because the spec wants it so (§13.4).
+- **Left as it is:** the crossed flags `1f38c` have no poles because the spec wants it so (§13.4).
 
 ### Your request: another look at the faces (990eb3cb, spec a544df49)
 
@@ -348,7 +364,7 @@ You said the edited faces still had huge obvious mistakes, and asked whether som
 - **Not carried over:** grins and faces without brows stay, because there the eyes would run into the mouth.
 - **Redrawn because they missed their name:** `1fae5` is only a dashed outline now, `1f614` looks down, `1f925` and `1f47a` have a nose in one piece, `1f971` no longer eats its hand, `1f924` has no brows (with them it seemed to have four eyes).
 - **Tried and dropped:** paws on `1f640` (they looked like fists in every version), an uneven `1faea` (you disliked that), pupils of `1f644` cut by the edge of the eye (looks like a mistake).
-- **Doubtful:** at 16px hands fade into the face, `1f913` and `1f978` are crowded, and `1fae5` is faint, as it should be.
+- **Doubtful:** `1fae5` is faint at 16px, as it should be. The hands, `1f913` and `1f978` were redrawn once more, see "the weak emojis".
 - **To undo it,** revert the two commits.
 
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)

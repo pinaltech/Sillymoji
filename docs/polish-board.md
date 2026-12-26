@@ -1,4 +1,4 @@
-Status: running
+Status: done
 
 # Polish board
 
@@ -18,11 +18,7 @@ The first job is finished (top of the report). `main` stays at 405e6a6e because 
 
 **State of request 5.** LANDED on `polish/main` (09:35): fonts e158433a, artwork 15552d07, spec cc4a0701. 436 of 8,744 designs differ from f154c389. Fonts built in `../worktrees/sillymoji-wk-int/dist` (parity mean 0.21, max 0.56), the preview fonts follow there (`notes/fonts2.log`), extended parity in `notes/ext.log`. Before/after sheets `weak-emojis-1` to `-3` and `-doubtful` are in `.svg-loop/polish/`.
 
-**Next steps**
-1. `check:generated` and `build:showcase` in `../worktrees/sillymoji-final` (`notes/check.log`); showcase commit on a new `polish/showcase` on top of `polish/main`.
-2. Copy `wk-int/dist` into the `dist/` of the main checkout.
-3. Report: section "Your request: the weak emojis", table and total at the top, unfinished, decisions (reverts: e158433a, 15552d07, cc4a0701; numbers from `total.py`).
-4. Remove the worktrees `sillymoji-wk-int`, `sillymoji-final`, `font-cache`, branches `polish/wk-int`, `keep/wk-int-full`; `Status: done`; short last answer.
+**Everything is finished.** `check:generated` passes, all fonts are in the `dist/` of the main checkout, the showcase is one commit further on `polish/showcase`, the report is complete, worktrees and lane branches are removed. The owner has one step left: the two commands at the top of the report.
 
 **Still weak, for the report:** from the lanes: `1f927 1fae1` hands weakest at 16px, `1f978` busy, `1f38c` pale on white at 16px, arms of Andorra, Moldova, Montserrat only a patch at 16px, `1f51e` digits at 16px, `1f10f`, `1f5bf` dim on dark, `1f64d` and `1f64e` alike at 16px, `idnt idsu ngke` keep a few crumbs of lettering. Kept on purpose although a critic named them: `1f48b`, `1f4a8`, `1f37e`, `1f945`, `1f4ec`.
 
