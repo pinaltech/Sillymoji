@@ -150,6 +150,8 @@ faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A 86695b11, d25-B 49478491
 - d22, low priority: `2717 2718` have ragged brush ends beside the smooth `2713 2714`; `236f` bars stand 1.5px off the frame (check the chart: join or 3px apart).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
+- Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): groups 02 to 09 and flags of `regular` looked at, nothing stands out as over-detailed. One find: `1f38c` crossed flags have no poles, and its description says "with soft wave shading and periwinkle hem" twice.
+
 ## For later directories
 
 - Glowing shadows of pale parts (§12.8), use `shadow=`: all done.
