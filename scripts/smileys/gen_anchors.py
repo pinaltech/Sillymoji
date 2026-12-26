@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
+from lib_lane_A import Layout  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 REG = {}
@@ -270,11 +271,11 @@ def g_1f60a():
 
 @anchor("1f62d")
 def g_1f62d():
-    brow_l = Ink("brow-l", [(25, 40.8), (36.5, 38.9), (44.2, 30.2)], 3.3, [(25, 38.8), (36, 36.9), (43.2, 28.6)], 2.7, 6.8)
+    brow_l = Ink("brow-l", [(25.7, 40.8), (37.2, 38.9), (44.9, 30.2)], 3.3, [(25.7, 38.8), (36.7, 36.9), (43.9, 28.6)], 2.7, 6.8)
     brow_r = brow_l.moved("brow-r", flip)
     # drawn by hand: up to 0.1px fuller than capsule() gives for this centreline
-    brow_l.outline = "M 24.44 37.55 Q 34.81 35.74 41.73 28.01 A 3.30 3.30 0 0 1 46.67 32.39 Q 38.19 42.06 25.56 44.05 A 3.30 3.30 0 0 1 24.44 37.55 Z"
-    brow_r.outline = "M 86.27 28.01 Q 93.19 35.74 103.56 37.55 A 3.30 3.30 0 0 1 102.44 44.05 Q 89.81 42.06 81.33 32.39 A 3.30 3.30 0 0 1 86.27 28.01 Z"
+    brow_l.outline = "M 25.14 37.55 Q 35.51 35.74 42.43 28.01 A 3.30 3.30 0 0 1 47.37 32.39 Q 38.89 42.06 26.26 44.05 A 3.30 3.30 0 0 1 25.14 37.55 Z"
+    brow_r.outline = "M 85.57 28.01 Q 92.49 35.74 102.86 37.55 A 3.30 3.30 0 0 1 101.74 44.05 Q 89.11 42.06 80.63 32.39 A 3.30 3.30 0 0 1 85.57 28.01 Z"
     eye_l = Ink("eye-l", [(27.5, 60.5), (39, 47.5), (50.5, 60.5)], 2.9, [(27.4, 58.6), (39, 45.6), (50.6, 58.6)], 2.5, 6.0, "#1E4B9E", 1.6)
     eye_r = eye_l.moved("eye-r", lambda p: shift(p, 50))
     # both streams and the pool are one outline, so there is no seam where they meet
@@ -319,6 +320,7 @@ def g_1f62d():
     <path d="{mouth}" fill="url(#@mouth-cavity)" />
     <g clip-path="url(#@clip-mouth)">
       <ellipse cx="64" cy="101.6" rx="11.5" ry="7.6" fill="url(#@tongue)" />
+      <path d="{mouth}" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>'''
     return svg("1f62d", "Loudly Crying Face (U+1F62D)", "Sillymoji loudly crying face on a lineless circular honey-gold sphere with clean upward-arching open-ended sculpted closed eyes, glossy blue tear waterfalls pouring into a shimmering bottom tear pool, uniform round-capped concave-up eyebrows, and an open wailing mouth.",
@@ -327,14 +329,15 @@ def g_1f62d():
 
 @anchor("1f979")
 def g_1f979():
-    brow_l = Ink("brow-l", [(26.5, 44), (38.5, 41.8), (46.2, 32.8)], 3.4, [(26.5, 41.9), (38, 39.7), (45.2, 31)], 2.8, 7.0)
+    *pts, w = Layout(brow_w=5.6, brow_len=0.9, brow=(1, 0)).brow_curve((26.5, 44), (38.5, 41.8), (46.2, 32.8), 6.8)
+    brow_l = Ink("brow-l", pts, w / 2, [(x - 0.5, y - 1.7) for x, y in pts], 2.3, 5.8)
     brow_r = brow_l.moved("brow-r", flip)
     smile = Ink("mouth", [(53.5, 95.5), (64, 104.5), (74.5, 95.5)], 3.5, [(53.8, 93.7), (64, 102.5), (74.2, 93.7)], 2.8, 7.2, "#C2661F")
     tear_l = "M 27.6 72.4 Q 42.0 78.2 56.0 73.4 C 56.6 77.8 51.8 86.0 41.8 86.4 C 31.8 86.8 26.8 78.8 27.6 72.4 Z"
     tear_r = "M 100.4 72.4 Q 86.0 78.2 72.0 73.4 C 71.4 77.8 76.2 86.0 86.2 86.4 C 96.2 86.8 101.2 78.8 100.4 72.4 Z"
     halo, lens = big_eye_grads()
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 66.5, 15, 16.5), brow_l.clip(), brow_r.clip(), smile.clip()), blurs(SHADOW, RIDGE),
-            join(*face_grads(), rad("blush", 'cx="50%" cy="50%" r="50%"', *T.blush(0.32, 56, 0.14))),
+            join(*face_grads()),
             halo, lens,
             lin("tear-brim", 'x1="35%" y1="0%" x2="65%" y2="100%"', (0, "#C8F8FF", "0.92"), (48, "#52C5FF", "0.88"), (100, "#2B74F0", "0.90"))]
     shadows = "\n".join(f'    <path d="{t}" transform="translate({dx} 1.8)" fill="#C94563" fill-opacity="0.20" filter="url(#@blur-shadow)" />' for t, dx in ((tear_l, 0.4), (tear_r, -0.4)))
@@ -343,14 +346,14 @@ def g_1f979():
       <path d="{glint}" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2.2" stroke-linecap="round" />
       <circle cx="{x}" cy="{y}" r="1.4" fill="#FFFDF8" fill-opacity="0.86" />
     </g>''' for side, t, glint, x, y in (("left", tear_l, "M 32.2 79.4 Q 38.5 83.2 46.2 81.8", 50.4, 79.2), ("right", tear_r, "M 78.0 81.8 Q 85.5 83.2 91.8 79.4", 95.4, 77.4)))
-    return svg("1f979", "Face Holding Back Tears (U+1F979)", "Sillymoji face holding back tears emoji on a lineless circular honey-gold sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, soft rosy cheek blush, and a small tender closed smile.",
-               defs, [sphere(blush((25.5, 102.5), 82, 14, 10.5)), *big_eyes(66.5, 6.7, 2.4), f'  <g id="layer-tears">\n{shadows}\n\n{pools}\n  </g>',
+    return svg("1f979", "Face Holding Back Tears (U+1F979)", "Sillymoji face holding back tears emoji on a lineless circular honey-gold sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, and a small tender closed smile.",
+               defs, [sphere(), *big_eyes(66.5, 6.7, 2.4), f'  <g id="layer-tears">\n{shadows}\n\n{pools}\n  </g>',
                       ink_pair("layer-eyebrows", "brow", brow_l, brow_r), ink_mouth(smile)])
 
 
 @anchor("1f97a")
 def g_1f97a():
-    brow_l = Ink("brow-l", [(27, 46.5), (39.2, 44.2), (46.8, 34.8)], 3.6, [(27, 44.3), (38.6, 42), (45.8, 33)], 3.0, 7.4)
+    brow_l = Ink("brow-l", [(29, 46), (40, 43.9), (46.9, 35.4)], 2.8, [(29, 44.3), (39.5, 42.2), (46.1, 34)], 2.4, 5.8)
     brow_r = brow_l.moved("brow-r", flip)
     pout = Ink("mouth", [(55, 100.2), (64, 90.8), (73, 100.2)], 3.6, [(54.6, 97.9), (64, 88.6), (73.4, 97.9)], 2.9, 7.4, "#C2661F")
     defs = [clips(FACE_CLIP, *eye_clips((42, 86), 68.5, 15, 16.5), brow_l.clip(), brow_r.clip(), pout.clip()), blurs(SHADOW, RIDGE), join(*face_grads()), *big_eye_grads()]

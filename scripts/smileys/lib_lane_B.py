@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
 from shine import matte  # noqa: E402
-from lib_lane_A import Layout, white_eye as _white_eye  # noqa: E402
+from lib_lane_A import Layout, angry, raised, white_eye as _white_eye, worried  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 
@@ -365,13 +365,17 @@ def cheek_stream_path(p0, p1, p2, w0, r, n=28):
     return "M " + " L ".join(f"{f(x)} {f(y)}" for x, y in pts) + " Z"
 
 
-def liquid_stream(doc, p0, p1, p2, w0=1.5, r=5.4, side=-1, shadow_color="#C94563", root="#B0F3FF"):
-    """Shader 3 cheek tear: shadow + one liquid volume + bead glint. side=-1 glint leans toward the face centre-right."""
+def liquid_stream(doc, p0, p1, p2, w0=1.5, r=5.4, side=-1, shadow_color="#C94563", root="#B0F3FF", shadow_from=0.0):
+    """Shader 3 cheek tear: shadow + one liquid volume + bead glint. side=-1 glint leans toward the face centre-right.
+    shadow_from: where along the stream the shadow starts; the thin root of temple sweat needs none, there it reads as a smear."""
     liquid_defs(doc, root)
     blur_filters(doc)
     p = cheek_stream_path(p0, p1, p2, w0, r)
     gx, gy = p2[0] - side * r * 0.34, p2[1] - r * 0.34
-    out = f'<path d="{p}" transform="translate(1.2 1.8)" fill="{shadow_color}" fill-opacity="0.22" filter="url(#@blur-shadow)" />\n'
+    at = lambda a, b, t: tuple(a[i] + (b[i] - a[i]) * t for i in (0, 1))
+    q1 = at(p1, p2, shadow_from)
+    cast = cheek_stream_path(at(at(p0, p1, shadow_from), q1, shadow_from), q1, p2, w0, r) if shadow_from else p
+    out = f'<path d="{cast}" transform="translate(1.2 1.8)" fill="{shadow_color}" fill-opacity="0.22" filter="url(#@blur-shadow)" />\n'
     out += f'    <path d="{p}" fill="url(#@liquid)" />\n'
     out += f'    <ellipse cx="{f(gx)}" cy="{f(gy)}" rx="{f(r * 0.36)}" ry="{f(r * 0.22)}" transform="rotate({f(-side * 38)} {f(gx)} {f(gy)})" fill="#FFFFFF" fill-opacity="0.9" />\n'
     out += f'    <circle cx="{f(p2[0] + side * r * 0.4)}" cy="{f(p2[1] + r * 0.42)}" r="{f(max(r * 0.15, 0.9))}" fill="#E0FBFF" fill-opacity="0.8" />'
@@ -444,7 +448,7 @@ def brow(doc, name, p0, c, p1, w=7.0):
 
 
 def mouth_q(doc, name, p0, c, p1, w=7.0):
-    return doc.layout.lift(ink_quad(doc, name, p0, c, p1, w, "#C2661F"))
+    return ink_quad(doc, name, p0, c, p1, w, "#C2661F")
 
 
 # --------------------------------------------------------------------------- Shader 2: glossy eyes
@@ -511,10 +515,10 @@ def eye(doc, name, cx, cy, rx=8.6, ry=11.6, side=-1, halo=True, shadow=True, cl=
     return f'<g id="eye-{name}">\n      {out}\n    </g>'
 
 
-def eye_wide(doc, name, cx, cy, rx, ry, pr, look=(0, 0), shadow=T.SHADOW_EYE, outline=None):
+def eye_wide(doc, name, cx, cy, rx, ry, pr, look=(0, 0), shadow=T.SHADOW_EYE, ball=False):
     """White eye with a hero-lens iris, the same drawing as eye_white() in lane A."""
     cx, cy = doc.layout.eye_at(cx, cy)
-    defs, body = _white_eye(name, cx, cy, rx, ry, pr, look, shadow, lambda n: "@" + n, outline)
+    defs, body = _white_eye(name, cx, cy, rx, ry, pr, look, shadow, lambda n: "@" + n, ball)
     for n, xml in defs:
         doc.d(n, xml)
     return f'<g id="eye-{name}">\n      {body}\n    </g>'
@@ -546,7 +550,7 @@ def cavity(doc, name, d, inner="", seam=True, seam_w=2.6, shadow=True, dy=1.4):
     if seam:
         out += f'      <path d="{d}" fill="none" stroke="#3F1824" stroke-width="{f(seam_w)}" />\n'
     out += "    </g>"
-    return doc.layout.lift(out)
+    return out
 
 
 def tongue_ellipse(cx, cy, rx, ry, rot=0):
@@ -654,16 +658,6 @@ def heart(doc, name, fam, place=None, extra_clipped=""):
 
 
 # --------------------------------------------------------------------------- generic glossy emissive / satin helpers
-def emissive_defs(doc, name="fire"):
-    doc.d(name, f'''<radialGradient id="@{name}" gradientUnits="userSpaceOnUse" cx="64" cy="68" r="58">
-      <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="30%" stop-color="#FFE03D" />
-      <stop offset="62%" stop-color="#FF832B" />
-      <stop offset="100%" stop-color="#FF4545" stop-opacity="0.94" />
-    </radialGradient>''')
-
-
-
 # --------------------------------------------------------------------------- additional helpers (masked volumes, family ramps, path rotation)
 import re as _re
 

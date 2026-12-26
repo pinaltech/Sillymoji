@@ -1,29 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1fae5 desc-1fae5">
   <title id="title-1fae5">Dotted Line Face (U+1FAE5)</title>
-  <desc id="desc-1fae5">Sillymoji dotted line face: a ring of separate amber dots around a faint pearl disc, two solid plum oval eyes and a mouth of three plum dots, readable on light and dark backgrounds.</desc>
+  <desc id="desc-1fae5">Sillymoji dotted line face: a face that is barely there, with nothing inside an outline of fifteen short amber dashes but two russet eyes and a short flat mouth.</desc>
 
   <defs>
-    <linearGradient id="s1fae5-dot-gold" gradientUnits="userSpaceOnUse" x1="24" y1="14" x2="104" y2="114">
-      <stop offset="0%" stop-color="#FFBC30" />
-      <stop offset="55%" stop-color="#FF9F2E" />
-      <stop offset="100%" stop-color="#E8682C" />
+    <linearGradient id="s1fae5-dash-gold" gradientUnits="userSpaceOnUse" x1="24" y1="14" x2="104" y2="114">
+      <stop offset="0%" stop-color="#FFC02E" />
+      <stop offset="55%" stop-color="#FFA02C" />
+      <stop offset="100%" stop-color="#EE742C" />
     </linearGradient>
-
-    <radialGradient id="s1fae5-pearl-disc" cx="40%" cy="32%" r="80%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
-      <stop offset="60%" stop-color="#F4F5FD" stop-opacity="0.84" />
-      <stop offset="100%" stop-color="#D3D9EE" stop-opacity="0.8" />
-    </radialGradient>
   </defs>
 
-  <g id="layer-face-dots">
-    <circle cx="64" cy="64" r="50" fill="url(#s1fae5-pearl-disc)" />
-    <g fill="url(#s1fae5-dot-gold)"><circle cx="116" cy="64" r="5.2" /><circle cx="113.89" cy="78.65" r="5.2" /><circle cx="107.75" cy="92.11" r="5.2" /><circle cx="98.05" cy="103.3" r="5.2" /><circle cx="85.6" cy="111.3" r="5.2" /><circle cx="71.4" cy="115.47" r="5.2" /><circle cx="56.6" cy="115.47" r="5.2" /><circle cx="42.4" cy="111.3" r="5.2" /><circle cx="29.95" cy="103.3" r="5.2" /><circle cx="20.25" cy="92.11" r="5.2" /><circle cx="14.11" cy="78.65" r="5.2" /><circle cx="12" cy="64" r="5.2" /><circle cx="14.11" cy="49.35" r="5.2" /><circle cx="20.25" cy="35.89" r="5.2" /><circle cx="29.95" cy="24.7" r="5.2" /><circle cx="42.4" cy="16.7" r="5.2" /><circle cx="56.6" cy="12.53" r="5.2" /><circle cx="71.4" cy="12.53" r="5.2" /><circle cx="85.6" cy="16.7" r="5.2" /><circle cx="98.05" cy="24.7" r="5.2" /><circle cx="107.75" cy="35.89" r="5.2" /><circle cx="113.89" cy="49.35" r="5.2" /></g>
+  <g id="layer-outline">
+    <path d="M 59.64 12.18 A 52 52 0 0 1 68.36 12.18 M 81.09 14.89 A 52 52 0 0 1 89.06 18.44 M 99.59 26.09 A 52 52 0 0 1 105.43 32.57 M 111.93 43.84 A 52 52 0 0 1 114.63 52.14 M 115.99 65.08 A 52 52 0 0 1 115.08 73.76 M 111.06 86.13 A 52 52 0 0 1 106.69 93.69 M 97.99 103.36 A 52 52 0 0 1 90.93 108.48 M 79.04 113.78 A 52 52 0 0 1 70.51 115.59 M 57.49 115.59 A 52 52 0 0 1 48.96 113.78 M 37.07 108.48 A 52 52 0 0 1 30.01 103.36 M 21.31 93.69 A 52 52 0 0 1 16.94 86.13 M 12.92 73.76 A 52 52 0 0 1 12.01 65.08 M 13.37 52.14 A 52 52 0 0 1 16.07 43.84 M 22.57 32.57 A 52 52 0 0 1 28.41 26.09 M 38.94 18.44 A 52 52 0 0 1 46.91 14.89" fill="none" stroke="url(#s1fae5-dash-gold)" stroke-width="7.4" stroke-linecap="round" />
   </g>
 
   <g id="layer-features">
-    <g id="eye-left"><ellipse cx="45" cy="52" rx="8.6" ry="11.6" fill="#3B1A2E" /><ellipse cx="42" cy="47" rx="2.9" ry="3.6" transform="rotate(-20 42 47)" fill="#FFF4EA" /></g>
-    <g id="eye-right"><ellipse cx="83" cy="52" rx="8.6" ry="11.6" fill="#3B1A2E" /><ellipse cx="80" cy="47" rx="2.9" ry="3.6" transform="rotate(-20 80 47)" fill="#FFF4EA" /></g>
-    <g fill="#3B1A2E"><circle cx="50" cy="88" r="4.8" /><circle cx="64" cy="88" r="4.8" /><circle cx="78" cy="88" r="4.8" /></g>
+    <g id="eye-left"><ellipse cx="44" cy="52" rx="8.6" ry="11.6" fill="#CC681E" /><ellipse cx="41.1" cy="47" rx="2.9" ry="3.7" transform="rotate(-20 41.1 47)" fill="#FFF4EA" /></g>
+    <g id="eye-right"><ellipse cx="84" cy="52" rx="8.6" ry="11.6" fill="#CC681E" /><ellipse cx="81.1" cy="47" rx="2.9" ry="3.7" transform="rotate(-20 81.1 47)" fill="#FFF4EA" /></g>
+    <path d="M 53 84 L 75 84" stroke="#CC681E" stroke-width="6.4" stroke-linecap="round" />
   </g>
 </svg>

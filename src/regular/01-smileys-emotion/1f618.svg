@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f618 desc-1f618">
   <title id="title-1f618">Face Blowing a Kiss (U+1F618)</title>
-  <desc id="desc-1f618">Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small plum kiss mouth puckered into two lobes, soft cheek blush and a red heart floating away.</desc>
+  <desc id="desc-1f618">Sillymoji face blowing a kiss on a lineless circular honey-gold sphere with one glossy open eye, one winking upward arc, a small plum kiss mouth puckered into two lobes, a soft blush on one cheek and a red heart floating away in front of the other.</desc>
 
   <defs>
     <radialGradient id="s1f618-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -104,7 +104,6 @@
 
   <g id="layer-blush">
     <ellipse cx="27" cy="74" rx="14" ry="10.5" fill="url(#s1f618-blush)" />
-    <ellipse cx="100" cy="74" rx="14" ry="10.5" fill="url(#s1f618-blush)" />
   </g>
 
   <g id="layer-eyes">

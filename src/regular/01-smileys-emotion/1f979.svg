@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f979 desc-1f979">
   <title id="title-1f979">Face Holding Back Tears (U+1F979)</title>
-  <desc id="desc-1f979">Sillymoji face holding back tears emoji on a lineless circular honey-gold sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, soft rosy cheek blush, and a small tender closed smile.</desc>
+  <desc id="desc-1f979">Sillymoji face holding back tears emoji on a lineless circular honey-gold sphere with oversized glossy dark plum eyes, brimming translucent blue tears pooling along the lower rims, gentle concave-up eyebrows, and a small tender closed smile.</desc>
 
   <defs>
     
@@ -14,10 +14,10 @@
       <ellipse cx="86" cy="66.5" rx="15" ry="16.5" />
     </clipPath>
     <clipPath id="s1f979-clip-brow-l">
-      <path d="M 25.89 40.66 Q 36.74 38.67 43.62 30.59 A 3.40 3.40 0 0 1 48.78 35.01 Q 40.26 44.93 27.11 47.34 A 3.40 3.40 0 0 1 25.89 40.66 Z" />
+      <path d="M 28.03 40.77 Q 37.89 38.96 44.14 31.62 A 2.80 2.80 0 0 1 48.40 35.27 Q 40.79 44.13 29.04 46.28 A 2.80 2.80 0 0 1 28.03 40.77 Z" />
     </clipPath>
     <clipPath id="s1f979-clip-brow-r">
-      <path d="M 84.38 30.59 Q 91.26 38.67 102.11 40.66 A 3.40 3.40 0 0 1 100.89 47.34 Q 87.74 44.93 79.22 35.01 A 3.40 3.40 0 0 1 84.38 30.59 Z" />
+      <path d="M 83.86 31.62 Q 90.11 38.96 99.97 40.77 A 2.80 2.80 0 0 1 98.96 46.28 Q 87.21 44.13 79.60 35.27 A 2.80 2.80 0 0 1 83.86 31.62 Z" />
     </clipPath>
     <clipPath id="s1f979-clip-mouth">
       <path d="M 55.78 92.84 Q 64.00 100.16 72.22 92.84 A 3.50 3.50 0 0 1 76.78 98.16 Q 64.00 108.84 51.22 98.16 A 3.50 3.50 0 0 1 55.78 92.84 Z" />
@@ -45,12 +45,6 @@
       <stop offset="0%" stop-color="#FFD04A" stop-opacity="0.55" />
       <stop offset="50%" stop-color="#FFC440" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#FFB733" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="s1f979-blush" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF5E8A" stop-opacity="0.32" />
-      <stop offset="56%" stop-color="#FF6B8A" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
     </radialGradient>
 
     
@@ -98,8 +92,6 @@
     <circle cx="64" cy="64" r="56" fill="url(#s1f979-face-base)" />
     <g clip-path="url(#s1f979-clip-face)">
       <ellipse cx="66" cy="116" rx="46" ry="20" fill="url(#s1f979-face-bounce)" />
-      <ellipse cx="25.5" cy="82" rx="14" ry="10.5" fill="url(#s1f979-blush)" />
-      <ellipse cx="102.5" cy="82" rx="14" ry="10.5" fill="url(#s1f979-blush)" />
     </g>
   </g>
 
@@ -155,18 +147,18 @@
   
   <g id="layer-eyebrows">
     <g id="brow-left">
-      <path d="M 26.5 45.7 Q 38.5 43.5 46.2 34.5" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.0" stroke-linecap="round" filter="url(#s1f979-blur-shadow)" />
+      <path d="M 28.5 45.2 Q 39.3 43.2 46.3 35.1" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f979-blur-shadow)" />
       <g clip-path="url(#s1f979-clip-brow-l)">
-        <path d="M 25.89 40.66 Q 36.74 38.67 43.62 30.59 A 3.40 3.40 0 0 1 48.78 35.01 Q 40.26 44.93 27.11 47.34 A 3.40 3.40 0 0 1 25.89 40.66 Z" fill="#3B1A2E" />
-        <path d="M 26.5 41.9 Q 38.0 39.7 45.2 31.0" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f979-blur-ridge)" />
+        <path d="M 28.03 40.77 Q 37.89 38.96 44.14 31.62 A 2.80 2.80 0 0 1 48.40 35.27 Q 40.79 44.13 29.04 46.28 A 2.80 2.80 0 0 1 28.03 40.77 Z" fill="#3B1A2E" />
+        <path d="M 28.0 41.8 Q 38.8 39.8 45.8 31.7" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.3" stroke-linecap="round" filter="url(#s1f979-blur-ridge)" />
       </g>
     </g>
 
     <g id="brow-right">
-      <path d="M 81.8 34.5 Q 89.5 43.5 101.5 45.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.0" stroke-linecap="round" filter="url(#s1f979-blur-shadow)" />
+      <path d="M 81.7 35.1 Q 88.7 43.2 99.5 45.2" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f979-blur-shadow)" />
       <g clip-path="url(#s1f979-clip-brow-r)">
-        <path d="M 84.38 30.59 Q 91.26 38.67 102.11 40.66 A 3.40 3.40 0 0 1 100.89 47.34 Q 87.74 44.93 79.22 35.01 A 3.40 3.40 0 0 1 84.38 30.59 Z" fill="#3B1A2E" />
-        <path d="M 82.8 31.0 Q 90.0 39.7 101.5 41.9" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f979-blur-ridge)" />
+        <path d="M 83.86 31.62 Q 90.11 38.96 99.97 40.77 A 2.80 2.80 0 0 1 98.96 46.28 Q 87.21 44.13 79.60 35.27 A 2.80 2.80 0 0 1 83.86 31.62 Z" fill="#3B1A2E" />
+        <path d="M 82.2 31.7 Q 89.2 39.8 100.0 41.8" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.3" stroke-linecap="round" filter="url(#s1f979-blur-ridge)" />
       </g>
     </g>
   </g>

@@ -157,19 +157,24 @@ STOPS = {
 class Layout:
     """Feature proportions of one face, as changes to its drawn coordinates; Layout() changes nothing.
     brow_w: brow weight in px (None keeps the drawn weight). brow_len: brow length factor. brow, eye: (in, down) px,
-    where "in" is towards x = 64. mouth: px up. blush: px in."""
+    where "in" is towards x = 64. brow_right: the right brow's own (in, down), for faces with uneven brows. brow_hold: the
+    brow is shortened from its outer end only, so the inner end stays on the eye. blush: px in."""
 
-    def __init__(self, brow_w=None, brow_len=1.0, brow=(0, 0), eye=(0, 0), mouth=0, blush=0):
-        self.brow_w, self.brow_len, self.brow, self.eye, self.mouth, self.blush = brow_w, brow_len, brow, eye, mouth, blush
+    def __init__(self, brow_w=None, brow_len=1.0, brow=(0, 0), eye=(0, 0), blush=0, brow_right=None, brow_hold=False):
+        self.brow_w, self.brow_len, self.brow, self.eye, self.blush = brow_w, brow_len, brow, eye, blush
+        self.brow_right, self.brow_hold = brow_right or brow, brow_hold
 
     @staticmethod
     def _inward(x):
         return 1 if x < 64 else -1
 
     def brow_curve(self, a, c, b, w):
-        """The brow a-c-b, shortened about the middle of its arc and then moved. Returns a, c, b and the weight."""
+        """The brow a-c-b, shortened about the middle of its arc (or its inner end) and then moved. Returns a, c, b and the weight."""
         m = tuple((a[i] + 2 * c[i] + b[i]) / 4 * 0.5 + (a[i] + b[i]) / 4 for i in (0, 1))
-        dx, dy = self.brow[0] * self._inward(m[0]), self.brow[1]
+        shift = self.brow if m[0] < 64 else self.brow_right
+        dx, dy = shift[0] * self._inward(m[0]), shift[1]
+        if self.brow_hold:
+            m = min(a, b, key=lambda p: abs(p[0] - 64))
         a, c, b = ((m[0] + (p[0] - m[0]) * self.brow_len + dx, m[1] + (p[1] - m[1]) * self.brow_len + dy) for p in (a, c, b))
         return a, c, b, w if self.brow_w is None else self.brow_w
 
@@ -179,18 +184,35 @@ class Layout:
     def blush_at(self, x):
         return x + self.blush * self._inward(x)
 
-    def lift(self, xml):
-        return f'<g transform="translate(0 {f(-self.mouth)})">{xml}</g>' if self.mouth else xml
+
+# brow weights of spec 5.3: 4.7px over white eyes, 5.6px over dark eyes, 7px for anger
+def raised(down=0, w=5.6, **kw):
+    """Raised or cocked brows."""
+    return Layout(brow_w=w, brow_len=0.88, brow=(1.5, down), **kw)
+
+
+def worried(up=0, **kw):
+    """Worried brows. up: clears the lens under the low outer end; faces with cut or low lenses don't need it."""
+    return Layout(brow_w=5.6, brow_len=0.9, brow=(1, -up), **kw)
+
+
+def angry(length):
+    return Layout(brow_w=7, brow_len=length, brow_hold=True)
 
 
 # ---------------------------------------------------------------- eyes with whites
-def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id, outline=None):
+# eased: a ramp that starts abruptly shows as a line across the white
+EYE_WHITE = [(0, "#FFFFFF"), (44, "#FFFFFF"), (60, "#FDFDFF"), (75, "#F8F9FD"), (88, "#F1F3FA"), (100, "#E8EAF6")]
+EYE_BALL = [(0, "#FFFFFF"), (52, "#FFFFFF"), (72, "#F8F9FD"), (88, "#E9ECF7"), (100, "#D3D9EE")]
+
+
+def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id, ball=False):
     """Clean white oval with a hero lens (Shader 2) as its iris; both lanes draw their white eyes with it.
-    outline replaces the oval with a path of the same extent (the lens-warped eyes of 1faea).
+    ball: a taut eyeball that pushes out of the face (1faea), shaded towards its whole rim, in a deeper socket shadow.
     ref_id maps a def name to its id. Returns ([(def name, xml)], markup)."""
     ix, iy, ir = cx + look[0], cy + look[1], pr * 1.16
     url = lambda n: f"url(#{ref_id(n)})"
-    oval = f'<path d="{outline}"' if outline else f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"'
+    oval = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"'
     lens = f'<ellipse cx="{f(ix)}" cy="{f(iy)}" rx="{f(pr)}" ry="{f(ir)}"'
 
     def clip(n, inner):
@@ -198,7 +220,8 @@ def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id, outline=None):
 
     defs = [
         ("blur-shadow", f'    <filter id="{ref_id("blur-shadow")}" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">\n      <feGaussianBlur stdDeviation="1.6" />\n    </filter>'),
-        ("eye-white", grad_xml("linear", ref_id("eye-white"), 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (62, "#FFFFFF"), (100, "#E9EBF6")])),
+        ("eye-white", grad_xml("radial", ref_id("eye-white"), 'cx="44%" cy="38%" r="66%"', EYE_BALL) if ball else
+         grad_xml("linear", ref_id("eye-white"), 'x1="50%" y1="0%" x2="50%" y2="100%"', EYE_WHITE)),
         ("eye-base", grad_xml("linear", ref_id("eye-base"), 'x1="46%" y1="0%" x2="54%" y2="100%"', T.lens())),
         ("eye-berry", grad_xml("radial", ref_id("eye-berry"), 'cx="50%" cy="56%" r="50%"', T.glow(.54, 58, .22), True)),
         ("eye-rim", grad_xml("radial", ref_id("eye-rim"), 'cx="50%" cy="48%" r="54%"', T.eye_rim(), True)),
@@ -206,15 +229,16 @@ def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id, outline=None):
         clip(f"clip-white-{name}", oval + " />"),
         clip(f"clip-iris-{name}", lens + " />"),
     ]
-    hx, hy, ha, hb = ix - 0.34 * pr, iy - 0.42 * ir, 0.32 * pr, 0.31 * ir
-    # on an iris rolled under the upper edge the catchlight moves down, so the edge never cuts it
-    hy = max(hy, cy - ry * math.sqrt(max(0.0, 1 - ((hx - cx) / rx) ** 2)) + hb + 0.17 * pr)
-    # a cut iris is too shallow for the bounce dot: it would sit level with the catchlight
-    cut = iy - ir < cy - ry
-    dot = "" if cut else f'<circle cx="{f(ix + 0.41 * pr)}" cy="{f(iy + 0.45 * ir)}" r="{f(0.15 * ir)}" fill="#FFFDF8" fill-opacity="0.88" />'
+    # below 6.5px two full lights eat the ink and the pupil turns grey at 16px
+    small = pr < 6.5
+    ha, hb = (0.27 * pr, 0.25 * ir) if small else (0.32 * pr, 0.31 * ir)
+    hx, hy = ix - 0.34 * pr, iy - 0.42 * ir
+    dot = "" if small else f'<circle cx="{f(ix + 0.41 * pr)}" cy="{f(iy + 0.45 * ir)}" r="{f(0.15 * ir)}" fill="#FFFDF8" fill-opacity="0.88" />'
+    socket = (f'<circle cx="{f(cx + 0.8)}" cy="{f(cy + 2)}" r="{f(rx + 1.2)}" fill="{T.SHADOW_MOUTH}" fill-opacity="0.42" filter="{url("blur-shadow")}" />' if ball else
+              # narrower than the eye and pushed down, so it needs no clip and shows only below (a clip left a cut at the sides)
+              f'<ellipse cx="{f(cx)}" cy="{f(cy + 0.24 * ry)}" rx="{f(0.86 * rx)}" ry="{f(0.84 * ry)}" fill="{shadow}" fill-opacity="0.34" filter="{url("blur-shadow")}" />')
     body = [
-        # narrower than the eye and pushed down, so it needs no clip and shows only below (a clip left a cut at the sides)
-        f'<ellipse cx="{f(cx)}" cy="{f(cy + 0.24 * ry)}" rx="{f(0.86 * rx)}" ry="{f(0.84 * ry)}" fill="{shadow}" fill-opacity="0.34" filter="{url("blur-shadow")}" />',
+        socket,
         f'{oval} fill="{url("eye-white")}" />',
         f'<g clip-path="{url(f"clip-white-{name}")}">{lens} fill="{url("eye-base")}" />'
         f'<g clip-path="{url(f"clip-iris-{name}")}"><ellipse cx="{f(ix)}" cy="{f(iy + 0.62 * ir)}" rx="{f(0.79 * pr)}" ry="{f(0.48 * ir)}" fill="{url("eye-berry")}" />'
@@ -422,8 +446,7 @@ class Doc:
         if ridge:
             ridge_xml = f'<path d="M {pt(r0)} Q {pt(rc)} {pt(r1)}" fill="none" stroke="{ridge_col or RIDGE}" stroke-opacity="0.58" stroke-width="{f(max(2.4, 0.84 * r))}" stroke-linecap="round" filter="{rg}" />'
         o.append(f'<g clip-path="{cl}"><path d="{cap}" fill="{fill or INK}" />{ridge_xml}</g>')
-        xml = "\n    ".join(o)
-        return self.layout.lift(xml) if kind == "mouth" else xml
+        return "\n    ".join(o)
 
     def brow(self, a, c, b, r=3.5):
         """An eyebrow. ink(kind="brow") also draws closed eyes, so only this one takes the brow proportions of the layout."""
@@ -513,7 +536,7 @@ class Doc:
         if seam:
             inner.append(f'<path d="{d}" fill="none" stroke="#3F1824" stroke-width="2.6" />')
         o.append(f'<g clip-path="{mcl}">\n        ' + "\n        ".join(x for x in inner if x) + "\n      </g>")
-        return self.layout.lift("\n      ".join(o))
+        return "\n      ".join(o)
 
     # -- misc composition
     def render(self):
@@ -615,38 +638,7 @@ def heart_group(doc, cx, cy, size, rotate=0.0, tag="", shadow_clip=None):
             f'<g clip-path="{cl}"><ellipse cx="64" cy="116" rx="48" ry="40" fill="{bounce}" /></g></g>')
 
 
-# ---------------------------------------------------------------- hands (Shader 1 skin-family ramp)
-def skin_solid(doc, shapes, bbox, creases=(), shadow=True, uid=None):
-    """Lineless plump hand/prop made from union of shapes sharing ONE userSpaceOnUse gradient.
-    Amber-shifted edge ramp, strong two-layer contact shadow onto the face, and 1.2px seam grooves.
-    shapes: list of svg element strings with a {F} fill placeholder."""
-    x0, y0, x1, y1 = bbox
-    w, h = x1 - x0, y1 - y0
-    gid = doc.rad(uid or doc.uid("hand-"),
-                  f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.5)}" cy="{f(y0 + h * 0.42)}" r="{f(max(w, h) * 0.74)}" fx="{f(x0 + w * 0.3)}" fy="{f(y0 + h * 0.12)}"',
-                  [(0, "#FFE24F"), (24, "#FFE24F"), (54, "#FFC433"), (80, "#FF9F2E"), (100, "#F0802E")])
-    sh = doc.filt("blur-shadow")
-    fine = doc.filt("blur-fine")
-    o = []
-    if shadow:
-        o.append(f'<g fill="#C2661F" fill-opacity="0.38" filter="{sh}" transform="translate(1.6 2.6)">' + "".join(s.replace("{F}", "#C2661F") for s in shapes) + "</g>")
-        o.append(f'<g fill="#A64E29" fill-opacity="0.3" filter="{fine}" transform="translate(0.8 1.3)">' + "".join(s.replace("{F}", "#A64E29") for s in shapes) + "</g>")
-    o.append("<g>" + "".join(s.replace("{F}", gid) for s in shapes) + "</g>")
-    for a, b in creases:
-        o.append(f'<path d="M {pt(a)} L {pt(b)}" stroke="#B0581C" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" filter="{fine}" />')
-        o.append(f'<path d="M {pt((a[0] + 1, a[1] + 0.8))} L {pt((b[0] + 1, b[1] + 0.8))}" stroke="#FFF0B0" stroke-opacity="0.5" stroke-width="0.9" stroke-linecap="round" />')
-    return "\n    ".join(o)
-
-
-def cap_el(a, b, w):
-    return f'<path d="M {pt(a)} L {pt(b)}" stroke="{{F}}" stroke-width="{f(w)}" stroke-linecap="round" fill="none" />'
-
-
-def ell_el(cx, cy, rx, ry, rotd=0):
-    t = f' transform="rotate({f(rotd)} {f(cx)} {f(cy)})"' if rotd else ""
-    return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"{t} fill="{{F}}" />'
-
-
+# ---------------------------------------------------------------- shapes
 def cr_path(points, closed=True, tension=1.0):
     """Catmull-Rom spline through points -> cubic Bezier path d."""
     n = len(points)
@@ -661,6 +653,18 @@ def cr_path(points, closed=True, tension=1.0):
         c2 = (p2[0] - (p3[0] - p1[0]) / 6 * tension, p2[1] - (p3[1] - p1[1]) / 6 * tension)
         d += f" C {pt(c1)} {pt(c2)} {pt(p2)}"
     return d + (" Z" if closed else "")
+
+
+def taper_line(pts, w0, w1=0.0):
+    """Closed shape of a line that narrows from w0 to w1 along pts."""
+    n, left, right = len(pts), [], []
+    for i, (x, y) in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(n - 1, i + 1)]
+        tx, ty = unit((b[0] - a[0], b[1] - a[1]))
+        h = (w0 + (w1 - w0) * i / (n - 1)) / 2
+        left.append((x - ty * h, y + tx * h))
+        right.append((x + ty * h, y - tx * h))
+    return left + right[::-1]
 
 
 def layer(id_, *parts):
@@ -716,48 +720,21 @@ class Place:
         return v * self.sc
 
 
-def build_solid(doc, pl, caps=(), ells=(), creases=(), shadow=True, uid=None, extra_shapes=()):
-    """caps: (a, b, width) local; ells: (cx, cy, rx, ry, rot_local); creases: (a, b) local."""
-    shapes, xs, ys = [], [], []
-    for a, b, w in caps:
-        A, B = pl(*a), pl(*b)
-        shapes.append(cap_el(A, B, pl.r(w)))
-        for P in (A, B):
-            xs.append((P[0] - pl.r(w) / 2, P[0] + pl.r(w) / 2))
-            ys.append((P[1] - pl.r(w) / 2, P[1] + pl.r(w) / 2))
-    for cx, cy, rx, ry, rr in ells:
-        C = pl(cx, cy)
-        rot_w = (-rr if pl.mirror else rr) + pl.rot
-        shapes.append(ell_el(C[0], C[1], pl.r(rx), pl.r(ry), rot_w))
-        m = max(rx, ry) * pl.sc
-        xs.append((C[0] - m, C[0] + m))
-        ys.append((C[1] - m, C[1] + m))
-    shapes += list(extra_shapes)
-    bbox = (min(a for a, b in xs), min(a for a, b in ys), max(b for a, b in xs), max(b for a, b in ys))
-    cr = [(pl(*a), pl(*b)) for a, b in creases]
-    return skin_solid(doc, shapes, bbox, cr, shadow=shadow, uid=uid)
-
-
-def open_hand(doc, pl, thumb=True, tips=(22, 27, 26, 21), fw=9.4, fan=1.0):
-    """Plump open palm: ellipse palm + four finger capsules (+thumb on local +x side)."""
-    xs = [-10.8, -3.6, 3.6, 10.8]
-    caps = [((x, -3), (x * fan, -t), fw) for x, t in zip(xs, tips)]
-    if thumb:
-        caps.append(((11, 6), (21.5, -5.5), fw + 0.4))
-    ells = [(0, 3, 15.5, 14, 0)]
-    creases = [(((x + 3.6), -8), ((x + 3.6) * fan, -t * 0.62)) for x, t in zip(xs[:-1], tips[:-1])]
-    return build_solid(doc, pl, caps, ells, creases)
-
-
-def cloud_puffs(doc, puffs, shadow_clip=None):
-    """White-object-ramp cloud: one gradient across the scalloped union, inside a periwinkle hem."""
+def cloud_puffs(doc, puffs, shadow_clip=None, jet=None):
+    """White-object-ramp cloud: one gradient across the scalloped union, inside a periwinkle hem.
+    jet: path of a stream that feeds the cloud from the left, part of the same union; it starts at its left end."""
     x0, x1 = min(x - r for x, y, r in puffs), max(x + r for x, y, r in puffs)
     y0, y1 = min(y - r for x, y, r in puffs), max(y + r for x, y, r in puffs)
+    if jet:
+        x0 = min(x0, parse_path(jet)[0][1][0])
     gid = doc.rad("cloud-puff", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + (x1 - x0) * 0.45)}" cy="{f(y0 + (y1 - y0) * 0.3)}" r="{f(max(x1 - x0, y1 - y0) * 0.72)}"',
                   [(0, "#FFFFFF"), (46, "#FAF9FF"), (76, "#E9EBF6"), (100, "#C5CCE6")])
     sh = doc.filt("blur-shadow")
     body = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in puffs)
     hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.2)}" />' for x, y, r in puffs)
+    if jet:
+        body += f'<path d="{jet}" />'
+        hem += f'<path d="{jet}" stroke="#C5CCE6" stroke-width="2.4" stroke-linejoin="round" />'
     cast = f'<g fill="#7E88B5" fill-opacity="0.26" filter="{sh}" transform="translate(0.8 2)">{body}</g>'
     if shadow_clip:
         cast = f'<g clip-path="{shadow_clip}">{cast}</g>'
@@ -765,7 +742,8 @@ def cloud_puffs(doc, puffs, shadow_clip=None):
                           f'<g fill="#C5CCE6">{hem}</g>', f'<g fill="{gid}">{body}</g>'])
 
 
-# ---------------------------------------------------------------- anatomical smiley hands (§14.2, §15.3)
+# ---------------------------------------------------------------- older hand kit
+# faces draw their hands with hands.py; hand_v2(), finger_part() and blob_part() stay for scripts/fun/gen_smug_finger.py
 def _mix_hex(a, b, t):
     t = max(0.0, min(1.0, t))
     ra, ga, ba = int(a[1:3], 16), int(a[3:5], 16), int(a[5:7], 16)

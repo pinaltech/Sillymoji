@@ -67,7 +67,7 @@
     </clipPath>
 
     <clipPath id="s1f610-clip-ink-5">
-      <path d="M 46 84.5 Q 64 84.5 82 84.5 A 3.5 3.5 0 0 1 82 91.5 Q 64 91.5 46 91.5 A 3.5 3.5 0 0 1 46 84.5 Z" />
+      <path d="M 46 80.5 Q 64 80.5 82 80.5 A 3.5 3.5 0 0 1 82 87.5 Q 64 87.5 46 87.5 A 3.5 3.5 0 0 1 46 80.5 Z" />
     </clipPath>
 
     <filter id="s1f610-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
@@ -100,7 +100,7 @@
   </g>
 
   <g id="layer-mouth">
-    <path d="M 46 89.7 Q 64 89.7 82 89.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f610-blur-shadow)" />
-    <g clip-path="url(#s1f610-clip-ink-5)"><path d="M 46 84.5 Q 64 84.5 82 84.5 A 3.5 3.5 0 0 1 82 91.5 Q 64 91.5 46 91.5 A 3.5 3.5 0 0 1 46 84.5 Z" fill="#3B1A2E" /><path d="M 46 86.25 Q 64 86.25 82 86.25" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f610-blur-ridge)" /></g>
+    <path d="M 46 85.7 Q 64 85.7 82 85.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f610-blur-shadow)" />
+    <g clip-path="url(#s1f610-clip-ink-5)"><path d="M 46 80.5 Q 64 80.5 82 80.5 A 3.5 3.5 0 0 1 82 87.5 Q 64 87.5 46 87.5 A 3.5 3.5 0 0 1 46 80.5 Z" fill="#3B1A2E" /><path d="M 46 82.25 Q 64 82.25 82 82.25" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f610-blur-ridge)" /></g>
   </g>
 </svg>

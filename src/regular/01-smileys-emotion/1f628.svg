@@ -55,8 +55,8 @@
     <clipPath id="s1f628-clip-halo-l"><rect x="28.5" y="55" width="25" height="20.8" /></clipPath>
     <clipPath id="s1f628-clip-r"><ellipse cx="87" cy="55" rx="12.5" ry="14.8" /></clipPath>
     <clipPath id="s1f628-clip-halo-r"><rect x="74.5" y="55" width="25" height="20.8" /></clipPath>
-    <clipPath id="s1f628-clip-brow-l"><path d="M 27.2 44.29 Q 39 40 50.58 27.37 A 3.5 3.5 0 0 0 45.42 22.63 Q 35 34 24.8 37.71 A 3.5 3.5 0 0 0 27.2 44.29 Z" /></clipPath>
-    <clipPath id="s1f628-clip-brow-r"><path d="M 103.2 37.71 Q 93 34 82.58 22.63 A 3.5 3.5 0 0 0 77.42 27.37 Q 89 40 100.8 44.29 A 3.5 3.5 0 0 0 103.2 37.71 Z" /></clipPath>
+    <clipPath id="s1f628-clip-brow-l"><path d="M 29.06 40.93 Q 39.6 37.1 49.96 25.79 A 2.8 2.8 0 0 0 45.84 22.01 Q 36.4 32.3 27.14 35.67 A 2.8 2.8 0 0 0 29.06 40.93 Z" /></clipPath>
+    <clipPath id="s1f628-clip-brow-r"><path d="M 100.86 35.67 Q 91.6 32.3 82.16 22.01 A 2.8 2.8 0 0 0 78.04 25.79 Q 88.4 37.1 98.94 40.93 A 2.8 2.8 0 0 0 100.86 35.67 Z" /></clipPath>
     <linearGradient id="s1f628-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#35131F" />
       <stop offset="55%" stop-color="#5C1D2C" />
@@ -114,17 +114,17 @@
 
   <g id="layer-eyebrows">
     <g id="brow-left">
-    <path d="M 26 42.7 Q 37 38.7 48 26.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f628-blur-shadow)" />
+    <path d="M 28.1 40 Q 38 36.4 47.9 25.6" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" filter="url(#s1f628-blur-shadow)" />
     <g clip-path="url(#s1f628-clip-brow-l)">
-      <path d="M 27.2 44.29 Q 39 40 50.58 27.37 A 3.5 3.5 0 0 0 45.42 22.63 Q 35 34 24.8 37.71 A 3.5 3.5 0 0 0 27.2 44.29 Z" fill="#3B1A2E" />
-      <path d="M 24.89 39.47 Q 35.89 35.47 46.89 23.47" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f628-blur-ridge)" />
+      <path d="M 29.06 40.93 Q 39.6 37.1 49.96 25.79 A 2.8 2.8 0 0 0 45.84 22.01 Q 36.4 32.3 27.14 35.67 A 2.8 2.8 0 0 0 29.06 40.93 Z" fill="#3B1A2E" />
+      <path d="M 27.21 37.08 Q 37.11 33.48 47.01 22.68" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.24" stroke-linecap="round" filter="url(#s1f628-blur-ridge)" />
     </g>
   </g>
     <g id="brow-right">
-    <path d="M 102 42.7 Q 91 38.7 80 26.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7.4" stroke-linecap="round" filter="url(#s1f628-blur-shadow)" />
+    <path d="M 99.9 40 Q 90 36.4 80.1 25.6" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" filter="url(#s1f628-blur-shadow)" />
     <g clip-path="url(#s1f628-clip-brow-r)">
-      <path d="M 103.2 37.71 Q 93 34 82.58 22.63 A 3.5 3.5 0 0 0 77.42 27.37 Q 89 40 100.8 44.29 A 3.5 3.5 0 0 0 103.2 37.71 Z" fill="#3B1A2E" />
-      <path d="M 103.11 39.47 Q 92.11 35.47 81.11 23.47" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.8" stroke-linecap="round" filter="url(#s1f628-blur-ridge)" />
+      <path d="M 100.86 35.67 Q 91.6 32.3 82.16 22.01 A 2.8 2.8 0 0 0 78.04 25.79 Q 88.4 37.1 98.94 40.93 A 2.8 2.8 0 0 0 100.86 35.67 Z" fill="#3B1A2E" />
+      <path d="M 100.79 37.08 Q 90.89 33.48 80.99 22.68" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.24" stroke-linecap="round" filter="url(#s1f628-blur-ridge)" />
     </g>
   </g>
   </g>
@@ -133,8 +133,7 @@
     <path d="M 45 99 C 45 85 53 79 64 79 C 75 79 83 85 83 99 C 75 96 53 96 45 99 Z" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.16" filter="url(#s1f628-blur-shadow)" />
     <path d="M 45 99 C 45 85 53 79 64 79 C 75 79 83 85 83 99 C 75 96 53 96 45 99 Z" fill="url(#s1f628-mouth-cavity)" />
     <g clip-path="url(#s1f628-clip-mouth)">
-      <path d="M 53 93.14 C 53 84.89 75 84.89 75 93.14 Q 64 91.96 53 93.14 Z" fill="url(#s1f628-tongue)" />
-      <path d="M 64 87.85 Q 64.4 89.45 64 91.35" fill="none" stroke="#DB4A55" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+      <ellipse cx="64" cy="99.5" rx="12" ry="7.8" fill="url(#s1f628-tongue)" />
       <path d="M 45 99 C 45 85 53 79 64 79 C 75 79 83 85 83 99 C 75 96 53 96 45 99 Z" fill="none" stroke="#3F1824" stroke-width="2.6" />
     </g>
   </g>

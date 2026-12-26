@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f9d0 desc-1f9d0">
   <title id="title-1f9d0">Face with Monocle (U+1F9D0)</title>
-  <desc id="desc-1f9d0">Sillymoji face with monocle on a lineless circular honey-gold sphere with one glossy plum eye behind a shiny golden monocle with a dark russet outline on a chain, one brow arched high in scrutiny and a flat inquisitive mouth.</desc>
+  <desc id="desc-1f9d0">Sillymoji face with monocle on a lineless circular honey-gold sphere with one glossy plum eye behind a shiny golden monocle with a dark russet outline on a chain that hangs down past the cheek, one brow arched high in scrutiny and a flat inquisitive mouth.</desc>
 
   <defs>
     <radialGradient id="s1f9d0-face-base" gradientUnits="userSpaceOnUse" cx="52" cy="42" r="84" fx="44" fy="28">
@@ -27,7 +27,7 @@
     </filter>
 
     <clipPath id="s1f9d0-clip-halo-1">
-      <rect x="33.4" y="56" width="17.2" height="17.6" />
+      <rect x="33.4" y="58" width="17.2" height="17.6" />
     </clipPath>
 
     <linearGradient id="s1f9d0-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
@@ -44,7 +44,7 @@
     </linearGradient>
 
     <clipPath id="s1f9d0-clip-eye-2">
-      <ellipse cx="42" cy="56" rx="8.6" ry="11.6" />
+      <ellipse cx="42" cy="58" rx="8.6" ry="11.6" />
     </clipPath>
 
     <radialGradient id="s1f9d0-eye-berry" cx="50%" cy="58%" r="50%">
@@ -59,15 +59,15 @@
     </linearGradient>
 
     <clipPath id="s1f9d0-clip-halo-3">
-      <rect x="75.6" y="55" width="18.8" height="18.4" />
+      <rect x="75.1" y="59" width="18.8" height="18.4" />
     </clipPath>
 
     <clipPath id="s1f9d0-clip-eye-4">
-      <ellipse cx="85" cy="55" rx="9.4" ry="12.4" />
+      <ellipse cx="84.5" cy="59" rx="9.4" ry="12.4" />
     </clipPath>
 
     <clipPath id="s1f9d0-clip-ink-5">
-      <path d="M 25.53 32.83 Q 40.84 25.71 57.2 31.71 A 3.5 3.5 0 0 1 54.8 38.29 Q 41.16 33.29 28.47 39.17 A 3.5 3.5 0 0 1 25.53 32.83 Z" />
+      <path d="M 27.29 35.98 Q 40.86 29.46 55.47 34.87 A 2.8 2.8 0 0 1 53.53 40.13 Q 41.14 35.54 29.71 41.02 A 2.8 2.8 0 0 1 27.29 35.98 Z" />
     </clipPath>
 
     <filter id="s1f9d0-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
@@ -75,11 +75,11 @@
     </filter>
 
     <clipPath id="s1f9d0-clip-ink-6">
-      <path d="M 67.7 22.37 Q 85.92 6.42 104.21 21.28 A 3.5 3.5 0 0 1 99.79 26.72 Q 86.08 15.58 72.3 27.63 A 3.5 3.5 0 0 1 67.7 22.37 Z" />
+      <path d="M 67.64 26.11 Q 81.08 14.19 94.34 26.99 A 2.8 2.8 0 0 1 90.46 31.01 Q 80.92 21.81 71.36 30.29 A 2.8 2.8 0 0 1 67.64 26.11 Z" />
     </clipPath>
 
     <clipPath id="s1f9d0-clip-ink-7">
-      <path d="M 52.25 88.51 Q 65.63 89.46 79.04 85.63 A 3.5 3.5 0 0 1 80.96 92.37 Q 66.37 96.54 51.75 95.49 A 3.5 3.5 0 0 1 52.25 88.51 Z" />
+      <path d="M 52.25 91.51 Q 65.63 92.46 79.04 88.63 A 3.5 3.5 0 0 1 80.96 95.37 Q 66.37 99.54 51.75 98.49 A 3.5 3.5 0 0 1 52.25 91.51 Z" />
     </clipPath>
 
     <linearGradient id="s1f9d0-monocle-gold" gradientUnits="userSpaceOnUse" x1="68" y1="36" x2="102" y2="74">
@@ -105,41 +105,41 @@
 
   <g id="layer-eyes">
     <g id="eye-left">
-      <g clip-path="url(#s1f9d0-clip-halo-1)"><ellipse cx="42" cy="58.8" rx="8.6" ry="11.6" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f9d0-blur-shadow)" /><ellipse cx="42" cy="57.6" rx="8.6" ry="11.6" fill="url(#s1f9d0-eye-halo)" /></g>
-      <ellipse cx="42" cy="56" rx="8.6" ry="11.6" fill="url(#s1f9d0-eye-base)" />
-      <g clip-path="url(#s1f9d0-clip-eye-2)"><ellipse cx="42" cy="62.96" rx="6.79" ry="5.5" fill="url(#s1f9d0-eye-berry)" /></g>
-      <ellipse cx="39.1" cy="50.9" rx="2.9" ry="3.7" transform="rotate(-20 39.1 50.9)" fill="url(#s1f9d0-catchlight)" />
-      <circle cx="45.5" cy="61.2" r="1.6" fill="#FFFDF8" fill-opacity="0.88" />
+      <g clip-path="url(#s1f9d0-clip-halo-1)"><ellipse cx="42" cy="60.8" rx="8.6" ry="11.6" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f9d0-blur-shadow)" /><ellipse cx="42" cy="59.6" rx="8.6" ry="11.6" fill="url(#s1f9d0-eye-halo)" /></g>
+      <ellipse cx="42" cy="58" rx="8.6" ry="11.6" fill="url(#s1f9d0-eye-base)" />
+      <g clip-path="url(#s1f9d0-clip-eye-2)"><ellipse cx="42" cy="64.96" rx="6.79" ry="5.5" fill="url(#s1f9d0-eye-berry)" /></g>
+      <ellipse cx="39.1" cy="52.9" rx="2.9" ry="3.7" transform="rotate(-20 39.1 52.9)" fill="url(#s1f9d0-catchlight)" />
+      <circle cx="45.5" cy="63.2" r="1.6" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
     <g id="eye-right">
-      <g clip-path="url(#s1f9d0-clip-halo-3)"><ellipse cx="85" cy="57.8" rx="9.4" ry="12.4" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f9d0-blur-shadow)" /><ellipse cx="85" cy="56.6" rx="9.4" ry="12.4" fill="url(#s1f9d0-eye-halo)" /></g>
-      <ellipse cx="85" cy="55" rx="9.4" ry="12.4" fill="url(#s1f9d0-eye-base)" />
-      <g clip-path="url(#s1f9d0-clip-eye-4)"><ellipse cx="85" cy="62.44" rx="7.43" ry="5.88" fill="url(#s1f9d0-eye-berry)" /></g>
-      <ellipse cx="81.83" cy="49.54" rx="3.17" ry="3.96" transform="rotate(-20 81.83 49.54)" fill="url(#s1f9d0-catchlight)" />
-      <circle cx="88.83" cy="60.56" r="1.71" fill="#FFFDF8" fill-opacity="0.88" />
+      <g clip-path="url(#s1f9d0-clip-halo-3)"><ellipse cx="84.5" cy="61.8" rx="9.4" ry="12.4" fill="#C8741C" fill-opacity="0.14" filter="url(#s1f9d0-blur-shadow)" /><ellipse cx="84.5" cy="60.6" rx="9.4" ry="12.4" fill="url(#s1f9d0-eye-halo)" /></g>
+      <ellipse cx="84.5" cy="59" rx="9.4" ry="12.4" fill="url(#s1f9d0-eye-base)" />
+      <g clip-path="url(#s1f9d0-clip-eye-4)"><ellipse cx="84.5" cy="66.44" rx="7.43" ry="5.88" fill="url(#s1f9d0-eye-berry)" /></g>
+      <ellipse cx="81.33" cy="53.54" rx="3.17" ry="3.96" transform="rotate(-20 81.33 53.54)" fill="url(#s1f9d0-catchlight)" />
+      <circle cx="88.33" cy="64.56" r="1.71" fill="#FFFDF8" fill-opacity="0.88" />
     </g>
   </g>
 
-  <g id="layer-brow-shadows">
-    <g clip-path="url(#s1f9d0-clip-face)"><g fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)"><path d="M 27 37.7 Q 41 31.2 56 36.7" stroke-width="7.2" /><path d="M 70 26.7 Q 86 12.7 102 25.7" stroke-width="7.2" /></g></g>
-  </g>
   <g id="layer-eyebrows">
-    <g clip-path="url(#s1f9d0-clip-ink-5)"><path d="M 25.53 32.83 Q 40.84 25.71 57.2 31.71 A 3.5 3.5 0 0 1 54.8 38.29 Q 41.16 33.29 28.47 39.17 A 3.5 3.5 0 0 1 25.53 32.83 Z" fill="#3B1A2E" /><path d="M 26.26 34.41 Q 40.92 27.61 56.6 33.36" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
-    <g clip-path="url(#s1f9d0-clip-ink-6)"><path d="M 67.7 22.37 Q 85.92 6.42 104.21 21.28 A 3.5 3.5 0 0 1 99.79 26.72 Q 86.08 15.58 72.3 27.63 A 3.5 3.5 0 0 1 67.7 22.37 Z" fill="#3B1A2E" /><path d="M 68.85 23.68 Q 85.96 8.71 103.1 22.64" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
+    <path d="M 28.5 40.2 Q 41 34.2 54.5 39.2" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)" />
+    <g clip-path="url(#s1f9d0-clip-ink-5)"><path d="M 27.29 35.98 Q 40.86 29.46 55.47 34.87 A 2.8 2.8 0 0 1 53.53 40.13 Q 41.14 35.54 29.71 41.02 A 2.8 2.8 0 0 1 27.29 35.98 Z" fill="#3B1A2E" /><path d="M 27.89 37.24 Q 40.93 30.98 54.99 36.19" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
+    <path d="M 69.5 29.9 Q 81 19.7 92.4 30.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)" />
+    <g clip-path="url(#s1f9d0-clip-ink-6)"><path d="M 67.64 26.11 Q 81.08 14.19 94.34 26.99 A 2.8 2.8 0 0 1 90.46 31.01 Q 80.92 21.81 71.36 30.29 A 2.8 2.8 0 0 1 67.64 26.11 Z" fill="#3B1A2E" /><path d="M 68.57 27.15 Q 81.04 16.09 93.37 27.99" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
   </g>
 
   <g id="layer-mouth">
-    <path d="M 52 93.7 Q 66 94.7 80 90.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)" />
-    <g clip-path="url(#s1f9d0-clip-ink-7)"><path d="M 52.25 88.51 Q 65.63 89.46 79.04 85.63 A 3.5 3.5 0 0 1 80.96 92.37 Q 66.37 96.54 51.75 95.49 A 3.5 3.5 0 0 1 52.25 88.51 Z" fill="#3B1A2E" /><path d="M 52.12 90.25 Q 65.82 91.23 79.52 87.32" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
+    <path d="M 52 96.7 Q 66 97.7 80 93.7" fill="none" stroke="#C2661F" stroke-opacity="0.22" stroke-width="7.2" stroke-linecap="round" filter="url(#s1f9d0-blur-shadow)" />
+    <g clip-path="url(#s1f9d0-clip-ink-7)"><path d="M 52.25 91.51 Q 65.63 92.46 79.04 88.63 A 3.5 3.5 0 0 1 80.96 95.37 Q 66.37 99.54 51.75 98.49 A 3.5 3.5 0 0 1 52.25 91.51 Z" fill="#3B1A2E" /><path d="M 52.12 93.25 Q 65.82 94.23 79.52 90.32" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.94" stroke-linecap="round" filter="url(#s1f9d0-blur-ridge)" /></g>
   </g>
 
   <g id="layer-monocle">
-    <g clip-path="url(#s1f9d0-clip-face)"><path d="M 100.5 70 Q 116 88 106 116" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.6" filter="url(#s1f9d0-blur-shadow)" /><path d="M 100.5 70 Q 116 88 106 116" fill="none" stroke="#9A4312" stroke-width="3.8" /><path d="M 100.5 70 Q 116 88 106 116" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" /></g>
-    <circle cx="85" cy="55" r="19.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="5.4" filter="url(#s1f9d0-blur-shadow)" />
-    <circle cx="85" cy="55" r="19.5" fill="url(#s1f9d0-monocle-glass)" />
-    <circle cx="85" cy="55" r="22.2" fill="none" stroke="#7A2E26" stroke-width="1.6" />
-    <circle cx="85" cy="55" r="19.5" fill="none" stroke="url(#s1f9d0-monocle-gold)" stroke-width="4.8" />
-    <path d="M 71 46 Q 76 38 86 36.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" />
-    <path d="M 70.6 56 Q 71 64 76 69.5" fill="none" stroke="#FFFAD1" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+    <g clip-path="url(#s1f9d0-clip-face)"><path d="M 99.5 74 C 109 81 113 92 112.6 109" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.6" filter="url(#s1f9d0-blur-shadow)" /></g><path d="M 99.5 74 C 109 81 113 92 112.6 109" fill="none" stroke="#9A4312" stroke-width="3.8" /><path d="M 99.5 74 C 109 81 113 92 112.6 109" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" />
+    <circle cx="112.4" cy="112.6" r="3" fill="none" stroke="#9A4312" stroke-width="3.4" /><circle cx="112.4" cy="112.6" r="3" fill="none" stroke="#FFCF38" stroke-width="1.9" />
+    <circle cx="84.5" cy="59" r="19.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="5.4" filter="url(#s1f9d0-blur-shadow)" />
+    <circle cx="84.5" cy="59" r="19.5" fill="url(#s1f9d0-monocle-glass)" />
+    <circle cx="84.5" cy="59" r="22.2" fill="none" stroke="#7A2E26" stroke-width="1.6" />
+    <circle cx="84.5" cy="59" r="19.5" fill="none" stroke="url(#s1f9d0-monocle-gold)" stroke-width="4.8" />
+    <path d="M 70.5 50 Q 75.5 42 85.5 40.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" />
+    <path d="M 70.1 60 Q 70.5 68 75.5 73.5" fill="none" stroke="#FFFAD1" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
   </g>
 </svg>

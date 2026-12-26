@@ -79,7 +79,7 @@
     </clipPath>
 
     <clipPath id="s1f915-clip-wrap-bandage">
-      <circle cx="64" cy="63.4" r="57.6" />
+      <circle cx="64" cy="64" r="56.2" />
     </clipPath>
 
     <linearGradient id="s1f915-bandage-body" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="58">
@@ -105,7 +105,7 @@
     </linearGradient>
 
     <clipPath id="s1f915-clip-band">
-      <path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" />
+      <path d="M 0 51 C 30 14 97 11 128 45 L 128 64 C 96 34.5 34 34.5 0 69.5 Z" />
     </clipPath>
 
     <clipPath id="s1f915-clip-lap-over">
@@ -151,8 +151,8 @@
   </g>
 
   <g id="layer-bandage">
-    <g clip-path="url(#s1f915-clip-face-bandage)"><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.28" filter="url(#s1f915-blur-shadow)" /></g>
-    <g clip-path="url(#s1f915-clip-wrap-bandage)"><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><g clip-path="url(#s1f915-clip-lap-over)"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g><g clip-path="url(#s1f915-clip-lap-under)"><g transform="translate(0 -3.6)"><path d="M 0 61 C 30 20 96 17 128 52" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 69 C 32 26 96 25 128 59" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g></g><path d="M 40 14 Q 30 34 31 60" transform="translate(-1.4 0)" fill="none" stroke="#7E88B5" stroke-opacity="0.4" stroke-width="3" filter="url(#s1f915-blur-fine)" /><path d="M 40 14 Q 30 34 31 60" fill="none" stroke="#A7B2DB" stroke-width="1.4" /><path d="M 0 54 C 28 13 96 9 128 45 L 128 66 C 96 32 34 32 0 76 Z" fill="url(#s1f915-bandage-wrapshade)" /><path d="M 0 54 C 28 13 96 9 128 45" fill="none" stroke="#A7B2DB" stroke-width="3" /></g></g>
-    <g transform="rotate(16 84 34)"><rect x="71" y="24" width="26" height="20" rx="5" transform="translate(0.6 1.8)" fill="#7E88B5" fill-opacity="0.34" filter="url(#s1f915-blur-shadow)" /><rect x="71" y="24" width="26" height="20" rx="5" fill="url(#s1f915-gauze-body)" /><path d="M 77 34 L 91 34 M 84 28 L 84 40" stroke="#C98B63" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round" /><g fill="#C98B63" fill-opacity="0.6"><circle cx="75.8" cy="28.4" r="1.1" /><circle cx="75.8" cy="39.6" r="1.1" /><circle cx="92.2" cy="28.4" r="1.1" /><circle cx="92.2" cy="39.6" r="1.1" /></g></g>
+    <g clip-path="url(#s1f915-clip-face-bandage)"><path d="M 0 51 C 30 14 97 11 128 45 L 128 64 C 96 34.5 34 34.5 0 69.5 Z" transform="translate(0.8 3)" fill="#C46A1E" fill-opacity="0.28" filter="url(#s1f915-blur-shadow)" /></g>
+    <g clip-path="url(#s1f915-clip-wrap-bandage)"><path d="M 0 51 C 30 14 97 11 128 45 L 128 64 C 96 34.5 34 34.5 0 69.5 Z" fill="url(#s1f915-bandage-body)" /><g clip-path="url(#s1f915-clip-band)"><g clip-path="url(#s1f915-clip-lap-over)"><path d="M 0 57.5 C 31 20.5 97 18 128 51.5" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 64 C 32 27.5 96 26 128 58" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g><g clip-path="url(#s1f915-clip-lap-under)"><g transform="translate(0 -3.6)"><path d="M 0 57.5 C 31 20.5 97 18 128 51.5" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /><path d="M 0 64 C 32 27.5 96 26 128 58" fill="none" stroke="#C5CCE6" stroke-opacity="0.8" stroke-width="1.6" /></g></g><path d="M 40 14 Q 30 34 31 60" transform="translate(-1.4 0)" fill="none" stroke="#7E88B5" stroke-opacity="0.4" stroke-width="3" filter="url(#s1f915-blur-fine)" /><path d="M 40 14 Q 30 34 31 60" fill="none" stroke="#A7B2DB" stroke-width="1.4" /><path d="M 0 51 C 30 14 97 11 128 45 L 128 64 C 96 34.5 34 34.5 0 69.5 Z" fill="url(#s1f915-bandage-wrapshade)" /><path d="M 0 51 C 30 14 97 11 128 45" fill="none" stroke="#A7B2DB" stroke-width="3" /></g></g>
+    <g transform="rotate(16 85 34.4)"><rect x="73.4" y="26.2" width="23.2" height="16.4" rx="4.6" transform="translate(0.6 1.8)" fill="#7E88B5" fill-opacity="0.34" filter="url(#s1f915-blur-shadow)" /><rect x="73.4" y="26.2" width="23.2" height="16.4" rx="4.6" fill="url(#s1f915-gauze-body)" /><path d="M 79.4 34.4 L 90.6 34.4 M 85 29.599999999999998 L 85 39.199999999999996" stroke="#C98B63" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round" /><g fill="#C98B63" fill-opacity="0.6"><circle cx="77.4" cy="29.8" r="1" /><circle cx="77.4" cy="39" r="1" /><circle cx="92.6" cy="29.8" r="1" /><circle cx="92.6" cy="39" r="1" /></g></g>
   </g>
 </svg>

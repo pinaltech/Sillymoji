@@ -71,7 +71,7 @@
     </clipPath>
 
     <clipPath id="s1fae9-clip-ink-5">
-      <path d="M 27.44 39.65 Q 39.07 37.71 49.71 33.35 A 3.4 3.4 0 0 1 52.29 39.65 Q 40.93 44.29 28.56 46.35 A 3.4 3.4 0 0 1 27.44 39.65 Z" />
+      <path d="M 29.7 39.94 Q 40.19 38.2 49.8 34.26 A 2.8 2.8 0 0 1 51.92 39.45 Q 41.73 43.62 30.62 45.47 A 2.8 2.8 0 0 1 29.7 39.94 Z" />
     </clipPath>
 
     <filter id="s1fae9-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
@@ -79,7 +79,7 @@
     </filter>
 
     <clipPath id="s1fae9-clip-ink-6">
-      <path d="M 78.29 33.35 Q 88.93 37.71 100.56 39.65 A 3.4 3.4 0 0 1 99.44 46.35 Q 87.07 44.29 75.71 39.65 A 3.4 3.4 0 0 1 78.29 33.35 Z" />
+      <path d="M 78.2 34.26 Q 87.81 38.2 98.3 39.94 A 2.8 2.8 0 0 1 97.38 45.47 Q 86.27 43.62 76.08 39.45 A 2.8 2.8 0 0 1 78.2 34.26 Z" />
     </clipPath>
 
     <clipPath id="s1fae9-clip-ink-7">
@@ -95,8 +95,8 @@
   </g>
 
   <g id="layer-bags">
-    <path d="M 32.5 69.5 Q 44 82 55.5 69.5 Q 44 75.4 32.5 69.5 Z" fill="#B8467F" fill-opacity="0.46" filter="url(#s1fae9-blur-fine)" /><path d="M 36 77.2 Q 44 82.8 52 77.2" fill="none" stroke="#FFF6D8" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round" filter="url(#s1fae9-blur-fine)" />
-    <path d="M 72.5 69.5 Q 84 82 95.5 69.5 Q 84 75.4 72.5 69.5 Z" fill="#B8467F" fill-opacity="0.46" filter="url(#s1fae9-blur-fine)" /><path d="M 76 77.2 Q 84 82.8 92 77.2" fill="none" stroke="#FFF6D8" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round" filter="url(#s1fae9-blur-fine)" />
+    <path d="M 32.5 69.5 Q 44 82 55.5 69.5 Q 44 75.4 32.5 69.5 Z" fill="#B8467F" fill-opacity="0.46" filter="url(#s1fae9-blur-fine)" />
+    <path d="M 72.5 69.5 Q 84 82 95.5 69.5 Q 84 75.4 72.5 69.5 Z" fill="#B8467F" fill-opacity="0.46" filter="url(#s1fae9-blur-fine)" />
   </g>
 
   <g id="layer-eyes">
@@ -117,10 +117,10 @@
   </g>
 
   <g id="layer-eyebrows">
-    <path d="M 28 44.7 Q 40 42.7 51 38.2" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1fae9-blur-shadow)" />
-    <g clip-path="url(#s1fae9-clip-ink-5)"><path d="M 27.44 39.65 Q 39.07 37.71 49.71 33.35 A 3.4 3.4 0 0 1 52.29 39.65 Q 40.93 44.29 28.56 46.35 A 3.4 3.4 0 0 1 27.44 39.65 Z" fill="#3B1A2E" /><path d="M 27.72 41.32 Q 39.53 39.35 50.36 34.93" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.86" stroke-linecap="round" filter="url(#s1fae9-blur-ridge)" /></g>
-    <path d="M 77 38.2 Q 88 42.7 100 44.7" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" filter="url(#s1fae9-blur-shadow)" />
-    <g clip-path="url(#s1fae9-clip-ink-6)"><path d="M 78.29 33.35 Q 88.93 37.71 100.56 39.65 A 3.4 3.4 0 0 1 99.44 46.35 Q 87.07 44.29 75.71 39.65 A 3.4 3.4 0 0 1 78.29 33.35 Z" fill="#3B1A2E" /><path d="M 77.64 34.93 Q 88.47 39.35 100.28 41.32" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.86" stroke-linecap="round" filter="url(#s1fae9-blur-ridge)" /></g>
+    <path d="M 30.16 44.41 Q 40.96 42.61 50.86 38.56" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1fae9-blur-shadow)" />
+    <g clip-path="url(#s1fae9-clip-ink-5)"><path d="M 29.7 39.94 Q 40.19 38.2 49.8 34.26 A 2.8 2.8 0 0 1 51.92 39.45 Q 41.73 43.62 30.62 45.47 A 2.8 2.8 0 0 1 29.7 39.94 Z" fill="#3B1A2E" /><path d="M 29.93 41.33 Q 40.58 39.55 50.33 35.56" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1fae9-blur-ridge)" /></g>
+    <path d="M 77.14 38.56 Q 87.04 42.61 97.84 44.41" fill="none" stroke="#C46A1E" stroke-opacity="0.22" stroke-width="5.8" stroke-linecap="round" filter="url(#s1fae9-blur-shadow)" />
+    <g clip-path="url(#s1fae9-clip-ink-6)"><path d="M 78.2 34.26 Q 87.81 38.2 98.3 39.94 A 2.8 2.8 0 0 1 97.38 45.47 Q 86.27 43.62 76.08 39.45 A 2.8 2.8 0 0 1 78.2 34.26 Z" fill="#3B1A2E" /><path d="M 77.67 35.56 Q 87.42 39.55 98.07 41.33" fill="none" stroke="#8C5978" stroke-opacity="0.58" stroke-width="2.4" stroke-linecap="round" filter="url(#s1fae9-blur-ridge)" /></g>
   </g>
 
   <g id="layer-mouth">
