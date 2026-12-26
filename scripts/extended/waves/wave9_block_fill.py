@@ -60,33 +60,40 @@ RAMPS["airframe"] = dict(highlight="#E3EAFF", core="#AFC0F2", falloff="#7B90D8",
 
 
 def airliner(g):
-    P(g, rpoly([(60, 98), (68, 98), (94, 112), (94, 118), (68, 114), (60, 114), (34, 118), (34, 112)], 3), "airframe", sh=True, bbox=(34, 98, 94, 118), gloss=True)
+    """The RGI airplane 2708 with a slimmer fuselage."""
     for x in (38, 90):
-        P(g, rr(x - 6, 52, 12, 22, 6), "blue", sh=True, bbox=(x - 6, 52, x + 6, 74), gloss=True)
-    P(g, rpoly([(60, 44), (68, 44), (118, 78), (118, 88), (68, 72), (60, 72), (10, 88), (10, 78)], 3.5), "airframe", sh=True, bbox=(10, 44, 118, 88), gloss=True)
-    P(g, rr(55, 6, 18, 112, 9), "airframe", sh=True, bbox=(55, 6, 73, 118), gloss=True)
-    P(g, ell(64, 20, 5, 7), "glass", sh=False, bbox=(59, 13, 69, 27), gloss=True)
-    P(g, rr(61, 100, 6, 18, 3), "blue", sh=False, bbox=(61, 100, 67, 118), gloss=True)
+        P(g, rr(x - 6, 52, 12, 22, 6), "blue", sh=True, bbox=(x - 6, 52, x + 6, 74))
+    wings = rpoly([(60, 44), (68, 44), (118, 78), (118, 88), (68, 72), (60, 72), (10, 88), (10, 78)], 3.5)
+    tail = rpoly([(60, 98), (68, 98), (94, 112), (94, 118), (68, 114), (60, 114), (34, 118), (34, 112)], 3)
+    P(g, Shape().fill(wings).fill(tail).fill(rr(55, 6, 18, 112, 9)), "airframe", sh=True, bbox=(10, 6, 118, 118))
+    I(g, "M 58.6 17.5 Q 64 12.8 69.4 17.5 L 68.6 22 Q 64 19.7 59.4 22 Z", "#262A82", r=1.5)
+    I(g, "M 55 40 V 80 M 73 40 V 80 M 5 84.1 L 55 68.1 M 123 84.1 L 73 68.1 M 55 95 V 120 M 73 95 V 120 M 29 114.8 L 55 110.8 M 99 114.8 L 73 110.8",
+      RAMPS["airframe"]["deep"], w=1.4, op=0.42, clip=wings + " " + tail)
+    I(g, rr(61.7, 97, 4.6, 18.5, 2.3), "#2B62F0")
 
 
-sym("1f6e7", "a periwinkle airliner seen from above, nose up, with swept wings, blue engines and tail fin, and a glass cockpit")(airliner)
+sym("1f6e7", "a periwinkle airliner seen from above, nose up, with swept wings, a tailplane, two blue engines, a blue tail fin and a dark cockpit window")(airliner)
 
 
-@sym("1f6ea", "a periwinkle airliner seen from above heading to the upper right, with swept wings, blue engines and a glass cockpit")
+@sym("1f6ea", "a periwinkle airliner seen from above heading to the upper right, with swept wings, a tailplane, two blue engines, a blue tail fin and a dark cockpit window")
 def _(g):
     g.xf = mm(objlib.T(7.5, -8), mm(R(45, 64, 64), S(1.06, 1.06, 64, 64)))
     airliner(g)
     g.xf = None
 
 
-@sym("1f6e8", "small airplane: a red single-engine propeller plane seen from above, nose up, with straight rounded wings, a tapered fuselage, a yellow spinner and a glass canopy")
+@sym("1f6e8", "small airplane: a red single-engine propeller plane seen from above, nose up, with straight rounded wings, white wing bands, a tapered fuselage, a yellow spinner and a glass canopy")
 def _(g):
     P(g, ell(64, 17, 31, 4.5), "slate", sh=False)
     sil = Shape().fill("M 64 16 C 75 16 80 28 79 46 L 70 110 Q 69 117 64 117 Q 59 117 58 110 L 49 46 C 48 28 53 16 64 16 Z")
     sil.fill(rr(5, 41, 118, 25, 11)).fill(rr(36, 95, 56, 17, 8))
     P(g, sil, "red", sh=True, bbox=(5, 16, 123, 117))
     for x in (18, 102):
-        I(g, rr(x, 42, 8, 23, 1), "#FBFAFF")
+        I(g, rr(x, 41, 8, 25, 0), "#FBFAFF")
+    # the seams of 1f6e9
+    I(g, "M 20 59.5 H 51.2 M 108 59.5 H 76.8 M 48.8 38 L 49.2 46 L 52.4 69 M 79.2 38 L 78.8 46 L 75.6 69 "
+         "M 30 106 H 57.4 M 98 106 H 70.6 M 55.6 92 L 58 109.5 L 58.8 115 M 72.4 92 L 70 109.5 L 69.2 115",
+      RAMPS["red"]["deep"], w=1.4, op=0.42, clip=rr(26, 41, 76, 25, 0) + " " + rr(36, 95, 56, 17, 8))
     P(g, "M 64 36 C 71 36 73 44 72 54 Q 71 62 64 62 Q 57 62 56 54 C 55 44 57 36 64 36 Z", "glass", sh=True, crown=0.8)
     P(g, "M 64 7 C 70 9 73 15 73 21 H 55 C 55 15 58 9 64 7 Z", "yellow", sh=True)
 

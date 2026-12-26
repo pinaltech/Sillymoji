@@ -7,6 +7,8 @@ from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d
 from objlib import *  # noqa: F401,F403
 from reg import sym
+from travel.ground import sedan, sedan_lower
+from travel.build import courses
 
 
 def Z(g, shape, ramp, bbox=None, **kw):
@@ -338,14 +340,16 @@ def moon(g, right):
     # r rounds the horn tips and grows the outline by the same amount, so the radii are inset by it
     d = crescent_d(49.5, 64, 49.5, 19.5, 46.5) if right else crescent_d(78.5, 64, 49.5, 108.5, 46.5)
     P(g, d, "yellow", r=5, sh=False, bbox=(26, 12, 102, 116), gloss=True, crown=0.6)
+    for cx, cy, r in ((38, 72, 6), (50, 97, 4.5), (42, 47, 4)):  # the craters of 1f319
+        I(g, circ(128 - cx if right else cx, cy, r), "#E8782A", op=0.22)
 
 
-@sym("263d", "first quarter moon: a plump golden crescent bulging to the right with rounded horns and soft satin shading")
+@sym("263d", "first quarter moon: a plump golden crescent bulging to the right with rounded horns and three soft craters")
 def _(g):
     moon(g, True)
 
 
-@sym("263e", "last quarter moon: a plump golden crescent bulging to the left with rounded horns and soft satin shading")
+@sym("263e", "last quarter moon: a plump golden crescent bulging to the left with rounded horns and three soft craters")
 def _(g):
     moon(g, False)
 
@@ -358,21 +362,12 @@ def wheel(g, x, y, r=12):
 
 
 def side_car(g, ramp):
-    """Left-facing sedan matching 1f697, spanning 6..122 x 35..104."""
-    hull = rr(6, 60, 116, 32, 14)
-    P(g, hull, ramp, gloss=True, bbox=(6, 35, 122, 92))
-    P(g, "M 26 62 L 41 40 Q 44 35 50 35 H 84 Q 90 35 94 40 L 110 62 Z", ramp, sh=False, bbox=(6, 35, 122, 92))
-    P(g, Shape().fill(rpoly([(38, 58), (47, 43), (62, 43), (62, 58)], 3)).fill(rpoly([(67, 58), (67, 43), (82, 43), (91, 58)], 3)), "glass", sh=False)
-    P(g, rr(7, 68, 8, 9, 3), "yellow", sh=False, flat=True)
-    P(g, rr(113, 68, 8, 9, 3), "red", sh=False, flat=True)
-    for x in (36, 94):
-        I(g, circ(x, 92, 15), "#26111F", op=0.88, clip=hull)
-        wheel(g, x, 92)
+    sedan_lower(g, sedan(g, ramp))
 
 
-@sym("26d0", "car sliding: a small red car thrown into a tilt with two curving skid marks trailing from its tyres")
+@sym("26d0", "car sliding: a small red two-door car in side view thrown into a tilt with two curving skid marks trailing from its tyres")
 def _(g):
-    Z(g, strk("M 45 88 C 28 90 38 106 10 104", 7) + strk("M 95 76 C 88 104 68 92 62 104 C 58 114 48 116 34 116", 7), "rock", bbox=(6, 72, 100, 120))
+    Z(g, strk("M 51 87.3 L 45 88 C 28 90 38 106 10 104", 7) + strk("M 96.5 70 L 95 76 C 88 104 68 92 62 104 C 58 114 48 116 34 116", 7), "rock", bbox=(6, 72, 100, 120))
     g.xf = mm(mm(T(9, -14), R(-14, 64, 76)), S(-0.86, 0.86, 64, 76))
     side_car(g, "red")
     g.xf = None
@@ -384,40 +379,63 @@ def _(g):
     P(g, Shape().fill(rr(54, 32, 20, 64, 5)).fill(rr(34, 52, 60, 20, 5)), "pearl", sh=False, bbox=(34, 32, 94, 96), gloss=False, flat=True)
 
 
-def tier(g, y, wall_w, wall_h, eave, ridge):
-    P(g, rr(64 - wall_w, y, 2 * wall_w, wall_h, 2), "pearl", hem=True, bbox=(64 - wall_w, y, 64 + wall_w, y + wall_h))
+def roof_ribs(g, roof, ridge, y0, y1, n, color, op):
+    """Tile ribs that fan out from the ridge like the roofs of 1f3ef. `roof(grow)` gives the outline: rounding (r=2) makes
+    the poured roof 1px larger than its path, so the clip grows with it and the ribs end flush."""
+    d = []
+    for k in range(1, n + 1):
+        t = 2 * k / (n + 1) - 1
+        x = 64 + t * ridge
+        d.append(f"M {x:.2f} {y0 - 3} Q {x + t * 3:.2f} {(y0 + y1) / 2:.2f} {x + t * 13:.2f} {y1 + 2}")
+    I(g, " ".join(d), color, w=1.4, op=op, clip=roof(1))
+
+
+def tier(g, y, wall_w, wall_h, eave, ridge, ribs, under):
+    P(g, rr(64 - wall_w, y, 2 * wall_w, wall_h, 2), "pearl", hem=True, shadow=under, bbox=(64 - wall_w, y, 64 + wall_w, y + wall_h))
     yb, yt = y + 6, y - 12
     k = eave - ridge
-    P(g, f"M {64 - eave} {yb} Q {64 - ridge - k * 0.35} {yb - 2} {64 - ridge} {yt} H {64 + ridge} Q {64 + ridge + k * 0.35} {yb - 2} {64 + eave} {yb} Q 64 {yb - 8} {64 - eave} {yb} Z",
-      "slate", r=2, hem="#9C8CC4", bbox=(64 - eave, yt, 64 + eave, yb), gloss=True)
+
+    def roof(a=0):
+        return (f"M {64 - eave} {yb + a} Q {64 - ridge - k * 0.35} {yb - 2} {64 - ridge} {yt - a} H {64 + ridge} "
+                f"Q {64 + ridge + k * 0.35} {yb - 2} {64 + eave} {yb + a} Q 64 {yb - 8 + a} {64 - eave} {yb + a} Z")
+
+    P(g, roof(), "slate", r=2, bbox=(64 - eave, yt, 64 + eave, yb))
+    roof_ribs(g, roof, ridge, yt, yb, ribs, RAMPS["slate"]["deep"], 0.4)
 
 
-@sym("26eb", "castle: a Japanese castle keep with a sloped stone base, three white tiers and three slate roofs with upswept eaves")
+@sym("26eb", "castle: a Japanese castle keep with a sloped base of stone blocks, three white tiers, a row of three windows and three ribbed slate roofs with upswept eaves and two gold finials")
 def _(g):
-    P(g, rpoly([(24, 92), (104, 92), (116, 118), (12, 118)], 4), "rock", bbox=(12, 92, 116, 118), gloss=True)
-    tier(g, 76, 36, 20, 54, 30)
-    tier(g, 50, 27, 18, 43, 21)
-    tier(g, 27, 18, 14, 31, 12)
+    base = rpoly([(24, 92), (104, 92), (116, 118), (12, 118)], 4)
+    P(g, base, "rock", bbox=(12, 92, 116, 118))
+    # the box ends short of the right foot, or the bottom course gets a sliver of a stone there
+    courses(g, base, (14, 96, 113, 118), 7.5, 20, "#3C3258", w=1.5, op=0.4)
+    tier(g, 76, 36, 20, 54, 30, 9, RAMPS["rock"]["deep"])
+    tier(g, 50, 27, 18, 43, 21, 7, RAMPS["slate"]["deep"])
+    tier(g, 27, 18, 14, 31, 12, 5, RAMPS["slate"]["deep"])
     for x in (53, 75):
         P(g, rpoly([(x, 7), (x + 4, 17), (x - 4, 17)], 1.5), "gold", sh=False)
     for x in (44, 60, 76):
         I(g, rr(x, 83, 8, 9, 2), "#5C678F")
 
 
-@sym("26ec", "historic site: weathered sandstone temple ruins with a broken pediment and lintel over two standing columns, and one snapped column")
+@sym("26ec", "historic site: weathered sandstone temple ruins with a broken pediment and jointed lintel over two standing fluted columns, and one snapped column")
 def _(g):
     P(g, rr(8, 106, 112, 12, 4), "rock", bbox=(8, 106, 120, 118), gloss=True)
-    P(g, rr(15, 98, 98, 10, 3), "sand", bbox=(15, 98, 113, 108))
+    P(g, rr(15, 98, 98, 10, 3), "sand", bbox=(15, 98, 113, 108), shadow=RAMPS["rock"]["deep"])
     stump = rpoly([(88, 100), (88, 70), (93, 64), (97, 70), (102, 62), (108, 74), (108, 100)], 1.6)
     for x, d in ((20, rr(20, 42, 20, 58, 3)), (54, rr(54, 42, 20, 58, 3)), (88, stump)):
         P(g, d, "sand", bbox=(x, 42, x + 20, 100))
-        for dx in (7, 13):
-            I(g, ln(x + dx, 78 if x == 88 else 52, x + dx, 92, 2.2), "#A8702E", op=0.4)
-    P(g, rpoly([(12, 31), (76, 31), (82, 35), (77, 38), (84, 45), (12, 45)], 2), "sand", bbox=(12, 31, 84, 45), gloss=True)
-    P(g, rpoly([(8, 32), (56, 9), (66, 14), (62, 20), (72, 25), (68, 32)], 2.5), "sand", bbox=(8, 9, 72, 32), gloss=True)
+        dx = 6.2 if x == 88 else 7  # beside the broken tip of the stump, not up into it
+        I(g, f"M {x + dx} 40 V 102 M {x + dx + 6} 40 V 102", "#A8702E", w=1.8, op=0.4, clip=d)
+    lintel = rpoly([(12, 31), (76, 31), (82, 35), (77, 38), (84, 45), (12, 45)], 2)
+    P(g, lintel, "sand", bbox=(12, 31, 84, 45))
+    I(g, "M 30 30 V 46 M 64 30 V 46", "#A8702E", w=1.5, op=0.4, clip=lintel)
+    gable = rpoly([(8, 32), (56, 9), (66, 14), (62, 20), (72, 25), (68, 32)], 2.5)
+    P(g, gable, "sand", bbox=(8, 9, 72, 32))
+    I(g, "M 18.5 33 L 70 8.3", "#A8702E", w=1.5, op=0.4, clip=gable)
 
 
-@sym("26ef", "map symbol for lighthouse: a red-and-white striped lighthouse tower with a gold lamp room and light beams on both sides")
+@sym("26ef", "map symbol for lighthouse: a red-and-white striped lighthouse tower with a gold paned lamp room under a red roof, a stone base and light beams on both sides")
 def _(g):
     for sx in (-1, 1):
         Z(g, ln(64 + sx * 22, 24, 64 + sx * 50, 14, 6) + ln(64 + sx * 22, 34, 64 + sx * 54, 34, 6) + ln(64 + sx * 22, 44, 64 + sx * 50, 54, 6), "yellow", bbox=(8, 8, 120, 62), op=0.9)
@@ -425,8 +443,10 @@ def _(g):
     P(g, body, "pearl", hem=True, sh=True, bbox=(44, 46, 84, 112), gloss=True)
     for y0, y1 in ((52, 64), (76, 90), (100, 112)):
         P(g, body, "red", sh=False, bbox=(44, 46, 84, 112), gloss=False, flat=True, clip=f"M 20 {y0} H 108 V {y1} H 20 Z")
-    P(g, rr(50, 28, 28, 20, 4), "gold", sh=True, bbox=(50, 28, 78, 48), gloss=True)
-    P(g, "M 46 28 L 64 10 L 82 28 Z", "red", sh=True, bbox=(46, 10, 82, 28), gloss=True, r=2)
+    lamp = rr(50, 28, 28, 20, 4)
+    P(g, lamp, "gold", sh=True, bbox=(50, 28, 78, 48), gloss=True, shadow="#7583BC")
+    I(g, "M 59.3 26 V 50 M 68.7 26 V 50", "#A64E29", w=1.6, op=0.5, clip=lamp)
+    P(g, "M 46 28 L 64 10 L 82 28 Z", "red", sh=True, shadow="#A64E29", bbox=(46, 10, 82, 28), gloss=True, r=2)
     P(g, rr(36, 108, 56, 10, 4), "rock", sh=False, bbox=(36, 108, 92, 118), gloss=True)
 
 

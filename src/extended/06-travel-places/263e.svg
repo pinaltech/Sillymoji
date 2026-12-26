@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263e desc-263e">
   <title id="title-263e">Last quarter moon (U+263E)</title>
-  <desc id="desc-263e">Sillymoji last quarter moon: last quarter moon: a plump golden crescent bulging to the left with rounded horns and soft satin shading</desc>
+  <desc id="desc-263e">Sillymoji last quarter moon: last quarter moon: a plump golden crescent bulging to the left with rounded horns and three soft craters</desc>
 
   <defs>
     <mask id="s263e-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 98.30 18.63 A 49.5 49.5 0 1 0 98.30 109.37 A 46.5 46.5 0 0 1 98.30 18.63 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /></mask>
@@ -10,5 +10,14 @@
 
   <g id="layer-p0">
     <g mask="url(#s263e-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263e-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263e-p0-bounce)" /></g>
+  </g>
+  <g id="layer-i2">
+    <path d="M 38 66 C 41.31 66 44 68.69 44 72 C 44 75.31 41.31 78 38 78 C 34.69 78 32 75.31 32 72 C 32 68.69 34.69 66 38 66 Z" fill="#E8782A" opacity="0.22" />
+  </g>
+  <g id="layer-i3">
+    <path d="M 50 92.5 C 52.49 92.5 54.5 94.51 54.5 97 C 54.5 99.49 52.49 101.5 50 101.5 C 47.51 101.5 45.5 99.49 45.5 97 C 45.5 94.51 47.51 92.5 50 92.5 Z" fill="#E8782A" opacity="0.22" />
+  </g>
+  <g id="layer-i4">
+    <path d="M 42 43 C 44.21 43 46 44.79 46 47 C 46 49.21 44.21 51 42 51 C 39.79 51 38 49.21 38 47 C 38 44.79 39.79 43 42 43 Z" fill="#E8782A" opacity="0.22" />
   </g>
 </svg>

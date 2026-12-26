@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2608 desc-2608">
   <title id="title-2608">Thunderstorm (U+2608)</title>
-  <desc id="desc-2608">Sillymoji thunderstorm: thunderstorm: a satin blue glyph</desc>
+  <desc id="desc-2608">Sillymoji thunderstorm: thunderstorm: a satin blue stem and top bar running into a bent bolt with an arrowhead that points to the lower right</desc>
 
   <defs>
-    <mask id="s2608-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M51 0V-694H608V-638L401 -347L616 -128V-150Q616 -201 628 -274L658 -247Q666 -120 704 -30L692 -10Q674 -14 656.5 -16Q639 -18 620 -18Q564 -18 502 0L472 -29Q538 -70 583 -83L329 -339L539 -634H111V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31.23" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 9.61 114)" /></mask>
+    <mask id="s2608-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="130"><path d="M 26.30 109.50 L 26.30 26.30 L 85.53 26.30 L 58.93 64.45 L 89.24 94.76 L 94.76 89.24 L 69.07 63.55 L 100.47 18.50 L 18.50 18.50 L 18.50 109.50 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /><path d="M 0 0 Q 6 -14 19.5 -27.5 V -32.5 Q 10 -28 3.9 -21 H -3.9 Q -10 -28 -19.5 -32.5 V -27.5 Q -6 -14 0 0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" transform="matrix(0.71 -0.71 0.71 0.71 109 109)" /></mask>
     <radialGradient id="s2608-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
     <radialGradient id="s2608-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s2608-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2608-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2608-p0-bounce)" /></g>
+    <g mask="url(#s2608-p0-mask)"><rect x="0" y="0" width="130" height="130" fill="url(#s2608-p0-base)" /><rect x="0" y="0" width="130" height="130" fill="url(#s2608-p0-bounce)" /></g>
   </g>
 </svg>

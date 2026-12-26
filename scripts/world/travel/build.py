@@ -36,7 +36,8 @@ def bars(g, rects, cols=2, rows=1, w=1.6, op=0.85):
 
 
 def flutes(g, x, y, w, h, color):
-    I(g, " ".join(f"M {f(x + w * k)} {y} V {y + h}" for k in (0.36, 0.64)), color, w=1.5, op=0.55)
+    """Flutes of the column (x, y, w, h), cut flush at its hem."""
+    I(g, " ".join(f"M {f(x + w * k)} {y} V {y + h}" for k in (0.36, 0.64)), color, w=1.5, op=0.55, clip=rr(x + 1.5, y + 1.5, w - 3, h - 3, 2))
 
 
 def house(g, wall="cream", roof="red", chim=True, door="wood", knob=(71, 98, 2), attic=True):
@@ -176,7 +177,7 @@ def _(g):
     P(g, rr(8, 46, 112, 11, 1.5), "sand", sh=True)
     for i in range(4):
         P(g, rr(16 + i * 27, 57, 15, 44, 3), "pearl", hem=True, sh=True)
-        flutes(g, 16 + i * 27, 60, 15, 37, "#A7B2DB")
+        flutes(g, 16 + i * 27, 57, 15, 44, "#A7B2DB")
     P(g, rr(8, 100, 112, 9, 2), "sand")
     P(g, rr(4, 108, 120, 11, 3), "sand")
 
@@ -296,11 +297,11 @@ def _(g):
     base = rr(14, 100, 100, 18, 3)
     P(g, base, "rock")
     courses(g, base, (14, 102, 114, 118), 8, 20, "#3C3258", w=1.5, op=0.4)
-    P(g, rr(24, 78, 80, 24, 2), "pearl", hem=True)
+    P(g, rr(24, 78, 80, 24, 2), "pearl", hem=True, shadow=RAMPS["rock"]["deep"])
     eave(g, "M 4 84 Q 22 82 32 66 H 96 Q 106 82 124 84 Q 64 74 4 84 Z", 32, 96, 66, 84, 9)
-    P(g, rr(34, 52, 60, 16, 2), "pearl", hem=True)
+    P(g, rr(34, 52, 60, 16, 2), "pearl", hem=True, shadow=RAMPS["teal"]["deep"])
     eave(g, "M 20 58 Q 34 56 42 42 H 86 Q 94 56 108 58 Q 64 50 20 58 Z", 42, 86, 42, 58, 7)
-    P(g, rr(46, 32, 36, 12, 2), "pearl", hem=True)
+    P(g, rr(46, 32, 36, 12, 2), "pearl", hem=True, shadow=RAMPS["teal"]["deep"])
     eave(g, "M 34 38 Q 46 36 52 22 H 76 Q 82 36 94 38 Q 64 30 34 38 Z", 52, 76, 22, 38, 5)
     for x in (50, 78):
         P(g, rpoly([(x, 12), (x + 4, 22), (x - 4, 22)], 1.5), "gold", sh=False)
@@ -398,7 +399,7 @@ def _(g):
     P(g, rr(8, 46, 112, 11, 1.5), stone, hem=True, sh=True)
     for i in range(4):
         P(g, rr(16 + i * 27, 57, 15, 42, 3), stone, hem=True, sh=True)
-        flutes(g, 16 + i * 27, 60, 15, 35, "#7583BC")
+        flutes(g, 16 + i * 27, 57, 15, 42, "#7583BC")
     P(g, rr(10, 98, 108, 10, 2), stone, hem=True)
     P(g, rr(6, 108, 116, 11, 3), stone, hem=True)
 

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2607 desc-2607">
   <title id="title-2607">Lightning (U+2607)</title>
-  <desc id="desc-2607">Sillymoji lightning: lightning: a satin gold glyph</desc>
+  <desc id="desc-2607">Sillymoji lightning: lightning: a satin gold bolt with one bend, ending in an arrowhead that points to the lower right</desc>
 
   <defs>
-    <mask id="s2607-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M224 0 194 -29Q260 -70 305 -83L51 -339L304 -694L345 -662L123 -347L338 -128Q338 -133 337.5 -138Q337 -143 337 -147Q337 -173 340.5 -205Q344 -237 350 -274L380 -247Q388 -120 426 -30L414 -10Q397 -14 379 -16Q361 -18 342 -18Q286 -18 224 0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="34.7" stroke-linejoin="round" transform="matrix(0.14 0 0 0.14 29.63 114)" /></mask>
+    <mask id="s2607-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="130"><path d="M 73.50 15.57 L 39.43 64.45 L 69.74 94.76 L 75.26 89.24 L 49.57 63.55 L 79.90 20.03 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /><path d="M 0 0 Q 6 -14 19.5 -27.5 V -32.5 Q 10 -28 3.9 -21 H -3.9 Q -10 -28 -19.5 -32.5 V -27.5 Q -6 -14 0 0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" transform="matrix(0.71 -0.71 0.71 0.71 89.5 109)" /></mask>
     <radialGradient id="s2607-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FFCF38" /><stop offset="26%" stop-color="#FFCF38" /><stop offset="58%" stop-color="#F0AB2A" /><stop offset="86%" stop-color="#E38D1E" /><stop offset="100%" stop-color="#B25B27" /></radialGradient>
     <radialGradient id="s2607-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s2607-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s2607-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s2607-p0-bounce)" /></g>
+    <g mask="url(#s2607-p0-mask)"><rect x="0" y="0" width="128" height="130" fill="url(#s2607-p0-base)" /><rect x="0" y="0" width="128" height="130" fill="url(#s2607-p0-bounce)" /></g>
   </g>
 </svg>

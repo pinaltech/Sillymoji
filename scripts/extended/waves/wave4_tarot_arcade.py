@@ -117,13 +117,16 @@ def _(g):
     Z(g, strk(fundo, 12), "gold", bbox=(10, 8, 118, 120), shine=False)
 
 
-@sym("26fc", "headstone: a grey-blue rounded gravestone with a deeply engraved cross on a grassy mound")
+@sym("26fc", "headstone: a grey-blue rounded gravestone with an engraved cross and two cracks on a grassy mound with a few blades of grass")
 def _(g):
-    P(g, "M 30 112 V 42 C 30 6 98 6 98 42 V 112 Z", "storm", hem=True, sh=True, bbox=(30, 14, 98, 112), gloss=True)
-    cross_ = ln(64, 35, 64, 82, 9) + ln(48, 51, 80, 51, 9)
-    I(g, cross_.tf(T(1.4, 1.6)), "#FFFFFF", op=0.75)
-    I(g, cross_, "#5C678F")
-    P(g, "M 9 114 C 30 94 98 94 119 114 Z", "green", r=5, sh=True, bbox=(6, 97, 122, 117), gloss=True)
+    stone = "M 30 112 V 42 C 30 6 98 6 98 42 V 112 Z"
+    P(g, stone, "storm", hem=True, sh=False, bbox=(30, 14, 98, 112))
+    I(g, "M 26 68 L 41 76 L 36 83 L 43 89 M 102 57 L 89 65 L 93 73", "#5C678F", w=2, op=0.55, clip=stone)
+    arms = [(59.5, 30.5), (68.5, 30.5), (68.5, 46.5), (84.5, 46.5), (84.5, 55.5), (68.5, 55.5), (68.5, 86.5), (59.5, 86.5), (59.5, 55.5), (43.5, 55.5), (43.5, 46.5), (59.5, 46.5)]
+    I(g, rpoly(arms, [2, 2, 0.4] * 4), "#5C678F")
+    for x, dx, dy in ((19, -6, -12), (27, -3, -15), (35, -1, -17), (93, 1, -17), (101, 3, -15), (109, 6, -12)):
+        I(g, f"M {x} 110 Q {x + dx * 0.4} {110 + dy * 0.6} {x + dx} {110 + dy}", "#3BD466", w=3)
+    P(g, "M 9 114 C 30 94 98 94 119 114 Z", "green", r=5, sh=False, bbox=(6, 97, 122, 117))
 
 
 for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (prosperity)"), (0x1F262, "壽", "Shou (longevity)"), (0x1F263, "喜", "Xi (joy)"),

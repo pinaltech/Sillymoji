@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-263d desc-263d">
   <title id="title-263d">First quarter moon (U+263D)</title>
-  <desc id="desc-263d">Sillymoji first quarter moon: first quarter moon: a plump golden crescent bulging to the right with rounded horns and soft satin shading</desc>
+  <desc id="desc-263d">Sillymoji first quarter moon: first quarter moon: a plump golden crescent bulging to the right with rounded horns and three soft craters</desc>
 
   <defs>
     <mask id="s263d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 29.70 18.63 A 49.5 49.5 0 1 1 29.70 109.37 A 46.5 46.5 0 0 0 29.70 18.63 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" /></mask>
@@ -10,5 +10,14 @@
 
   <g id="layer-p0">
     <g mask="url(#s263d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s263d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s263d-p0-bounce)" /></g>
+  </g>
+  <g id="layer-i2">
+    <path d="M 90 66 C 93.31 66 96 68.69 96 72 C 96 75.31 93.31 78 90 78 C 86.69 78 84 75.31 84 72 C 84 68.69 86.69 66 90 66 Z" fill="#E8782A" opacity="0.22" />
+  </g>
+  <g id="layer-i3">
+    <path d="M 78 92.5 C 80.49 92.5 82.5 94.51 82.5 97 C 82.5 99.49 80.49 101.5 78 101.5 C 75.51 101.5 73.5 99.49 73.5 97 C 73.5 94.51 75.51 92.5 78 92.5 Z" fill="#E8782A" opacity="0.22" />
+  </g>
+  <g id="layer-i4">
+    <path d="M 86 43 C 88.21 43 90 44.79 90 47 C 90 49.21 88.21 51 86 51 C 83.79 51 82 49.21 82 47 C 82 44.79 83.79 43 86 43 Z" fill="#E8782A" opacity="0.22" />
   </g>
 </svg>

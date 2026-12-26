@@ -6,6 +6,7 @@ from waves.wave2_board_astro import Z, ln, strk, pol, gear_d, crescent_d, wheel,
 from objlib import *  # noqa: F401,F403
 from objects.media import bell_moulding, desk_phone  # also registers the RGI phones, printers and disks reused by REG[stem]
 from reg import REG, sym
+from travel.ground import arch, stripe, windscreen
 
 # the handset of the RGI desk phone 260e
 CURVED_HANDSET = ("M 8 47 C 8 30 22 22 36 24 C 54 27 74 27 92 24 C 106 22 120 30 120 47 C 120 58 112 60 104 59 C 96 58 93 54 91 50 "
@@ -240,75 +241,85 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ 4. vehicles, weather & objects
-@sym("1f6f1", "oncoming fire engine: a red fire truck seen head-on with a glass windscreen, gold lamps, a roof ladder and siren lights")
+@sym("1f6f1", "oncoming fire engine: a red fire truck seen head-on with a glass windscreen, wipers, two yellow headlights, a dark slatted grille, a silver bumper, a roof ladder and two blue siren lights")
 def _(g):
     for x in (27, 101):
         tyre = rr(x - 9, 92, 18, 29, 5)
-        P(g, tyre, "plum", hem="#9C8CC4", sh=True, bbox=(x - 9, 92, x + 9, 121), gloss=False)
+        P(g, tyre, "slate", sh=True, bbox=(x - 9, 92, x + 9, 121))
     ladder = Shape().fill(rr(42, 7, 5, 24, 2)).fill(rr(81, 7, 5, 24, 2))
-    for y in (10, 17):
-        ladder.fill(rr(42, y, 44, 4, 1.5))
+    for y in (9.5, 16):
+        ladder.fill(rr(42, y, 44, 3, 1))
     P(g, ladder, "storm", sh=False, bbox=(42, 7, 86, 31))
     for x in (30, 98):
         P(g, rr(x - 8, 12, 16, 14, 5), "blue", sh=False, bbox=(x - 8, 12, x + 8, 26), gloss=True)
     P(g, rr(18, 28, 92, 80, 13), "red", sh=True, bbox=(18, 28, 110, 108), gloss=True)
-    P(g, rr(20, 22, 88, 9, 4.5), "silver", sh=True, bbox=(20, 22, 108, 31))
-    P(g, rr(28, 38, 72, 27, 8), "glass", sh=False, bbox=(28, 38, 100, 65), gloss=True)
+    P(g, rr(20, 22, 88, 9, 4.5), "silver", sh=True, bbox=(20, 22, 108, 31), shadow=RAMPS["red"]["deep"])
+    windscreen(g, 28, 38, 72, 27, 8)
     P(g, rr(45, 73, 38, 17, 5), "slate", sh=False, bbox=(45, 73, 83, 90))
     for y in (78, 84):
         I(g, ln(51, y, 77, y, 2.4), "#9CA8D6", op=0.7)
     for x in (32, 96):
         P(g, circ(x, 81, 8), "yellow", sh=False, bbox=(x - 8, 73, x + 8, 89), gloss=True)
-    P(g, rr(12, 95, 104, 14, 6), "storm", sh=True, bbox=(12, 95, 116, 109), gloss=True)
+    P(g, rr(12, 95, 104, 14, 6), "storm", sh=True, bbox=(12, 95, 116, 109), gloss=True, shadow=RAMPS["slate"]["deep"])
 
 
-@sym("1f6e6", "military airplane: a steel fighter jet seen from above with swept wings, tailplanes and a glass cockpit")
+@sym("1f6e6", "military airplane: a steel fighter jet seen from above with swept wings, tailplanes, a dark dorsal fin and a glass cockpit")
 def _(g):
     R_ = [(64, 6), (70, 30), (72, 50), (120, 94), (120, 106), (72, 92), (70, 108), (86, 118), (86, 124), (64, 118)]
     pts = R_ + [(128 - x, y) for x, y in reversed(R_[1:-1])]
     P(g, rpoly(pts, 2.5), "steel", hem=True, sh=False, bbox=(8, 6, 120, 124), gloss=True)
+    panels = ("M 71 49.1 L 120 94 V 106 L 74 92.6 L 71 93 Z M 57 49.1 L 8 94 V 106 L 54 92.6 L 57 93 Z "
+              "M 69.2 107.5 L 86 118 V 124 L 69.2 119.4 Z M 58.8 107.5 L 42 118 V 124 L 58.8 119.4 Z")
+    I(g, "M 72 45 V 95 M 56 45 V 95 M 72 86 L 125 101.5 M 56 86 L 3 101.5 M 70 104 V 124 M 58 104 V 124", RAMPS["steel"]["deep"], w=1.4, op=0.42, clip=panels)
     P(g, ell(64, 40, 6, 14), "glass", sh=False, bbox=(58, 26, 70, 54), gloss=True)
     P(g, rr(61, 60, 6, 42, 3), "slate", sh=False, bbox=(61, 60, 67, 102), gloss=False, flat=True)
 
 
-@sym("26df", "black truck: a plum-black box truck in side view with a sky-glass cab window, yellow and red lights and silver wheels")
+@sym("26df", "black truck: a plum-black truck in side view facing right with a panelled cargo box, a pale periwinkle stripe, a sky-glass cab window, yellow and red lights and two dark wheels")
 def _(g):
-    cab = "M 74 46 H 98 Q 107 46 111 55 L 119 71 Q 122 76 122 82 V 90 Q 122 96 116 96 H 74 Z"
+    cab = "M 68 46 H 98 Q 107 46 111 55 L 119 71 Q 122 76 122 82 V 90 Q 122 96 116 96 H 68 Z"
     box = rr(6, 26, 74, 70, 8)
     for d, bb in ((cab, (74, 46, 122, 96)), (box, (6, 26, 80, 96))):
         P(g, d, "plum", hem="#B3BCFF", sh=True, bbox=bb, gloss=True)
-        dark_rim(g, d)
-    P(g, rr(12, 74, 62, 6, 3), "steel", sh=False, flat=True)
+        dark_rim(g, d, op=0.4, k=(1.6, 1.9))
+        # the box covers the rear of the cab
+        if d is cab:
+            I(g, "M 74 77 H 128", "#9A8CC0", w=1.4, op=0.3, clip=cab)
+            I(g, rr(83, 80, 7, 2.6, 1.3), "#9A8CC0", op=0.45)
+    I(g, "M 24.5 20 V 100 M 43 20 V 100 M 61.5 20 V 100", "#9A8CC0", w=1.4, op=0.3, clip=box)
+    stripe(g, box, 74, 6, "storm", -50, 130)  # wider than the box: the white end of the ramp would vanish on white
     P(g, rpoly([(87, 55), (99, 55), (109, 73), (87, 73)], 3), "glass", sh=False, bbox=(87, 55, 109, 73))
     P(g, rr(113, 79, 8, 9, 3), "yellow", sh=False, flat=True)
     P(g, rr(7, 83, 7, 9, 3), "red", sh=False, flat=True)
-    for x in (32, 98):
+    for x, body in ((32, box), (98, cab)):
+        arch(g, x, 96, 12, clip=body)
         wheel(g, x, 96)
 
 
-@sym("26cd", "disabled car: a broken-down blue car in side view behind a yellow warning triangle with a plum exclamation mark")
+@sym("26cd", "disabled car: a broken-down blue two-door car in side view behind a yellow warning triangle with a plum exclamation mark")
 def _(g):
     g.xf = mm(T(0, -20), S(0.82, 0.82, 6, 64))
     side_car(g, "blue")
     g.xf = None
-    P(g, rpoly([(92, 50), (123, 112), (61, 112)], 7), "yellow", sh=True, bbox=(61, 50, 123, 112), gloss=False)
+    P(g, rpoly([(92, 50), (123, 112), (61, 112)], 7), "yellow", sh=True, bbox=(61, 50, 123, 112), gloss=False, shadow=RAMPS["blue"]["deep"])
     # 8px wide on x=88..96 so the mark fills whole pixels at 16px
     I(g, ln(92, 75, 92, 85, 8) + Shape().dot(92, 100, 8))
 
 
-@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, a carrot nose, twig arms, a red scarf and a matte yellow top hat")
+@sym("26c7", "black snowman: a plum-black snowman with pearl eyes, a carrot nose, two pearl buttons, twig arms, a red scarf and a matte yellow top hat with a red band")
 def _(g):
     edge = "#B3BCFF"
+    shade = RAMPS["plum"]["deep"]
     for x0, y0, x1, y1 in ((40, 82, 17, 67), (88, 82, 111, 67)):
         P(g, ln(x0, y0, x1, y1, 5), "wood", sh=False)
     for y, r in ((90, 30), (46, 23)):
         P(g, circ(64, y, r), "plum", hem=edge, bbox=(64 - r, y - r, 64 + r, y + r), gloss=True)
-        dark_rim(g, circ(64, y, r))
-    P(g, rr(69, 68, 11, 23, 4), "red", bbox=(69, 68, 80, 91))
-    P(g, rr(41, 63, 46, 11, 5.5), "red", bbox=(41, 63, 87, 74), gloss=True)
-    P(g, rr(42, 23, 44, 8, 4), "gold", bbox=(42, 23, 86, 31), shine=False)
-    P(g, rr(49, 6, 30, 20, 4), "gold", bbox=(49, 6, 79, 26), shine=False)
-    P(g, rr(49, 19, 30, 5, 1.5), "red", sh=False)
+        dark_rim(g, circ(64, y, r), op=0.45, k=(1.8, 2.1))
+    P(g, rr(41, 63, 46, 11, 5.5), "red", bbox=(41, 63, 87, 74), shadow=shade)
+    P(g, rr(70, 67, 10, 24, 4), "red", sh=False)
+    P(g, rr(49, 6, 30, 22, 4), "gold", bbox=(49, 6, 79, 26), sh=False, shine=False)
+    P(g, "M 49 18.5 H 79 V 26 H 49 Z", "red", sh=False)
+    P(g, rr(42, 23, 44, 8, 4), "gold", bbox=(42, 23, 86, 31), shine=False, shadow=shade)
     for x in (55, 73):
         P(g, circ(x, 43, 3.8), "pearl", sh=False, flat=True)
     P(g, rpoly([(63, 47), (86, 54), (63, 57)], 3), "orange", sh=False, flat=True)

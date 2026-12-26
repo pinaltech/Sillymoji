@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f322 desc-1f322">
   <title id="title-1f322">Black droplet (U+1F322)</title>
-  <desc id="desc-1f322">Sillymoji black droplet: black droplet: a satin blue pictograph</desc>
+  <desc id="desc-1f322">Sillymoji black droplet: black droplet: a glossy deep-blue water drop with a slender white highlight on its upper left</desc>
 
   <defs>
-    <mask id="s1f322-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M341 43Q281 43 228.5 22Q176 1 136 -36Q96 -73 73.5 -122Q51 -171 51 -226Q51 -287 65.5 -335.5Q80 -384 107 -431Q134 -478 170 -533Q206 -588 249.5 -660.5Q293 -733 341 -833Q389 -733 432.5 -660.5Q476 -588 512 -533Q548 -478 574.5 -431Q601 -384 615.5 -335.5Q630 -287 630 -226Q630 -171 607.5 -122Q585 -73 545.5 -36Q506 1 453.5 22Q401 43 341 43ZM157 -280Q178 -280 187 -297.5Q196 -315 200 -339Q207 -374 222.5 -443Q238 -512 275 -625Q257 -584 231.5 -540.5Q206 -497 182 -455.5Q158 -414 142 -378Q126 -342 126 -316Q126 -301 133 -290.5Q140 -280 157 -280Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.36" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 22.02 112.7)" /></mask>
-    <radialGradient id="s1f322-p0-base" gradientUnits="userSpaceOnUse" cx="60.36" cy="46.5" r="80.96" fx="49.44" fy="22.43"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
-    <radialGradient id="s1f322-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.98" r="50.32"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f322-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M341 43Q281 43 228.5 22Q176 1 136 -36Q96 -73 73.5 -122Q51 -171 51 -226Q51 -287 65.5 -335.5Q80 -384 107 -431Q134 -478 170 -533Q206 -588 249.5 -660.5Q293 -733 341 -833Q389 -733 432.5 -660.5Q476 -588 512 -533Q548 -478 574.5 -431Q601 -384 615.5 -335.5Q630 -287 630 -226Q630 -171 607.5 -122Q585 -73 545.5 -36Q506 1 453.5 22Q401 43 341 43Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.6" stroke-linejoin="round" transform="matrix(0.12 0 0 0.12 23.14 111.4)" /></mask>
+    <radialGradient id="s1f322-p0-base" gradientUnits="userSpaceOnUse" cx="60.3" cy="47.38" r="79.18" fx="49.2" fy="23.84"><stop offset="0%" stop-color="#2EA6FF" /><stop offset="26%" stop-color="#2EA6FF" /><stop offset="58%" stop-color="#2C81F7" /><stop offset="86%" stop-color="#2B62F0" /><stop offset="100%" stop-color="#2D3CB5" /></radialGradient>
+    <radialGradient id="s1f322-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="121.21" r="49.22"><stop offset="0%" stop-color="#858FFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#858FFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#858FFF" stop-opacity="0" /></radialGradient>
+    <filter id="s1f322-blur-05" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.5" /></filter>
   </defs>
 
   <g id="layer-p0">
     <g mask="url(#s1f322-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f322-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f322-p0-bounce)" /></g>
+  </g>
+  <g id="layer-hl2">
+    <g filter="url(#s1f322-blur-05)" opacity="0.85"><path d="M157 -280Q178 -280 187 -297.5Q196 -315 200 -339Q207 -374 222.5 -443Q238 -512 275 -625Q257 -584 231.5 -540.5Q206 -497 182 -455.5Q158 -414 142 -378Q126 -342 126 -316Q126 -301 133 -290.5Q140 -280 157 -280Z" fill="#FFFFFF" transform="matrix(0.1 0 0 0.1 26.8 105.6)" /></g>
   </g>
 </svg>

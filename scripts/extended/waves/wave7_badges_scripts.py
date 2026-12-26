@@ -210,8 +210,11 @@ for _i, _fn in enumerate(ASTER_FN):
     sym(f"{0x1CEC0 + _i:x}", f"historical asteroid symbol {T.ASTER[_i]}: a small emblem in satin colour on a night-blue rounded tablet")(_as)
 
 # ------------------------------------------------------------------------------ 5-8 + Linear B: font-based glyphs
-FLAT = (0x1F76C, 0x1F76E, 0x1F771, 0x237E, 0x2607, 0x2042)  # flat signs: no metal or glass hotspot
+FLAT = (0x1F76C, 0x1F76E, 0x1F771, 0x237E, 0x2042)  # flat signs: no metal or glass hotspot
 for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
+    if _cp in (0x2607, 0x2608):  # drawn below
+        continue
+
     def _fg(g, cp=_cp, r=_r, st=_st, sz=_sz, gr=_gr):
         if st == "term":
             tablet(g, "plum")
@@ -223,6 +226,33 @@ for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
         kw = {"shine": False} if cp in FLAT else {}
         Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare", **kw)
     sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st == "term" else ""))(_fg)
+
+
+def bolt(x, lead=()):
+    """The bent arrow that 2607 and 2608 share, elbow at (x, 64), as one mitred 12.8px band. `lead` holds the points before its top end."""
+    top = (x + 29, 22.4) if lead else (x + 32.2, 17.8)
+    pts, h, sides = [*lead, top, (x, 64), (x + 28, 92)], 3.9, ([], [])
+    dirs = [((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)) for a, b in zip(pts, pts[1:])]
+    for i, (px, py) in enumerate(pts):
+        (ax, ay), (bx, by) = dirs[max(i - 1, 0)], dirs[min(i, len(dirs) - 1)]
+        k = h / (1 + ax * bx + ay * by)
+        for side, s in zip(sides, (1, -1)):
+            side.append((px - s * k * (ay + by), py + s * k * (ax + bx)))
+    d = "M " + " L ".join(f"{a:.2f} {b:.2f}" for a, b in sides[0] + sides[1][::-1]) + " Z"
+    # head: tip at the origin, shaft running up
+    head = "M 0 0 Q 6 -14 19.5 -27.5 V -32.5 Q 10 -28 3.9 -21 H -3.9 Q -10 -28 -19.5 -32.5 V -27.5 Q -6 -14 0 0 Z"
+    return Shape().fill(d, 5) + Shape().fill(head, 5).tf(symlib.mm(symlib.T(x + 45, 109), R(-45, 0, 0)))
+
+
+@sym("2607", f"{N(0x2607)}: a satin gold bolt with one bend, ending in an arrowhead that points to the lower right")
+def _(g):
+    Z(g, bolt(44.5), "gold", bbox=(14, 14, 114, 114), shine=False)
+
+
+@sym("2608", f"{N(0x2608)}: a satin blue stem and top bar running into a bent bolt with an arrowhead that points to the lower right")
+def _(g):
+    Z(g, bolt(64, ((22.4, 109.5), (22.4, 22.4))), "blue", bbox=(14, 14, 114, 114))
+
 
 # ------------------------------------------------------------------------------ Mayan numerals U+1D2E0-1D2F3
 for _n in range(20):

@@ -5,9 +5,10 @@ Pictograph outlines come from SIL OFL fonts (see extract_fonts2.py / font_data2.
 import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d
-from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
+from waves.wave2_board_astro import Z, ln, strk, pol, roof_ribs  # noqa: F401
 from objlib import *  # noqa: F401,F403
 from reg import sym
+from travel.ground import stripe
 from waves import hiero
 import symlib
 from data import font_data2
@@ -35,10 +36,10 @@ def fglyph(g, cp, ramp, size, grow, **kw):
 
 
 # ------------------------------------------------------------------------------ official-block pictographs, office & retro tech on pearl tablets
-DRAWN = (0x1F6D4, 0x1F6F2, 0x1CC10, 0x1CC11)  # font outlines too fine at small sizes; drawn below
+# drawn below: font outlines too fine at small sizes, open where the art is solid, or too uneven to turn as one series (rockets)
+DRAWN = (0x1F322, 0x1F323, 0x1F66C, 0x1F66D, 0x1F66E, 0x1F66F, 0x1F6D3, 0x1F6D4, 0x1F6F2, 0x1CC10, 0x1CC11)
 # (size, grow) of the freestanding marks that are not 100 / 1.4
-BARE_FIT = {0x1F322: (108, 1.4), 0x1F323: (112, 2.0), 0x1F3F1: (106, 5.0), 0x1F3F2: (108, 1.4), 0x1F66C: (109, 1.4), 0x1F66D: (109, 1.4),
-            0x1F66E: (109, 1.4), 0x1F66F: (109, 1.4), 0x1F6D3: (112, 1.4)}
+BARE_FIT = {0x1F3F1: (106, 5.0), 0x1F3F2: (108, 1.4)}
 
 
 def enlarge(g, cx, cy, k):
@@ -65,6 +66,47 @@ for _cp, _r in T.PICTO + T.OFFICE + T.KEYS:
     sym(f"{_cp:x}", look(_cp, f"a satin {_r} pictograph{_on}"))(_pl)
 
 
+# Upright rocket centred on (64, 64), so a quarter turn moves only the outline. Parts are 1.5px apart.
+def rocket():
+    s = Shape()
+    s.fill("M 62.7 13 Q 62.7 11.1 64 11.1 Q 65.3 11.1 65.3 13 V 20.3 C 68.8 22.2 71 25.4 72.9 28.8 Q 64 32 55.1 28.8 C 57 25.4 59.2 22.2 62.7 20.3 Z", 1.4)
+    hull = ("M 54 31.6 Q 64 35 74 31.6 C 78.2 41 80.2 51.5 80.2 62.6 C 80.2 76 77 89.6 73.8 100.4 C 72.9 102.8 70.6 104.4 68.7 105.2 "
+            "L 68.4 99 C 68.2 92.9 59.8 92.9 59.6 99 L 59.3 105.2 C 57.4 104.4 55.1 102.8 54.2 100.4 C 51 89.6 47.8 76 47.8 62.6 C 47.8 51.5 49.8 41 54 31.6 Z")
+    s.fill(" ".join([hull] + [circ(64, y, 4.0) for y in (49, 63.3, 77.6)]), 1.4, eo=True)
+    s.fill("M 62.3 99.5 C 62.3 96.7 65.7 96.7 65.7 99.5 L 66.1 115.3 Q 66.1 116.9 64 116.9 Q 61.9 116.9 61.9 115.3 Z", 1.4)
+    fin = [(79.8, 88.3), (99, 102.3), (99, 113.9), (75.6, 105.9)]
+    pad = [(96.9, 96.3), (100.5, 96.3), (100.5, 116.9), (96.9, 116.9)]
+    for part, r in ((fin, 1.8), (pad, 1)):
+        s.fill(rpoly(part, r), 1.4).fill(rpoly([(128 - x, y) for x, y in part], r), 1.4)
+    return s
+
+
+for _cp, _a, _to in ((0x1F66C, 270, "left"), (0x1F66D, 0, "up"), (0x1F66E, 90, "right"), (0x1F66F, 180, "down")):
+    sym(f"{_cp:x}", look(_cp, f"a red rocket pointing {_to}, with a needle nose, three round portholes and three fins"))(
+        lambda g, a=_a: Z(g, rocket().tf(R(a, 64, 64)), "red"))
+
+
+@sym("1f322", look(0x1F322, "a glossy deep-blue water drop with a slender white highlight on its upper left"))
+def _(g):
+    # The font cuts the highlight out of the drop, which turns the shine dark on a dark background.
+    outline, cut = font_data2.GLYPHS[chr(0x1F322)][1].split("M")[1:]
+    drop = Shape().fill("M" + outline, 11.6).tf((0.12, 0, 0, 0.12, 23.14, 111.4))
+    shine = Shape().fill("M" + cut).tf((0.1, 0, 0, 0.1, 26.8, 105.6))
+    P(g, drop, "blue", sh=False, bbox=(27, 11, 101, 118))
+    HL(g, shine, op=0.85, blur=0.5)
+
+
+@sym("1f323", look(0x1F323, "an orange ring around a pale centre with eight tapered rays"))
+def _(g):
+    P(g, circ(64, 64, 28), "cream", sh=False, bbox=(36, 36, 92, 92), gloss=False)
+    s = Shape().ring(64, 64, 31, 11)
+    for i in range(8):
+        c, n = math.cos(math.radians(i * 45)), math.sin(math.radians(i * 45))
+        ray = [(64 + x * c - y * n, 64 + x * n + y * c) for x, y in ((42, -5.4), (55.8, -0.3), (55.8, 0.3), (42, 5.4))]
+        s = s + Shape().fill("M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in ray) + " Z", 4.4)
+    P(g, s, "orange", sh=False, bbox=(6, 6, 122, 122))
+
+
 # The arrowhead is over twice the leg width, or NPN and PNP look alike at 16px.
 def transistor(g, npn):
     tablet(g, "plum")
@@ -80,30 +122,72 @@ for _cp, _npn in ((0x1CC10, True), (0x1CC11, False)):
     sym(f"{_cp:x}", look(_cp, "a satin lime pictograph on a plum terminal tablet"))(lambda g, n=_npn: transistor(g, n))
 
 
+# The proportions of the Noto outline, whose 0.6px gaps cut the spire loose; the joints are shaded instead.
+@sym("1f6d3", look(0x1F6D3, "a gold Buddhist stupa with a ringed spire on a pot-shaped dome, three steps and a square plinth"))
+def _(g):
+    def part(d):
+        P(g, d, "gold", bbox=(33, 7, 95, 121), shine=False)
+
+    def seams(d, clip):
+        I(g, d, RAMPS["gold"]["deep"], w=1.5, op=0.38, clip=clip)
+
+    def slab(y, w, h):
+        d = rr(64 - w, y, 2 * w, h, 1)
+        part(d)
+        return d
+
+    seams("M 30 115.8 H 98", slab(110.9, 30.9, 9.8))
+    slab(93, 21.8, 18.6)
+    seams("M 30 90.6 H 98", slab(86.3, 26.3, 8.4))
+    for y, w in ((82.8, 22.1), (77.9, 19.4), (73.7, 16.9)):
+        slab(y, w, 5)
+    dome = "M 56.7 50.4 H 71.3 C 77 51 81.2 54.6 81.2 58.9 L 77.5 74.4 H 50.5 L 46.8 58.9 C 46.8 54.6 51 51 56.7 50.4 Z"
+    part(dome)
+    seams("M 44 58.4 Q 64 62 84 58.4", dome)
+    slab(45.7, 7.3, 5.4)
+    slab(41.6, 5.8, 4.8)
+    spire = rpoly([(60.5, 23), (67.5, 23), (69, 42.2), (59, 42.2)], 0.8)
+    part(spire)
+    seams("M 56 28 H 72 M 56 32.6 H 72 M 56 37.2 H 72", spire)
+    part(rpoly([(58.6, 16), (69.4, 16), (67, 20), (69.4, 24), (58.6, 24), (61, 20)], 0.8))
+    part(circ(64, 12, 4.7))
+
+
 # Three tiers on a 24px pitch: each roof and wall gets its own pixel rows at 16px, where five blurred into stripes.
-@sym("1f6d4", look(0x1F6D4, "a red pagoda with three upswept roofs and a gold spire"))
+@sym("1f6d4", look(0x1F6D4, "a red pagoda with three ribbed, upswept roofs over cream storeys with dark windows, a gold spire and a stone base"))
 def _(g):
     enlarge(g, 64, 63, 1.14)
     P(g, rr(61, 14, 6, 20, 3), "gold", sh=False)
-    P(g, rr(28, 104, 72, 8, 3), "rock", sh=False)
+    P(g, rr(28, 104, 72, 8, 3), "rock")
     for i in (2, 1, 0):
         y, w = 40 + i * 24, 14 + i * 6
-        P(g, rr(64 - w, y, 2 * w, 17, 1), "cream", sh=False, flat=True)
+        P(g, rr(64 - w, y, 2 * w, 17, 1), "cream", flat=True, shadow=RAMPS["rock" if i == 2 else "red"]["deep"])
         for dx in ((-w * 0.5, w * 0.5) if i else (0,)):
             I(g, rr(64 + dx - 2.5, y + 6, 5, 8, 1.5), "#8E1048")
         e, t = w + 14, w - 5
-        P(g, f"M {64 - e} {y + 1} Q {64 - w} {y - 1} {64 - t} {y - 12} H {64 + t} Q {64 + w} {y - 1} {64 + e} {y + 1} Q 64 {y + 5} {64 - e} {y + 1} Z", "red", r=2.5, sh=False, gloss=True)
+
+        def roof(a=0):
+            return (f"M {64 - e} {y + 1 + a} Q {64 - w} {y - 1} {64 - t} {y - 12 - a} H {64 + t} "
+                    f"Q {64 + w} {y - 1} {64 + e} {y + 1 + a} Q 64 {y + 5 + a} {64 - e} {y + 1 + a} Z")
+
+        P(g, roof(), "red", r=2.5, shadow=RAMPS["cream"]["deep"])
+        roof_ribs(g, roof, t, y - 12, y + 4, 3 + 2 * i, RAMPS["red"]["deep"], 0.32)
 
 
-@sym("1f6f2", look(0x1F6F2, "a blue diesel locomotive with a stepped nose, glass cab windows and four wheels on a rail"))
+@sym("1f6f2", look(0x1F6F2, "a blue diesel locomotive in side view with a stepped nose, two glass cab windows, a yellow headlight, a vented hood, a pearl stripe and four wheels on a rail"))
 def _(g):
     enlarge(g, 64, 68, 1.19)
-    P(g, rr(17, 91, 94, 5, 2.5), "rock", sh=False)
-    P(g, rpoly([(21, 86), (21, 60), (36, 56), (39, 40), (107, 40), (107, 86)], 5), "blue", sh=False, bbox=(21, 40, 107, 86), gloss=True)
-    P(g, Shape().fill(rpoly([(42, 56), (44, 46), (52, 46), (52, 56)], 2)).fill(rr(56, 46, 10, 10, 2)), "navy", sh=False, flat=True)
-    P(g, rr(21, 66, 86, 6, 1), "pearl", sh=False, flat=True)
+    I(g, rr(17, 91, 94, 3, 1.5), "#5C678F")
+    for x in range(19, 108, 12):
+        I(g, rr(x, 94, 6, 2.6, 0.8), "#6E3A26", op=0.7)
+    body = rpoly([(21, 86), (21, 60), (36, 56), (39, 40), (107, 40), (107, 86)], 5)
+    P(g, body, "blue", sh=False, bbox=(21, 40, 107, 86), gloss=True)
+    # one pour: a hotspot in each pane reads as a pair of eyes
+    P(g, Shape().fill(rpoly([(42, 56), (44, 46), (52, 46), (52, 56)], 2)).fill(rr(56, 46, 10, 10, 2)), "glass", sh=False)
+    I(g, "M 71 36 V 90 M 71 44 H 112", RAMPS["blue"]["deep"], w=1.3, op=0.4, clip=body)
+    stripe(g, body, 68, 6, "pearl", 21, 86)
     for x in (76, 86, 96):
-        I(g, ln(x, 47, x, 57, 3), "#14164F", op=0.45)
+        I(g, rr(x, 49, 3, 11, 0.8), "#14164F", op=0.45)
     P(g, circ(27, 63, 4), "yellow", sh=False, flat=True)
     for x in (34, 52, 76, 94):
         P(g, circ(x, 84, 7.5), "slate", sh=False)
@@ -133,9 +217,43 @@ def _(g):
 # ------------------------------------------------------------------------------ stars, florals, ornaments
 # The gloss ellipse is sized for one solid body; on thin arms and split petals it lands as a hard-edged patch.
 FLAT = (0x272F, 0x2BE8, 0x2BE9)  # gold used for its colour: no metal hotspot
-MATTE = (0x269D, 0x273F, 0x2740, 0x2741, 0x2745, 0x2746, 0x2756)
+MATTE = (0x269D, 0x273F, 0x2740, 0x2741, 0x2756)
+SNOW = (0x2745, 0x2746)  # drawn below: the font's six arms all differ
 for _cp, _r, _sz, _gr in T.STARS:
+    if _cp in SNOW:
+        continue
     sym(f"{_cp:x}", look(_cp, f"a satin {_r} ornament glyph"))(lambda g, cp=_cp, r=_r, sz=_sz, gr=_gr: fglyph(g, cp, r, sz, gr, gloss=cp not in MATTE, **({"shine": False} if cp in FLAT else {})))
+
+
+def club(x1, y1, r1, x2, y2, r2):
+    """Outline around two discs of different size: a club that widens towards its end."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    b = math.acos((r1 - r2) / math.hypot(x2 - x1, y2 - y1))
+    p = [(x + r * math.cos(a + s * b), y + r * math.sin(a + s * b)) for x, y, r, s in ((x1, y1, r1, 1), (x1, y1, r1, -1), (x2, y2, r2, -1), (x2, y2, r2, 1))]
+    q = [f"{x:.2f} {y:.2f}" for x, y in p]
+    return f"M {q[0]} A {r1} {r1} 0 0 1 {q[1]} L {q[2]} A {r2} {r2} 0 1 1 {q[3]} Z"
+
+
+def sixfold(part):
+    s = Shape()
+    for i in range(6):
+        s = s + part.tf(R(60 * i, 64, 64))
+    return s
+
+
+@sym("2745", look(0x2745, "six satin teal arms with an open petal between each pair"))
+def _(g):
+    # each petal line leaves the centre under 30 degrees from its axis, or it would cut into the next petal's opening
+    petal = strk("M 64 64 C 59.5 55 54.5 46 54.5 35.5 C 54.5 29 58.5 25 64 25 C 69.5 25 73.5 29 73.5 35.5 C 73.5 46 68.5 55 64 64 Z", 5.8).tf(R(30, 64, 64))
+    Z(g, sixfold(ln(64, 42, 64, 17, 8.6) + petal), "teal", bbox=(12, 12, 116, 116), gloss=False)
+
+
+@sym("2746", look(0x2746, "six satin blue arms, each ending in a heavy chevron and a rounded tip"))
+def _(g):
+    arm = ln(64, 64, 64, 34, 6).fill(club(64, 32, 2.8, 64, 19.4, 4.9))
+    for s in (-1, 1):
+        arm.fill(club(64, 37, 3, 64 + s * 11.6, 28.2, 6.2))
+    Z(g, sixfold(arm), "blue", bbox=(12, 12, 116, 116), gloss=False)
 
 
 # ------------------------------------------------------------------------------ media triangles
