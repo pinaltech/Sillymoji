@@ -15,8 +15,10 @@ Owner request 5, 26 December, 05:10, word for word: "Fix the limitations as poss
 
 - The first job is finished (see the top of the report). `main` stays at 405e6a6e because of the two uncommitted showcase files; work goes on `polish/main`; `polish/showcase` is one commit ahead and must be rebuilt at the end.
 - Lanes, made by `../worktrees/tools/weak.py`, worktrees `sillymoji-wk-<L>`, notes `notes/wk-<L>/`: HA HB HC (contest: hands on faces at 16px), GA GB GC (contest: glasses, monocle, star eyes, lying nose), F (font converter: smooth blurs, fading masks), S (small repairs, descriptions), X (weak extended glyphs).
-- Critics `wc-01` to `wc-12` (read-only, one shared worktree `sillymoji-wk-crit`, answers in `notes/wc-NN/answer.md`) look for weak emojis in the whole set. Afterwards: choose the real ones, cut repair lanes, merge everything in `sillymoji-wk-int`, final checks as before (`check:generated`, fonts, parity, showcase), report section, `Status: done`.
-- Run ids: HA dc84922a, HB b3d4512e, HC 5c39d369, GA 0f396b67, GB ce27b0c1, GC f69b479d, F 22fa13a6, S dd4b8c7b, X 1f910c70; critics 01 e511f355, 02 604e30cb, 03 0ff7ce3c, 04 c510506f, 05 7f5913c9, 06 bdb0c0a2, 07 fafc7b87, 08 1e677f81, 09 637f0dec, 10 d26c65d3, 11 2cb20556, 12 1bac6d08.
+- **The owner, 05:37: "Half the subagents please".** At most FOUR agents at a time from now on, critics included.
+- Running: HB b3d4512e (hands), GC f69b479d (glasses), F 22fa13a6 (font), S dd4b8c7b (small repairs). Stopped: HA, HC, GA, GB (unfinished drawings are still in their worktrees and notes, compare them when judging) and X 1f910c70 (resume when a place is free, lowest priority).
+- The twelve critics have answered: `notes/wc-NN/answer.md` (about 110 weak designs). Repair lanes from their lists, made by `python3 ../worktrees/tools/weak2.py LANE`, brief `notes/wr-<L>/brief.md`; start one whenever a place is free, in this order: Y symbols and smileys, O objects, T travel, P people, A animals, G food and activities, L flags, then X.
+- After each lane: look at `result.png` and at 600px, send faults back once or twice, merge into `sillymoji-wk-int`. At the end one critic over all redrawn designs, spec proposals to one `spec-reviewer`, then `check:generated`, fonts, parity, showcase on `polish/showcase`, report section, clean-up, `Status: done`.
 - `../worktrees/tools/small.py` (run with `.venv/bin/python`) shows true 16px renders enlarged, `--base REF` for before and after; `fontview.py` shows a glyph as the font draws it.
 
 ## Directories
