@@ -30,6 +30,7 @@ All notable changes to Sillymoji are recorded here.
 - **The inukshuk looks like stone:** its stones have lit and shaded sides, rest on each other, and crack from their edges.
 
 ### Extended set
+- **Pointing hands follow the regular ones:** the ten dark hands lose their blue glow and carry a narrow inner edge instead, every cuff has a hem, and bumps along the wrist are smooth. The foil in the modern pentathlon reads as a foil.
 - **Bubbles and hearts match the regular set:** speech, thought, and anger bubbles mirror their regular partners and lose their drawn outline, `2661` and `1f394` have the shape of the red heart, and the black skull has a crack and a quieter edge.
 - **Speakers and bells:** the right-facing speakers and both bells carry the same seams as their regular versions.
 - **Cat sequences:** the astro cat has a neck, the dino cat's ears sit behind the hood's teeth, and four of the six carry the new tabby markings.

@@ -429,7 +429,7 @@ def _(g):
 def _(g):
     def runner(s):
         s.disc(4, -10.5, 3.6)
-        for d in ("M 2 -4.5 L -2 4", "M -9 -1 L -5 -5 L 2 -4.5 L 6 0 L 10 -1", "M -2 4 L 4 6.5 L 3 13", "M -2 4 L -5 9 L -12 9"):
+        for d in ("M 2 -4.5 L -2 4", "M -9 -1 L -5 -5 L 2 -4.5 L 6 0 L 10 -1", "M -2 4 L 4 6.5 L 3 13", "M -2 4 L -5 9 L -10.5 9"):
             s.stroke(d, 4)
 
     def target(s):
@@ -442,8 +442,10 @@ def _(g):
         s.stroke("M -12 7 Q -8 3 -4 7 T 4 7 T 12 7", 4)
 
     def foil(s):
-        s.stroke("M 11 -11 L -11 11", 3.4)
-        s.stroke("M -9 1 Q -1 1 -1 9", 4.4)
+        # guard low on the blade and narrow, grip thicker than the blade: a wide guard at mid-blade read as an aircraft
+        s.stroke("M 10 -10 L -5 5", 3)
+        s.stroke("M -5 5 L -9.5 9.5", 4)
+        s.fill("M -8.6 1.6 C -4.2 -1.7 1.7 4.2 -1.6 8.6 Z", 2)
 
     def horseshoe(s):
         s.stroke("M -6 10 C -13 -2 -9 -11 0 -11 C 9 -11 13 -2 6 10", 5.4)

@@ -7,28 +7,45 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "people"))
 import hands as H  # noqa: E402
 import reg  # noqa: E402
-from kit_lane_B import palette, poly_d, rrect_pts, solid  # noqa: E402
+from kit_lane_B import MASK_OUT, SkinShape, palette, poly_d, rrect_pts, solid  # noqa: E402
 
-GLOVE = palette([(0, "#A78BC9"), (30, "#6B4F8A"), (58, "#4A3266"), (84, "#33204A"), (100, "#241335")],
+# the ramp stops well short of black, so a finger that points away from the light still shows on #1E1F22
+GLOVE = palette([(0, "#A78BC9"), (30, "#6B4F8A"), (58, "#553C74"), (84, "#47305F"), (100, "#3A2650")],
                 "#9A5CB8", "#1E1129", "#1E1129", "#1B0E26", "#C3A9E6", "#CDB6EA")
-GLOVE["dark"] = True
+GLOVE["rim"] = "#33204A"  # the tube shade stays dark enough to keep the fingers apart
 
 UP = {"r": (False, 90), "l": (True, -90), "u": (False, 0), "d": (True, 180)}
 
 
+def glove_rim(pose, k=(1.3, 1.5), op=0.5):
+    """objlib.dark_rim() for hand shapes: a narrow band inside the edge away from the key light. Poured before the cuff, so it
+    stays off the gold."""
+    def fn(d, pl, tones):
+        shapes = [SkinShape(g.parts, pl) for g in pose.groups]
+        band = d.mask("rim", "".join(s.all_els("#FFFFFF") for s in shapes)
+                      + f'<g transform="translate({-k[0]} {-k[1]})" filter="{d.filt(0.7)}">'
+                      + "".join(s.all_els(MASK_OUT) for s in shapes) + "</g>")
+        return [f'<g mask="{band}" opacity="{op}"><rect x="0" y="0" width="128" height="128" fill="#B3BCFF" /></g>']
+    return fn
+
+
 def hand(stem, look, pose_fn, tone=""):
     def fn(g):
-        svg = H.build_pose(stem, g.title, pose_fn(), (tone, tone), g.desc).render()
+        pose = pose_fn()
+        if tone is GLOVE:
+            pose.over = H.compose(glove_rim(pose), pose.over)
+        svg = H.build_pose(stem, g.title, pose, (tone, tone), g.desc).render()
         g.svg = lambda: svg
     reg.sym(stem, look)(fn)
 
 
-def sleeve(x0, y0, x1, y1, ramp):
+def sleeve(x0, y0, x1, y1, ramp, side="top"):
     """A cloth cuff: the gold ramp is only its colour, so it takes no metal hotspot."""
     def fn(d, pl, tones):
         pts = rrect_pts(pl, x0, y0, x1, y1, 7.0)
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-        return solid(d, "cuff", poly_d(pts, close=True), (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False, shine=False)
+        o = solid(d, "cuff", poly_d(pts, close=True), (min(xs), min(ys), max(xs), max(ys)), ramp, shadow=False, shine=False)
+        return o + [H.hem_seam(d, pl, (x0, y0, x1, y1), side, "cuff", ramp)]
     return fn
 
 
@@ -44,13 +61,15 @@ def turned(pose, mirror=None, rot=None):
 
 def palm_index(mirror, rot, ramp="blue"):
     parts, seams = H.point_hand("index", "palm", wrist=True, crease=False)
+    palm = next(p for p in parts if p.name == "palm")
+    palm.pts[:3] = [(-31.5, -4), (-36.5, 10), (-39.4, 23)]  # no thumb is tucked along this edge, so it has to be one curve itself
     return cuffed(parts, seams, mirror, rot, ramp, seam_op=0.58)
 
 
 def back_index(point):
     mirror, rot = UP[point]
     parts, seams = H.point_hand("index", "back", flush_pinky=True)
-    return cuffed(parts, seams, mirror, rot, "gold", seam_op=0.8)
+    return cuffed(parts, seams, mirror, rot, "gold", seam_op=0.6)
 
 
 def side_index(mirror, rot, ramp):
@@ -59,25 +78,29 @@ def side_index(mirror, rot, ramp):
     heel, *rolls, front = H.side_fist_groups("fold", wrist=True)
     rolls = [r for r in rolls if r.tag != "index"]
     index = H.Group([H.chain([(-12, -1.5, 9.6), (73, -1.5, 8.6)], cast=True, sheen=True)], tag="index", share="fist", shadow_k=0.72)
-    front.parts[1:] = H.melt(H.smooth([(-20, 6, 9.4), (-10, -5.5, 9.4), (2, -9, 8.6), (13, -9, 7.6)], 5), split=0.4, sheen=False)
     front.shadow_on = front.shadow_on + ("index",)
-    # the thumb lies lower than on a fist, so the pad's top corner comes down with it instead of poking out as a nib
-    front.parts[0].pts[7:11] = [(-44, 3), (-34, -3), (-23, -9.5), (-13, -12.5)]
-    return H.Pose([heel, *rolls, index, front], mirror=mirror, rot=rot, over=sleeve(-72, -2, -48, 52, ramp),
+    # the thumb lies lower than on a fist; its root reaches back to the wrist and the pad stays inside it, so neither a corner nor
+    # the thumb's shadow shows on the edge
+    front.parts[0].pts[7:11] = [(-44, 3.3), (-35, -0.4), (-26.5, -4.9), (-16, -11.4)]
+    front.parts[1:] = H.melt(H.smooth([(-36, 11.5, 8), (-22, 3.7, 9.2), (-10, -5.5, 9.4), (2, -9, 8.6), (13, -9, 7.6)], 5), split=0.55, sheen=False)
+    return H.Pose([heel, *rolls, index, front], mirror=mirror, rot=rot, over=sleeve(-72, -2, -48, 52, ramp, "right"),
                   extra_bbox=[(-72, -2), (-72, 52)])
 
 
 def back_thumb(mirror, rot):
     """Thumb sign seen from behind: the fingers curl away from the viewer, so only their knuckles break the far edge of a
     smooth hand and no fingertip rolls show.  The thumb is part of the hand's own outline."""
-    body = H.blob([(-14, 56), (-28, 47), (-34, 29), (-33, 8), (-28, -12), (-23, -30), (-18, -43), (-11, -47), (-4, -42), (-2.5, -29), (-3, -17),
-                   (5, -11), (17, -10.8), (28, -5), (31, 10), (29, 28), (25, 43), (17, 52), (3, 56)], name="palm")
+    body = H.blob([(-14, 56), (-28, 47), (-34, 29), (-33, 8), (-28, -12), (-23, -30), (-18, -43), (-11, -47), (-4, -42), (-2.5, -29), (-3.3, -20),
+                   (-2.2, -15.4), (1.7, -12), (7, -10.8), (14, -9.8), (28, -5), (31, 10), (29, 28), (25, 43), (17, 52), (3, 56)], name="palm")
     knuckles = []
     for y, x, r in ((-2, 30, 8.8), (14.5, 33.5, 9.2), (31, 31, 8.8), (44.5, 25, 7.8)):
         k = H.as_body(H.ext(H.chain([(x, y, r), (x - 14, y, r)], sheen=False)))  # a cast shadow or tube shade here nicks the knuckle valleys
         k.over_ok = True
         knuckles.append(k)
-    return H.Pose([H.Group(knuckles[::-1] + [body], H.stub_seams(knuckles, t0=0.1, t1=1.15))], mirror=mirror, rot=rot)
+    seams = H.stub_seams(knuckles, t0=0.1, t1=1.15)
+    # the index runs deeper than the others so its flat top edge carries on into the thumb web without a bump
+    knuckles[0].pts[-1] = (8, -2, 8.8)
+    return H.Pose([H.Group(knuckles[::-1] + [body], seams)], mirror=mirror, rot=rot)
 
 
 def writing_left():
@@ -115,7 +138,7 @@ _SIDE = {"l": (True, 0), "r": (False, 0), "u": (False, -90), "d": (True, -90)}
 for _s, _p, _dark in (("1f598", "l", 0), ("1f599", "r", 0), ("1f59e", "u", 0), ("1f59f", "d", 0),
                       ("1f59a", "l", 1), ("1f59b", "r", 1), ("1f5a0", "u", 1), ("1f5a1", "d", 1)):
     hand(_s, f"a {'plum-gloved hand in a gold cuff' if _dark else 'yellow hand in a blue cuff'} seen from the thumb side, the index finger pointing {_DIR[_p]}",
-         lambda p=_p, c="gold" if _dark else "blue": side_index(*_SIDE[p], c), GLOVE if _dark else "")
+         lambda p=_p, dark=_dark: side_index(*_SIDE[p], "gold" if dark else "blue"), GLOVE if _dark else "")
 for _s, _p in (("261a", "l"), ("261b", "r")):
     hand(_s, f"the palm side of a plum-gloved hand in a gold cuff, thumb folded over the curled fingers and the index finger pointing {_DIR[_p]}",
          lambda m=_p == "l", r=-90 if _p == "l" else 90: palm_index(m, r, "gold"), GLOVE)

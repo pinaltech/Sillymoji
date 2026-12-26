@@ -120,12 +120,6 @@ def build_pose(stem, title, pose, tones, desc=None):
     if pose.under:
         d.add(layer("layer-under", *pose.under(d, pl, tones)))
     shapes = [(g, SkinShape(g.parts, pl, g.seams), tones[g.slot % len(tones)]) for g in pose.groups]
-    # rim light for near-black gloves only (extended set); dark skin has none (spec 15.2). Clipped to the safe rect (5..123)
-    rim_els = [sh.all_els("#A9B4FF", ' stroke="#A9B4FF" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"')
-               for g, sh, tn in shapes if isinstance(tn, dict) and tn.get("dark")]
-    if rim_els:
-        guard = d.clip("clip-rimguard", '<rect x="5" y="5" width="118" height="118" />')
-        d.add(layer("layer-rim", f'<g clip-path="{guard}"><g opacity="0.72" filter="{d.filt(1.0)}">' + "".join(rim_els) + "</g></g>"))
     boxes = {}
     for g, sh, tn in shapes:
         if g.share:
@@ -550,8 +544,11 @@ def side_fist_groups(thumb="up", wrist=False):
         pad = blob([(-18, 56), (-30, 45), (-34, 26), (-33, 6), (-27, -8), (-17, -12), (-9, -6), (-3, 4), (1, 16), (-1, 32),
                     (-6, 45), (-11, 55)], name="palm")
         if wrist:
-            pad.pts[:7] = [(-17, 55), (-28, 49), (-40, 45), (-52, 44), (-66, 44), (-66, 6), (-54, 6), (-44, 3), (-34, -3.5), (-24, -11.5), (-14, -17.4), (-6, -10)]
+            pad.pts[:7] = [(-17, 55), (-28, 49), (-40, 45), (-52, 44), (-66, 44), (-66, 6), (-54, 6), (-44, 3), (-35.5, -2), (-27, -7.6), (-16, -14), (-6, -10)]
         th = melt(smooth([(-19, 0, 9.6), (-8, -9.5, 9.6), (5, -11.5, 9.0), (15, -10, 8.2)], 5), split=0.4, sheen=False)
+        if wrist:
+            # the root reaches back to the wrist with the pad inside it, so no corner shows where their edges meet
+            th = melt(smooth([(-33.5, 7.4, 8), (-20.3, -1.7, 9.4), (-8, -9.5, 9.6), (5, -11.5, 9.0), (15, -10, 8.2)], 5), split=0.5, sheen=False)
         gs.append(Group([pad] + th, tag="thumb", shadow_k=0.48, share="fist", shadow_on=ROLL_TAGS))
     return gs
 

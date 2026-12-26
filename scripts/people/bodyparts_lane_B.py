@@ -451,7 +451,7 @@ def doc_mouth(d):
     o = solid(d, "lower", lo, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", shadow=False)
     o.append(f'<g clip-path="{lo_clip}"><path d="{up}" transform="translate(0 2.0)" fill="#8E1048" fill-opacity="0.28" filter="{d.filt(1.4)}" /></g>')
     o += solid(d, "upper", up, bb, None, stops=LIPS, bounce_c="#FF8DA8", shadow_c="#8E1048", bounce=False, shadow=False)
-    o.append(f'<path d="M 14 64.4 C 34 67 50 68 64 68 C 78 68 94 67 114 64.4" fill="none" stroke="#6E1038" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />')
+    o.append(f'<path d="M 12.8 64.1 C 38 67.2 90 67.2 115.2 64.1 C 90 71.8 38 71.8 12.8 64.1 Z" fill="#6E1038" fill-opacity="0.8" />')
     return o
 
 

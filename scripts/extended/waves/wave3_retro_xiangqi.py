@@ -172,13 +172,14 @@ def _(g):
     Z(g, strk("M 32 74 Q 64 112 96 74", 8), "yellow", bbox=(28, 70, 100, 100))
 
 
-@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow, a berry mouth line")
+@sym("1f5e2", "lips: plump rose-red lips with a gentle cupid's bow and a berry mouth line that tapers into both corners")
 def _(g):
-    # both lips share one gradient box so they read as one material; the wide round stroke softens the mouth corners
-    box_ = (10, 34, 118, 106)
-    P(g, "M 14 64 C 38 68 90 68 114 64 C 100 90 82 101 64 101 C 46 101 28 90 14 64 Z", "lips", sh=True, bbox=box_, r=8)
-    P(g, "M 14 64 C 30 46 48 32 64 47 C 80 32 98 46 114 64 C 90 67 38 67 14 64 Z", "lips", sh=True, bbox=box_, r=8)
-    I(g, "M 14 64.5 C 40 71 88 71 114 64.5", "#6E1038", w=2.8, op=0.75)
+    # one body for both lips: a separate upper lip showed its lower edge as a second line beside the seam
+    lips = Shape().fill("M 14 64 C 38 68 90 68 114 64 C 100 90 82 101 64 101 C 46 101 28 90 14 64 Z", 8).fill("M 14 64 C 30 46 48 32 64 47 C 80 32 98 46 114 64 C 90 67 38 67 14 64 Z", 8)
+    P(g, lips, "lips", sh=False, bbox=(10, 34, 118, 106))
+    HL(g, "M 24 67.5 C 48 73 80 73 104 67.5", w=3, op=0.3, color="#8E1048", blur=1.4)
+    # the seam runs into both corners, as on 1f48b
+    I(g, "M 10.6 63.6 C 38 69.6 90 69.6 117.4 63.6 C 90 74 38 74 10.6 63.6 Z", "#6E1038", op=0.8)
 
 
 def stick(g, kind):
@@ -196,7 +197,8 @@ def stick(g, kind):
 
 for _k, _cp, _n in (("plain", 0x1FBC5, "stick figure"), ("up", 0x1FBC6, "stick figure with arms raised"), ("left", 0x1FBC7, "stick figure leaning left"),
                     ("right", 0x1FBC8, "stick figure leaning right"), ("dress", 0x1FBC9, "stick figure with dress")):
-    sym(f"{_cp:x}", f"{_n}: a simple figure made of a round head and thick rounded blue limbs")(lambda g, k=_k: stick(g, k))
+    _parts = "a round head, thick rounded blue limbs and a pink triangular dress" if _k == "dress" else "a round head and thick rounded blue limbs"
+    sym(f"{_cp:x}", f"{_n}: a simple figure made of {_parts}")(lambda g, k=_k: stick(g, k))
 
 
 # ------------------------------------------------------------------------------ 3. alchemy
