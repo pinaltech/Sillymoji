@@ -305,9 +305,9 @@ def e_1f632():
 
 @emoji("1f633", "concerned")
 def e_1f633():
-    d = new("1f633", "flushed face on a lineless circular honey-gold sphere with wide round white eyes with small glossy irises, high brows, strong rosy cheek blush, and a flat mouth.")
+    d = new("1f633", "flushed face on a lineless circular honey-gold sphere with wide round white eyes with glossy plum irises looking straight ahead, high brows, strong rosy cheek blush, and a flat mouth.")
     face(d, blush_y=79, blush_strength=0.7, rx=17, ry=12, xs=(23, 105))
-    d.add(G("layer-eyes", eye_wide(d, "l", 43, 54, 14.5, 6.6), eye_wide(d, "r", 85, 54, 14.5, 6.6)))
+    d.add(G("layer-eyes", eye_wide(d, "l", 42, 51.5, 15, 16, 8.55), eye_wide(d, "r", 86, 51.5, 15, 16, 8.55)))
     d.add(brow_pair(d, "arch-high", y=-3, dx=-2))
     d.add(flat_mouth(d, (47, 95), (81, 95), 0, 7.0))
     return d
@@ -326,14 +326,14 @@ def smooth_path(q, closed=True):
 
 @emoji("1faea", "concerned")
 def e_1faea():
-    d = new("1faea", "distorted face: a warped honey-gold head pinched at the temples and bulging out at the cheeks, one very large and one small white eye with pupils drifting apart, a high arched brow and a low one, and a small tilted wavy mouth.")
+    d = new("1faea", "distorted face: a warped honey-gold head pinched at the temples and bulging out at the cheeks, one very large and one small white eye with glossy plum irises drifting apart, a high arched brow and a low one, and a small tilted wavy mouth.")
     head = smooth_path([(62, 8), (85, 12), (101, 24), (107, 41), (108, 57), (113, 71), (121, 86), (119, 101), (107, 112), (87, 119), (64, 121),
                         (41, 119), (21, 113), (9, 102), (6, 89), (13, 74), (17, 59), (14, 42), (21, 25), (38, 12)])
     # bry covers the whole bounce gradient: the stock ellipse cuts it off mid-fade and leaves a line under the eyes
     d.add(G("layer-face", volume(d, "face", [f'<path d="{head}" />'], dict(YELLOW, bry=46), (6, 9, 116, 111))))
     d.add(f'<g id="layer-cheeks" clip-path="url(#@clip-face)">{blush(d, 25, 92, 15, 11, 0.5)}{blush(d, 104, 90, 15, 11, 0.5)}</g>')
     # the big eye and the low brow sit 1px from the outline, so their soft shadows have to be cut there
-    d.add('<g clip-path="url(#@clip-face)">' + G("layer-eyes", eye_wide(d, "l", 43, 57, 25, 12, look=(-5, 2)), eye_wide(d, "r", 91, 63, 13.5, 5.8, look=(3, -2))) + "</g>")
+    d.add('<g clip-path="url(#@clip-face)">' + G("layer-eyes", eye_wide(d, "l", 45.5, 57, 24.5, 26, 14.6, look=(-5, 2)), eye_wide(d, "r", 91, 63, 13.5, 14.4, 7.6, look=(3.3, -2.3))) + "</g>")
     d.add('<g clip-path="url(#@clip-face)">' + G("layer-eyebrows",
             brow(d, "brow-l", (25, 28), (42, 13), (61, 25), 6.0),
             brow(d, "brow-r", (79, 45), (90, 37), (103, 44), 5.6)) + "</g>")
@@ -834,7 +834,7 @@ def fang(doc, pts, r=2.0):
 
 @emoji("1f479", "costume")
 def e_1f479():
-    d = new("1f479", "ogre: a lineless circular vermilion-crimson mask-face with two curved ivory horns with growth ridges, thick furious plum brows over glaring white eyes with glossy irises, flared nostrils, and a wide snarling mouth with ivory fangs and tusks.")
+    d = new("1f479", "ogre: a lineless circular vermilion-crimson mask-face with two curved ivory horns with growth ridges, thick furious plum brows cutting across glaring round white eyes with glossy plum irises turned inward, flared nostrils, and a wide snarling mouth with ivory fangs and tusks.")
     start = len(d.layers)
     hl = "M 22 36 C 10 24 9.5 9 18 -2 Q 23.5 -8.5 25 -0.5 C 28 10 37 16.5 52 20 Z"
     hr = "M 106 36 C 118 24 118.5 9 110 -2 Q 104.5 -8.5 103 -0.5 C 100 10 91 16.5 76 20 Z"
@@ -843,7 +843,7 @@ def e_1f479():
     face(d, ONI)
     d.add(G("layer-nose",
             '<ellipse cx="58.5" cy="73" rx="2.8" ry="2.2" fill="#3B1A2E" /><ellipse cx="69.5" cy="73" rx="2.8" ry="2.2" fill="#3B1A2E" />'))
-    d.add(G("layer-eyes", eye_wide(d, "l", 42, 54, 11.8, 5.6, look=(4, 2)), eye_wide(d, "r", 86, 54, 11.8, 5.6, look=(-4, 2))))
+    d.add(G("layer-eyes", eye_wide(d, "l", 41.5, 56, 13.2, 13.2, 7.4, look=(3, 1.6), shadow=ONI["brow_shadow"]), eye_wide(d, "r", 86.5, 56, 13.2, 13.2, 7.4, look=(-3, 1.6), shadow=ONI["brow_shadow"])))
     d.add(face_ink(ONI, brow_pair(d, "angry-steep", y=4, w=9.4)))
     mouth = "M 28 86 C 40 90 52 90 64 90 C 76 90 88 90 100 86 C 100 104 84 114 64 114 C 44 114 28 104 28 86 Z"
     fangs = (fang(d, [(36, 88), (48, 89), (42, 102)]) + fang(d, [(80, 89), (92, 88), (86, 102)]) +
@@ -1207,10 +1207,10 @@ def e_1f63d():
 
 @emoji("1f640", "cat")
 def e_1f640():
-    d = new("1f640", "weary cat: a lineless circular honey-gold cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.")
+    d = new("1f640", "weary cat: a lineless circular honey-gold cat face with pink-lined ears, tall wide-open white eyes with small glossy plum irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.")
     s0 = len(d.layers)
     cat_head(d)
-    d.add(G("layer-eyes", eye_wide(d, "l", 38, 48, 14.5, 6, look=(1, 1)), eye_wide(d, "r", 90, 48, 14.5, 6, look=(-1, 1))))
+    d.add(G("layer-eyes", eye_wide(d, "l", 40, 47.5, 14, 16, 7.4), eye_wide(d, "r", 88, 47.5, 14, 16, 7.4)))
     d.add(brow_pair(d, "arch-high", y=-5, dx=1.2, w=6.4))
     d.add(G("layer-mouth", cavity(d, "mouth", oval_d(64, 94, 11.5, 15), tongue_ellipse(64, 108, 9, 6.6))))
     cat_fit(d, s0)

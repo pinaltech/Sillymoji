@@ -5,6 +5,7 @@ All notable changes to Sillymoji are recorded here.
 ## [Unreleased]
 
 ### Emoji
+- **New eyes for faces that show the whites:** the screaming, flushed, zany, eye-rolling, and distorted faces, the weary cat, and the ogre have clean white eyes with the same glossy iris as the other smileys. Before, the whites were shaded grey like glass balls around tiny pupils.
 - **More detail on animals and nature:** 109 of the 161 emojis gain markings that belong to the subject, such as tabby stripes on the cats, quills on the hedgehog, wing bones on the bat, feather lines on the birds, veins on leaves, and gills on the mushroom. Outlines, poses, and colours stay the same.
 - **More detail on people:** 197 of the 390 base designs, in every skin tone, gain parts of their clothes and equipment: lapels, pockets, shoulder boards, and hat bands on uniforms, spokes on wheelchairs and bicycles, wing veins on the fairy, and arteries on the anatomical heart. Faces, skin, and bare hands gain no marks.
 - **More detail on 19 smileys and symbols:** horn ridges, a cracked skull, a stitched hat brim, an overlapping bandage, folds in steam and fog, and laces on the fight cloud's shoe. `1f976` has tooth lines like the other clenched mouths.

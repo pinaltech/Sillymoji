@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1faea desc-1faea">
   <title id="title-1faea">Distorted Face (U+1FAEA)</title>
-  <desc id="desc-1faea">Sillymoji distorted face: a warped honey-gold head pinched at the temples and bulging out at the cheeks, one very large and one small white eye with pupils drifting apart, a high arched brow and a low one, and a small tilted wavy mouth.</desc>
+  <desc id="desc-1faea">Sillymoji distorted face: a warped honey-gold head pinched at the temples and bulging out at the cheeks, one very large and one small white eye with glossy plum irises drifting apart, a high arched brow and a low one, and a small tilted wavy mouth.</desc>
 
   <defs>
     <radialGradient id="s1faea-face-base" gradientUnits="userSpaceOnUse" cx="57.79" cy="46.66" r="77.02" fx="45.36" fy="24.86">
@@ -22,15 +22,13 @@
       <stop offset="56%" stop-color="#FF6B8A" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#FF9F2E" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="s1faea-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
-    </linearGradient>
-    <linearGradient id="s1faea-eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF6D8" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.76" />
+    <filter id="s1faea-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <feGaussianBlur stdDeviation="1.6" />
+    </filter>
+    <linearGradient id="s1faea-eye-white" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="62%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E9EBF6" />
     </linearGradient>
     <linearGradient id="s1faea-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
       <stop offset="0%" stop-color="#2E1420" />
@@ -38,12 +36,12 @@
       <stop offset="82%" stop-color="#6E3434" />
       <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
-    <radialGradient id="s1faea-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.48" />
-      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.2" />
+    <radialGradient id="s1faea-eye-berry" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#A85A42" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1faea-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
+    <radialGradient id="s1faea-eye-rim" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2E1420" stop-opacity="0" />
       <stop offset="76%" stop-color="#2E1420" stop-opacity="0" />
       <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.36" />
@@ -52,28 +50,13 @@
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
       <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
     </linearGradient>
-    <filter id="s1faea-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <clipPath id="s1faea-clip-white-l"><ellipse cx="45.5" cy="57" rx="24.5" ry="26" /></clipPath>
+    <clipPath id="s1faea-clip-iris-l"><ellipse cx="40.5" cy="59" rx="14.6" ry="16.94" /></clipPath>
+    <clipPath id="s1faea-clip-white-r"><ellipse cx="91" cy="63" rx="13.5" ry="14.4" /></clipPath>
+    <clipPath id="s1faea-clip-iris-r"><ellipse cx="94.3" cy="60.7" rx="7.6" ry="8.82" /></clipPath>
     <filter id="s1faea-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
     <filter id="s1faea-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1faea-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
-    <radialGradient id="s1faea-sclera-l" gradientUnits="userSpaceOnUse" cx="45" cy="58" r="31.25" fx="34.25" fy="45.75">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="42%" stop-color="#FAF9FF" />
-      <stop offset="74%" stop-color="#E9EBF6" />
-      <stop offset="92%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
-    </radialGradient>
-    <clipPath id="s1faea-clip-l"><circle cx="43" cy="57" r="25" /></clipPath>
-    <clipPath id="s1faea-clip-iris-l"><ellipse cx="38" cy="59" rx="12" ry="13.2" /></clipPath>
-    <radialGradient id="s1faea-sclera-r" gradientUnits="userSpaceOnUse" cx="93" cy="64" r="16.88" fx="86.28" fy="56.92">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="42%" stop-color="#FAF9FF" />
-      <stop offset="74%" stop-color="#E9EBF6" />
-      <stop offset="92%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
-    </radialGradient>
-    <clipPath id="s1faea-clip-r"><circle cx="91" cy="63" r="13.5" /></clipPath>
-    <clipPath id="s1faea-clip-iris-r"><ellipse cx="94" cy="61" rx="5.8" ry="6.38" /></clipPath>
     <clipPath id="s1faea-clip-brow-l"><path d="M 26.98 30.25 Q 42.3 16.74 59.4 27.54 A 3 3 0 0 0 62.6 22.46 Q 41.7 9.26 23.02 25.75 A 3 3 0 0 0 26.98 30.25 Z" /></clipPath>
     <clipPath id="s1faea-clip-brow-r"><path d="M 80.65 47.26 Q 90.22 40.3 101.67 46.47 A 2.8 2.8 0 0 0 104.33 41.53 Q 89.78 33.7 77.35 42.74 A 2.8 2.8 0 0 0 80.65 47.26 Z" /></clipPath>
     <mask id="s1faea-clip-mouth" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 49 101 C 53 93 59 93 63 98 C 67 103 74 101 79 93" fill="none" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" /></mask>
@@ -90,20 +73,14 @@
 
   <g clip-path="url(#s1faea-clip-face)"><g id="layer-eyes">
     <g id="eye-l">
-      <circle cx="43" cy="58.4" r="25.6" fill="#C8741C" fill-opacity="0.16" filter="url(#s1faea-blur-shadow)" />
-      <circle cx="43" cy="57" r="25" fill="url(#s1faea-sclera-l)" />
-      <ellipse cx="38" cy="59" rx="12" ry="13.2" fill="url(#s1faea-eye-base)" />
-      <g clip-path="url(#s1faea-clip-iris-l)"><ellipse cx="38" cy="67.16" rx="9.6" ry="6.24" fill="url(#s1faea-eye-berry)" /></g>
-      <ellipse cx="33.95" cy="51.17" rx="4.05" ry="5.16" transform="rotate(-20 33.95 51.17)" fill="url(#s1faea-catchlight)" />
-      <circle cx="42.88" cy="66.98" r="2.09" fill="#FFFDF8" fill-opacity="0.88" />
+      <ellipse cx="45.5" cy="63.24" rx="21.07" ry="21.84" fill="#C8741C" fill-opacity="0.34" filter="url(#s1faea-blur-shadow)" />
+      <ellipse cx="45.5" cy="57" rx="24.5" ry="26" fill="url(#s1faea-eye-white)" />
+      <g clip-path="url(#s1faea-clip-white-l)"><ellipse cx="40.5" cy="59" rx="14.6" ry="16.94" fill="url(#s1faea-eye-base)" /><g clip-path="url(#s1faea-clip-iris-l)"><ellipse cx="40.5" cy="69.5" rx="11.53" ry="8.13" fill="url(#s1faea-eye-berry)" /><ellipse cx="40.5" cy="59" rx="14.6" ry="16.94" fill="url(#s1faea-eye-rim)" /></g><ellipse cx="35.54" cy="51.89" rx="4.67" ry="5.25" transform="rotate(-20 35.54 51.89)" fill="url(#s1faea-catchlight)" /><circle cx="46.49" cy="66.62" r="2.54" fill="#FFFDF8" fill-opacity="0.88" /></g>
     </g>
     <g id="eye-r">
-      <circle cx="91" cy="64.4" r="14.1" fill="#C8741C" fill-opacity="0.16" filter="url(#s1faea-blur-shadow)" />
-      <circle cx="91" cy="63" r="13.5" fill="url(#s1faea-sclera-r)" />
-      <ellipse cx="94" cy="61" rx="5.8" ry="6.38" fill="url(#s1faea-eye-base)" />
-      <g clip-path="url(#s1faea-clip-iris-r)"><ellipse cx="94" cy="64.94" rx="4.64" ry="3.02" fill="url(#s1faea-eye-berry)" /></g>
-      <ellipse cx="92.04" cy="57.22" rx="1.96" ry="2.5" transform="rotate(-20 92.04 57.22)" fill="url(#s1faea-catchlight)" />
-      <circle cx="96.36" cy="64.86" r="1.35" fill="#FFFDF8" fill-opacity="0.88" />
+      <ellipse cx="91" cy="66.46" rx="11.61" ry="12.1" fill="#C8741C" fill-opacity="0.34" filter="url(#s1faea-blur-shadow)" />
+      <ellipse cx="91" cy="63" rx="13.5" ry="14.4" fill="url(#s1faea-eye-white)" />
+      <g clip-path="url(#s1faea-clip-white-r)"><ellipse cx="94.3" cy="60.7" rx="7.6" ry="8.82" fill="url(#s1faea-eye-base)" /><g clip-path="url(#s1faea-clip-iris-r)"><ellipse cx="94.3" cy="66.17" rx="6" ry="4.23" fill="url(#s1faea-eye-berry)" /><ellipse cx="94.3" cy="60.7" rx="7.6" ry="8.82" fill="url(#s1faea-eye-rim)" /></g><ellipse cx="91.72" cy="57" rx="2.43" ry="2.73" transform="rotate(-20 91.72 57)" fill="url(#s1faea-catchlight)" /><circle cx="97.42" cy="64.67" r="1.32" fill="#FFFDF8" fill-opacity="0.88" /></g>
     </g>
   </g></g>
 

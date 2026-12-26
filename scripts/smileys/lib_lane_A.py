@@ -153,6 +153,47 @@ STOPS = {
 }
 
 
+# ---------------------------------------------------------------- eyes with whites
+def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id):
+    """Clean white oval with a hero lens (Shader 2) as its iris; both lanes draw their white eyes with it.
+    ref_id maps a def name to its id. Returns ([(def name, xml)], markup)."""
+    ix, iy, ir = cx + look[0], cy + look[1], pr * 1.16
+    url = lambda n: f"url(#{ref_id(n)})"
+    oval = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"'
+    lens = f'<ellipse cx="{f(ix)}" cy="{f(iy)}" rx="{f(pr)}" ry="{f(ir)}"'
+
+    def clip(n, inner):
+        return n, f'    <clipPath id="{ref_id(n)}">{inner}</clipPath>'
+
+    defs = [
+        ("blur-shadow", f'    <filter id="{ref_id("blur-shadow")}" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">\n      <feGaussianBlur stdDeviation="1.6" />\n    </filter>'),
+        ("eye-white", grad_xml("linear", ref_id("eye-white"), 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (62, "#FFFFFF"), (100, "#E9EBF6")])),
+        ("eye-base", grad_xml("linear", ref_id("eye-base"), 'x1="46%" y1="0%" x2="54%" y2="100%"', T.lens())),
+        ("eye-berry", grad_xml("radial", ref_id("eye-berry"), 'cx="50%" cy="56%" r="50%"', T.glow(.54, 58, .22), True)),
+        ("eye-rim", grad_xml("radial", ref_id("eye-rim"), 'cx="50%" cy="48%" r="54%"', T.eye_rim(), True)),
+        ("catchlight", grad_xml("linear", ref_id("catchlight"), 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", .96), (100, "#FFF4EA", .86)], True)),
+        clip(f"clip-white-{name}", oval + " />"),
+        clip(f"clip-iris-{name}", lens + " />"),
+    ]
+    hx, hy, ha, hb = ix - 0.34 * pr, iy - 0.42 * ir, 0.32 * pr, 0.31 * ir
+    # on an iris rolled under the upper edge the catchlight moves down, so the edge never cuts it
+    hy = max(hy, cy - ry * math.sqrt(max(0.0, 1 - ((hx - cx) / rx) ** 2)) + hb + 0.17 * pr)
+    # a cut iris is too shallow for the bounce dot: it would sit level with the catchlight
+    cut = iy - ir < cy - ry
+    dot = "" if cut else f'<circle cx="{f(ix + 0.41 * pr)}" cy="{f(iy + 0.45 * ir)}" r="{f(0.15 * ir)}" fill="#FFFDF8" fill-opacity="0.88" />'
+    body = [
+        # narrower than the eye and pushed down, so it needs no clip and shows only below (a clip left a cut at the sides)
+        f'<ellipse cx="{f(cx)}" cy="{f(cy + 0.24 * ry)}" rx="{f(0.86 * rx)}" ry="{f(0.84 * ry)}" fill="{shadow}" fill-opacity="0.34" filter="{url("blur-shadow")}" />',
+        f'{oval} fill="{url("eye-white")}" />',
+        f'<g clip-path="{url(f"clip-white-{name}")}">{lens} fill="{url("eye-base")}" />'
+        f'<g clip-path="{url(f"clip-iris-{name}")}"><ellipse cx="{f(ix)}" cy="{f(iy + 0.62 * ir)}" rx="{f(0.79 * pr)}" ry="{f(0.48 * ir)}" fill="{url("eye-berry")}" />'
+        f'{lens} fill="{url("eye-rim")}" /></g>'
+        f'<ellipse cx="{f(hx)}" cy="{f(hy)}" rx="{f(ha)}" ry="{f(hb)}" transform="rotate(-20 {f(hx)} {f(hy)})" fill="{url("catchlight")}" />'
+        f'{dot}</g>',
+    ]
+    return defs, "\n      ".join(body)
+
+
 # ---------------------------------------------------------------- document
 class Doc:
     def __init__(self, stem, title, desc, ramp="yellow"):
@@ -303,8 +344,14 @@ class Doc:
                   + "</g>")
         return s
 
+    def eye_white(self, side, cx, cy, rx, ry, pr, look=(0, 0)):
+        defs, body = white_eye(side, cx, cy, rx, ry, pr, look, self.ramp["halo_shadow"], self.id)
+        for name, xml in defs:
+            self.define(name, xml)
+        return f'<g id="eye-{side}">\n      {body}\n    </g>'
+
     def eye_sclera(self, cx, cy, rx, ry, px, py, pr, side=0):
-        """White rolling-eye: sclera (white-object ramp) with a glossy plum pupil."""
+        """Old white eye, kept for the brand icon only (scripts/fun/gen_icon.py). Faces use eye_white()."""
         cx, cy = self.T((cx, cy))
         sh = self.filt("blur-shadow")
         sc = self.rad("sclera", 'cx="40%" cy="32%" r="78%"', [(0, "#FFFFFF"), (52, "#F6F7FC"), (80, "#E9EBF6"), (100, "#C5CCE6")])

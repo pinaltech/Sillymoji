@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f640 desc-1f640">
   <title id="title-1f640">Weary Cat (U+1F640)</title>
-  <desc id="desc-1f640">Sillymoji weary cat: a lineless circular honey-gold cat face with pink-lined ears, bulging white eyes with tiny glossy irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.</desc>
+  <desc id="desc-1f640">Sillymoji weary cat: a lineless circular honey-gold cat face with pink-lined ears, tall wide-open white eyes with small glossy plum irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.</desc>
 
   <defs>
     <clipPath id="s1f640-clip-face"><circle cx="64" cy="64" r="56" /></clipPath>
@@ -31,15 +31,10 @@
     <filter id="s1f640-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
     <filter id="s1f640-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f640-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
-    <linearGradient id="s1f640-eye-halo" x1="50%" y1="45%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
-      <stop offset="52%" stop-color="#FFF6D8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.62" />
-    </linearGradient>
-    <linearGradient id="s1f640-eye-halo-big" x1="50%" y1="36%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D8" stop-opacity="0" />
-      <stop offset="42%" stop-color="#FFF6D8" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#FFFBEC" stop-opacity="0.76" />
+    <linearGradient id="s1f640-eye-white" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="62%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E9EBF6" />
     </linearGradient>
     <linearGradient id="s1f640-eye-base" x1="46%" y1="0%" x2="54%" y2="100%">
       <stop offset="0%" stop-color="#2E1420" />
@@ -47,12 +42,12 @@
       <stop offset="82%" stop-color="#6E3434" />
       <stop offset="100%" stop-color="#A2573F" />
     </linearGradient>
-    <radialGradient id="s1f640-eye-berry" cx="50%" cy="58%" r="50%">
-      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.48" />
-      <stop offset="60%" stop-color="#A85A42" stop-opacity="0.2" />
+    <radialGradient id="s1f640-eye-berry" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.54" />
+      <stop offset="58%" stop-color="#A85A42" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#43202B" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="s1f640-eye-rim" cx="50%" cy="48%" r="54%" fx="50%" fy="48%">
+    <radialGradient id="s1f640-eye-rim" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2E1420" stop-opacity="0" />
       <stop offset="76%" stop-color="#2E1420" stop-opacity="0" />
       <stop offset="100%" stop-color="#2A0E18" stop-opacity="0.36" />
@@ -61,24 +56,10 @@
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
       <stop offset="100%" stop-color="#FFF4EA" stop-opacity="0.86" />
     </linearGradient>
-    <radialGradient id="s1f640-sclera-l" gradientUnits="userSpaceOnUse" cx="40" cy="49" r="18.12" fx="32.92" fy="41.48">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="42%" stop-color="#FAF9FF" />
-      <stop offset="74%" stop-color="#E9EBF6" />
-      <stop offset="92%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
-    </radialGradient>
-    <clipPath id="s1f640-clip-l"><circle cx="38" cy="48" r="14.5" /></clipPath>
-    <clipPath id="s1f640-clip-iris-l"><ellipse cx="39" cy="49" rx="6" ry="6.6" /></clipPath>
-    <radialGradient id="s1f640-sclera-r" gradientUnits="userSpaceOnUse" cx="92" cy="49" r="18.12" fx="84.92" fy="41.48">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="42%" stop-color="#FAF9FF" />
-      <stop offset="74%" stop-color="#E9EBF6" />
-      <stop offset="92%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
-    </radialGradient>
-    <clipPath id="s1f640-clip-r"><circle cx="90" cy="48" r="14.5" /></clipPath>
-    <clipPath id="s1f640-clip-iris-r"><ellipse cx="89" cy="49" rx="6" ry="6.6" /></clipPath>
+    <clipPath id="s1f640-clip-white-l"><ellipse cx="40" cy="47.5" rx="14" ry="16" /></clipPath>
+    <clipPath id="s1f640-clip-iris-l"><ellipse cx="40" cy="47.5" rx="7.4" ry="8.58" /></clipPath>
+    <clipPath id="s1f640-clip-white-r"><ellipse cx="88" cy="47.5" rx="14" ry="16" /></clipPath>
+    <clipPath id="s1f640-clip-iris-r"><ellipse cx="88" cy="47.5" rx="7.4" ry="8.58" /></clipPath>
     <clipPath id="s1f640-clip-brow-l"><path d="M 33.54 30.18 Q 44.37 18.52 55.03 28.35 A 3.2 3.2 0 0 0 59.37 23.65 Q 44.03 9.48 28.86 25.82 A 3.2 3.2 0 0 0 33.54 30.18 Z" /></clipPath>
     <clipPath id="s1f640-clip-brow-r"><path d="M 99.14 25.82 Q 83.97 9.48 68.63 23.65 A 3.2 3.2 0 0 0 72.97 28.35 Q 83.63 18.52 94.46 30.18 A 3.2 3.2 0 0 0 99.14 25.82 Z" /></clipPath>
     <linearGradient id="s1f640-mouth-cavity" x1="50%" y1="0%" x2="50%" y2="100%">
@@ -124,20 +105,14 @@
 
 <g id="layer-eyes">
     <g id="eye-l">
-      <circle cx="38" cy="49.4" r="15.1" fill="#C8741C" fill-opacity="0.16" filter="url(#s1f640-blur-shadow)" />
-      <circle cx="38" cy="48" r="14.5" fill="url(#s1f640-sclera-l)" />
-      <ellipse cx="39" cy="49" rx="6" ry="6.6" fill="url(#s1f640-eye-base)" />
-      <g clip-path="url(#s1f640-clip-iris-l)"><ellipse cx="39" cy="53.08" rx="4.8" ry="3.12" fill="url(#s1f640-eye-berry)" /></g>
-      <ellipse cx="36.98" cy="45.09" rx="2.02" ry="2.58" transform="rotate(-20 36.98 45.09)" fill="url(#s1f640-catchlight)" />
-      <circle cx="41.44" cy="52.99" r="1.35" fill="#FFFDF8" fill-opacity="0.88" />
+      <ellipse cx="40" cy="51.34" rx="12.04" ry="13.44" fill="#C8741C" fill-opacity="0.34" filter="url(#s1f640-blur-shadow)" />
+      <ellipse cx="40" cy="47.5" rx="14" ry="16" fill="url(#s1f640-eye-white)" />
+      <g clip-path="url(#s1f640-clip-white-l)"><ellipse cx="40" cy="47.5" rx="7.4" ry="8.58" fill="url(#s1f640-eye-base)" /><g clip-path="url(#s1f640-clip-iris-l)"><ellipse cx="40" cy="52.82" rx="5.85" ry="4.12" fill="url(#s1f640-eye-berry)" /><ellipse cx="40" cy="47.5" rx="7.4" ry="8.58" fill="url(#s1f640-eye-rim)" /></g><ellipse cx="37.48" cy="43.89" rx="2.37" ry="2.66" transform="rotate(-20 37.48 43.89)" fill="url(#s1f640-catchlight)" /><circle cx="43.03" cy="51.36" r="1.29" fill="#FFFDF8" fill-opacity="0.88" /></g>
     </g>
     <g id="eye-r">
-      <circle cx="90" cy="49.4" r="15.1" fill="#C8741C" fill-opacity="0.16" filter="url(#s1f640-blur-shadow)" />
-      <circle cx="90" cy="48" r="14.5" fill="url(#s1f640-sclera-r)" />
-      <ellipse cx="89" cy="49" rx="6" ry="6.6" fill="url(#s1f640-eye-base)" />
-      <g clip-path="url(#s1f640-clip-iris-r)"><ellipse cx="89" cy="53.08" rx="4.8" ry="3.12" fill="url(#s1f640-eye-berry)" /></g>
-      <ellipse cx="86.98" cy="45.09" rx="2.02" ry="2.58" transform="rotate(-20 86.98 45.09)" fill="url(#s1f640-catchlight)" />
-      <circle cx="91.44" cy="52.99" r="1.35" fill="#FFFDF8" fill-opacity="0.88" />
+      <ellipse cx="88" cy="51.34" rx="12.04" ry="13.44" fill="#C8741C" fill-opacity="0.34" filter="url(#s1f640-blur-shadow)" />
+      <ellipse cx="88" cy="47.5" rx="14" ry="16" fill="url(#s1f640-eye-white)" />
+      <g clip-path="url(#s1f640-clip-white-r)"><ellipse cx="88" cy="47.5" rx="7.4" ry="8.58" fill="url(#s1f640-eye-base)" /><g clip-path="url(#s1f640-clip-iris-r)"><ellipse cx="88" cy="52.82" rx="5.85" ry="4.12" fill="url(#s1f640-eye-berry)" /><ellipse cx="88" cy="47.5" rx="7.4" ry="8.58" fill="url(#s1f640-eye-rim)" /></g><ellipse cx="85.48" cy="43.89" rx="2.37" ry="2.66" transform="rotate(-20 85.48 43.89)" fill="url(#s1f640-catchlight)" /><circle cx="91.03" cy="51.36" r="1.29" fill="#FFFDF8" fill-opacity="0.88" /></g>
     </g>
   </g>
 

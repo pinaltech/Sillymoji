@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
 from shine import matte  # noqa: E402
+from lib_lane_A import white_eye as _white_eye  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 
@@ -508,26 +509,12 @@ def eye(doc, name, cx, cy, rx=8.6, ry=11.6, side=-1, halo=True, shadow=True, cl=
     return f'<g id="eye-{name}">\n      {out}\n    </g>'
 
 
-def eye_wide(doc, name, cx, cy, r=15, pr=8.5, look=(0, 0), side=-1):
-    """Bulging sclera eye (white object ramp, periwinkle hem) with a glossy plum iris."""
-    eye_defs(doc)
-    doc.d(f"sclera-{name}", f'''<radialGradient id="@sclera-{name}" gradientUnits="userSpaceOnUse" cx="{f(cx + 2)}" cy="{f(cy + 1)}" r="{f(r * 1.25)}" fx="{f(cx - r * 0.35)}" fy="{f(cy - r * 0.45)}">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="42%" stop-color="#FAF9FF" />
-      <stop offset="74%" stop-color="#E9EBF6" />
-      <stop offset="92%" stop-color="#C5CCE6" />
-      <stop offset="100%" stop-color="#A7B2DB" />
-    </radialGradient>''')
-    px, py = cx + look[0], cy + look[1]
-    k = pr / 8.6
-    doc.d(f"clip-{name}", f'<clipPath id="@clip-{name}"><circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" /></clipPath>')
-    doc.d(f"clip-iris-{name}", f'<clipPath id="@clip-iris-{name}"><ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(pr)}" ry="{f(pr * 1.1)}" /></clipPath>')
-    out = f'<circle cx="{f(cx)}" cy="{f(cy + 1.4)}" r="{f(r + 0.6)}" fill="#C8741C" fill-opacity="0.16" filter="url(#@blur-shadow)" />\n      '
-    out += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="url(#@sclera-{name})" />\n      '
-    out += f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(pr)}" ry="{f(pr * 1.1)}" fill="url(#@eye-base)" />\n      '
-    out += f'<g clip-path="url(#@clip-iris-{name})"><ellipse cx="{f(px)}" cy="{f(py + pr * 0.68)}" rx="{f(pr * 0.8)}" ry="{f(pr * 0.52)}" fill="url(#@eye-berry)" /></g>\n      '
-    out += catchlights(px, py, k * 1.0, k * 1.1)
-    return f'<g id="eye-{name}">\n      {out}\n    </g>'
+def eye_wide(doc, name, cx, cy, rx, ry, pr, look=(0, 0), shadow=T.SHADOW_EYE):
+    """White eye with a hero-lens iris, the same drawing as eye_white() in lane A."""
+    defs, body = _white_eye(name, cx, cy, rx, ry, pr, look, shadow, lambda n: "@" + n)
+    for n, xml in defs:
+        doc.d(n, xml)
+    return f'<g id="eye-{name}">\n      {body}\n    </g>'
 
 
 # --------------------------------------------------------------------------- mouths
