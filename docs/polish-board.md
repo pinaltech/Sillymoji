@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 19, lanes A to E, worktrees `../worktrees/sillymoji-d19-<lane>`.
+Directory 19, lanes A to E, worktrees `../worktrees/sillymoji-d19-<lane>`, run `6092f54c-10d4-4194-8fbc-8ff501763693`.
 
 ## Tools of mine, outside the repo
 
