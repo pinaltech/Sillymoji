@@ -126,3 +126,12 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - **Kept:** `1f5f0 1f5f2 263b`.
 - **Spec:** §14.4 names the two extended hearts, §27.2 has two lines less. Rejected: a tail recipe, a rim limit for one glyph.
 - **Doubtful:** `1f394` and `2661` change their outline the most.
+
+## 16. `extended/02-people-body`: 21 of 29 designs changed (5d69ba10, spec a4bc0ea1)
+
+- **Changed:** the eight dark pointing hands (and `261a 261b` in the symbols) lose their blurred lavender outline and get the narrow inner rim of other dark objects; every cuff has the hem of the regular hands; bumps at thumb and wrist are smooth; the lips `1f5e2` taper into the corners; the foil in `1f93b` no longer looks like an aircraft.
+- **Regular glyphs that follow:** `1f91b 1f91c` (corner at the thumb, all tones) and `1f444` (tapered mouth line).
+- **Kept:** the five stick figures, `1f58e 1f58f 1f591`.
+- **Tried and dropped:** a wider rim, wider foil guards, a smoother heel on `1f592`.
+- **Spec:** §15.2 (gloves carry an inner rim, never a glow), §27.2 (extended hands use the regular helpers), two shortenings. Rejected: a rule for stick figures.
+- **Doubtful:** without the glow, the dark hands are a little quieter on dark backgrounds.
