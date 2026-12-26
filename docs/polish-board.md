@@ -46,8 +46,9 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
-Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A (26 designs, 904c1bb1) and C (57 designs, 4b23cf42) are finished and approved; B dc6828a4, D cfebb56f, E 594e23f5 run (E also has seven flags whose emblems are off the official size).
+faces-int is finished (87 faces, 6adf9b11 on `polish/faces-int`), I looked at all and like them. Now: cold critic `crit-3` (worktree `sillymoji-faces-crit`, answer in `notes/crit-3/answer.md`) and spec-reviewer `faces-spec` (worktree `sillymoji-faces-spec`) run. After them: repair what the critic calls OBVIOUS (resume ca851d02), land.
+Parity: `265f` failed with dE 3.9 in the artist's font build; check it in the final build. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A (26 designs, 904c1bb1) and C (57 designs, 4b23cf42) are finished and approved; B dc6828a4, D cfebb56f, E 594e23f5 run (A, B (71 designs, 11ccbefd) and C are merged in `sillymoji-rv-int`, branch `polish/rv-int`, with 72 fixed descriptions of extended-preview; D and E still to merge) (E also has seven flags whose emblems are off the official size).
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
