@@ -46,7 +46,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-Run 9d41c465-3b70-4a6f-abb6-8cf57f05b905: d23-A to d23-E, worktrees `../worktrees/sillymoji-d23-<lane>`, notes `../worktrees/notes/d23-<lane>/`.
+Run 9d41c465-3b70-4a6f-abb6-8cf57f05b905: d23-A to d23-E (A, B and D have finished, C and E still run), worktrees `../worktrees/sillymoji-d23-<lane>`, notes `../worktrees/notes/d23-<lane>/`.
+Eye contest: worktrees `sillymoji-eyes-A` to `-E` exist; A, B, C launched at 22:50, D and E to be launched as soon as d23-C and d23-E have ended.
 
 ## Tools of mine, outside the repo
 
