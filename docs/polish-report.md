@@ -6,7 +6,7 @@ All 25 directories are finished, plus one repair round over the whole set, your 
 
 ## One step is left for you
 
-`main` is still at 405e6a6e, from before the extended objects (section 21). On 25 December at 19:24 someone rebuilt `assets/showcase-light.png` and `assets/showcase-dark.png` in this checkout and didn't commit them. I didn't touch those two files, so the work is on `polish/main`, and the showcase of the finished set is one commit further, on `polish/showcase`. The two uncommitted files are byte for byte what `build:showcase` made from the set of that evening (3e2da6c7), so nothing is lost if you discard them:
+`main` is still at 405e6a6e, from before the extended objects (section 21). This checkout has uncommitted changes in `assets/showcase-light.png` and `assets/showcase-dark.png`, first made on 25 December at 19:24 and rebuilt on 26 December at 05:15, not by an agent of mine as far as I can tell. I didn't touch those two files, so the work is on `polish/main`, and the showcase of the finished set is one commit further, on `polish/showcase`. The two uncommitted files are byte for byte what `build:showcase` made from the set before the weak emojis (f154c389), so nothing is lost if you discard them:
 
 ```sh
 git restore assets/showcase-light.png assets/showcase-dark.png
