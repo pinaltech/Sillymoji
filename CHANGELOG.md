@@ -31,6 +31,9 @@ All notable changes to Sillymoji are recorded here.
 - **Clearer potion bottle:** the glass runs all the way round, the ruby is properly cut, and two bubbles that looked like eyes have moved.
 - **The inukshuk looks like stone:** its stones have lit and shaded sides, rest on each other, and crack from their edges.
 
+### Web-only flags
+- **Truer stars on two flags:** the star of Northern Cyprus sits between the horns of the crescent, as on the real flag, and Somaliland's star is closer to its official size.
+
 ### Extended set
 - **Musical signs, Roman numerals, and Leibnizian signs stay visible on dark backgrounds:** 338 purple and blue signs no longer turn almost black at their lower corners.
 - **More accurate regional flags:** 777 of the 1,098 subdivision flags are closer to the real design. Missing parts of coats of arms are back, shifted second copies and coloured lines along the edges are gone, wide emblems keep their shape on the wave, and colours keep their name: maroon is no longer bright red, navy no longer sky blue, tan and brown no longer orange, and greens lose their neon tone.

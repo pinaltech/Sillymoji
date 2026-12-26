@@ -22,14 +22,16 @@ def somaliland():
     # stays on the wave (no rigid): a straight block this wide runs into the white stripe
     # stacked like the Saudi flag: the calligraphic block of the real flag is about as wide, and one line would shrink to hairlines
     script = [heraldry.arabic("shahada_1", CX, fy(1 / 6) - 4.8, 0.0083, "pearl"), heraldry.arabic("shahada_2", CX, fy(1 / 6) + 4.6, 0.0083, "pearl")]
-    return [hband(0, "green"), hband(2, "red")] + script + emblem.rigid([(star(CX, CY + 0.6, 9), "ink", ("ink", 0.8))])
+    return [hband(0, "green"), hband(2, "red")] + script + emblem.rigid([(star(CX, CY + 0.6, 8), "ink", ("ink", 0.8))])
 
 
 def northern_cyprus():
     cx, r = fx(1 / 3), 0.25 * H
     stripes = [(rect(0, fy(a), 130, fy(a + 0.1)), "red", None) for a in (0.1, 0.8)]
-    charge = [(dens(crescent((cx, CY), r, (cx + 0.25 * r, CY), 0.8 * r), 1.2), "red", ("red", 0.6)),
-              (star(cx + 1.4 * r, CY, 0.52 * r, rot=-90), "red", ("red", 0.6))]
+    # the charge leans less than the stripes, which would leave the crescent nearer the lower one
+    cy = CY - 0.5
+    charge = [(dens(crescent((cx, cy), r, (cx + 0.25 * r, cy), 0.8 * r), 1.2), "red", ("red", 0.6)),
+              (star(cx + 1.283 * r, cy, 0.5 * r, rot=-90), "red", ("red", 0.6))]
     return stripes + emblem.rigid(charge)
 
 
