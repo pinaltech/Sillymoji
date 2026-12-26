@@ -3,12 +3,12 @@
   <desc id="desc-216c">Sillymoji roman numeral fifty: roman numeral fifty: a satin purple Roman numeral</desc>
 
   <defs>
-    <mask id="s216c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M77 0V-714H270V-156H545V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.14" stroke-linejoin="round" transform="matrix(0.1401 0 0 0.1401 20.44 114)" /></mask>
-    <radialGradient id="s216c-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s216c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <mask id="s216c-p0-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="148" height="148"><path d="M77 0V-714H270V-156H545V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.14" stroke-linejoin="round" transform="matrix(0.1401 0 0 0.1401 20.44 114)" /></mask>
+    <radialGradient id="s216c-p0-base" gradientUnits="userSpaceOnUse" cx="63" cy="47.6" r="103.6" fx="42" fy="16.8"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s216c-p0-bounce" gradientUnits="userSpaceOnUse" cx="70" cy="144.2" r="64.4"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s216c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s216c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s216c-p0-bounce)" /></g>
+    <g mask="url(#s216c-p0-mask)"><rect x="-4" y="-4" width="148" height="148" fill="url(#s216c-p0-base)" /><rect x="-4" y="-4" width="148" height="148" fill="url(#s216c-p0-bounce)" /></g>
   </g>
 </svg>

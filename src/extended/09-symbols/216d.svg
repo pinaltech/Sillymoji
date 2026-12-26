@@ -3,12 +3,12 @@
   <desc id="desc-216d">Sillymoji roman numeral one hundred: roman numeral one hundred: a satin purple Roman numeral</desc>
 
   <defs>
-    <mask id="s216d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M385 10Q269 10 195 -36Q121 -82 86 -164.5Q51 -247 51 -355Q51 -463 91 -546Q131 -629 208.5 -676.5Q286 -724 397 -724Q449 -724 506 -712Q563 -700 618 -674L559 -522Q520 -541 480 -553.5Q440 -566 395 -566Q327 -566 288 -510Q249 -454 249 -354Q249 -253 288 -200.5Q327 -148 406 -148Q453 -148 497.5 -161Q542 -174 587 -193V-30Q540 -9 490.5 0.5Q441 10 385 10Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.34" stroke-linejoin="round" transform="matrix(0.1362 0 0 0.1362 18.43 112.64)" /></mask>
-    <radialGradient id="s216d-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s216d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <mask id="s216d-p0-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="148" height="148"><path d="M385 10Q269 10 195 -36Q121 -82 86 -164.5Q51 -247 51 -355Q51 -463 91 -546Q131 -629 208.5 -676.5Q286 -724 397 -724Q449 -724 506 -712Q563 -700 618 -674L559 -522Q520 -541 480 -553.5Q440 -566 395 -566Q327 -566 288 -510Q249 -454 249 -354Q249 -253 288 -200.5Q327 -148 406 -148Q453 -148 497.5 -161Q542 -174 587 -193V-30Q540 -9 490.5 0.5Q441 10 385 10Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.34" stroke-linejoin="round" transform="matrix(0.1362 0 0 0.1362 18.43 112.64)" /></mask>
+    <radialGradient id="s216d-p0-base" gradientUnits="userSpaceOnUse" cx="63" cy="47.6" r="103.6" fx="42" fy="16.8"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s216d-p0-bounce" gradientUnits="userSpaceOnUse" cx="70" cy="144.2" r="64.4"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s216d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s216d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s216d-p0-bounce)" /></g>
+    <g mask="url(#s216d-p0-mask)"><rect x="-4" y="-4" width="148" height="148" fill="url(#s216d-p0-base)" /><rect x="-4" y="-4" width="148" height="148" fill="url(#s216d-p0-bounce)" /></g>
   </g>
 </svg>

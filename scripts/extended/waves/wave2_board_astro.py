@@ -11,7 +11,13 @@ from travel.ground import sedan, sedan_lower
 from travel.build import courses
 
 
+# Signs whose lower corners turn too dark for #1E1F22 inside their own box (spec 27.2). The musical signs share one frame, so the block keeps one colour.
+WIDE = {"26e1", "303e", "2bf0", "1f66a", "1f668", "1f757", "22c8", "1f739", "1f674", "1f749", "1f676", *(f"{c:x}" for c in range(0x2160, 0x2189))}
+
+
 def Z(g, shape, ramp, bbox=None, **kw):
+    if ramp in ("purple", "blue") and (g.stem in WIDE or g.stem.startswith("1d1")):
+        bbox = (0, 0, 140, 140)
     kw.setdefault("sh", False)
     kw.setdefault("gloss", True)
     P(g, shape, ramp, bbox=bbox, **kw)

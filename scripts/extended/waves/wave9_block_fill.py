@@ -471,7 +471,7 @@ def fontsize(g, grow):
     gap = 5
     x = 64 - (sum(b[2] - b[0] for b in boxes) + gap) / 2
     for s, b, (h, ramp) in zip(shapes, boxes, parts):
-        P(g, s.tf(objlib.T(x - b[0], 0)), ramp, sh=False, bbox=(x, 106 - h, x + b[2] - b[0], 106), gloss=False)
+        P(g, s.tf(objlib.T(x - b[0], 0)), ramp, sh=False, bbox=(x, 106 - h, x + (b[2] - b[0]) * 1.2, 106 + h * .2), gloss=False)
         x += b[2] - b[0] + gap
 
 

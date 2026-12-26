@@ -3,12 +3,12 @@
   <desc id="desc-1d130">Sillymoji musical symbol sharp up: musical symbol sharp up: a satin purple glyph</desc>
 
   <defs>
-    <mask id="s1d130-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M97 59 50 71V-32L97 -46V-189L50 -177V-277L97 -290V-486H128V-298L195 -314V-509H154L210 -587L266 -509H226V-322L275 -333V-234L226 -220V-77L275 -89V14L226 26V214H195V34L128 52V247H97ZM128 -54 195 -70V-214L128 -197Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20.02" stroke-linejoin="round" transform="matrix(0.1199 0 0 0.1199 44.52 84.38)" /></mask>
-    <radialGradient id="s1d130-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
-    <radialGradient id="s1d130-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
+    <mask id="s1d130-p0-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="148" height="148"><path d="M97 59 50 71V-32L97 -46V-189L50 -177V-277L97 -290V-486H128V-298L195 -314V-509H154L210 -587L266 -509H226V-322L275 -333V-234L226 -220V-77L275 -89V14L226 26V214H195V34L128 52V247H97ZM128 -54 195 -70V-214L128 -197Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20.02" stroke-linejoin="round" transform="matrix(0.1199 0 0 0.1199 44.52 84.38)" /></mask>
+    <radialGradient id="s1d130-p0-base" gradientUnits="userSpaceOnUse" cx="63" cy="47.6" r="103.6" fx="42" fy="16.8"><stop offset="0%" stop-color="#9E5CFF" /><stop offset="26%" stop-color="#9E5CFF" /><stop offset="58%" stop-color="#8145EA" /><stop offset="86%" stop-color="#6A32D9" /><stop offset="100%" stop-color="#48209B" /></radialGradient>
+    <radialGradient id="s1d130-p0-bounce" gradientUnits="userSpaceOnUse" cx="70" cy="144.2" r="64.4"><stop offset="0%" stop-color="#DE6BFF" stop-opacity="0.70" /><stop offset="50%" stop-color="#DE6BFF" stop-opacity="0.30" /><stop offset="100%" stop-color="#DE6BFF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s1d130-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1d130-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1d130-p0-bounce)" /></g>
+    <g mask="url(#s1d130-p0-mask)"><rect x="-4" y="-4" width="148" height="148" fill="url(#s1d130-p0-base)" /><rect x="-4" y="-4" width="148" height="148" fill="url(#s1d130-p0-bounce)" /></g>
   </g>
 </svg>

@@ -14,7 +14,7 @@ from reg import sym
 from data import wave12_table as T
 
 W = 8.5  # Leibniz stroke weight on the 128 grid
-BOX = (12, 12, 116, 116)
+BOX = (0, 0, 140, 140)  # wider than the canvas: with a tight frame the lower corners turn too dark for #1E1F22
 INK = "blue"  # drawn without the gloss ellipse: on strokes this thin it fades the upper-left ends into white
 
 
@@ -110,7 +110,7 @@ def ladder(steps):
 
 def ambiguous(g, sh):
     # larger than the sign: feet and tails in the lower right corner would sink into the indigo falloff on dark
-    Z(g, sh, INK, bbox=(0, 0, 140, 140), gloss=False)
+    Z(g, sh, INK, bbox=BOX, gloss=False)
 
 
 for _cp in (*T.LADDERS, *T.FORKS):
@@ -121,7 +121,7 @@ for _cp in (*T.LADDERS, *T.FORKS):
 def arch_sign(g, split):
     sh = strk("M 36 116 L 36 40 " + arc(64, 40, 28, 180, 360, move=False) + " L 92 116", CELL)
     if split:
-        sh = sh + cells([(1, 7, y) for y in (5, 8, 11)] + [(9, 15, y) for y in (5, 8)], [])
+        sh = sh + cells([(2, 7, y) for y in (5, 8, 11)] + [(9, 14, y) for y in (5, 8)], [])
     else:
         sh = sh + cells([(1, 15, 5), (1, 15, 8)], [])
     ambiguous(g, sh)
@@ -258,7 +258,7 @@ CURVED.update({
     0x1DB1D: ("an alpha running on into a looped x with a descending hook",
               lambda: strk("M 67 24 C 58 48 44 77 29 77 C 8 77 10 22 33 22 C 54 22 66 78 92 78 C 118 78 122 22 102 22 C 80 22 76 106 46 106 C 37 106 31 102 31 96", 8)),
     0x1DB1E: ("a round o whose top opens into two curled upsilon arms",
-              lambda: strk("M 42 24 C 34 16 26 22 27 32 C 29 46 50 47 64 54 C 82 62 94 70 94 84 C 94 100 80 110 63.5 110 C 46 110 33 100 33 84 C 33 68 48 60 64 54 "
+              lambda: strk("M 42 21.5 C 34.5 13.5 25.5 18.5 26.8 31 C 28.5 46 50 47 64 54 C 82 62 94 70 94 84 C 94 100 80 110 63.5 110 C 46 110 33 100 33 84 C 33 68 48 60 64 54 "
                            "C 82 47 100 42 101 30 C 101.5 22 96 17 88 17", W)),
     0x1DB1F: ("two sigmas joined into one stroke, the first curling inwards and the second ending in a flag",
               lambda: strk("M 42 66 C 49 66 52 72 52 78 C 52 87 44 92 35 92 C 21 92 12 82 12 69 C 12 54 24 44 39 44 L 57 44 C 65 44 68 49 68 57 L 68 74 C 68 85 76 92 87 92 C 100 92 108 83 108 70 "
@@ -266,7 +266,6 @@ CURVED.update({
     0x1DB20: ("a D and an F sharing one stem, with a long top bar and a crossing middle bar",
               lambda: ln(12, 28, 116, 28, 8) + ln(116, 28, 116, 44, 8) + ln(44, 28, 44, 100, 8) + strk("M 44 28 L 60 28 C 113.3 28 113.3 100 60 100 L 32 100", 8)
               + ln(20, 60, 76, 60, 8) + ln(76, 52, 76, 68, 8)),
-    0x1DB21: ("two interlaced Xs forming a lattice", lambda: ln(50, 15, 107, 99, 8) + ln(21, 29, 78, 113, 8) + ln(78, 15, 21, 99, 8) + ln(107, 29, 50, 113, 8)),
     0x1DB22: ("an x whose upper right arm runs into a small cup", lambda: ln(15, 34, 75, 94, W) + ln(15, 94, 75, 34, W) + strk(arc(94, 34, 19, 180, 0), W)),
     0x1DB24: ("a wide bar with one short stroke hanging from its middle", lambda: ln(12, 44, 108, 44, 8) + ln(60, 44, 60, 84, 8)),
     0x1DB25: ("a wide bar with two short strokes hanging from it", lambda: ln(16, 44, 112, 44, 8) + ln(52, 44, 52, 84, 8) + ln(76, 44, 76, 84, 8)),
@@ -290,16 +289,20 @@ def lunate_one(g):
 
 def encircled_v(g, box):
     k = 0.77 if box else 1
+    r = 3.5 / k if box else 4
     sh = strk("M 34 24 C 21 34 15 48 15 64 C 15 92 36 112 63 112 C 92 112 112 90 112 62 C 112 34 96 15 75 15 C 56 15 46 30 46 46 C 46 62 56 76 64 90 "
-              "C 73 80 86 70 86 56 C 86 48 81 43.6 73 43.6", 7 / k if box else 8)
+              f"C 73 80 86 70 86 56 C 86 48 81 {39.5 + r:.2f} 73 {39.5 + r:.2f}", 2 * r)
     # the chart's broad left stem and ball terminal: they keep the v apart from its ring
-    sh = sh + Shape().fill("M 73 11 C 53 11 38.5 27 38.5 46 C 38.5 64 51 77 61 92.5 L 67 82 C 58 69 52.5 59 52.5 46 C 52.5 32 60 19 72 19 Z") + Shape().disc(73, 47, 7.5)
+    sh = sh + Shape().fill(f"M 75 {15 - r:.2f} C 53 {15 - r:.2f} 38.5 27 38.5 46 C 38.5 64 51 77 {64 - 0.84 * r:.2f} {90 + 0.54 * r:.2f} "
+                              f"L 67 82 C 58 69 52.5 59 52.5 46 C 52.5 32 60 {15 + r:.2f} 75 {15 + r:.2f} Z") + Shape().disc(73, 47, 7.5)
     sh = sh.tf((k, 0, 0, k, 64 * (1 - k), 64 * (1 - k)))
     if box:
         sh = sh + strk(rr(12, 12, 104, 104, 5), 8)
-    Z(g, sh, INK, bbox=BOX, gloss=False)
+    ambiguous(g, sh)
 
 
+sym("1db21", f"{T.name(0x1DB21)}: two interlaced Xs forming a lattice in satin blue strokes")(
+    lambda g: ambiguous(g, ln(50, 15, 107, 99, 8) + ln(21, 29, 78, 113, 8) + ln(78, 15, 21, 99, 8) + ln(107, 29, 50, 113, 8)))
 sym("1db23", f"{T.name(0x1DB23)}: a satin blue ring with a crescent along its left inner edge around the digit 1")(lunate_one)
 sym("1db28", f"{T.name(0x1DB28)}: a satin blue v with a broad left stem and a ball terminal, whose left arm sweeps round into an enclosing ring")(lambda g: encircled_v(g, False))
 sym("1db29", f"{T.name(0x1DB29)}: a satin blue v with a broad left stem and a ball terminal, whose left arm sweeps round into an enclosing ring, inside a square")(lambda g: encircled_v(g, True))
