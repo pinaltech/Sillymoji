@@ -168,6 +168,12 @@ Follow-up d23-F (28c4ed4b-ca91-42a5-ada8-a80dfe843d47) in `sillymoji-d23-int`, s
 
 **Done**: c6ee2c25 and fe7416f6 on `polish/main`, section in the report, sheet `.svg-loop/polish/eyes-before-after.png`. Mention it at the top of the final report.
 
+## Owner request 2, 25 December: redraw `1faea` (distorted face)
+
+The owner forwarded a critique: eyes should bulge symmetrically and look up, the warp should be a fisheye and not a melted blob, the mouth says queasy instead of shock; ink and gloss "drift". (The image it names doesn't exist, the owner says.)
+Checked against Emojipedia and the file: points 1 to 3 hold, and §06 of the spec orders the mismatch, so it changes too; point 4 doesn't (ink is `#3B1A2E`, both eyes have hero lens and dots).
+Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `-E`, A to D launched at 23:35, E as soon as d23-F has ended. Then the same steps as for the eyes: pick, one more loop, spec-reviewer (§06), own commits, own section in the report.
+
 ## Next steps
 
 1. Review d23 with `subcmp.py` (routine below), land it, report, board.
