@@ -46,11 +46,10 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-int: critic (`notes/crit-3/answer.md`) and spec-reviewer have answered. The 41 spec texts are pasted and committed on `polish/faces-int`. Round 2 of repairs runs: 65dd6a26 (resumed from ca851d02), brief `notes/faces-int/round2.md`, result `round2.png` there. Look at it at 900px, at most one more round, then land (CHANGELOG, report section).
-Rejected from the critic: an uneven `1faea` (owner disliked it), cut pupils on `1f644`, a wider puddle for `1fae0`.
+Faces: **landed**, 990eb3cb and a544df49. Nothing runs any more. All `faces-*`, `d25-*`, `rv-*` worktrees are gone.
+Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
 Parity: `265f` failed with dE 3.9 in the artist's font build; check it in the final build. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 Revisit round: **done**, 23925377 on `polish/main`, section in the report.
-`sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
 
@@ -195,8 +194,8 @@ When it ends:
 
 ## Next steps
 
-1. The faces, as above.
-2. (done)
+1. Report: section "another look at the faces", correct the sections of requests 1 to 3.
+2. The checks that run in `sillymoji-final`.
 3. Section 4 of the prompt: revisit round and text fix are above; whole-set look is done except smileys, extended symbols and extended flags (samples);
    `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
    and don't overwrite the uncommitted ones (if they are still uncommitted at the end, leave `main` where it is and say so in the report).
