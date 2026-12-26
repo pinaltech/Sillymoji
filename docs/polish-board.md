@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-A, faces-B, faces-C, faces-P, faces-R: worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+Launched 26 December: faces-A, faces-B, faces-C, faces-P, faces-R: worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 
 ## Tools of mine, outside the repo
 
