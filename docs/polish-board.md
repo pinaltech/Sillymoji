@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 21, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- **Directory 22, step 4.** Five artists launched. Lanes by code point: A letterlike, enclosed, CJK; B arrows, shapes, media, currency; C terminal cells and Legacy Computing; D scripts, Braille, hexagrams; E miscellaneous symbols.
+- Directories 1 to 21, the letter scale fix, the centring fix (6fb0f051) and the white-edge fix for directory 23 (5d288033) are done and on `polish/main`. `docs/polish-report.md` has their sections.
+- **Directory 22, step 6/7.** All five lanes (about 720 drawn changes) reviewed on both themes, approved and merged in `../worktrees/sillymoji-d22-int` (branch `polish/d22-int`). Regen is clean. Running there: follow-up `d22-F` (brief in `../worktrees/notes/d22-F/brief.md`). `spec-reviewer` in `sillymoji-d22-spec`.
 
 ## Directories
 
@@ -46,8 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-Run 0b5e3782-47c3-4abb-a28d-7601522f1e9b: d22-A to d22-E, worktrees `../worktrees/sillymoji-d22-<lane>`, notes `../worktrees/notes/d22-<lane>/`.
-
+Only the two runs above (labels d22-F and d22 spec in `subagent_status`).
 
 ## Tools of mine, outside the repo
 
