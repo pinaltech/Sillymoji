@@ -47,8 +47,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Lanes running
 
 Faces: **landed**, 990eb3cb and a544df49. Nothing runs any more. All `faces-*`, `d25-*`, `rv-*` worktrees are gone.
-`check:generated` PASSED on a544df49. `build:fonts` runs in the main checkout (then `qa:parity` by itself), after that `build:fonts -- --with-preview`, showcase in `sillymoji-final`. Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
-Parity: `265f` failed with dE 3.9 in the artist's font build; check it in the final build. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+`check:generated` PASSED on a544df49. Parity passes (max 2.33) after repairs of `265f` and `1f47a`. Running detached in the main checkout: `build:fonts`, then `--with-preview` (logs `fonts3.log`, `fonts4.log`, last line `exit N`). The new showcase is commit 733bf334 on `polish/final`: it must not touch the owner's uncommitted files, so it stays on a branch `polish/showcase` on top of `polish/main`. Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
+ Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 Revisit round: **done**, 23925377 on `polish/main`, section in the report.
 
 ## Tools of mine, outside the repo
