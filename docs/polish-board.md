@@ -1,4 +1,4 @@
-Status: done
+Status: running
 
 # Polish board
 
@@ -11,8 +11,12 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-Everything is finished: 25 directories, the revisit round, the owner's four requests, the final checks (`check:generated`, parity, all fonts, showcase) and the report. No agent runs.
-`main` stays at 405e6a6e because the main checkout still has the two uncommitted showcase files. The work is on `polish/main`; `polish/showcase` is one commit ahead with the new showcase. The two commands that finish it are at the top of `docs/polish-report.md`.
+Owner request 5, 26 December, 05:10, word for word: "Fix the limitations as possible with weak emojis. You may use as many agents as possible, ideally all opus 5-6 medium reasoning, like previously."
+
+- The first job is finished (see the top of the report). `main` stays at 405e6a6e because of the two uncommitted showcase files; work goes on `polish/main`; `polish/showcase` is one commit ahead and must be rebuilt at the end.
+- Lanes, made by `../worktrees/tools/weak.py`, worktrees `sillymoji-wk-<L>`, notes `notes/wk-<L>/`: HA HB HC (contest: hands on faces at 16px), GA GB GC (contest: glasses, monocle, star eyes, lying nose), F (font converter: smooth blurs, fading masks), S (small repairs, descriptions), X (weak extended glyphs).
+- Critics `wc-01` to `wc-12` (read-only, one shared worktree `sillymoji-wk-crit`, answers in `notes/wc-NN/answer.md`) look for weak emojis in the whole set. Afterwards: choose the real ones, cut repair lanes, merge everything in `sillymoji-wk-int`, final checks as before (`check:generated`, fonts, parity, showcase), report section, `Status: done`.
+- `../worktrees/tools/small.py` (run with `.venv/bin/python`) shows true 16px renders enlarged, `--base REF` for before and after; `fontview.py` shows a glyph as the font draws it.
 
 ## Directories
 
