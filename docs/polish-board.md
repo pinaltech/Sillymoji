@@ -10,7 +10,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 15 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 16, step 4:** five artists running (lanes from `d15.py 16`).
+- **Directory 16, step 6/7:** lanes approved and merged in `../worktrees/sillymoji-d16-int` (merge 8d675b5a). Follow-up `d16-F` (one hand construction, `261a 261b`, `1f91b 1f91c`, seam of `1f444`) and the `spec-reviewer` are running.
 
 ## Directories
 
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 16, lanes A to E, worktrees `../worktrees/sillymoji-d16-<lane>`, run `91a43c03-b1ff-49b9-977b-df28f9eb4a49`.
+`d16-F` run `bc84a3db-fa46-44d1-bf4d-badbb9bdc960`, `spec-reviewer` run `aadc6d76-ea51-48ee-8823-cd8e15b7bd1a`.
 
 ## Tools of mine, outside the repo
 
