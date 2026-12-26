@@ -131,6 +131,7 @@ SQUARED = {0x1F18B: ("IC", "red"), 0x1F18C: ("PA", "red"), 0x1F18D: ("SA", "red"
 
 # kana and hour squares whose ticks and characters weld when the Black outline is grown
 OPEN_SQUARES = {
+    0x3301, 0x3302, 0x3336, 0x333A,
     0x3304, 0x3307, 0x330E, 0x330F, 0x3310, 0x3311, 0x3313, 0x3315, 0x3316, 0x3318, 0x3319, 0x331A,
     0x331B, 0x331F, 0x3321, 0x3324, 0x3325, 0x3326, 0x332B, 0x332D, 0x332E, 0x3331, 0x3332, 0x3334,
     0x333B, 0x333C, 0x333E, 0x3340, 0x334A, 0x334B, 0x334C, 0x334E, 0x3354, 0x3356, 0x3358, 0x3359,
@@ -139,12 +140,26 @@ OPEN_SQUARES = {
 }
 
 
-# box sizes that give a series one scale; SVG matrices keep two decimals, so each is exact: 0.12 (full stop), 0.1 (parenthesized)
-SERIES_SIZE = {0x2491: 95.64, 0x2492: 91.32, 0x2498: 88.56, 0x249A: 94.68, 0x3229: 95, 0x323F: 95}
+# one scale for a series whose members would each fit their box at another: numbers with a full stop, parenthesized 3229 and
+# 323F, months and days (wave 8)
+SERIES_SCALE = {0x1F100: 0.1969, 0x3229: 0.1044, 0x323F: 0.1044}
+for _a, _b, _s in ((0x2488, 0x2490, 0.1969), (0x2491, 0x249B, 0.1218), (0x32C0, 0x32CB, 0.0822), (0x33E0, 0x33FE, 0.0822)):
+    SERIES_SCALE.update({_cp: _s for _cp in range(_a, _b + 1)})
+
+# characters with an opening under 4px at badge size
+DENSE_KANJI = "資優終適箏演監項後遊勝協配新料解安盗投医双多印幼問夜初株販交金財敗宗休労捕学写点特男有"
+
+
+def kanji_grow(text, other=0.9):
+    """Spec 19.2: kanji grow by 0.9 at most, and dense ones not at all. Kana and jamo take `other`."""
+    if not any(0x4E00 <= ord(c) <= 0x9FFF for c in text):
+        return other
+    return 0 if any(c in DENSE_KANJI for c in text) else 0.9
 
 
 # circled sans-serif digits, one teal family apart from the blue 2460 and navy 2776 series
 RESTYLED = {cp: ("dingnum" if cp < 0x278A else "dingneg", "teal") for cp in range(0x2780, 0x2794)}
+RESTYLED.update({0x327C: ("ball", "teal"), 0x327D: ("ball", "teal")})  # Korean words, in the teal of the circled Hangul
 RESTYLED.update({0x1F10B: ("dingnum", "teal"), 0x1F10C: ("dingneg", "teal")})
 RESTYLED.update({cp: ("sqnum", "navy") for cp in range(0x3248, 0x3250)})
 RESTYLED.update({0x1F12B: ("italic", "teal"), 0x1F12C: ("italic", "teal"), 0x1F18A: ("xsq", "red")})
@@ -154,9 +169,8 @@ def classify(cp):
     """(style, ramp, size, grow, sub, group) for one codepoint."""
     st, ramp, size, grow, sub, group = _classify(cp)
     st, ramp = RESTYLED.get(cp, (st, ramp))
-    if cp in OPEN_SQUARES:
+    if cp in OPEN_SQUARES or 0x3200 <= cp <= 0x3243:
         grow = 0
-    size = SERIES_SIZE.get(cp, size)
     return (st, ramp, size, grow, sub, group)
 
 
@@ -261,7 +275,7 @@ SKIPPED = [cp for cp in NOFONT if cp not in PROC]
 
 
 def proc_style(cp):
-    return ("cells" if cell_rects(cp) else "outlined", "lime" if cell_rects(cp) else "teal", 0, 0, "legacy", "Symbols")
+    return ("cells" if cell_rects(cp) else "outlined", "lime" if cell_rects(cp) else "blue", 0, 0, "legacy", "Symbols")
 
 
 def all_rows():

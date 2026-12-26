@@ -3,12 +3,12 @@
   <desc id="desc-10191">Sillymoji roman uncia sign: a satin brown glyph</desc>
 
   <defs>
-    <mask id="s10191-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M50 -317V-388H521V-317Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.68" stroke-linejoin="round" transform="matrix(0.1953 0 0 0.1953 8.23 132.85)" /></mask>
-    <radialGradient id="s10191-p0-base" gradientUnits="userSpaceOnUse" cx="59.32" cy="61.54" r="69.19" fx="45.3" fy="58.16"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
-    <radialGradient id="s10191-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="72.15" r="43.01"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <clipPath id="s10191-p0-mask"><path d="M 17 59.25 C 17 58.83 17.33 58.5 17.75 58.5 L 110.25 58.5 C 110.67 58.5 111 58.83 111 59.25 L 111 68.75 C 111 69.17 110.67 69.5 110.25 69.5 L 17.75 69.5 C 17.33 69.5 17 69.17 17 68.75 Z" /></clipPath>
+    <radialGradient id="s10191-p0-base" gradientUnits="userSpaceOnUse" cx="59.3" cy="62.24" r="69.56" fx="45.2" fy="59.82"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s10191-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="69.83" r="43.24"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s10191-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s10191-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10191-p0-bounce)" /></g>
+    <g clip-path="url(#s10191-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s10191-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s10191-p0-bounce)" /></g>
   </g>
 </svg>

@@ -3,12 +3,12 @@
   <desc id="desc-323c">Sillymoji parenthesized ideograph supervise: parenthesized ideograph supervise: a satin red glyph</desc>
 
   <defs>
-    <mask id="s323c-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99L223 81C141 -62 125 -203 123 -380C123 -557 141 -698 223 -841ZM777 -841C859 -698 877 -557 877 -380C875 -203 859 -62 777 81L853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859ZM557 -444V-344H792V-444ZM200 -749V-324H521V-414H428V-449H500V-522C521 -505 553 -476 566 -461C584 -488 601 -520 615 -555H809V-656H650C659 -688 667 -722 673 -755L578 -774C564 -686 539 -598 500 -537V-629H428V-659H517V-749ZM305 -414V-449H339V-414ZM305 -554H408V-524H305ZM305 -629V-659H339V-629ZM261 -292V-109H191V-4H813V-109H749V-292ZM357 -109V-197H394V-109ZM484 -109V-197H521V-109ZM611 -109V-197H648V-109Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.5" stroke-linejoin="round" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></mask>
+    <clipPath id="s323c-p0-mask"><path d="M147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99L223 81C141 -62 125 -203 123 -380C123 -557 141 -698 223 -841ZM777 -841C859 -698 877 -557 877 -380C875 -203 859 -62 777 81L853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859ZM557 -444V-344H792V-444ZM200 -749V-324H521V-414H428V-449H500V-522C521 -505 553 -476 566 -461C584 -488 601 -520 615 -555H809V-656H650C659 -688 667 -722 673 -755L578 -774C564 -686 539 -598 500 -537V-629H428V-659H517V-749ZM305 -414V-449H339V-414ZM305 -554H408V-524H305ZM305 -629V-659H339V-629ZM261 -292V-109H191V-4H813V-109H749V-292ZM357 -109V-197H394V-109ZM484 -109V-197H521V-109ZM611 -109V-197H648V-109Z" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></clipPath>
     <radialGradient id="s323c-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s323c-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s323c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s323c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s323c-p0-bounce)" /></g>
+    <g clip-path="url(#s323c-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s323c-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s323c-p0-bounce)" /></g>
   </g>
 </svg>

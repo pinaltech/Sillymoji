@@ -11,8 +11,6 @@ SOLID = (0x13000, 0x130D3, 0x130D7, 0x130E0, 0x130E2, 0x130E5, 0x130EC, 0x130ED,
          0x13188, 0x13189, 0x1318C, 0x1318F, 0x1319B, 0x1319D, 0x131A3, 0x131A4, 0x131A6, 0x1329B, 0x133E2, 0x130FB, 0x13171)
 # Smaller where the full size crowds the rounded corners of the tile.
 SMALL = {0x130A7: 76, 0x13153: 73}
-# symlib writes the glyph matrix to two decimals, which pushes these signs off centre unless corrected.
-CENTRE = (0x130A7, 0x130FB, 0x13153, 0x13171)
 GOLD, NAVY = "#FFCF38", "#2C2E8C"
 
 
@@ -76,6 +74,20 @@ def _cuts(polys, counters, rim, sc):
     return [r for r in out if len(r) > 1 and sum(math.dist(a, b) for a, b in zip(r, r[1:])) * sc > 4]
 
 
+def disc_size(cp, size=78, reach=47):
+    """Box size for a sign on a round disc: corners and wing tips stop short of the ring, so long diagonals shrink."""
+    _, d = symlib.GLYPHS[chr(cp)]
+    x0, y0, x1, y1 = symlib.path_bbox(d)
+    far = max(math.dist(p, ((x0 + x1) / 2, (y0 + y1) / 2)) for s in re.split(r"(?=M)", d) if s.strip() for p in _points(s))
+    return min(size, round(reach / far * max(x1 - x0, y1 - y0), 1))
+
+
+def disc(g):
+    """Terracotta disc of the Phaistos and Linear B signs."""
+    P(g, circ(64, 64, 56), "terra", hem=False, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
+    Z(g, symlib.Shape().ring(64, 64, 52, 2.6), "plum", bbox=(10, 10, 118, 118), op=0.35)
+
+
 # Lighter line where the full weight would close the eye or merge the harp strings.
 OPEN = {0x13079: 4.6, 0x13080: 4.8, 0x13124: 4.6, 0x131B8: 4.4}
 
@@ -128,17 +140,20 @@ def _marks(cp):
     return []
 
 
+def tile(g, cp):
+    """The sign is laid out on a 104px tile and enlarged with it to the 112px of the set."""
+    P(g, rr(8, 8, 112, 112, 26), "navy", sh=True, bbox=(8, 8, 120, 120), gloss=True)
+    g.xf = symlib.S(112 / 104, None, 64, 64)
+    sign(g, cp)
+    g.xf = None
+
+
 def sign(g, cp, size=SIZE, line=LINE, fill_below=2.4):
     """Gold sign on the tile. Signs in SOLID are filled, with their inner walls cut in navy."""
     solid = cp in SOLID
     if cp in OPEN:
         line, fill_below = OPEN[cp], 0.4
     sh, polys, areas, counters, tf, sc = thick(cp, SMALL.get(cp, size), line, fill_below, solid, 2.4 if solid else None)
-    if cp in CENTRE:
-        x, y = zip(*(q for p in polys for q in p))
-        k = round(sc, 2)
-        move = symlib.T(64 - tf[4] - k * (min(x) + max(x)) / 2, 64 - tf[5] - k * (min(y) + max(y)) / 2)
-        sh, tf = sh.tf(move), symlib.mm(move, tf)
     Z(g, sh, "gold", bbox=(22, 22, 106, 106), shine=False, gloss=False)
     marks = _marks(cp)
     if solid and not marks:

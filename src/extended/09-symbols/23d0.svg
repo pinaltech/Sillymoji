@@ -3,12 +3,12 @@
   <desc id="desc-23d0">Sillymoji vertical line extension: vertical line extension: a satin teal glyph</desc>
 
   <defs>
-    <mask id="s23d0-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M223 243V-1019H277V243Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18.4" stroke-linejoin="round" transform="matrix(0.07607 0 0 0.07607 44.98 93.52)" /></mask>
+    <clipPath id="s23d0-p0-mask"><path d="M 56 17.5 C 56 16.66 56.66 16 57.5 16 L 62.5 16 C 63.34 16 64 16.66 64 17.5 L 64 110.5 C 64 111.34 63.34 112 62.5 112 L 57.5 112 C 56.66 112 56 111.34 56 110.5 Z" /></clipPath>
     <radialGradient id="s23d0-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s23d0-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s23d0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23d0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23d0-p0-bounce)" /></g>
+    <g clip-path="url(#s23d0-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s23d0-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s23d0-p0-bounce)" /></g>
   </g>
 </svg>

@@ -3,12 +3,12 @@
   <desc id="desc-3207">Sillymoji parenthesized hangul ieung: parenthesized hangul ieung: a satin red glyph</desc>
 
   <defs>
-    <mask id="s3207-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M501 -641C345 -641 220 -532 220 -385C220 -237 345 -128 501 -128C657 -128 782 -237 782 -385C782 -532 657 -641 501 -641ZM501 -525C589 -525 651 -470 651 -385C651 -299 589 -245 501 -245C413 -245 351 -299 351 -385C351 -470 413 -525 501 -525ZM147 99 223 81C141 -62 122 -203 123 -380C124 -556 141 -698 223 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L777 -841C859 -698 877 -557 877 -380C877 -225 859 -62 777 81Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.5" stroke-linejoin="round" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></mask>
+    <clipPath id="s3207-p0-mask"><path d="M501 -641C345 -641 220 -532 220 -385C220 -237 345 -128 501 -128C657 -128 782 -237 782 -385C782 -532 657 -641 501 -641ZM501 -525C589 -525 651 -470 651 -385C651 -299 589 -245 501 -245C413 -245 351 -299 351 -385C351 -470 413 -525 501 -525ZM147 99 223 81C141 -62 122 -203 123 -380C124 -556 141 -698 223 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L777 -841C859 -698 877 -557 877 -380C877 -225 859 -62 777 81Z" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></clipPath>
     <radialGradient id="s3207-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s3207-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s3207-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3207-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3207-p0-bounce)" /></g>
+    <g clip-path="url(#s3207-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3207-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3207-p0-bounce)" /></g>
   </g>
 </svg>

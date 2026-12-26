@@ -7,10 +7,11 @@
 * The 56 glyphs no font covers yet: quadrant chess pieces, runner/person halves, vehicles and explosions as pixel art, and the
   Unicode 17.0/18.0 additions (accidentals, figured-bass digits, asteroid forms, geometric shapes, legacy pictographs) drawn from the
   code charts."""
+import math
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol
-from waves.wave4_tarot_arcade import sprite, SAUCER
+from waves.wave4_tarot_arcade import sprite, accent, SAUCER
 from waves.wave5_pictographs import tablet, note_flags, FLAGS
 from waves.wave10_block_fill2 import bake, bars, diagonals, frame, outline_shape, slant
 from food.kit import ball
@@ -26,6 +27,7 @@ for _ch, _g in font_data7.GLYPHS.items():
 
 CELL = (22, 22, 106, 106)
 CW = CELL[2] - CELL[0]
+CELL_D = "M 21.6 21.6 H 106.4 V 106.4 H 21.6 Z"  # with the 0.4px every cell piece grows
 
 
 def term(g):
@@ -42,7 +44,9 @@ def adw(g, cp):
     if cp not in T.ADW_WHOLE and (cp in T.ADW_KEEP or bb[0] - fx0 < edge or fx1 - bb[2] < edge or bb[1] - fy0 < edge or fy1 - bb[3] < edge):
         sx, sy = CW / (fx1 - fx0), CW / (fy1 - fy0)
         tf = mm(TR(CELL[0], CELL[1]), mm(S(sx, sy), TR(-fx0, -fy0)))
-        Z(g, Shape()._add("fill", f'd="{d}"', bb, 0.8 / min(sx, sy), tf), "lime", bbox=CELL, gloss=False)
+        # the font runs diagonals past the corners of the cell, almost onto the tablet rim
+        over = max(fx0 - bb[0], bb[2] - fx1) * sx > 0.6 or max(fy0 - bb[1], bb[3] - fy1) * sy > 0.6
+        Z(g, Shape()._add("fill", f'd="{d}"', bb, 0.8 / min(sx, sy), tf), "lime", bbox=CELL, gloss=False, clip=CELL_D if over else None)
     elif T.ADW_WHOLE.get(cp):
         w, h = T.ADW_WHOLE[cp]
         d = bake(d, lambda x: 64 + (x - (bb[0] + bb[2]) / 2) * w / (bb[2] - bb[0]), lambda y: 64 + (y - (bb[1] + bb[3]) / 2) * h / (bb[3] - bb[1]))
@@ -185,11 +189,19 @@ sym("1cc46", "speckle fill frame-1: an even lime speckle of single pixels on a p
 sym("1cc47", "speckle fill frame-2: the lime speckle shifted by two pixels on a plum terminal tablet")(lambda g: speckle(g, 2))
 
 
+def saltire_d(reach, r):
+    """Contour of two crossed round-ended bars of half width r."""
+    d = []
+    for a in (45, 135, 225, 315):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        d.append(f"{64 + r * (c + s):.2f} {64 + r * (s - c):.2f} L" + arc(64 + reach * c, 64 + reach * s, r, a - 90, a + 90)[1:])
+    return "M " + " L ".join(d) + " Z"
+
+
 @sym("1fbcb", "white cross mark: a thick lime outlined saltire on a plum terminal tablet")
 def _(g):
     term(g)
-    Z(g, ln(34, 34, 94, 94, 22) + ln(94, 34, 34, 94, 22), "lime", bbox=CELL, gloss=False)
-    P(g, ln(34, 34, 94, 94, 9) + ln(94, 34, 34, 94, 9), "plum", sh=False, bbox=CELL, flat=True)
+    Z(g, Shape().fill(saltire_d(42.43, 11) + " " + saltire_d(42.43, 4.5), eo=True), "lime", bbox=CELL, gloss=False)
 
 
 @sym("1fbcd", "black small up-pointing chevron: a small solid lime chevron on a plum terminal tablet")
@@ -237,9 +249,19 @@ SPRITES = [
     (0x1CDFF, BOOM3, {"#": "orange", "o": "yellow"}, 0, False),
     (0x1CEB2, OLD_PC, {"#": "alloy", "o": "teal", "e": "slate"}, 0, False),
 ]
+
+
+def pixels(g, rows, pal, rot=0, flip=False, cell=9):
+    """Accents and eyes as in wave 4: matching parts keep one colour across the sprite. An alloy body is paint or plastic, so it takes no hotspot."""
+    # openings, eyes, and parts of one to three cells, on which a whole gradient would show
+    flats = {k: RAMPS[r]["core"] for k, r in pal.items() if r in ("plum", "slate", "pink") and k != "#" or (k, r) in (("e", "yellow"), ("l", "green"))}
+    ramps = {k: dict(RAMPS[r]) if r == "alloy" and k == "#" else r if k == "#" or r in ("gunmetal", "teal") else accent(r) for k, r in pal.items()}
+    sprite(g, rows, ramps, rot, flip, cell=cell, flats=flats)
+
+
 for _cp, _rows, _pal, _rot, _flip in SPRITES:
     sym(f"{_cp:x}", f"{T.name(_cp)}: a chunky pixel-art sprite in satin {_pal['#']} blocks")(
-        lambda g, rows=_rows, pal=_pal, rot=_rot, flip=_flip: sprite(g, rows, pal, rot, flip))
+        lambda g, rows=_rows, pal=_pal, rot=_rot, flip=_flip: pixels(g, rows, pal, rot, flip))
 sym("1cdfa", f"{T.name(0x1CDFA)}: a small chunky pixel-art airplane in satin blue blocks")(lambda g: sprite(g, PLANE, {"#": "blue"}, 0, False, cell=6))
 
 # ------------------------------------------------------------------------------ Unicode 17/18 legacy pictographs
@@ -265,7 +287,7 @@ TREE = [
     "....eeee....",
     ".....ee.....",
     ".....ee....."]
-APPLE = [".....e......", "......e##...", "...##e#.....", "..########..", ".##########.", ".####o#####.", ".##########.", ".##########.",
+APPLE = [".....e......", "......ell...", "...##e#.....", "..########..", ".##########.", ".####o#####.", ".##########.", ".##########.",
          "..########..", "...##..##..."]
 CHERRY = [
     "..........ee",
@@ -284,9 +306,9 @@ BERRY = [".....ee.....", "...eeeeee...", "..########..", ".##o###o###.", ".#####
          "....####....", ".....##....."]
 for _cp, _rows, _pal in ((0x1CCFA, SNAKE, {"#": "green", "e": "yellow"}), (0x1CCFB, SAUCER, {"#": "purple", "o": "yellow"}),
                          (0x1CCFC, NOSE, {"#": "orange", "e": "plum"}), (0x1CEBA, FRAGILE, {"#": "blue"}), (0x1CEBB, OFFICE, {"#": "alloy", "o": "yellow", "e": "brown"}),
-                         (0x1CEBC, TREE, {"#": "green", "e": "brown"}), (0x1CEBD, APPLE, {"#": "red", "o": "pink", "e": "brown"}),
+                         (0x1CEBC, TREE, {"#": "green", "e": "brown"}), (0x1CEBD, APPLE, {"#": "red", "o": "pink", "e": "brown", "l": "green"}),
                          (0x1CEBE, CHERRY, {"#": "red", "o": "pink", "e": "green"}), (0x1CEBF, BERRY, {"#": "red", "o": "yellow", "e": "green"})):
-    sym(f"{_cp:x}", f"{T.name(_cp)}: a chunky pixel-art sprite in satin {_pal['#']} blocks")(lambda g, rows=_rows, pal=_pal: sprite(g, rows, pal))
+    sym(f"{_cp:x}", f"{T.name(_cp)}: a chunky pixel-art sprite in satin {_pal['#']} blocks")(lambda g, rows=_rows, pal=_pal: pixels(g, rows, pal))
 
 
 # ------------------------------------------------------------------------------ Unicode 17/18 music
@@ -388,10 +410,10 @@ def _(g):
 
 ASTRO = (14, 14, 114, 114)
 sym("1f777", "vesta form two: a satin red square box with two outward curled horns on a short stem")(
-    lambda g: Z(g, strk(rr(32, 68, 64, 42, 2), 9) + ln(64, 68, 64, 42, 9) + strk("M 20 50 " + arc(42, 42, 22, 180, 360, move=False), 9)
+    lambda g: Z(g, strk(rr(32, 68, 64, 42, 2), 9) + ln(64, 66, 64, 42, 9) + strk("M 20 50 L 20 42 " + arc(42, 42, 22, 180, 360, move=False), 9)
                 + strk(arc(86, 42, 22, 180, 360) + " L 108 50", 9), "red", bbox=ASTRO))
 sym("1f778", "astraea form two: a satin teal barbed arc on a crossed stem that ends in a small ring")(
-    lambda g: Z(g, strk(arc(64, 58, 44, 180, 360), 9) + ln(20, 58, 33, 47, 8) + ln(108, 58, 95, 47, 8) + ln(64, 14, 64, 91, 9)
+    lambda g: Z(g, strk(arc(64, 58, 44, 180, 360), 9) + ln(20, 58, 33, 47, 8) + ln(108, 58, 95, 47, 8) + ln(64, 14, 64, 89, 9)
                 + ln(46, 76, 82, 76, 9) + Shape().ring(64, 102, 11, 8), "teal", bbox=ASTRO))
 sym("1f779", "hygiea form two: a satin green serpentine stroke with a six-point asterisk at the upper right")(
     lambda g: Z(g, strk("M 20 42 C 20 28 30 20 43 20 C 56 20 64 29 64 41 C 64 54 52 58 41 62 C 28 67 22 73 22 83 C 22 93 30 99 39 99 "
@@ -417,9 +439,9 @@ sym("1f7db", "bullet in double circle: two satin orange rings around a solid ora
 sym("1f7f1", "circle with double vertical and horizontal line: a satin orange ring crossed by two vertical bars and one horizontal bar")(
     lambda g: Z(g, Shape().ring(64, 64, 44, 8) + ln(56, 20, 56, 108, 6) + ln(72, 20, 72, 108, 6) + ln(20, 64, 108, 64, 6), "orange", bbox=GEO))
 sym("1f7f2", "double circle with double horizontal line: two satin orange rings crossed by two horizontal bars")(
-    lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 30, 6) + ln(16, 56, 112, 56, 6) + ln(16, 72, 112, 72, 6), "orange", bbox=GEO))
-sym("1f7f3", "circled bottom right oblique half black circle: a satin orange ring around a disc whose lower right half is filled")(
-    lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 26, 5) + Shape().fill(arc(64, 64, 26, -45, 135) + " Z"), "orange", bbox=GEO))
+    lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().ring(64, 64, 30, 6) + ln(18.7, 56, 109.3, 56, 6) + ln(18.7, 72, 109.3, 72, 6), "orange", bbox=GEO))
+sym("1f7f3", "circled bottom right oblique half black circle: a satin orange ring around a solid half disc on its lower right side")(
+    lambda g: Z(g, Shape().ring(64, 64, 46, 7) + Shape().fill(arc(64, 64, 34, -45, 135) + " Z", 1.5), "orange", bbox=GEO))
 
 
 def half_disc(g, cx, a0):
@@ -460,9 +482,9 @@ sym("1f7fb", "white square with top half bisected: a satin teal square outline w
     lambda g: Z(g, strk(rr(22, 22, 84, 84, 6), 8) + ln(64, 22, 64, 64, 7) + ln(22, 64, 106, 64, 7), "teal", bbox=GEO))
 sym("1f7fc", "white square with horizontal and vertical bisecting lines: a satin teal square outline quartered by a cross")(
     lambda g: Z(g, strk(rr(22, 22, 84, 84, 6), 8) + ln(64, 22, 64, 106, 7) + ln(22, 64, 106, 64, 7), "teal", bbox=GEO))
-sym("1f7fd", "lower left flattened right triangle: a low satin green right triangle with its right angle at the lower left")(
-    lambda g: Z(g, pol([(18, 58), (18, 100), (110, 100)], 4), "green", bbox=GEO))
-sym("1f7fe", "lower right flattened right triangle: a low satin green right triangle with its right angle at the lower right")(
-    lambda g: Z(g, pol([(110, 58), (110, 100), (18, 100)], 4), "green", bbox=GEO))
-sym("1f7ff", "rhombus: a satin purple rhombus leaning to the right")(
-    lambda g: Z(g, pol([(40, 30), (112, 30), (88, 98), (16, 98)], 5), "purple", bbox=GEO))
+sym("1f7fd", "lower left flattened right triangle: the satin green outline of a low right triangle with its right angle at the lower left")(
+    lambda g: Z(g, strk("M 22 62 V 96 H 96.4 Z", 8), "green", bbox=GEO))
+sym("1f7fe", "lower right flattened right triangle: the satin green outline of a low right triangle with its right angle at the lower right")(
+    lambda g: Z(g, strk("M 106 62 V 96 H 31.6 Z", 8), "green", bbox=GEO))
+sym("1f7ff", "rhombus: a satin purple rhombus outline leaning to the right")(
+    lambda g: Z(g, strk("M 42.8 34.5 H 105.6 L 84.8 93.5 H 22.4 Z", 9), "purple", bbox=GEO))

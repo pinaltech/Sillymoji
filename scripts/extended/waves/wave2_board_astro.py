@@ -161,8 +161,9 @@ def _(g):
 
 @sym("1f6c7", "prohibited sign: a thick red ring with a diagonal slash over a soft pearl disc")
 def _(g):
-    P(g, circ(64, 64, 46), "pearl", sh=False, bbox=(18, 18, 110, 110), gloss=False, op=0.9)
-    Z(g, Shape().ring(64, 64, 46, 14) + ln(31, 31, 97, 97, 14), "red", bbox=(10, 10, 118, 118))
+    # the proportions of 1f6ab; the slash ends under the ring
+    P(g, circ(64, 64, 51), "pearl", sh=False, bbox=(18, 18, 110, 110), gloss=False)
+    Z(g, Shape().ring(64, 64, 48, 11.5) + ln(30.1, 30.1, 97.9, 97.9, 11.5), "red", bbox=(10, 10, 118, 118))
 
 
 # ------------------------------------------------------------------------------ cultural / occult
@@ -192,7 +193,7 @@ def pentagram(g, ramp, inverted):
 
 
 sym("26e4", "pentagram: a plum-purple five-pointed pentagram pointing up, drawn in thick satin lines")(lambda g: pentagram(g, "purple", False))
-sym("26e7", "inverted pentagram: a red five-pointed pentagram pointing down, drawn in thick satin lines")(lambda g: pentagram(g, "red", True))
+sym("26e7", "inverted pentagram: a purple five-pointed pentagram pointing down, drawn in thick satin lines")(lambda g: pentagram(g, "purple", True))
 
 
 @sym("2624", "caduceus: a gold winged staff entwined by two green snakes whose heads face each other under the wings")
@@ -259,9 +260,10 @@ def _(g):
     Z(g, strk(arc(cx, cy, r, 0, 180), 9) + ln(cx, cy + r, cx, 114, 9) + ln(44, 98, 72, 98, 9), "pink", bbox=(36, 56, 80, 120))
 
 
-@sym("20bf", "bitcoin sign: a glossy orange coin ball with a pearl tilted capital B crossed by two short vertical strokes")
+@sym("20bf", "bitcoin sign: a glossy orange coin ball with a pearl tilted capital B crossed by two short vertical strokes, inside a thin pearl ring")
 def _(g):
     ball(g, 64, 64, 56, "orange", sh=False, crown=0.6)
+    Z(g, Shape().ring(64, 64, 47, 3.2), "pearl", bbox=(14, 14, 114, 114), op=0.5)
     b = text_shape("B", 64, 64, 50, "cap", 2.0) + ln(56, 26, 56, 38, 5.5) + ln(72, 26, 72, 38, 5.5) + ln(56, 90, 56, 102, 5.5) + ln(72, 90, 72, 102, 5.5)
     P(g, b.tf(R(14, 64, 64)), "pearl", sh=False, bbox=(36, 20, 92, 108), gloss=False, flat=True)
 
@@ -310,7 +312,7 @@ def _(g):
 
 @sym("2647", "pluto: the purple PL monogram, a P standing on the baseline bar of an L")
 def _(g):
-    Z(g, ln(38, 17, 38, 110, 13) + strk("M 38 17 H 66 C 100 17 100 68 66 68 H 38", 13) + ln(38, 110, 94, 110, 13), "purple", bbox=(31, 10, 101, 117))
+    Z(g, ln(36.5, 15.5, 36.5, 111.5, 10) + strk("M 36.5 15.5 H 66 C 102 15.5 102 69 66 69 H 36.5", 10) + ln(36.5, 111.5, 95.5, 111.5, 10), "purple", bbox=(31, 10, 101, 117))
 
 
 @sym("263c", "white sun with rays: a gold sun drawn as a thick ring around a pale centre with twelve rounded rays")

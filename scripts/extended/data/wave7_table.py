@@ -10,8 +10,9 @@ FONTED = [
     (0x2E18, NSB, "orange", "bare", 92, 1.0), (0x2E2E, NSB, "orange", "bare", 92, 1.0), (0x203B, NSB, "red", "bare", 92, 1.0), (0x2042, NSB, "gold", "bare", 108, 1.0),
     (0x2103, NSB, "blue", "bare", 96, 1.0), (0x2109, NSB, "red", "bare", 96, 1.0), (0x2120, NSB, "teal", "bare", 96, 1.0), (0x2116, NSB, "purple", "bare", 96, 1.0),
     (0x212E, NSB, "green", "bare", 92, 1.0),
-    (0x2400, S2, "lime", "term", 70, 0.8), (0x2407, S2, "lime", "term", 70, 0.8), (0x2408, S2, "lime", "term", 70, 0.8), (0x241B, S2, "lime", "term", 70, 0.8),
-    (0x2421, S2, "lime", "term", 70, 0.8), (0x2423, S2, "lime", "term", 70, 0.8), (0x2424, S2, "lime", "term", 70, 0.8),
+    # lettered control pictures share the size of wave 13
+    (0x2400, S2, "lime", "term", 88, 1.2), (0x2407, S2, "lime", "term", 88, 1.2), (0x2408, S2, "lime", "term", 88, 1.2), (0x241B, S2, "lime", "term", 88, 1.2),
+    (0x2421, S2, "lime", "term", 88, 1.2), (0x2423, S2, "lime", "term", 70, 0.8), (0x2424, S2, "lime", "term", 88, 1.2),
     (0x232B, S2, "blue", "bare", 100, 1.4), (0x2326, S2, "blue", "bare", 100, 1.4), (0x2327, S2, "blue", "bare", 100, 1.4), (0x23CE, S2, "blue", "bare", 100, 1.4),
     (0x2397, SM, "blue", "bare", 100, 1.4), (0x2398, SM, "blue", "bare", 100, 1.4), (0x2316, S2, "red", "bare", 100, 3.4), (0x2315, SM, "blue", "bare", 100, 1.4),
     (0x237E, S2, "gold", "bare", 100, 1.4), (0x23DB, SM, "orange", "bare", 100, 1.4), (0x2300, SM, "blue", "bare", 100, 1.4),
@@ -25,7 +26,7 @@ FONTED = [
     (0x1F757, SM, "purple", "bare", 100, 1.2), (0x1F759, SM, "brick", "bare", 100, 1.2), (0x1F755, SM, "yellow", "bare", 100, 1.2), (0x1F756, SM, "brown", "bare", 100, 1.2),
 ]
 for _c in (0x10080, 0x10081, 0x10082, 0x10085, 0x10087, 0x10089, 0x1008B, 0x1008D, 0x1008E, 0x10090, 0x10096, 0x1009A, 0x1009B, 0x1009D, 0x100CC, 0x100CF, 0x100D8, 0x100DE, 0x100E0, 0x100E6):
-    FONTED.append((_c, LB, "plum", "disc", 66, 2.0))
+    FONTED.append((_c, LB, "plum", "disc", 78, 2.0))
 
 SUB = {}
 for _i, _r in enumerate(FONTED):

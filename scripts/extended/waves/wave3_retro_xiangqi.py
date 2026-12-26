@@ -47,7 +47,7 @@ def _(g):
 
 @sym("2387", "alternative key: a blue alternate-key glyph, a low bar stepping up to a high bar that ends in an open triangle, beside a separate low bar")
 def _(g):
-    s = strk("M 13 99 H 39 L 66 52 H 82", 11) + strk("M 82 32 L 116 52 L 82 72 Z", 10) + ln(70, 99, 115, 99, 11)
+    s = strk("M 13 99 H 39 L 66 52 H 80", 11) + strk("M 82 32 L 116 52 L 82 72 Z", 10) + ln(70, 99, 115, 99, 11)
     Z(g, s, "blue", bbox=(7, 26, 121, 105), gloss=False)
 
 
@@ -234,15 +234,25 @@ sym("1f703", "alchemical symbol for earth: a brown downward triangle crossed by 
 sym("1f704", "alchemical symbol for water: a blue downward triangle")(lambda g: tri(g, False, False, "blue"))
 
 
-@sym("1f71a", "alchemical symbol for gold: a gold ring with a centre dot, like a small sun")
+# both follow the 18.0 code chart; the sun and the crescent are 2609 and 263d
+@sym("1f71a", "alchemical symbol for gold: a gold ring with two straight lines running from its sides to one point at the upper right")
 def _(g):
-    Z(g, Shape().ring(64, 64, 44, 12), "gold", bbox=(14, 14, 114, 114))
-    P(g, circ(64, 64, 10), "gold", sh=False, bbox=(54, 54, 74, 74), gloss=True)
+    x, y, r, tip = 38.5, 89.5, 20, (109.5, 18.5)
+    half = math.degrees(math.acos(r / math.dist((x, y), tip)))
+    sh = Shape().ring(x, y, r, 11)
+    for side in (-half, half):  # tangent points
+        a = math.radians(-45 + side)
+        sh = sh + ln(x + r * math.cos(a), y + r * math.sin(a), *tip, 11)
+    Z(g, sh, "gold", bbox=(14, 14, 114, 114), shine=False)
 
 
-@sym("1f71b", "alchemical symbol for silver: a silver crescent moon")
+@sym("1f71b", "alchemical symbol for silver: a silver ring with three small rings around it, one on top and two at the lower sides")
 def _(g):
-    P(g, crescent_d(60, 64, 52, 90, 44), "alloy", sh=False, bbox=(8, 12, 80, 116), gloss=True, crown=0.6)
+    sh = Shape().ring(64, 74, 28, 10.5)
+    for deg in (-90, 30, 150):
+        a = math.radians(deg)
+        sh = sh.ring(64 + 40.5 * math.cos(a), 74 + 40.5 * math.sin(a), 12.5, 10.5)
+    Z(g, sh, "alloy", bbox=(14, 14, 114, 114), gloss=False)  # the small hole would cut the glint in two
 
 
 @sym("1f70d", "alchemical symbol for sulfur: a yellow upward triangle over a cross")
@@ -424,7 +434,7 @@ def _(g):
 @sym("1f5f9", "ballot box with bold check: a pearl rounded checkbox with a slate-blue border and a bold green check mark")
 def _(g):
     box(g)
-    Z(g, strk("M 36 66 L 56 86 L 96 36", 15), "green", bbox=(26, 26, 106, 96))
+    Z(g, strk("M 39 68 L 57 86 L 89 43", 14), "green", bbox=(26, 26, 106, 96))
 
 
 @sym("237b", "not check mark: a green check mark whose long arm is crossed out by a short red bar")
@@ -458,12 +468,14 @@ def _(g):
 
 @sym("2629", "cross of Jerusalem: a gold potent cross with T-shaped arm ends and four small crosses in its corners")
 def _(g):
-    s = ln(64, 22, 64, 106, 12) + ln(22, 64, 106, 64, 12)
+    s = ln(64, 24, 64, 104, 12) + ln(24, 64, 104, 64, 12)
     for x, y, dx, dy in ((64, 22, 1, 0), (64, 106, 1, 0), (22, 64, 0, 1), (106, 64, 0, 1)):
         s = s + ln(x - 14 * dx, y - 14 * dy, x + 14 * dx, y + 14 * dy, 10)
-    for x, y in ((36, 36), (92, 36), (36, 92), (92, 92)):
-        s = s + ln(x - 8, y, x + 8, y, 6) + ln(x, y - 8, x, y + 8, 6)
     Z(g, s, "gold", bbox=(8, 8, 120, 120))
+    small = Shape()
+    for x, y in ((36, 36), (92, 36), (36, 92), (92, 92)):
+        small = small + ln(x - 8, y, x + 8, y, 6) + ln(x, y - 8, x, y + 8, 6)
+    Z(g, small, "gold", bbox=(8, 8, 120, 120), shine=False)  # the metal hotspot bleached the upper left one
 
 
 # ------------------------------------------------------------------------------ 6. Xiangqi U+1FA60-1FA6D

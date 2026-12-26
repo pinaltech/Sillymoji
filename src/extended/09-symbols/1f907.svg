@@ -3,9 +3,9 @@
   <desc id="desc-1f907">Sillymoji left half circle: a satin teal left half circle, an open arc facing right</desc>
 
   <defs>
-    <mask id="s1f907-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 78 104 C 55.91 104 38 86.09 38 64 C 38 41.91 55.91 24 78 24" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <radialGradient id="s1f907-p0-base" gradientUnits="userSpaceOnUse" cx="55.4" cy="49.28" r="68.08" fx="47.6" fy="29.04"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
-    <radialGradient id="s1f907-p0-bounce" gradientUnits="userSpaceOnUse" cx="58" cy="112.76" r="42.32"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
+    <mask id="s1f907-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 89.61 112 Q 77.95 112 68.53 108.46 Q 59.11 104.92 52.34 98.46 Q 45.57 92.01 41.98 83.21 Q 38.39 74.41 38.39 64 Q 38.39 53.48 41.98 44.74 Q 45.57 35.99 52.34 29.54 Q 59.11 23.08 68.53 19.54 Q 77.95 16 89.61 16 V 22.87 Q 76.18 22.87 66.34 28.13 Q 56.5 33.39 51.14 42.66 Q 45.78 51.92 45.78 63.9 Q 45.78 72.43 48.85 79.88 Q 51.92 87.32 57.65 93 Q 63.38 98.67 71.44 101.85 Q 79.51 105.02 89.61 105.02 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" /></mask>
+    <radialGradient id="s1f907-p0-base" gradientUnits="userSpaceOnUse" cx="61.37" cy="48.42" r="72.08" fx="53.48" fy="26.99"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
+    <radialGradient id="s1f907-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="115.62" r="44.8"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">

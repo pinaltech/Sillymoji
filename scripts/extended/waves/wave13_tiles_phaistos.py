@@ -5,12 +5,15 @@ Outlines are SIL OFL Noto glyphs (extract.py --target fonts8 -> font_data8.py); 
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji
 from waves.wave2_board_astro import Z
+from waves import hiero
 from waves.wave5_pictographs import tablet
+from waves.wave10_enclosed import SQUARE_CUT, spaced_out
 from objlib import *  # noqa: F401,F403
 from reg import sym
 import symlib
 from data import font_data8
 from data import wave13_table as T
+from data.wave10_table import kanji_grow
 
 for _ch, _g in font_data8.GLYPHS.items():
     symlib.GLYPHS.setdefault(_ch, _g)
@@ -30,7 +33,7 @@ for _cp in T.RIS:
 
 def squared(g, text, ramp):
     P(g, rr(8, 8, 112, 112, 26), ramp, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-    kanji(g, text, 64, 64, 70 if len(text) == 1 else 82, "pearl", 1.8)
+    kanji(g, text.translate(SQUARE_CUT), 64, 64, 70 if len(text) == 1 else 82, "pearl", kanji_grow(text))
 
 
 for _cp, _r in T.SQ_CJK.items():
@@ -38,12 +41,18 @@ for _cp, _r in T.SQ_CJK.items():
     sym(f"{_cp:x}", f"{T.name(_cp)}: a {_r} rounded square carrying {_t} in pearl")(lambda g, t=_t, r=_r: squared(g, t, r))
 
 
+# outline weight where beads, stripes and folds would close at the 2.8 of the rest
+PH_BUSY = {0x101F2: 1.6, 0x101D3: 2.4, 0x101D4: 2.4, 0x101D5: 1.6, 0x101DC: 1.8, 0x101E3: 2.0, 0x101E4: 1.8, 0x101E7: 1.4, 0x101F3: 1.8, 0x101F4: 2.0, 0x101F9: 1.8,
+           0x101FA: 1.8, 0x101FC: 2.0}
+
+
 def phaistos(g, cp):
-    P(g, circ(64, 64, 56), "terra", hem=False, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-    Z(g, Shape().ring(64, 64, 48, 2.6), "plum", bbox=(14, 14, 114, 114), op=0.35)
+    hiero.disc(g)
     # the combining oblique stroke is a tiny tick in the font; give it the size of a full sign
-    size = 40 if cp == 0x101FD else 66
-    P(g, text_shape(chr(cp), 64, 64, size, "box", 2.0 if cp != 0x101FD else 4.0), "plum", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
+    size, grow = (40, 4.0) if cp == 0x101FD else (hiero.disc_size(cp), PH_BUSY.get(cp, 2.8))
+    # the woman's face and the club's head would keep pinholes under 1px
+    sign = hiero.thick(cp, size, 0, 1.0, grow=grow)[0] if cp in (0x101D5, 0x101D9) else text_shape(chr(cp), 64, 64, size, "box", grow)
+    P(g, sign, "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
 
 
 for _cp in T.PHAISTOS:
@@ -70,7 +79,7 @@ for _cp in T.OCR:
 
 for _cp, _r in T.CJK_MARKS.items():
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin {_r} glyph")(
-        lambda g, cp=_cp, r=_r: Z(g, text_shape(chr(cp), 64, 64, 96, "box", 1.4), r, bbox=(14, 14, 114, 114)))
+        lambda g, cp=_cp, r=_r: Z(g, spaced_out(chr(cp), 96, 1.4) if cp == 0x3037 else text_shape(chr(cp), 64, 64, 96, "box", 1.4), r, bbox=(14, 14, 114, 114)))
 
 
 # ------------------------------------------------------------------------------ Unicode 16 delete forms (no font yet)
@@ -108,7 +117,8 @@ def letterlike(g, cp):
     r = T.TABLET.get(cp)
     if r:
         tablet(g)
-        Z(g, text_shape(chr(cp), 64, 64, 76, "box", 1.6), r, bbox=(20, 20, 108, 108))
+        # the font sets A and X of FAX closer than the stroke grows
+        Z(g, spaced_out(chr(cp), 76, 1.6, 2) if cp == 0x213B else text_shape(chr(cp), 64, 64, 76, "box", 1.6), r, bbox=(20, 20, 108, 108))
     else:
         ramp = T.letterlike_ramp(cp)
         grow = 1.6 + SCRIPT_WEIGHT.get(cp, 0)

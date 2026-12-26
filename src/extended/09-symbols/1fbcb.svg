@@ -9,12 +9,9 @@
     <clipPath id="s1fbcb-ic2"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
     <filter id="s1fbcb-blur-11" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <mask id="s1fbcb-drm3" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="#FFFFFF" /><g transform="translate(-3 -3.4)" filter="url(#s1fbcb-blur-11)"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="#0A0006" /></g></mask>
-    <mask id="s1fbcb-p3-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 34 34 L 94 94" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" /><path d="M 94 34 L 34 94" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" /></mask>
+    <mask id="s1fbcb-p3-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 79.56 64.00 L 101.78 86.22 C 106.08 90.52 106.08 97.48 101.78 101.78 C 97.48 106.08 90.52 106.08 86.22 101.78 L 64.00 79.56 L 41.78 101.78 C 37.48 106.08 30.52 106.08 26.22 101.78 C 21.92 97.48 21.92 90.52 26.22 86.22 L 48.44 64.00 L 26.22 41.78 C 21.92 37.48 21.92 30.52 26.22 26.22 C 30.52 21.92 37.48 21.92 41.78 26.22 L 64.00 48.44 L 86.22 26.22 C 90.52 21.92 97.48 21.92 101.78 26.22 C 106.08 30.52 106.08 37.48 101.78 41.78 Z M 70.36 64.00 L 97.18 90.82 C 98.94 92.58 98.94 95.43 97.18 97.18 C 95.43 98.94 92.58 98.94 90.82 97.18 L 64.00 70.36 L 37.18 97.18 C 35.42 98.94 32.57 98.94 30.82 97.18 C 29.06 95.43 29.06 92.58 30.82 90.82 L 57.64 64.00 L 30.82 37.18 C 29.06 35.42 29.06 32.57 30.82 30.82 C 32.57 29.06 35.42 29.06 37.18 30.82 L 64.00 57.64 L 90.82 30.82 C 92.58 29.06 95.43 29.06 97.18 30.82 C 98.94 32.57 98.94 35.42 97.18 37.18 Z" fill-rule="evenodd" fill="#FFFFFF" /></mask>
     <radialGradient id="s1fbcb-p3-base" gradientUnits="userSpaceOnUse" cx="59.8" cy="50.56" r="62.16" fx="47.2" fy="32.08"><stop offset="0%" stop-color="#B6EB3F" /><stop offset="26%" stop-color="#B6EB3F" /><stop offset="58%" stop-color="#84D445" /><stop offset="86%" stop-color="#5CC24A" /><stop offset="100%" stop-color="#2B9557" /></radialGradient>
     <radialGradient id="s1fbcb-p3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
-    <mask id="s1fbcb-p4-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 34 34 L 94 94" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 94 34 L 34 94" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></mask>
-    <linearGradient id="s1fbcb-p4-base" gradientUnits="userSpaceOnUse" x1="22" y1="22" x2="106" y2="106"><stop offset="0%" stop-color="#6B5066" /><stop offset="45%" stop-color="#43283D" /><stop offset="100%" stop-color="#3B1A2E" /></linearGradient>
-    <radialGradient id="s1fbcb-p4-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
@@ -28,8 +25,5 @@
   </g>
   <g id="layer-p3">
     <g mask="url(#s1fbcb-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fbcb-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fbcb-p3-bounce)" /></g>
-  </g>
-  <g id="layer-p4">
-    <g mask="url(#s1fbcb-p4-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fbcb-p4-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fbcb-p4-bounce)" /></g>
   </g>
 </svg>

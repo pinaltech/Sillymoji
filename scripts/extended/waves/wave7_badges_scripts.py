@@ -8,6 +8,7 @@ from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
 from waves.wave4_tarot_arcade import sprite  # noqa: F401
 from waves.wave5_pictographs import tablet
 from waves.wave2_board_astro import badge_line
+from waves import hiero
 from objlib import *  # noqa: F401,F403
 import animals.bird  # noqa: F401
 import animals.sea  # noqa: F401
@@ -15,6 +16,7 @@ from reg import REG, sym
 import symlib
 from data import font_data3
 from data import wave7_table as T
+from data.wave10_table import kanji_grow
 
 symlib.GLYPHS.update(font_data3.GLYPHS)
 N = T.name_of
@@ -32,15 +34,14 @@ for _cp, _r, _k in T.CJK:
         ch = T.cjk_char(cp)
         if k == "circle":
             ball(g, 64, 64, 56, r, sh=False, crown=0.6, **({"shine": False} if r == "gold" else {}))
-            Z(g, Shape().ring(64, 64, 47, 3.4), "pearl", bbox=(14, 14, 114, 114), op=0.55)
-            kanji(g, ch, 64, 64, 58, "pearl", 1.8)
+            kanji(g, ch, 64, 64, 58, "pearl", kanji_grow(ch))
         elif k == "square":
             P(g, rr(8, 8, 112, 112, 26), r, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-            kanji(g, ch, 64, 64, 70, "pearl", 1.8)
+            kanji(g, ch, 64, 64, 70, "pearl", kanji_grow(ch))
         else:
             P(g, rr(8, 8, 112, 112, 30), "honey", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             I(g, Shape().stroke("M 29 28 L 18 39 V 89 L 29 100", 7.5) + Shape().stroke("M 99 28 L 110 39 V 89 L 99 100", 7.5), "#6E3A26")
-            kanji(g, ch, 64, 64, 58, "chessb", 1.6)
+            kanji(g, ch, 64, 64, 58, "chessb", kanji_grow(ch))
     sym(f"{_cp:x}", f"{N(_cp)}: a {'' + _r + ' ball' if _k == 'circle' else '' + _r + ' rounded square' if _k == 'square' else 'honey tortoise-shell tile with brackets'} carrying the character {T.cjk_char(_cp)}")(_cj)
 
 # ------------------------------------------------------------------------------ 3. more arcade sprites
@@ -205,27 +206,38 @@ ASTER_FN = [A_hebe, A_iris, A_flora, A_metis, A_parthenope, A_victoria, A_egeria
             A_proserpina, A_bellona, A_amphitrite, A_leukothea]
 for _i, _fn in enumerate(ASTER_FN):
     def _as(g, fn=_fn):
-        P(g, rr(8, 8, 112, 112, 26), "navy", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
+        # sh=False: contact shadows stay on the emblem, because a pearl or red one glows on the night blue (spec 12.8)
+        P(g, rr(8, 8, 112, 112, 26), "navy", sh=False, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
         fn(g)
     sym(f"{0x1CEC0 + _i:x}", f"historical asteroid symbol {T.ASTER[_i]}: a small emblem in satin colour on a night-blue rounded tablet")(_as)
+
+def crosshair(frame):
+    """Four ticks through a frame. The font's open centre closes to a pinhole at this weight."""
+    s = Shape().fill(rr(60.5, 13.5, 7, 43.5, 1)).fill(rr(60.5, 71, 7, 43.5, 1)).fill(rr(13.5, 60.5, 43.5, 7, 1)).fill(rr(71, 60.5, 43.5, 7, 1))
+    return s + frame
+
 
 # ------------------------------------------------------------------------------ 5-8 + Linear B: font-based glyphs
 FLAT = (0x1F76C, 0x1F76E, 0x1F771, 0x237E, 0x2042)  # flat signs: no metal or glass hotspot
 for _cp, _f, _r, _st, _sz, _gr in T.FONTED:
-    if _cp in (0x2607, 0x2608):  # drawn below
+    if _cp in (0x2316, 0x2607, 0x2608):  # drawn below
         continue
 
     def _fg(g, cp=_cp, r=_r, st=_st, sz=_sz, gr=_gr):
         if st == "term":
             tablet(g, "plum")
         elif st == "disc":
-            P(g, circ(64, 64, 56), "terra", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-            Z(g, Shape().ring(64, 64, 48, 2.6), "plum", bbox=(14, 14, 114, 114), op=0.35)
-            P(g, text_shape(chr(cp), 64, 64, sz, "box", gr), "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
+            hiero.disc(g)
+            P(g, text_shape(chr(cp), 64, 64, hiero.disc_size(cp, sz), "box", gr), "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
             return
         kw = {"shine": False} if cp in FLAT else {}
-        Z(g, text_shape(chr(cp), 64, 64, sz if st == "bare" else 70, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare", **kw)
-    sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st == "term" else ""))(_fg)
+        Z(g, text_shape(chr(cp), 64, 64, sz, "box", gr), r, bbox=(14, 14, 114, 114), gloss=st == "bare", **kw)
+    sym(f"{_cp:x}", f"{N(_cp)}: " + ("a plum stamped sign on a terracotta disc" if _st == "disc" else f"a satin {_r} glyph" + (" on a tablet" if _st == "term" else "")))(_fg)
+
+
+@sym("2316", f"{N(0x2316)}: a satin red ring crossed by four ticks that stop short of its centre")
+def _(g):
+    Z(g, crosshair(Shape().ring(64, 64, 29.8, 7.2)), "red", bbox=(14, 14, 114, 114))
 
 
 def bolt(x, lead=()):
@@ -275,7 +287,7 @@ for _n in range(20):
                 P(g, circ(x, y, 9.5), "brick", sh=False, bbox=(x - 10, y - 10, x + 10, y + 10), gloss=True)
             y += 24
         for _ in range(bars):
-            P(g, rr(22, y - 8, 84, 16, 8), "brick", sh=False, bbox=(22, y - 8, 106, y + 8), gloss=True)
+            P(g, rr(18.5, y - 8, 91, 16, 8), "brick", sh=False, bbox=(18.5, y - 8, 109.5, y + 8), gloss=True)  # as wide as four dots
             y += 24
     sym(f"{0x1D2E0 + _n:x}", f"mayan numeral {_n}: " + ("a brick-red shell glyph" if _n == 0 else f"{_n // 5} bar(s) and {_n % 5} dot(s)") + " on a sand stone tablet")(_my)
 

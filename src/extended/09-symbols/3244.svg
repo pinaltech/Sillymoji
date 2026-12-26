@@ -6,7 +6,7 @@
     <clipPath id="s3244-p0-mask"><path d="M 64 8 C 94.93 8 120 33.07 120 64 C 120 94.93 94.93 120 64 120 C 33.07 120 8 94.93 8 64 C 8 33.07 33.07 8 64 8 Z" /></clipPath>
     <radialGradient id="s3244-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s3244-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
-    <mask id="s3244-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M866 -819H526V-431H787V-75C787 -57 780 -50 761 -50H696V-375H299V8H433V-47H620C640 -8 661 56 666 95C761 95 826 92 873 68C919 44 934 4 934 -73V-819ZM433 -257H560V-165H433ZM335 -578V-541H217V-578ZM335 -674H217V-710H335ZM787 -578V-539H664V-578ZM787 -674H664V-711H787ZM73 -819V95H217V-432H471V-819Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22.06" stroke-linejoin="round" transform="matrix(0.06346 0 0 0.06346 32.05 86.97)" /></mask>
+    <clipPath id="s3244-p1-mask"><path d="M866 -819H526V-431H787V-75C787 -57 780 -50 761 -50H696V-375H299V8H433V-47H620C640 -8 661 56 666 95C761 95 826 92 873 68C919 44 934 4 934 -73V-819ZM433 -257H560V-165H433ZM335 -578V-541H217V-578ZM335 -674H217V-710H335ZM787 -578V-539H664V-578ZM787 -674H664V-711H787ZM73 -819V95H217V-432H471V-819Z" transform="matrix(0.06346 0 0 0.06346 32.05 86.97)" /></clipPath>
     <linearGradient id="s3244-p1-base" gradientUnits="userSpaceOnUse" x1="35" y1="35" x2="93" y2="93"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
     <radialGradient id="s3244-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="94.74" r="26.68"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
   </defs>
@@ -15,6 +15,6 @@
     <g clip-path="url(#s3244-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p0-bounce)" /></g>
   </g>
   <g id="layer-p1">
-    <g mask="url(#s3244-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p1-bounce)" /></g>
+    <g clip-path="url(#s3244-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3244-p1-bounce)" /></g>
   </g>
 </svg>

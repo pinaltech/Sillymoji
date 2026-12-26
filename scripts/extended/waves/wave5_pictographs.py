@@ -3,6 +3,7 @@ keyboard & circuit glyphs, sheet music, world currencies, I Ching trigrams and P
 
 Pictograph outlines come from SIL OFL fonts (see extract_fonts2.py / font_data2.py); the satin colour, tablets, coins and badges are drawn here."""
 import math
+import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d
 from waves.wave2_board_astro import Z, ln, strk, pol, roof_ribs  # noqa: F401
@@ -37,9 +38,9 @@ def fglyph(g, cp, ramp, size, grow, **kw):
 
 # ------------------------------------------------------------------------------ official-block pictographs, office & retro tech on pearl tablets
 # drawn below: font outlines too fine at small sizes, open where the art is solid, or too uneven to turn as one series (rockets)
-DRAWN = (0x1F322, 0x1F323, 0x1F66C, 0x1F66D, 0x1F66E, 0x1F66F, 0x1F6D3, 0x1F6D4, 0x1F6F2, 0x1CC10, 0x1CC11)
+DRAWN = (0x239A, 0x1F322, 0x1F323, 0x1F66C, 0x1F66D, 0x1F66E, 0x1F66F, 0x1F6D3, 0x1F6D4, 0x1F6F2, 0x1CC10, 0x1CC11)
 # (size, grow) of the freestanding marks that are not 100 / 1.4
-BARE_FIT = {0x1F3F1: (106, 5.0), 0x1F3F2: (108, 1.4)}
+BARE_FIT = {0x1F3F1: (106, 5.0), 0x1F3F2: (108, 1.4), 0x1F6C9: (101, 0.4), 0x1F6CA: (101, 0.4)}  # less grow keeps the legs apart
 
 
 def enlarge(g, cx, cy, k):
@@ -107,14 +108,23 @@ def _(g):
     P(g, s, "orange", sh=False, bbox=(6, 6, 122, 122))
 
 
+# The font's slashes touch each other and the frame.
+@sym("239a", look(0x239A, "a satin blue pictograph"))
+def _(g):
+    kind, _d, bb, w, tf = Shape().glyphs(chr(0x239A), 64, 64, 100, mode="box", grow=1.4).prims[0]
+    frame = " ".join(re.findall(r"M[^M]*", symlib.GLYPHS[chr(0x239A)][1])[:2])
+    slashes = Shape().line(50, 78, 78, 50, 5.6).line(49, 66, 65, 50, 5.6).line(63, 78, 79, 62, 5.6)
+    Z(g, Shape([(kind, f'd="{frame}"', bb, w, tf)]) + slashes, "blue")
+
+
 # The arrowhead is over twice the leg width, or NPN and PNP look alike at 16px.
 def transistor(g, npn):
     tablet(g, "plum")
-    sign = Shape().fill(rr(35, 23, 12, 82, 1.5)) + ln(43, 69, 88, 24, 10)
+    sign = Shape().fill(rr(35, 23, 12, 82, 1.5)) + ln(48, 64, 88, 24, 10)
     if npn:
-        sign = sign + ln(43, 59, 76, 92, 10) + pol([(93, 109), (66.5, 100.5), (84.5, 82.5)], 1.5)
+        sign = sign + ln(48, 64, 76, 92, 10) + pol([(93, 109), (66.5, 100.5), (84.5, 82.5)], 1.5)
     else:
-        sign = sign + ln(43, 59, 88, 104, 10) + pol([(53, 59), (61.5, 32.5), (79.5, 50.5)], 1.5)
+        sign = sign + ln(48, 64, 88, 104, 10) + pol([(53, 59), (61.5, 32.5), (79.5, 50.5)], 1.5)
     Z(g, sign, "lime", bbox=(22, 22, 106, 106), gloss=False)
 
 
@@ -216,13 +226,61 @@ def _(g):
 
 # ------------------------------------------------------------------------------ stars, florals, ornaments
 # The gloss ellipse is sized for one solid body; on thin arms and split petals it lands as a hard-edged patch.
-FLAT = (0x272F, 0x2BE8, 0x2BE9)  # gold used for its colour: no metal hotspot
-MATTE = (0x269D, 0x273F, 0x2740, 0x2741, 0x2756)
-SNOW = (0x2745, 0x2746)  # drawn below: the font's six arms all differ
+MATTE = (0x273F, 0x2740, 0x2741, 0x2756)
+REDRAWN = (0x2745, 0x2746, 0x2BE8, 0x2BE9)  # drawn below: the font's arms and tips all differ
+FIVE = (0x269D, 0x272A, 0x272F)  # drawn below with the other five-armed stars
 for _cp, _r, _sz, _gr in T.STARS:
-    if _cp in SNOW:
+    if _cp in REDRAWN or _cp in FIVE:
         continue
-    sym(f"{_cp:x}", look(_cp, f"a satin {_r} ornament glyph"))(lambda g, cp=_cp, r=_r, sz=_sz, gr=_gr: fglyph(g, cp, r, sz, gr, gloss=cp not in MATTE, **({"shine": False} if cp in FLAT else {})))
+    sym(f"{_cp:x}", look(_cp, f"a satin {_r} ornament glyph"))(lambda g, cp=_cp, r=_r, sz=_sz, gr=_gr: fglyph(g, cp, r, sz, gr, gloss=cp not in MATTE))
+
+
+def five(tip, notch, cy=69):
+    return poly_d(star_pts(64, cy, tip, notch, 5))
+
+
+def star_shape(*outlines, grow=1.2):
+    """Nested outlines, solid and open in turn."""
+    return Shape().fill(" ".join(outlines), grow, eo=True)
+
+
+def turned_five(d, cx, cy, k, y, flip=False):
+    """One arm in font units (absolute M, L and Q only) repeated five times about (cx, cy), which lands on (64, y)."""
+    out = []
+    for i in range(5):
+        c, s = math.cos(math.radians(72 * i)) * k, math.sin(math.radians(72 * i)) * k
+        for cmd, args in re.findall(r"([MLQZ])([^MLQZ]*)", d):
+            v = [float(t) for t in re.findall(r"-?\d*\.?\d+", args)]
+            pts = [((px - cx) * c - (py - cy) * s, (px - cx) * s + (py - cy) * c) for px, py in zip(v[::2], v[1::2])]
+            out.append(cmd + " " + " ".join(f"{64 + (-px if flip else px):.2f} {y + py:.2f}" for px, py in pts))
+    return " ".join(out)
+
+
+def pinwheel():
+    """The left half of every arm is open."""
+    a = [math.radians(72 * i - 90) for i in range(5)]
+    at = lambda r, t: (64 + r * math.cos(t), 69 + r * math.sin(t))
+    return star_shape(five(52.6, 19.8), *(poly_d([at(2.4, t), at(43.7, t), at(16.4, t - math.radians(33))]) for t in a), grow=1.5)
+
+
+# One arm of the interlaced pentagram: tip, long leg that passes over, inner corner, short leg that passes under.
+LACE = "M 0 -508.6 L 149 -50 L 77.7 1.6 L 0 -237.6 L -17.1 -184.2 L -105.4 -184.2 Z"
+# The arms of the font's stars differ by up to 4px when turned, so each star is one arm (or one radius pair) repeated.
+STAR_SHAPES = {
+    0x2729: star_shape(five(52.6, 21.8), five(42.2, 12.4)),
+    0x272A: star_shape(circ(64, 64, 50), five(44.6, 16.8, 64), grow=1.0),
+    0x272B: star_shape(five(52.6, 19.8), circ(64, 69, 14)),
+    0x272C: star_shape(five(52.6, 22.3), five(46.9, 14.7)).disc(64, 69, 14.4),
+    0x272D: star_shape(five(52.6, 19.8), five(41, 15), five(31.5, 11.3)),
+    0x272E: star_shape(five(52.6, 23), five(36, 14.5), five(23.2, 8.1)),
+    0x272F: pinwheel(),
+    0x269D: Shape().fill(turned_five(re.findall(r"M[^M]*", symlib.GLYPHS["\u269d"][1])[0], 464, -320, 0.1112, 67.5), 0.3),
+    0x26E5: Shape().fill(turned_five(LACE, 0, 0, 0.1034, 69), 1.2),
+    0x26E6: Shape().fill(turned_five(LACE, 0, 0, 0.1034, 69, flip=True), 1.2),
+}
+for _cp, _r in ((0x269D, "yellow"), (0x272A, "orange"), (0x272F, "gold")):
+    sym(f"{_cp:x}", look(_cp, f"a satin {_r} ornament glyph"))(
+        lambda g, cp=_cp, r=_r: Z(g, STAR_SHAPES[cp], r, gloss=cp != 0x269D, **({"shine": False} if r == "gold" else {})))
 
 
 def club(x1, y1, r1, x2, y2, r2):
@@ -254,6 +312,22 @@ def _(g):
     for s in (-1, 1):
         arm.fill(club(64, 37, 3, 64 + s * 11.6, 28.2, 6.2))
     Z(g, sixfold(arm), "blue", bbox=(12, 12, 116, 116), gloss=False)
+
+
+def half_star(open_half=False):
+    """Left half of a regular star; `open_half` adds the right half as an outline."""
+    big, small = ([(x, y + 5.2) for x, y in star_pts(64, 64, 54 * k, 54 * k * 0.382, 5, -90)] for k in (1, 0.74))
+    if not open_half:
+        return Shape().fill(poly_d([big[0], *big[5:]]), 2)
+    # the 1px outline narrows the opening, so its cut starts 1px past the middle, along the same edges
+    top, bottom = (y0 + (y1 - y0) * (63 - x0) / (x1 - x0) for (x0, y0), (x1, y1) in ((small[0], small[1]), (small[5], small[4])))
+    cut = [(63, top), *small[1:5], (63, bottom)]
+    return Shape().fill(poly_d(big) + " " + poly_d(cut), 2, eo=True)
+
+
+MIRROR = (-1, 0, 0, 1, 128, 0)
+sym("2be8", look(0x2BE8, "the left half of a satin gold star"))(lambda g: Z(g, half_star().tf(symlib.T(25.7, 0)), "gold", shine=False))
+sym("2be9", look(0x2BE9, "the right half of a satin gold star"))(lambda g: Z(g, half_star().tf(symlib.mm(MIRROR, symlib.T(25.7, 0))), "gold", shine=False))
 
 
 # ------------------------------------------------------------------------------ media triangles
@@ -383,7 +457,7 @@ for _cp, _bits in T.TRIGRAMS.items():
     def _tg(g, bits=_bits):
         tablet(g, "plum")
         for i, yang in enumerate(bits):          # bits are bottom -> top
-            y = 88 - i * 30
+            y = 94 - i * 30
             if yang:
                 P(g, rr(26, y - 8, 76, 16, 5), "gold", sh=False, bbox=(26, y - 8, 102, y + 8), shine=False)
             else:
@@ -397,8 +471,7 @@ for _cp, _bits in T.TRIGRAMS.items():
 PH_FIT = {0x101DA: (8.2, 86), 0x101DB: (6.0, 80), 0x101E8: (5.4, 80), 0x101EC: (6.2, 80), 0x101EE: (5.6, 80)}
 for _cp in T.PHAISTOS:
     def _ph(g, cp=_cp):
-        P(g, circ(64, 64, 56), "terra", hem=False, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-        Z(g, Shape().ring(64, 64, 52, 2.6), "plum", bbox=(10, 10, 118, 118), op=0.35)
+        hiero.disc(g)
         line, size = PH_FIT.get(cp, (6.8, 78))
         P(g, hiero.thick(cp, size, line, 0.3 if cp in (0x101DB, 0x101E8, 0x101EC, 0x101EE) else 2.6)[0], "plum", sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
     sym(f"{_cp:x}", look(_cp, "a plum stamped pictograph on a terracotta Phaistos-style disc"))(_ph)

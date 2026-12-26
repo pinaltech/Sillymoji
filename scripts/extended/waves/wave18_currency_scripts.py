@@ -12,6 +12,7 @@ from reg import sym
 import symlib
 from data import font_data9
 from data import wave18_table as T
+from data.wave8_table import RUNE_FIT, RUNE_SIZE
 
 for _ch, _g in font_data9.GLYPHS.items():
     symlib.GLYPHS.setdefault(_ch, _g)
@@ -56,13 +57,17 @@ for _cp, _fn in zip(T.COINS_DRAWN, (riyal, rufiyaa, dirham, omani)):
     sym(f"{_cp:x}", f"{T.name(_cp)}: a {_r} coin with a pearl currency sign")(lambda g, r=_r, fn=_fn: coin(g, r, boxed(fn(), 60)))
 
 
+# struck Cs and Ds set inside each other: their counters are 2.4px wide once the outline is grown
+NESTED = (0x2180, 0x2181, 0x2182, 0x2187, 0x2188)
+
+
 def bare(cps, ramp, size, grow, what):
     for cp in cps:
         sym(f"{cp:x}", f"{T.name(cp)}: a satin {ramp} {what}")(
-            lambda g, cp=cp: Z(g, text_shape(chr(cp), 64, 64, size, "box", grow), ramp, bbox=(12, 12, 116, 116), gloss=False))
+            lambda g, cp=cp: Z(g, text_shape(chr(cp), 64, 64, size, "box", 0 if cp in NESTED else grow), ramp, bbox=(12, 12, 116, 116), gloss=False))
 
 
-bare(T.FRACTIONS, "orange", 104, 1.6, "fraction")
+bare(T.FRACTIONS, "orange", 104, 0.4, "fraction")
 bare(T.ROMAN_UPPER, "purple", 100, 1.0, "Roman numeral")
 bare(T.ROMAN_LOWER, "blue", 100, 1.0, "Roman numeral")
 bare(T.TURNED, "teal", 96, 1.0, "digit")
@@ -95,12 +100,10 @@ def squiggle():
 
 sym("27ff", f"{T.name(0x27FF)}: a satin blue arrow with a wavy shaft")(lambda g: Z(g, squiggle(), "blue", bbox=(8, 34, 120, 94), gloss=False))
 
-# (size, centre y): punctuation and the short-twig staves would otherwise be blown up to the height of a full letter
-RUNE_FIT = {0x16EB: (24, 64), 0x16EC: (52, 64), 0x16ED: (40, 64), 0x16CC: (34, 48), 0x16CD: (40, 51), 0x16E7: (34, 80)}
 for _cp in T.RUNES:
     def _rune(g, cp=_cp):
-        P(g, rr(12, 8, 104, 112, 30), "rock", sh=True, bbox=(12, 8, 116, 120), gloss=True)
-        size, y = RUNE_FIT.get(cp, (66, 64))
+        P(g, rr(8, 8, 112, 112, 26), "rock", sh=True, bbox=(8, 8, 120, 120), gloss=True)
+        size, y = RUNE_FIT.get(cp, (RUNE_SIZE, 64))
         Z(g, text_shape(chr(cp), 64, y, size, "box", 2.0), "yellow")
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin yellow rune on a rounded stone")(_rune)
 
@@ -137,9 +140,5 @@ for _i, _cp in enumerate(T.RODS):
 
 for _cp in T.HIEROGLYPHS:
     def _hi(g, cp=_cp):
-        P(g, rr(12, 12, 104, 104, 26), "navy", sh=True, bbox=(12, 12, 116, 116), gloss=True)
-        if cp in (0x13216, 0x13250):  # water and house signs: few long lines that already read
-            Z(g, text_shape(chr(cp), 64, 64, 76, "box", 3.0), "gold", bbox=(26, 26, 102, 102))
-        else:
-            hiero.sign(g, cp)
+        hiero.tile(g, cp)
     sym(f"{_cp:x}", f"{T.name(_cp)}: a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)

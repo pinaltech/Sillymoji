@@ -15,15 +15,20 @@ import symlib
 from symlib import mm, S, T as TR
 from data import font_data4
 from data import wave8_table as T
+from data.wave10_table import SERIES_SCALE
+from waves.wave10_enclosed import DATES, UNITS, date_square, unit_square
 
 symlib.GLYPHS.update(font_data4.GLYPHS)
+# legs lengthened until the sign spans the 910 units of 21b0-21b3, so weight and head come out the same (21b4: wave 10)
+symlib.GLYPHS["\u21b5"] = (722, "M335 25Q231 -97 115 -155V-184Q228 -241 335 -364H393Q368 -312 344 -271.5Q320 -231 296 -205H780V-885H851V-134H296"
+                               "Q320 -108 344 -67.5Q368 -27 393 25Z")
 N = T.name_of
 
 # ------------------------------------------------------------------------------ font-based glyphs
 # Deep matte amber: the gold tile's bloom sat behind the white characters.
 MATTE_TILE = {0x337F: dict(highlight="#D9962F", core="#C07A1C", falloff="#9C5716", deep="#70401E", bounce="#E0935A")}
 # (line, fill_below): lighter where stripes, spokes or zigzag gaps would close
-ANA_FIT = {0x14400 + o: (5.2, 0.6) for o in (0x74, 0x10F, 0x13A, 0x143, 0xE3)}
+ANA_FIT = {0x1449D: (6.2, 0.6), **{0x14400 + o: (5.2, 0.6) for o in (0x74, 0x10F, 0x13A, 0x143, 0xE3)}}
 FLAT = (0x1F776, 0x1F7C2, 0x1F7C6, 0x2299)  # gold and amber used for their colour: no metal hotspot
 
 
@@ -55,20 +60,26 @@ for _cp, _f, _r, _st, _sz, _gr, _sub in T.ITEMS:
             Z(g, sh, r, gloss=False, crown=0.15)  # a white bloom greys out thin dark ink
         elif st == "tile":
             P(g, rr(8, 8, 112, 112, 26), MATTE_TILE.get(cp, r), sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-            P(g, text_shape(ch, 64, 64, sz, "box", gr), "pearl", sh=False, bbox=(14, 14, 114, 114), gloss=False, flat=True)
+            if cp in SERIES_SCALE:
+                bb = symlib.path_bbox(symlib.GLYPHS[ch][1])
+                sz = SERIES_SCALE[cp] * max(bb[2] - bb[0], bb[3] - bb[1])
+            sh = unit_square(ch) if cp in UNITS else date_square(ch, SERIES_SCALE[cp]) if cp in DATES else text_shape(ch, 64, 64, sz, "box", gr)
+            P(g, sh, "pearl", sh=False, bbox=(14, 14, 114, 114), gloss=False, flat=True)
         elif st == "egy":
-            P(g, rr(12, 12, 104, 104, 26), "navy", sh=True, bbox=(12, 12, 116, 116), gloss=True)
-            hiero.sign(g, cp)
+            hiero.tile(g, cp)
         elif st == "rune":
-            P(g, rr(12, 8, 104, 112, 30), "rock", sh=True, bbox=(12, 8, 116, 120), gloss=True)
-            Z(g, text_shape(ch, 64, 64, sz, "box", gr), r)
+            P(g, rr(8, 8, 112, 112, 26), "rock", sh=True, bbox=(8, 8, 120, 120), gloss=True)
+            size, y = T.RUNE_FIT.get(cp, (sz, 64))
+            Z(g, text_shape(ch, 64, y, size, "box", gr), r)
         elif st == "disc":
             P(g, circ(64, 64, 56), "terra", sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
             I(g, Shape().disc(64, 64, 49), "#FFC9A0", op=0.42)  # lighter field so the plum sign separates
-            P(g, hiero.thick(cp, 82, *ANA_FIT.get(cp, (6.6, 2.6)))[0], r, sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
+            P(g, hiero.thick(cp, hiero.disc_size(cp, 82, 48), *ANA_FIT.get(cp, (6.6, 2.6)))[0], r, sh=False, bbox=(24, 24, 104, 104), gloss=False, flat=True)
         else:
             Z(g, text_shape(ch, 64, 64, sz, "box", gr), r, **({"shine": False} if cp in FLAT else {}))
-    sym(f"{_cp:x}", f"{N(_cp)}: a satin {_r} glyph" + (" on a tablet" if _st in ("tab", "egy", "rune", "tile") else ""))(_fg)
+    _look = {"egy": "a satin gold hieroglyph on a lapis-blue rounded tablet", "rune": "a satin yellow rune on a rounded stone",
+             "disc": "a plum stamped sign on a terracotta disc with a lighter field"}.get(_st) or (f"a pearl character group on a {_r} rounded square" if _st == "tile" else None)
+    sym(f"{_cp:x}", f"{N(_cp)}: " + (_look or f"a satin {_r} glyph" + (" on a tablet" if _st == "tab" else "")))(_fg)
 
 # ------------------------------------------------------------------------------ geometric targets, pies, squares, lozenge
 def disc_base(g, ramp="blue"):
@@ -137,16 +148,15 @@ def _(g):
         P(g, circ(x, y, 8), "blue", sh=False, bbox=(x - 8, y - 8, x + 8, y + 8), gloss=True)
 
 
-def sq_base(g):
-    P(g, rr(14, 14, 100, 100, 18), "pearl", hem=True, sh=True, bbox=(14, 14, 114, 114), gloss=False)
-
-
-for _cp, _clip, _nm in ((0x25E7, "M 14 14 H 64 V 114 H 14 Z", "left half"), (0x25E8, "M 64 14 H 114 V 114 H 64 Z", "right half"),
-                        (0x25E9, "M 14 14 H 114 L 14 114 Z", "upper left triangle"), (0x25EA, "M 114 14 V 114 H 14 Z", "lower right triangle")):
-    def _sq(g, clip=_clip):
-        sq_base(g)
-        P(g, rr(14, 14, 100, 100, 18), "blue", sh=False, bbox=(14, 14, 114, 114), gloss=True, clip=clip)
-        Z(g, Shape().stroke(rr_d(18.5, 18.5, 91, 91, 14), 8), "blue", bbox=(10, 10, 118, 118))
+# half of the area inside the border's centre line, from corner to corner
+SQ_LEFT = "M 64 18 H 32 C 24.3 18 18 24.3 18 32 V 96 C 18 103.7 24.3 110 32 110 H 64 Z"
+SQ_UPPER = "M 105.9 22.1 C 103.3 19.5 99.7 18 96 18 H 32 C 24.3 18 18 24.3 18 32 V 96 C 18 99.7 19.5 103.3 22.1 105.9 Z"
+for _cp, _half, _turn, _nm in ((0x25E7, SQ_LEFT, 0, "left half"), (0x25E8, SQ_LEFT, 180, "right half"),
+                               (0x25E9, SQ_UPPER, 0, "upper left triangle"), (0x25EA, SQ_UPPER, 180, "lower right triangle")):
+    def _sq(g, half=_half, turn=_turn):
+        P(g, rr(18, 18, 92, 92, 14), "pearl", sh=False, bbox=(14, 14, 114, 114), gloss=False)
+        # border and half are one shape: the pearl hem used to show outside the light half only
+        Z(g, Shape().stroke(rr_d(18, 18, 92, 92, 14), 8) + Shape().fill(half).tf(R(turn, 64, 64)), "blue", bbox=(10, 10, 118, 118))
     sym(f"{_cp:x}", f"{N(_cp)}: a pearl rounded square with a blue border and its {_nm} filled")(_sq)
 
 

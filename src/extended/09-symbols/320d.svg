@@ -3,12 +3,12 @@
   <desc id="desc-320d">Sillymoji parenthesized hangul hieuh: parenthesized hangul hieuh: a satin red glyph</desc>
 
   <defs>
-    <mask id="s320d-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M502 -442C380 -442 289 -365 289 -258C289 -151 380 -74 502 -74C624 -74 715 -151 715 -258C715 -365 624 -442 502 -442ZM502 -323C548 -323 577 -302 577 -258C577 -214 548 -192 502 -192C456 -192 427 -214 427 -258C427 -302 456 -323 502 -323ZM147 99 223 81C141 -62 122 -203 123 -380C124 -556 141 -698 223 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L777 -841C859 -698 877 -557 877 -380C877 -225 859 -62 777 81ZM427 -706V-605H240V-482H760V-605H574V-706Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.5" stroke-linejoin="round" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></mask>
+    <clipPath id="s320d-p0-mask"><path d="M502 -442C380 -442 289 -365 289 -258C289 -151 380 -74 502 -74C624 -74 715 -151 715 -258C715 -365 624 -442 502 -442ZM502 -323C548 -323 577 -302 577 -258C577 -214 548 -192 502 -192C456 -192 427 -214 427 -258C427 -302 456 -323 502 -323ZM147 99 223 81C141 -62 122 -203 123 -380C124 -556 141 -698 223 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L777 -841C859 -698 877 -557 877 -380C877 -225 859 -62 777 81ZM427 -706V-605H240V-482H760V-605H574V-706Z" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></clipPath>
     <radialGradient id="s320d-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s320d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s320d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s320d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s320d-p0-bounce)" /></g>
+    <g clip-path="url(#s320d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s320d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s320d-p0-bounce)" /></g>
   </g>
 </svg>

@@ -7,11 +7,21 @@ from glyph_data import GLYPHS as LATIN
 from pics import place, word
 from waves.wave2_board_astro import BADGE_SIZE, badge_line
 import symlib
+from data import font_data6
 
 HOURS = range(0x3358, 0x3371)
 # the usual form of circled WZ has a small z
-PAIRS = {0x1F12E: "Wz", 0x1F14B: "MV", 0x1F14F: "WC"}
-UNITS = (0x3382, 0x3383, 0x3384, 0x339B, 0x33A2, 0x33A6, 0x33A8, 0x33AC, 0x33AD, 0x33AE, 0x33AF, 0x33C0, 0x33C6, 0x33CB, 0x33DF)
+PAIRS = {0x1F12E: "Wz", 0x1F14A: "HV", 0x1F14B: "MV", 0x1F14F: "WC"}
+# units whose letters stand less than 2px apart in the font
+UNITS = (0x3371, 0x3374, 0x3381, 0x3382, 0x3383, 0x3384, 0x3389, 0x3391, 0x3392, 0x3393, 0x3394, 0x3396, 0x339B, 0x339E, 0x33A2, 0x33A6,
+         0x33A7, 0x33A8, 0x33AA, 0x33AB, 0x33AC, 0x33AD, 0x33AE, 0x33AF, 0x33B2, 0x33B3, 0x33B9, 0x33BD, 0x33BE, 0x33BF, 0x33C0, 0x33C1,
+         0x33C2, 0x33C6, 0x33C7, 0x33CB, 0x33CE, 0x33CF, 0x33D3, 0x33D6, 0x33D8, 0x33D9, 0x33DF, 0x33FF)
+DATES = (0x32C1, 0x32CB, 0x33F5, 0x33F6, 0x33F7, 0x33F8, 0x33FB, 0x33FC, 0x33FD)  # months and days whose digits stand less than 1.6px apart
+
+# the regular set registered these four from its rounded font; badges want the square-cut Noto outlines of their neighbours
+SQUARE_CUT = {ord(c): chr(0xF0000 + ord(c)) for c in "中有コサ"}
+for _c, _alias in SQUARE_CUT.items():
+    symlib.GLYPHS[_alias] = font_data6.GLYPHS[chr(_c)]
 
 
 def _points(d, step=12):
@@ -107,15 +117,34 @@ def contours(ch):
 
 
 def cap_scale(ch, size=84):
-    """The scale the box fit of this glyph has in the SVG, where matrices keep two decimals."""
+    """The scale of the box fit of this glyph."""
     bb = symlib.path_bbox(symlib.GLYPHS[ch][1])
-    return round(size / max(bb[2] - bb[0], bb[3] - bb[1]), 2)
+    return size / max(bb[2] - bb[0], bb[3] - bb[1])
+
+
+def spaced_out(ch, size, grow, gap=3.0):
+    """A letter group of the font at its box size, with even gaps."""
+    return respace(_groups(contours(ch)), cap_scale(ch, size), gap, size, grow)
+
+
+def parenthesized_m():
+    """The font draws this M 14% taller than the other parenthesized capitals."""
+    left, m, right = sorted(contours("\U0001f11c"), key=lambda c: _box(c)[0])
+    cap = lambda d: _box(d)[3] - _box(d)[1]
+    n = sorted(contours("\U0001f11d"), key=lambda c: _box(c)[0])[1]
+    sc, k = cap_scale("\U0001f11c", 100), cap(n) / cap(m)
+    x0, y0, x1, y1 = symlib.path_bbox(symlib.GLYPHS["\U0001f11c"][1])
+    ox, oy = 64 - sc * (x0 + x1) / 2, 64 - sc * (y0 + y1) / 2
+    base = oy + sc * _box(n)[3]
+    a, _, b, bottom = _box(m)
+    return (Shape().fill(place(left + right, sc, ox, oy), r=1.2)
+            .fill(place(m, sc * k, ox + sc * (a + b) / 2 * (1 - k), base - sc * k * bottom), r=1.2))
 
 
 def hour_square(ch):
     ten = [c for c in contours(ch) if _box(c)[0] >= 470]
     digits = _groups([c for c in contours(ch) if _box(c)[0] < 470])
-    return respace(digits + [" ".join(ten)], cap_scale(ch), 2.4, 96, 0)
+    return respace(digits + [" ".join(ten)], round(cap_scale(ch), 2), 2.4, 96, 0)
 
 
 def unit_square(ch):
@@ -125,6 +154,10 @@ def unit_square(ch):
         p = _groups(contours("\u33ac"))[1]
         return respace([h, p], sy, 4.0, 92, 0.5, stretch=1.45)
     return respace(_groups(contours(ch)), sy, 2.4, 100, 0.5)
+
+
+def date_square(ch, scale):
+    return respace(_groups(contours(ch)), scale, 2.4, 86, 0.5)
 
 
 def badge_tile(g, style, ramp):
@@ -139,9 +172,8 @@ def lettering(g, shape):
 
 
 def italic(letter, slant=0.21):
-    """Baked into the path: a skew folded into a Shape matrix is lost to its two-decimal rounding."""
     d = LATIN[letter][1]
-    sc = round(BADGE_SIZE["upper"] / 712, 2)
+    sc = BADGE_SIZE["upper"] / 712
     _, y0, _, y1 = _box(d)
     my = (y0 + y1) / 2
     xs = [x - slant * (y - my) for x, y in _points(d)]
@@ -162,18 +194,17 @@ def italic(letter, slant=0.21):
 
 
 def ring_digit(g, ch, ramp):
-    Z = dict(sh=False, bbox=(14, 14, 114, 114), gloss=False)
-    P(g, Shape().glyphs(ch, 64, 64, 100, mode="box", grow=1.2), ramp, **Z)
+    P(g, Shape().glyphs(ch, 64, 64, 110.7, mode="box", grow=1.3), ramp, sh=False, bbox=(8, 8, 120, 120), gloss=False)
 
 
 def disc_digit(g, ch, ramp):
     parts = sorted(contours(ch), key=lambda c: _box(c)[0])
     disc, digits = parts[0], " ".join(parts[1:])
     x0, y0, x1, y1 = _box(disc)
-    sc = 98 / (x1 - x0)
+    sc = 110.7 / (x1 - x0)
     at = (sc, 64 - sc * (x0 + x1) / 2, 64 - sc * (y0 + y1) / 2)
-    P(g, Shape().fill(place(disc, *at), r=1.2), ramp, sh=False, bbox=(14, 14, 114, 114), gloss=False)
-    lettering(g, Shape().fill(place(digits, *at), r=1.2))
+    P(g, Shape().fill(place(disc, *at), r=1.3), ramp, sh=False, bbox=(8, 8, 120, 120), gloss=False)
+    lettering(g, Shape().fill(place(digits, *at), r=1.3))
 
 
 def draw(g, cp, style, ramp):
@@ -187,7 +218,7 @@ def draw(g, cp, style, ramp):
         (ring_digit if style == "dingnum" else disc_digit)(g, ch, ramp)
     elif style == "sqnum":
         P(g, rr(8, 8, 112, 112, 26), ramp, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
-        P(g, circ(64, 64, 48), "pearl", sh=True, bbox=(16, 16, 112, 112), gloss=False)
+        P(g, circ(64, 64, 48), "pearl", sh=True, bbox=(16, 16, 112, 112), gloss=False, shadow=RAMPS[ramp]["deep"])
         number = str(10 * (cp - 0x3247))
         I(g, word(number, 64, 64, 44, maxw=80, gap=4.0, grow=1.8), RAMPS[ramp]["falloff"])
     elif style == "italic":
@@ -204,7 +235,11 @@ def draw(g, cp, style, ramp):
         lettering(g, word(PAIRS[cp], 64, 64, 40, maxw=84, gap=3.5, grow=1.8))
     elif cp == 0x1F1A5:
         badge_tile(g, style, ramp)
-        lettering(g, badge_line("d"))
+        lettering(g, Shape().glyphs("d", 64, 64, BADGE_SIZE["lower"], mode="cap", grow=1.8))
+    elif cp == 0x1F11C:
+        P(g, parenthesized_m(), ramp, sh=False, bbox=(14, 14, 114, 114), gloss=True)
+    elif cp == 0x3250:
+        P(g, spaced_out(ch, 100, 1.2), ramp, sh=False, bbox=(14, 14, 114, 114), gloss=True)
     else:
         return False
     return True

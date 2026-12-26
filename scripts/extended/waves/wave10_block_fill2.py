@@ -10,7 +10,8 @@ import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import text_shape, kanji
 from waves.wave2_board_astro import Z, badge_line
-from waves.wave5_pictographs import tablet, fermata, note, note_flags, turned
+from waves.wave5_pictographs import MIRROR, STAR_SHAPES, tablet, fermata, half_star, note, note_flags, turned
+from waves.wave7_badges_scripts import crosshair
 from waves import wave10_enclosed
 from food.kit import ball
 from objlib import *  # noqa: F401,F403
@@ -62,7 +63,7 @@ def badge(g, cp, style, ramp):
     if t.isascii() and (len(t) == 1 or t.isdigit()):
         P(g, badge_line(t, k), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
         return
-    kanji(g, t, 64, 64, size, "pearl", 1.8 if not any(T.is_cjk(c) for c in t) else 1.4)
+    kanji(g, t.translate(wave10_enclosed.SQUARE_CUT), 64, 64, size, "pearl", 1.8 if not any(T.is_cjk(c) for c in t) else T.kanji_grow(t, 1.4))
 
 
 def union_d(rects):
@@ -117,6 +118,9 @@ OUTLINED_Q = ("M 58.27 35.41 Q 37.51 35.41 37.51 64.62 Q 37.51 93.84 58.27 93.84
               "M 58.27 111.24 Q 38.63 111.24 27.25 98.87 Q 15.88 86.5 15.88 64.62 Q 15.88 42.74 27.25 30.37 Q 38.63 18 58.27 18 "
               "Q 77.91 18 89.35 30.37 Q 100.79 42.74 100.79 64.62 Q 100.79 81.03 94.36 92.09 L 112 107 L 102.5 119 L 84.19 103.52 "
               "Q 73.79 111.24 58.27 111.24 Z")
+# the font's two notches meet at the stem, where the 9u strokes weld and cut the stem off from the arms; both stop 2.7u short
+OUTLINED_K_NOTCH = (("V-418Q246 -417 247 -417Q249 -417 249 -418L419 -682", "V-440H263.2L419 -682"),
+                    ("L249 -342Q249 -343 247 -343Q246 -343 246 -342V-57", "L263.2 -320H246V-57"))
 
 
 def outlined(g, ch):
@@ -124,6 +128,8 @@ def outlined(g, ch):
         d = OUTLINED_Q
     else:
         adv, d = symlib.GLYPHS[ch]
+        for old, new in OUTLINED_K_NOTCH if ch == "K" else ():
+            d = d.replace(old, new)
         bb = symlib.path_bbox(d)
         sc = 92 / 740  # one cap height for the series, baseline at font y = 0
         mid = (bb[0] + bb[2]) / 2
@@ -229,6 +235,52 @@ RULED.update({
 })
 
 
+# the font draws 1f7ad like 1f7ac; arm widths follow the steps of the chart
+for _cp, _w in ((0x1F7AD, 29.4), (0x1F7AE, 34.6)):
+    _half = (97.2 * math.sqrt(2) - _w) / 2
+    RULED[_cp] = Shape()
+    for _deg in (45, -45):
+        RULED[_cp] = RULED[_cp] + Shape().fill(rr(64 - _half, 64 - _w / 2, 2 * _half, _w, 0.6)).tf(R(_deg, 64, 64))
+RULED[0x2732] = Shape()
+for _deg in range(0, 360, 60):  # 3.5px between neighbouring spokes
+    RULED[0x2732] = RULED[0x2732] + Shape().fill(rr(56, 13.4, 16, 33.1, 1)).tf(R(_deg, 64, 64))
+STAR_SHAPES[0x2738] = Shape().fill(poly_d(star_pts(64, 64, 53.2, 27.2, 8, -67.5)), 1.2)  # the font's barely differs from 2737
+STAR_SHAPES[0x2713] = Shape().fill(  # slimmer than the heavy 2714
+    "M 19 81 C 20.5 75.5 25 72.5 30 72 C 33 71.7 33.6 73 34.6 75.8 L 39.5 90 L 75 36 C 84 24 93 15.5 107 14.6 C 109.2 14.5 109.6 16.4 108.2 18 "
+    "C 98 28 80 46 67.5 66 C 58 81 50.5 95 45.5 107.5 C 43.5 112.5 42 114 38 114 C 33 114 30.5 113.6 28.5 109.5 C 24 100 21 91 19 84 Q 18.6 82.5 19 81 Z")
+
+
+def lozenge_square():
+    """One concave side turned four times; the font's sign is taller than wide."""
+    outer = [(-218, -218), (-166, -190), (-108, -176), (-51, -162), (0, -162), (51, -162), (108, -176), (166, -190), (218, -218)]
+    inner = [(-108, -108), (-91, -101), (-62, -95), (-33, -89), (0, -89), (33, -89), (62, -95), (91, -101), (108, -108)]
+    out = []
+    for side in (outer, inner):
+        pts = [(c * x - s * y, s * x + c * y) for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1)) for x, y in side[:-1]]
+        pts = [f"{64 + x * .222:.2f} {64 + y * .222:.2f}" for x, y in pts + pts[:1]]
+        out.append(f"M {pts[0]} " + " ".join(f"Q {a} {b}" for a, b in zip(pts[1::2], pts[2::2])) + " Z")
+    return Shape().fill(" ".join(out), 1.4, eo=True)
+
+
+def lattice():
+    """Square with a diagonal crosshatch around one central opening; the font's sits off centre."""
+    s = Shape().fill(rr(15.2, 15.2, 97.6, 97.6, .7) + " M 22.2 22.2 V 105.8 H 105.8 V 22.2 Z", eo=True)
+    for k in (-79.5, -47.7, -15.9, 15.9, 47.7, 79.5):
+        a, b = max(18.7, 18.7 + k), min(109.3, 109.3 + k)  # both ends lie inside the frame
+        for flip in (IDENT, (1, 0, 0, -1, 0, 128)):
+            mid = (a + b) / 2, (a + b) / 2 - k
+            s = s + Shape().fill(rr(mid[0] - (b - a) * .7071, mid[1] - 3.55, (b - a) * 1.4142, 7.1, 0)).tf(mm(flip, R(45, *mid)))
+    return s
+
+
+RULED.update({
+    0x2311: lozenge_square(), 0x25A9: lattice(), 0x23AF: bars((16, 56, 96, 8)), 0x23D0: bars((56, 16, 8, 96)),
+    0x2BD0: crosshair(Shape().fill(rr(31.2, 31.2, 65.6, 65.6, 1) + " M 38.2 38.2 V 89.8 H 89.8 V 38.2 Z", eo=True)),
+    0x23E6: bars((15.2, 59.2, 97.6, 9.6)) + Shape().stroke("M 25 64 C 38 41 54 41 64 64 C 74 87 90 87 103 64", 9.6),
+    0x2BFB: Shape().ring(32.8, 64, 16, 7.4).ring(95.2, 64, 16, 7.4).disc(58.9, 64, 3.6).disc(69.1, 64, 3.6),
+})
+
+
 def mensural(flags=0, hollow=False):
     """Diamond-headed note on the stem and flags of the modern notes, 4px left of centre so the stem fills a pixel at 16px."""
     x = 60
@@ -287,15 +339,75 @@ ARROW_WEIGHT.update({c: 2.7 for c in (0x2B04, 0x21EE, 0x21EF, 0x21F3)})
 ARROW_WEIGHT.update({c: 2.2 for c in (0x21EA, 0x21EB, 0x21EC, 0x21ED, 0x21F0)})
 ARROW_WEIGHT.update({c: 1.8 for c in (0x21E6, 0x21E7, 0x21E8, 0x21E9, 0x2BB8)})
 ARROW_WEIGHT.update({c: 1.7 for c in (0x2B00, 0x2B01, 0x2B02, 0x2B03)})
-# size words count (spec 19.1): box size of the very small and small shapes
-SMALL = {0x2B1D: 38, 0x2B1E: 38, 0x2B29: 60, 0x2B2A: 62, 0x2B2B: 62, 0x2B51: 68, 0x2B52: 68}
+# extension bars stand under the stem of their own bracket
+EXTENDS = {0x239C: 0x239B, 0x239F: 0x239E, 0x23A2: 0x23A1, 0x23A5: 0x23A4}
+# size words count (spec 19.1): box size of the very small, small and short shapes
+SMALL = {0x2B4E: 56, 0x2B4F: 56, 0x2B1D: 38, 0x2B1E: 38, 0x2B29: 60, 0x2B2A: 62, 0x2B2B: 62, 0x2B51: 68, 0x2B52: 68}
 
 # Noto's open heads have a counter of about 8px; these are redrawn in font units with a 20px one
 _HEAD_L = "M361 -39 L51 -279 L361 -519 V-315 H961 V-243 H361 Z M291 -182 V-376 L165 -279 Z"
 _HEAD_R = "M651 -39 L961 -279 L651 -519 V-315 H51 V-243 H651 Z M721 -182 V-376 L847 -279 Z"
 _HEAD_LR = ("M361 -39 L51 -279 L361 -519 V-315 H849 V-519 L1159 -279 L849 -39 V-243 H361 Z "
             "M291 -182 V-376 L165 -279 Z M919 -182 L1045 -279 L919 -376 Z")
-OPEN_HEADS = {0x21FD: _HEAD_L, 0x21FE: _HEAD_R, 0x21FF: _HEAD_LR}
+REDRAWN = {0x21FD: _HEAD_L, 0x21FE: _HEAD_R, 0x21FF: _HEAD_LR}
+# legs lengthened until the sign spans the 910 units of 21b0-21b3, so weight and head come out the same (21b5: wave 8)
+REDRAWN[0x21B4] = ("M514 99Q456 -16 333 -121V-179Q386 -154 426.5 -130Q467 -106 493 -83V-566H-187V-637H564V-83Q616 -129 723 -179V-121"
+                   "Q600 -16 543 99Z")
+
+
+def contours(cp):
+    return re.findall(r"M[^M]*", symlib.GLYPHS[chr(cp)][1])
+
+
+# partners that differ in the font: one is the other turned or mirrored
+REDRAWN[0x23B2] = bake(symlib.GLYPHS["\u23b3"][1], lambda x: x, lambda y: -y)
+REDRAWN[0x2354] = bake(symlib.GLYPHS["\u234d"][1], lambda x: x, lambda y: -y)
+REDRAWN[0x2321] = bake(symlib.GLYPHS["\u2320"][1], lambda x: -x, lambda y: -y)
+# the black ellipses are lopsided: they take the outer contour of the white ones
+REDRAWN.update({0x2B2C: contours(0x2B2D)[0], 0x2B2E: contours(0x2B2F)[0]})
+for _cp in (0x2B42, 0x2B48, 0x2B4A):  # the tildes touch at this weight
+    _arrow, _upper, _lower = contours(_cp)
+    REDRAWN[_cp] = f"{_arrow} {_upper} {bake(_lower, lambda x: x, lambda y: y + 34)}"
+
+
+def breve_d(cx, dy=0, k=1.0):
+    """The font's breve with its better half on both sides, `k` wide."""
+    half = [[(47, -176), (84, -199)], [(121, -222), (144.5, -260)], [(168, -298), (172, -346)], [(95, -346)], [(90, -306), (64, -281)], [(38, -256), (0, -256)]]
+    starts = [(0, -176)] + [seg[-1] for seg in half]
+    out = [f"M {cx} {-176 + dy}"]
+    segs = [(1, seg) for seg in half] + [(-1, [*reversed(seg[:-1]), starts[i]]) for i, seg in reversed(list(enumerate(half)))]
+    for side, seg in segs:
+        out.append("LQ"[len(seg) - 1] + " " + " ".join(f"{cx + side * x * k:.4g} {y + dy:g}" for x, y in seg))
+    return " ".join(out) + " Z"
+
+
+# The chart joins bars and diamond to the frame; the font leaves a sliver under 1px. The arrows of 2b94 stand 3px apart.
+_QUAD = "M79 102V-816H649V102ZM150 31H578V-745H150Z"
+REDRAWN[0x2338] = f"{_QUAD} M140 -422V-493H588V-422Z M140 -221V-292H588V-221Z"
+REDRAWN[0x2339] = symlib.GLYPHS["\u2339"][1].replace("M167 -322V-393H561V-322Z", "M140 -322V-393H588V-322Z")
+REDRAWN[0x233A] = f"{_QUAD} M364 -135 L142 -357 L364 -579 L586 -357Z M364 -244 L477 -357 L364 -470 L251 -357Z"
+REDRAWN[0x2B94] = ("M946 -492V-581H703V-494L505 -632L703 -771V-684H1049V-492Z M190 -277 51 -475H138V-684H455V-581H242V-475H328Z "
+                   "M730 -35V-138H943V-244H857L996 -442L1134 -244H1047V-35Z M482 52V-35H136V-227H239V-138H482V-225L680 -86Z")
+
+
+def recycling(shift=22):
+    """Each arrow and its two openings moved away from the centre."""
+    out = []
+    for d in contours(0x2672):
+        x0, y0, x1, y1 = symlib.path_bbox(d)
+        dx, dy = (0, -1) if y1 < -400 else (0.866, 0.5) if x0 > 459 else (-0.866, 0.5)
+        out.append(bake(d, lambda x: x + dx * shift, lambda y: y + dy * shift))
+    return " ".join(out)
+
+
+REDRAWN[0x2672] = recycling()
+
+
+REDRAWN.update({0x23D1: breve_d(219), 0x23D2: f"M 48 -390 V -466 H 390 V -390 Z {breve_d(219)}",
+                0x23D3: f"{breve_d(219, -208)} M 48 -266 V -342 H 390 V -266 Z",
+                0x23D4: f"M 51 -390 V -466 H 757 V -390 Z {breve_d(218, k=.977)} {breve_d(590, k=.977)}",
+                0x23D5: f"{breve_d(218, -207, .977)} {breve_d(590, -207, .977)} M 51 -266 V -342 H 757 V -266 Z",
+                0x23D6: f"{breve_d(220, k=265 / 267)} {breve_d(485, k=265 / 267)}"})
 
 
 def outline_shape(parts, size, grow):
@@ -339,15 +451,20 @@ SPIRIT_SPLIT = 940  # font units: S and P sit to the right of this in U+1F747
 
 
 # flat signs and stars that borrow the gold ramp for colour only, so they take no metal hotspot
-MATTE = {0x1F73E, 0x2609, 0x268E, 0x2729, 0x272B, 0x272C, 0x272D, 0x272E, 0x2735, 0x2736, 0x2737, 0x2738, 0x2739, 0x2742, 0x2748,
+MATTE = {0x1F73E, 0x2609, *range(0x268A, 0x2690), 0x269F, 0x26D7, 0x2729, 0x272B, 0x272C, 0x272D, 0x272E, 0x2735, 0x2736, 0x2737, 0x2738, 0x2739, 0x2742, 0x2748,
          0x1F7C0, 0x1F7C1, 0x1F7C3, 0x1F7C4, 0x1F7C5, 0x1F7D9, *range(0x1F7C7, 0x1F7D5),
-         0x269E, 0x26D6, 0x1F716, 0x1F736, 0x1F74E, 0x1F75E, 0x1F766, 0x2B51, 0x2B52, 0x2BEA, 0x2BEB}
+         0x269E, 0x26D6, 0x1F716, 0x1F717, 0x1F736, 0x1F74E, 0x1F75E, 0x1F75F, 0x1F766, 0x2B51, 0x2B52, 0x2BEA, 0x2BEB}
 
 # ramp, size and grow that replace the name-based row in data/wave10_table.py
 TUNE = {c: {"ramp": "green"} for c in (0x2672, 0x267A, 0x267D)}
 TUNE[0x26E6] = {"ramp": "pink"}
 TUNE[0x1F73A] = {"ramp": "orange"}
 TUNE[0x26C6] = {"ramp": "blue"}
+TUNE[0x2619] = {"ramp": "green"}
+# mirrored and black/white partners share one ramp, and so do the yin and yang bars
+TUNE.update({c: {"ramp": "gold"} for c in (*range(0x268A, 0x2690), 0x269F, 0x26D7, 0x1F717, 0x1F75F)})
+TUNE[0x26BB] = {"ramp": "orange"}
+TUNE[0x26D9] = {"ramp": "teal"}
 # one ink height per size word; outlined members get enough grow to keep a 8-9px stroke, "own" shades the small shape itself
 for _ink, _grow, _cps in ((40, 1.2, (0x1F78C, 0x1F797, 0x1F79D)), (48, 1.2, (0x1F798, 0x1F79E)),
                           (58, 1.2, (0x25B4, 0x25B8, 0x25BE, 0x25C2, 0x25E6)), (58, 2.3, (0x25B5, 0x25B9, 0x25BF, 0x25C3)),
@@ -358,12 +475,14 @@ for _add, _cps in ((4.0, (0x25AD, 0x25AF, 0x25B1)), (3.0, (0x25B3, 0x25B7, 0x25B
                    (2.8, (0x25CB, 0x25E0, 0x25E1)), (2.5, (0x25BB, 0x25C5)), (2.2, (0x25C7,))):
     TUNE.update({c: {"size": 96 - _add, "grow": 1.2 + _add} for c in _cps})
 TUNE[0x25EF] = {"size": 103, "grow": 5.2}
+# medium: between the 72 of medium small and the 97 of the full shapes
+TUNE.update({c: {"size": 84 - g, "grow": g, "own": True} for c, g in ((0x2B25, 1.6), (0x2B26, 2.6), (0x2B27, 1.6), (0x2B28, 2.6))})
 
 # low quotation marks sit on a baseline at y=112 so they differ from their raised partners
 TUNE.update({c: {"size": 68, "bottom": 112, "own": True} for c in (0x1F678, 0x275F, 0x2760)})
 
 # traced signs whose strokes fall under a pixel at 16px; grow adds to each stroke, size gives the extent back
-for _c, _sz, _gr in ((0x2701, 98, 3.0), (0x2703, 98, 3.0)):
+for _c, _sz, _gr in ((0x2701, 98, 3.0), (0x2703, 98, 3.0), (0x1F671, 96, 5.0)):
     TUNE[_c] = {"size": _sz, "grow": _gr}
 
 
@@ -382,11 +501,13 @@ def quilt_d(x0, w, cw, past=0.0):
 
 
 def quilt(g, ramp, x0, w, core, **kw):
-    """Hollow bands with open ends; the font's double hairlines vanish."""
+    """Woven bands with open ends: hollowed out to `core`, or solid with a clear cross where the four meet, as in the chart."""
     band, cut = Shape(), Shape()
     for deg in (0, 90, 180, 270):
-        for d, c in zip(quilt_d(x0, w, w), quilt_d(x0, w, core, 1.0)):
+        for d, c in zip(quilt_d(x0, w, w), quilt_d(x0, w, core or w, 1.0)):
             band, cut = band + Shape().fill(d).tf(R(deg, 64, 64)), cut + Shape().fill(c).tf(R(deg, 64, 64))
+    if not core:
+        cut = Shape().fill(rr(62.5, 64 - w, 3, 2 * w, 0)).fill(rr(64 - w, 62.5, 2 * w, 3, 0))
     Z(g, band, ramp, bbox=(x0, x0, 128 - x0, 128 - x0), **kw)
     mid = g.i("hollow")
     g.defs.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">'
@@ -431,15 +552,19 @@ def draw(g, cp, style, ramp, size, grow):
                 sh = sh.line(x, y, x - 13, y + 22, 10)
         Z(g, sh, ramp, bbox=(14, 14, 114, 114), gloss=False, shine=False)
         return
-    if cp == 0x1F668:
-        quilt(g, ramp, 8, 15, 4, gloss=False)
+    if cp in (0x1F668, 0x1F66A):
+        quilt(g, ramp, 8, 15, 4 if cp == 0x1F668 else 0, gloss=False)
         return
-    if cp == 0x1F669:
+    if cp in (0x1F669, 0x1F66B):
         P(g, rr(8, 8, 112, 112, 3), ramp, sh=False, bbox=(8, 8, 120, 120))
-        quilt(g, "pearl", 10, 16, 5, gloss=False, flat=True)
+        quilt(g, "pearl", 10, 16, 5 if cp == 0x1F669 else 0, gloss=False, flat=True)
         return
     if cp in RULED:
         Z(g, RULED[cp], ramp, bbox=(14, 14, 114, 114), gloss=False)
+        return
+    if cp in (0x2BEA, 0x2BEB):
+        sh = half_star(open_half=True)
+        Z(g, sh if cp == 0x2BEA else sh.tf(MIRROR), ramp, bbox=(14, 14, 114, 114), shine=False)
         return
     if cp == 0x1D111:
         Z(g, fermata().tf((1, 0, 0, -1, 0, 128)), ramp, bbox=(14, 14, 114, 114), gloss=False)
@@ -467,24 +592,31 @@ def draw(g, cp, style, ramp, size, grow):
             sh = sh._add("fill", f'd="{d}"', bb, 2.0 / k, mm(TR(64, cy), mm(S(k), TR(-(bb[0] + bb[2]) / 2, -(bb[1] + bb[3]) / 2))))
         Z(g, sh, ramp, bbox=(14, 14, 114, 114))
         return
-    if cp in OPEN_HEADS:
-        Z(g, outline_shape([(OPEN_HEADS[cp], False)], size, grow), ramp, bbox=(14, 14, 114, 114))
+    if cp in REDRAWN:
+        Z(g, outline_shape([(REDRAWN[cp], False)], size, grow), ramp, bbox=(14, 14, 114, 114))
         return
     if cp == 0x2B49:  # Noto repeats 2B41's reverse tilde here
         tilde, arrow = re.findall(r"M[^M]*", symlib.GLYPHS[ch][1])
         Z(g, outline_shape([(tilde, True), (arrow, False)], size, grow), ramp, bbox=(14, 14, 114, 114))
         return
+    if cp == 0x2619:  # "reversed rotated": the drawing of 2767, mirrored
+        Z(g, text_shape("\u2767", 64, 64, 104, "box", 1.6).tf((-1, 0, 0, 1, 128, 0)), ramp, bbox=(10, 10, 118, 118))
+        return
     if style == "bare":
         size = SMALL.get(cp, size)
         half = size / 2 + 4 if cp in SMALL else 50
-        sh = text_shape(ch, 64, 64, size, "box", grow + ARROW_WEIGHT.get(cp, 0))
+        sh = STAR_SHAPES.get(cp) or text_shape(ch, 64, 64, size, "box", grow + ARROW_WEIGHT.get(cp, 0))
+        if cp in EXTENDS:
+            box = symlib.path_bbox(symlib.GLYPHS[chr(EXTENDS[cp])][1])
+            own_box = symlib.path_bbox(symlib.GLYPHS[ch][1])
+            sh = sh.tf(TR(size / (box[3] - box[1]) * (own_box[0] + own_box[2] - box[0] - box[2]) / 2, 0))
         if "bottom" in TUNE.get(cp, {}):
             sh = sh.tf((1, 0, 0, 1, 0, TUNE[cp]["bottom"] - sh.bbox()[3]))
         Z(g, sh, ramp, bbox=None if own else (64 - half, 64 - half, 64 + half, 64 + half), shine=False if cp in MATTE else None)
     elif style == "squared":
         P(g, rr(8, 8, 112, 112, 26), ramp, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.55)
         t = T.SQUARED[cp][0]
-        P(g, text_shape(t, 64, 64, {2: 40, 3: 34}.get(len(t), 31), "cap", 1.8), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
+        P(g, text_shape(t, 64, 64, 40 if len(t) == 2 else 31, "cap", 1.8) if len(t) != 3 else text_shape(t, 64, 64, 76, "box", 1.6), "pearl", sh=False, bbox=(30, 30, 98, 98), gloss=False, flat=True)
     elif style == "term":
         tablet(g, "plum")
         Z(g, cell_shape(ch, grow), ramp, bbox=CELL, gloss=False)
@@ -511,6 +643,9 @@ for _cp, _k, (_st, _r, _sz, _gr, _sub, _grp) in T.all_rows():
     if _k and chr(_cp) not in symlib.GLYPHS or _cp in (0x26C9, 0x26CA):   # turned shogi pieces live in wave 2
         continue
     _t = TUNE.get(_cp, {})
+    if _cp in T.SERIES_SCALE:
+        _bb = symlib.path_bbox(symlib.GLYPHS[chr(_cp)][1])
+        _sz = T.SERIES_SCALE[_cp] * max(_bb[2] - _bb[0], _bb[3] - _bb[1])
     _r, _sz, _gr = _t.get("ramp", _r), _t.get("size", _sz), _t.get("grow", _gr)
     _look = (f"a green hexagonal pencil with a pink eraser, a steel ferrule and a sharpened wood tip, pointing {PENCILS[_cp][1]} right"
              if _cp in PENCILS else LOOK[_st].format(r=_r))

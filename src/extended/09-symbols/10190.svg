@@ -3,9 +3,9 @@
   <desc id="desc-10190">Sillymoji roman sextans sign: a satin brown glyph</desc>
 
   <defs>
-    <mask id="s10190-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M57 -416V-487H515V-416ZM57 -217V-288H515V-217Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7.47" stroke-linejoin="round" transform="matrix(0.2009 0 0 0.2009 6.55 134.71)" /></mask>
-    <radialGradient id="s10190-p0-base" gradientUnits="userSpaceOnUse" cx="59.33" cy="55.08" r="69.19" fx="45.3" fy="42.82"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
-    <radialGradient id="s10190-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="93.54" r="43.01"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
+    <mask id="s10190-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 17 39.75 C 17 39.33 17.33 39 17.75 39 L 110.25 39 C 110.67 39 111 39.33 111 39.75 L 111 49.25 C 111 49.67 110.67 50 110.25 50 L 17.75 50 C 17.33 50 17 49.67 17 49.25 Z" fill="#FFFFFF" /><path d="M 17 78.75 C 17 78.33 17.33 78 17.75 78 L 110.25 78 C 110.67 78 111 78.33 111 78.75 L 111 88.25 C 111 88.67 110.67 89 110.25 89 L 17.75 89 C 17.33 89 17 88.67 17 88.25 Z" fill="#FFFFFF" /></mask>
+    <radialGradient id="s10190-p0-base" gradientUnits="userSpaceOnUse" cx="59.3" cy="56" r="69.56" fx="45.2" fy="45"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
+    <radialGradient id="s10190-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="90.5" r="43.24"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">

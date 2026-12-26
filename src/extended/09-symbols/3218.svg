@@ -3,12 +3,12 @@
   <desc id="desc-3218">Sillymoji parenthesized hangul khieukh a: parenthesized hangul khieukh a: a satin red glyph</desc>
 
   <defs>
-    <mask id="s3218-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M147 99 213 81C131 -62 112 -203 113 -380C114 -556 131 -698 213 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L787 -841C869 -698 887 -557 887 -380C887 -225 869 -62 787 81ZM610 -788V41H768V-346H857V-472H768V-788ZM198 -711V-585H394C392 -560 390 -536 386 -513L172 -502L189 -377L354 -394C321 -314 265 -245 171 -178L267 -74C501 -240 545 -439 545 -711Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.5" stroke-linejoin="round" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></mask>
+    <clipPath id="s3218-p0-mask"><path d="M147 99 213 81C131 -62 112 -203 113 -380C114 -556 131 -698 213 -841L147 -859C54 -715 25 -563 25 -380C25 -196 54 -45 147 99ZM853 99C946 -45 975 -196 975 -380C975 -563 946 -715 853 -859L787 -841C869 -698 887 -557 887 -380C887 -225 869 -62 787 81ZM610 -788V41H768V-346H857V-472H768V-788ZM198 -711V-585H394C392 -560 390 -536 386 -513L172 -502L189 -377L354 -394C321 -314 265 -245 171 -178L267 -74C501 -240 545 -439 545 -711Z" transform="matrix(0.1044 0 0 0.1044 11.81 103.67)" /></clipPath>
     <radialGradient id="s3218-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#FF5454" /><stop offset="26%" stop-color="#FF5454" /><stop offset="58%" stop-color="#E1324F" /><stop offset="86%" stop-color="#C9164B" /><stop offset="100%" stop-color="#A51245" /></radialGradient>
     <radialGradient id="s3218-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#FF78A8" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF78A8" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF78A8" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g mask="url(#s3218-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3218-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3218-p0-bounce)" /></g>
+    <g clip-path="url(#s3218-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s3218-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s3218-p0-bounce)" /></g>
   </g>
 </svg>

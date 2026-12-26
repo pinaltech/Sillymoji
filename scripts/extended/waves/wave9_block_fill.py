@@ -4,11 +4,13 @@ Miscellaneous Symbols and Pictographs, Miscellaneous Symbols Supplement and Anci
 Abstract marks (Roman weight signs, shadowed circles, crosses formee, half-circles, hooks, script ballot X) are Noto Sans Symbols 2
 outlines (SIL OFL, extract.py --target fonts5 -> font_data5.py); everything else is drawn."""
 import math
+import re
 from waves.wave1_games import *  # noqa: F401,F403
 from waves.wave1_games import INK, text_shape, rr_d, chess_paint, CHESS_FOOT, CHESS_SIDE, CHESS_SKIRT
 from waves.wave2_board_astro import Z, ln, strk, pol  # noqa: F401
 from waves.wave3_retro_xiangqi import box  # noqa: F401
 from waves.wave5_pictographs import tablet
+from pics import place
 from objlib import *  # noqa: F401,F403
 import objlib
 from reg import sym
@@ -18,6 +20,24 @@ from data import wave9_table as T
 
 symlib.GLYPHS.update(font_data5.GLYPHS)
 
+
+def crosslet(g, cp, ramp, size, grow):
+    """The dots are poured without the metal hotspot, which bleached the upper left one."""
+    d = symlib.GLYPHS[chr(cp)][1]
+    x0, y0, x1, y1 = symlib.path_bbox(d)
+    k = size / max(x1 - x0, y1 - y0)
+    parts = ([], [])
+    for c in re.findall(r"M[^M]*", d):
+        b = symlib.path_bbox(c)
+        parts[b[2] - b[0] < 170].append(place(c, k, 64 - k * (x0 + x1) / 2, 64 - k * (y0 + y1) / 2))
+    for part, shine in zip(parts, (None, False)):
+        Z(g, Shape().fill(" ".join(part), grow), ramp, bbox=(12, 12, 116, 116), shine=shine)
+
+
+# box-fitting the font's wide, flat bars made them half as heavy again as the other Roman signs
+ROMAN_BARS = {0x10190: Shape().fill(rr(17, 39, 94, 11, 0.75)).fill(rr(17, 78, 94, 11, 0.75)), 0x10191: Shape().fill(rr(17, 58.5, 94, 11, 0.75))}
+
+
 # ------------------------------------------------------------------------------ font-based marks
 for _cp, _f, _r, _st, _sz, _gr in T.ITEMS:
     if chr(_cp) not in font_data5.GLYPHS or _cp in (0x1F5F4, 0x1F5F6):
@@ -26,7 +46,10 @@ for _cp, _f, _r, _st, _sz, _gr in T.ITEMS:
     def _fg(g, cp=_cp, r=_r, st=_st, sz=_sz, gr=_gr):
         if st == "tab":
             tablet(g)
-        Z(g, text_shape(chr(cp), 64, 64, sz, "box", gr), r)
+        if cp in (0x1F900, 0x1F901):
+            crosslet(g, cp, r, sz, gr)
+            return
+        Z(g, ROMAN_BARS.get(cp) or text_shape(chr(cp), 64, 64, sz, "box", gr), r)
     sym(f"{_cp:x}", f"a satin {_r} glyph" + (" on a pearl rounded tablet" if _st == "tab" else ""))(_fg)
 
 
@@ -109,15 +132,16 @@ def _(g):
 # ------------------------------------------------------------------------------ supplemental: left half circle  U+1F907
 @sym("1f907", "a satin teal left half circle, an open arc facing right")
 def _(g):
-    Z(g, strk(arc(78, 64, 40, 90, 270), 12), "teal", bbox=(32, 18, 84, 110))
+    d = re.match(r"M[^M]*", symlib.GLYPHS["\U0001f906"][1])[0]  # the arc of the four dotted half circles
+    k = 96 / 922
+    Z(g, Shape().fill(place(d, k, 64 - k * 296, 64 + k * 413), 1.4), "teal")
 
 
 # ------------------------------------------------------------------------------ crosses
-def pommee(cx, cy, arm, w=13, knob=9.5, skip=()):
+def pommee(cx, cy, arm, w=13, knob=9.5):
     s = ln(cx, cy - arm, cx, cy + arm, w) + ln(cx - arm, cy, cx + arm, cy, w)
     for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
-        if (dx, dy) not in skip:
-            s = s + Shape().disc(cx + dx * arm, cy + dy * arm, knob)
+        s = s + Shape().disc(cx + dx * arm, cy + dy * arm, knob)
     return s
 
 
@@ -125,9 +149,9 @@ sym("1f542", "a gold cross pommee: an even cross whose four arms end in round kn
 sym("1f540", "a gold ring around a gold cross pommee")(lambda g: Z(g, Shape().ring(64, 64, 51, 9) + pommee(64, 64, 30, 11, 8), "gold", bbox=(8, 8, 120, 120)))
 
 
-@sym("1f541", "a gold cross pommee standing in a gold half-circle bowl")
+@sym("1f541", "a gold cross pommee inside the upper opening of a gold half circle")
 def _(g):
-    Z(g, strk(arc(64, 58, 46, 0, 180), 10) + pommee(64, 58, 34, 11, 8.5, skip=((0, 1),)) + ln(64, 58, 64, 104, 11), "gold", bbox=(14, 14, 114, 110))
+    Z(g, strk(arc(64, 55, 51, 0, 180), 9) + pommee(64, 55, 30, 11, 8), "gold", bbox=(8, 14, 120, 110))
 
 
 @sym("1f546", "a pearl latin cross with a periwinkle hem, the cross bar set high")
@@ -142,7 +166,7 @@ def _(g):
     Z(g, Shape().fill(rr(48, 8, 32, 112, 7)).fill(rr(18, 28, 92, 32, 7)), "gold", bbox=(18, 8, 110, 120))
 
 
-objlib.DARK_RIM.update({"1f5b8": 0.5, "1f572": 0.5, "1f5a9": 0.5, "1f5ad": 0.5})
+objlib.DARK_RIM.update({"1f5b8": 0.5, "1f5a9": 0.5, "1f5ad": 0.5})
 
 
 # ------------------------------------------------------------------------------ office & desk objects
@@ -161,20 +185,21 @@ def _(g):
 
 @sym("1f572", "no piracy: a pearl skull above crossed bones on a plum disc, blocked by a red prohibition ring and slash")
 def _(g):
-    P(g, circ(64, 64, 50), "plum", sh=True, bbox=(14, 14, 114, 114), gloss=True)
+    # ring, slash and disc have the proportions of 1f6ab
+    P(g, circ(64, 64, 51), "plum", sh=True, bbox=(14, 14, 114, 114), gloss=True)
     bones = Shape()
-    for dy in (-7, 7):
-        bones = bones + ln(43, 96 + dy, 85, 96 - dy, 7)
-        for x, y in ((43, 96 + dy), (85, 96 - dy)):
-            bones.disc(x, y, 5.5)
-    P(g, bones, "pearl", sh=False, bbox=(37, 84, 91, 108), gloss=False)
-    skull = Shape().disc(64, 55, 27).fill(rr(50, 70, 28, 17, 6))
-    P(g, skull, "pearl", sh=True, bbox=(37, 28, 91, 87), gloss=False)
+    for dy in (-5, 5):
+        bones = bones + ln(46, 90 + dy, 82, 90 - dy, 6)
+        for x, y in ((46, 90 + dy), (82, 90 - dy)):
+            bones.disc(x, y, 4.6)
+    P(g, bones, "pearl", sh=False, bbox=(42, 80, 86, 100), gloss=False)
+    skull = Shape().disc(64, 53.5, 25).fill(rr(51.5, 67, 25, 14.5, 5))
+    P(g, skull, "pearl", sh=True, bbox=(39, 28, 89, 82), gloss=False, shadow=RAMPS["plum"]["deep"])
     # the slash runs between the sockets, so both stay open
-    for x in (49, 79):
-        P(g, circ(x, 62, 8), "plum", sh=False, bbox=(x - 8, 54, x + 8, 70), gloss=False, flat=True)
-    P(g, "M 64 68 L 69 77 H 59 Z", "plum", sh=False, bbox=(59, 68, 69, 77), gloss=False, flat=True, r=1.5)
-    Z(g, Shape().ring(64, 64, 50, 12) + ln(30, 30, 98, 98, 8), "red", bbox=(8, 8, 120, 120), sh=True)
+    for x in (50, 78):
+        P(g, circ(x, 60.5, 7.4), "plum", sh=False, bbox=(x - 7, 53, x + 7, 68), gloss=False, flat=True)
+    P(g, "M 64 66 L 68.4 74 H 59.6 Z", "plum", sh=False, bbox=(59, 66, 69, 74), gloss=False, flat=True, r=1.3)
+    Z(g, Shape().ring(64, 64, 48, 11.5) + ln(30.1, 30.1, 97.9, 97.9, 11.5), "red", bbox=(8, 8, 120, 120), sh=True, shadow=RAMPS["plum"]["deep"])
 
 
 @sym("1f581", "an open silver clamshell mobile phone with an earpiece and a glass screen above the hinge and a slate keypad below")
@@ -599,7 +624,7 @@ for _cp, _w, _bx in ((0x1F5F4, "", False), (0x1F5F5, "", True), (0x1F5F6, "bold 
             box(g)
             Z(g, text_shape(chr(src), 64, 64, 60, "box", 7.0 if src == 0x1F5F6 else 1.2), "red")
         else:
-            Z(g, text_shape(chr(src), 64, 64, 96, "box", 1.4), "red")
+            Z(g, text_shape(chr(src), 64, 64, 96 if src == 0x1F5F4 else 92, "box", 1.4 if src == 0x1F5F4 else 7.0), "red")
     sym(f"{_cp:x}", (f"a pearl rounded checkbox with a slate-blue border and a {_w}red script X" if _bx else f"a {_w}satin red script X"))(_bx_)
 
 
@@ -614,15 +639,15 @@ def _(g):
     Z(g, Shape().ring(40, 44, 17, 8) + Shape().ring(88, 44, 17, 8) + Shape().ring(64, 88, 17, 8), "gold", bbox=(18, 22, 110, 110), shine=False)
 
 
-@sym("1ced3", "alchemical symbol for moon-jupiter: a purple crescent moon whose lower tip runs into a crossed bar")
+@sym("1ced3", "alchemical symbol for moon-jupiter: a purple crescent moon bulging to the right, whose lower tip runs into a crossed bar")
 def _(g):
-    cres = Shape().fill(arc(58, 50, 32, -55, -305) + " " + arc(84, 50, 28.5, 112, 248, move=False) + " Z")
-    Z(g, cres + ln(56, 92, 108, 92, 9) + ln(92, 66, 92, 114, 9), "purple", bbox=(24, 16, 112, 118))
+    cres = Shape().fill("M 27 18 A 37.3 37.3 0 0 1 27 90 A 44.5 44.5 0 0 0 27 18 Z", 9)
+    Z(g, cres + ln(27, 90, 107, 90, 9) + ln(87, 66, 87, 114, 9), "purple", bbox=(20, 12, 112, 118))
 
 
-@sym("1ced4", "alchemical symbol for salt of tartar: a teal barred circle resting on an open box above a small cross")
+@sym("1ced4", "alchemical symbol for salt of tartar: a teal circle set halfway into the top edge of an open box, above a small cross")
 def _(g):
-    Z(g, strk(rr_d(36, 46, 56, 30, 4), 8) + Shape().ring(64, 32, 17, 8) + ln(47, 32, 81, 32, 7) + ln(64, 76, 64, 116, 8) + ln(48, 100, 80, 100, 8), "teal", bbox=(30, 10, 98, 120))
+    Z(g, strk(rr_d(30, 32, 68, 41, 4), 8) + Shape().ring(64, 32, 18, 8) + ln(64, 73, 64, 115, 8) + ln(46, 95, 82, 95, 8), "teal", bbox=(26, 10, 102, 119))
 
 
 def radix(n):
@@ -651,8 +676,8 @@ sym("1cef3", "leibnizian multiplication-division sign: a satin blue upper half c
     lambda g: Z(g, strk(arc(64, 50, 28, 180, 360), 10) + strk(arc(64, 78, 28, 0, 180), 10), "blue", bbox=(30, 16, 98, 112)))
 sym("1cef4", "leibnizian fraction reduction sign: a satin blue upright stroke with a small cup hooked to the right at its top")(
     lambda g: Z(g, strk("M 50 114 L 50 34 " + arc(66, 34, 16, 180, 0, move=False), 10), "blue", bbox=(44, 12, 88, 118)))
-sym("1cef5", "leibnizian fraction reduction sign-2: a satin blue upright stroke whose top curls over to the left")(
-    lambda g: Z(g, strk("M 72 114 L 72 34 " + arc(58, 34, 14, 0, -180, move=False) + " L 44 44", 10), "blue", bbox=(38, 12, 78, 118)))
+sym("1cef5", "leibnizian fraction reduction sign-2: a satin blue upright stroke under a small half circle that opens to the right")(
+    lambda g: Z(g, strk("M 72 114 L 72 46 " + arc(72, 30, 16, 90, 270, move=False), 10), "blue", bbox=(44, 9, 88, 119)))
 
 _APEX, _RS, _A0, _A1 = (64, 104), 62, -131, -49
 
@@ -678,9 +703,9 @@ def _(g):
 def _(g):
     r, a, b = _radii()
     s = r + ln(a[0], a[1], b[0], b[1], 8)
-    for i in range(9):
-        p = arc_pt(*_APEX, _RS + 6, _A0 + (_A1 - _A0) * i / 8)
-        s = s + Shape().disc(p[0], p[1], 3.8)
+    for i in range(6):
+        p = arc_pt(*_APEX, _RS + 6.4, -121 + 62 * i / 5)
+        s = s + Shape().disc(p[0], p[1], 4)
     Z(g, s, "orange", bbox=(18, 32, 110, 110))
 
 

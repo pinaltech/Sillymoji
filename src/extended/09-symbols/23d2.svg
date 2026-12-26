@@ -3,7 +3,7 @@
   <desc id="desc-23d2">Sillymoji metrical long over short: metrical long over short: a satin teal glyph</desc>
 
   <defs>
-    <mask id="s23d2-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M48 -390V-466H390V-390ZM219 -176Q173 -176 135.5 -198.5Q98 -221 74.5 -259.5Q51 -298 47 -346H124Q129 -300 152 -278Q175 -256 219 -256Q257 -256 283 -281Q309 -306 314 -346H391Q387 -298 363.5 -260Q340 -222 303 -199Q266 -176 219 -176Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.02" stroke-linejoin="round" transform="matrix(0.2791 0 0 0.2791 2.88 153.58)" /></mask>
+    <mask id="s23d2-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 48 -390 V -466 H 390 V -390 Z M 219 -176 Q 266 -176 303 -199 Q 340 -222 363.5 -260 Q 387 -298 391 -346 L 314 -346 Q 309 -306 283 -281 Q 257 -256 219 -256 Q 181 -256 155 -281 Q 129 -306 124 -346 L 47 -346 Q 51 -298 74.5 -260 Q 98 -222 135 -199 Q 172 -176 219 -176 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.02" stroke-linejoin="round" transform="matrix(0.2791 0 0 0.2791 2.88 153.58)" /></mask>
     <radialGradient id="s23d2-p0-base" gradientUnits="userSpaceOnUse" cx="59" cy="48" r="74" fx="44" fy="26"><stop offset="0%" stop-color="#29D4E8" /><stop offset="26%" stop-color="#29D4E8" /><stop offset="58%" stop-color="#1FACE4" /><stop offset="86%" stop-color="#178CE0" /><stop offset="100%" stop-color="#1C58C0" /></radialGradient>
     <radialGradient id="s23d2-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#70B8FF" stop-opacity="0.70" /><stop offset="50%" stop-color="#70B8FF" stop-opacity="0.30" /><stop offset="100%" stop-color="#70B8FF" stop-opacity="0" /></radialGradient>
   </defs>

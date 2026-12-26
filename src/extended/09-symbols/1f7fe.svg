@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f7fe desc-1f7fe">
   <title id="title-1f7fe">Lower right flattened right triangle (U+1F7FE)</title>
-  <desc id="desc-1f7fe">Sillymoji lower right flattened right triangle: lower right flattened right triangle: a low satin green right triangle with its right angle at the lower right</desc>
+  <desc id="desc-1f7fe">Sillymoji lower right flattened right triangle: lower right flattened right triangle: the satin green outline of a low right triangle with its right angle at the lower right</desc>
 
   <defs>
-    <clipPath id="s1f7fe-p0-mask"><path d="M 104.34 60.58 C 107.51 59.14 110 60.74 110 64.22 L 110 96 C 110 98.24 108.24 100 106 100 L 36.39 100 C 26.09 100 25.36 96.64 34.73 92.36 Z" /></clipPath>
+    <mask id="s1f7fe-p0-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M 106 62 V 96 H 31.6 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></mask>
     <radialGradient id="s1f7fe-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="47.36" r="76.96" fx="43.2" fy="24.48"><stop offset="0%" stop-color="#3BD466" /><stop offset="26%" stop-color="#3BD466" /><stop offset="58%" stop-color="#24BB72" /><stop offset="86%" stop-color="#12A67C" /><stop offset="100%" stop-color="#0E756E" /></radialGradient>
     <radialGradient id="s1f7fe-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="119.12" r="47.84"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1f7fe-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fe-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fe-p0-bounce)" /></g>
+    <g mask="url(#s1f7fe-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fe-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f7fe-p0-bounce)" /></g>
   </g>
 </svg>

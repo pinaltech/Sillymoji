@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-337d desc-337d">
   <title id="title-337d">Square era name taisyou (U+337D)</title>
-  <desc id="desc-337d">Sillymoji square era name taisyou: square era name taisyou: a satin brown glyph on a tablet</desc>
+  <desc id="desc-337d">Sillymoji square era name taisyou: square era name taisyou: a pearl character group on a brown rounded square</desc>
 
   <defs>
     <clipPath id="s337d-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
     <radialGradient id="s337d-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#BA7342" /><stop offset="26%" stop-color="#BA7342" /><stop offset="58%" stop-color="#9D593A" /><stop offset="86%" stop-color="#854434" /><stop offset="100%" stop-color="#5E292E" /></radialGradient>
     <radialGradient id="s337d-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#B85E6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#B85E6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#B85E6B" stop-opacity="0" /></radialGradient>
-    <mask id="s337d-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M547 -525V-78H501V-29C409 -117 362 -274 338 -447H490V-591H334C336 -670 337 -753 337 -840H212C212 -752 212 -669 210 -591H48V-447H202C186 -258 143 -109 19 -4C52 18 93 62 114 95C192 25 243 -62 275 -164C306 -60 349 27 413 90C432 57 472 10 501 -17V57H974V-78H830V-311H961V-443H830V-656H968V-789H517V-656H711V-78H659V-525Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.12" stroke-linejoin="round" transform="matrix(0.08168 0 0 0.08168 23.45 94.42)" /></mask>
+    <clipPath id="s337d-p1-mask"><path d="M547 -525V-78H501V-29C409 -117 362 -274 338 -447H490V-591H334C336 -670 337 -753 337 -840H212C212 -752 212 -669 210 -591H48V-447H202C186 -258 143 -109 19 -4C52 18 93 62 114 95C192 25 243 -62 275 -164C306 -60 349 27 413 90C432 57 472 10 501 -17V57H974V-78H830V-311H961V-443H830V-656H968V-789H517V-656H711V-78H659V-525Z" transform="matrix(0.08168 0 0 0.08168 23.45 94.42)" /></clipPath>
     <linearGradient id="s337d-p1-base" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="114" y2="114"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="45%" stop-color="#FBFAFF" /><stop offset="100%" stop-color="#E6EAF8" /></linearGradient>
     <radialGradient id="s337d-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="117" r="46"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
   </defs>
@@ -15,6 +15,6 @@
     <g clip-path="url(#s337d-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p0-bounce)" /></g>
   </g>
   <g id="layer-p1">
-    <g mask="url(#s337d-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p1-bounce)" /></g>
+    <g clip-path="url(#s337d-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s337d-p1-bounce)" /></g>
   </g>
 </svg>

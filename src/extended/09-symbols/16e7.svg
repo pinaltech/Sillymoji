@@ -3,12 +3,12 @@
   <desc id="desc-16e7">Sillymoji runic letter short-twig-yr: runic letter short-twig-yr: a satin yellow rune on a rounded stone</desc>
 
   <defs>
-    <clipPath id="s16e7-p0-mask"><path d="M 12 38 C 12 21.2 25.2 8 42 8 L 86 8 C 102.8 8 116 21.2 116 38 L 116 90 C 116 106.8 102.8 120 86 120 L 42 120 C 25.2 120 12 106.8 12 90 Z" /></clipPath>
-    <radialGradient id="s16e7-p0-base" gradientUnits="userSpaceOnUse" cx="58.8" cy="46.08" r="82.88" fx="43.2" fy="21.44"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
+    <clipPath id="s16e7-p0-mask"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" /></clipPath>
+    <radialGradient id="s16e7-p0-base" gradientUnits="userSpaceOnUse" cx="58.4" cy="46.08" r="82.88" fx="41.6" fy="21.44"><stop offset="0%" stop-color="#948CB8" /><stop offset="26%" stop-color="#948CB8" /><stop offset="58%" stop-color="#786F9C" /><stop offset="86%" stop-color="#615886" /><stop offset="100%" stop-color="#433A61" /></radialGradient>
     <radialGradient id="s16e7-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="123.36" r="51.52"><stop offset="0%" stop-color="#7A4E94" stop-opacity="0.70" /><stop offset="50%" stop-color="#7A4E94" stop-opacity="0.30" /><stop offset="100%" stop-color="#7A4E94" stop-opacity="0" /></radialGradient>
-    <mask id="s16e7-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M97 0V-271H187V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15.94" stroke-linejoin="round" transform="matrix(0.1255 0 0 0.1255 46.18 97)" /></mask>
-    <radialGradient id="s16e7-p1-base" gradientUnits="userSpaceOnUse" cx="63.34" cy="74.24" r="26.64" fx="61.34" fy="66.32"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
-    <radialGradient id="s16e7-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="99.08" r="16.56"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
+    <mask id="s16e7-p1-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M97 0V-271H187V0Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13.55" stroke-linejoin="round" transform="matrix(0.1476 0 0 0.1476 43.04 103)" /></mask>
+    <radialGradient id="s16e7-p1-base" gradientUnits="userSpaceOnUse" cx="63.24" cy="76.28" r="31.08" fx="60.94" fy="67.04"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
+    <radialGradient id="s16e7-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="105.26" r="19.32"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
   </defs>
 
   <g id="layer-p0">

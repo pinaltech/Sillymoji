@@ -47,10 +47,19 @@ def _(g):
     Z(g, c_arc(48, 64, 15, 7.5) + c_arc(80, 64, 15, 7.5), "plum", bbox=(28, 44, 100, 84), gloss=False, crown=0.15)
 
 
-@sym("1f16e", "public domain zero: a pearl disc with a plum ring around an oval zero crossed by a slash")
+def struck(g, sign, tilt=45, w=7, gap=2.6):
+    """A plum sign cut by a backslash that runs from ring to ring, with a clear band of disc on both sides of it."""
+    ux, uy = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    near, far = w / 2 + gap, 44
+    sides = [poly_d([(64 + a * ux - b * k * uy, 64 + a * uy + b * k * ux) for a, b in ((-far, near), (far, near), (far, far), (-far, far))]) for k in (1, -1)]
+    Z(g, sign, "plum", bbox=(36, 34, 92, 94), gloss=False, crown=0.15, clip=" ".join(sides))
+    Z(g, ln(64 - 44 * ux, 64 - 44 * uy, 64 + 44 * ux, 64 + 44 * uy, w), "plum", bbox=(14, 14, 114, 114), gloss=False, crown=0.15)
+
+
+@sym("1f16e", "public domain: a pearl disc with a plum ring around a letter C struck by a backslash")
 def _(g):
     disc_plate(g)
-    Z(g, Shape().stroke(ell(64, 64, 15, 22), 8) + ln(46, 86, 82, 42, 7), "plum", bbox=(40, 38, 90, 90), gloss=False, crown=0.15)
+    struck(g, c_arc(64, 64, 22, 9))
 
 
 @sym("1f16f", "attribution: a pearl disc with a plum ring around a standing person pictogram")
@@ -67,10 +76,10 @@ def _(g):
     Z(g, strk(arc(64, 64, 24, 195, 480), 9) + arrowhead(*head, -0.26, 0.97, 18, 13), "plum", bbox=(34, 34, 94, 94), gloss=False, crown=0.15)
 
 
-@sym("1f10f", "non-commercial: a pearl disc with a plum ring around a dollar sign struck by a slash")
+@sym("1f10f", "non-commercial: a pearl disc with a plum ring around a dollar sign struck by a backslash")
 def _(g):
     disc_plate(g)
-    Z(g, text_shape("$", 64, 64, 46, "cap", 1.6) + ln(40, 90, 88, 38, 7), "plum", bbox=(36, 34, 92, 94), gloss=False, crown=0.15)
+    struck(g, text_shape("$", 64, 64, 58, "cap", 0))
 
 
 @sym("2117", "sound recording copyright: a blue ring around a bold letter P")
@@ -98,7 +107,7 @@ def _(g):
 
 @sym("3012", "postal mark: a red Japanese postal sign made of two horizontal bars over a stem")
 def _(g):
-    Z(g, ln(22, 34, 106, 34, 14) + ln(30, 60, 98, 60, 14) + ln(64, 60, 64, 116, 14), "red", bbox=(14, 26, 114, 122))
+    Z(g, ln(22, 23, 106, 23, 14) + ln(30, 49, 98, 49, 14) + ln(64, 49, 64, 105, 14), "red", bbox=(14, 15, 114, 111))
 
 
 # U+3004 outline from Noto Sans CJK JP Black (SIL OFL 1.1)
@@ -132,12 +141,12 @@ def _(g):
 for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (prosperity)"), (0x1F262, "壽", "Shou (longevity)"), (0x1F263, "喜", "Xi (joy)"),
                      (0x1F264, "囍", "Shuangxi (double happiness)"), (0x1F265, "財", "Cai (wealth)")):
     # dense characters keep their counters open only with a light grow (spec 19.2)
-    _fit = (64, 0.6) if _cp in (0x1F262, 0x1F263, 0x1F264) else (60, 1.8)
+    _fit = (64, 0) if _cp in (0x1F262, 0x1F263, 0x1F264) else (62, 0)
 
     def _med(g, ch=_ch, fit=_fit):
         ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
-        Z(g, Shape().ring(64, 64, 47, 4), "gold", bbox=(14, 14, 114, 114))
-        kanji(g, ch, 64, 64, fit[0], "gold", fit[1])
+        Z(g, Shape().ring(64, 64, 47, 4), "gold", bbox=(14, 14, 114, 114), shine=False)
+        P(g, text_shape(ch, 64, 64, fit[0], "box", fit[1]), "gold", sh=False, bbox=(14, 14, 114, 114), shine=False)
     sym(f"{_cp:x}", f"rounded symbol for {_n}: a red medallion with a thin gold ring and the gold character {_ch}")(_med)
 
 
@@ -145,8 +154,7 @@ for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (pro
 for _cp, _n in ((0x13080, "eye of Horus"), (0x132F9, "ankh"), (0x131FC, "five-pointed star"), (0x130E0, "sitting cat"), (0x13153, "owl"),
                 (0x1318F, "frog"), (0x13188, "lizard"), (0x13189, "turtle"), (0x1319D, "fish")):
     def _hi(g, ch=chr(_cp)):
-        P(g, rr(12, 12, 104, 104, 26), "navy", hem=False, sh=True, bbox=(12, 12, 116, 116), gloss=True)
-        hiero.sign(g, ord(ch))
+        hiero.tile(g, ord(ch))
     sym(f"{_cp:x}", f"egyptian hieroglyph {_n}: a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)
 
 

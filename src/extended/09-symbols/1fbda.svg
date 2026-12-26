@@ -12,6 +12,7 @@
     <mask id="s1fbda-p3-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><path d="M34 299 -34 271 300 -425 634 271 566 299 300 -255Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11.9" stroke-linejoin="round" transform="matrix(0.14 0 0 0.0672 22 86.85)" /></mask>
     <radialGradient id="s1fbda-p3-base" gradientUnits="userSpaceOnUse" cx="59.8" cy="50.56" r="62.16" fx="47.2" fy="32.08"><stop offset="0%" stop-color="#B6EB3F" /><stop offset="26%" stop-color="#B6EB3F" /><stop offset="58%" stop-color="#84D445" /><stop offset="86%" stop-color="#5CC24A" /><stop offset="100%" stop-color="#2B9557" /></radialGradient>
     <radialGradient id="s1fbda-p3-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="38.64"><stop offset="0%" stop-color="#5CEAD4" stop-opacity="0.70" /><stop offset="50%" stop-color="#5CEAD4" stop-opacity="0.30" /><stop offset="100%" stop-color="#5CEAD4" stop-opacity="0" /></radialGradient>
+    <clipPath id="s1fbda-p3-cl"><path d="M 21.6 21.6 H 106.4 V 106.4 H 21.6 Z" /></clipPath>
   </defs>
 
   <g id="layer-p0">
@@ -24,6 +25,6 @@
     <g mask="url(#s1fbda-drm3)" opacity="0.55"><path d="M 8 34 C 8 19.44 19.44 8 34 8 L 94 8 C 108.56 8 120 19.44 120 34 L 120 94 C 120 108.56 108.56 120 94 120 L 34 120 C 19.44 120 8 108.56 8 94 Z" fill="#B3BCFF" /></g>
   </g>
   <g id="layer-p3">
-    <g mask="url(#s1fbda-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fbda-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fbda-p3-bounce)" /></g>
+    <g clip-path="url(#s1fbda-p3-cl)"><g mask="url(#s1fbda-p3-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1fbda-p3-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1fbda-p3-bounce)" /></g></g>
   </g>
 </svg>
