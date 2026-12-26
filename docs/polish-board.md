@@ -46,7 +46,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-d22-A to d22-E, worktrees `../worktrees/sillymoji-d22-<lane>`, notes `../worktrees/notes/d22-<lane>/`.
+Run 0b5e3782-47c3-4abb-a28d-7601522f1e9b: d22-A to d22-E, worktrees `../worktrees/sillymoji-d22-<lane>`, notes `../worktrees/notes/d22-<lane>/`.
+I am preparing the shared base fix of directory 23 myself in `../worktrees/sillymoji-d23-pre` (branch `polish/d23-pre`): pearl base for flags whose outline is white (§13.1) in `gen_subdiv.py`.
 
 ## Tools of mine, outside the repo
 
