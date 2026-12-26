@@ -4,6 +4,30 @@ All 25 directories are finished, plus one repair round over the whole set and yo
 
 **6,451 of 8,744 designs differ from the start of the job** (skin tones not counted). That is far more than the "most glyphs stay untouched" you asked for, for two reasons. In the extended symbols a rounding error had moved and resized about 2,200 signs, which now sit in the middle without looking any different. And many flags and signs differed from the official drawing. In the regular set, 1,318 of 1,932 designs changed, mostly by details of a pixel or two.
 
+## One step is left for you
+
+`main` is still at 405e6a6e, from before the extended objects (section 21). On 25 December at 19:24 someone rebuilt `assets/showcase-light.png` and `assets/showcase-dark.png` in this checkout and didn't commit them. I didn't touch those two files, so the work is on `polish/main`, and the showcase of the finished set is one commit further, on `polish/showcase`. The two uncommitted files are byte for byte what `build:showcase` made from the set of that evening (3e2da6c7), so nothing is lost if you discard them:
+
+```sh
+git restore assets/showcase-light.png assets/showcase-dark.png
+git switch main && git merge --ff-only polish/showcase
+```
+
+## Checks
+
+- `check:generated` passes: every SVG matches its generator.
+- All fonts and the web bundle are rebuilt in `dist/`, with and without the preview sets. `qa:parity` passes: 3,972 glyphs, mean difference 0.27, highest 2.33 (`1f49e`), limit 2.5.
+- That check caught two faults that only showed in the font, both fixed (a4467259): the chess pawn had a lavender head, and a line ran across the goblin's nose.
+- The extended font isn't covered by the check. I ran it anyway: only `1d173` to `1d17a` are over the limit, because text engines hide these invisible control characters.
+
+## Unfinished or uncertain
+
+- At 16px, hands fade into the faces, and `1f913` and `1f978` are crowded.
+- The font draws soft blurs as three steps. You can see them on the mango `1f96d`, and the fading arcs of `1f49e` are solid there. The font converter works that way; the SVG and PNG files are fine.
+- `231b 23f3`: the glare runs slightly outside the glass. `1f48d`: fine lines stick out of the diamond by about 1px, visible on dark.
+- About 350 descriptions still repeat part of the name in other words ("radio button: pearl radio button: ...").
+- Not every design of the extended symbols and flags was looked at one by one in the final pass, only samples. Each was checked in its own directory's round, there partly by measuring.
+
 ## Look at these first
 
 Before (start of the job) and now, in `.svg-loop/polish/`:

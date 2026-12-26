@@ -1,4 +1,4 @@
-Status: running
+Status: done
 
 # Polish board
 
@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 24, the letter scale fix, the centring fix (6fb0f051) and the owner's requests 1 to 3 about faces are done and on `polish/main`. `docs/polish-report.md` has their sections (24 included).
-- Running: the owner's request 4 (`faces-int`, see its section below) and directory 25 (`d25-A` to `d25-D`). Nothing is half merged in the main checkout, no agent waits for an answer.
+Everything is finished: 25 directories, the revisit round, the owner's four requests, the final checks (`check:generated`, parity, all fonts, showcase) and the report. No agent runs.
+`main` stays at 405e6a6e because the main checkout still has the two uncommitted showcase files. The work is on `polish/main`; `polish/showcase` is one commit ahead with the new showcase. The two commands that finish it are at the top of `docs/polish-report.md`.
 
 ## Directories
 
@@ -46,10 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-Faces: **landed**, 990eb3cb and a544df49. Nothing runs any more. All `faces-*`, `d25-*`, `rv-*` worktrees are gone.
-`check:generated` PASSED on a544df49. Parity passes (max 2.33) after repairs of `265f` and `1f47a`. Running detached in the main checkout: `build:fonts`, then `--with-preview` (logs `fonts3.log`, `fonts4.log`, last line `exit N`). The new showcase is commit 733bf334 on `polish/final`: it must not touch the owner's uncommitted files, so it stays on a branch `polish/showcase` on top of `polish/main`. Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
- Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
-Revisit round: **done**, 23925377 on `polish/main`, section in the report.
+None.
 
 ## Tools of mine, outside the repo
 
@@ -194,19 +191,4 @@ When it ends:
 
 ## Next steps
 
-1. Report: DONE, top included (unfinished points and parity result still to add).
-2. The checks that run in `sillymoji-final`.
-3. Section 4 of the prompt: revisit round and text fix are above; whole-set look is done except smileys, extended symbols and extended flags (samples);
-   `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
-   and don't overwrite the uncommitted ones (if they are still uncommitted at the end, leave `main` where it is and say so in the report).
-4. Top of the report: designs changed per directory, best ten changes, spec edits with reasons, the owner's four requests, decisions to undo with commits, open and doubtful points. Sheets in `.svg-loop/polish/`. Clean up, `Status: done`.
-
-If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.
-
-The routine that works, per directory (NN):
-1. Review: `sheet` of each worktree at 300px, doubtful ones at 460px, copies in `.svg-loop/rv/` of the main checkout (reading images inside a worktree also loads its AGENTS.md). Read reports, `shared.md` and `spec-proposals.md`.
-2. Merge all lanes into `../worktrees/sillymoji-dNN-int`, then one fresh `emoji-artist` there fixes the combined fault list and unifies treatments across lanes. At the same time one `spec-reviewer` in a detached copy `sillymoji-dNN-spec` judges all proposals, concatenated in `notes/dNN-spec/proposals.md`.
-3. `paste_spec.py`, resume the follow-up artist for artwork that new rules call for, `count.py`, CHANGELOG, `land.sh`, report, board, next directory. Cut the next lanes while agents run.
-
-After directory 25: section 4 of the prompt (revisit round, whole-set look, `check:generated` with `.venv/bin` first in PATH, fonts, parity, showcase, top of the
-report, before/after sheets in `.svg-loop/polish/`, clean-up, `Status: done`). The state before the whole job is commit 698a006a.
+None. The state before the whole job is commit 698a006a.
