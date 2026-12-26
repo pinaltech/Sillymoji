@@ -162,3 +162,12 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 ### Centring in the extended set (6fb0f051)
 
 A rounding error drew 2,213 traced signs slightly too large or too small and off centre. The median distance of the ink from the middle of the square drops from 0.7px to 0, the 90th percentile from 2.5px to 0.1px. No glyph changes its drawing. I measured all of them and looked at the 40 that move most. To undo it, revert that commit.
+
+## 20. `extended/07-activities`: 364 of 399 designs changed (3e2da6c7, spec b6ab4c89)
+
+- **Changed:** playing cards have one index size, a narrow `10` that fits and evenly spaced pips; mahjong and xiangqi pieces have a one-piece wall without notches, and dense characters keep their openings; domino grooves run edge to edge and pips sit in the middle of their half; all chess pieces share one narrow rim; paired eyes on the pixel sprites have one colour.
+- **Regular glyphs that follow:** `1f004` (one-piece wall), `265f` (narrow rim), `1f0cf` (no orange shadow on the card).
+- **Kept (35):** most pixel sprites, the four rifles, eight tarot cards, the shogi pieces, three dice.
+- **Tried and dropped:** smaller pips, a heavier `10`, a long mane line on the knights, lowered glasses on `1f0e5`, snow on the branch tips of `1f0f3`.
+- **Spec:** the rule for one-piece walls in §25.2 now names tiles, and §27.2 has the right hem colour for chess pieces and a rule for sprite eyes. Rejected: a card recipe, domino numbers, extra chess rules.
+- **Doubtful:** the bird on `1f010` lost an odd limb, and the card pips are a little smaller.

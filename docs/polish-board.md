@@ -9,12 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 19, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 20, step 6/7.** The five lanes (361 of 399 designs, all drawn changes) are reviewed on both themes, approved and merged in `../worktrees/sillymoji-d20-int`
-  (branch `polish/d20-int`, merge 5786c5db). Regen is clean, nothing outside the directory moved. Nothing is waiting to be sent back.
-  - Running there: follow-up `d20-F`, run `70238c1d-0cf7-42eb-8134-00cf4fe52118`, notes `../worktrees/notes/d20-F/`: one-piece wall for regular `1f004`, narrow rim for `265f`,
-    orange shadow under the jokers (`jester()`: `1f0cf 1f0bf 1f0df 1f0e0`), list of glyphs whose hem `symlib.lit()` drops silently.
-  - `spec-reviewer` for d20, run `442f6248-61f2-4092-b212-536613454721`, in the frozen copy `sillymoji-d20-spec`.
+- Directories 1 to 20, the letter scale fix and the centring fix (`mtx()`, 6fb0f051) are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 21, step 4.** Five artists launched from b6ab4c89. Lanes: A, B, C musical signs by code point, D envelopes, documents, notes, folders, E phones, computers, media.
 
 ## Directories
 
@@ -39,8 +35,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 17 | `extended/04-animals-nature` | 9 | done |
 | 18 | `extended/05-food-drink` | 1 | done |
 | 19 | `extended/06-travel-places` | 30 | done |
-| 20 | `extended/07-activities` | 399 | in progress |
-| 21 | `extended/08-objects` | 338 | todo |
+| 20 | `extended/07-activities` | 399 | done |
+| 21 | `extended/08-objects` | 338 | in progress |
 | 22 | `extended/09-symbols` | 4,785 | todo |
 | 23 | `extended/10-flags` | 1,128 | todo |
 | 24 | `extended-preview/09-symbols` | 72 | todo |
@@ -48,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
+d21-A to d21-E, worktrees `../worktrees/sillymoji-d21-<lane>`, notes `../worktrees/notes/d21-<lane>/`.
 
 ## Tools of mine, outside the repo
 
@@ -103,6 +99,7 @@ Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
 - Two level dots over a round thing read as a face (`1fa7f`): move them to one side, or off.
 - A contact shadow is never lighter than its surface: a white part on a dark one gets `shadow=` in `P()`/`L()` with the `deep` of the surface (§12.8).
 - A trim, hem or sole along an outline fills the outline itself, and the part under it ends short (§12.10); insetting the trim leaves a dark hairline.
+- `leak.py` over a large directory times out: copy only your changed SVGs to a temporary folder and scan that.
 - Many descriptions were stale: compare every `@sym` text with the drawing.
 
 ## Accepted spec edits
@@ -113,6 +110,7 @@ Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d20: §25.2 (walls of tiles), §27.2 (chess hem, sprite eyes). Rejected: card recipe, domino numbers, hem on every part.
 - d19: §27.2 (equal parts of a traced sign match within 1.5px). Rejected: ban on tracing, painted highlights.
 - d18: §12.8 (a pale part on a dark and a white surface). Rejected: steam colour on dark tiles.
 - d17: R12 (straps, glasses arms), §27.2 shortened. Rejected: costume rule, `fill(d, r)` note, shorter whiskers.
@@ -135,6 +133,7 @@ Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
   `1f371` (`nori`), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
 - Low priority: `1f3c2 1f3ca 26f7` (all tones): the goggle strap ends in round caps at the hat, `beanie(goggles=True)` in `sports_lane_B.py` (R12).
 - `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
+- `1f371`: the dark interior sticks out above the red box (step at both upper corners); one outline for the box (§25.2, `food/asian.py:36`).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 ## For later directories
@@ -142,6 +141,7 @@ Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
 - Glowing shadows of pale parts (§12.8), use `shadow=`: d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
+- d22: `1ccfc` nostrils must match (`flats=` in `sprite()`, `wave11_legacy_drawn.py:268`).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes: flags, preview and extended are not scanned yet.
 
@@ -159,15 +159,10 @@ Only the two runs above. `land.sh d20 ...` removes all d20 worktrees.
 
 ## Next steps
 
-1. When `d20-F` ends: `review.py --dir src/regular/07-activities --base 5786c5db --size 400 sheet x`, the same for `src/extended/07-activities` and any other directory it touched;
-   look, read its report. Paste the d20 spec texts (`paste_spec.py`, then read `git diff docs`: delete stray notes, check SKIP lines).
-2. Then in `sillymoji-d20-int`: `count.py src/extended/07-activities` for the final number, a CHANGELOG line at the top of the first `### Extended set` (even card indices and pips, one-piece
-   tile walls, open characters, grooves of the dominoes, chess rims, matching sprite eyes; the regular `1f004 265f 1f0cf` if they changed), commit, `land.sh d20 src/extended/07-activities
-   "fix(extended): ..." "docs(spec): ..."`, section 20 in the report (what changed, kept, dropped, spec, doubtful: the bird on `1f010` lost its odd limb, card pips are a little smaller), board, commit.
-3. Directory 21: run `d20.py 21` again (it re-reads the lessons), `lanes.py d21.json`, launch five artists. Then directory 22: `d22.py`, same way.
-4. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags);
+1. Review d21 (routine below), land it, report, board. Then directory 22: `python3 ../worktrees/tools/d22.py`, `lanes.py d22.json`, launch.
+2. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`. Before its lanes, one artist fixes the white-field base in `traced_layers()` (`gen_subdiv.py`, §13.1, about 140 flags);
    `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
-5. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
+3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
 
 If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.
 
