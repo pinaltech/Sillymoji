@@ -11,16 +11,16 @@ def txt(g, ramp, sh, op=0.4):
 
 # ----------------------------------------------------------------- keycaps
 for _ch in "0123456789":
-    sym(f"3{_ch}-20e3", f"blue keycap tile with a large bold white numeral {_ch}")(
+    sym(f"3{_ch}-20e3", f"a blue tile with a large bold white numeral {_ch}")(
         (lambda c: lambda g: txt(g, "blue", Shape().glyphs(c, 64, 64, 46, grow=3.4)))(_ch))
 
 
-@sym("23-20e3", "blue keycap tile with a bold white number sign")
+@sym("23-20e3", "a blue tile with a bold white number sign")
 def _(g):
     txt(g, "blue", Shape().glyphs("#", 64, 64, 52, mode="box", grow=3.2))
 
 
-@sym("2a-20e3", "blue keycap tile with a bold white asterisk")
+@sym("2a-20e3", "a blue tile with a bold white asterisk")
 def _(g):
     sh = Shape()
     import math
@@ -30,7 +30,7 @@ def _(g):
     txt(g, "blue", sh)
 
 
-@sym("1f51f", "blue keycap tile with the bold white numerals 10")
+@sym("1f51f", "a blue tile with the bold white numerals 10")
 def _(g):
     txt(g, "blue", Shape().glyphs("10", 64, 64, 40, grow=3.2, track=-0.045))
 
@@ -78,7 +78,7 @@ sym("1f199", "blue tile with the bold white letters UP and an exclamation mark")
 sym("1f19a", "orange tile with the large white letters VS")(big("orange", "VS", 44))
 
 
-@sym("2139", "blue tile with a white lowercase i: a round dot over a rounded stem")
+@sym("2139", "a blue tile with a white lowercase i, a round dot over a rounded stem")
 def _(g):
     sh = Shape().disc(64, 34, 8.5)
     sh.fill(rpoly([(46, 50), (73, 50), (73, 90), (55, 90), (55, 62), (46, 62)], [5, 8, 0, 0, 0, 5]))
@@ -86,30 +86,32 @@ def _(g):
     txt(g, "blue", sh)
 
 
-@sym("24c2", "blue tile with a white ring around a bold white letter M")
+@sym("24c2", "blue tile with a solid white disc and a large bold blue letter M cut into it")
 def _(g):
-    txt(g, "blue", Shape().ring(64, 64, 38, 6.5) + Shape().glyphs("M", 64, 64, 36, grow=3.0))
+    txt(g, "blue", Shape().disc(64, 64, 42))
+    lit(g, "letter", Shape().stroke("M 44.5 82 V 46 L 64 70 L 83.5 46 V 82", 10.5), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
-RING_W = 5.6
+DISC_SCALE = 1.4
+STROKE_W = 7 / DISC_SCALE
 
 
 def iwai():
-    """祝, drawn stroke by stroke to match 秘 inside the ring."""
-    sh = Shape().stroke("M 48.5 41.5 L 51.5 46", RING_W)
-    sh.stroke("M 41 53 H 57 C 54 62 48 69 40.5 74", RING_W).stroke("M 50.5 66 V 86.5", RING_W).stroke("M 55 67 L 59 71.5", RING_W)
-    sh.stroke("M 65.5 45 H 85 V 62 H 65.5 Z", RING_W)
-    return sh.stroke("M 70 63 C 70 74 67.5 81 60.5 86", RING_W).stroke("M 79 63 V 79 C 79 84 80 85 83.5 85 C 87.5 85 88.5 83 88.8 78", RING_W)
+    """祝, drawn stroke by stroke to match 秘 on its disc."""
+    sh = Shape().stroke("M 48.5 41.5 L 51.5 46", STROKE_W)
+    sh.stroke("M 41 53 H 57 C 54 62 48 69 40.5 74", STROKE_W).stroke("M 50.5 66 V 86.5", STROKE_W).stroke("M 55 67 L 59 71.5", STROKE_W)
+    sh.stroke("M 65.5 45 H 85 V 62 H 65.5 Z", STROKE_W)
+    return sh.stroke("M 70 63 C 70 74 67.5 81 60.5 86", STROKE_W).stroke("M 79 63 V 79 C 79 84 80 85 83.5 85 C 87.5 85 88.5 83 88.8 78", STROKE_W)
 
 
 def himitsu():
-    """秘 drawn stroke by stroke: the ExtraBold outline fuses its two halves into one blob inside the ring."""
-    sh = Shape().stroke("M 56 41.5 C 51.5 44 46.5 45.5 41 46", RING_W)
-    sh.stroke("M 39 55.5 H 57", RING_W).stroke("M 49 46 V 87", RING_W)
-    sh.stroke("M 48 58 C 46 64.5 42.5 70 38.5 73.5", RING_W).stroke("M 52.5 64 L 55.5 68", RING_W)
-    sh.stroke("M 71 40.5 L 76.5 46", RING_W).stroke("M 85.5 47 C 82 62 74 77 61 86", RING_W)
-    sh.stroke("M 70 54.5 V 78 C 70 84 72 86 77 86 C 82.5 86 84.5 84 85 78", RING_W)
-    return sh.stroke("M 63.5 59.5 L 61.8 69.5", RING_W).stroke("M 88 60 L 90 67", RING_W)
+    """秘 drawn stroke by stroke: the ExtraBold outline fuses its two halves into one blob."""
+    sh = Shape().stroke("M 56 41.5 C 51.5 44 46.5 45.5 41 46", STROKE_W)
+    sh.stroke("M 39 55.5 H 57", STROKE_W).stroke("M 49 46 V 87", STROKE_W)
+    sh.stroke("M 48 58 C 46 64.5 42.5 70 38.5 73.5", STROKE_W).stroke("M 52.5 64 L 55.5 68", STROKE_W)
+    sh.stroke("M 71 40.5 L 76.5 46", STROKE_W).stroke("M 85.5 47 C 82 62 74 77 61 86", STROKE_W)
+    sh.stroke("M 70 54.5 V 78 C 70 84 72 86 77 86 C 82.5 86 84.5 84 85 78", STROKE_W)
+    return sh.stroke("M 63.5 59.5 L 61.8 69.5", STROKE_W).stroke("M 88 60 L 90 67", STROKE_W)
 
 
 DENSE = "有指得割無禁空営満"  # openings under 4px: not thickened, so that they stay open
@@ -120,8 +122,12 @@ def kanji(ch, ramp, size=60.9):
     return lambda g: txt(g, ramp, Shape().glyphs(ch, 64, 64, size - grow, mode="box", grow=grow))
 
 
-def ringed(sh):
-    return lambda g: txt(g, "red", sh + Shape().ring(64, 64, 39.5, 5))
+def circled(sh):
+    """The red disc is the circle of the character: a ring inside a tile leaves no room for the strokes at 16px."""
+    def fn(g):
+        sphere(g, "red")
+        pict(g, "pict", center(sh, 64, 64, DISC_SCALE), "red")
+    return fn
 
 
 sym("1f201", "blue tile with the katakana koko in bold white rounded strokes")(wide("blue", "ココ", 36, gap=7.5, grow=1.2, maxw=74, tall=1.1))
@@ -134,5 +140,5 @@ for _stem, _ch, _ramp, _nm in (("1f202", "サ", "blue", "the katakana sa"),
                                ("1f233", "空", "blue", "the kanji for empty"), ("1f23a", "営", "orange", "the kanji for operating"),
                                ("1f235", "満", "red", "the kanji for full")):
     sym(_stem, f"{_ramp} tile with {_nm} in bold white rounded strokes")(kanji(_ch, _ramp))
-sym("3297", "red tile with a white ring around the kanji for congratulations")(ringed(iwai()))
-sym("3299", "red tile with a white ring around the kanji for secret")(ringed(himitsu()))
+sym("3297", "red disc with the large white kanji for congratulations")(circled(iwai()))
+sym("3299", "red disc with the large white kanji for secret")(circled(himitsu()))

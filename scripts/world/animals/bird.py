@@ -8,6 +8,7 @@ RAMP_CROW = dict(highlight="#6A6D8F", core="#3D3D5C", falloff="#24223B", deep="#
 RAMP_BEAK_SLATE = dict(highlight="#B0B8D4", core="#7881A3", falloff="#4E5675", deep="#2F344D", bounce="#949EC2")
 RAMP_QUILL = dict(highlight="#FFFDF7", core="#EAE2D2", falloff="#C4B69F", deep="#8E7E68", bounce="#DDD2BE")
 RAMP_DODO_BILL = dict(highlight="#FFF5C8", core="#EED282", falloff="#C89E4A", deep="#7A5A28", bounce="#F5E0A0")
+RAMP_WING_FLIGHT = dict(highlight="#D3DDF8", core="#B4C2EC", falloff="#8FA0D8", deep="#6072B4", bounce="#A6B4F2")
 RAMP_WING_SHADOW = dict(highlight="#F5F7FF", core="#DCE4F8", falloff="#AEBCE6", deep="#7A8CC7", bounce="#B8C6F0")
 
 
@@ -276,8 +277,8 @@ def _(g):
     P(g, tail_d, "fur_dark", sh=True, bbox=(96, 44, 120, 79))
     dark_rim(g, tail_d, op=0.45, k=(1.6, 1.9), color="#C6CEFF")
     P(g, body_d, "fur_gray", bbox=(30, 50, 110, 98), gloss=True)
-    P(g, ell(52, 76, 24, 15), "brown", sh=False, clip=body_d, flat=True)
-    P(g, "M 32 48 C 32 60 29 66 31 74 L 56 74 C 60 70 62 66 64 64 C 56 60 51 56 50 48 Z", "brown", sh=False, flat=True, bbox=(28, 61, 76, 91))
+    P(g, ell(52, 78, 24, 18), "brown", sh=False, clip=body_d, flat=True, bbox=(28, 61, 76, 91))
+    P(g, "M 32 48 C 32 58 30 65 30 74 L 56 74 C 60 70 62 66 64 64 C 56 60 51 56 50 48 Z", "brown", sh=False, flat=True, bbox=(28, 61, 76, 91))
     P(g, Shape().fill(ell(76, 70, 24, 12)).tf(R(-18, 76, 70)), "storm", sh=True, bbox=(52, 56, 100, 84), gloss=True)
     g.xf = R(-18, 76, 70)
     I(g, "M 88 66.4 Q 97 66.4 107 69.8 L 106 77.2 Q 94 71.4 83 71 Z", "#3A55D0", clip=ell(76, 70, 24, 12))
@@ -560,16 +561,16 @@ def feather_d(a, c, b, w):
     return smooth_d(left + [b] + right[::-1], closed=True)
 
 
-@sym("1fabd", "wing: a raised pearl-white wing with a smooth curved leading edge, a short row of covert feathers and a long row of broad overlapping flight feathers, longest at the wing tip, each with a shaft line")
+@sym("1fabd", "wing: a raised pearl-white wing with a smooth curved leading edge, a short row of pale covert feathers over six long periwinkle flight feathers that part toward their tips, each with a shaft line")
 def _(g):
-    # neighbouring blades overlap for most of their length, so the row reads as one sheet with a scalloped edge, not as fingers
-    flight = (((20, 80), (22, 100), (34, 114), 20), ((22, 70), (32, 96), (54, 109), 22), ((26, 58), (46, 88), (75, 98), 23), ((32, 46), (62, 76), (94, 82), 23.5),
-              ((42, 36), (78, 60), (108, 63), 23), ((52, 27), (90, 43), (117, 42), 22), ((60, 19), (94, 26), (122, 19), 21))
+    # few long blades that part toward the tips: the outline is notched between them while the roots still overlap
+    flight = (((18, 78), (14, 100), (26, 118), 18), ((24, 68), (28, 98), (51, 113), 20), ((30, 54), (44, 88), (76, 102), 21.5),
+              ((38, 42), (66, 72), (102, 81), 22), ((48, 29), (84, 49), (118, 53), 21.5), ((62, 20), (94, 23), (121, 23.4), 19.6))
     for a, c, b, w in flight:
-        P(g, feather_d(a, c, b, w), RAMP_WING_SHADOW, hem=True, sh=True, bbox=(6, 6, 124, 124))
+        P(g, feather_d(a, c, b, w), RAMP_WING_FLIGHT, hem=False, sh=True, bbox=(6, 6, 124, 124))
         p = [tuple((1 - t) ** 2 * a[i] + 2 * t * (1 - t) * c[i] + t * t * b[i] for i in (0, 1)) for t in (0.3, 0.62, 0.92)]
-        ticks(g, [p], "#7E8DC2", 0.65, w=2.4)
-    coverts = (((20, 68), (26, 80), (40, 88), 19), ((26, 54), (40, 72), (60, 77), 20), ((36, 42), (56, 58), (78, 60), 20), ((48, 30), (70, 42), (92, 41), 19))
+        ticks(g, [p], "#6E7FBC", 0.6, w=2.4)
+    coverts = (((18, 62), (18, 78), (31, 89), 20), ((26, 48), (34, 70), (55, 78), 21), ((38, 36), (54, 55), (78, 60), 21), ((50, 24), (74, 36), (98, 36), 20))
     for a, c, b, w in coverts:
         P(g, feather_d(a, c, b, w), "white_fur", hem=True, sh=True, bbox=(4, 10, 112, 112))
     arm = "M 20 95 C 11 93 7 78 9 64 C 13 34 38 13 70 9 C 82 7.5 94 8 103 10 C 108 11.5 108 16 103 17 C 86 20 72 26 61 35 C 47 46 37 60 32 78 C 30 87 27 97 20 95 Z"

@@ -249,7 +249,7 @@ def _(g):
     _rim_on(g, circ(64, 29, 12.5) + " " + pronotum, op=0.52, k=(2.4, 2.8), color="#C6CEFF")
 
 
-@sym("1f41e", "ladybug: a top-view ladybug with a red domed shell split by a centre line and six black spots, a dark head with two white-ringed eyes, antennae and six jointed legs")
+@sym("1f41e", "a ladybug seen from above, with a red domed shell split by a centre line and six black spots, a dark head with two white-ringed eyes, antennae and six jointed legs")
 def _(g):
     # Six jointed legs & antennae in fur_dark + rim_all so they pop cleanly on #1E1F22!
     for s in (-1, 1):

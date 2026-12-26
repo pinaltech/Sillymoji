@@ -85,8 +85,10 @@ def lotus(doc, skin, gender):
     lap = ("M 48 84 L 80 84 C 87 93 99 96 110 98 C 119 100 119 111 110 113 C 97 114 83 110 64 110 C 45 110 31 114 18 113 "
            "C 9 111 9 100 18 98 C 29 96 41 93 48 84 Z")
     a.parts["back"].append(apath(lap, pants))
-    below_hem = doc.clip("clip-lap", '<rect x="0" y="96" width="128" height="32" />')
-    trousers = [f'<path d="{lap}" fill="#FFFFFF" clip-path="{below_hem}" />']
+    # the lap below the shirt hem, as a path of its own: the font build ignores a clip on a mask leaf, and the shadow spread to the shirt
+    below_hem = ("M 29 96 L 99.5 96 C 103 96.8 106.6 97.4 110 98 C 119 100 119 111 110 113 C 97 114 83 110 64 110 C 45 110 31 114 18 113 "
+                 "C 9 111 9 100 18 98 C 21.6 97.3 25.4 96.7 29 96 Z")
+    trousers = [f'<path d="{below_hem}" fill="#FFFFFF" />']
 
     def limb(path, fill, key):
         on = doc.mask(key, "".join(trousers))
@@ -97,10 +99,12 @@ def lotus(doc, skin, gender):
     shins = ("M 108 108 C 92 116 66 108 46 98", "M 20 108 C 36 116 62 108 82 98")
     for n, path in enumerate(shins):
         limb(path, far if n == 0 else pants, f"on-legs{n}")
-    for n, (fx, sg) in enumerate(((44.0, -1), (84.0, 1))):
-        foot = (f"M {fx - sg * 7} 95 C {fx - sg * 2} 91.6 {fx + sg * 8} 92 {fx + sg * 11} 96.6 C {fx + sg * 12} 102 {fx + sg * 4} 105 {fx - sg * 2} 104.4 "
-                f"C {fx - sg * 7} 104 {fx - sg * 9} 98 {fx - sg * 7} 95 Z")
-        a.add("front", apath(foot, skg(f"foot{n}", fx, 98, 13)))
+    # each foot rests sole up on the opposite thigh, heel outside. No toes: at this size five read as beads and seams make a fist
+    for n, sg in enumerate((-1, 1)):
+        q = lambda x, y: (64 + sg * (22.4 - x * 0.94 - y * 0.2), 98.4 + y - x * 0.13)
+        sole = map_path("M -10 -0.6 C -10 -5.4 -5 -6 -1 -4.9 C 3 -4 6.4 -6.6 10.4 -6.4 C 15 -6.2 16.4 -1.8 14.8 2 C 13.2 5.6 10.4 6.8 7.4 6.2 C 5 5.8 3 4.8 -1 5 C -6 5.6 -10 4.4 -10 -0.6 Z", q)
+        on = doc.mask(f"under-foot{n}", "".join(trousers))
+        a.add("front", f'<g mask="{on}">{ashadow(doc, sole, 0.4, 1.8, 1.2)}</g>' + apath(sole, skg(f"foot{n}", 64 + sg * 20, 97, 14)))
     # hands lie over the knees, fingers hanging forward and the thumb turned in
     for n, sg in enumerate((-1, 1)):
         x = 64 + sg * 42
@@ -164,7 +168,7 @@ def bed(doc, skin):
     a.parts["back"].append(line("M 21.4 80 L 23 61 C 23.4 53.4 42 49.4 64 49.4 C 86 49.4 104.6 53.4 105 61 L 106.6 80", WARDROBE["white"]["deep"], 1.1, 0.8))
     quilt = aradial(doc, "quilt", "blue", 8, 78, 120, 116)
     qd = "M 10 90 C 19 76 34 80 46 84 C 56 87 72 87 82 84 C 94 80 108 76 118 90 L 118 112 L 10 112 Z"
-    a.add("front", f'<g clip-path="{doc.clip("clip-pillow", apath(pillow_d, "#FFFFFF"))}">' + ashadow(doc, qd, 0.22, 2.0, -1.6) + "</g>")
+    a.add("front", f'<g clip-path="{doc.clip("clip-pillow", apath(pillow_d, "#FFFFFF"))}">' + ashadow(doc, qd, 0.22, -1.6, 2.0) + "</g>")
     a.add("front", apath(qd, quilt))
     qc = doc.clip("clip-quilt", f'<path d="{qd}" />')
     stripes = "".join(apath(f"M {x + 0.6} 74 L {x + 6} 74 L {x - 5} 118 L {x - 10.4} 118 Z", "#FFD4E6", ' fill-opacity="0.35"') for x in (24, 44, 64, 84, 104))
@@ -223,63 +227,100 @@ def footprint_d(cx, cy, deg, mirror=1.0, sc=1.0):
 
 
 # -------------------------------------------------------------------- merfolk
+def taper(pts, n=10):
+    """Outline of a limb or tail that swells and tapers along a curve: pts = (x, y, half-width), sampled as a Catmull-Rom spline
+    with a round cap at both ends.  Returns the path and the sampled centre line."""
+    c = []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]
+        for k in range(n):
+            t = k / n
+            c.append(tuple(0.5 * (2 * b + (e - a) * t + (2 * a - 5 * b + 4 * e - g) * t * t + (-a + 3 * b - 3 * e + g) * t ** 3) for a, b, e, g in zip(p0, p1, p2, p3)))
+    c.append(pts[-1])
+    up, dn, ang = [], [], []
+    for i, (x, y, r) in enumerate(c):
+        (x0, y0, _), (x1, y1, _) = c[max(0, i - 1)], c[min(len(c) - 1, i + 1)]
+        a = math.atan2(y1 - y0, x1 - x0)
+        ang.append(a)
+        up.append((x + math.sin(a) * r, y - math.cos(a) * r))
+        dn.append((x - math.sin(a) * r, y + math.cos(a) * r))
+    cap = lambda i, a: [(c[i][0] + math.cos(a + math.radians(t)) * c[i][2], c[i][1] + math.sin(a + math.radians(t)) * c[i][2]) for t in range(-75, 76, 15)]
+    ring = up + cap(-1, ang[-1]) + dn[::-1] + cap(0, ang[0] + math.pi)
+    return "M " + " L ".join(f"{f(x)} {f(y)}" for x, y in ring) + " Z", c
+
+
 def merperson(doc, skin, gender):
+    """Merfolk: a bare torso that narrows to a waist, one hand on the hip and the other arm waving, and a scaled tail that starts in a
+    scalloped edge at the hips, sweeps to the right in one S-curve and ends in a wide two-lobed fluke."""
     hair = {"man": ("dark", "short"), "woman": ("red", "long"), "person": ("chestnut", "bob")}[gender]
     k = SKIN[skin]
     skin_ramp = dict(highlight=k["highlight"], core=k["core"], falloff=k["falloff"], deep=k["edge"])
-    cx = 54.0
-    a = Actor(doc, cx=cx, cy=35.5, s=0.92, skin=skin, gender=gender, hair=hair[0], style=hair[1], shirt=skin_ramp, collar="crew", bottom=80.0, hw=27.0)
-    dx = cx - 50.0
-    sh = lambda d: map_path(d, lambda x, y: (x + dx, y))
-    tail = sh("M 26 72 L 74 72 C 78 90 88 98 99 94 C 101 86 99 80 104 74 C 112 82 114 96 110 106 C 106 114 98 117 90 114 "
-              "C 78 110 64 116 50 111 C 33 105 24 92 26 72 Z")
-    tg = aradial(doc, "tail", "teal", 22 + dx, 72, 114 + dx, 118, 0.95)
-    a.parts["back"].append(apath(tail, tg))
-    tc = doc.clip("clip-tail", f'<path d="{tail}" />')
-    sc = ""
-    for r_, cols in enumerate((4, 4, 6, 6)):   # the lower rows follow the tail round its bend
-        for c_ in range(cols):
-            x, y = 36 + dx + c_ * 12 + (6 if r_ % 2 else 0), 84 + r_ * 8.5
-            sc += f'<path d="M {x - 5} {y - 2} C {x - 5} {y + 4} {x + 5} {y + 4} {x + 5} {y - 2}" fill="none" stroke="#1D4BB8" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round" />'
-    a.parts["back"].append(f'<g clip-path="{tc}">{sc}</g>')
-    fin = aradial(doc, "fin", "pink", 94 + dx, 70, 114 + dx, 116, 0.9)
-    fin_d = sh("M 99 94 C 93 84 93 72 100 66 C 104 72 107 76 110 78 C 111 72 114 69 117 69 C 118 80 113 92 102 97 Z")
-    a.parts["back"].append(apath(fin_d, fin, ' fill-opacity="0.95"'))
+    cx = 50.0
+    a = Actor(doc, cx=cx, cy=35, s=0.9, skin=skin, gender=gender, hair=hair[0], style=hair[1], shirt=skin_ramp, collar="none", bottom=92.0, hw=24.0)
+    sh = {"man": 22.0, "woman": 20.5, "person": 21.0}[gender]
+    body = (f"M {cx} 53.6 C {cx + 9} 53.6 {cx + sh} 56 {cx + sh} 64.4 C {cx + sh} 72 {cx + 11.2} 71 {cx + 10.9} 78 L {cx + 11.2} 84 L {cx + 9} 90 "
+            f"L {cx - 10} 90 L {cx - 11} 84 L {cx - 10.9} 78 C {cx - 11.2} 71 {cx - sh} 72 {cx - sh} 64.4 C {cx - sh} 56 {cx - 9} 53.6 {cx} 53.6 Z")
+    skg = doc.radial("torso", cx + 2, 62, 62, skin_stops(skin), fx=cx - 16, fy=50)
+    # tail: its upper end lies on the waist of the torso, so both share one outline
+    spine = [(cx, 77, 10.9), (cx + 0.5, 85, 11.0), (cx + 4.0, 94.4, 11.8), (cx + 14, 102.8, 12.0), (cx + 28.6, 105.8, 10.0), (cx + 43, 100.6, 6.2), (cx + 50.6, 90, 3.0)]
+    tail, line = taper(spine)
+    # the hips' edge: scallops that dip in the middle
+    n = 5
+    edge = [(cx - 12.6 + 26 * i / n, 83.6 + 4.0 * math.sin(math.pi * i / n)) for i in range(n + 1)]
+    scal = "".join(f" Q {f((x0 + x1) / 2)} {f((y0 + y1) / 2 - 3.6)} {f(x1)} {f(y1)}" for (x0, y0), (x1, y1) in zip(edge, edge[1:]))
+    below = f"M {f(edge[0][0])} {f(edge[0][1])}{scal} L 128 {f(edge[-1][1])} L 128 128 L 0 128 L 0 {f(edge[0][1])} Z"
+    tg = aradial(doc, "tail", "teal", cx - 14, 82, cx + 54, 120, 0.8)
+    deep = WARDROBE["teal"]["deep"]
+    fin_d = (f"M {cx + 51} 97 C {cx + 42} 92.6 {cx + 34} 85 {cx + 35} 74.6 C {cx + 41} 75 {cx + 48.4} 77 {cx + 52.4} 82.6 C {cx + 55} 73 {cx + 61} 66 {cx + 69} 62 "
+             f"C {cx + 73} 75 {cx + 66} 91 {cx + 53} 97 C {cx + 52.4} 97.3 {cx + 51.6} 97.3 {cx + 51} 97 Z")
+    fin = apath(fin_d, aradial(doc, "fin", "pink", cx + 31, 62, cx + 73, 98, 0.9))
     fc = doc.clip("clip-fin", f'<path d="{fin_d}" />')
-    rays = "".join(f'<path d="{sh(d)}" fill="none" stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round" />'
-                   for d in ("M 100.6 95 C 97.4 87 97 79 99.6 71.6", "M 101 95 C 101.4 88 102.6 82 104.4 77.6", "M 101.6 95.6 C 107 90 111.6 83.6 114 74.6"))
-    a.parts["back"].append(f'<g clip-path="{fc}">{rays}</g>')
-    # waistline wrap where torso meets tail
-    a.add("outfit", apath(sh("M 27 74 C 38 79 62 79 73 74 L 73 82 C 62 86 38 86 27 82 Z"), aradial(doc, "waist", "pink" if gender == "woman" else "teal", 26 + dx, 72, 74 + dx, 86), ' fill-opacity="0.0"'))
-    # arms: grow seamlessly from inside the bare shoulders (using torso's shared skin gradient, drawn behind torso so
-    # there are zero pasted-on shoulder bumps, §15.7) down to hands resting at the hips/tail
-    armg = a.shirt_fill()
-    for sg in (-1, 1):
-        shx, shy = cx + sg * 18.0, 62.5
-        elx, ely = cx + sg * 27.0, 71.5
-        wrx, wry = cx + sg * 23.5, 81.0
-        a.parts["back"].append(abar(shx, shy, elx, ely, 8.2, armg))
-        a.parts["back"].append(tube_abs(doc, shx, shy, elx, ely, 8.2, ("skin", skin)))
-        a.add("front", abar(elx, ely, wrx, wry, 7.0, armg))
-        a.add("front", tube_abs(doc, elx, ely, wrx, wry, 7.0, ("skin", skin)))
-        a.add("front", hand_abs(doc, f"mer{sg}", skin, wrx - sg * 0.8, wry + 1.8, 4.4))
-    # chest: shell top for mermaid, pearls for neutral merperson, clean bare torso with subtle pecs for merman
+    rays = "".join(f'<path d="{d}" fill="none" stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />' for d in (
+        f"M {cx + 50} 95 C {cx + 44} 91 {cx + 38.4} 85 {cx + 37.6} 78", f"M {cx + 51} 93 C {cx + 48.6} 88 {cx + 46} 84 {cx + 43.4} 80.6",
+        f"M {cx + 54} 95 C {cx + 62} 88 {cx + 67} 77 {cx + 67.6} 68", f"M {cx + 53} 93 C {cx + 57} 86 {cx + 60} 79 {cx + 61.6} 73"))
+    # rows of scales across the tail, square to its centre line
+    scales = ""
+    for row, i in enumerate((18, 24, 30, 36, 42, 48, 53)):
+        x, y, r = line[i]
+        tx, ty = line[i + 1][0] - line[i - 1][0], line[i + 1][1] - line[i - 1][1]
+        L = math.hypot(tx, ty)
+        tx, ty = tx / L, ty / L
+        w = max(6.0, r * 0.72)
+        at = lambda q, v: f"{f(x - ty * q + tx * v)} {f(y + tx * q + ty * v)}"
+        for j in range(-2, 3):
+            u = (j + (0.5 if row % 2 else 0)) * w
+            scales += f"M {at(u - w * 0.44, -2.2)} C {at(u - w * 0.44, 3.2)} {at(u + w * 0.44, 3.2)} {at(u + w * 0.44, -2.2)} "
+    tc = doc.clip("clip-tail", f'<path d="{tail}" />')
+    limb = lambda *pts: taper([(cx + x, y, r) for x, y, r in pts])[0]
+    wave = limb((sh - 7, 63.4, 6.0), (sh + 0.5, 65.6, 5.6), (sh + 9, 66, 5.0), (sh + 17, 52, 4.4), (sh + 18, 43, 4.0))
+    hiparm = limb((-sh + 7, 63.6, 6.0), (-sh - 4.4, 70.4, 5.0), (-sh - 7.6, 76, 4.8), (-sh - 3.4, 80.6, 4.6), (-13, 85.4, 4.1))
+    fingers = [taper([(cx + sh + 18.2, 42, 3.4), (cx + sh + 18.2 + dx, 42 - ln, 1.9)], 2)[0] for dx, ln in ((-5.6, 8.6), (-1.6, 11.4), (2.6, 11.0), (6.2, 8.2))]
+    thumb = taper([(cx + sh + 16, 43, 2.8), (cx + sh + 9.4, 38.4, 2.0)], 2)[0]
+    palm = aell(cx + sh + 18.4, 40.4, 5.2, 5.4, skg)
+    fist = [taper([(cx - 14.6, 85 + d, 2.6), (cx - 7.4, 86.6 + d, 2.2)], 2)[0] for d in (-2.6, 0.4, 3.2)]
+    draw = [f'<path d="{hiparm}" fill="{skg}" />', "".join(apath(d, skg) for d in fingers + [thumb]) + palm, f'<path d="{wave}" fill="{skg}" />']
+    whole = doc.clip("clip-below", apath(below, "#FFFFFF"))
+    draw += [apath(body, skg), f'<g clip-path="{whole}">{apath(tail, tg)}</g>',
+             f'<g clip-path="{tc}"><path d="{scales.strip()}" fill="none" stroke="{deep}" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round" />'
+             f'<path d="M {f(edge[0][0])} {f(edge[0][1])}{scal}" fill="none" stroke="{deep}" stroke-opacity="0.5" stroke-width="1.5" stroke-linejoin="round" /></g>',
+             fin, f'<g clip-path="{fc}">{rays}</g>']
+    a.add("neck", a.neck())
+    hand_shade = f'<g clip-path="{tc}"><path d="{" ".join(fist)}" transform="translate(0.8 1.6)" fill="{deep}" fill-opacity="0.4" filter="{doc.blur(1.1)}" /></g>'
+    a.add("front", hand_shade + "".join(apath(d, skg) for d in fist))
     if gender == "woman":
         for sg in (-1, 1):
-            x, y = cx + sg * 9.6, 63
-            shell = f"M {x - 8} {y + 6} C {x - 9} {y - 6} {x + 9} {y - 6} {x + 8} {y + 6} C {x + 4} {y + 9} {x - 4} {y + 9} {x - 8} {y + 6} Z"
+            x, y = cx + sg * 8.2, 66.4
+            shell = f"M {x - 7.4} {y + 5} C {x - 8.6} {y - 6} {x + 8.6} {y - 6} {x + 7.4} {y + 5} C {x + 4} {y + 8} {x - 4} {y + 8} {x - 7.4} {y + 5} Z"
             a.add("outfit", apath(shell, aradial(doc, f"shell{sg}", "pink", x - 9, y - 6, x + 9, y + 9)))
             # ribs fan from the hinge to the rim, like the rays of the tail fin
-            ribs = "".join(apath(f"M {x} {y + 8.4} L {x + dx_} {y - 6}", "none", f' stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.1"') for dx_ in (-8, 0, 8))
+            ribs = "".join(apath(f"M {x} {y + 7.4} L {x + dx} {y - 6}", "none", f' stroke="{WARDROBE["pink"]["deep"]}" stroke-opacity="0.4" stroke-width="1.1"') for dx in (-7.4, 0, 7.4))
             a.add("outfit", f'<g clip-path="{doc.clip(f"clip-shell{sg}", apath(shell, "#FFFFFF"))}">{ribs}</g>')
     elif gender == "person":
-        for i in range(7):
-            x = cx - 9 + i * 3.0
-            a.add("outfit", aell(x, 56 + 2.2 * (1 - ((x - cx) / 9) ** 2), 1.2, 1.2, "#FFFFFF"))
-    else:
-        a.add("outfit", apath(f"M {cx - 14} 60 C {cx - 8} 66 {cx - 2} 66 {cx} 62 C {cx + 2} 66 {cx + 8} 66 {cx + 14} 60 C {cx + 8} 70 {cx - 8} 70 {cx - 14} 60 Z", k["falloff"], ' fill-opacity="0.22"'))
-    for (x, y, r) in [(14, 66, 3.4), (10, 84, 2.4)]:
-        a.parts["front"].append(aell(x, y, r, r, doc.radial(f"bubble{x}", x - r * 0.3, y - r * 0.3, r * 1.4, [(0, "#FFFFFF", 0.9), (70, "#C4FFFF", 0.5), (100, "#70B8FF", 0.4)])))
+        for i in range(9):
+            t = math.pi * (0.13 + 0.74 * i / 8)
+            a.add("outfit", aell(cx + 10.4 * math.cos(t), 57 + 6.2 * math.sin(t), 1.45, 1.45, "#FFFFFF"))
+    a.build()
+    a.parts["torso"] = draw
     return a
 
 
@@ -415,8 +456,8 @@ def holding_hands(doc, T, g1, g2):
 
 
 def couple_heart(doc, T, g1, g2):
-    A, B = pair_actors(doc, [T[0], T[-1]], g1, g2, 39.0, 89.0, 47.0, 1.0, 7.0)
-    return [A, B, heart_abs(doc, "c", 64, 40, 8.6, (A, B))]
+    A, B = pair_actors(doc, [T[0], T[-1]], g1, g2, 38.5, 89.5, 53.0, 1.0, 7.0)
+    return [A, B, heart_abs(doc, "c", 64, 25, 12.4, (A, B))]
 
 
 def kiss(doc, T, g1, g2):
@@ -558,19 +599,17 @@ def register(REG, bust):
     REG["1f463"] = feet
 
     def finger(doc, T):
-        g = doc.linear("fp", 24, 12, 104, 118, [(0, "#C98CFF"), (35, "#9E5CFF"), (75, "#6A32D9"), (100, "#401C8C")])
-        # an off-centre loop inside arching ridges, over flatter ridges at the base; breaks and a fork keep them uneven
-        ridges = ("M 62 84 C 57 70 60 55 70 54 C 79 54 80 68 74 80",
-                  "M 52 91 C 42 72 47 43 69 42 C 88 42 92 63 86 84",
-                  "M 41 89 C 29 62 38 31 67 30 C 83 30 94 37 100 49",
-                  "M 104 59 C 107 72 103 86 98 93",
-                  "M 28 79 C 20 45 39 18 68 18",
-                  "M 78 19 C 98 23 110 39 111 57",
-                  "M 35 103 C 49 98 59 107 74 102 C 82 99 87 95 90 89",
-                  "M 48 114 C 60 118 79 115 95 105",
-                  "M 17 66 C 17 76 20 86 25 94",
-                  "M 71 66 L 69 72")
-        return [f'<path d="{d}" fill="none" stroke="{g}" stroke-width="5.2" stroke-linecap="round" />' for d in ridges]
+        g = doc.linear("fp", 24, 12, 104, 118, [(0, "#C98CFF"), (45, "#9E5CFF"), (100, "#7A44E6")])
+        # an off-centre loop inside arching ridges, over flatter ridges at the base; two breaks and a short fork keep them uneven
+        ridges = ("M 60 97 C 67 88 69 79 67 69",
+                  "M 46 92 C 53 82 50 74 51 68 C 53 53 78 51 82 67 C 85 80 82 92 76 103",
+                  "M 33 83 C 36 76 34 70 35 63 C 39 38 74 32 90 48",
+                  "M 97 61 C 101 76 99 89 94 101",
+                  "M 20 71 C 16 46 34 19 62 18 C 73 17.6 83 20.6 91 26",
+                  "M 101 36 C 111 48 115 62 113 78",
+                  "M 28 100 C 32 98 35 96 38 93",
+                  "M 42 110 C 47 108 50 106 53 104")
+        return [f'<path d="{d}" fill="none" stroke="{g}" stroke-width="7.6" stroke-linecap="round" />' for d in ridges]
     REG["1fac6"] = finger
 
     REG["1fac2"] = lambda doc, T: hug(doc, ["yellow", "yellow"])

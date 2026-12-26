@@ -59,7 +59,7 @@ def reg(*keys):
 # (skin, mouth, what the figure wears or holds) where the generic sentence below would describe something not drawn
 FANTASY = {
     "1f385": (None, "an open smile", "a red cap and suit trimmed with white fur, a white beard, and a looped belt with a gold buckle"),
-    "1f936": (None, None, "round glasses, a red cap and suit trimmed with white fur, two buttons and a white apron"),
+    "1f936": (None, None, "lavender-grey curls, round glasses, a red cap trimmed with white fur, a red dress with a white round collar and one button, and a white apron"),
     "1f9d1-200d-1f384": (None, None, "a red cap and suit trimmed with white fur, two buttons, and a looped belt with a gold buckle"),
     "1f9b8": (None, None, "a red mask and cape and a blue seamed suit with a ringed star emblem and a pouched gold belt"),
     "1f9b9": (None, "a sly smirk", "a violet mask and cape and a dark seamed suit with a ringed star emblem and a pouched gold belt"),
@@ -69,33 +69,34 @@ FANTASY = {
     "1f9da": (None, None, "veined pastel wings, a flower in the hair, a pink top and a star-tipped wand"),
     "1f9db": (None, "an open mouth with two fangs", "slanted brows and a high-collared dark cape with a pleated red lining over a coat with lapels"),
     "1f9dd": (None, None, "long pointed ears, a leafy circlet with a blue gem and a green tunic with a gold collar and hem"),
-    "1f9de-200d-2642": ("blue", None, "a thin moustache, a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
-    "1f9de-200d-2640": ("blue", None, "a dark ponytail, a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
-    "1f9de": ("blue", None, "a violet turban with a pink feather, a red vest edged in gold, and a wisp of violet smoke below the waist"),
+    "1f9de-200d-2642": ("blue", None, "folded arms with gold cuffs, a thin moustache, a violet turban with a pink feather, a red vest edged in gold, a gold sash, and a long curling tail of violet smoke instead of legs"),
+    "1f9de-200d-2640": ("blue", None, "folded arms with gold cuffs, a dark ponytail, a violet turban with a pink feather, a red vest edged in gold, a gold sash, and a long curling tail of violet smoke instead of legs"),
+    "1f9de": ("blue", None, "folded arms with gold cuffs, a violet turban with a pink feather, a red vest edged in gold, a gold sash, and a long curling tail of violet smoke instead of legs"),
     "1f9df": ("green", "a crooked mouth with loose teeth and stitches", "a ragged dark shirt with torn patches and a stitched tear"),
     "1f47c": (None, None, "a gold halo, feathered wings and a white robe"),
     "1f9d4": (None, None, "a full beard and moustache"),
+    "1f9d4-200d-2640": (None, None, "hair in a bun above a full beard and moustache"),
     "1f9d3": (None, None, "round glasses"),
     "1f474": (None, None, "round glasses"),
     "1f475": (None, None, "round glasses and hair in a bun"),
 }
 NO_HAIR = ("1f9de", "1f468-200d-1f9b2", "1f469-200d-1f9b2", "1f9d1-200d-1f9b2")
 PEOPLE = {"1f468": "man", "1f469": "woman", "1f9d1": "adult", "1f466": "boy", "1f467": "girl", "1f9d2": "child"}
-LOTUS = "person with a calm smile and closed eyes, sitting with legs folded in violet trousers, bare feet up on the thighs and hands resting on the knees"
-MER = "bare-chested merperson with a delicate smile, hands on the hips, a scaled teal tail curling up to a ribbed pink fin, and two bubbles"
+LOTUS = "person with a calm smile and closed eyes, sitting with legs folded in violet trousers, bare feet sole up on the thighs and hands resting on the knees"
+MER = "bare-chested merperson with a delicate smile, one hand on the hip and the other waving, a narrow waist, and a scaled teal tail sweeping up to a wide ribbed pink fluke"
 # whole sentences for scenes, where one oval-headed person is not what is drawn
 SCENES = {
     "1f9d8": LOTUS,
-    "1f9dc": MER.replace("hands on", "a string of pearls, hands on"),
+    "1f9dc": MER.replace("one hand on", "a string of pearls, one hand on"),
     "1f9dc-200d-2642": MER.replace("merperson", "merman"),
-    "1f9dc-200d-2640": MER.replace("bare-chested merperson", "mermaid").replace("hands on", "a ribbed pink shell top, hands on"),
+    "1f9dc-200d-2640": MER.replace("bare-chested merperson", "mermaid").replace("one hand on", "a ribbed pink shell top, one hand on"),
     "1f6c0": "person with hair in a bun sitting in a white bathtub on gold claw feet, with foam bubbles and a rubber duck along the rim",
     "1f6cc": "person asleep with a smile, head on a piped white pillow in front of a panelled wooden headboard, under a blue quilt with pale stripes",
     "1fac2": "two people leaning cheek to cheek with closed eyes and smiles, each with a hand round the other's back",
     "1f464": "head-and-shoulders silhouette in a lavender-aubergine ramp, without a face",
     "1f465": "two head-and-shoulders silhouettes in a lavender-aubergine ramp, the smaller, paler one standing behind the other",
     "1f463": "two brown prints of bare feet, left and right, one step apart, each with a sole and five toes",
-    "1fac6": "violet fingerprint of arching ridges round an off-centre loop, with breaks and a fork",
+    "1fac6": "violet fingerprint of five nested arching ridges round an off-centre core, with a few breaks",
     "1f46a": "a man and a woman with a boy in front, all smiling",
 }
 
@@ -115,11 +116,25 @@ def scene_desc(key):
         pair = group_name([w for w in who if w] or ["woman", "man"])
         if key == "1f48f" or "1f48b" in key:
             return f"{pair} with closed eyes, heads tilted together and red lips meeting, under a red heart"
-        return f"{pair} side by side, smiling, with a red heart between their heads"
+        return f"{pair} side by side, smiling, with a big red heart above their heads"
     if len(who) < 2 or None in who:
         return None
     kids = [w for w in who if w in ("boy", "girl", "child")]
     return f"{group_name(who[:-len(kids)])} with {group_name(kids)} in front, all smiling"
+
+
+# "person: dark skin tone, white hair" reads as "person with white hair and dark skin tone"
+def spoken_name(name):
+    who, _, rest = name.partition(": ")
+    traits = rest.split(", ")
+    look = traits.pop()
+    if look == "bald":
+        who = "bald " + who
+    elif look == "beard" or look.endswith(" hair"):
+        traits.insert(0, "a beard" if look == "beard" else look)
+    else:
+        return name
+    return f"{who} with {' and '.join(traits)}" if traits else who
 
 
 def desc_person(stem, extra=""):
@@ -131,7 +146,8 @@ def desc_person(stem, extra=""):
     if scene:
         return f"Lineless Sillymoji {name} emoji: {scene}."
     hair = "soft ears and neck" if key.startswith(NO_HAIR) else "soft ears and neck and sculpted hair with a forehead shadow"
-    return (f"Sillymoji {name} emoji: lineless oval-headed person with {skin or 'warm'} skin shading, minimal Tier-4 plum eyes, "
+    said = spoken_name(name)
+    return (f"Sillymoji {said if said != name else name + ' emoji'}: lineless oval-headed person with {skin or 'warm'} skin shading, minimal Tier-4 plum eyes, "
             f"{mouth or 'a delicate smile'}, {hair}{extra}.")
 
 
@@ -172,7 +188,7 @@ PERSON_DEFS = {
     "1f468": dict(gender="man"),
     "1f9d4": dict(gender="person", style="short", beard=True, hair="chestnut", shirt="green"),
     "1f9d4-200d-2642": dict(gender="man", beard=True, shirt="blue"),
-    "1f9d4-200d-2640": dict(gender="woman", beard=True, style="long", shirt="pink"),
+    "1f9d4-200d-2640": dict(gender="woman", beard=True, style="bun", shirt="pink"),
     "1f468-200d-1f9b0": dict(gender="man", hair="red", shirt="green"),
     "1f468-200d-1f9b1": dict(gender="man", style="curly", shirt="orange"),
     "1f468-200d-1f9b3": dict(gender="man", hair="silver", shirt="teal"),

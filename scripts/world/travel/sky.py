@@ -129,12 +129,12 @@ sym("1f31c", "last quarter moon face: the left half cream-lit with a friendly si
 
 
 # ----------------------------------------------------------------- sun, planet, stars
-@sym("2600", "bright sun: glowing yellow core with twelve orange rays and a warm halo")
+@sym("2600", "a bright glowing yellow core with twelve orange rays and a warm halo")
 def _(g):
     sun(g, 64, 64, 33, 12, 0.5)
 
 
-@sym("1f31e", "sun with a face: yellow glowing sun with orange rays, closed smiling eyes and rosy cheeks")
+@sym("1f31e", "a yellow glowing sun with orange rays, closed smiling eyes and rosy cheeks")
 def _(g):
     sun(g, 64, 64, 38, 12, 0.36)
     moon_face_feats(g, 64, 62, 1.0)
@@ -195,14 +195,20 @@ def nebula(g, blobs):
     g.layer("nebula", f'<g clip-path="url(#{cid})">{"".join(out)}</g>')
 
 
-@sym("1f30c", "milky way: a deep indigo night-sky card with a glowing teal-and-pink galaxy band and white stars")
+@sym("1f30c", "milky way: a deep indigo night-sky card crossed by one broad, uneven violet-and-pink band of stars with a cream core and a dark dust lane, with a few larger stars around it")
 def _(g):
     P(g, CARD, "navy", bbox=(10, 12, 118, 116), crown=0.2)
-    nebula(g, ((30, 96, 40, 22, -34, "#DE6BFF", 0.62), (62, 72, 44, 21, -40, "#DE6BFF", 0.62), (98, 44, 40, 19, -30, "#DE6BFF", 0.62),
-               (34, 75, 40, 11, -37, "#5CEAD4", 0.48), (66, 51, 42, 11, -38, "#5CEAD4", 0.48), (98, 28, 40, 11, -31, "#5CEAD4", 0.48),
-               (56, 75, 40, 7, -39, "#FFFCE0", 0.6)))
-    for x, y, r_ in ((26, 32, 2.6), (50, 24, 2), (84, 28, 2.4), (100, 56, 2), (34, 62, 1.8), (70, 100, 2.2), (96, 98, 2.8), (18, 84, 1.8), (60, 50, 1.6), (108, 36, 1.8)):
-        I(g, Shape().disc(x, y, r_), "#FFFCE0")
+    nebula(g, ((22, 102, 44, 30, -40, "#B65CFF", 0.55), (60, 66, 52, 30, -40, "#DE6BFF", 0.55), (102, 32, 44, 24, -40, "#8F6BFF", 0.6),
+               (30, 92, 34, 17, -40, "#FF9AD5", 0.55), (58, 70, 34, 18, -40, "#FFC2E8", 0.7), (92, 40, 30, 13, -40, "#9BD8FF", 0.6),
+               (62, 65, 24, 10, -40, "#FFFCE0", 0.75), (36, 88, 16, 7, -40, "#FFFCE0", 0.45)))
+    lane = Shape().fill(taper_d((20, 112), (48, 78), (62, 78), (112, 22), 9, 2.5)).fill(taper_d((52, 82), (64, 68), (74, 70), (92, 58), 1.5, 5))
+    soft(g, lane, "#2A1C6E", 0.55, 1.5, clip=CARD)
+    around = ((30, 36, 2.6), (104, 92, 2.6), (56, 24, 2), (80, 102, 2), (20, 60, 1.8), (110, 66, 1.6), (42, 50, 1.6))
+    inside = ((21, 104, 0.9), (28, 95, 1.1), (26, 84, 1.4), (35, 101, 1.1), (36, 89, 0.9), (40, 78, 1.1), (45, 97, 0.9), (50, 87, 0.9), (55, 74, 1.1),
+              (60, 91, 0.9), (52, 62, 0.9), (57, 65, 0.9), (64, 71, 1.1), (71, 58, 1.4), (76, 71, 1.1), (68, 50, 1.1), (80, 55, 1.1), (73, 45, 1.4),
+              (88, 43, 1.4), (81, 38, 1.1), (75, 31, 1.1), (98, 50, 0.9), (96, 38, 0.9), (90, 31, 1.4), (108, 30, 1.1), (95, 23, 0.9))
+    I(g, sum((Shape().disc(*s) for s in around), Shape()), "#FFFCE0")
+    I(g, sum((Shape().disc(*s) for s in inside), Shape()), "#FFFFFF", op=0.95)
 
 
 # ----------------------------------------------------------------- weather
@@ -254,7 +260,7 @@ def _(g):
     cloud_deep(g, 64, 64, 1.4)
 
 
-@sym("26c5", "sun peeking from behind a cloud: a glowing sun upper left and a pearl cloud lower right")
+@sym("26c5", "a glowing sun peeking out at the upper left of a pearl cloud")
 def _(g):
     g.xf = T(0, 9)
     sun(g, 44, 44, 24, 10, 0.4)
@@ -262,32 +268,32 @@ def _(g):
     g.xf = None
 
 
-@sym("1f324", "sun behind a small cloud: a big glowing sun with a little pearl cloud at the lower right")
+@sym("1f324", "a big glowing sun with a little pearl cloud at the lower right")
 def _(g):
     sun(g, 52, 50, 30, 12, 0.42)
     cloud(g, 82, 88, 0.72)
 
 
-@sym("1f325", "sun behind a large cloud: a small sun upper left almost covered by a wide pearl cloud")
+@sym("1f325", "a small sun at the upper left, almost covered by a wide pearl cloud")
 def _(g):
     sun(g, 42, 40, 22, 10, 0.36)
     cloud_deep(g, 70, 76, 1.15)
 
 
-@sym("1f326", "sun behind a rain cloud: a glowing sun upper left, a blue-lavender rain cloud and three blue drops")
+@sym("1f326", "a glowing sun at the upper left, a blue-lavender cloud and three blue drops")
 def _(g):
     sun(g, 42, 40, 22, 10, 0.36)
     cloud(g, 70, 70, 1.05, "storm")
     drops(g, ((52, 108), (70, 112), (88, 108)), 5.5)
 
 
-@sym("1f327", "rain cloud: a blue-lavender cloud with two rows of glossy blue raindrops")
+@sym("1f327", "a blue-lavender cloud with two rows of glossy blue raindrops")
 def _(g):
     cloud(g, 64, 48, 1.3, "storm")
     drops(g, ((38, 94), (62, 92), (86, 94), (50, 114), (74, 112)), 6)
 
 
-@sym("1f328", "snow cloud: a blue-lavender cloud with three large deep-blue snowflakes falling below")
+@sym("1f328", "a blue-lavender cloud with three large deep-blue snowflakes falling below")
 def _(g):
     cloud(g, 64, 42, 1.25, "storm")
     snow_ramp = dict(highlight="#8CC4FF", core="#4F92F2", falloff="#3A6FD8", deep="#2A4CAC", bounce="#9CA8FF")
@@ -300,7 +306,7 @@ def _(g):
         P(g, sh_, snow_ramp, sh=False, bbox=(x - 15, y - 15, x + 15, y + 15))
 
 
-@sym("1f329", "thunder cloud: a blue-lavender cloud with a large glowing yellow lightning bolt")
+@sym("1f329", "a blue-lavender cloud with a large glowing yellow lightning bolt")
 def _(g):
     cloud(g, 64, 42, 1.3, "storm")
     big_bolt(g, [(56, 60), (86, 60), (73, 82), (92, 82), (47, 123), (58, 94), (40, 94)])
@@ -327,12 +333,12 @@ def _(g):
         I(g, path(4), "#5C678F", w=w * 0.6, op=0.28, clip=cone)
 
 
-@sym("1f32b", "fog: a pearl cloud above three periwinkle haze bands")
+@sym("1f32b", "fog: a pearl cloud whose lower edge sinks into the first of three pale periwinkle haze bands")
 def _(g):
-    cloud_deep(g, 64, 36, 1.1)
-    haze = dict(highlight="#C3CCF2", core="#9FACE2", falloff="#8391D0", deep="#6674B4", bounce="#9CA8FF")
-    for y, x0, w in ((78, 18, 92), (96, 32, 76), (114, 14, 84)):
-        P(g, rr(x0, y - 6.5, w, 13, 6.5), haze, bbox=(x0, y - 6.5, x0 + w, y + 6.5), sh=False)
+    cloud_deep(g, 64, 38, 1.12)
+    haze = dict(highlight="#DDE3FA", core="#C0CAF0", falloff="#A5B1E2", deep="#7F8CC8", bounce="#9CA8FF")
+    for y, x0, w in ((67, 10, 88), (87, 30, 88), (107, 12, 84)):
+        P(g, rr(x0, y - 7, w, 14, 7), haze, bbox=(x0, y - 7, x0 + w, y + 7), sh=False)
 
 
 @sym("1f300", "cyclone: a thick blue spiral winding inward to a small centre")
@@ -370,7 +376,7 @@ def umb_handle(g, cx, y0, y1):
     L(g, f"M {cx} {y0} V {y1 - 10} C {cx} {y1 + 2} {cx - 18} {y1 + 2} {cx - 18} {y1 - 8}", 7, "steel", sh=True)
 
 
-@sym("2602", "open umbrella: a rose-pink scalloped canopy with ribs, a steel shaft and a curved handle")
+@sym("2602", "an open rose-pink scalloped canopy with ribs, a steel shaft and a curved handle")
 def _(g):
     umb_handle(g, 64, 62, 112)
     umb_canopy(g, "rose")
@@ -402,7 +408,7 @@ def _(g):
     g.xf = None
 
 
-@sym("26f1", "umbrella on the ground: a tilted rose-pink umbrella with ribs and a small steel tip, planted in a sand mound")
+@sym("26f1", "a tilted rose-pink umbrella with ribs and a small steel tip, planted in a sand mound")
 def _(g):
     g.xf = mm(R(-20, 64, 100), S(0.82, 0.82, 64, 100))
     L(g, "M 64 62 V 118", 7, "steel")
@@ -460,7 +466,7 @@ def snowman(g, flakes):
             P(g, sh, "glass", sh=False, flat=True)
 
 
-sym("2603", "snowman with falling snowflakes: two pearl snowballs, plum top hat, red scarf, carrot nose and wooden arms")(lambda g: snowman(g, True))
+sym("2603", "two pearl snowballs with a plum top hat, a red scarf, a carrot nose and wooden arms, among falling snowflakes")(lambda g: snowman(g, True))
 sym("26c4", "snowman without snow: two pearl snowballs, plum top hat, red scarf, carrot nose and twig arms")(lambda g: snowman(g, False))
 
 

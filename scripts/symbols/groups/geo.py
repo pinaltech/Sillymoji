@@ -73,7 +73,7 @@ def _(g):
     lit(g, "dot", Shape().disc(64, 64, 12), "pearl", shadow=None, gloss=False)
 
 
-@sym("1f518", "pearl radio button: a hemmed white sphere holding a blue sphere")
+@sym("1f518", "a pearl button, a hemmed white sphere holding a blue sphere")
 def _(g):
     sphere(g, "pearl", r=55, name="orb", hem="#7E8BC4")
     edge_band(g, "white", Shape().disc(64, 64, 55))

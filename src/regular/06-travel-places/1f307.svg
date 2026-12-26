@@ -6,6 +6,7 @@
     <linearGradient id="s1f307-vg1" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="116"><stop offset="0%" stop-color="#C9164B" /><stop offset="50%" stop-color="#FF6A3D" /><stop offset="90%" stop-color="#FFD27A" /></linearGradient>
     <radialGradient id="s1f307-glow2" gradientUnits="userSpaceOnUse" cx="64" cy="76" r="46"><stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFFCE0" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f307-clip-guard"><rect x="5" y="5" width="118" height="118" /></clipPath>
+    <clipPath id="s1f307-glow-card"><path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" /></clipPath>
     <clipPath id="s1f307-p2-mask"><path d="M 64 50 C 79.46 50 92 62.54 92 78 C 92 93.46 79.46 106 64 106 C 48.54 106 36 93.46 36 78 C 36 62.54 48.54 50 64 50 Z" /></clipPath>
     <radialGradient id="s1f307-p2-base" gradientUnits="userSpaceOnUse" cx="61.2" cy="69.04" r="41.44" fx="52.8" fy="56.72"><stop offset="0%" stop-color="#FFE03D" /><stop offset="26%" stop-color="#FFE03D" /><stop offset="58%" stop-color="#FFC730" /><stop offset="86%" stop-color="#FFB326" /><stop offset="100%" stop-color="#ED8429" /></radialGradient>
     <radialGradient id="s1f307-p2-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="107.68" r="25.76"><stop offset="0%" stop-color="#FF8C6B" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF8C6B" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF8C6B" stop-opacity="0" /></radialGradient>
@@ -39,7 +40,7 @@
     <path d="M 10 32 C 10 20.8 18.8 12 30 12 L 98 12 C 109.2 12 118 20.8 118 32 L 118 96 C 118 107.2 109.2 116 98 116 L 30 116 C 18.8 116 10 107.2 10 96 Z" fill="url(#s1f307-vg1)" />
   </g>
   <g id="layer-glow2">
-    <g clip-path="url(#s1f307-clip-guard)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f307-glow2)" /></g>
+    <g clip-path="url(#s1f307-glow-card)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f307-glow2)" /></g>
   </g>
   <g id="layer-p2">
     <g clip-path="url(#s1f307-p2-cl)"><g clip-path="url(#s1f307-p2-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f307-p2-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f307-p2-bounce)" /></g></g>

@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-2764-200d-1f525 desc-2764-200d-1f525">
   <title id="title-2764-200d-1f525">Heart on Fire (U+2764 U+200D U+1F525)</title>
-  <desc id="desc-2764-200d-1f525">Sillymoji heart on fire: a plump lineless red heart sitting in a blaze of swaying flame tongues, orange-red outside and glowing yellow inside, with the yellow flames licking up over the front of the heart.</desc>
+  <desc id="desc-2764-200d-1f525">Sillymoji heart on fire: a whole plump lineless red heart in front of a blaze whose orange-red flame tongues rise above both lobes, with a glowing yellow band between the heart and the orange edge all round.</desc>
 
   <defs>
-    <filter id="s2764-200d-1f525-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s2764-200d-1f525-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
-    <filter id="s2764-200d-1f525-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s2764-200d-1f525-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
-    <linearGradient id="s2764-200d-1f525-fire-outer" gradientUnits="userSpaceOnUse" x1="58" y1="12" x2="68" y2="118"><stop offset="0%" stop-color="#FF4545" /><stop offset="45%" stop-color="#FF832B" /><stop offset="100%" stop-color="#FF4545" /></linearGradient>
-    <linearGradient id="s2764-200d-1f525-fire-inner" gradientUnits="userSpaceOnUse" x1="58" y1="30" x2="68" y2="114"><stop offset="0%" stop-color="#FFB02E" /><stop offset="40%" stop-color="#FFE03D" /><stop offset="100%" stop-color="#FFB02E" /></linearGradient>
-    <radialGradient id="s2764-200d-1f525-heart-base" gradientUnits="userSpaceOnUse" cx="58.08" cy="60.94" r="56.24" fx="47.72" fy="47.62">
+    <linearGradient id="s2764-200d-1f525-fire-outer" gradientUnits="userSpaceOnUse" x1="58" y1="8" x2="68" y2="120"><stop offset="0%" stop-color="#FF4545" /><stop offset="45%" stop-color="#FF832B" /><stop offset="100%" stop-color="#FF4545" /></linearGradient>
+    <linearGradient id="s2764-200d-1f525-fire-inner" gradientUnits="userSpaceOnUse" x1="58" y1="24" x2="68" y2="116"><stop offset="0%" stop-color="#FFB02E" /><stop offset="40%" stop-color="#FFE03D" /><stop offset="100%" stop-color="#FFC234" /></linearGradient>
+    <radialGradient id="s2764-200d-1f525-heart-base" gradientUnits="userSpaceOnUse" cx="58.08" cy="61.44" r="56.24" fx="47.72" fy="48.12">
       <stop offset="0%" stop-color="#FF5454" />
       <stop offset="26%" stop-color="#FF5454" />
       <stop offset="56%" stop-color="#E53650" />
@@ -21,25 +17,19 @@
       <stop offset="48%" stop-color="#FF6B8B" stop-opacity="0.34" />
       <stop offset="100%" stop-color="#C9164B" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="s2764-200d-1f525-clip-heart"><path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" /></clipPath>
-    <clipPath id="s2764-200d-1f525-clip-heart-lit"><path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" /></clipPath>
+    <clipPath id="s2764-200d-1f525-clip-heart"><path d="M 64 111.39 C 61.63 111.39 59.26 110.13 56.75 108.13 C 41.36 95.92 24.41 82.46 24.41 62.55 C 24.41 48.86 34.84 39.61 47.13 39.61 C 54.82 39.61 60.67 43.53 64 49.16 C 67.33 43.53 73.18 39.61 80.87 39.61 C 93.16 39.61 103.59 48.86 103.59 62.55 C 103.59 82.46 86.64 95.92 71.25 108.13 C 68.74 110.13 66.37 111.39 64 111.39 Z" /></clipPath>
   </defs>
 
   <g id="layer-fire">
-    <path d="M 64 118 C 47.44 118 17.08 96.84 16.16 72.92 C 16.16 60.04 26.28 52.68 24.44 36.12 C 31.8 39.8 37.32 45.32 39.16 52.68 C 37.32 34.28 48.36 25.08 55.72 12.2 C 58.48 26.92 75.96 32.44 78.72 49.92 C 85.16 44.4 88.84 36.12 87 24.16 C 99.88 37.04 111.84 52.68 111.84 72.92 C 110.92 96.84 80.56 118 64 118 Z" fill="url(#s2764-200d-1f525-fire-outer)" />
-    <path d="M 64 112.48 C 51.12 112.48 25.36 95 23.52 74.76 C 23.52 64.64 30.88 60.04 29.96 49.92 C 35.48 52.68 40.08 57.28 42.84 63.72 C 42.84 49 52.04 41.64 56.64 29.68 C 60.32 41.64 72.28 45.32 76.88 61.88 C 86.08 57.28 91.6 49.92 91.6 41.64 C 98.96 51.76 104.48 61.88 104.48 74.76 C 102.64 95 76.88 112.48 64 112.48 Z" fill="url(#s2764-200d-1f525-fire-inner)" />
+    <path d="M 64 122 C 34 122 10 100 9 70 C 8.5 56 17 48 17 33 C 25 37 30 43 32 51 C 32 33 48 24 52 6 C 63 14 70 26 72 38 C 76 33 79 27 79 18 C 90 25 96 37 97 48 C 101 45 104 41 106 35 C 114 44 119 57 119 70 C 118 100 94 122 64 122 Z" fill="url(#s2764-200d-1f525-fire-outer)" />
+    <path d="M 64 117 C 38 117 16 98 15.5 72 C 15 62 21 56 22 46 C 29 50 34 57 36 63 C 37 47 50 38 53.5 22 C 61 30 66 40 68 51 C 74 46 78 40 80 33 C 88 41 91 51 92 61 C 97 58 101 54 103.5 49 C 109 56 112.5 64 112.5 72 C 112 98 90 117 64 117 Z" fill="url(#s2764-200d-1f525-fire-inner)" />
   </g>
 
   <g id="layer-heart">
-    <path d="M 64 110.89 C 61.63 110.89 59.26 109.63 56.75 107.63 C 41.36 95.42 24.41 81.96 24.41 62.05 C 24.41 48.36 34.84 39.11 47.13 39.11 C 54.82 39.11 60.67 43.03 64 48.66 C 67.33 43.03 73.18 39.11 80.87 39.11 C 93.16 39.11 103.59 48.36 103.59 62.05 C 103.59 81.96 86.64 95.42 71.25 107.63 C 68.74 109.63 66.37 110.89 64 110.89 Z" fill="url(#s2764-200d-1f525-heart-base)" />
+    <path d="M 64 111.39 C 61.63 111.39 59.26 110.13 56.75 108.13 C 41.36 95.92 24.41 82.46 24.41 62.55 C 24.41 48.86 34.84 39.61 47.13 39.61 C 54.82 39.61 60.67 43.53 64 49.16 C 67.33 43.53 73.18 39.61 80.87 39.61 C 93.16 39.61 103.59 48.86 103.59 62.55 C 103.59 82.46 86.64 95.92 71.25 108.13 C 68.74 110.13 66.37 111.39 64 111.39 Z" fill="url(#s2764-200d-1f525-heart-base)" />
     <g clip-path="url(#s2764-200d-1f525-clip-heart)">
-      <ellipse cx="64" cy="112.74" rx="35.52" ry="29.6" fill="url(#s2764-200d-1f525-heart-bounce)" />
+      <ellipse cx="64" cy="113.24" rx="35.52" ry="29.6" fill="url(#s2764-200d-1f525-heart-bounce)" />
 
     </g>
-    <g clip-path="url(#s2764-200d-1f525-clip-heart-lit)"><path d="M 64 112 C 53 112 41 102 34 88 C 40 90 45 86 44 77 C 51 83 52 92 56 100 C 62 94 65 86 62 74 C 72 80 72 92 75 101 C 80 96 85 89 84 80 C 87 85 90 88 94 88 C 87 102 75 112 64 112 Z" fill="#FF832B" stroke="#FF832B" stroke-width="3.6" stroke-linejoin="round" filter="url(#s2764-200d-1f525-blur-soft)" /></g>
-  </g>
-
-  <g id="layer-flame-front">
-    <path d="M 64 112 C 53 112 41 102 34 88 C 40 90 45 86 44 77 C 51 83 52 92 56 100 C 62 94 65 86 62 74 C 72 80 72 92 75 101 C 80 96 85 89 84 80 C 87 85 90 88 94 88 C 87 102 75 112 64 112 Z" fill="url(#s2764-200d-1f525-fire-inner)" />
   </g>
 </svg>

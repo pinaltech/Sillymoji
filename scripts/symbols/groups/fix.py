@@ -41,7 +41,7 @@ def carve(g, name, shape):
     g.layers[-1] = f'{head}\n    <g mask="url(#{mid})">{body}</g>\n  </g>'
 
 
-@sym("2623", "orange sphere with the plum biohazard sign: three interlocking crescents with narrow gaps at their tips, a small central hole and a ring threaded through all three")
+@sym("2623", "an orange sphere with a plum sign of three interlocking crescents with narrow gaps at their tips, a small central hole and a ring threaded through all three")
 def _(g):
     import pyclipper
     sphere(g, "orange")
@@ -67,7 +67,7 @@ def _(g):
     ink(g, "mark", Shape().fill(" ".join(poly_d(p) for p in mark)))
 
 
-@sym("1f6c2", "blue badge with a solid white passport booklet: a spine crease, a globe emblem and two text lines")
+@sym("1f6c2", "a blue badge with a solid white booklet with a spine crease, a globe emblem and two text lines")
 def _(g):
     tile(g, "blue")
     pict(g, "pict", Shape().rrect(34, 27, 60, 74, 9), "blue")
@@ -77,7 +77,7 @@ def _(g):
     carve(g, "cut", cut)
 
 
-@sym("27bf", "free-standing orange double curly loop: a ribbon that swings through two clear teardrop loops side by side")
+@sym("27bf", "a free-standing orange ribbon that swings through two clear teardrop loops side by side")
 def _(g):
     pts = []
     n = 160
@@ -88,23 +88,21 @@ def _(g):
     lit(g, "loop", Shape().stroke(catmull(pts), 10.5), "orange", shadow_op=0.28)
 
 
-@sym("303d", "orange badge with a white part-alternation mark: a short rise to a low first peak, a dip, then a tall second peak with a long fall")
+@sym("303d", "an orange badge with a white line, a short rise to a low first peak, a dip, then a tall second peak with a long fall")
 def _(g):
     sh = Shape().stroke("M 29 78 L 45 50 L 58 68 L 76 34 L 99 94", 10.5)
     tile(g, "orange")
     pict(g, "pict", sh, "orange")
 
 
-@sym("1f6bc", "blue badge with a white baby crawling to the left: a round head with a curl on top, a rounded back, a diaper, and an arm and knee on the floor")
+@sym("1f6bc", "a blue badge with a white baby crawling to the left: a big round head, a short trunk, a wide padded diaper, and a hand and knee on the floor")
 def _(g):
-    sh = Shape().disc(41, 47, 14.5)
-    sh.stroke("M 40 31 C 40 26 47 25 48 30", 4.2)
-    sh.fill("M 50 53 C 62 50 74 47 84 50 C 97 54 101 66 96 76 C 92 84 82 84 76 78 C 68 74 60 74 54 74 C 46 70 44 58 50 53 Z", r=2)
-    sh.stroke("M 51 62 L 48.5 92 H 42", 9)
-    sh.stroke("M 86 74 L 74 92 H 98", 9)
+    sh = Shape().disc(43, 46, 18)
+    sh.fill("M 53 60 C 60 50 74 46 85 50 C 98 54 104 67 99 79 C 96 87 88 90 82 88 C 76 80 66 78 57 79 C 53 76 51 67 53 60 Z", r=2)
+    sh.stroke("M 54.5 67 L 50.5 95 H 44", 10.5).stroke("M 87 82 L 76 95 H 99", 10.5)
     tile(g, "blue")
     pict(g, "pict", sh, "blue")
-    carve(g, "diaper", Shape().stroke("M 75 45 C 69.5 58 69.5 67 74.9 79.3", 3.2))
+    carve(g, "diaper", Shape().stroke("M 76 41 C 68 55 67.5 67 71 80 V 88", 5))
 
 
 @sym("1f6b8", "yellow badge with two plum children of different heights walking hand in hand across a white crosswalk, school bag on the taller one")

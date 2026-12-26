@@ -88,7 +88,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f3c9", "rugby ball: a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a panel seam running from tip to tip")
+@sym("1f3c9", "a rounded brown-orange oval ball tilted diagonally with pearl stripes across it and a panel seam running from tip to tip")
 def _(g):
     g.xf = R(-35, 64, 64)
     d = "M 7 64 C 7 44 32 28 64 28 C 96 28 121 44 121 64 C 121 84 96 100 64 100 C 32 100 7 84 7 64 Z"
@@ -98,7 +98,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f3be", "tennis ball: a bright lime sphere with two curved pearl seams bulging toward the centre")
+@sym("1f3be", "a bright lime ball with two curved pearl seams bulging toward the centre")
 def _(g):
     ball(g, "lime")
     I(g, "M 22 16 C 56 42 56 86 22 112", "#FFFFFF", w=6, op=0.95, clip=BALL)
@@ -126,13 +126,14 @@ def pin(g, x, y, s=1.0):
         I(g, f"M {f(x - 12 * s)} {f(y + (dy - 1) * s)} Q {f(x)} {f(y + (dy + 1) * s)} {f(x + 12 * s)} {f(y + (dy - 1) * s)}", RAMPS["red"]["falloff"], w=3 * s, clip=d)
 
 
-@sym("1f3b3", "bowling: a purple bowling ball with three finger holes in front of two pearl pins with two red stripes around each neck")
+@sym("1f3b3", "bowling: a purple bowling ball with two finger holes and a thumb hole at its upper right in front of two pearl pins with two red stripes around each neck")
 def _(g):
     pin(g, 30, 52, 1.1)
     pin(g, 58, 42, 1.0)
     P(g, circ(86, 86, 34), "purple", bbox=(52, 52, 120, 120), gloss=True, crown=0.7)
-    for x, y in ((78, 74), (92, 70), (86, 86)):
-        I(g, Shape().disc(x, y, 3.6), "#2D1236")
+    # turned away and grouped to one side: two level holes over a third made a face
+    for x, y, rx, ry, a in ((96, 64, 3.9, 3.3, 35), (106, 73, 3.9, 3.1, 48), (89, 79, 4.4, 4.2, 40)):
+        I(g, Shape().fill(ell(x, y, rx, ry)).tf(R(a, x, y)), "#2D1236")
 
 
 def stick(p0, p1):
@@ -153,18 +154,23 @@ def wraps(g, part, at, hw, steps, color, op):
         I(g, f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", color, w=1.8, op=op, clip=part)
 
 
-@sym("1f3cf", "cricket: a wooden cricket bat with a pale straight-grained blade, a handle spliced into it in a V and a wrapped red grip, beside a red leather ball with a pearl seam")
+@sym("1f3cf", "a wooden cricket bat with a long straight-grained blade with square shoulders and a flat toe, a handle spliced into it in a V and a wrapped red grip, beside a red leather ball with a double white stitched seam")
 def _(g):
     g.xf = R(40, 64, 64)
-    grip, blade = rr(56, 4, 16, 36, 5), rr(52, 34, 24, 86, 8)
+    grip = rr(57, -2, 14, 36, 5)
+    blade = rpoly([(50, 34), (57, 29), (71, 29), (78, 34), (78, 124), (64, 126.5), (50, 124)], [4, 3, 3, 4, 3.5, 10, 3.5])
     P(g, grip, "red", sh=True)
-    wraps(g, grip, stick((64, 0), (64, 1)), 8, (9, 16, 23, 30), RAMPS["red"]["deep"], 0.38)
+    wraps(g, grip, stick((64, 0), (64, 1)), 7, (4, 11, 18, 25), RAMPS["red"]["deep"], 0.38)
     P(g, blade, "sand", sh=True, gloss=True)
-    I(g, "M 56.4 30 V 124 M 64 57 V 124 M 70.6 30 V 124", RAMPS["sand"]["deep"], w=1.2, op=0.35, clip=blade)
-    I(g, "M 56 32 H 72 L 64 58 Z", RAMPS["wood"]["core"], op=0.7, clip=blade)
+    I(g, "M 55 20 V 130 M 64 55 V 130 M 73 20 V 130", RAMPS["sand"]["deep"], w=1.2, op=0.35, clip=blade)
+    I(g, "M 57 28 H 71 L 64 56 Z", RAMPS["wood"]["core"], op=0.7, clip=blade)
     g.xf = None
-    P(g, circ(98, 98, 18), "red", bbox=(80, 80, 116, 116), gloss=True)
-    I(g, "M 80 86 L 84 90 C 92 98 92 108 86 114 L 82 118", "#FFFFFF", w=2.2, clip=circ(98, 98, 18))
+    leather = circ(98, 99, 19)
+    P(g, leather, "red", bbox=(79, 80, 117, 118))
+    I(g, "M 91 78 C 99 90 99 108 91 120 M 97 78 C 105 90 105 108 97 120", "#FFFFFF", w=2, clip=leather)
+    for t in (0.2, 0.4, 0.6, 0.8):
+        x, y = bez((91, 78), (99, 90), (99, 108), (91, 120), t)
+        I(g, f"M {f(x)} {f(y)} L {f(x + 6)} {f(y)}", "#FFFFFF", w=1.6)
 
 
 @sym("1f3d1", "field hockey: a blue hockey stick ending in a rounded J hook with the toe turned up, wrapped pearl grip tape aligned along the shaft and a pearl ball resting beside it")
@@ -295,23 +301,35 @@ def cross_band(p0, p1, p2, t, w, h):
     return poly_d([(x - ux - vx, y - uy - vy), (x + ux - vx, y + uy - vy), (x + ux + vx, y + uy + vy), (x - ux + vx, y - uy + vy)])
 
 
-@sym("1f3a3", "fishing pole: a wooden rod slanting up to the right with thread wraps and a steel reel, a fishing line dropping from the tip to a steel hook in the mouth of an orange fish")
+@sym("1f3a3", "fishing pole: a wooden rod with a steel reel, its tip bent over by an orange fish that hangs head up from a taut line, with a steel hook in its lip, a gill line, red fins and a forked tail")
 def _(g):
-    L(g, "M 14 110 Q 56 54 96 14", 6.8, "wood", sh=True)
-    for t in (0.42, 0.62, 0.82):
-        I(g, cross_band((14, 110), (56, 54), (96, 14), t, 6.8, 2.6), RAMPS["wood"]["deep"], op=0.6)
-    P(g, circ(35, 88, 10), "steel", sh=True)
-    P(g, circ(35, 88, 4), "slate", sh=False, flat=True)
-    L(g, "M 35 88 L 25 98", 3, "steel", sh=True)
-    P(g, circ(24, 99, 4), "red", sh=True)
-    I(g, "M 96 14 C 103 32 100 44 97 56", "#92A0C4", w=2.0)
-    P(g, rpoly([(96, 99), (82, 117), (96, 112), (110, 117)], 3), "red", sh=False)
-    P(g, rpoly([(88, 82), (73, 92), (89, 99)], 3), "red", sh=False, flat=True)   # fin root hidden under the body
-    P(g, "M 90 66 Q 96 62 102 66 C 113 76 112 94 96 105 C 80 94 79 76 90 66 Z", "orange", sh=True, bbox=(80, 62, 112, 105), gloss=True)
-    I(g, ell(96, 68, 4.6, 2.8), "#7A1E2E")
-    I(g, Shape().disc(89, 79, 3), INKC)
-    I(g, Shape().disc(88.1, 78, 1), "#FFFFFF")
-    L(g, "M 97 56 V 67", 3.2, "steel", sh=False)
+    cx, top, ln, w = 94, 42, 58, 36
+    segs = [((15, 112), (31, 84), (45, 58), (60, 36)), ((60, 36), (72, 19), (84, 10), (cx, 16))]
+    rod = tube_outline_d(segs, [(0, 9), (.2, 8), (1, 3.8)])
+    P(g, Shape().fill(rod).disc(15, 112, 4.5).disc(cx, 16, 1.9), "wood", bbox=(10, 10, 100, 116))
+    for t in (.34, .72):
+        x, y = bez(*segs[0], t)
+        I(g, f"M {f(x + 7.6)} {f(y + 4.7)} L {f(x - 7.6)} {f(y - 4.7)}", RAMPS["wood"]["deep"], w=3, op=0.6, clip=rod)
+    P(g, circ(39, 88, 11), "steel")
+    P(g, circ(39, 88, 4.5), "slate", sh=False, flat=True)
+    L(g, "M 39 88 L 28 99", 3.2, "steel")
+    P(g, circ(27, 100, 4.4), "red")
+    at = lambda *ps: " ".join(f"{f(cx + x * w)} {f(top + y * ln)}" for x, y in ps)
+    b = top + ln
+    P(g, f"M {cx - 3} {b - 6} C {cx - 6} {b + 3} {cx - 17} {b + 7} {cx - 18} {b + 16} C {cx - 12} {b + 18} {cx - 5} {b + 14} {cx} {b + 10} "
+         f"C {cx + 5} {b + 14} {cx + 12} {b + 18} {cx + 18} {b + 16} C {cx + 17} {b + 7} {cx + 6} {b + 3} {cx + 3} {b - 6} Z", "red", flat=True, r=1.6)
+    P(g, f"M {at((.3, .22))} C {at((.62, .28), (.86, .44), (.8, .62))} C {at((.66, .62), (.5, .68), (.2, .8))} Z", "red", flat=True, r=2.4)
+    P(g, f"M {at((-.3, .6))} C {at((-.6, .62), (-.78, .76), (-.7, .86))} C {at((-.5, .84), (-.3, .82), (0, .86))} Z", "red", flat=True, r=2.4)
+    body = (f"M {cx - 1} {top} C {cx + 5} {top} {at((.5, .2), (.5, .44))} C {at((.5, .72), (.14, .84), (.11, .97))} Q {at((0, 1.08), (-.11, .97))} "
+            f"C {at((-.14, .84), (-.5, .72), (-.5, .44))} C {at((-.5, .2))} {cx - 7} {top} {cx - 1} {top} Z")
+    P(g, body, "orange", bbox=(cx - w / 2, top, cx + w / 2, b))
+    I(g, f"M {at((-.6, .5))} Q {at((.1, .6), (.6, .4))}", "#C8451E", w=2.2, op=0.55, clip=body)
+    I(g, f"M {cx - 14} {top + 2} Q {cx - 4} {top + 10} {cx + 1} {top + 7}", "#7A1E2E", w=2.6, clip=body)
+    ex, ey = cx - 7.2, top + 19
+    I(g, circ(ex, ey, 4), INKC)
+    I(g, circ(ex - 1.2, ey - 1.4, 1.3), "#FFFFFF")
+    I(g, f"M {cx} 16 V {top - 6}", "#7E8DBC", w=2.8)
+    L(g, f"M {cx} {top - 9} V {top + 4} C {cx} {top + 9} {cx - 9} {top + 9} {cx - 9} {top + 1}", 2.8, "steel", sh=False)
 
 
 @sym("1f93f", "diving mask: a blue-framed scuba mask with a big sky-glass lens, a plum strap and an orange snorkel tube with a ribbed bend and a mouthpiece along its side")
@@ -358,9 +376,10 @@ def _(g):
 @sym("1f3bf", "skis: a red ski and a blue ski with narrow waists and pointed upturned tips crossed in an X, with two steel poles with plum grips and round baskets")
 def _(g):
     # Poles stay outside the skis so their baskets show; hidden baskets made the poles read as loose sticks.
+    shaft = dict(highlight="#E6ECFA", core="#A9B5D6", falloff="#6F7DAE", deep="#4A5480", bounce="#9FAEDC", metal=True)
     for a, cx in ((-9, 21), (9, 107)):
         g.xf = R(a, cx, 64)
-        P(g, rr(cx - 2.5, 12, 5, 104, 2.5), "steel", sh=True)
+        P(g, rr(cx - 2.5, 12, 5, 104, 2.5), shaft, sh=True)
         P(g, rr(cx - 4.5, 8, 9, 22, 4), "plum", sh=False)
         P(g, ell(cx, 103, 8, 3), "slate", sh=False, flat=True)
         g.xf = None
@@ -369,39 +388,34 @@ def _(g):
         g.xf = R(a, 64, 62)
         P(g, ski, ramp, sh=True, gloss=False, bbox=(54, -2, 74, 122), shadow=under)
         I(g, "M 50 21 Q 64 27 78 21", RAMPS[ramp]["deep"], w=2.4, op=0.5, clip=ski)
-        I(g, "M 50 33 H 78 M 50 104 H 78", "#FFFFFF", w=3.4, op=0.9, clip=ski)
-        P(g, rr(57, 70, 14, 21, 4), "slate", sh=True)
-        P(g, rr(59, 74, 10, 4, 2), "steel", sh=False, flat=True)
+        I(g, "M 50 33 H 78 M 50 112 H 78", "#FFFFFF", w=3.4, op=0.9, clip=ski)
+        # well below the crossing: side by side there, the two bindings read as sunglasses
+        P(g, rr(57, 86, 14, 18, 4), "slate", sh=True)
+        P(g, rr(59, 90, 10, 4, 2), "steel", sh=False, flat=True)
         g.xf = None
 
 
-@sym("1f6f7", "sled: a wooden sled seen at a slant with a solid slatted deck on wooden struts, two steel runners curling up at the front and a red pull rope tied to both")
+@sym("1f6f7", "sled: a low wooden sled seen from the side and a little above, with a deck of three slats on short struts, two steel runners that curl up at the front, a wooden bar joining the curls and a slack red pull rope tied to it that hangs in front")
 def _(g):
     far = dict(highlight="#D4DDF2", core="#92A0C4", falloff="#6E7AA8", deep="#4A5480", bounce="#B8C8F5", metal=True)
     near = dict(highlight="#FFFFFF", core="#B8C3E6", falloff="#7F8DB8", deep="#4A5480", bounce="#B8C8F5", metal=True)
     dark = dict(highlight="#D9A062", core="#AE6B38", falloff="#8A4E2C", deep="#5A2E1E", bounce="#C9704E")
-    curl = "M 105 114 H 34 C 16 114 6 101 9 89 C 12 76 28 72 32 79"
-    for x in (52, 94):
-        P(g, rr(x, 62, 9, 29, 3), dark, sh=False)
-    g.xf = T(13, -23)
-    L(g, curl, 7, far, sh=False)
+    runner = "M 104 106 H 34 C 16 106 8 92 10 78 C 11 68 24 65 27 75"
+    dx, dy = 17, -23   # the far side of the sled lies this much up and right of the near side
+    g.xf = T(dx, dy)
+    L(g, runner, 6.5, far, sh=False)
     g.xf = None
-    for x in (38, 82):
-        P(g, rr(x, 76, 11, 39, 3), "wood", sh=False)
-    L(g, curl, 8, near, sh=True)
-    P(g, poly_d([(22, 72), (108, 72), (122, 48), (36, 48)]), dark, sh=False, flat=True)
-    for k in range(3):
-        y0, y1 = 48 + k * 8.3, 54.6 + k * 8.3
-        x0, x1 = 22 + (72 - y0) * 0.58, 22 + (72 - y1) * 0.58
-        P(g, rpoly([(x0, y0), (x0 + 86, y0), (x1 + 86, y1), (x1, y1)], [1.8, 0.3, 0.3, 1.8]), "wood", sh=False, flat=True)
-    rail = rr(20, 71, 90, 12, 4.5)
-    P(g, rail, "wood", sh=True)
-    I(g, "M 18 74.6 C 48 72.6 80 76.6 112 74.4 M 18 80 C 48 82 80 78.4 112 80.4", RAMPS["wood"]["deep"], w=1.1, op=0.3, clip=rail)
-    for x in (43.5, 87.5):
-        I(g, Shape().disc(x, 77, 2.6), "#6E3A26")
-    L(g, "M 15 81 C 3 66 11 46 34 52", 5.6, "red", sh=True)
-    for x, y in ((15, 81), (35, 52)):
-        P(g, circ(x, y, 4.8), "red", sh=False)
+    L(g, "M 14 69 L 31 46", 6, dark)
+    for x in (37, 81):
+        P(g, rr(x, 80, 9, 25, 2.5), "wood", sh=False)
+    L(g, runner, 7.5, near)
+    at = lambda x, u, d=0: (x + dx * u, 80 + dy * u + d)
+    # one dark board carries the slats: it is their thickness at the front and right, and shows in the gaps
+    P(g, rpoly([at(25, 1), at(105, 1), at(105, 1, 5), at(105, 0, 5), at(25, 0, 5), at(25, 0)], [2.5, 2, 2, 2.5, 2.5, 1]), dark, flat=True)
+    for a, b in ((1, .71), (.62, .38), (.29, 0)):
+        P(g, rpoly([at(25, a), at(105, a), at(105, b), at(25, b)], 1.6), "wood", sh=False, flat=True)
+    L(g, "M 31 46 C 17 50 0 62 -4 80 C -7 97 5 99 14 69", 2.6, "red", flat=True)
+    g.place = mm(T(11.8, 4), S(0.9, 0.9))
 
 
 @sym("1f94c", "curling stone: a wide flat polished granite stone with fine light and dark flecks, a pale running band and a red gooseneck handle that rises from the middle and bends over to a grip")
@@ -448,9 +462,9 @@ def ribbon_medal(g, ramp, text=None, star=False, military=False):
 
 sym("1f396", "military medal: a red-and-pearl striped ribbon bar with a gold clasp above a round gold medal with a raised star")(lambda g: ribbon_medal(g, "gold", star=True, military=True))
 sym("1f3c5", "sports medal: a red and blue crossed ribbon above a round gold medal with a raised star")(lambda g: ribbon_medal(g, "gold", star=True))
-sym("1f947", "first place medal: a red and blue ribbon above a glossy gold medal with the number 1")(lambda g: ribbon_medal(g, "gold", "1"))
-sym("1f948", "second place medal: a red and blue ribbon above a glossy silver medal with the number 2")(lambda g: ribbon_medal(g, "silver", "2"))
-sym("1f949", "third place medal: a red and blue ribbon above a bronze medal with the number 3")(lambda g: ribbon_medal(g, "bronze", "3"))
+sym("1f947", "a red and blue ribbon above a glossy gold medal with the number 1")(lambda g: ribbon_medal(g, "gold", "1"))
+sym("1f948", "a red and blue ribbon above a glossy silver medal with the number 2")(lambda g: ribbon_medal(g, "silver", "2"))
+sym("1f949", "a red and blue ribbon above a bronze medal with the number 3")(lambda g: ribbon_medal(g, "bronze", "3"))
 
 
 @sym("1f3c6", "trophy: a glossy gold cup with a rolled rim, two curved handles, a raised pale star emblem, a short stem and a dark plum base block with a gold plate")

@@ -235,52 +235,40 @@ def _(g):
     sprinkles(g, [(44, 62), (56, 70), (78, 66), (88, 72), (52, 48), (74, 44), (66, 32), (40, 74)])
 
 
-@sym("1f967", "pie: a round pie in a silver tin seen at a tilt with a scalloped golden crust rim, a woven lattice of pastry strips and bright red berry filling showing through the gaps")
+@sym("1f967", "pie: a round pie in a silver tin tilted toward the viewer with a fluted golden crust rim and three woven pastry strips each way over a bright red berry filling")
 def _(g):
-    # tin dish wall + rim
-    P(g, "M 10 70 L 18 96 C 22 108 106 108 110 96 L 118 70 Z", "tin", sh=True, bbox=(10, 70, 118, 108), gloss=False, crown=0.4)
-    # crimped crust rim: many small fluted bumps around the top ellipse
+    cx, cy, R0, k, ri = 64, 58, 54, 40 / 54, 43
+    P(g, "M 10 58 L 21 89 C 30 113 98 113 107 89 L 118 58 Z", "tin", bbox=(10, 58, 118, 112))
     rim = []
-    for k in range(48):
-        a_ = math.radians(k * 7.5)
-        rr_ = 1 + (0.05 if k % 2 else 0)
-        rim.append((64 + 54 * rr_ * math.cos(a_), 68 + 30 * rr_ * math.sin(a_)))
-    P(g, catmull(rim, closed=True), "crust", sh=False, bbox=(8, 36, 120, 100), gloss=False, crown=0.8)
+    for i in range(44):
+        a, q = math.radians(i * 360 / 44), 1.05 if i % 2 else 1
+        rim.append((cx + R0 * q * math.cos(a), cy + R0 * k * q * math.sin(a)))
+    rim = catmull(rim, closed=True)
+    P(g, rim, "crust", bbox=(8, 18, 120, 98))
     crimp = Shape()
-    for k in range(24):
-        a_ = math.radians(k * 15 + 7.5)
-        x0, y0 = 64 + 47 * math.cos(a_), 68 + 25 * math.sin(a_)
-        x1, y1 = 64 + 55 * math.cos(a_), 68 + 31 * math.sin(a_)
-        crimp = crimp + Shape().stroke(f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", 1.4)
-    I(g, crimp, "#B8683E", op=0.55)
-    # berry filling with a woven lattice (over/under alternates at each crossing)
-    inner = ell(64, 68, 42, 23)
-    P(g, inner, "berryfill", sh=False, bbox=(22, 45, 106, 91), gloss=True, crown=0.7)
-    dk = Shape(); lt = Shape()
-    for k in range(-3, 4):
-        x = 64 + k * 16
-        dk = dk + Shape().stroke(f"M {x - 12} 42 L {x + 12} 94", 8)
-    for k in range(-3, 4):
-        x = 64 + k * 16
-        lt = lt + Shape().stroke(f"M {x + 12} 42 L {x - 12} 94", 8)
-    I(g, dk, "#D99548", clip=inner)
-    I(g, lt, "#EBA955", clip=inner)
-    # weave: along the middle row the darker strips cross on top; a thin shade marks the edge of whichever strip is over
-    n = math.hypot(24, 52)
-    ax, ay = 24 / n, 52 / n
-    h = 4 / (2 * ax * ay)
-    over, edge = Shape(), Shape()
-    for row in (-1, 0, 1):
-        for k in range(-3, 4):
-            x, y = 64 + 16 * k + (8 if row else 0), 68 + row * 52 / 3
-            c = lambda u, v: (x + h * ax * (u - v), y + h * ay * (u + v))   # u runs along the darker strip, v along the lighter one
-            if row == 0:
-                over = over + Shape().fill(poly_d([c(1, 1), c(1, -1), c(-1, -1), c(-1, 1)]))
-            for e in (-1, 1):
-                (x0, y0), (x1, y1) = (c(-1, e), c(1, e)) if row == 0 else (c(e, -1), c(e, 1))
-                edge = edge + Shape().stroke(f"M {f(x0)} {f(y0)} L {f(x1)} {f(y1)}", 1.1)
-    I(g, over, "#D99548", clip=inner)
-    I(g, edge, "#A8552E", op=0.5, clip=inner)
+    for i in range(22):
+        u, v = math.cos(math.radians(i * 360 / 22)), k * math.sin(math.radians(i * 360 / 22))
+        crimp.stroke(f"M {f(cx + 48 * u)} {f(cy + 48 * v)} L {f(cx + 60 * u)} {f(cy + 60 * v)}", 1.5)
+    I(g, crimp, "#B8683E", op=0.55, clip=rim)
+    inner = ell(cx, cy, ri, ri * k)
+    P(g, inner, "berryfill", sh=False, bbox=(cx - ri, cy - ri * k, cx + ri, cy + ri * k))
+    m = mm(mm(T(cx, cy), S(1, k, 0, 0)), R(45, 0, 0))
+
+    def strip(o, along, a0=-60, a1=60, h=4.5):
+        pt = lambda u, v: apply(m, *((v, u) if along else (u, v)))
+        return (poly_d([pt(a0, o - h), pt(a1, o - h), pt(a1, o + h), pt(a0, o + h)]),
+                " ".join(poly_d([pt(a0, o + s * h), pt(a1, o + s * h)], False) for s in (-1, 1)))
+    rows = (-21, 0, 21)
+    lattice = Shape()
+    for o in rows:
+        lattice.fill(strip(o, 0)[0]).fill(strip(o, 1)[0])
+    soft(g, lattice.tf(T(1.2, 2.2)), "#5E0A2E", 0.5, 1.4, clip=inner)
+    lay = [(strip(o, 0), "#E3A150") for o in rows] + [(strip(o, 1), "#F0B764") for o in rows]
+    # weave: at every other crossing the darker strip comes back on top
+    lay += [(strip(o, 0, q - 5.2, q + 5.2), "#E3A150") for i, o in enumerate(rows) for j, q in enumerate(rows) if (i + j) % 2 == 0]
+    for (body, edges), col in lay:
+        I(g, body, col, clip=inner)
+        I(g, edges, "#A8552E", w=1.2, op=0.6, clip=inner)
 
 
 @sym("1f36b", "chocolate bar: a tilted milk chocolate bar of raised squares with its lower half still in a red banded wrapper, the torn edge of the silver foil showing above it")
@@ -359,16 +347,16 @@ def _(g):
     I(g, "M 64 33 C 66 28 70 26 76 27", "#2F7A55", w=2.4)
 
 
-@sym("1f36f", "honey pot: a round brown clay honey pot brim-full of golden honey that pours over the rim in long thick drips and pools at the foot, with the handle of a wooden dipper standing in it")
+@sym("1f36f", "honey pot: a round brown clay honey pot with a thick open rim, full of golden honey that spills over the front of the rim in long thick drips and pools at the foot, with the handle of a wooden dipper standing in it")
 def _(g):
-    P(g, "M 14 112 C 12 104 28 100 46 102 C 60 98 78 99 88 102 C 106 100 118 105 115 113 C 112 121 92 120 78 119 C 58 122 38 121 28 120 C 20 120 15 118 14 112 Z", "honey", sh=False, bbox=(12, 98, 118, 122), gloss=False, crown=0.6)
-    pot = "M 26 40 C 8 52 6 90 26 110 C 32 116 40 117 50 117 L 78 117 C 88 117 96 116 102 110 C 122 90 120 52 102 40 Z"
-    P(g, pot, "brown", bbox=(10, 40, 118, 117), gloss=False, crown=0.7)
-    P(g, rr(20, 28, 88, 17, 8), "brown", bbox=(20, 28, 108, 45), gloss=False, crown=0.8)
-    flow = ("M 24 32 C 22 22 42 18 64 18 C 86 18 106 22 104 32 C 106 40 104 52 104 60 C 104 69 93 69 93 60 C 93 52 90 49 86 50 C 82 51 82 60 82 74 L 82 90 C 82 100 68 100 68 90 L 68 70 "
-            "C 68 60 64 57 60 60 C 57 62 58 70 58 76 C 58 84 47 84 47 76 L 47 60 C 47 53 43 51 40 54 C 37 57 38 78 38 98 C 38 107 26 107 26 98 L 25 52 C 24 44 25 38 24 32 Z")
-    P(g, flow, "honey", bbox=(22, 18, 106, 108), gloss=False, crown=0.9)
-    P(g, ell(64, 27, 35, 6.4), "honey", sh=False, bbox=(29, 10, 99, 34), gloss=False, crown=0.9)
+    P(g, ell(64, 111, 53, 9.5), "honey", sh=False)
+    P(g, "M 26 40 C 8 52 6 90 26 110 C 32 116 40 117 50 117 L 78 117 C 88 117 96 116 102 110 C 122 90 120 52 102 40 Z", "brown", bbox=(10, 40, 118, 117))
+    P(g, f"M 18 28 {arc(64, 28, 46, 180, 360, move=False, ry=11)} L 110 34 C 110 39 108 41 104 43 C 84 52 44 52 24 43 C 20 41 18 39 18 34 Z", "brown", bbox=(18, 17, 110, 50))
+    P(g, ell(64, 28, 40, 8), "choc", sh=False, flat=True)
+    P(g, ell(64, 29.5, 38, 6.5), "honey", sh=False)
+    flow = ("M 27 29 C 34 24 74 27 90 32 C 92 37 91 44 91 58 C 91 66 80 66 80 58 C 80 51 72 50 72 58 L 72 88 C 72 98 59 98 59 88 L 59 66 C 59 58 52 57 52 65 L 52 75 "
+            "C 52 83 41 83 41 75 L 41 58 C 41 52 37 51 34 51 C 26 51 25 40 27 29 Z")
+    P(g, flow, "honey", bbox=(22, 18, 106, 108))
     # the dipper goes in through the surface: dimple, stick cut off at the honey line
-    I(g, ell(71, 27.5, 10, 3.4), "#B85A14", op=0.7)
-    L(g, "M 92 6 L 71 28", 6.4, "wood", sh=False, flat=False, clip="M 0 0 L 128 0 L 128 27 Q 71 32 0 27 Z")
+    I(g, ell(77, 30, 9, 3), "#B85A14", op=0.7)
+    L(g, "M 98 7 L 77 30", 6.4, "wood", sh=False, clip="M 0 0 L 128 0 L 128 29.5 Q 77 34.5 0 29.5 Z")

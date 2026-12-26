@@ -323,30 +323,25 @@ def _(g):
     g.xf = None
 
 
-@sym("1f959", "stuffed flatbread: a big round pita opened into a deep bowl-shaped pocket, heaped with ruffled lettuce, falafel, red tomato slices, purple onion rings and a white sauce drizzle")
+@sym("1f959", "stuffed flatbread: a tilted half-moon pita pocket with a pale cut edge and toasted spots, filled with ruffled lettuce, two falafel and two red tomato slices that stick out of the opening")
 def _(g):
-    P(g, "M 7 56 C 12 26 38 16 64 16 C 90 16 116 26 121 56 C 110 72 18 72 7 56 Z", "tortilla", bbox=(7, 16, 121, 72), gloss=False, crown=0.5)
-    I(g, "M 13 54 C 20 32 42 23 64 23 C 86 23 108 32 115 54 C 100 66 28 66 13 54 Z", "#8A4A2A", op=0.4)
-    P(g, ell(64, 58, 56, 18), "leafd", sh=False, flat=True)
-    leafy = catmull([(12, 56), (15, 42), (24, 44), (28, 30), (38, 34), (46, 20), (56, 28), (66, 16), (76, 27), (86, 19), (92, 32), (102, 29), (105, 43), (115, 43), (116, 57), (64, 68)], closed=True)
-    P(g, leafy, "leaf", bbox=(12, 16, 116, 68), gloss=False, crown=0.7)
-    I(g, "M 32 48 L 42 34 M 62 38 L 67 24", "#0D8A5A", w=1.8, op=0.5)
-    for x, y, r_ in ((37, 46, 12), (92, 45, 12.5), (64, 41, 13)):
-        ball(g, x, y, r_, "roast", gloss=False)
-        dots(g, [(x - 4, y - 4), (x + 4, y - 2), (x, y + 3), (x - 6, y + 3)], 1.3, "#F0B060", 0.7)
-    for x, y, a_ in ((51, 53, -12), (79, 53, 14), (22, 55, -24), (107, 55, 22)):
-        s_ = Shape().fill(ell(x, y, 11, 7)).tf(R(a_, x, y))
-        P(g, s_, "tomato", bbox=(x - 11, y - 9, x + 11, y + 9), gloss=False, crown=0.7)
-        I(g, Shape().stroke(ell(x, y, 7, 3.8), 1.6).tf(R(a_, x, y)), "#FFC9B0", op=0.7)
-    # both rings on one side and overlapping: a level pair read as eyes over the drizzle
-    for x, y, rx_, ry_, a in ((91, 34, 8, 5.4, 24), (80, 31, 7, 4.8, -14)):
-        I(g, Shape().stroke(ell(x, y, rx_, ry_), 3).tf(R(a, x, y)), "#B060E0")
-    I(g, "M 26 47 Q 33 38 41 46 T 57 42 T 73 44 T 89 40 T 103 47", "#FFFDF8", w=4)
-    front = "M 7 56 C 20 70 42 74 64 74 C 86 74 108 70 121 56 C 124 92 98 118 64 118 C 30 118 4 92 7 56 Z"
-    P(g, front, "tortilla", bbox=(5, 56, 123, 118), gloss=False, crown=0.8)
-    I(g, "M 11 62 C 24 74 44 78 64 78 C 84 78 104 74 117 62", "#FFF4CC", w=3, op=0.75, clip=front)
-    for x, y, rx_, a_ in ((34, 92, 7, 20), (57, 101, 5, -10), (82, 91, 8, -15), (99, 80, 5, 30), (68, 87, 4, 0), (46, 82, 4, 10)):
-        soft(g, Shape().fill(ell(x, y, rx_, rx_ * 0.6)).tf(R(a_, x, y)), "#A8683E", 0.55, 0.9, clip=front)
+    g.xf = R(-16, 64, 64)
+    P(g, "M 12 57 C 14 44 36 40 64 40 C 92 40 114 44 116 57 C 100 74 28 74 12 57 Z", "tortilla", bbox=(12, 40, 116, 110))
+    I(g, "M 18 56 C 24 47 40 45 64 45 C 88 45 104 47 110 56 C 98 70 30 70 18 56 Z", "#8A4A2A", op=0.55)
+    leafy = catmull([(14, 58), (11, 47), (17, 38), (27, 38), (31, 27), (42, 28), (49, 18), (59, 24), (68, 16), (77, 24), (88, 19), (94, 29), (105, 30), (108, 41), (117, 46), (114, 58), (64, 72)], closed=True)
+    P(g, leafy, "leaf", bbox=(12, 16, 116, 68))
+    for x, y in ((33, 50), (97, 50)):
+        P(g, circ(x, y, 14), "tomato", bbox=(x - 14, y - 14, x + 14, y + 14), shadow=RAMPS["leaf"]["deep"])
+        I(g, Shape().ring(x, y, 9.2, 1.8), "#FFC9B0", op=0.75)
+    for x, y, r in ((53, 46, 14), (78, 45, 14.5)):
+        ball(g, x, y, r, "roast", gloss=False)
+        dots(g, [(x + r * dx, y + r * dy) for dx, dy in ((-0.4, -0.3), (0.35, -0.45), (0.05, -0.05), (0.5, 0.05), (-0.1, -0.7))], 1.4, "#F0B060", 0.7)
+    front = "M 11 56 C 28 63 46 65 64 65 C 82 65 100 63 117 56 C 122 58 122 64 121 68 C 116 96 93 115 64 115 C 35 115 12 96 7 68 C 6 64 6 58 11 56 Z"
+    P(g, front, "tortilla", bbox=(6, 56, 122, 115))
+    I(g, "M 0 56 C 20 66 46 68.5 64 68.5 C 82 68.5 108 66 128 56", "#FFF4CC", w=4, op=0.9, clip=front)
+    for x, y, rx, a in ((30, 82, 7, 25), (52, 97, 6, -8), (78, 86, 8.5, -12), (101, 80, 5.5, -30), (55, 78, 4, 6), (82, 104, 4.5, -14)):
+        soft(g, Shape().fill(ell(x, y, rx, rx * 0.62)).tf(R(a, x, y)), "#A8683E", 0.6, 0.9, clip=front)
+    g.xf = None
 
 
 @sym("1f9c6", "falafel: three golden-brown fried falafel balls with crackly dark flecks and sesame seeds, one broken open to show a green herb-speckled inside")
@@ -568,7 +563,7 @@ def _(g):
     # a dome of kernels, back to front, with a solid heap behind it so no gap shows between them
     P(g, "M 14 68 C 12 44 34 18 64 14 C 94 18 116 44 114 68 Z", "cheese", sh=False, bbox=(14, 14, 114, 68), flat=True)
     pcs = [(64, 15), (49, 19), (80, 20), (36, 28), (94, 29), (64, 30), (51, 34), (78, 34), (26, 41), (103, 42), (39, 45), (90, 46), (64, 46),
-           (20, 55), (109, 56), (52, 57), (77, 57), (33, 60), (96, 60), (64, 64), (24, 68), (105, 68), (45, 70), (84, 70)]
+           (20, 55), (109, 56), (52, 57), (77, 57), (33, 60), (96, 60), (64, 64), (25, 61), (104, 63), (45, 70), (84, 70)]
     import random
     rnd = random.Random(37)
     for i, (x, y) in enumerate(pcs):
@@ -583,7 +578,8 @@ def _(g):
         I(g, Shape().fill(ell(x + rnd.uniform(-3, 3), y + rnd.uniform(-1, 4), 1.6, 1.0)), "#A8683E", op=0.6)
     stripe = {**RAMPS["redware"], "highlight": RAMPS["redware"]["core"]}   # flat accents start at the highlight, which washed the left stripe out
     bucket, rim, reds = "M 16 70 L 112 70 L 100 120 L 28 120 Z", rr(12, 66, 104, 11, 5), []
-    P(g, bucket, "white", hem=True, sh=True, bbox=(16, 70, 112, 120), gloss=False, crown=0.5)
+    # spec 12.10: the paper ends under the red stripe at each side
+    P(g, "M 18 70 H 110 L 98 120 H 30 Z", "white", hem=True, sh=True, bbox=(16, 70, 112, 120), gloss=False, crown=0.5)
     cast(g, rim, PAPER_SHADE, bucket)
     for i in range(5):
         x0 = 16 + i * 19.2
@@ -618,21 +614,21 @@ def _(g):
     block(12, 74, 10, 26, 13, 32, onto=big)
 
 
-@sym("1f9c2", "salt: a tall slender glass salt shaker, about three times as high as it is wide, two thirds full of white salt, with a silver domed cap pierced by small holes and a few grains at its foot")
+@sym("1f9c2", "salt: a tall glass salt shaker with a steel-blue domed cap pierced by dark holes, two thirds full of white salt")
 def _(g):
-    sbody = "M 46 36 L 82 36 L 88 112 C 88 118 85 120 80 120 L 48 120 C 43 120 40 118 40 112 Z"
-    P(g, sbody, "glassw", hem="#8FA6E8", sh=True, bbox=(40, 36, 88, 120), gloss=False, crown=0.4, op=0.75)
-    P(g, "M 47.2 60 Q 64 55 80.8 60 L 84 111 C 84 115 82 116 79 116 L 49 116 C 46 116 44 115 44 111 Z", "white", sh=False, bbox=(44, 56, 84, 116), flat=True)
-    I(g, "M 48.6 59.6 Q 64 55 79.4 59.6", "#9CA8D6", w=1.8, op=0.8)
-    dots(g, [(55, 72), (68, 68), (76, 80), (60, 86), (52, 98), (71, 96), (64, 108), (78, 108), (74, 70)], 1.6, "#A7B2DB", 0.95)
-    I(g, sbody, "#8FA6E8", w=2.0, op=0.62)
-    I(g, "M 49.5 44 L 46.5 108", "#FFFFFF", w=3.4, op=0.9)
-    P(g, "M 44 34 C 44 16 52 7 64 7 C 76 7 84 16 84 34 Z", "steel", sh=True, bbox=(44, 7, 84, 34), gloss=True, crown=0.8)
-    P(g, rr(41, 30, 46, 10, 4), "steel", sh=True, bbox=(41, 30, 87, 40), gloss=True)
-    I(g, "M 50 33 V 37 M 57 33 V 37 M 64 33 V 37 M 71 33 V 37 M 78 33 V 37", "#5C678F", w=1.4, op=0.45)
-    dots(g, [(64, 13), (56.5, 16.5), (71.5, 16.5), (64, 20), (57, 24), (71, 24)], 1.8, "#4A5680", 0.95)
-    for x, y, a_ in ((95, 118, 10), (102, 119, -20), (98, 113, 30), (108, 118, 15), (32, 119, 20)):
-        P(g, Shape().fill(rr(x - 2.6, y - 2.6, 5.2, 5.2, 1)).tf(R(a_, x, y)), "white", hem="#8FA6E8", sh=False, bbox=(x - 4, y - 4, x + 4, y + 4), gloss=False)
+    body = "M 45 36 L 83 36 L 91 111 C 91.5 118 88 120 83 120 L 45 120 C 40 120 36.5 118 37 111 Z"
+    P(g, body, "glassw", hem="#8FA6E8", bbox=(37, 36, 91, 120), op=0.8)
+    P(g, "M 44.6 58 Q 64 52 83.4 58 L 87 111 C 87 115 85 116.5 82 116.5 L 46 116.5 C 43 116.5 41 115 41 111 Z",
+      dict(highlight="#FFFFFF", core="#FFFFFF", falloff="#E4E9F8", deep="#9CA8D6", bounce="#D3DBF2"), sh=False, bbox=(41, 52, 87, 117))
+    I(g, "M 45.4 58 Q 64 52 82.6 58", "#8C9BD0", w=2)
+    dots(g, [(54, 71), (67, 67), (77, 79), (60, 85), (51, 98), (72, 95), (63, 108), (80, 107)], 1.7, "#A7B2DB", 0.95)
+    I(g, body, "#6F86D6", w=2.8, op=0.75)
+    I(g, "M 47.8 66 L 45.6 100", "#FFFFFF", w=3.4, op=0.9)
+    cap = dict(highlight="#DCE4F8", core="#9AA8D2", falloff="#6272A6", deep="#3E4A7C", bounce="#8FA0D6", metal=True)
+    P(g, "M 43 34 C 43 15 51 7 64 7 C 77 7 85 15 85 34 Z", cap, bbox=(43, 7, 85, 34), crown=0.7)
+    P(g, rr(39.5, 29, 49, 12, 4), cap, bbox=(39, 29, 89, 41))
+    I(g, "M 48 32.5 V 37.5 M 56 32.5 V 37.5 M 64 32.5 V 37.5 M 72 32.5 V 37.5 M 80 32.5 V 37.5", "#3E4A7C", w=1.5, op=0.5)
+    dots(g, [(64, 12.6), (56, 16.4), (72, 16.4), (64, 20.4), (56.4, 24.4), (71.6, 24.4)], 2.1, "#2E3866")
 
 
 @sym("1f96b", "canned food: a silver tin can at a tilt with a ribbed rim, a ring pull on the lid and a red label wrapped around the body printed with a cream panel and a big red tomato")

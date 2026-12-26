@@ -411,7 +411,7 @@ for _i, _t in enumerate(("red character for plum blossom", "green character for 
     MJ_FACE[0x1F022 + _i] = f"the {_t}"
 for _cp, _fn in MJ.items():
     _d = f"a pearl tile with a green edge showing {MJ_FACE[_cp]}" if _cp != 0x1F02B else "the jade-green back of a tile with an ivory frame and an ivory diamond"
-    sym(f"{_cp:x}", f"mahjong tile: {_d}")(lambda g, fn=_fn: (fn(g), setattr(g, "xf", None)))
+    sym(f"{_cp:x}", _d)(lambda g, fn=_fn: (fn(g), setattr(g, "xf", None)))
 
 
 # ------------------------------------------------------------------------------ classic dingbats

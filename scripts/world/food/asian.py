@@ -20,6 +20,7 @@ RAMPS["sweetp"] = dict(highlight="#E8A8E8", core="#A83E9A", falloff="#7A2A7A", d
 RAMPS["porcelain"] = dict(highlight="#FFFFFF", core="#E6F0FF", falloff="#9CC4F5", deep="#3A62C8", bounce="#8CA8FF")
 RAMPS["broth"] = dict(highlight="#FFD28A", core="#E8A248", falloff="#C26A2E", deep="#7A3326", bounce="#E8785E")
 RAMPS["curry"] = dict(highlight="#E8A24E", core="#B8661E", falloff="#8A3E1E", deep="#4F1E26", bounce="#C9604E")
+RAMPS["potatoc"] = dict(highlight="#FFF3B0", core="#FFDB7A", falloff="#EDB04A", deep="#A8662E", bounce="#FFB07A")
 RAMPS["lacbowl"] = dict(highlight="#FF9A8A", core="#E8403F", falloff="#B8203F", deep="#6E1038", bounce="#FF708A")
 
 
@@ -65,26 +66,27 @@ def _(g):
     I(g, "M 0 110 L 128 110", "#5A1038", w=1.8, op=0.45, clip=box)
 
 
-@sym("1f358", "rice cracker: a round golden-brown glazed rice cracker with a puffed, freckled surface, wrapped across the middle with a dark green nori strip")
+@sym("1f358", "rice cracker: a round golden-brown glazed rice cracker with a darker toasted rim and a few pale puffs, held by a square of dark nori folded over its lower edge")
 def _(g):
     import random
-    rnd = random.Random(358)
+    rnd = random.Random(3)
     g.xf = R(-14, 64, 64)
-    # flat disc at a tilt: thin toasted edge + glazed top
-    wall = "M 10 64 L 10 72 " + arc(64, 72, 54, 180, 0, move=False, ry=32) + " L 118 64 " + arc(64, 64, 54, 0, -180, move=False, ry=32) + " Z"
-    P(g, wall, "toast", sh=True, bbox=(10, 40, 118, 104), gloss=False, crown=0.3)
-    top = ell(64, 64, 54, 32)
-    P(g, top, "senbei", sh=False, bbox=(10, 32, 118, 96), gloss=False, crown=0.8)
-    # puffed rice texture: small irregular darker toasted spots and lighter blisters
-    dk, lt = Shape(), Shape()
-    for i, (x, y) in enumerate(scatter(rnd, 34, (14, 36, 114, 92), lambda x, y: ((x - 64) / 50) ** 2 + ((y - 64) / 28) ** 2 < 1 and abs(x - 61) > 17)):
-        (dk if i % 2 else lt).fill(ell(x, y, rnd.uniform(1.2, 2.6), rnd.uniform(0.8, 1.6)))
-    I(g, dk, "#854434", op=0.4, clip=top)
-    I(g, lt, "#FFE0A0", op=0.5, clip=top)
-    # nori bent over the disc: bowed sides, cut off by the rim, then turned down the toasted edge
-    nori = "M 49 24 Q 43 66 49 112 L 75 112 Q 69 66 75 24 Z"
-    P(g, nori, "nori", sh=False, bbox=(44, 40, 76, 116), gloss=False, flat=True, clip=ell(64, 72, 54, 32))
-    P(g, nori, "nori", sh=False, bbox=(44, 30, 74, 96), gloss=False, crown=0.5, clip=top)
+    wall = ell(64, 64.5, 52, 51.5)
+    P(g, wall, "toast", bbox=(12, 13, 116, 116))
+    top = ell(64, 62.25, 51, 48.75)
+    P(g, top, "senbei", sh=False, bbox=(12, 13, 116, 111))
+    I(g, Shape().stroke(top, 9), "#A8552E", op=0.35, clip=top)
+    puffs = Shape()
+    for x, y, q in ((29, 45, 7), (51, 28, 6), (82, 30, 7.5), (101, 51, 6), (25, 70, 5), (101, 77, 7), (66, 46, 4.5), (86, 49, 4), (46, 47, 3.5), (35, 91, 6)):
+        ring = [(math.cos(k * math.pi / 4) * rnd.uniform(.87, 1.13), math.sin(k * math.pi / 4) * rnd.uniform(.87, 1.13)) for k in range(8)]
+        puffs.fill(catmull([(x + q * u, y + q * 0.8 * v) for u, v in ring], closed=True))
+    I(g, puffs, "#FFD98A", op=0.38, clip=top)
+    # nori runs over the edge: the turned-down part is darker
+    nori = rpoly([(43, 58), (85, 58), (85, 140), (43, 140)], 2.5)
+    cast(g, nori, RAMPS["toast"]["deep"], wall)
+    P(g, nori, "nori", sh=False, bbox=(40, 8, 90, 130), clip=wall)
+    y = 62.25 + 48.75 * math.sqrt(1 - (21 / 51) ** 2)
+    I(g, f"M 43 128 L 43 {f(y)} Q 64 113 85 {f(y)} L 85 128 Z", "#150F2E", op=0.45, clip=wall)
     g.xf = None
 
 
@@ -128,27 +130,23 @@ def _(g):
         I(g, Shape().fill(ell(x, 103, 3, 2)), "#3A62C8", op=0.7)
 
 
-@sym("1f35b", "curry rice: a plate with a white mound of rice on the left and a rich brown curry sauce on the right with orange carrot and golden potato chunks and a red pickle on the rim")
+@sym("1f35b", "curry rice: a white plate split between a mound of white rice on the left and a wide pool of rich brown curry on the right, with two orange carrot chunks and a golden potato chunk in the sauce")
 def _(g):
-    plate(g, 64, 66, 56, 36)
-    sauce = catmull([(54, 40), (74, 40), (98, 54), (100, 74), (82, 90), (56, 90), (40, 72), (42, 52)], closed=True)
-    mound = "M 20 70 C 18 50 32 40 48 40 C 64 40 78 50 76 70 C 70 80 26 80 20 70 Z"
-    cast(g, mound, PAPER_SHADE, ell(64, 66, 56, 36))
-    P(g, sauce, "curry", sh=True, bbox=(40, 40, 100, 90), gloss=True, crown=0.8, shadow=PAPER_SHADE)
-    for x, y in ((74, 62), (88, 74), (64, 78)):
-        P(g, rr(x - 7, y - 5, 14, 10, 4), "carrot", sh=False, bbox=(x - 7, y - 5, x + 7, y + 5), gloss=True)
-    P(g, ell(80, 52, 8, 6), "spud", sh=False, bbox=(72, 46, 88, 58), gloss=True)
     import random
     rnd = random.Random(35)
-    cast(g, mound, RAMPS["curry"]["deep"], sauce)
-    P(g, mound, "riceball", sh=True, bbox=(18, 40, 78, 80), gloss=False, crown=0.9, shadow=None)
+    plate(g, 64, 64, 57, 40)
+    sauce = catmull([(48, 34), (70, 31), (94, 38), (109, 53), (111, 70), (99, 86), (78, 95), (56, 96), (40, 88), (40, 60)], closed=True)
+    P(g, sauce, "curry", bbox=(36, 32, 112, 97), shadow=PAPER_SHADE)
+    rice = "M 16 64 C 14 44 34 27 54 27 C 66 27 74 34 72 44 C 69 55 58 60 57 72 C 56 84 50 92 40 90 C 26 87 17 78 16 64 Z"
+    cast(g, rice, PAPER_SHADE, ell(64, 64, 57, 40))
+    cast(g, rice, RAMPS["curry"]["deep"], sauce)
+    P(g, rice, "riceball", shadow=None, bbox=(15, 27, 70, 92))
     gr = Shape()
-    for x, y in scatter(rnd, 18, (22, 43, 74, 74), lambda x, y: ((x - 48) / 25.5) ** 2 + ((y - 68) / (24 if y < 68 else 7)) ** 2 < 1):
-        gr = gr + Shape().fill(ell(x, y, 2.4, 1.2)).tf(R(rnd.uniform(0, 180), x, y))
-    I(g, gr, "#A7B2DB", op=0.75, clip=mound)
-    # fukujinzuke: small heap of red chopped pickle at the rim
-    for x, y, a, col in ((103, 60, -30, "#C22A3E"), (109, 62, 35, "#C22A3E"), (104, 66, 15, "#E8402E"), (110, 68, -25, "#E8402E"), (106, 71, 40, "#FF6A4E")):
-        I(g, Shape().fill(rr(x - 4, y - 2, 8, 4, 2)).tf(R(a, x, y)), col)
+    for x, y in scatter(rnd, 19, (18, 30, 68, 88), lambda x, y: ((x - 38) / 17) ** 2 + ((y - 63) / 23) ** 2 < 1 or math.hypot(x - 53, y - 45) < 13):
+        gr = gr + Shape().fill(ell(x, y, 2.6, 1.3)).tf(R(rnd.uniform(0, 180), x, y))
+    I(g, gr, "#A7B2DB", op=0.75, clip=rice)
+    for x, y, w, r, a, ramp in ((83, 48, 19, 5, 12, "carrot"), (82, 79, 20, 5, -18, "carrot"), (99, 63, 17, 6.5, 30, "potatoc")):
+        P(g, Shape().fill(rr(x - w / 2, y - 7, w, 14, r)).tf(R(a, x, y)), ramp, bbox=(x - w / 2, y - 7, x + w / 2, y + 7), shadow=RAMPS["curry"]["deep"])
 
 
 @sym("1f35c", "steaming bowl: a red lacquer ramen bowl with a white rim and two darker painted lines holding wavy golden noodles, a halved egg, a pink-swirl fish cake, dark nori and green onion, with steam rising and chopsticks resting across the rim")
@@ -268,23 +266,22 @@ def _(g):
     steam(g, 62, 34, 16, 2, 0, op=0.8)
 
 
-@sym("1f362", "oden: a long wooden skewer on the diagonal threaded with a speckled konnyaku triangle, a round white fish cake with a pink spiral and a toasted chikuwa cylinder")
+@sym("1f362", "oden: a straight wooden skewer on the diagonal running behind a speckled grey konnyaku triangle, a round white fish cake with a pink spiral and a toasted chikuwa tube lying across it with its hollow end showing")
 def _(g):
-    g.xf = mm(T(4, -4), R(40, 64, 68))
-    L(g, "M 64 -6 L 64 140", 7, "wood", sh=False, flat=False)
-    tri = rpoly([(64, -1), (95, 46), (33, 46)], 9)
-    P(g, tri, "konnyaku", sh=True, bbox=(33, -1, 95, 46), gloss=False)
-    dots(g, [(61, 17), (72, 30), (50, 35), (64, 38), (80, 39), (58, 27)], 1.9, "#3A3248", 0.65)
-    ball(g, 64, 71, 22, "white", hem="#9CA8D6", sh=True, gloss=False)
-    spiral = [(64 + (2 + 1.45 * t) * math.cos(t), 71 + (2 + 1.45 * t) * math.sin(t)) for t in [i * 0.5 for i in range(20)]]
-    I(g, Shape().stroke(catmull(spiral), 5), "#FF6EA6")
-    tube = "M 42 101 C 42 93 86 93 86 101 L 86 121 C 86 129 42 129 42 121 Z"
-    P(g, tube, "crust", sh=True, bbox=(42, 95, 86, 127), gloss=False)
-    I(g, "M 40 108 Q 64 116 88 108 L 88 119 Q 64 127 40 119 Z", "#8A3E1E", op=0.75, clip=tube)
-    P(g, ell(64, 101, 20, 5.6), "daikon", sh=False, bbox=(44, 95, 84, 107), gloss=False)
-    I(g, ell(64, 101, 6.5, 2.4), "#8A4E2C")
-    L(g, "M 64 -6 L 64 3", 7, "wood", sh=False, flat=False)
-    L(g, "M 64 100 L 64 90", 7, "wood", sh=False, flat=False)
+    g.xf = R(40, 64, 64)
+    L(g, "M 64 -4 L 64 132", 7, "wood")
+    tri = rpoly([(64, -2), (89, 41), (39, 41)], 8)
+    P(g, tri, "konnyaku", bbox=(39, -2, 89, 41))
+    dots(g, [(62, 15), (71, 23), (55, 26), (64, 33), (77, 34), (51, 36)], 1.9, "#3A3248", 0.65)
+    ball(g, 64, 63, 20, "white", hem="#9CA8D6", gloss=False)
+    spiral = [(64 + (2 + 1.32 * t) * math.cos(t), 63 + (2 + 1.32 * t) * math.sin(t)) for t in [i * 0.5 for i in range(20)]]
+    I(g, Shape().stroke(catmull(spiral), 4.8), "#FF6EA6")
+    tube = f"M 43 86 L 85 86 {arc(85, 100.5, 7, -90, 90, move=False, ry=14.5)} L 43 115 {arc(43, 100.5, 7, 90, 270, move=False, ry=14.5)} Z"
+    P(g, tube, "crust", bbox=(36, 86, 92, 115))
+    # the toasted band curves like the tube's visible end
+    I(g, f"M 57 80 L 77 80 {arc(77, 100.5, 7, -90, 90, move=False, ry=20)} L 57 121 {arc(57, 100.5, 7, 90, -90, move=False, ry=20)} Z", "#A8552E", op=0.8, clip=tube)
+    P(g, ell(43, 100.5, 7, 14.5), "daikon", sh=False)
+    I(g, ell(43, 100.5, 3, 6.2), "#8A4E2C")
     g.xf = None
 
 
@@ -395,25 +392,50 @@ def _(g):
     I(g, Shape().stroke(catmull(pts), 6.4), "#FF6EA6")
 
 
-@sym("1f96e", "moon cake: a round golden-brown moon cake pastry at a tilt with a scalloped rim, fluted sides and an embossed eight-petal flower medallion in the centre")
+def _lobe(cx, cy, rx, ry, n, amp, a):
+    """Point at angle a on an ellipse cut into n broad round lobes, with the notches at multiples of 360/n."""
+    k = 1 - amp / rx * (1 - abs(math.sin(math.radians(n * a / 2))) ** .75)
+    return cx + rx * k * math.cos(math.radians(a)), cy + ry * k * math.sin(math.radians(a))
+
+
+@sym("1f96e", "moon cake: a round golden-brown moon cake at a tilt with a lobed edge and a large stamped flower inside a ring, with one wedge cut out that shows dark red bean paste and half an orange egg yolk")
 def _(g):
-    cx, top_y, bot_y, rx, ry = 64, 54, 80, 52, 26
-    # fluted side wall in one piece, a flute under every valley of the rim
-    wall, fl = _scallop_wall(cx, top_y, rx, ry, 16, 3.6, bot_y - top_y)
-    P(g, wall, "toast", sh=True, bbox=(8, bot_y - ry - 4, 120, bot_y + ry + 4), gloss=False, crown=0.3)
-    I(g, fl, "#6E2E2A", op=0.35, clip=wall)
-    # top face: scalloped raised rim, inner field with embossed flower medallion
-    topf = _scallop_d(cx, top_y, rx, ry, 16, 3.6)
-    P(g, topf, "crust", sh=False, bbox=(8, top_y - ry - 4, 120, top_y + ry + 4), gloss=False, crown=0.8)
-    P(g, ell(cx, top_y, rx - 10, ry - 6), "mooncake", sh=False, bbox=(cx - rx, top_y - ry, cx + rx, top_y + ry), gloss=False, flat=True)
-    # the flower is drawn flat and tilted as a whole, so petals stay even and every shadow falls lower right
-    for i in range(2):
-        m = mm(T(cx, top_y) if i else T(cx + 1, top_y + 1.4), S(1, .56, 0, 0))
-        pet = Shape()
-        for k in range(8):
-            pet = pet + Shape().fill(ell(15, 0, 7.5, 4.8)).tf(R(k * 45, 0, 0))
-        I(g, pet.tf(m), "#FFD98A" if i else "#854434", op=0.85 if i else 0.45)
-        I(g, Shape().fill(ell(0, 0, 7, 7)).tf(m), "#FFE3A8" if i else "#854434", op=1.0 if i else 0.45)
+    cx, cy, rx, ry, n, amp, h = 64, 52, 56, 38, 12, 5.5, 26
+    at = lambda a: _lobe(cx, cy, rx, ry, n, amp, a)
+    # the wedge spans two lobes, 30..90 degrees; its other cut face is seen edge-on
+    folds, sides = Shape(), []
+    for a0, a1, s in ((30, 0, 1), (90, 180, -1)):
+        out, run = [], -999
+        for x, y in (at(a0 + (a1 - a0) * i / 30) for i in range(31)):
+            if x * s > run:
+                if out and abs(y + h - out[-1][1]) > 2.5:  # a side lobe reappears behind the one in front of it
+                    out.append((out[-1][0], y + h))
+                run = x * s
+                out.append((x, y + h))
+        sides.append(out)
+    for a in (120, 150):
+        x, y = at(a)
+        folds.stroke(f"M {f(x)} {f(y)} L {f(x)} {f(y + h)}", 1.6)
+    right, left = sides
+    front, corner = at(90), at(30)
+    wall = poly_d([(left[-1][0], left[-1][1] - h)] + left[::-1] + [front, (cx, cy), corner] + right + [(right[-1][0], right[-1][1] - h)])
+    face_at = lambda u, v: (cx + (corner[0] - cx) * u, cy + (corner[1] - cy) * u + h * v)
+    face = poly_d([face_at(0, 0), face_at(1, 0), face_at(1, 1), face_at(0, 1)])
+    P(g, wall, "toast", bbox=(8, cy + h - ry, 120, cy + h + ry))
+    I(g, folds, "#6E2E2A", op=0.35, clip=wall)
+    P(g, face, "crust", flat=True, shadow=None)
+    I(g, poly_d([face_at(0, .13), face_at(.91, .13), face_at(.91, .87), face_at(0, .87)]), "#7E2A3A", clip=face)
+    I(g, poly_d([face_at(.38 * math.sin(k * math.pi / 12), .5 - .33 * math.cos(k * math.pi / 12)) for k in range(13)]), "#FFB02E", clip=face)
+    top = poly_d([at(a) for a in range(90, 391, 3)] + [(cx, cy)])
+    P(g, top, "crust", sh=False, bbox=(8, cy - ry, 120, cy + ry))
+    # stamped pattern, drawn flat and tilted as a whole
+    m = mm(T(cx, cy), S(1, ry / rx, 0, 0))
+    I(g, ell(cx, cy, 42.5, 42.5 * ry / rx), "#A8552E", w=3, clip=top)  # stroked: the font build fills a clipped ring
+    I(g, Shape().disc(0, 0, 35).tf(m), "#B8683A", clip=top)
+    petals_ = Shape()
+    for k in range(6):
+        petals_ = petals_ + Shape().fill(ell(19.5, 0, 12.5, 9)).tf(R(k * 60 + 30, 0, 0))
+    I(g, petals_.tf(m), "#F5C172", clip=top)
 
 
 @sym("1f361", "dango: a bamboo skewer at a tilt holding three round sweet dumplings in pink, white and green")
@@ -448,23 +470,20 @@ def _(g):
     I(g, fd, "#C8A47A", op=0.75, clip=body)
 
 
-@sym("1f960", "fortune cookie: a crisp golden fortune cookie folded into two plump lobes that pinch together at a deep notch below, a dark crease between them and a white paper fortune with red print hanging out of the open edge at the right")
+@sym("1f960", "fortune cookie: a crisp golden fortune cookie, one half-moon wafer bent into a crescent with a fold down the middle and both ends pointing down, with a white paper fortune with red print hanging out of the open edge at the right")
 def _(g):
-    # far lobe, its open mouth and the slip coming out of it, then the near lobe folded across
-    far = "M 58 26 C 84 14 116 32 120 60 C 122 80 110 94 95 91 C 82 88 76 74 64 66 Z"
-    P(g, far, "fcookie", bbox=(56, 18, 122, 92), gloss=False, crown=0.6)
-    mouth = "M 66 67 C 78 73 84 87 96 90 C 108 92 116 82 118 70 C 113 79 105 82 97 79 C 86 75 78 66 66 62 Z"
-    P(g, mouth, "choc", sh=False, flat=True, bbox=(66, 62, 118, 92))
-    P(g, "M 64 65 C 77 69 84 82 97 85 C 108 87 116 80 119 69 C 122 84 110 96 95 93 C 80 90 74 77 64 65 Z", "fcookie", bbox=(56, 40, 122, 92), gloss=False, crown=0.2)
-    # the slip hangs out of the mouth over the lower edge; the upper edge covers its inner end
-    out = "M 66 62 C 78 66 86 75 97 79 C 105 82 113 79 118 70 L 128 70 V 128 H 60 Z"
-    m = R(-24, 97, 82)
-    P(g, Shape().fill(rr(87.5, 60, 19, 50, 1.5)).tf(m), "white", hem="#9CA8D6", sh=False, bbox=(84, 72, 122, 116), gloss=False, crown=0.8, clip=out)
-    I(g, Shape().stroke("M 92.5 91 H 101.5 M 92.5 96.5 H 101.5 M 92.5 102 H 98", 2.2).tf(m), "#E8402E", op=0.9)
-    near = "M 68 24 C 44 10 12 30 8 62 C 5 88 20 108 39 105 C 56 102 58 82 66 66 C 72 52 76 36 68 24 Z"
-    P(g, near, "fcookie", bbox=(6, 16, 74, 106), gloss=False, crown=0.9)
-    soft(g, Shape().stroke("M 69 28 C 74 40 68 56 62 70 C 57 84 54 98 40 102", 5), "#9A5A2A", 0.55, 2.0, clip=near)
-    dots(g, [(24, 74), (34, 86), (42, 62), (28, 54), (50, 46)], 1.5, "#A8683E", 0.45)
+    whole = "M 64 18 C 98 16 120 42 121 74 C 121 93 108 102 96 94 C 84 86 76 70 63 67 C 52 71 45 88 33 96 C 20 103 7 94 7 74 C 8 42 30 16 64 18 Z"
+    P(g, whole, "fcookie", bbox=(6, 16, 122, 100))
+    I(g, "M 63 67 C 80 68 90 82 101 87 C 110 90 117 84 119 74 C 113 82 104 80 97 75 C 88 68 78 62 63 67 Z", "#7A3A26", clip=whole)
+    # the slip hangs out of the opening; the upper edge covers its inner end
+    m = R(-26, 94, 80)
+    P(g, Shape().fill(rr(84, 50, 18, 64, 1.5)).tf(m), "white", hem="#9CA8D6", bbox=(80, 66, 120, 118), sh=False)
+    I(g, Shape().stroke("M 89 91 H 97 M 89 97 H 97 M 89 103 H 94", 2.2).tf(m), "#E8402E", op=0.9)
+    P(g, "M 63 67 C 78 60 88 65 98 73 C 106 79 114 77 119.6 63 L 128 0 L 63 0 Z", "fcookie", bbox=(6, 16, 122, 100), sh=False, clip=whole)
+    # fold: a tapering crease from the notch to the top, shaded on the side that dips
+    soft(g, "M 63 67 C 71 54 71 36 62 20 C 76 30 80 52 63 67 Z", "#9A5A2A", 0.55, 2.2, clip=whole)
+    I(g, taper_d((63, 68), (70, 54), (69, 38), (61, 20), 3, 0.6), "#9A5A2A", op=0.75, clip=whole)
+    dots(g, [(24, 70), (32, 84), (42, 56), (27, 50), (92, 42), (106, 56)], 1.5, "#A8683E", 0.45)
 
 
 @sym("1f961", "takeout box: a red and white oyster-pail takeout carton with folded top flaps, a pale front panel with a small red pagoda mark, a wire handle arching over the top and two wooden chopsticks poking out")

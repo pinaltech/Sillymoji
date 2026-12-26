@@ -70,12 +70,12 @@ def house(g, wall="cream", roof="red", chim=True, door="wood", knob=(71, 98, 2),
         P(g, ell(64, 44, 7 * kx, 7 * ky), "glass", sh=False)
 
 
-@sym("1f3e0", "cozy house: cream walls, a red shingled gable roof, brick chimney, wooden arched door and two glass windows")
+@sym("1f3e0", "cream walls, a red shingled gable roof, a brick chimney, a wooden arched door and two glass windows")
 def _(g):
     house(g)
 
 
-@sym("1f3e1", "house with a garden: a cream house with a red shingled roof, a leafy tree, a white picket fence and flowers")
+@sym("1f3e1", "a cream house with a red shingled roof, a leafy tree, a white picket fence and flowers")
 def _(g):
     P(g, rr(6, 101, 116, 14, 7), "green", bbox=(6, 95, 122, 115))
     g.xf = mm(T(-14, -2), S(0.82, 0.9, 64, 64))
@@ -113,7 +113,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f3e2", "office tower: a tall steel-lavender building with a grid of sky-glass windows, a glass entrance and a rooftop antenna, plus a smaller blue block beside it")
+@sym("1f3e2", "a tall steel-lavender building with a grid of sky-glass windows, a glass entrance and a rooftop antenna, plus a smaller blue block beside it")
 def _(g):
     g.xf = T(-8, 0)
     P(g, rr(88, 46, 30, 70, 4), "blue")
@@ -192,15 +192,15 @@ def _(g):
     P(g, rr(4, 108, 120, 11, 3), "sand")
 
 
-@sym("1f3e8", "hotel: a tall rose-coloured building with a window grid, a blue plaque with a white H and a blue entrance canopy")
+@sym("1f3e8", "hotel: a tall rose-coloured building with a blue plaque with a white H, three rows of windows and a tall glass double door under a blue canopy")
 def _(g):
     P(g, rr(26, 14, 76, 102, 5), "rose", gloss=True)
     P(g, circ(64, 30, 12), "blue", sh=False)
     I(g, Shape().glyphs("H", 64, 30, 13, grow=0.6), "#FFFFFF")
-    windows(g, grid(35, 48, 4, 4, 11, 9, 16, 13))
-    P(g, rr(52, 100, 24, 16, 2), "glass", sh=False)
-    I(g, "M 64 104 V 115.2", "#FFFFFF", w=1.6, op=0.8)
-    P(g, rr(42, 98, 44, 8, 4), "blue", sh=True)
+    windows(g, grid(35, 48, 4, 3, 11, 9, 16, 13))
+    P(g, rr(50, 92, 28, 24, 2), "glass", sh=False)
+    bars(g, [(50, 92, 28, 24)])
+    P(g, rr(42, 87, 44, 8, 4), "blue", sh=True)
 
 
 @sym("1f3e9", "love hotel: a pink building with a big red heart sign on top, two rows of blue windows and a purple door with a white heart")
@@ -242,19 +242,26 @@ def _(g):
     P(g, "M 54 116 V 94 Q 54 84 64 84 Q 74 84 74 94 V 116 Z", "wood", sh=False)
 
 
-@sym("1f3ec", "department store: a wide purple building with big glass window bands, a pink sign band, two red flags on the roof and a glass entrance under a gold canopy")
+@sym("1f3ec", "department store: a wide purple building with a big pink sign showing a white shopping bag, a red flag on the roof, a glass window band, and lit display windows with a dress and a gift on either side of a glass entrance under a gold canopy")
 def _(g):
     P(g, rr(10, 36, 108, 80, 6), "purple", gloss=True)
-    P(g, rr(30, 24, 68, 16, 5), "pink")
-    for x in (24, 104):
-        I(g, f"M {x} 36 V 10", "#5C678F", w=2.4)
-        P(g, rpoly([(x, 10), (x + 14, 14), (x, 20)], 1.5), "red", sh=False, flat=True)
-    bands = [(18, 48, 92, 12), (18, 68, 92, 12)]
-    windows(g, bands, r=3)
-    bars(g, bands, 5)
-    P(g, rr(46, 90, 36, 26, 3), "glass", sh=False)
-    bars(g, [(46, 90, 36, 26)])
-    P(g, rr(40, 86, 48, 6, 3), "gold", sh=False)
+    I(g, "M 24 38 V 10", "#5C678F", w=2.4)
+    P(g, rpoly([(24, 10), (40, 14.5), (24, 21)], 1.5), "red", sh=False, flat=True)
+    P(g, rr(42, 13, 44, 41, 8), "pink", sh=True)
+    P(g, rpoly([(52.5, 30), (75.5, 30), (77.5, 49), (50.5, 49)], 2), "pearl", sh=True, shadow=RAMPS["pink"]["deep"])
+    I(g, "M 58.2 34.5 V 29 C 58.2 21 69.8 21 69.8 29 V 34.5", "#A3125F", w=2.4)
+    band = [(18, 60, 92, 11)]
+    windows(g, band, r=3)
+    bars(g, band, 5)
+    P(g, rr(48, 82, 32, 34, 3), "glass", sh=False)
+    bars(g, [(48, 82, 32, 34)])
+    P(g, rr(43, 78, 42, 7, 3.5), "gold", sh=True, shadow=RAMPS["purple"]["deep"])
+    for x in (15, 88):
+        P(g, rr(x, 80, 25, 28, 3), "cream", sh=False)
+    I(g, "M 23.5 83 L 25.9 85.6 H 29.1 L 31.5 83 L 32.1 91 L 36 104 H 19 L 22.9 91 Z", "#F2639C", r=0.6)
+    I(g, rr(92.5, 92, 16, 13, 1.5), "#1FA3C9")
+    I(g, "M 100.5 92 V 105", "#FFE03D", w=3, clip=rr(92.5, 92, 16, 13, 1.5))
+    I(g, "M 100.5 91 C 91.5 91 93.5 83 100.5 91 C 107.5 83 109.5 91 100.5 91 Z", "#E8782A", w=2.2)
 
 
 def plume(*puffs):
@@ -302,7 +309,7 @@ def eave(g, roof, x0, x1, y0, y1, n):
     I(g, " ".join(ribs), RAMPS["teal"]["deep"], w=1.4, op=0.32, clip=roof)
 
 
-@sym("1f3ef", "Japanese castle: three tiers of white walls under curved teal-blue ribbed tile roofs with gold finials on a stone block base")
+@sym("1f3ef", "Japanese castle: three tiers of white walls under curved teal-blue ribbed tile roofs, a white gable on the lowest roof and two gold horn-shaped finials on the top ridge, on a stone block base")
 def _(g):
     base = rr(14, 100, 100, 18, 3)
     P(g, base, "rock")
@@ -310,12 +317,15 @@ def _(g):
     P(g, rr(24, 78, 80, 24, 2), "pearl", hem=True, shadow=RAMPS["rock"]["deep"])
     eave(g, "M 4 84 Q 22 82 32 66 H 96 Q 106 82 124 84 Q 64 74 4 84 Z", 32, 96, 66, 84, 9)
     P(g, rr(34, 52, 60, 16, 2), "pearl", hem=True, shadow=RAMPS["teal"]["deep"])
+    P(g, rpoly([(64, 56), (86, 81), (42, 81)], 2), "teal", sh=True)
+    P(g, rpoly([(64, 64), (77, 79.5), (51, 79.5)], 1.5), "pearl", sh=False)
     eave(g, "M 20 58 Q 34 56 42 42 H 86 Q 94 56 108 58 Q 64 50 20 58 Z", 42, 86, 42, 58, 7)
     P(g, rr(46, 32, 36, 12, 2), "pearl", hem=True, shadow=RAMPS["teal"]["deep"])
-    eave(g, "M 34 38 Q 46 36 52 22 H 76 Q 82 36 94 38 Q 64 30 34 38 Z", 52, 76, 22, 38, 5)
-    for x in (50, 78):
-        P(g, rpoly([(x, 12), (x + 4, 22), (x - 4, 22)], 1.5), "gold", sh=False)
-    windows(g, [(40, 84, 8, 10), (60, 84, 8, 10), (80, 84, 8, 10)], "navy", r=2)
+    finial = "M 72.5 25 V 21.5 C 73 17 78 17 80.5 10.5 C 83.5 15 83.5 20 81 25 Z"
+    for m in (IDENT, (-1, 0, 0, 1, 128, 0)):
+        P(g, Shape().fill(finial).tf(m), "gold", sh=False)
+    eave(g, "M 32 38 Q 41 36 46 22 H 82 Q 87 36 96 38 Q 64 30 32 38 Z", 46, 82, 22, 38, 5)
+    windows(g, [(36, 86, 8, 10), (60, 86, 8, 10), (84, 86, 8, 10)], "navy", r=2)
 
 
 @sym("1f3f0", "castle: a pearl-lavender keep and two side towers with purple shingled cone roofs, a red flag, a gate wall with battlements, an arched gate and slit windows")
@@ -339,7 +349,7 @@ def _(g):
     I(g, rr(61.5, 52, 5, 9, 2.5), INKC)
 
 
-@sym("1f492", "wedding chapel: a pearl chapel with a shingled rose roof and spire, a golden cross, a red heart window and an arched wooden door")
+@sym("1f492", "a pearl chapel with a shingled rose roof and spire, a golden cross, a red heart window and an arched wooden door")
 def _(g):
     P(g, rr(22, 62, 84, 54, 3), "pearl", hem=True)
     roof = "M 12 66 L 64 36 L 116 66 Z"
@@ -376,29 +386,32 @@ def _(g):
     P(g, rr(64 - hw(118) - 3, 116, 2 * hw(118) + 6, 4, 2), "rock", sh=False)
 
 
-@sym("1f5fd", "Statue of Liberty: a green-patina robed figure with a seven-rayed crown, a golden torch raised in the right hand and a tablet held in the left arm, on a stepped stone pedestal")
+@sym("1f5fd", "Statue of Liberty: a green-patina figure in a draped robe with a seven-rayed crown, a golden torch held up in the right hand and a tablet in the crook of the left arm, on a stepped stone pedestal")
 def _(g):
-    P(g, rr(30, 112, 70, 10, 3), "rock")
-    P(g, rr(38, 103, 54, 11, 2), "rock", sh=True)
-    P(g, rr(45, 91, 40, 14, 2), "rock", sh=True)
-    robe = "M 45 93 C 49 80 45 66 49 56 C 52 50 58 49 66 49 C 78 49 85 55 85 66 C 85 76 82 82 86 93 Z"
-    P(g, robe, "green", bbox=(44, 48, 87, 93), sh=True)
-    I(g, "M 52 58 Q 70 66 82 96 M 57 61 Q 61 78 57 96 M 73 72 Q 74 84 69 96", "#0D696B", w=2.4, op=0.55, clip=robe)
-    L(g, "M 55 57 Q 40 50 36 29", 11, "green", sh=True)
-    P(g, rr(31.5, 17, 9, 13, 3), "gold", sh=False)
-    P(g, rr(26, 16, 20, 7, 3), "gold", sh=True)
-    glow(g, 36, 11, 14, "#FFE03D", 0.55)
-    P(g, "M 36 1.5 C 41 7 45 9 44 13 C 43 18 29 18 28 13 C 27 9 34 8 36 1.5 Z", "flame", sh=False, flat=True)
-    P(g, drop_d(36, 12.5, 4), "fire", sh=False, flat=True)
+    P(g, rr(28, 113, 76, 9, 3), "rock")
+    P(g, rr(36, 105, 60, 11, 2), "rock", sh=True)
+    P(g, rr(42, 95, 48, 13, 2), "rock", sh=True)
+    P(g, rpoly([(32.5, 20), (41.5, 20), (39, 40), (35, 40)], 1.5), "gold", sh=False)
+    P(g, rr(26.5, 17, 21, 7, 3), "gold", sh=True)
+    P(g, "M 37 3 C 42 8.5 46.5 10.5 45.5 15 C 44.5 20 29.5 20 28.5 15 C 27.5 10.5 35 10 37 3 Z", "flame", sh=False, flat=True)
+    P(g, drop_d(37, 14, 4), "fire", sh=False, flat=True)
+    # raised sleeve, shoulders, bent elbow and robe are one outline
+    robe = ("M 47.5 98 Q 45 98 46 95 C 50 86 51 78 50 70 C 42 60 36 48 33.5 32 L 42 30 C 44 40 51 48 60 50 H 76"
+            " C 88 51 97 62 97 74 C 97 82 92 86 88 88 Q 88 92 89.5 95 Q 90.5 98 88 98 Z")
+    P(g, robe, "green", bbox=(34, 30, 95, 98), sh=True)
+    I(g, "M 47 38 Q 60 70 54.5 100 M 55 42 Q 69 70 66 100 M 64 47 Q 80 74 78.5 100", "#0D696B", w=2.2, op=0.42, clip=robe)
+    P(g, ell(37.6, 29.5, 5.6, 5), "green", sh=True, bbox=(31, 24, 44, 36), shadow=RAMPS["gold"]["deep"])
     for a in (-168, -142, -116, -90, -64, -38, -12):
-        P(g, rpoly([arc_pt(65, 38, 9, a - 24), arc_pt(65, 38, 25, a), arc_pt(65, 38, 9, a + 24)], 0.8), "green", sh=False, flat=True)
-    P(g, circ(65, 40, 11.5), "green", sh=True)
-    I(g, "M 55 35 Q 65 29 75 35", "#0D696B", w=3, op=0.55)
-    for x in (61, 69):
-        I(g, ell(x, 41, 1.6, 2.2), INKC)
-    I(g, "M 62 46.5 Q 65 48 68 46.5", INKC, w=1.4)
-    P(g, Shape().fill(rr(71, 56, 19, 28, 2)).tf(R(10, 80, 70)), "sand", sh=True, shadow=RAMPS["green"]["deep"])
-    L(g, "M 76 58 Q 92 76 76 81", 8.5, "green", sh=True)
+        P(g, rpoly([arc_pt(67, 38, 9, a - 24), arc_pt(67, 38, 24.5, a), arc_pt(67, 38, 9, a + 24)], 0.8), "green", sh=False, flat=True)
+    head = circ(67, 40, 11.5)
+    P(g, head, "green", sh=True)
+    I(g, "M 54 36.5 Q 67 28.5 80 36.5", "#0D696B", w=3.2, op=0.55, clip=head)
+    for x in (63, 71):
+        I(g, ell(x, 41.4, 1.6, 2.2), INKC)
+    I(g, "M 64 46.6 Q 67 48.2 70 46.6", INKC, w=1.4)
+    P(g, Shape().fill(rr(73, 55, 17, 29, 2)).tf(R(12, 81, 70)), "sand", sh=True, shadow=RAMPS["green"]["deep"])
+    L(g, "M 91.5 76 Q 90 84 78 82", 9.5, "green", sh=True, bbox=(34, 30, 95, 98))
+    P(g, ell(77, 82, 5.2, 4.6), "green", sh=False, bbox=(70, 76, 84, 88))
 
 
 @sym("1f3db", "classical building: a pale stone pediment over four thick fluted columns against a shaded recess, on a two-step base")
@@ -416,23 +429,26 @@ def _(g):
     P(g, rr(6, 108, 116, 11, 3), stone, hem=True)
 
 
-@sym("1f3d7", "building construction: a steel skeleton frame beside a tall yellow lattice tower crane lifting a red load")
+@sym("1f3d7", "building construction: a half-finished building with a brick ground floor, a dark doorway and an open concrete storey, beside a tall yellow lattice tower crane that lifts a red beam above it")
 def _(g):
-    beam = dict(RAMPS["steel"], highlight="#D4DDF2", core="#B9C5E4", metal=True)
+    slab = dict(highlight="#C9CFEA", core="#A9B2DA", falloff="#8590C2", deep="#5C678F", bounce="#9CA8FF")
     P(g, rr(8, 114, 112, 6, 3), "sand")
-    for x in (14, 34, 54):
-        P(g, rr(x, 62, 5, 54, 1.5), beam, sh=False, bbox=(12, 62, 60, 116))
-    for y in (62, 84, 106):
-        P(g, rr(12, y, 48, 5, 1.5), beam, sh=False)
+    wall = rr(14, 92, 52, 24, 1)
+    P(g, wall, "brick", sh=False)
+    courses(g, wall, (14, 92, 66, 116), 6, 13, RAMPS["brick"]["deep"], w=1.3, op=0.45)
+    P(g, rr(33, 98, 14, 18, 1), "plum", sh=False, flat=True)
+    P(g, sum((Shape().fill(rr(x, 66, 6, 24, 1)) for x in (14, 37, 60)), Shape()), slab, sh=False)
+    for y in (64, 87):
+        P(g, rr(10, y, 60, 7, 1.5), slab, sh=True, shadow=RAMPS["brick"]["deep"])
     P(g, rr(82, 24, 9, 92, 2), "yellow")
     lattice = " ".join("M " + " L ".join(f"{83 if (k + side) % 2 else 90} {32 + 16 * k}" for k in range(6)) for side in (0, 1))
     I(g, lattice, "#E38D1E", w=1.8, op=0.8)
-    P(g, rr(22, 14, 100, 9, 3), "yellow")
-    I(g, "M 26 21.5 " + " ".join(f"L {26 + k * 6} {15.5 if k % 2 else 21.5}" for k in range(1, 9)), "#E38D1E", w=1.8, op=0.8)
-    P(g, rr(104, 22, 16, 14, 2), "slate", sh=False)
-    P(g, rr(76, 16, 18, 14, 3), "yellow", sh=False)
-    I(g, "M 34 23 V 58 M 40 23 V 58", "#5C678F", w=1.6)
-    P(g, rr(28, 58, 18, 8, 2), "red", sh=False)
+    P(g, rr(22, 13, 100, 10, 3), "yellow")
+    I(g, "M 26 21.5 " + " ".join(f"L {26 + k * 6} {14.5 if k % 2 else 21.5}" for k in range(1, 9)), "#E38D1E", w=1.8, op=0.8)
+    P(g, rr(103, 21, 17, 16, 2), "rock", sh=False)
+    P(g, rr(76, 14, 20, 16, 3), "yellow", sh=False)
+    I(g, "M 40 23 V 32 L 27 43.5 M 40 32 L 53 43.5", "#5C678F", w=2)
+    P(g, rr(18, 42, 44, 8, 1.5), "red", sh=False)
 
 
 @sym("1f3df", "stadium: a tall oval stadium seen from above and in front, its curved outer wall with a row of arches, two tiers of rose and blue seats stepping down to a striped green pitch, and four floodlight masts")
@@ -494,10 +510,14 @@ def _(g):
     I(g, "M 4 108 L 12 96 L 32 96 L 24 107 Z", "#C4BDE0", op=0.42, clip=pebble)
 
 
-@sym("1fab5", "wood: a horizontal log with a pale ring-patterned cut end on the left, edged by brown bark with long grooves")
+@sym("1fab5", "wood: a horizontal log with a pale ring-patterned cut end on the left, brown bark with long grooves, a rounded far end and a sawn branch stub on top")
 def _(g):
     g.xf = mm(T(64, 64), mm(S(1.19), T(-62, -64)))
-    bark = "M 36 34 H 96 C 103.8 34 110 40.2 110 48 V 80 C 110 87.8 103.8 94 96 94 H 36 Z"
+    # the far end follows the ellipse of the cut face
+    bark = "M 36 34 H 91 " + arc(91, 64, 19, -90, 90, move=False, ry=30) + " H 36 Z"
+    lean = R(17, 80, 38)
+    P(g, Shape().fill(rpoly([(69, 46), (72.5, 20), (87.5, 20), (91, 46)], 1)).tf(lean), "wood", sh=False, bbox=(66, 18, 98, 60))
+    P(g, Shape().fill(ell(80, 20.5, 7.9, 3.6)).tf(lean), "sand", sh=False)
     P(g, bark, "wood", bbox=(14, 34, 110, 94))
     I(g, "M 40 43 Q 70 40 114 44 M 40 53 Q 78 49 114 54 M 40 64 Q 76 67 114 64 M 40 75 Q 72 78 114 74 M 40 85 Q 78 87 114 84", "#6E3A26", w=2, op=0.35, clip=bark)
     P(g, ell(36, 64, 22, 30), "wood", bbox=(14, 34, 58, 94))

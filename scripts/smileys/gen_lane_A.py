@@ -253,25 +253,24 @@ def g_1f643():
     return d
 
 
-MELT = [(64, 9), (86, 13), (102, 27), (110, 47), (112, 66), (110, 82), (113, 93), (120, 101), (122, 110), (115, 117.5),
-        (100, 120), (82, 118.5), (64, 120.5), (46, 118.5), (28, 120), (13, 117.5), (6.5, 110), (8, 101), (15, 93),
-        (18, 82), (16, 66), (18, 47), (26, 27), (42, 13)]
+# a round crown, a left side that tucks in like the plain face, and a right side that slumps into the puddle
+MELT = ([(60 + 53 * math.cos(math.radians(a)), 62 + 53 * math.sin(math.radians(a))) for a in range(150, 340, 21)]
+        + [(113.6, 61), (115.8, 78), (116, 92), (119, 101.5), (124, 109), (121, 117), (109, 120), (92, 118.5), (74, 120.5), (54, 119), (34, 120.5), (14, 119.5),
+           (4.5, 115), (8, 109.5), (19, 107), (25.5, 101)])
 
 
 @reg("1fae0")
 def g_1fae0():
-    d = make("1fae0", "Sillymoji melting face: a lineless honey-gold head whose lower half liquefies downward, sagging and widening into a puddle at the bottom, with full glossy eyes sliding down at mismatched heights and a slightly distorted, sagging smile.")
+    d = make("1fae0", "Sillymoji melting face: a lineless honey-gold face, still round at the top, that slumps to one side and runs into a flat, uneven puddle, with full glossy eyes, the right one sliding down, and a smile that sags after it at the right end.")
     melt_d = cr_path(MELT, closed=True)
     d.add(d.sphere(clip_d=melt_d))
     # the puddle catches the light along its whole hem; single folds read as a scratch, as dirt or as legs (R17, R22)
-    hem = d.lin("hem", 'gradientUnits="userSpaceOnUse" x1="64" y1="98" x2="64" y2="120"', [(0, "#FFE15A", .75), (45, "#FFC93A", .35), (100, "#FFB12F", 0)], True)
-    d.add(layer("layer-hem", f'<g clip-path="{d.ref("clip-face")}"><path d="M 0 91 C 26 107 44 110 64 110 C 84 110 102 107 128 91 L 128 128 L 0 128 Z" fill="{hem}" filter="{d.filt("blur-shadow")}" /></g>'))
-    # full open eyes (no lids) slid down at mismatched heights and sizes
-    l = d.eye(42, 52, 9.0, 12.8, side=-1)
-    r = d.eye(86, 59, 8.6, 11.4, side=1)
+    hem = d.lin("hem", 'gradientUnits="userSpaceOnUse" x1="64" y1="100" x2="64" y2="121"', [(0, "#FFE15A", .75), (45, "#FFC93A", .35), (100, "#FFB12F", 0)], True)
+    d.add(layer("layer-hem", f'<g clip-path="{d.ref("clip-face")}"><path d="M 0 99 C 26 111 44 113 64 113 C 84 113 102 111 128 99 L 128 128 L 0 128 Z" fill="{hem}" filter="{d.filt("blur-shadow")}" /></g>'))
+    l = d.eye(42, 49, 9.0, 12.6, side=-1)
+    r = d.eye(85, 59, 8.8, 11.8, side=1)
     d.add(layer("layer-eyes", l.replace("<g>", '<g id="eye-left">', 1), r.replace("<g>", '<g id="eye-right">', 1)))
-    # slightly distorted smile: wide, sagging at the left, lifted and stretched on the right
-    d.add(layer("layer-mouth", d.ink((37, 82), (60, 96), (94, 80), r=3.5, kind="mouth")))
+    d.add(layer("layer-mouth", d.ink((40, 79), (60, 96), (93, 90), r=3.5, kind="mouth")))
     return d
 
 
@@ -335,11 +334,20 @@ def g_1f60d():
     return d
 
 
+def eye_star(d, cx, cy, ro, ri):
+    """Star eye. Orange to red, because gold on the gold face vanished at 16px; matte like 2b50."""
+    g = d.rad(d.uid("star-"), f'gradientUnits="userSpaceOnUse" cx="{f(cx - 2)}" cy="{f(cy - 2)}" r="{f(ro * 1.05)}" fx="{f(cx - 5)}" fy="{f(cy - 6)}"',
+              [(0, "#FF8C24"), (72, "#E8502A"), (100, "#C9483B")])
+    p, stroke = star_path(cx, cy, ro - 2, ri - 0.2), 'stroke-width="4" stroke-linejoin="round"'
+    return (f'<path d="{p}" transform="translate(0.8 1.8)" fill="#B84434" fill-opacity="0.3" stroke="#B84434" stroke-opacity="0.3" {stroke} filter="{d.filt("blur-shadow")}" />'
+            f'<path d="{p}" fill="{g}" stroke="{g}" {stroke} />')
+
+
 @reg("1f929")
 def g_1f929():
-    d = make("1f929", "Sillymoji star-struck face on a lineless circular honey-gold sphere with two golden stars for eyes and a wide open amazed grin with tucked teeth and a coral tongue.")
+    d = make("1f929", "Sillymoji star-struck face on a lineless circular honey-gold sphere with two big orange-red stars for eyes and a wide open amazed grin with tucked teeth and a coral tongue.")
     d.add(d.sphere())
-    d.add(layer("layer-eyes", f'<g id="eye-left">{gold_star(d, 41, 49, 19, 9, -8)}</g>', f'<g id="eye-right">{gold_star(d, 87, 49, 19, 9, 8)}</g>'))
+    d.add(layer("layer-eyes", *(f'<g id="eye-{side}">{eye_star(d, x, 49, 21, 9.4)}</g>' for side, x in (("left", 40), ("right", 88)))))
     d.add(layer("layer-mouth", grin(d, sx=0.94, sy=0.9, ty=6)))
     return d
 
@@ -612,98 +620,117 @@ def g_1f911():
 
 
 # ============================================================ face-hand
+def hand_shadow(d, *hs):
+    return layer("layer-hand-shadow", *(h.shadow(d.ref("clip-face"), d.filt("blur-shadow")) for h in hs))
+
+
 def draw_hand(d, h):
-    return "\n    ".join(h.paint(d.rad(d.uid("hand-"), h.light(), hands.SKIN), d.ref("clip-face"), d.filt("blur-shadow")))
+    return h.paint(d.rad(d.uid("hand-"), h.light(), hands.SKIN))
 
 
 @reg("1f917")
 def g_1f917():
-    d = make("1f917", "Sillymoji smiling face with open hands on a lineless circular honey-gold sphere with happy upward closed-eye arcs and a warm open grin, with two plump yellow hands raised open at the lower cheeks as if offering a hug.")
+    d = make("1f917", "Sillymoji smiling face with open hands on a lineless circular honey-gold sphere with happy upward closed-eye arcs and a warm open grin, with two plump pale yellow hands raised open at the lower cheeks as if offering a hug.")
     d.add(d.sphere())
+    pair = [(side, hands.flat(Place(64 + s * 37.8, 90.4, s * 14, s < 0, 0.91), 0.91, tips=(22, 26, 25, 19), thumb=(-19, 1), split=3.2)) for side, s in (("left", -1), ("right", 1))]
+    d.add(hand_shadow(d, *(h for _, h in pair)))
     d.add(layer("layer-eyes", *arc_eyes(d, y=50)))
     d.add(layer("layer-mouth", grin(d, sx=0.64, sy=0.66, ty=-2.0)))
-    d.add(layer("layer-hands",
-                f'<g id="hand-left">{draw_hand(d, hands.flat(Place(27.6, 92.4, -14, True, 0.86), 0.86, tips=(22, 26, 25, 19), thumb=(-19, 1), split=3.2))}</g>',
-                f'<g id="hand-right">{draw_hand(d, hands.flat(Place(100.4, 92.4, 14, False, 0.86), 0.86, tips=(22, 26, 25, 19), thumb=(-19, 1), split=3.2))}</g>'))
+    d.add(layer("layer-hands", *(f'<g id="hand-{side}">{draw_hand(d, h)}</g>' for side, h in pair)))
     return d
 
 
 @reg("1f92d")
 def g_1f92d():
-    d = make("1f92d", "Sillymoji face with hand over mouth on a lineless circular honey-gold sphere with giggling upward closed-eye arcs, soft cheek blush and a plump yellow flat hand, fingers together, held over the mouth.")
+    d = make("1f92d", "Sillymoji face with hand over mouth on a lineless circular honey-gold sphere with giggling upward closed-eye arcs, soft cheek blush and a plump pale yellow flat hand, fingers together, held over the mouth.")
     d.add(d.sphere())
     d.add(layer("layer-blush", d.blush(29, 74), d.blush(99, 74)))
+    hand = hands.flat(Place(70, 95, -58, True, 1.1), 1.1, thumb=(-16.5, -4))
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *arc_eyes(d, y=52)))
     d.add(layer("layer-mouth", d.ink((53, 87.5), (62, 92), (74, 85), r=3.4, kind="mouth")))
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(70, 95, -58, True, 1.0), 1.0, thumb=(-16.5, -4)))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1fae2")
 def g_1fae2():
-    d = make("1fae2", "Sillymoji face with open eyes and hand over mouth on a lineless circular honey-gold sphere with oversized wide glossy eyes under high raised brows and a plump yellow flat hand, fingers together, pressed over the mouth.", layout=raised(4))
+    d = make("1fae2", "Sillymoji face with open eyes and hand over mouth on a lineless circular honey-gold sphere with oversized wide glossy eyes under high raised brows and a plump pale yellow flat hand, fingers together, pressed over the mouth.", layout=raised(4))
     d.add(d.sphere())
+    hand = hands.flat(Place(70, 96, -58, True, 1.06), 1.06, thumb=(-16.5, -4))
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *eyepair(d, y=54, rx=13.4, ry=15.0, xl=42, xr=86)))
     d.add(layer("layer-eyebrows", d.brow((26, 32), (39, 20), (55, 28)), d.brow((73, 28), (89, 20), (102, 32))))
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(70, 96, -58, True, 0.96), 0.96, thumb=(-16.5, -4)))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1fae3")
 def g_1fae3():
-    d = make("1fae3", "Sillymoji face with peeking eye on a lineless circular honey-gold sphere with raised brows, one free glossy eye and a small smile, half hidden by a plump yellow hand over the left side of the face; the other eye peeks through the narrow gap between its fingers.", layout=raised(8, brow_right=(1.5, 4)))
+    d = make("1fae3", "Sillymoji face with peeking eye on a lineless circular honey-gold sphere with raised brows, one free glossy eye and a small smile, half hidden by a plump pale yellow hand over the left side of the face; the other eye peeks through the narrow gap between its fingers.", layout=raised(8, brow_right=(1.5, 4)))
     d.add(d.sphere())
+    hand = hands.flat(Place(37, 82, 6, False, 1.14), 1.14, tips=(29, 35, 34, 26), thumb=(-18, 3), split=6.2, splay=0.75)
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", f'<g id="eye-peek">{d.eye(42.5, 53.5, 8.6, 11.6, side=-1)}</g>', f'<g id="eye-right">{d.eye(86, 54, 8.8, 11.8, side=1)}</g>'))
     d.add(layer("layer-eyebrows", d.brow((30, 25.5), (43, 18), (56, 24)), d.brow((72, 33), (87, 22), (101, 33))))
     # centred on the face; the hand covers its left end
     d.add(layer("layer-mouth", d.ink((50, 89), (64, 96.5), (78, 89), r=3.5, kind="mouth")))
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(37, 82, 6, False, 1.14), 1.14, tips=(29, 35, 34, 26), thumb=(-18, 3), split=6.2, splay=0.75))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1f92b")
 def g_1f92b():
-    d = make("1f92b", "Sillymoji shushing face on a lineless circular honey-gold sphere with wide glossy eyes under raised brows and a plump yellow hand with a single index finger pressed to the lips.", layout=raised(1.5))
+    d = make("1f92b", "Sillymoji shushing face on a lineless circular honey-gold sphere with wide glossy eyes under raised brows and a plump pale yellow hand with a single index finger pressed to the lips.", layout=raised(1.5))
     d.add(d.sphere())
+    # the finger fills one column of pixels at 16px, between the two halves of the mouth
+    hand = hands.point_fist(Place(75.4, 95.4, 0, False, 1.0), 1.0)
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *eyepair(d, y=49, rx=9.2, ry=12.2)))
     d.add(layer("layer-eyebrows", d.brow((28, 32), (42, 21), (56, 29)), d.brow((72, 29), (86, 21), (100, 32))))
     d.add(layer("layer-mouth", d.ink((49, 85), (64, 82.5), (79, 85), r=3.3, kind="mouth")))
-    d.add(layer("layer-hand", draw_hand(d, hands.point_fist(Place(72.5, 98, 0, False, 0.9), 0.9))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1f914")
 def g_1f914():
-    d = make("1f914", "Sillymoji thinking face on a lineless circular honey-gold sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump yellow hand holding the chin, thumb up the cheek and index finger curled below the mouth.",
+    d = make("1f914", "Sillymoji thinking face on a lineless circular honey-gold sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump pale yellow hand holding the chin, thumb up the cheek and index finger curled below the mouth.",
              layout=Layout(brow_w=5.6, brow_len=0.88, brow=(1.5, 0.5)))
     d.add(d.sphere())
+    hand = hands.chin_hand(Place(44.8, 103.2, 0, False, 0.94), 0.94)
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *eyepair(d, y=52)))
     d.add(layer("layer-eyebrows", d.brow((27, 36), (40, 23), (55, 31)), d.brow((73, 37), (86, 33), (99, 37.5))))
-    d.add(layer("layer-mouth", d.ink((46, 84.5), (60, 81), (76, 84.5), r=3.4, kind="mouth")))
-    d.add(layer("layer-hand", draw_hand(d, hands.chin_hand(Place(41, 103.8, 0, False, 0.9), 0.9))))
+    d.add(layer("layer-mouth", d.ink((46, 84), (60, 80.5), (76, 84), r=3.4, kind="mouth")))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1fae1")
 def g_1fae1():
-    d = make("1fae1", "Sillymoji saluting face on a lineless circular honey-gold sphere with glossy plum eyes, a respectful small smile and a plump yellow flat right hand raised in a salute, its fingertips at the brow.")
+    d = make("1fae1", "Sillymoji saluting face on a lineless circular honey-gold sphere with glossy plum eyes, a respectful small smile and a plump pale yellow flat right hand raised in a salute, its fingertips at the brow.")
     d.add(d.sphere())
+    hand = hands.flat(Place(33.6, 31, 61, True, 0.85), 0.85, thumb=(-14, 8.5))
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *eyepair(d, y=58, rx=8.5, ry=11.4)))
     d.add(layer("layer-mouth", d.ink((50, 87), (64, 94.5), (78, 87), r=3.5, kind="mouth")))
     # a salute is given with the right hand, so it comes in from the left of the picture
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(30.6, 34, 61, True, 0.76), 0.76, thumb=(-14, 8.5)))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
 @reg("1f971")
 def g_1f971():
-    d = make("1f971", "Sillymoji yawning face on a lineless circular honey-gold sphere with relaxed downward-arched closed eyes, a wide open yawning mouth and a plump yellow hand laid over its lower half, the fingertips on the far cheek.")
+    d = make("1f971", "Sillymoji yawning face on a lineless circular honey-gold sphere with relaxed downward-arched closed eyes, a wide open yawning mouth and a plump pale yellow hand laid over its lower half, the fingertips on the far cheek.")
     d.add(d.sphere())
+    hand = hands.flat(Place(69.5, 96, -68, True, 1.08), 1.08, thumb=(-16.5, -4))
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", f'<g id="eye-left">{closed_down_eye(d, 43, 44)}</g>', f'<g id="eye-right">{closed_down_eye(d, 85, 44)}</g>'))
     mouth = "M 62 60 C 49 60 44 70.5 44 81 C 44 94 51.6 102 62 102 C 72.4 102 80 94 80 81 C 80 70.5 75 60 62 60 Z"
     d.add(layer("layer-mouth", d.open_mouth(mouth)))
     # the fingers reach past the mouth on to the cheek: fingertips that stop inside the opening look eaten
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(69.5, 96, -68, True, 1.08), 1.08, thumb=(-16.5, -4)))))
+    d.add(layer("layer-hand", draw_hand(d, hand)))
     return d
 
 
@@ -837,15 +864,14 @@ def neutral_billow_fold(a, b, side, sweep, w):
 
 @reg("1f636-200d-1f32b")
 def g_cloud_face():
-    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular honey-gold sphere with dazed half-lidded plum eyes above an opaque pearl-white fog bank that hides the mouth and lower face, with soft billow folds, and two small clouds drifting at the temples.")
+    d = make("1f636-200d-1f32b", "Sillymoji face in clouds on a lineless circular honey-gold sphere with glossy plum eyes above an opaque pearl-white fog bank that hides the mouth and drifts across the face from high on the left to low on the right, past the outline on both sides, with soft billow folds, and one flat wisp of cloud crossing the forehead from the right.")
     d.P = "s1f636-200d-1f32b"
-    # the chin ends under the bank, or it would show in the notches of the bottom lobes
-    head = "M 29.36 108 A 56 56 0 1 1 98.64 108 Z"
-    d.add(d.sphere(clip_d=head))
-    l = d.eye_lidded(44, 51, 9.0, 11.8, 48.5, 48.5, side=-1, lid_r=3.0)
-    r = d.eye_lidded(84, 51, 9.0, 11.8, 48.5, 48.5, side=1, lid_r=3.0)
+    d.add(d.sphere())
+    # no lid strokes: under white cloud they read as an old man's eyebrows
+    l = d.eye(44, 48, 8.8, 11.8, side=-1)
+    r = d.eye(84, 54, 8.8, 11.8, side=1)
     d.add(layer("layer-eyes", l.replace("<g>", '<g id="eye-left">', 1), r.replace("<g>", '<g id="eye-right">', 1)))
-    face = d.clip("clip-face-sh", f'<path d="{head}" />')
+    face = d.ref("clip-face")
     sh = d.filt("blur-shadow")
 
     def cloud_bank(tag, puffs, folds):
@@ -853,7 +879,7 @@ def g_cloud_face():
         y0, y1 = min(y - r for x, y, r in puffs), max(y + r for x, y, r in puffs)
         circles = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" />' for x, y, r in puffs)
         hem = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r + 1.1)}" />' for x, y, r in puffs)
-        body = d.lin(f"cl-{tag}", f'gradientUnits="userSpaceOnUse" x1="{f(x0 + (x1 - x0) * 0.35)}" y1="{f(y0)}" x2="{f(x0 + (x1 - x0) * 0.65)}" y2="{f(y1)}"',
+        body = d.lin(f"cl-{tag}", f'gradientUnits="userSpaceOnUse" x1="60" y1="{f(y0)}" x2="66" y2="{f(y1)}"',
                      [(0, "#FFFFFF"), (42, "#F4F5FD"), (74, "#DCE1F4"), (100, "#B3BDE0")])
         # one hem circle set under one body set gives a single outer contour with no inner outlines
         return (f'<g clip-path="{face}"><g fill="#C46A1E" fill-opacity="0.3" filter="{sh}" transform="translate(0.8 2.6)">{circles}</g></g>'
@@ -861,11 +887,11 @@ def g_cloud_face():
                 f'<path d="{" ".join(neutral_billow_fold(puffs[i], puffs[j], *a) for i, j, *a in folds)}" fill="#B5BEE1" />')
 
     d.add(layer("layer-clouds",
-                cloud_bank("top-l", [(17, 33, 10), (29, 25, 13), (43, 30, 9.5), (30, 35, 10)], [(1, 2, 1, 50, 0.8)]),
-                cloud_bank("top-r", [(98, 30, 9), (108, 36, 10.5), (96, 36, 7.5)], [(1, 0, 1, 50, 0.8)]),
-                cloud_bank("low", [(21, 88, 15.5), (37, 79, 14), (59, 83, 17.5), (84, 78, 15), (106, 87, 16),
-                                   (32, 103, 16.5), (54, 105, 17), (76, 105, 17), (97, 102, 16.5), (64, 96, 21)],
-                           [(0, 1, 1, 50, 1.1), (3, 2, 1, 62, 1.1), (5, 6, -1, 50, 1.1), (8, 7, -1, 42, 1.1)])))
+                # one slanting bank and one wisp: a cloud on each temple and a level bank below read as white hair and a full beard
+                cloud_bank("low", [(16, 74, 11), (31, 69, 13), (49, 77, 13.5), (66, 85, 13), (84, 91, 13), (101, 96, 11.5), (112, 101, 9.5),
+                                   (18, 90, 12), (36, 92, 15), (56, 99, 14), (76, 105, 12.5), (95, 108, 10.5), (27, 103, 9)],
+                           [(0, 1, 1, 46, 1.1), (2, 1, 1, 50, 1.1), (5, 4, 1, 46, 1.1)]),
+                cloud_bank("wisp", [(76, 25, 8.5), (89, 21, 10), (103, 25, 10), (114, 30, 8), (66, 29, 6), (91, 29, 8), (106, 32, 7)], [(1, 2, 1, 50, 0.8)])))
     return d
 
 
@@ -906,17 +932,15 @@ def g_1f644():
 
 @reg("1f631")
 def g_1f631():
-    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with wide-open white eyes with tiny plum irises, high brows with raised inner ends, a long open screaming mouth, and two yellow hands pressed to the cheeks, fingertips at the temples.")
+    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with wide-open white eyes with tiny plum irises, high brows with raised inner ends, a long open screaming mouth, and two pale yellow hands pressed to the cheeks, fingertips at the temples.")
     d.add(d.sphere())
-    skin = [(side, hands.cheek_hand(Place(64, 0, 0, side == "left"), 1.0)) for side in ("left", "right")]
-    shadows, bodies = zip(*(h.paint(d.rad(f"skin-{side}", h.light(), hands.SKIN), d.ref("clip-face"), d.filt("blur-shadow")) for side, h in skin))
-    # the shadows go under eyes and mouth, so they never darken them
-    d.add(layer("layer-hand-shadows", *shadows))
+    pair = [(side, hands.cheek_hand(Place(64, 0, 0, side == "left"), 1.0)) for side in ("left", "right")]
+    d.add(hand_shadow(d, *(h for _, h in pair)))
     d.add(layer("layer-eyes", d.eye_white("left", 45, 48.6, 12.8, 15.2, 5.2), d.eye_white("right", 83, 48.6, 12.8, 15.2, 5.2)))
     d.add(layer("layer-eyebrows", d.ink((32, 32.5), (43.5, 30), (52, 22), r=2.35), d.ink((76, 22), (84.5, 30), (96, 32.5), r=2.35)))
     mouth = "M 64 70 C 71.5 70 76 78 76 90 C 76 101.5 71 109 64 109 C 57 109 52 101.5 52 90 C 52 78 56.5 70 64 70 Z"
     d.add(layer("layer-mouth", d.open_mouth(mouth, tongue=(64, 106.5, 9.5, 7.5))))
-    d.add(layer("layer-hands", *(f'<g id="hand-{side}">{body}</g>' for (side, _), body in zip(skin, bodies))))
+    d.add(layer("layer-hands", *(f'<g id="hand-{side}">{draw_hand(d, h)}</g>' for side, h in pair)))
     return d
 
 
@@ -962,40 +986,45 @@ def long_nose(d, p0, p1, r0, r1):
     arc = [0.0]
     for p, q in zip(line, line[1:]):
         arc.append(arc[-1] + math.dist(p, q))
-    outer = []
+    outer, inner = [], []
     for i, p in enumerate(line):
         u, v = line[max(0, i - 1)], line[min(len(line) - 1, i + 1)]
         t = unit((v[0] - u[0], v[1] - u[1]))
         h = 1.1 * min(1.0, arc[i] / 12, (arc[-1] - arc[i]) / 12)
         outer.append((p[0] + t[1] * h, p[1] - t[0] * h))
+        inner.append((p[0] - t[1] * h * 0.3, p[1] + t[0] * h * 0.3))  # laps the fill, or skin shows through as a hairline
     nose = poly_d(root + tip, close=True)
     m, n, w = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2), (-math.sin(base), math.cos(base)), (r0 + r1) / 2 + 1
-    body = d.lin("nose-body", f'gradientUnits="userSpaceOnUse" x1="{f(m[0] - n[0] * w)}" y1="{f(m[1] - n[1] * w)}" x2="{f(m[0] + n[0] * w)}" y2="{f(m[1] + n[1] * w)}"',
-                 [(0, "#FFE75E"), (38, "#FFD23A"), (76, "#FFB02F"), (100, "#F28A2C")])
+    # skin at the root, orange to the tip: yellow all along, the nose was invisible on the face at 16px
+    body = d.lin("nose-body", f'gradientUnits="userSpaceOnUse" x1="{f(p0[0] - r0)}" y1="{f(p0[1])}" x2="{f(p1[0] + r1)}" y2="{f(p1[1])}"',
+                 [(0, "#FFC433"), (18, "#FF9F2E"), (40, "#FF8C24"), (74, "#F9792A"), (100, "#EE6A2C")])
+    under = d.lin("nose-under", f'gradientUnits="userSpaceOnUse" x1="{f(m[0] - n[0] * w)}" y1="{f(m[1] - n[1] * w)}" x2="{f(m[0] + n[0] * w)}" y2="{f(m[1] + n[1] * w)}"',
+                  [(0, "#FFB02F", .34), (40, "#FFB02F", 0), (60, "#9C1143", 0), (100, "#9C1143", .3)], True)
+    edge = d.lin("nose-edge", f'gradientUnits="userSpaceOnUse" x1="{f(p0[0])}" y1="0" x2="{f(p1[0])}" y2="0"', [(0, hands.EDGE), (40, "#A64E29"), (100, "#7A2E26")])
     masks = []
     for name, x0, x1 in (("nose-fade", p0[0] - r0, p0[0] + 3), ("shadow-fade", p0[0] - 3, p0[0] + 12)):
         g = d.lin(name, f'gradientUnits="userSpaceOnUse" x1="{f(x0)}" y1="0" x2="{f(x1)}" y2="0"', [(0, "#FFFFFF", 0), (100, "#FFFFFF", 1)], True)
         # wider than the canvas: the head around the nose is scaled down
         masks.append(d.define(f"mask-{name}", f'    <mask id="{d.id(f"mask-{name}")}" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="128"><rect width="140" height="128" fill="{g}" /></mask>'))
     return layer("layer-nose",
-                 f'<g clip-path="{d.ref("clip-face")}"><g mask="{masks[1]}"><path d="{nose}" transform="translate(1 2.6)" fill="#B8561C" fill-opacity="0.34" filter="{d.filt("blur-shadow")}" /></g></g>',
-                 f'<g mask="{masks[0]}"><path d="{nose}" fill="{body}" /></g>',
-                 f'<path d="{poly_d(outer + line[::-1], close=True)}" fill="{hands.EDGE}" />')
+                 f'<g clip-path="{d.ref("clip-face")}"><g mask="{masks[1]}"><path d="{nose}" transform="translate(1 2.6)" fill="#B8561C" fill-opacity="0.44" filter="{d.filt("blur-shadow")}" /></g></g>',
+                 f'<g mask="{masks[0]}"><path d="{nose}" fill="{body}" /><path d="{nose}" fill="{under}" /></g>',
+                 f'<path d="{poly_d(outer + inner[::-1], close=True)}" fill="{edge}" />')
 
 
 @reg("1f925")
 def g_1f925():
-    d = make("1f925", "Sillymoji lying face on a lineless circular honey-gold sphere with sly half-lidded glossy plum eyes, one cocked brow, a sheepish smirk and a long pointed nose growing from the middle of the face and reaching far past its edge.",
-             layout=Layout(brow_w=5.6, brow_len=0.88, brow=(1.5, 4.5)))
+    d = make("1f925", "Sillymoji lying face on a lineless circular honey-gold sphere with sly half-lidded glossy plum eyes, one cocked brow, a sheepish smirk and a long nose that grows from the middle of the face, turns deep orange towards its round tip and reaches far past the edge.",
+             layout=Layout(brow_w=5.6, brow_len=0.88))
     # a little smaller and to the left: the nose has to leave the face clearly, or it looks like a near miss
-    d.add('  <g id="layer-head" transform="translate(-1.5 4.5) scale(0.93)">')
+    d.add('  <g id="layer-head" transform="translate(-3 6.4) scale(0.9)">')
     d.add(d.sphere())
-    l = d.eye_lidded(42, 50, 8.8, 11.8, 47, 45.5, side=-1, lid=False)
-    r = d.eye_lidded(84, 50, 8.8, 11.8, 45.5, 47, side=1, lid=False)
+    l = d.eye_lidded(41, 49, 8.8, 11.8, 46, 44.5, side=-1, lid=False)
+    r = d.eye_lidded(84, 49, 8.8, 11.8, 44.5, 46, side=1, lid=False)
     d.add(layer("layer-eyes", l.replace("<g>", '<g id="eye-left">', 1), r.replace("<g>", '<g id="eye-right">', 1)))
-    d.add(layer("layer-eyebrows", d.brow((26, 34), (38, 30), (52, 33)), d.brow((70, 26.5), (84, 18.5), (98, 26.5))))
-    d.add(layer("layer-mouth", d.ink((40, 93), (55, 99), (70, 92), r=3.5, kind="mouth")))
-    d.add(long_nose(d, (61, 72.2), (127, 78), 8.8, 3.2))
+    d.add(layer("layer-eyebrows", d.brow((27.5, 35.5), (40, 31.5), (54, 34.5)), d.brow((69, 28.5), (83, 20), (97, 28.5))))
+    d.add(layer("layer-mouth", d.ink((40, 95), (55, 101), (70, 94), r=3.5, kind="mouth")))
+    d.add(long_nose(d, (59, 74.2), (134.6, 76), 9.2, 4.4))
     d.add("  </g>")
     return d
 
@@ -1382,8 +1411,10 @@ def g_1f92f():
 
 @reg("1f927")
 def g_1f927():
-    d = make("1f927", "Sillymoji sneezing face on a lineless circular honey-gold sphere with squeezed chevron eyes, a white tissue gathered over the nose and mouth by a plump yellow hand, its corners sticking out, and three blue sneeze droplets spraying out.")
+    d = make("1f927", "Sillymoji sneezing face on a lineless circular honey-gold sphere with squeezed chevron eyes, a white tissue gathered over the nose and mouth by a plump pale yellow hand, its corners sticking out, and three blue sneeze droplets spraying out.")
     d.add(d.sphere())
+    hand = hands.flat(Place(54, 98, 56, False, 0.94), 0.94, thumb=(-17, -3))
+    d.add(hand_shadow(d, hand))
     d.add(layer("layer-eyes", *chevrons(d, y=44, r=3.4)))
     sh = d.filt("blur-shadow")
     # tissue gathered at the nose: uneven corners stick out round the hand, and a pleat runs in from each sag between them
@@ -1397,7 +1428,7 @@ def g_1f927():
                 f'<path d="{body}" fill="{tg}" />',
                 f'<g clip-path="{cl}"><path d="{body}" fill="none" stroke="#C5CCE6" stroke-width="2" />'
                 f'<g fill="#A7B2DB" fill-opacity="0.75">{"".join(f"""<path d="{sick_strand(*k)}" />""" for k in folds)}</g></g>'))
-    d.add(layer("layer-hand", draw_hand(d, hands.flat(Place(56, 97, 56, False, 0.86), 0.86, thumb=(-17, -3)))))
+    d.add(layer("layer-hand", hand.shadow(cl, sh, "#7E88B5", 0.34), draw_hand(d, hand)))
     t1, c1 = drop_path((94, 72), (0.86, -0.51), 13.0, 3.5)
     t2, c2 = drop_path((96, 82), (0.99, 0.02), 14.0, 3.8)
     t3, c3 = drop_path((100, 91), (0.88, 0.47), 12.0, 3.4)
@@ -1589,38 +1620,69 @@ def sick_strand(p0, c, p1, w):
             f"Q {f(c[0] - ox)} {f(c[1] - oy)} {pt(p0)} Z")
 
 
+# pale enough to part rim, lens and eye at 16px, blue enough to read as glass and not as the white of an eye
+GLASS = [(0, "#D4DDF2"), (50, "#FAF9FF"), (100, "#D4DDF2")]
+
+
+def glass_glint(cx, cy, r):
+    """Upper-left light along the rim of a round lens."""
+    at = lambda deg: pt((cx + r * math.cos(math.radians(deg)), cy + r * math.sin(math.radians(deg))))
+    return f'<path d="M {at(-170)} A {f(r)} {f(r)} 0 0 1 {at(-108)}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />'
+
+
+def round_glasses(d, cy, r, w, eye):
+    """Eyes behind round dark-rimmed glasses, on the 16px grid: rim, lens and eye fill whole pixels of their own.
+    The lens lies under the eye, because a glass pale enough to part the rim from the eye would wash out the eye."""
+    xl, xr = 40, 88
+    sh = d.filt("blur-shadow")
+    frame = d.lin("frame-slate", f'gradientUnits="userSpaceOnUse" x1="{f(xl - r)}" y1="{f(cy - r)}" x2="{f(xr + r)}" y2="{f(cy + r)}"',
+                  [(0, "#4A3B61"), (45, "#2E1E3D"), (100, "#1E1129")])
+    glass = d.lin("lens-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', GLASS)
+    circle = lambda cx: f'<circle cx="{cx}" cy="{f(cy)}" r="{f(r)}"'
+    line = f'fill="none" stroke="{frame}" stroke-width="{f(w)}"'
+    arm, a, b = cy - 4, xl - r, xr + r
+    d.add(layer("layer-lenses",
+                *(circle(cx) + f' transform="translate(1 2)" fill="none" stroke="#C2661F" stroke-opacity="0.34" stroke-width="{f(w)}" filter="{sh}" />' for cx in (xl, xr)),
+                # the arms turn back along the head, so the face circle cuts them off
+                f'<g clip-path="{d.ref("clip-face")}"><path d="M {f(a)} {f(arm)} Q {f(a - 8)} {f(arm - 2)} 4 {f(arm + 2)} M {f(b)} {f(arm)} Q {f(b + 8)} {f(arm - 2)} 124 {f(arm + 2)}" {line} /></g>',
+                f'<path d="M {f(xl + r - 1)} {f(arm)} Q 64 {f(arm - 4)} {f(xr - r + 1)} {f(arm)}" {line} />',
+                *(circle(cx) + f' fill="{glass}" />' + glass_glint(cx, cy, r - w / 2 - 2.4) for cx in (xl, xr))))
+    d.add(layer("layer-eyes", *eyepair(d, y=cy, rx=eye[0], ry=eye[1], xl=xl, xr=xr, halo=False)))
+    d.add(layer("layer-glasses", *(circle(cx) + f' {line} />' for cx in (xl, xr))))
+
+
 @reg("1f978")
 def g_1f978():
-    d = make("1f978", "Sillymoji disguised face on a lineless circular honey-gold sphere wearing round dark-framed glasses over glossy plum eyes, bold disguise eyebrows cleanly above the rims, a big rosy bulbous fake nose and a bushy brown mustache with combed strands.",
-             layout=Layout(brow_w=4.7, brow_len=0.88, brow=(1.7, 3.3)))
+    d = make("1f978", "Sillymoji disguised face on a lineless circular honey-gold sphere wearing round dark-framed glasses with pale lenses over glossy plum eyes, bushy brown disguise eyebrows that rest on the rims, a big rosy bulbous fake nose and a bushy brown mustache with combed strands.")
     d.add(d.sphere())
-    d.add(layer("layer-eyes", *eyepair(d, y=52, rx=8.6, ry=11.2, xl=43, xr=85)))
+    round_glasses(d, 49, 20.4, 5.8, (8, 10.6))
     sh = d.filt("blur-shadow")
-    frame = d.lin("frame-slate", 'gradientUnits="userSpaceOnUse" x1="22" y1="28" x2="106" y2="74"', [(0, "#82759E"), (32, "#4A3B61"), (72, "#2E1E3D"), (100, "#1E1129")])
-    lens = d.lin("lens-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", .34), (60, "#FFF2EE", .12), (100, "#FFF2EE", .06)], True)
-    nose = d.rad("fake-nose", 'gradientUnits="userSpaceOnUse" cx="64" cy="81" r="17" fx="58" fy="73"', [(0, "#FF9F78"), (38, "#FF9F78"), (80, "#E8603F"), (100, "#C9483B")])
-    mus = d.lin("mustache-body", 'gradientUnits="userSpaceOnUse" x1="40" y1="82" x2="88" y2="102"', [(0, "#DDA05C"), (36, "#BA7342"), (72, "#854434"), (100, "#54222D")])
-    mus_d = "M 64 88 Q 52 80 40 86 Q 29 91 33 99 Q 38 105 49 100 Q 58 97 64 93 Q 70 97 79 100 Q 90 105 95 99 Q 99 91 88 86 Q 76 80 64 88 Z"
+    fur = [(0, "#BA7342"), (50, "#854434"), (100, "#54222D")]
+    # brown like the mustache: in face ink the brows and the rims made one dark block
+    brow_g = d.lin("brow-fur", 'gradientUnits="userSpaceOnUse" x1="24" y1="8" x2="140" y2="62"', fur)
+    brow_d = "M 25.5 32 Q 26.5 20 41 19 Q 54 18.5 57.5 26.5 Q 58.5 30.5 54.5 29.8 Q 41 24.5 30.5 33.6 Q 26 36.4 25.5 32 Z"
+    tufts = (((56.5, 26.6), (43, 20.8), (28, 29.6), 2.4), ((55.5, 28.8), (42, 23.4), (30, 32), 2.2))
+    brows = []
+    for side, turn, ink in (("left", lambda x, y: (x, y), 'fill="#54222D" fill-opacity="0.55"'), ("right", lambda x, y: (128 - x, y), 'fill="#3B1A2E" fill-opacity="0.6"')):
+        p = map_path(brow_d, turn)
+        hair = "".join(f'<path d="{sick_strand(*(turn(*q) for q in t[:3]), t[3])}" {ink} />' for t in tufts)
+        brows.append(f'<g clip-path="{d.clip(f"clip-brow-{side}", f'<path d="{p}" />')}"><path d="{p}" fill="{brow_g}" />{hair}</g>')
+    cast = f'<path d="{brow_d} {map_path(brow_d, lambda x, y: (128 - x, y))}" transform="translate(0.5 1.2)" fill="#3B1A2E" fill-opacity="0.22" filter="{sh}" />'
+    d.add(layer("layer-eyebrows", cast, *brows))
+    mus = d.lin("mustache-body", 'gradientUnits="userSpaceOnUse" x1="34" y1="84" x2="94" y2="108"', fur)
+    mus_d = "M 64 88 Q 52 80 39 87 Q 26 94 29.5 101 Q 33 108 49 103.5 Q 58 101 64 96 Q 70 101 79 103.5 Q 95 108 98.5 101 Q 102 94 89 87 Q 76 80 64 88 Z"
     on_mus = d.clip("clip-mustache", f'<path d="{mus_d}" />')
-    combed = (((60.5, 87.6), (49, 84), (36.5, 92.5), 2.6), ((61, 89.8), (50, 88.8), (39, 97.6), 2.8), ((59, 92.8), (53.5, 93.6), (47, 98.2), 2.2))
+    combed = (((60.5, 90), (49, 85.5), (33.5, 95.5), 2.8), ((61, 92.6), (50, 91.4), (36, 101.4), 3), ((59, 96), (53.5, 97), (46, 102), 2.4))
     strands = "".join(f'<path d="{sick_strand(*s)}" fill="#54222D" fill-opacity="0.55" />'
                       f'<path d="{sick_strand(*[(128 - p[0], p[1]) for p in s[:3]], s[3])}" fill="#3B1A2E" fill-opacity="0.6" />' for s in combed)
-    ring = lambda cx: (f'<circle cx="{cx}" cy="52" r="16.5" transform="translate(1 2)" fill="none" stroke="#2E1E3D" stroke-opacity="0.26" stroke-width="4" filter="{sh}" />'
-                       f'<circle cx="{cx}" cy="52" r="16.5" fill="{lens}" />'
-                       f'<circle cx="{cx}" cy="52" r="16.5" fill="none" stroke="{frame}" stroke-width="3.8" />'
-                       f'<path d="M {cx - 12.5} 43.5 Q {cx - 8} 37.5 {cx - 1} 36" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />')
-    d.add(layer("layer-glasses", f'<path d="M 59.4 50.4 Q 64 46.4 68.6 50.4" fill="none" stroke="{frame}" stroke-width="3.6" stroke-linecap="round" />', ring(43), ring(85)))
-    d.add(layer("layer-eyebrows", d.brow((29.5, 27.5), (43, 19), (58, 25.5)), d.brow((70, 25.5), (85, 19), (98.5, 27.5))))
-    d.add('  <g id="layer-lower-face" transform="translate(0 -3)">')
-    d.add(layer("layer-nose",
-                f'<ellipse cx="64" cy="80" rx="16.5" ry="13" transform="translate(0.8 2.4)" fill="#A64E29" fill-opacity="0.3" filter="{sh}" />',
-                f'<ellipse cx="64" cy="80" rx="16.5" ry="13" fill="{nose}" />'))
     d.add(layer("layer-mustache",
-                f'<path d="{mus_d}" transform="translate(0.8 2.4)" fill="#54222D" fill-opacity="0.34" filter="{sh}" />',
+                f'<path d="{mus_d}" transform="translate(0.8 2.4)" fill="#B8561C" fill-opacity="0.34" filter="{sh}" />',
                 f'<path d="{mus_d}" fill="{mus}" />',
                 f'<g clip-path="{on_mus}">{strands}</g>'))
-    d.add(layer("layer-mouth", d.ink((52, 108), (64, 112), (76, 108), r=3.2, kind="mouth")))
-    d.add("  </g>")
+    nose = d.rad("fake-nose", 'gradientUnits="userSpaceOnUse" cx="64" cy="76" r="18" fx="58" fy="68"', [(0, "#FF9F78"), (38, "#FF9F78"), (80, "#E8603F"), (100, "#C9483B")])
+    d.add(layer("layer-nose",
+                f'<g clip-path="{on_mus}"><ellipse cx="64" cy="77" rx="16" ry="13" transform="translate(0.8 2.4)" fill="#54222D" fill-opacity="0.5" filter="{sh}" /></g>',
+                f'<ellipse cx="64" cy="77" rx="16" ry="13" fill="{nose}" />'))
     return d
 
 
@@ -1654,54 +1716,47 @@ def g_1f60e():
 
 @reg("1f913")
 def g_1f913():
-    d = make("1f913", "Sillymoji nerd face on a lineless circular honey-gold sphere with oversized round dark-framed glasses over glossy plum eyes, raised studious brows and a wide smile with two prominent white buck teeth.", layout=raised(3.5, w=4.5))
+    # no brows: above the thick rims they made one grey block with them at 16px
+    d = make("1f913", "Sillymoji nerd face on a lineless circular honey-gold sphere with oversized round dark-framed glasses, pale lenses over glossy plum eyes and a wide smile with two prominent white buck teeth.")
     d.add(d.sphere())
-    d.add(layer("layer-eyes", *eyepair(d, y=56, rx=7.8, ry=10.4, xl=43, xr=85)))
+    round_glasses(d, 55, 20.4, 5.8, (8, 10.6))
     sh = d.filt("blur-shadow")
-    frame = d.lin("frame-slate", 'gradientUnits="userSpaceOnUse" x1="20" y1="32" x2="108" y2="82"', [(0, "#82759E"), (32, "#4A3B61"), (72, "#2E1E3D"), (100, "#1E1129")])
-    lens = d.lin("lens-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", .34), (60, "#FFF2EE", .12), (100, "#FFF2EE", .06)], True)
-    ring = lambda cx: (f'<circle cx="{cx}" cy="56" r="17.6" transform="translate(1 2)" fill="none" stroke="#2E1E3D" stroke-opacity="0.26" stroke-width="4" filter="{sh}" />'
-                       f'<circle cx="{cx}" cy="56" r="17.6" fill="{lens}" />'
-                       f'<circle cx="{cx}" cy="56" r="17.6" fill="none" stroke="{frame}" stroke-width="3.8" />'
-                       f'<path d="M {cx - 13.5} 46.5 Q {cx - 8.5} 40.5 {cx - 1} 39" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round" />')
-    d.add(layer("layer-glasses", f'<path d="M 60.4 53.6 Q 64 49.8 67.6 53.6" fill="none" stroke="{frame}" stroke-width="3.6" stroke-linecap="round" />', ring(43), ring(85)))
-    d.add(layer("layer-eyebrows", d.brow((28.5, 28.5), (43, 19.5), (58, 27)), d.brow((70, 27), (85, 19.5), (99.5, 28.5))))
-    tg = d.lin("tooth-body", 'x1="50%" y1="0%" x2="50%" y2="100%"', [(0, "#FFFFFF"), (70, "#FFFBF4"), (100, "#F3E2D6")])
-    tooth = "M 56.5 91 L 71.5 91 L 71.5 100.5 Q 71.5 104 68 104 L 60 104 Q 56.5 104 56.5 100.5 Z"
+    tg = d.lin("tooth-body", 'x1="50%" y1="0%" x2="50%" y2="100%"', STOPS["teeth"])
+    tooth = "M 55 92 L 73 92 L 73 103 Q 73 107 69 107 L 59 107 Q 55 107 55 103 Z"
     d.add(layer("layer-mouth",
                 f'<path d="{tooth}" transform="translate(0 1.4)" fill="#C2661F" fill-opacity="0.22" filter="{sh}" />',
                 f'<path d="{tooth}" fill="{tg}" />',
-                '<path d="M 64 92 L 64 103" stroke="#C5CCE6" stroke-width="1.5" stroke-linecap="round" />',
-                d.ink((40, 83), (64, 100), (88, 83), r=3.6, kind="mouth")))
+                '<path d="M 64 93 L 64 106" stroke="#C5CCE6" stroke-width="1.5" stroke-linecap="round" />',
+                d.ink((42, 86), (64, 100.5), (86, 86), r=3.6, kind="mouth")))
     return d
 
 
 @reg("1f9d0")
 def g_1f9d0():
-    d = make("1f9d0", "Sillymoji face with monocle on a lineless circular honey-gold sphere with one glossy plum eye behind a shiny golden monocle with a dark russet outline on a chain that hangs down past the cheek, one brow arched high in scrutiny and a flat inquisitive mouth.",
+    d = make("1f9d0", "Sillymoji face with monocle on a lineless circular honey-gold sphere with one glossy plum eye behind a pale lens in a golden monocle ring with a bold dark russet edge, on a chain that hangs down past the cheek, one brow arched high in scrutiny and a flat inquisitive mouth.",
              layout=Layout(brow_w=5.6))
     d.add(d.sphere())
-    l = d.eye(42, 58, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
-    r = d.eye(84.5, 59, 9.4, 12.4, side=1).replace("<g>", '<g id="eye-right">', 1)
-    d.add(layer("layer-eyes", l, r))
-    d.add(layer("layer-eyebrows", d.brow((28.5, 38.5), (41, 32.5), (54.5, 37.5)), d.brow((69.5, 28.2), (81, 18), (92.4, 29))))
-    d.add(layer("layer-mouth", d.ink((52, 95), (66, 96), (80, 92), r=3.5, kind="mouth")))
+    x, y = 88, 57
     sh = d.filt("blur-shadow")
-    gold = d.lin("monocle-gold", 'gradientUnits="userSpaceOnUse" x1="68" y1="36" x2="102" y2="74"', [(0, "#FFE788"), (34, "#FFCF38"), (72, "#E38D1E"), (100, "#B4661C")])
-    glass = d.lin("monocle-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', [(0, "#FFFFFF", .36), (60, "#FFF2EE", .1), (100, "#FFF2EE", .05)], True)
+    gold = d.lin("monocle-gold", 'gradientUnits="userSpaceOnUse" x1="72" y1="38" x2="104" y2="76"', [(0, "#FFE788"), (34, "#FFCF38"), (72, "#E38D1E"), (100, "#B4661C")])
+    glass = d.lin("monocle-glass", 'x1="20%" y1="0%" x2="80%" y2="100%"', GLASS)
+    ring = lambda r, w, paint: f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{paint}" stroke-width="{w}" />'
     # the chain is beaded along its whole length and hangs free, past the edge of the face, down to a small ring
-    chain = "M 99.5 74 C 109 81 113 92 112.6 109"
-    d.add(layer("layer-monocle",
+    chain = "M 101 74 C 107 81 108.6 92 108.2 105"
+    # pale lens under the eye and a wide dark edge: gold and clear glass alone vanished on the gold face at 16px
+    d.add(layer("layer-lens",
                 f'<g clip-path="{d.ref("clip-face")}"><path d="{chain}" transform="translate(1 1.8)" fill="none" stroke="#A64E29" stroke-opacity="0.3" stroke-width="3.6" filter="{sh}" /></g>'
-                f'<path d="{chain}" fill="none" stroke="#9A4312" stroke-width="3.8" />'
-                f'<path d="{chain}" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" />',
-                '<circle cx="112.4" cy="112.6" r="3" fill="none" stroke="#9A4312" stroke-width="3.4" /><circle cx="112.4" cy="112.6" r="3" fill="none" stroke="#FFCF38" stroke-width="1.9" />',
-                '<circle cx="84.5" cy="59" r="19.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="5.4" filter="%s" />' % sh,
-                f'<circle cx="84.5" cy="59" r="19.5" fill="{glass}" />',
-                '<circle cx="84.5" cy="59" r="22.2" fill="none" stroke="#7A2E26" stroke-width="1.6" />',
-                f'<circle cx="84.5" cy="59" r="19.5" fill="none" stroke="{gold}" stroke-width="4.8" />',
-                '<path d="M 70.5 50 Q 75.5 42 85.5 40.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" />',
-                '<path d="M 70.1 60 Q 70.5 68 75.5 73.5" fill="none" stroke="#FFFAD1" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />'))
+                f'<path d="{chain}" fill="none" stroke="#7A2E26" stroke-width="4.6" />'
+                f'<path d="{chain}" fill="none" stroke="#FFCF38" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.4 3.2" stroke-dashoffset="1.4" />',
+                '<circle cx="108" cy="108.6" r="3.2" fill="none" stroke="#7A2E26" stroke-width="4.4" /><circle cx="108" cy="108.6" r="3.2" fill="none" stroke="#FFCF38" stroke-width="2" />',
+                f'<circle cx="{x}" cy="{y}" r="20.5" transform="translate(1.2 2.2)" fill="none" stroke="#A64E29" stroke-opacity="0.28" stroke-width="6.4" filter="{sh}" />',
+                f'<circle cx="{x}" cy="{y}" r="19" fill="{glass}" />' + glass_glint(x, y, 14.8)))
+    l = d.eye(40, 57, 8.6, 11.6, side=-1).replace("<g>", '<g id="eye-left">', 1)
+    r = d.eye(x, y, 8.8, 11.8, side=1, halo=False).replace("<g>", '<g id="eye-right">', 1)
+    d.add(layer("layer-eyes", l, r))
+    d.add(layer("layer-monocle", ring(20.4, 6.8, "#7A2E26"), ring(20.05, 3.3, gold)))
+    d.add(layer("layer-eyebrows", d.brow((26, 38.5), (39, 33.5), (52.5, 38)), d.brow((73, 30), (86, 22), (99, 30.5))))
+    d.add(layer("layer-mouth", d.ink((49, 95), (63, 96), (77, 92), r=3.5, kind="mouth")))
     return d
 
 

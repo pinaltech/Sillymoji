@@ -1,48 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f573 desc-1f573">
   <title id="title-1f573">Hole (U+1F573)</title>
-  <desc id="desc-1f573">Sillymoji hole: a dark plum pit sunk into a plump lineless caramel-brown ground disc, with a sunlit lower lip, soft inner wall shading, and a deep glowing-berry void.</desc>
+  <desc id="desc-1f573">Sillymoji hole: a wide flat dark plum opening in the ground whose far wall shows as a lighter brown crescent along the upper edge, inside a thin, flat lip of earth.</desc>
 
   <defs>
-    <filter id="s1f573-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
-    <filter id="s1f573-blur-ridge" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.15" /></filter>
-    <filter id="s1f573-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
-    <filter id="s1f573-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
-    <radialGradient id="s1f573-pit" gradientUnits="userSpaceOnUse" cx="64" cy="84" r="44" fx="64" fy="88">
-      <stop offset="0%" stop-color="#2A0E18" />
-      <stop offset="55%" stop-color="#2E1420" />
-      <stop offset="100%" stop-color="#6A3030" />
-    </radialGradient>
-    <radialGradient id="s1f573-pit-glow">
-      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.36" />
-      <stop offset="50%" stop-color="#E08A55" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
-    </radialGradient>
-    <clipPath id="s1f573-clip-rim"><ellipse cx="64" cy="70" rx="54" ry="33" /></clipPath>
-    <radialGradient id="s1f573-rim-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="59.39" r="59.04" fx="46.64" fy="46.43">
-      <stop offset="0%" stop-color="#E6A56A" />
-      <stop offset="30%" stop-color="#E6A56A" />
-      <stop offset="62%" stop-color="#BA7342" />
-      <stop offset="86%" stop-color="#96553A" />
-      <stop offset="100%" stop-color="#7A3F33" />
-    </radialGradient>
-    <radialGradient id="s1f573-rim-bounce" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#B85E6B" stop-opacity="0.6" />
-      <stop offset="46%" stop-color="#B85E6B" stop-opacity="0.26" />
-      <stop offset="100%" stop-color="#B85E6B" stop-opacity="0" />
-    </radialGradient>
+    <linearGradient id="s1f573-lip" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="50%" stop-color="#C98B63" />
+      <stop offset="100%" stop-color="#A8643F" />
+    </linearGradient>
+    <linearGradient id="s1f573-wall" gradientUnits="userSpaceOnUse" x1="0" y1="39" x2="0" y2="64">
+      <stop offset="0%" stop-color="#854434" />
+      <stop offset="100%" stop-color="#54222D" />
+    </linearGradient>
+    <linearGradient id="s1f573-pit" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="89">
+      <stop offset="0%" stop-color="#3B1A2E" />
+      <stop offset="100%" stop-color="#2A0E18" />
+    </linearGradient>
+    <clipPath id="s1f573-clip-pit"><path d="M 14 64 A 50 25 0 0 1 114 64 A 50 25 0 0 1 14 64 Z" /></clipPath>
   </defs>
 
   <g id="layer-ground">
-    <g fill="url(#s1f573-rim-base)"><ellipse cx="64" cy="70" rx="54" ry="33" /></g>
-    <g clip-path="url(#s1f573-clip-rim)">
-      <ellipse cx="64" cy="103.59" rx="48.21" ry="23.57" fill="url(#s1f573-rim-bounce)" />
-    </g>
+    <ellipse cx="64" cy="64" rx="55" ry="30" fill="url(#s1f573-lip)" />
   </g>
 
   <g id="layer-pit">
-    <ellipse cx="64" cy="72" rx="42" ry="22" fill="#54222D" fill-opacity="0.45" filter="url(#s1f573-blur-shadow)" />
-    <ellipse cx="64" cy="72" rx="40" ry="21" fill="url(#s1f573-pit)" />
-    <ellipse cx="64" cy="84" rx="32" ry="9" fill="url(#s1f573-pit-glow)" />
-    <g clip-path="url(#s1f573-clip-rim)"><path d="M 20 80 A 46 30.2 0 0 0 108 80 A 46 26 0 0 1 20 80 Z" fill="#FFD9A6" fill-opacity="0.7" filter="url(#s1f573-blur-ridge)" /></g>
+    <path d="M 14 64 A 50 25 0 0 1 114 64 A 50 25 0 0 1 14 64 Z" fill="url(#s1f573-wall)" />
+    <g clip-path="url(#s1f573-clip-pit)"><ellipse cx="64" cy="76" rx="50" ry="25" fill="url(#s1f573-pit)" /></g>
   </g>
 </svg>

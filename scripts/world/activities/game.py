@@ -19,16 +19,23 @@ def _(g):
     g.xf = None
 
 
-@sym("1fa80", "yo-yo: a red disc with a pearl inner ring and axle hanging from a periwinkle string knotted around a gold finger ring at the upper right")
+@sym("1fa80", "yo-yo: a red yo-yo turned to show its white-ringed face with a gold centre and the gap between its two halves, wound with white string that runs straight up to a gold finger ring")
 def _(g):
-    L(g, circle_d(96, 13, 7), 3.6, "gold", sh=False)
-    # cut off square at the inner edge of the ring, where the string turns behind it
-    I(g, "M 56 60 C 66 40 82 32 91 19 L 95 13.2", "#7E88B5", w=3, clip="M 83.5 9.3 L 101.9 24.7 L 58 77 L 40 62 Z")
-    I(g, circ(89.4, 21.2, 2.3), "#7E88B5")
-    P(g, circ(50, 82, 34), "red", bbox=(16, 48, 84, 116), gloss=True, crown=0.7)
-    P(g, circ(50, 82, 24), "red", sh=False, gloss=True)
-    I(g, Shape().ring(50, 82, 20, 3), "#FFFFFF", op=0.9)
-    P(g, circ(50, 82, 8), "gold", sh=False)
+    g.xf = R(18, 64, 78)
+    ry = 38
+    I(g, "M 66 17 V 60", "#7E88B5", w=3.2)
+    L(g, circle_d(66, 11, 6), 3.6, "gold", sh=False)
+
+    def half(x0, x1, shadow):
+        d = f"M {x0} {80 - ry} L {x1} {80 - ry} {arc(x1, 80, 18, -90, 90, move=False, ry=ry)} L {x0} {80 + ry} {arc(x0, 80, 18, 90, 270, move=False, ry=ry)} Z"
+        P(g, d, "red", bbox=(x0 - 18, 80 - ry, x1 + 18, 80 + ry), shadow=shadow)
+    half(74, 82, None)
+    P(g, ell(72, 80, 15, 27), "pearl", shadow=RAMPS["red"]["deep"])
+    half(46, 58, PAPER_SHADE)
+    P(g, ell(46, 80, 18, ry), "red", sh=False)
+    I(g, Shape().stroke(ell(46, 80, 12, 25), 3.2), "#FFFFFF", op=0.92)
+    P(g, ell(46, 80, 5, 10), "gold", sh=False)
+    g.xf = None
 
 
 @sym("1fa81", "kite: a diamond kite quartered in red, yellow, blue and pink with a sewn hem, crossed white sticks and a long curving tail tied with small coloured bows")
@@ -94,7 +101,7 @@ def _(g):
         P(g, spark_d(x, y, r_, 1), "yellow", sh=False, flat=True)
 
 
-@sym("1f3ae", "video game controller: a slate gamepad with two grips, steel bumpers, a dark touch pad in the middle, a pearl cross D-pad on the left, four coloured action buttons on the right, and two thumbsticks below them")
+@sym("1f3ae", "a slate gamepad controller with two grips, steel bumpers, a dark touch pad in the middle, a pearl cross D-pad on the left, four coloured action buttons on the right, and two thumbsticks below them")
 def _(g):
     # shoulder humps with a slight centre dip and bumpers behind them; a flat top edge read as cropped by the canvas
     body = "M 28 36 C 42 29 54 33 64 35 C 74 33 86 29 100 36 C 118 42 124 78 116 102 C 110 116 94 116 88 101 C 85 95 78 93 64 93 C 50 93 43 95 40 101 C 34 116 18 116 12 102 C 4 78 10 42 28 36 Z"
@@ -298,42 +305,42 @@ def _(g):
 
 
 def jester(g, hat, middle, suit, skin="skin"):
-    head, neck = circ(64, 75, 16), rr(58, 84, 12, 16, 4)
-    bells = [circ(x, y, 5) for x, y in ((38, 27), (64, 18), (90, 27))]
-    collar = rpoly([(40, 97), (50, 91), (57, 99), (64, 93), (71, 99), (78, 91), (88, 97), (86, 111), (42, 111)], 2.5)
-    cap = "M 47 62 L 38 28 L 54 42 L 64 20 L 74 42 L 90 28 L 81 62 Q 64 57 47 62 Z"
-    # one shade on the pearl card, under the whole figure: cast over neck and face it turns skin dirty, and a red one stains the card
+    """Jester's head in a two-horned cap (left horn `hat`, right horn `middle`) over a zigzag ruff (`suit`)."""
+    ruff = rpoly([(37, 93), (50, 86), (78, 86), (91, 93), (96, 103), (84, 102), (78, 112), (71, 104), (64, 115), (57, 104), (50, 112), (44, 102), (32, 103)], 2.2)
+    face = "M 45 58 H 83 V 75 C 83 88 75 95 64 95 C 53 95 45 88 45 75 Z"
+    # each horn rises beside the centre seam, curves out and droops to its bell, with a flap in front of the ear
+    left = "M 64 63 C 56 63 50 66.5 47.5 76 C 45 82 41 80 41 74 C 41 65 38 61 34 67 C 29 74 21 69 22 59 C 24 36 48 22 64 42 Z"
+    right = "M 64 63 C 72 63 78 66.5 80.5 76 C 83 82 87 80 87 74 C 87 65 90 61 94 67 C 99 74 107 69 106 59 C 104 36 80 22 64 42 Z"
+    bells = [circ(28, 74, 6), circ(100, 74, 6)]
+    # one shade on the pearl card, under the whole figure: a red one stains the card
     shade = Shape()
-    for d in (head, cap, collar, *bells):
+    for d in (ruff, left, right, *bells):
         shade.fill(d)
     soft(g, shade.tf(T(1, 1.8)), PAPER_SHADE, 0.22, 1.6)
-    P(g, neck, skin, sh=False, flat=True)
-    soft(g, Shape().fill(head).tf(T(1, 1.8)), RAMPS[skin]["deep"], 0.22, 1.6, clip=neck)
-    P(g, collar, suit, sh=True, shadow=None)
-    P(g, head, skin, sh=True, flat=False, shadow=None)
-    # Three-pointed jester hat raised cleanly clear of forehead and eyes
-    soft(g, Shape().fill(cap).tf(T(1, 1.8)), RAMPS[hat]["deep"], 0.22, 1.6, clip=head)
-    P(g, cap, hat, sh=True, gloss=True, shadow=None)
-    P(g, "M 64 20 L 73 42 L 64 56 L 55 42 Z", middle, sh=False, flat=True)
-    P(g, "M 47 63 Q 64 57 81 63 L 82 57 Q 64 51 46 57 Z", "gold", sh=False, flat=True)
+    P(g, ruff, suit, shadow=None)
+    soft(g, Shape().fill(face).tf(T(1, 1.8)), RAMPS[suit]["deep"], 0.3, 1.6, clip=ruff)
+    P(g, face, skin, bbox=(45, 60, 83, 95), shadow=None)
+    soft(g, Shape().fill(left).fill(right).tf(T(1, 1.8)), RAMPS[skin]["deep"], 0.4, 1.6, clip=face)
+    for horn, ramp in ((left, hat), (right, middle)):
+        P(g, horn, ramp, shadow=None)
     for bell in bells:
-        P(g, bell, "gold", sh=True, shadow=None)
-    I(g, Shape().disc(58, 74, 2.5) + Shape().disc(70, 74, 2.5), INKC)
-    I(g, "M 57 82 Q 64 88 71 82", "#E53650", w=2.6)
+        P(g, bell, "gold", shadow=None)
+    I(g, Shape().disc(57, 76, 2.8) + Shape().disc(71, 76, 2.8), INKC)
+    I(g, "M 56 85 Q 64 91.5 72 85", "#E53650", w=2.8)
 
 
 def joker_card(g, hat, middle, suit, ink):
     P(g, rr(26, 6, 76, 116, 9), "pearl", hem=True, bbox=(26, 6, 102, 122), gloss=True)
-    g.xf = mm(T(0, 3), S(0.88, 0.88, 64, 70))
+    g.xf = mm(T(0, -6), S(0.8, 0.8, 64, 72))
     jester(g, hat, middle, suit)
     g.xf = None
     I(g, Shape().glyphs("J", 35, 19, 14, grow=0.35), ink)
     I(g, Shape().glyphs("J", 93, 109, 14, grow=0.35).tf(R(180, 93, 109)), ink)
 
 
-@sym("1f0cf", "joker card: a pearl playing card with a periwinkle edge showing a smiling jester in a purple and red three-pointed hat with gold bells and crisp J corner indices")
+@sym("1f0cf", "a pearl playing card with a periwinkle edge showing the smiling head of a jester in a cap with one purple and one red drooping horn, gold bells at the tips and a purple zigzag ruff, with crisp J corner indices")
 def _(g):
-    joker_card(g, "purple", "red", "red", "#E53650")
+    joker_card(g, "purple", "red", "purple", "#E53650")
 
 
 # The green back as one wall: tangent to the face corners at the upper right and lower left, and tucked under the face elsewhere.
@@ -341,34 +348,30 @@ TILE_WALL = ("M 100.32 12.45 " + arc(96, 24, 10, -33.69, 0).replace("M", "L", 1)
              + " " + arc(36, 110, 10, 90, 153.43).replace("M", "L", 1) + " L 23.06 106.47 L 32 102 L 92 18 Z")
 
 
-@sym("1f004", "mahjong red dragon tile: a pearl tile with a green edge showing the bold red character zhong")
+@sym("1f004", "a pearl tile with a green edge showing the bold red character zhong")
 def _(g):
     P(g, TILE_WALL, "green", bbox=(26, 14, 106, 120), gloss=True)
     P(g, rr(22, 8, 80, 104, 10), "pearl", hem=True, bbox=(22, 8, 102, 112), gloss=True, shadow=RAMPS["green"]["deep"])
     I(g, Shape().glyphs("中", 62, 60, 62, mode="box", grow=2.6), "#E53650")
 
 
-@sym("1f3b4", "flower playing cards: a red-bordered hanafuda card with a cream face showing a dark plum branch rising from behind a slate hill, with three pink plum blossoms and a red poem ribbon")
+@sym("1f3b4", "flower playing cards: a red-bordered hanafuda card with a cream face showing a dark plum branch with two large pink blossoms and a bud, and a blue poem ribbon hanging from the branch")
 def _(g):
     P(g, rr(26, 6, 76, 116, 7), "red", bbox=(26, 6, 102, 122), gloss=True)
     face = rr(33, 13, 62, 102, 3)
     P(g, face, dict(RAMPS["cream"], falloff="#FBE6BC", deep="#EBC58E"), sh=False, crown=0.4)
-    I(g, "M 40 102 C 42 80 60 72 62 54 C 64 40 74 34 84 24 M 53 74 C 46 66 44 56 44 46 M 62 54 C 70 54 78 58 84 58", "#54222D", w=4.6, clip=face)
-    P(g, "M 26 96 Q 52 82 70 96 Q 84 104 102 98 V 122 H 26 Z", "slate", sh=False, clip=face, flat=True)
-    g.xf = R(9, 84, 72)
-    P(g, rr(78, 60, 12, 36, 2), "red", sh=True, flat=True)
-    g.xf = None
-    for cx, cy, r_, rot in ((70, 38, 8.2, 0), (45, 50, 7.2, 20), (56, 74, 7.6, -14)):
+    I(g, "M 42 118 C 44 94 58 86 60 64 C 61 47 73 36 90 26 M 56 80 C 48 72 46 62 45 48", "#54222D", w=5.6, clip=face)
+    P(g, "M 70 44 C 76 60 80 74 77 100 L 84 94.5 L 90 101 C 94 74 88 56 80 38 Z", "blue", flat=True, shadow="#C98A55")
+    for cx, cy, r, rot in ((73, 41, 13, 0), (52, 78, 12.4, 20)):
         petals = Shape()
         for k in range(5):
-            petals.disc(*arc_pt(cx, cy, r_ * 0.86, rot - 90 + 72 * k), r_ * 0.62)
-        P(g, petals.disc(cx, cy, r_ * 0.6), "pink", sh=True)
-        I(g, Shape().disc(cx, cy, r_ * 0.36), "#FFCF38")
-    for x, y in ((85, 22), (84, 58)):
-        P(g, circ(x, y, 3.6), "pink", sh=False)
+            petals.disc(*arc_pt(cx, cy, r * 0.86, rot - 90 + 72 * k), r * 0.6)
+        P(g, petals.disc(cx, cy, r * 0.6), "pink", sh=True)
+        I(g, circ(cx, cy, r * 0.36), "#FFCF38")
+    P(g, circ(45, 46, 5), "pink", sh=False)
 
 
-@sym("1f52b", "pistol: a simple semi-automatic handgun in left-facing side view with a brushed steel slide with rear serrations, front and rear sights and an ejection port, a dark frame with a trigger guard and trigger, and a textured dark grip raked gently back")
+@sym("1f52b", "a simple semi-automatic handgun in left-facing side view with a brushed steel slide with rear serrations, front and rear sights and an ejection port, a dark frame with a trigger guard and trigger, and a textured dark grip raked gently back")
 def _(g):
     # guard and trigger grow from under the frame and grip; the guard carries its own rim so the frame's stays unbroken
     guard = Shape().stroke("M 52 62 C 50 90 74 92 84 80", 6)

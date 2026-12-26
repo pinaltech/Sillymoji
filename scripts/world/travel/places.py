@@ -53,8 +53,9 @@ NZ_NORTH = [(173, -35), (175.6, -37), (178.4, -38), (176.6, -40.6), (174.4, -39)
 NZ_SOUTH = [(171.5, -42), (172.4, -43.8), (169.6, -46.4), (167, -45.6)]
 
 
-def ortho(pts, lon0, lat0):
-    """Orthographic projection; points past the horizon slide to the limb so a coastline can wrap over the edge."""
+def ortho(pts, lon0, lat0, snap=None):
+    """Orthographic projection; points past the horizon slide to the limb so a coastline can wrap over the edge.
+    `snap` = (a0, a1): points close to the limb between these angles slide there too, or the coast hugs it as a hairline."""
     out = []
     p0 = math.radians(lat0)
     for lon, lat in pts:
@@ -64,11 +65,14 @@ def ortho(pts, lon0, lat0):
         if math.sin(p0) * math.sin(p) + math.cos(p0) * math.cos(p) * math.cos(dl) < 0:
             q = math.hypot(x, y) or 1.0
             x, y = x / q * 1.02, y / q * 1.02
+        elif snap and math.hypot(x, y) > 0.94 and snap[0] < math.degrees(math.atan2(-y, x)) < snap[1]:
+            q = math.hypot(x, y)
+            x, y = x / q * 1.02, y / q * 1.02
         out.append((64 + 56 * x, 64 - 56 * y))
     return out
 
 
-def globe(g, lon0, lat0, conts, waters=(), limb=None):
+def globe(g, lon0, lat0, conts, waters=(), limb=None, snap=None):
     # `limb`: the angles between which land reaches the rim; the ocean ends 1.5 under it there (spec 12.10)
     ocean = OCEAN
     if limb:
@@ -77,7 +81,7 @@ def globe(g, lon0, lat0, conts, waters=(), limb=None):
     P(g, ocean, "blue", bbox=(8, 8, 120, 120), crown=0.5)
     for pts, ramp in conts:
         # stroke width 1.6 rounds the coast corners that catmull leaves tight
-        shape = Shape().stroke(catmull(ortho(pts[0], lon0, lat0)), pts[1]) if isinstance(pts, tuple) else Shape().fill(blob(ortho(pts, lon0, lat0)), 1.6)
+        shape = Shape().stroke(catmull(ortho(pts[0], lon0, lat0)), pts[1]) if isinstance(pts, tuple) else Shape().fill(blob(ortho(pts, lon0, lat0, snap)), 1.6)
         P(g, shape, ramp, sh=False, clip=OCEAN, bbox=(8, 8, 120, 120), flat=True)
     if waters:
         sea_ = Shape()
@@ -90,21 +94,21 @@ def globe(g, lon0, lat0, conts, waters=(), limb=None):
         P(g, sea_, "blue", sh=False, clip=OCEAN, bbox=(8, 8, 120, 120), crown=0.5)
 
 
-@sym("1f30d", "globe showing Europe and Africa: a blue sphere with green Africa below lime Europe and Asia, the Red Sea, Black Sea and Caspian open between them")
+@sym("1f30d", "a blue sphere with green Africa below lime Europe and Asia, the Red Sea, Black Sea and Caspian open between them")
 def _(g):
     globe(g, 17, 14, [(EURASIA, "lime"), (SCANDINAVIA, "lime"), (BRITAIN, "lime"), (AFRICA, "green"), (MADAGASCAR, "green")],
           (RED_SEA, BLACK_SEA, CASPIAN), limb=(-76.5, -8.5))
 
 
-@sym("1f30e", "globe showing the Americas: a blue sphere with green North America, Cuba and Hispaniola above a lime South America")
+@sym("1f30e", "a blue sphere with green North America, Cuba and Hispaniola above a lime South America")
 def _(g):
     globe(g, -85, 10, [(N_AM, "green"), (GREENLAND, "green"), (S_AM, "lime"), (CUBA, "green"), (HISPANIOLA, "green")])
 
 
-@sym("1f30f", "globe showing Asia and Australia: a blue sphere with a large green Asia, the island chains of Indonesia, the Philippines and Japan, and lime Australia and New Zealand")
+@sym("1f30f", "a blue sphere with a large green Asia, the island chains of Indonesia, the Philippines and Japan, and lime Australia and New Zealand")
 def _(g):
     globe(g, 116, 8, [(EURASIA, "green"), (JAPAN_FAR, "green"), (BORNEO, "green"), (SUMATRA, "green"), (JAVA, "green"),
-                      (SULAWESI, "green"), (LUZON, "green"), (MINDANAO, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime"), (NZ_NORTH, "lime"), (NZ_SOUTH, "lime")], limb=(-143, -118))
+                      (SULAWESI, "green"), (LUZON, "green"), (MINDANAO, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime"), (NZ_NORTH, "lime"), (NZ_SOUTH, "lime")], limb=(-164, -118), snap=(-170, -118))
 
 
 @sym("1f310", "globe with meridians: a blue sphere crossed by bold white latitude and longitude lines")
@@ -410,17 +414,19 @@ def _(g):
     P(g, bank, "pearl", hem=True, sh=True, bbox=(8, 88, 120, 120), shadow=RAMPS["blue"]["deep"])
 
 
-@sym("1f3d5", "camping: a tall orange tent with a dark open flap beside a green pine tree and a campfire on grassy ground")
+@sym("1f3d5", "camping: a wide orange tent with a dark opening and one flap folded back, a campfire on open grass and a green pine tree")
 def _(g):
-    P(g, ell(64, 105, 56, 13), "green", bbox=(8, 92, 120, 118))
-    P(g, rpoly([(8, 106), (41, 16), (76, 106)], 7), "orange", bbox=(8, 16, 76, 106), gloss=True, shadow=RAMPS["green"]["deep"])
-    P(g, rpoly([(41, 46), (23, 106), (59, 106)], 3), "plum", sh=False, flat=True)
-    P(g, rr(96, 86, 8, 18, 2), "wood", sh=False)
-    for y, w, h in ((90, 40, 32), (68, 33, 28), (46, 25, 26)):
-        P(g, rpoly([(100, y - h), (100 + w / 2, y), (100 - w / 2, y)], 4), "green", sh=True)
-    L(g, "M 65 116 L 89 108 M 65 108 L 89 116", 5.4, "wood", sh=True, shadow=RAMPS["green"]["deep"])
-    P(g, drop_d(77, 99, 10), "flame", sh=False, flat=True)
-    P(g, drop_d(77, 103, 5.4), "fire", sh=False, flat=True)
+    P(g, ell(64, 104, 58, 14), "green", bbox=(6, 90, 122, 118))
+    P(g, rr(100, 86, 8, 17, 2), "wood", sh=False)
+    for y, w, h in ((90, 32, 30), (69, 28, 26), (49, 22, 25)):
+        P(g, rpoly([(104, y - h), (104 + w / 2, y), (104 - w / 2, y)], 4), "green", sh=True)
+    P(g, rpoly([(6, 106), (36, 32), (67, 106)], [5, 6, 5]), "orange", bbox=(6, 32, 67, 106), shadow=RAMPS["green"]["deep"])
+    P(g, rpoly([(35, 54), (18, 106), (53, 106)], [2, 1.5, 1.5]), "plum", sh=False, flat=True)
+    flap = dict(highlight="#FFD27A", core="#FFB347", falloff="#F78B2E", deep="#C2611F", bounce="#FF9E7A")
+    P(g, rpoly([(35, 52), (54, 106), (42, 106)], [1, 2, 2]), flap, sh=False)
+    L(g, "M 69 114 L 89 106 M 69 106 L 89 114", 5, "wood", sh=True, shadow=RAMPS["green"]["deep"])
+    P(g, drop_d(79, 97, 10), "flame", sh=False, flat=True)
+    P(g, drop_d(79, 101, 5.4), "fire", sh=False, flat=True)
 
 
 @sym("1f3d6", "beach with umbrella: a red-and-pearl striped umbrella planted in the sand, with a foam-edged sea behind it and a yellow sun in the sky")
@@ -469,22 +475,27 @@ def _(g):
     P(g, ell(36, 109, 9, 3.2), "sand", sh=False)
 
 
-@sym("1f3dd", "desert island: a small sand island with a curved ringed palm trunk, green fronds and three coconuts, on a blue sea")
+@sym("1f3dd", "desert island: a small sand island with a curved ringed palm trunk under a crown of six arching green fronds, with three coconuts, on a blue sea")
 def _(g):
     P(g, "M 18 104 C 30 84 98 84 110 104 Z", "sand", bbox=(18, 84, 110, 104))
-    pts = ((55.5, 100), (62, 70), (62, 50), (71.4, 33))
-    trunk = taper_d(*pts, 10, 6.6)
+    pts = ((55.5, 100), (60, 72), (60, 52), (68, 33))
+    trunk = taper_d(*pts, 11, 7.4)
+
+    def frond(ex, ey, lift, w, **kw):
+        mx, my = (68 + ex) / 2, (31 + ey) / 2 - lift
+        P(g, f"M 67 31 Q {f(mx)} {f(my - w / 2)} {ex} {ey} Q {f(mx)} {f(my + w * 1.1)} 69 34 Z", "green", bbox=(20, 5, 116, 62), **kw)
+
+    for ex in (52, 84):
+        frond(ex, 8, 2, 11, sh=False)
     P(g, trunk, "wood", bbox=(50, 26, 76, 98))
     P(g, ell(55.5, 98.5, 9, 3), "sand", sh=False)
     for t in (0.2, 0.36, 0.52, 0.68, 0.84):
         x, y = bez(*pts, t)
         I(g, f"M {f(x - 7)} {f(y - 1.5)} Q {f(x)} {f(y + 2.5)} {f(x + 7)} {f(y - 2.5)}", "#6E3A26", w=1.6, op=0.5, clip=trunk)
-    for a, ln in ((-150, 40), (-120, 38), (-60, 38), (-30, 42), (-175, 30)):
-        ex, ey = 72 + ln * math.cos(math.radians(a)), 30 + ln * 0.8 * math.sin(math.radians(a)) + (6 if abs(a) > 140 or abs(a) < 40 else 0)
-        mx, my = 72 + ln * 0.5 * math.cos(math.radians(a)), 30 + ln * 0.5 * math.sin(math.radians(a)) - 12
-        P(g, f"M 72 30 Q {f(mx)} {f(my)} {f(ex)} {f(ey)} Q {f(mx)} {f(my + 12)} 72 30 Z", "green", sh=False)
-    for x, y in ((66, 34), (76, 35), (71, 37.5)):
-        P(g, circ(x, y, 4.2), "brown", sh=False)
+    for ex, ey, lift in ((24, 28, 18), (112, 28, 18), (33, 56, 24), (102, 57, 24)):
+        frond(ex, ey, lift, 13, sh=True)
+    for x, y in ((62, 36), (74, 36.5), (68, 39)):
+        P(g, circ(x, y, 4.8), "brown", sh=False)
     sea(g, 96, 23)
 
 
@@ -513,18 +524,11 @@ def on_card(x, y, w, h, m=1.5):
     return True
 
 
-def rooftop(g, x, w, top, kind, ramp):
-    if kind == "mast":
-        I(g, f"M {f(x + w / 2)} {top + 2} V {top - 8}", RAMPS[ramp]["core"], w=1.8)
-    elif kind == "box":
-        P(g, rr(x + w * 0.28, top - 4, w * 0.44, 7, 1), ramp, sh=False, bbox=(x, top - 8, x + w, 116))
-
-
 def towers(g, specs, ramp, win):
     for x, w, h, *roof in specs:
         top = 110 - h
         if roof:
-            rooftop(g, x, w, top, roof[0], ramp)
+            P(g, rr(x + w * 0.28, top - 4, w * 0.44, 7, 1), ramp, sh=False, bbox=(x, top - 8, x + w, 116))
         # the feet run below the card floor: rounded ones on it leave nicks of sky between the towers
         P(g, rr(x, top, w, h + 10, 2), ramp, sh=False, clip=CARD, bbox=(x, top, x + w, 116))
         panes = Shape()
@@ -535,61 +539,77 @@ def towers(g, specs, ramp, win):
         I(g, panes, win, op=0.95, clip=CARD)
 
 
-def city_sil(g, ramp, win):
-    towers(g, ((10, 20, 42), (30, 14, 60), (44, 18, 36), (62, 14, 68, "mast"), (76, 18, 46), (94, 16, 56, "box"), (110, 10, 32)), ramp, win)
+def skyline(g, blocks, win, pw=6.4, ph=7.4):
+    """Few wide blocks, back to front: (x, width, top, ramp, roof, window columns, dark panes). A pane is dropped rather than sliced."""
+    for n, (x, w, top, ramp, roof, cols, dark) in enumerate(blocks):
+        box, rp = (x, min(top - 8, 52), x + w, 118), RAMPS[ramp] if isinstance(ramp, str) else ramp
+        if roof == "mast":
+            I(g, f"M {f(x + w / 2)} {top + 3} V {top - 10}", rp["core"], w=2.8)
+        elif roof == "box":
+            P(g, rr(x + w * 0.27, top - 6, w * 0.46, 10, 1.5), rp, sh=False, bbox=box)
+        P(g, rr(x, top, w, 124 - top, 2.5), rp, sh=False, clip=CARD, bbox=box)
+        spots = [(cx - pw / 2, top + 9 + j * (ph + 6)) for i, cx in enumerate(cols) for j in range(8) if (i, j) not in dark]
+        panes = [(px, py) for px, py in spots if py + ph <= 108 and on_card(px, py, pw, ph, 3)
+                 and not any(b[0] - 1.5 < px + pw and px < b[0] + b[1] + 1.5 and py + ph > b[2] - 7 for b in blocks[n + 1:])]
+        if panes:
+            I(g, " ".join(rr(px, py, pw, ph, 1.4) for px, py in panes), win, op=0.95, clip=CARD)
 
 
-@sym("1f301", "foggy: a lavender-grey card with a bold red suspension bridge, two towers and cables, crossed by bands of fog")
+def card_glow(g, *a):
+    """A sun's halo cut to the card, so none of it lights the background below."""
+    glow(g, *a)
+    cid = g.i("glow-card")
+    g.defs.append(f'<clipPath id="{cid}"><path d="{CARD}" /></clipPath>')
+    g.layers[-1] = g.layers[-1].replace(f"url(#{g.guard()})", f"url(#{cid})")
+
+
+@sym("1f301", "foggy: a lavender-grey card with three soft banks of fog that hide the deck of a red suspension bridge, so only its two towers and the upper cables stand out")
 def _(g):
     card(g, [(0, "#8F99C4"), (55, "#B4BCDB"), (100, "#99A2CC")])
-    I(g, "M 8 72 Q 24 68 38 26 Q 64 110 90 26 Q 104 68 120 72", "#C9164B", w=4.6, clip=CARD)
-    for x in (18, 28, 48, 56, 64, 72, 80, 100, 110):
-        y = {18: 66, 28: 52, 48: 50, 56: 63, 64: 68, 72: 63, 80: 50, 100: 52, 110: 66}[x]
-        I(g, f"M {x} {y} V 86", "#C9164B", w=2.4, clip=CARD)
+    spans = (((8, 74), (24, 70), (38, 28)), ((38, 28), (64, 104), (90, 28)), ((90, 28), (104, 70), (120, 74)))
+    hangers = []
+    for (p0, p1, p2), ts in zip(spans, ((0.45, 0.72), (0.18, 0.34, 0.5, 0.66, 0.82), (0.28, 0.55))):
+        for t in ts:
+            x, y = ((1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c for a, b, c in zip(p0, p1, p2))
+            hangers.append(f"M {f(x)} {f(y)} V 86")
+    I(g, " ".join(hangers), "#C6587F", w=2.2, clip=CARD)
+    I(g, "M 8 74 Q 24 70 38 28 Q 64 104 90 28 Q 104 70 120 74", "#C93A66", w=4.4, clip=CARD)
     for x in (32, 84):
-        P(g, rr(x, 22, 12, 98, 3), "red", sh=False, clip=CARD, flat=True)
-        for y in (40, 58):
-            I(g, rr(x + 3.5, y, 5, 10, 2), "#B4BCDB", clip=CARD)
-    P(g, rr(8, 82, 112, 9, 2), "red", sh=False, clip=CARD, flat=True)
-    fog = "#DCE1F2"
-    soft(g, Shape().fill(rr(0, 62, 58, 11, 5.5)).fill(rr(20, 68, 56, 10, 5)), fog, 0.88, 1.4, clip=CARD)
-    soft(g, Shape().fill(rr(48, 97, 90, 13, 6.5)).fill(rr(-6, 104, 86, 14, 7)).disc(76, 102, 10).disc(36, 108, 11), fog, 0.95, 1.4, clip=CARD)
+        vgrad(g, rr(x, 22, 12, 90, 3), [(0, "#E8405F"), (45, "#D65A80"), (100, "#B48AB8")], 22, 100)
+        I(g, rr(x + 3.3, 36, 5.4, 11, 2), "#A6AFD5")
+    for color, lobes in (("#C3CBE7", ((6, 80, 22, 9), (34, 77, 22, 12), (66, 81, 24, 9), (98, 76, 26, 12), (124, 80, 14, 8))),
+                         ("#D8DEF2", ((4, 96, 24, 12), (36, 97, 20, 8), (66, 93, 26, 12), (100, 97, 24, 9), (122, 96, 14, 8))),
+                         ("#ECF0FA", ((14, 112, 26, 10), (48, 110, 24, 12), (82, 113, 24, 9), (112, 109, 22, 12)))):
+        bank = Shape().fill(rr(-10, max(y for _, y, *_ in lobes), 150, 70, 0))
+        for lobe in lobes:
+            bank.fill(ell(*lobe))
+        soft(g, bank, color, 1, 1.0, clip=CARD)
 
 
-@sym("1f303", "night with stars: a deep indigo card with a skyline of dark towers with a rooftop mast and lit yellow windows, a crescent moon and white stars")
+@sym("1f303", "night with stars: a deep indigo card with three yellow five-pointed stars and small star dots above a skyline of five dark navy blocks with a rooftop mast and a few large lit windows")
 def _(g):
-    card(g, [(0, "#14164F"), (60, "#3A3FB5"), (100, "#7A4E94")])
-    for x, y, r_ in ((26, 28, 1.8), (50, 22, 1.4), (76, 32, 1.8), (96, 22, 1.4), (38, 44, 1.2), (104, 46, 1.6)):
-        I(g, Shape().disc(x, y, r_), "#FFFCE0")
-    P(g, "M 88 20 C 78 21 72 30 74 39 C 76 46 84 50 92 47 C 84 46 80 39 81 32 C 82 26 86 22 92 21 C 91 20.3 89.5 20 88 20 Z", "cream", sh=False)
-    city_sil(g, "navy", "#FFE03D")
+    card(g, [(0, "#14164F"), (45, "#3A3FB5"), (100, "#A58CF0")])
+    I(g, " ".join(star_d(x, y, r_, 0.46, 5, r_ * 0.18) for x, y, r_ in ((29, 35, 8.5), (55, 27, 6.5), (97, 33, 9.5))), "#FFF3A8")
+    I(g, sum((Shape().disc(x, y, 1.7) for x, y in ((75, 24), (109, 55), (20, 55), (75, 43))), Shape()), "#FFFCE0")
+    near = dict(highlight="#2A2D86", core="#1E2068", falloff="#17184F", deep="#0F1038", bounce="#3A3FB5")
+    far = dict(highlight="#4A4FCB", core="#33379F", falloff="#2A2D86", deep="#17184F", bounce="#5C4AD0")
+    skyline(g, ((8, 24, 72, far, None, (21,), ()), (98, 22, 76, far, None, (107,), ((0, 2),)), (50, 30, 80, near, None, (65,), ()),
+                (30, 24, 54, near, "box", (37, 47), ((0, 1), (1, 2), (1, 0))), (76, 24, 60, near, "mast", (83, 93), ((1, 1), (0, 2), (0, 0)))), "#FFE03D", 7, 8)
 
 
-@sym("1f3d9", "cityscape: a sky-blue card with a yellow sun and a daytime skyline of steel and blue towers with glass windows")
+@sym("1f3d9", "cityscape: a sky-blue card with a yellow sun and a daytime skyline of three periwinkle towers behind two blue ones, with pale windows and a rooftop mast")
 def _(g):
     card(g, [(0, "#8CE6FF"), (70, "#C8F3FF"), (100, "#FFFFFF")])
-    P(g, circ(98, 30, 9), "yellow", sh=False, clip=CARD)
-    front = ((20, 18, 34), (56, 16, 44), (90, 18, 30))
-    for x, w, h, *roof in ((10, 20, 46), (30, 16, 68, "box"), (46, 20, 40), (66, 16, 74, "mast"), (82, 20, 52), (102, 18, 36)):
-        if roof:
-            rooftop(g, x, w, 110 - h, roof[0], "steel")
-        P(g, rr(x, 110 - h, w, h + 8, 2), "steel", sh=False, clip=CARD)
-        panes = Shape()
-        for y in range(116 - h, 104, 10):
-            for xx in range(x + 3, x + w - 4, 7):
-                # a pane is dropped rather than sliced by a nearer block
-                if on_card(xx, y, 3.6, 5) and not any(fx - 4 < xx < fx + fw + 1 and y + 5 > 110 - fh - 1 for fx, fw, fh in front):
-                    panes.fill(rr(xx, y, 3.6, 5, 0.8))
-        I(g, panes, "#4BB6FF", clip=CARD)
-    for x, w, h in front:
-        P(g, rr(x, 110 - h, w, h + 8, 2), "blue", sh=False, clip=CARD)
-        I(g, sum((Shape().fill(rr(x + 3.5 + c * 7, 116 - h + r * 10, 4, 5, 0.8)) for c in range(2) for r in range((h - 8) // 10)), Shape()), "#C8F3FF", clip=CARD)
+    P(g, circ(98, 32, 10), "yellow", sh=False, clip=CARD)
+    rear = dict(highlight="#B9C3F8", core="#8F9DE8", falloff="#6E80D4", deep="#5464B0", bounce="#9CA8FF")
+    skyline(g, ((8, 20, 70, rear, None, (), ()), (45, 26, 38, rear, "mast", (53, 63), ()), (86, 34, 62, rear, "box", (101, 111), ()),
+                (20, 26, 56, "blue", "box", (28, 38), ()), (66, 26, 76, "blue", None, (74, 84), ())), "#E6FCFF")
 
 
 @sym("1f304", "sunrise over mountains: a warm card with a yellow sun rising between grey-violet mountains with shaded right faces, behind plain purple foothills, under a pink-to-gold sky")
 def _(g):
     card(g, [(0, "#B02E6E"), (45, "#FF8A5C"), (80, "#FFE082")])
-    glow(g, 64, 80, 50, "#FFFCE0", 0.6)
+    card_glow(g, 64, 80, 50, "#FFFCE0", 0.6)
     P(g, circ(64, 78, 20), "yellow", sh=False, clip=CARD)
     far = "M 10 81.7 L 24 56 L 44 80 L 62 60 L 86 88 L 104 66 L 118 85.8 V 116 H 10 Z"
     P(g, far, "rock", sh=False, clip=CARD, bbox=(0, 56, 128, 120))
@@ -603,24 +623,27 @@ def _(g):
 @sym("1f305", "sunrise: a card with a big yellow sun half-risen over a blue sea, a golden sun path on the water and a pink-orange sky")
 def _(g):
     card(g, [(0, "#DE3885"), (40, "#FF8A5C"), (70, "#FFE082")])
-    glow(g, 64, 74, 50, "#FFFCE0", 0.6)
+    card_glow(g, 64, 74, 50, "#FFFCE0", 0.6)
     P(g, circ(64, 74, 24), "yellow", sh=False, clip=CARD)
     P(g, "M 0 74 H 128 V 120 H 0 Z", "blue", sh=False, clip=CARD, crown=0.2)
     for y, w in ((80, 36), (88, 28), (96, 20), (104, 14)):
         I(g, rr(64 - w / 2, y, w, 3.4, 1.7), "#FFE082", op=0.85, clip=CARD)
 
 
-@sym("1f306", "cityscape at dusk: a card with a violet-orange sky, a dark plum skyline lit with yellow windows and a low orange sun")
+@sym("1f306", "cityscape at dusk: a card with a violet-to-orange sky and a big orange half sun on the horizon between two groups of dark plum buildings with a few large yellow windows")
 def _(g):
     card(g, [(0, "#401C8C"), (45, "#DE3885"), (85, "#FF9A5C")])
-    P(g, circ(53, 64, 13), "orange", sh=False, clip=CARD)
-    city_sil(g, "slate", "#FFE03D")
+    P(g, circ(65, 97, 24), dict(RAMPS["orange"], highlight="#FFD27A", core="#FFAE3D", falloff="#FF7A2E"), sh=False, clip=CARD)
+    hazy = dict(highlight="#8A3F86", core="#6E2F72", falloff="#5A2662", deep="#3B1A4E", bounce="#A0407E")
+    skyline(g, ((38, 12, 84, hazy, None, (), ()), (78, 14, 90, hazy, None, (), ()), (8, 18, 76, "slate", None, (18,), ()), (104, 16, 80, "slate", None, (109,), ()),
+                (58, 40, 107, "slate", None, (), ()), (38, 28, 102, "slate", None, (), ()),
+                (20, 22, 54, "slate", "box", (31,), ((0, 1),)), (86, 20, 60, "slate", "mast", (96,), ((0, 2),))), "#FFE03D", 7.5, 8)
 
 
 @sym("1f307", "sunset: a card with a huge yellow sun sinking between dark plum buildings under a crimson-to-golden sky")
 def _(g):
     card(g, [(0, "#C9164B"), (50, "#FF6A3D"), (90, "#FFD27A")])
-    glow(g, 64, 76, 52, "#FFFCE0", 0.5)
+    card_glow(g, 64, 76, 52, "#FFFCE0", 0.5)
     P(g, circ(64, 78, 28), "yellow", sh=False, clip=CARD)
     towers(g, ((10, 24, 46, "box"), (34, 14, 30), (92, 16, 38), (108, 12, 52)), "plum", "#FFE03D")
 
@@ -653,19 +676,20 @@ def _(g):
             I(g, rr(x - w / 2, y, w, 2.6, 1.3), "#FFB35C", op=0.7, clip=CARD)
 
 
-@sym("2668", "hot springs: a steaming blue pool in a rim of violet stones with three curling periwinkle steam wisps rising above it")
+@sym("2668", "hot springs: a steaming blue pool in a ring of uneven rounded violet stones with three thick curling periwinkle steam wisps rising from it")
 def _(g):
-    steam_ramp = dict(highlight="#DCE3FA", core="#B8C4F0", falloff="#8FA2E0", deep="#6A7DC2", bounce="#9CA8FF")
-    for x in (40, 64, 88):
-        L(g, f"M {x} 60 C {x - 12} 48 {x + 12} 40 {x} 28 C {x - 8} 20 {x + 6} 14 {x} 9", 7, steam_ramp, sh=False)
-    # tabletop-tilted pool: rock basin ellipse with a front wall, water surface inset (spec 25.2 tilt)
-    P(g, "M 8 86 C 8 70 120 70 120 86 V 98 C 120 118 8 118 8 98 Z", "rock", bbox=(8, 70, 120, 116))
-    wall = "M 8 86 C 8 102 120 102 120 86 V 98 C 120 118 8 118 8 98 Z"
-    I(g, wall, "#3C3258", op=0.22)
-    for x, lean in ((22, -0.8), (41, 0.6), (66, -0.5), (88, 0.8), (107, -0.4)):
-        I(g, f"M {x} 88 Q {x + lean * 3} 102 {x + lean} 116", "#3C3258", w=1.8, op=0.5, clip=wall)
-    P(g, ell(64, 86, 46, 9), "glass", sh=False, bbox=(18, 74, 110, 98), crown=0.7)
-    I(g, "M 40 88 C 52 84 76 84 88 88", "#E0FBFF", w=1.6, op=0.7)
+    steam_ramp = dict(highlight="#C3CEF6", core="#98A8E8", falloff="#7486D2", deep="#5868B0", bounce="#9CA8FF")
+    for x, y in ((38, 0), (64, -3), (90, 0)):
+        L(g, f"M {x - 1} {60 + y} C {x - 11} {49 + y} {x + 13} {40 + y} {x} {28 + y} C {x - 7} {21 + y} {x - 5} {14 + y} {x + 1} {11 + y * 0.3}", 9, steam_ramp, sh=False)
+    # tabletop-tilted pool (spec 25.2 tilt): far stones, water, near stones
+    far = ((27, 76, 13, 8), (49, 71, 14, 7.5), (74, 70.5, 14, 7.5), (98, 75, 14, 8))
+    near = ((113.5, 86, 7.5, 10), (15, 90, 9.5, 12), (103, 98, 12, 12.5), (33, 102, 14.5, 12), (84, 105.5, 14, 12.5), (58, 107, 15.5, 11.5))
+    for x, y, rx, ry in far:
+        P(g, ell(x, y, rx, ry), "rock", bbox=(x - rx, y - ry, x + rx, y + ry + 3))
+    P(g, ell(64, 89, 51, 16), "glass", bbox=(13, 73, 115, 105), crown=0.7, shadow=None)
+    I(g, "M 40 88 C 52 84 76 84 88 88", "#E0FBFF", w=1.8, op=0.8)
+    for x, y, rx, ry in near:
+        P(g, ell(x, y, rx, ry), "rock", bbox=(x - rx, y - ry, x + rx, y + ry + 3))
 
 
 @sym("26f2", "fountain: a steel two-tier fountain with a fluted column, blue water in the basins and jets arcing from the top into rings of ripples")

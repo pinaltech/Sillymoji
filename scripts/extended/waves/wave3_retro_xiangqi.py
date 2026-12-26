@@ -45,7 +45,7 @@ def _(g):
     Z(g, strk("M 14 30 H 44 L 80 98 H 114", 12) + ln(70, 30, 114, 30, 12), "blue", bbox=(8, 24, 120, 104))
 
 
-@sym("2387", "alternative key: a blue alternate-key glyph, a low bar stepping up to a high bar that ends in an open triangle, beside a separate low bar")
+@sym("2387", "a blue alternate-key glyph, a low bar stepping up to a high bar that ends in an open triangle, beside a separate low bar")
 def _(g):
     s = strk("M 13 99 H 39 L 66 52 H 80", 11) + strk("M 82 32 L 116 52 L 82 72 Z", 10) + ln(70, 99, 115, 99, 11)
     Z(g, s, "blue", bbox=(7, 26, 121, 105), gloss=False)

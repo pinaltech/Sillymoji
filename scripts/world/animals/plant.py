@@ -549,31 +549,43 @@ def _(g):
     P(g, circ(64, 14, 3), "yellow", sh=False, flat=True)
 
 
-@sym("1f33e", "sheaf of rice: a bundle of golden rice stalks with drooping grain-heavy tops cinched tightly by a red ribbon and flaring below")
+RAMP_RICE_LIGHT = dict(highlight="#FFF3B8", core="#FFDC62", falloff="#F2B02E", deep="#B87414", bounce="#FFE08A")
+RAMP_STRAW = dict(highlight="#FBE6A6", core="#EDC468", falloff="#D09A44", deep="#8E5A22", bounce="#F0B070")
+RAMP_RICE_DARK = dict(highlight="#FFD470", core="#F0A92E", falloff="#D9821E", deep="#8E4E12", bounce="#FFC25A")
+
+
+def rice_ear(g, pts, n=6, size=1.0):
+    """Drooping panicle along the cubic pts: drop-shaped grains in two rows, the shaded row behind."""
+    rows = [Shape(), Shape()]
+    for i in range(n):
+        t = 0.06 + 0.86 * i / (n - 1)
+        (x0, y0), (x, y), (x1, y1) = bez(*pts, t - 0.04), bez(*pts, t), bez(*pts, min(1, t + 0.04))
+        ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+        k = size * (0.94 if i == 0 else 1.08 - 0.05 * i)
+        d = (f"M {f(-1.5 * k)} 0 C {f(1.6 * k)} {f(-5 * k)} {f(8.6 * k)} {f(-4.6 * k)} {f(12.2 * k)} {f(-0.8 * k)} C {f(12.9 * k)} 0 {f(12.9 * k)} {f(0.6 * k)} {f(12.2 * k)} {f(1 * k)} "
+             f"C {f(8.6 * k)} {f(4.6 * k)} {f(1.6 * k)} {f(5 * k)} {f(-1.5 * k)} 0 Z")
+        for j, side in enumerate((1, -1)):
+            rows[j] = rows[j] + Shape().fill(d).tf(mm(T(x, y), R(ang + side * 31, 0, 0)))
+    xs, ys = zip(*(bez(*pts, i / 8) for i in range(9)))
+    bb = (min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8)
+    P(g, rows[0], RAMP_RICE_DARK, sh=True, bbox=bb, crown=0.4)
+    P(g, rows[1], RAMP_RICE_LIGHT, sh=True, bbox=bb, crown=0.4)
+
+
+@sym("1f33e", "sheaf of rice: a compact bundle of thin straw stalks tied with a narrow straw band, its golden ears drooping in a gentle fan, each ear built of plump grains in two rows")
 def _(g):
-    for bx, wx, tx, ty in ((40, 57, 46, 58), (52, 60, 46, 58), (64, 64, 63, 50), (76, 68, 82, 58), (88, 71, 82, 58)):
-        L(g, f"M {bx} 114 Q {wx} 96 {wx} 86 Q {wx} 72 {tx} {ty}", 6.4, "sand", sh=True, flat=False)
-        ex, ey = (bx + 2, 112) if bx <= 64 else (bx + 1, 113)
-        I(g, f"M {ex} {ey} Q {wx + 2} 96 {wx + 2} 86 Q {wx + 2} 72 {tx + 2} {ty + 2}", "#A8702E", w=1.4, op=0.55)
-    for r0, r1, r2 in (((46, 58), (26, 26), (17, 74)), ((82, 58), (102, 26), (111, 74)), ((63, 50), (58, 4), (96, 24))):
-        pts = [tuple((1 - t) ** 2 * r0[q] + 2 * (1 - t) * t * r1[q] + t * t * r2[q] for q in (0, 1)) for t in (i / 10 for i in range(11))]
-        ear = Shape().fill(ribbon_d(pts, 8, 7))
-        for k in range(2, 10, 2):
-            size = 1.12 - 0.055 * k
-            (ax, ay), (bx, by) = pts[k - 1], pts[k + 1]
-            ang = math.degrees(math.atan2(by - ay, bx - ax))
-            x, y = pts[k]
-            for side in (-1, 1):
-                a = math.radians(ang + side * 75)
-                gx, gy = x + 4.8 * math.cos(a), y + 4.8 * math.sin(a)
-                ear = ear + Shape().fill(ell(gx, gy, 8.2 * size, 5.2 * size)).tf(R(ang + side * 24, gx, gy))
-        ear = ear + Shape().fill(ell(r2[0], r2[1], 6.4, 3.8)).tf(R(math.degrees(math.atan2(r2[1] - r1[1], r2[0] - r1[0])), *r2))
-        P(g, ear, "gold", sh=True, gloss=False, crown=0.42)
-        I(g, smooth_d(pts[:-1]), "#A8702E", w=2.0, op=0.55)
-    L(g, "M 60 88 Q 52 96 46 103", 5.0, "red", sh=True, flat=False)
-    L(g, "M 68 88 Q 76 96 82 103", 5.0, "red", sh=True, flat=False)
-    P(g, rr(48, 80, 32, 13, 6), "red", sh=True, bbox=(48, 80, 80, 93), gloss=True, crown=0.65)
-    P(g, circ(64, 88, 5.6), "red", sh=True, bbox=(58, 82, 70, 94), gloss=True)
+    ears = (((42, 61), (30, 38), (17, 38), (18, 64)), ((86, 61), (98, 38), (111, 38), (110, 64)),
+            ((53, 54), (46, 27), (32, 12), (26, 34)), ((75, 54), (82, 27), (96, 12), (102, 34)), ((64, 55), (62, 36), (62, 22), (69, 17)))
+    for u in (-0.25, 0.25):
+        L(g, f"M {f(64 + u * 27)} 114 Q {f(64 + u * 9)} 98 {f(64 + u * 7)} 84", 5, RAMP_STRAW, sh=True, flat=False)
+    for e in ears:
+        x = e[0][0]
+        u = (x - 64) / 22
+        (ax, ay), (bx, by) = bez(*e, 0.06), bez(*e, 0.16)
+        L(g, f"M {f(64 + u * 27)} 117 Q {f(64 + u * 9)} 98 {f(64 + u * 7)} 84 Q {f(64 + u * 9)} 76 {f(ax)} {f(ay)} L {f(bx)} {f(by)}", 5, RAMP_STRAW, sh=True, flat=False)
+    for e, n in zip(ears, (6, 6, 7, 7, 6)):  # the taller arcs need one more pair, or the stalk shows through
+        rice_ear(g, e, n, 1.2)
+    P(g, rr(53.4, 81, 21.2, 7, 3), "wood", sh=True, bbox=(53, 81, 75, 88), gloss=False)
 
 
 @sym("1f33f", "herb: a fresh green herb sprig with a gently curved stem and broad ovate, veined leaves arranged in balanced pairs")
@@ -609,7 +621,7 @@ def _(g):
         g.xf = None
 
 
-@sym("1f340", "four-leaf clover: a bright green four-leaf clover with four heart-shaped, veined leaves meeting seamlessly at the centre and a curved stem behind")
+@sym("1f340", "a bright green clover with four heart-shaped, veined leaves meeting seamlessly at the centre and a curved stem behind")
 def _(g):
     # Stem drawn FIRST strictly behind all four leaflets (zero overlap in front of bottom-right leaf!)
     L(g, "M 64 60 C 64 88 73 106 84 118", 7.2, "green", sh=True, flat=False)
@@ -664,7 +676,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f343", "fluttering leaf: two green veined leaves blown sideways with continuous sky-periwinkle wind swirls streaming behind them")
+@sym("1f343", "two green veined leaves blown sideways with continuous sky-periwinkle wind swirls streaming behind them")
 def _(g):
     for d, w in (
         ("M 12 44 H 48 C 60 44 60 30 49 30 C 42 30 41 36 45 38", 6.0),

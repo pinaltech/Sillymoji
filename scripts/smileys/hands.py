@@ -7,7 +7,13 @@ a plate laid over another.
 import math
 
 EDGE = "#B4611F"
-SKIN = [(0, "#FFDC48"), (24, "#FFDC48"), (54, "#FEB931"), (80, "#F6902C"), (100, "#E7742C")]
+# paler than any part of the face, and the skin around it is darker: at 16px the edge line is gone and only these two keep
+# the hand apart from the face
+SKIN = [(0, "#FFF29A"), (36, "#FFF29A"), (62, "#FFE75E"), (84, "#FFD04A"), (100, "#FFBC30")]
+SHADE = "#C8741C"
+# stroke widths: three narrow blurs fall off more evenly than one wide one
+SPREAD = (3, 7.6, 12.2)
+LINE = 2
 N = 26
 
 
@@ -175,13 +181,18 @@ class Hand:
         return (f'gradientUnits="userSpaceOnUse" cx="{_f(x0 + w * 0.48)}" cy="{_f(y0 + h * 0.42)}" r="{_f(max(w, h))}" '
                 f'fx="{_f(x0 + w * 0.26)}" fy="{_f(y0 + h * 0.14)}"')
 
-    def paint(self, skin, clip_face, blur):
-        """One fill and one opaque edge line for the whole hand, contact shadow on the face only. Takes the url(...) of the gradient,
-        of the face clip and of the shadow blur. Returns (shadow, hand)."""
+    def shadow(self, clip, blur, color=SHADE, opacity=0.3):
+        """Wide contact shadow, cut to the surface it falls on by the url(...) of clip. Belongs under eyes and mouth, or it greys them."""
+        path = " ".join(self.paths)
+        # the font converter reads the paint of a blurred path from the path itself, not from its group
+        rings = "".join(f'<path d="{path}" fill="{color}" stroke="{color}" stroke-width="{w}" stroke-linejoin="round" opacity="{opacity}" filter="{blur}" />' for w in SPREAD)
+        return f'<g clip-path="{clip}"><g transform="translate(1 1.6)">{rings}</g></g>'
+
+    def paint(self, skin):
+        """One fill and one opaque edge line for the whole hand. Takes the url(...) of the gradient."""
         paths = "".join(f'<path d="{p}" />' for p in self.paths)
         creases = "".join(f'<path d="{p}" />' for p in self.creases)
-        return (f'<g clip-path="{clip_face}"><g transform="translate(1.2 2.2)" fill="#B8561C" fill-opacity="0.3" filter="{blur}">{paths}</g></g>',
-                f'<g fill="none" stroke="{EDGE}" stroke-width="2" stroke-linejoin="round">{paths}</g>\n    '
+        return (f'<g fill="none" stroke="{EDGE}" stroke-width="{LINE}" stroke-linejoin="round">{paths}</g>\n    '
                 f'<g fill="{skin}">{paths}</g>\n    '
                 f'<g fill="{EDGE}">{creases}</g>')
 
@@ -220,7 +231,7 @@ def point_fist(place, k, index_len=31):
     """Fist seen from the palm side with the index raised, three curled fingers and the thumb folded over them."""
     h = Hand(place, k)
     h.palm([(-12.8, 4), (-14, 13), (-13, 19.6), (-9.8, 24.8), (-4.8, 27.2), (2, 27.4), (8.6, 27.2), (13.6, 24.8), (16.8, 19.8), (18, 13.6), (15.2, 3), (6, -2), (-6, -2)])
-    index = h.digit((-8.9, 15), (-8.7, -index_len + 4), 4.8, 4.0, 0.5)
+    index = h.digit((-9.1, 15), (-8.9, -index_len + 4.4), 5.0, 4.4, 0.5)
     curled = [h.digit((x, 14 if x > 10 else 9), (x - 0.4, top), r, r * 0.96) for x, top, r in ((0.4, -2.6, 4.6), (8.0, -1.4, 4.3), (14.0, 1.8, 3.8))]
     h.crease(curled[0], -1, 12)
     h.crease(curled[0], 1, 12)

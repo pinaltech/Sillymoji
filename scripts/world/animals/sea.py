@@ -256,7 +256,7 @@ def _(g):
 @sym("1f996", "T-Rex: a green tyrannosaur in left-facing side view with a filled dark mouth cavity and teeth, two tiny bent arms, smooth hip/thigh legs with ivory claws, tapered back stripes and a long tail")
 def _(g):
     # Rear leg with proper footed ankle & warm-ivory claws (readable on #FFFFFF and #1E1F22!)
-    P(g, rpoly([(44, 82), (42, 100), (30, 102), (30, 108), (52, 108), (54, 84)], 3), RAMP_FAR_GREEN, sh=False, bbox=(32, 82, 54, 108))
+    P(g, rpoly([(44, 82), (42, 100), (30, 102), (30, 108), (60, 108), (62, 84)], 3), RAMP_FAR_GREEN, sh=False, bbox=(32, 82, 54, 108))
     for cx_ in (34, 39):
         P(g, rpoly([(cx_, 103), (cx_ - 3, 108), (cx_ + 2, 107)], 0.8), RAMP_CLAW, sh=False, bbox=(cx_ - 4, 102, cx_ + 3, 109))
     # Far tiny bent T-Rex arm peeking from chest
@@ -266,7 +266,7 @@ def _(g):
     P(g, "M 19 36 L 54 36 L 54 58 L 19 54 Q 15 45 19 36 Z", "plum", sh=False, bbox=(14, 34, 54, 58), gloss=False)
     P(g, ell(32, 50, 12, 4.5), "tongue", sh=False, bbox=(20, 45, 44, 55), gloss=False)
     for k in range(4):
-        x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.08 + k * 0.17)
+        x, y = bez((13, 39), (25, 44), (40, 48), (52, 48), 0.2 + k * 0.145)
         I(g, rpoly([(x - 2.8, y - 3), (x + 2.8, y - 3), (x + 0.2, y + 5.4)], 0.8), "#FFFFFF")
     # Unified body + sweeping tail + neck + jaws
     parts = [
@@ -480,16 +480,17 @@ def _(g):
     P(g, Shape().fill(ell(54, 72, 10, 5.4)).tf(R(24, 54, 72)), "orange", sh=True)
 
 
-@sym("1f421", "blowfish: a round puffed-up yellow-orange pufferfish in left-facing side view covered in short pale spikes, with big glossy eyes, tiny fins, a small pursed mouth and a fan tail")
+@sym("1f421", "blowfish: a round puffed-up yellow-orange pufferfish in left-facing side view ringed with short orange spikes that grow from under the skin, with a big glossy eye, a small fin, a pale belly, a pursed mouth and a fan tail on a short thick root")
 def _(g):
-    P(g, "M 104 64 L 124 46 C 120 58 120 70 124 82 Z", "orange", sh=True)
-    I(g, "M 108 63.2 L 118 55.4 M 108 64.8 L 118 72.6", "#C73A1C", w=2, op=0.5)
+    P(g, "M 95 55 C 104 59 111 55 118 46.6 C 120.4 44 123.6 45.6 123 49 C 121 59 121 69 123 79 C 123.6 82.4 120.4 84 118 81.4 C 111 73 104 69 95 73 Z", "orange", sh=True)
+    I(g, "M 103 62 Q 111 60 117 54 M 104 64 H 117.4 M 103 66 Q 111 68 117 74", "#C73A1C", w=2, op=0.5)
+    # the spikes root under the skin; none sits where the tail does
+    for i in range(1, 18):
+        a = math.radians(i * 20)
+        ca, sa = math.cos(a), math.sin(a)
+        P(g, rpoly([(60 + 36 * ca - 4.8 * sa, 64 + 36 * sa + 4.8 * ca), (60 + 36 * ca + 4.8 * sa, 64 + 36 * sa - 4.8 * ca), (60 + 53 * ca, 64 + 53 * sa)], 1), "orange", sh=False, flat=True)
     P(g, circ(60, 64, 42), "yellow", bbox=(18, 22, 102, 106), gloss=True, crown=0.7)
     P(g, ell(60, 86, 32, 14), "cream", sh=False, clip=circle_d(60, 64, 42), flat=True)
-    for i in range(18):
-        a = math.radians(i * 20)
-        x0, y0 = 60 + 41 * math.cos(a), 64 + 41 * math.sin(a)
-        P(g, rpoly([(x0 - 3 * math.sin(a), y0 + 3 * math.cos(a)), (x0 + 3 * math.sin(a), y0 - 3 * math.cos(a)), (60 + 52 * math.cos(a), 64 + 52 * math.sin(a))], 1), "orange", sh=False, flat=True)
     for deg, r_ in ((-116, 27), (-90, 27), (-64, 27), (-38, 27), (-12, 27), (-72, 13), (-28, 14)):
         ca, sa = math.cos(math.radians(deg)), math.sin(math.radians(deg))
         x, y = 60 + r_ * ca, 64 + r_ * sa
@@ -642,19 +643,27 @@ def _(g):
         I(g, Shape().disc(ex - 1.0, 29.0, 1.1), "#FFFFFF", op=0.92)
 
 
-@sym("1f990", "shrimp: a cohesive coral-orange curled shrimp in left-facing side view with anchored swimming legs, unified coral antennae, smooth segmented carapace and fanned tail")
+RAMP_SHRIMP_LEG = dict(highlight="#FF9A50", core="#F0702E", falloff="#D9501F", deep="#A83218", bounce="#FF8A5C")
+
+
+@sym("1f990", "shrimp: a coral-orange curled shrimp in left-facing side view with a row of five short swimming legs along its inner curve, two long antennae, a segmented body that tapers to a point in the middle of a red tail fan")
 def _(g):
     # Cohesive warm coral-orange antennae
     L(g, "M 28 38 C 18 24 14 14 10 10", 2.4, "orange", sh=False, flat=True)
     L(g, "M 26 42 C 16 32 10 26 8 24", 2.0, "orange", sh=False, flat=True)
-    # Swimming legs firmly anchored deeply inside the inner ventral curve of the orange body (ZERO floating gaps!)
-    for x0, y0, x1, y1 in ((62, 43, 50, 63), (78, 56, 61, 72), (82, 72, 62, 82)):
-        L(g, f"M {x0} {y0} Q {(x0 + x1) / 2 - 2} {(y0 + y1) / 2 + 2} {x1} {y1}", 3.4, "orange", sh=False, flat=True)
-    body = ribbon_d(bez_pts((33, 44), (66, 10), (118, 54), (62, 102), 24), 32, 11)
-    fan = ("M 70 94 C 56 96 44 86 36 91 C 30 96 33 103 41 104 C 32 106 31 116 40 117 C 45 118 48 115 51 113 "
-           "C 48 121 57 125 63 119 C 69 113 72 108 74 102 Z")
+    spine = ((33, 44), (68, 8), (124, 58), (46, 105))
+    # row of short swimming legs, rooted under the inner edge of the body
+    for t, ln in ((0.3, 9), (0.45, 9), (0.6, 10), (0.695, 10.4), (0.78, 9)):
+        (ax, ay), (x, y), (bx, by) = bez(*spine, t - 0.02), bez(*spine, t), bez(*spine, t + 0.02)
+        n = math.hypot(bx - ax, by - ay)
+        ux, uy, h = (bx - ax) / n, (by - ay) / n, (32 - 28 * t) / 2 - 3
+        at = lambda a, b: f"{f(x - uy * a + ux * b)} {f(y + ux * a + uy * b)}"
+        L(g, f"M {at(h, 0)} Q {at(h + ln * 0.6, 0.6)} {at(h + ln, 3)}", 3.8, RAMP_SHRIMP_LEG, sh=False, flat=True)
+    body = ribbon_d(bez_pts(*spine, 24), 32, 4)
+    fan = ("M 64 95 C 56 96 44 86 36 91 C 30 96 33 103 41 104 C 32 106 31 116 40 117 C 45 118 48 115 51 113 "
+           "C 48 121 57 125 63 119 C 69 113 72 108 72 102 C 72 97 69 94.4 64 95 Z")
     P(g, fan, "red", sh=True, bbox=(30, 86, 74, 123), gloss=False)
-    I(g, "M 62 101 L 41 98 M 63 104 L 42 111 M 65 106 L 57 117", "#FFD0C0", w=2.2, op=0.75, clip=fan)
+    I(g, "M 56 96.6 L 41 94 M 66 108 L 57 117", "#FFD0C0", w=2.2, op=0.75, clip=fan)
     P(g, body, "orange", sh=True, bbox=(16, 20, 110, 112), gloss=True, crown=0.7)
     # Clean single curved segment stripes (fixed bottom stripe — no U-loop!)
     for d in (

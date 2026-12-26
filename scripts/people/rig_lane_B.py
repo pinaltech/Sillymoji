@@ -170,10 +170,10 @@ class Figure:
         self.items.append(("fn", fn, list(pts)))
 
     def place_head(self, cx, cy, tilt=0.0, look=0.0, mouth="smile", eyes="open", brows=None, s=None, hat=None, hide_hair=False,
-                   extra=None, hair=None, style=None, beard=None, shirt=None, top=0.0, second=False, layer=None):
+                   extra=None, hair=None, style=None, beard=None, shirt=None, top=0.0, second=False, layer=None, no_ear=0):
         self.items.append(("head", dict(cx=cx, cy=cy, tilt=tilt, look=look, mouth=mouth, eyes=eyes, brows=brows,
                                          s=s or self.head_s, hat=hat, hide_hair=hide_hair, extra=extra, hair=hair, style=style,
-                                         beard=beard, top=top, second=second, layer=layer), []))
+                                         beard=beard, top=top, second=second, layer=layer, no_ear=no_ear), []))
 
     # ------------------------------------------------------------ fitting
     def place_bust_head(self, cx, cy, s=1.2, **kw):
@@ -384,6 +384,7 @@ class Figure:
                     shirt="blue", collar="none", gender=d, eyes=False, smile=False, tilt=tilt)
         under_hat = getattr(h["hat"], "covers_hair", False) and style in ("short", "bob", "long")
         a.hide_hair = h["hide_hair"] or under_hat
+        a.hide_ears = getattr(h["hat"], "covers_ears", False)
         # goggle lenses are smaller than the eyes behind them: drawn eyes would show below the frame
         eyes = "hidden" if getattr(h["hat"], "covers_eyes", False) else h["eyes"]
         a.add("face", face_xml(a, look, h["mouth"], eyes, h["brows"]))
@@ -394,6 +395,8 @@ class Figure:
         a.build()
         a.parts["torso"] = []
         a.parts["neck"] = []
+        if h["no_ear"]:   # -1 / 1: the ear on this side is pressed against another head
+            del a.parts["ears"][0 if h["no_ear"] * (-1 if pl.mirror else 1) < 0 else 1]
         # Replace chin-wrapping core back_bob/back_long with clean chin-free full-body back-hair
         if under_hat:
             a.parts["back"] = [a.path(self._hair_under_hat(style, look), a.hair_fill(reach=32), head=True)]
@@ -454,13 +457,15 @@ def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
     else:
         out.append(f'<g fill="{eg}">' + a.ell(-ex + sh, ey, rx, ry, eg, head=True) + a.ell(ex + sh, ey, rx, ry, eg, head=True) + "</g>")
     if brows:
-        sw = f(1.7 * a.s)
+        sw = f((2.5 if brows == "furious" else 1.7) * a.s)
         for sg in (-1, 1):
             bx = sg * ex + sh
             if brows == "worried":
                 d_ = f"M {bx + sg * 3.6} {ey - 5.0} L {bx - sg * 3.0} {ey - 7.8}"
             elif brows == "angry":
                 d_ = f"M {bx - sg * 3.0} {ey - 5.0} L {bx + sg * 3.6} {ey - 7.6}"
+            elif brows == "furious":
+                d_ = f"M {bx - sg * 3.4} {ey - 4.4} L {bx + sg * 3.0} {ey - 8.6}"
             elif brows == "raised":
                 d_ = f"M {bx - 3.2} {ey - 7.6} Q {bx} {ey - 9.4} {bx + 3.2} {ey - 7.6}"
             else:
@@ -468,6 +473,8 @@ def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
             out.append(f'<path d="{a.h(d_)}" fill="none" stroke="{ink}" stroke-width="{sw}" stroke-linecap="round" />')
     sw = f(w * a.s)
     m = mouth
+    if m == "none":
+        return "".join(out)
     if m == "smile":
         dd = f"M {-hw + sh} {y} Q {sh} {y + dep} {hw + sh} {y}"
     elif m == "frown":
@@ -476,6 +483,8 @@ def face_xml(a, look=0.0, mouth="smile", eyes="open", brows=None):
         dd = f"M {-hw * 0.8 + sh} {y + 1.6} L {hw * 0.8 + sh} {y + 1.6}"
     elif m == "smirk":
         dd = f"M {-hw * 0.8 + sh} {y + 1.6} Q {sh + hw * 0.1} {y + dep} {hw * 1.0 + sh} {y - 0.8}"
+    elif m == "scowl":
+        dd = f"M {-hw * 0.95 + sh} {y + 4.2} Q {sh} {y - 3.4} {hw * 0.95 + sh} {y + 4.2}"
     elif m == "pout":
         dd = f"M {-hw * 0.55 + sh} {y + 3.0} Q {sh} {y - 0.8} {hw * 0.55 + sh} {y + 3.0}"
     elif m in ("open", "grin", "grit"):

@@ -45,43 +45,32 @@ def _(g):
     dark_rim(g, head_d, op=0.58, k=(2.0, 2.3))
 
 
-@sym("1f9a7", "orangutan: a shaggy copper-orange orangutan head with tousled hair tufts along the crown and hanging side locks, a wide tan face framed by creased cheek flanges, an organic brow ridge, warm dark eyes, small nostrils and a gentle smile")
+RAMP_APE_PAD = dict(highlight="#BC8E78", core="#93634F", falloff="#6C4238", deep="#38202A", bounce="#8A4E50")
+
+
+@sym("1f9a7", "orangutan: an adult orangutan head with a shaggy orange crown, wide grey-brown cheek pads that form the outline, close-set dark eyes under a brow ridge, a large protruding pale muzzle with close-set nostrils and a wide thin mouth, and a pointed orange beard")
 def _(g):
-    # Shaggy, tousled reddish-orange orangutan fur silhouette (tufted crown + hanging locks, no plastic parka ring!)
-    hair = ("M 16 74 C 10 54 14 34 26 22 C 30 14 40 12 46 15 C 54 8 66 8 72 13 C 80 9 92 12 96 20 "
-            "C 110 30 116 52 112 76 C 115 94 112 114 100 115 C 93 115 89 111 87 107 C 85 116 74 119 68 112 "
-            "L 60 112 C 54 119 43 116 41 107 C 39 111 35 115 28 115 C 16 114 13 94 16 74 Z")
-    P(g, hair, "orange", bbox=(10, 8, 118, 118), gloss=False, crown=0.4)
-    # Soft organic shaggy hair strands clipped strictly inside fur silhouette
-    for d in ("M 30 16 C 20 44 18 78 24 118", "M 42 10 C 30 42 28 76 33 118",
-              "M 86 8 C 98 42 100 76 95 118", "M 98 18 C 108 46 110 78 104 118",
-              "M 55 6 C 52 22 54 32 56 36", "M 73 6 C 76 22 74 32 72 36"):
-        I(g, d, "#B83428", w=2.4, op=0.36, clip=hair)
-    # Wide cheek flanges (characteristic adult orangutan framing)
-    P(g, "M 32 42 C 36 28 92 28 96 42 C 106 54 106 78 96 94 C 88 106 76 110 64 110 C 52 110 40 106 32 94 C 22 78 22 54 32 42 Z",
-      "wood", sh=True, bbox=(22, 28, 106, 110), gloss=False, crown=0.4)
+    beard = "M 34 88 C 36 98 41 104 46 106 C 47 111 51 114 55 114.4 C 57 117.6 61 119.6 64 119.8 C 67 119.6 71 117.6 73 114.4 C 77 114 81 111 82 106 C 87 104 92 98 94 88 Z"
+    P(g, beard, "orange", sh=True, bbox=(34, 84, 94, 120), gloss=False)
+    hair = ("M 14 66 C 9 60 9 54 13 50 C 10 44 13 38 18 36 C 18 29 23 24 29 24 C 31 17 38 13 44 15 C 49 9 57 7 64 10 C 71 7 79 9 84 15 C 90 13 97 17 99 24 "
+            "C 105 24 110 29 110 36 C 115 38 118 44 115 50 C 119 54 119 60 114 66 L 100 76 H 28 Z")
+    P(g, hair, "orange", sh=True, bbox=(9, 7, 119, 76), gloss=False, crown=0.4)
+    # strands root in the notches between the locks and run down behind the pads
+    ticks(g, [((64, 10), (64, 20), (64, 32))] + [((64 + s * x0, y0), (64 + s * x1, y1), (64 + s * x2, y2)) for s in (-1, 1) for x0, y0, x1, y1, x2, y2 in
+              ((20, 15, 18, 22, 17, 30), (35, 24, 32, 28, 30.6, 34), (46, 36, 43, 38, 41, 42))], "#B83428", 0.45, w=2.4)
+    pads = ("M 64 33 C 74 25 94 26 104 38 C 115 50 118 70 109 84 C 102 94 90 98 80 98 H 48 C 38 98 26 94 19 84 C 10 70 13 50 24 38 C 34 26 54 25 64 33 Z")
+    P(g, pads, RAMP_APE_PAD, sh=True, bbox=(12, 27, 116, 98), gloss=False, crown=0.4)
+    ticks(g, [((64 + s * 38, 46), (64 + s * 45, 62), (64 + s * 38, 80)) for s in (-1, 1)], "#38202A", 0.4, w=2.4)
+    # eye field: lighter skin around the close-set eyes, running down behind the muzzle
+    P(g, "M 64 44 C 72 38 86 41 88 52 C 89 62 84 70 80 78 H 48 C 44 70 39 62 40 52 C 42 41 56 38 64 44 Z", "wood", sh=False, bbox=(40, 40, 88, 78), gloss=False)
+    P(g, "M 64 60 C 72 58 80 62 86 70 C 93 78 96 86 92 94 C 87 104 76 107 64 107 C 52 107 41 104 36 94 C 32 86 35 78 42 70 C 48 62 56 58 64 60 Z", "sand", sh=True, bbox=(33, 59, 95, 107), gloss=False, crown=0.6)
+    P(g, "M 38 49 C 42 38 56 37 64 43 C 72 37 86 38 90 49 C 82 45.6 72 46 64 51 C 56 46 46 45.6 38 49 Z", RAMP_APE_PAD, sh=True, bbox=(38, 38, 90, 51), gloss=False, crown=0.25)
     for s in (-1, 1):
-        ticks(g, [((64 + s * 35, 50), (64 + s * 39, 64), (64 + s * 34, 80)), ((64 + s * 32.4, 60), (64 + s * 33.6, 72), (64 + s * 28, 86))], "#7A4022", 0.5, w=2.2)
-    # Inner warm-tan face
-    P(g, "M 38 46 C 42 34 86 34 90 46 C 92 66 90 88 78 100 C 70 106 58 106 50 100 C 38 88 36 66 38 46 Z",
-      "sand", sh=False, bbox=(36, 34, 92, 106), crown=0.45)
-    # Soft sculpted organic brow ridge (replaces harsh brown forehead rectangle!)
-    P(g, "M 38 47 C 46 38 56 38 64 43 C 72 38 82 38 90 47 C 82 45 72 45 64 48 C 56 45 46 45 38 47 Z",
-      "wood", sh=True, bbox=(38, 38, 90, 49), gloss=False, crown=0.25)
-    # Warm dark ape eyes with catchlights
-    for s in (-1, 1):
-        ex = 64 + s * 14
-        I(g, ell(ex, 58, 5.5, 5.2), "#26111F")
-        I(g, circ(ex - 1.5, 56.5, 1.6), "#FFFFFF", op=0.95)
-        ticks(g, [((ex - 6, 65.4), (ex, 68.6), (ex + 6, 65.4))], "#A8702E", 0.6, w=1.8)
-    # Subtle snout mound, nostrils and friendly mouth
-    I(g, ell(59, 73, 2.3, 1.8), "#54222D", op=0.9)
-    I(g, ell(69, 73, 2.3, 1.8), "#54222D", op=0.9)
-    I(g, "M 49 87 Q 64 95 79 87", "#54222D", w=3.0)
-    # Shaggy chin beard tufts
-    P(g, "M 44 102 C 46 113 58 117 64 112 C 70 117 82 113 84 102 C 74 107 54 107 44 102 Z",
-      "orange", sh=False, flat=True)
-    ticks(g, [((54, 106.4), (54, 110), (57, 113.4)), ((64, 106), (63.4, 109), (64, 111.4)), ((74, 106.4), (74, 110), (71, 113.4))], "#B83428", 0.55)
+        ex = 64 + s * 11.5
+        I(g, ell(ex, 54.4, 5.2, 5.2), "#26111F")
+        I(g, circ(ex - 1.5, 52.8, 1.6), "#FFFFFF", op=0.95)
+        I(g, Shape().fill(ell(64 + s * 4.6, 73, 3, 1.9)).tf(R(s * 28, 64 + s * 4.6, 73)), "#54222D")
+    I(g, "M 41 89 C 50 95 78 95 87 89", "#54222D", w=2.8)
 
 
 @sym("1f984", "unicorn: a white unicorn head in left-facing profile with a long gold spiral horn, a pointed ear, a soft muzzle with a pink nose and nostril, a long-lashed glossy eye, pink cheek blush and a flowing pink, purple and teal mane with strand lines streaming to the right")
@@ -241,17 +230,17 @@ def _(g):
     barrel = smooth_d([(38, 58), (48, 44), (72, 41), (96, 45), (106, 60), (99, 75), (82, 76), (66, 81), (48, 82), (39, 74)], closed=True)
     neck = rpoly([(24, 37), (40, 34), (62, 42), (58, 76), (30, 60)], 8)
     P(g, Shape().fill(barrel).fill(neck).fill(circ(28, 46, 17)), "gold", bbox=(10, 28, 106, 84), crown=0.6)
+    # the chest strap runs under the girth strap
+    L(g, "M 63 62 Q 48 72 34 68", 7.6, "white_fur", sh=False, hem=True, clip=barrel)
+    L(g, "M 63 62 Q 48 72 34 68", 3.2, "red", sh=False, flat=True, clip=barrel)
     L(g, "M 62 38 Q 67 62 62 86", 8, "white_fur", sh=False, hem=True, clip=barrel)
-    L(g, "M 62 62 Q 48 72 34 68", 7.6, "white_fur", sh=False, hem=True, clip=barrel)
-    L(g, "M 60 63 Q 48 72 34 68", 3.2, "red", sh=False, flat=True, clip=barrel)
     L(g, "M 60 42 L 84 20 Q 90 14 97 19 L 100 22 Q 105 27 98 33 L 76 41.6", 4.8, "rock", sh=True, flat=False)
     L(g, "M 86 18 L 99 27", 7.4, "slate", sh=True, flat=True)
     L(g, "M 53 45.5 Q 65 40.5 79 42", 6.4, "white_fur", sh=True, hem=True)
-    muzzle(g, 16, 53, 10, 8, "cream")
+    P(g, "M 6 53 C 6 48 10.6 45 16 45 C 22 45 27 48.6 27.4 54 C 27.8 61 22.6 66.4 16.6 66.4 C 11.4 66.4 9 62 8.8 58 C 7 57 6 55.4 6 53 Z", "cream", sh=False, bbox=(6, 45, 28, 66), crown=0.5)
     nose(g, 9, 50, 4.4, 3.4, "plum")
     eye_s(g, 23, 43, 3.4)
     ear_f("wood", 11, 26)(g, 28, 46, 18)
-    P(g, "M 9.6 57 C 9.6 63.4 13 66.4 18 66 C 24 65.4 27.4 61 27 54 Z", "cream", sh=False, bbox=(9, 48, 27, 66), crown=0.3)
     I(g, Shape().disc(17, 52, 1.1) + Shape().disc(20.4, 54, 1.1) + Shape().disc(21, 50.4, 1.1), "#8A5626", op=0.65)
     I(g, "M 8.4 56.6 Q 14 59.6 24 56 C 22.6 60.6 19 62.6 15.6 62.2 C 12 61.8 9.4 59.8 8.4 56.6 Z", INKC)
     P(g, "M 11 61 C 11.6 59 18 58.8 18.6 61 L 18.2 66.4 C 17.8 71.4 11 71.2 10.8 66.4 Z", "tongue", sh=True, bbox=(11, 59, 19, 71), crown=0.4)

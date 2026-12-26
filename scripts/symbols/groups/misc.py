@@ -6,24 +6,20 @@ from reg import sym
 from groups.fix import _clip
 
 
-def fontmark(ch, cx=64, cy=64, size=58, grow=2.0, mode="box"):
-    return Shape().glyphs(ch, cx, cy, size, mode=mode, grow=grow)
-
-
 def badge(g, sh, ramp, op=0.4, bbox=None):
     slate_tile(g) if ramp == "slate" else tile(g, ramp)
     pict(g, "pict", sh, ramp, op=op, bbox=bbox)
 
 
 # ----------------------------------------------------------------- gender
-@sym("2640", "pink badge with the white female sign: ring over a cross")
+@sym("2640", "a pink badge with a white ring over a cross")
 def _(g):
     # same stroke and round ends as the male sign
     sh = Shape().ring(64, 51.5, 18.5, 12.5).line(64, 70, 64, 95, 12.5).line(52.5, 86.25, 75.5, 86.25, 12.5)
     badge(g, center(sh), "pink")
 
 
-@sym("2642", "blue badge with the white male sign: ring with an arrow at the upper right")
+@sym("2642", "a blue badge with a white ring and an arrow at the upper right")
 def _(g):
     sh = Shape().ring(55, 73, 21, 12.5).line(70, 58, 93, 35, 12.5).stroke("M 71 34 H 94 V 57", 12.5)
     badge(g, center(sh), "blue")
@@ -55,7 +51,7 @@ def _(g):
     badge(g, Shape().rrect(30, 55.5, 68, 17, 8.5), "orange")
 
 
-@sym("2797", "blue badge with a white division sign: a bar between two dots")
+@sym("2797", "a blue badge with a white bar between two dots")
 def _(g):
     badge(g, Shape().rrect(30, 55.5, 68, 17, 8.5).disc(64, 36, 9.5).disc(64, 92, 9.5), "blue", bbox=(30, 26.5, 98, 128))   # the bounce would tint the lower dot only
 
@@ -134,11 +130,10 @@ def _(g):
 
 
 # ----------------------------------------------------------------- currency
-@sym("1f4b1", "green badge with a white dollar sign and yen sign on a diagonal, joined by two bent exchange arrows")
+@sym("1f4b1", "green badge with a large white dollar sign and yen sign on a diagonal, joined by two short bent exchange arrows")
 def _(g):
-    top = Shape().stroke("M 67 36 H 79 " + arc(79, 46, 10, -90, 0, move=False) + " V 48", 6.5) + head_at(89, 60, 90, hl=15, hw=12, r=6)
-    sh = word("$", 43, 43, 28, grow=0.8) + word("¥", 85, 84, 27, grow=0.8) + top + top.tf(R(180))
-    badge(g, sh.tf(T(0, 0.4)), "green")
+    top = Shape().stroke("M 68 33 H 83 " + arc(83, 40, 7, -90, 0, move=False) + " V 42", 6) + head_at(90, 54, 90, hl=13, hw=10, r=5)
+    badge(g, word("$", 43, 47, 38, grow=1) + word("¥", 85, 81, 38, grow=1) + top + top.tf(R(180)), "green")
 
 
 @sym("1f4b2", "green badge with a large bold white dollar sign")
@@ -187,7 +182,7 @@ def _serpent(pts, widths, n=12):
     return left + cap(mid[-1], left[-1], rad[-1]) + right[::-1] + cap(mid[0], right[0], rad[0])
 
 
-@sym("2695", "teal badge with the white staff of Asclepius: a serpent wound round a rod, passing in front and behind, its head with an eye at the upper right")
+@sym("2695", "a teal badge with the white staff of Asclepius, a serpent wound round a rod, passing in front and behind, its head with an eye at the upper right")
 def _(g):
     import pyclipper
 
@@ -214,7 +209,7 @@ def _(g):
     badge(g, Shape().fill(" ".join(poly_d([(x, y + 1.9) for x, y in p]) for p in rod + snake)), "teal")   # centred in the badge's height
 
 
-@sym("267b", "green badge with the white recycling symbol: three bent arrows chasing in a triangle")
+@sym("267b", "a green badge with three white bent arrows chasing in a triangle")
 def _(g):
     # one arrow turned by 120 degrees twice about the badge centre: the font glyph is not symmetric and sat off centre
     c, s = 0.5, 0.866
@@ -229,7 +224,7 @@ def _(g):
     badge(g, sh, "green")
 
 
-@sym("269c", "free-standing glossy gold fleur-de-lis: a tall centre petal, two curling side petals and a band around the stems")
+@sym("269c", "a glossy gold lily with a tall centre petal, two curling side petals and a band around the stems")
 def _(g):
     left = "M 59 78 C 58 62 50 38 32 37 C 17 37 10 52 15 64 C 18 73 29 74 32 66 C 33 60 38 57 43 61 C 48 66 49 72 49 78 Z"
     foot = "M 60 82 C 59 95 52 104.5 42 104.5 C 30 104.5 29 90.5 40 90.5 C 45 90.5 49 88 49 82 Z"
@@ -270,7 +265,7 @@ def _(g):
     pict(g, "label", Shape().rrect(32, 60, 64, 29, 9), "red", op=0.35)
 
 
-@sym("1f530", "split beginner mark: a rounded V-shaped shield, yellow on the left half and green on the right")
+@sym("1f530", "a rounded V-shaped shield split down the middle, yellow on the left half and green on the right")
 def _(g):
     whole = Shape().fill(rpoly([(22, 20), (64, 40), (106, 20), (106, 72), (64, 114), (22, 72)], [9, 5, 9, 9, 8, 9]))
     lit(g, "left", whole, "yellow", bbox=(22, 20, 106, 114), shadow_op=0.26)
@@ -298,11 +293,11 @@ def _(g):
     lit(g, "check", Shape().stroke(check_d(63.5, 64, 1.55), 14), "blue", shadow_op=0.3)
 
 
-@sym("2714", "heavy plum check mark")
+@sym("2714", "heavy violet-plum check mark")
 def _(g):
-    ck = Shape().stroke(check_d(64, 66, 2.0), 17)
-    lit(g, "check", ck, "plum", shadow=None, hem="#B7A9D9")
-    dark_rim(g, ck)   # the plum check vanished on #1E1F22 at 24/16px
+    # a mid value: in the plum of the black shapes it vanished on #1E1F22, and a rim strong enough to hold it reads as an outline
+    lit(g, "check", Shape().stroke(check_d(64, 66, 2.0), 20),
+        dict(highlight="#9C7AB8", core="#8A66A8", falloff="#6E4A8E", deep="#4E2F6B", bounce="#A98BE0"), shadow=None)
 
 
 @sym("274c", "free-standing red cross mark")
@@ -324,7 +319,7 @@ def loop_pts(a, b, c, lo, hi, cx=64, cy=64, k=0.0, n=70, ky=1.0):
     return pts
 
 
-@sym("27b0", "free-standing orange curly loop: a ribbon that rises, loops once and falls away")
+@sym("27b0", "a free-standing orange ribbon that rises, loops once and falls away")
 def _(g):
     pts = loop_pts(15, 30, 26, -3.0, 3.0, cy=62)
     lit(g, "loop", Shape().stroke(catmull(pts), 11), "orange", shadow_op=0.28)
@@ -354,14 +349,18 @@ def _(g):
     badge(g, sh, "green")
 
 
-@sym("a9", "dark plum badge with the white copyright sign")
-def _(g):
-    badge(g, fontmark("©", 64, 64, 62, 2.0), "slate")
+def ring_mark(g, letter):
+    badge(g, Shape().ring(64, 64, 37.5, 5.5) + letter, "slate")
 
 
-@sym("ae", "dark plum badge with the white registered sign")
+@sym("a9", "dark plum badge with the white copyright sign: a thin ring around a large open letter C")
 def _(g):
-    badge(g, fontmark("®", 64, 64, 62, 2.0), "slate")
+    ring_mark(g, Shape().stroke(arc(65, 64, 17, 45, 315), 8.6))
+
+
+@sym("ae", "dark plum badge with the white registered sign: a thin ring around a large letter R with an open bowl")
+def _(g):
+    ring_mark(g, Shape().stroke("M 53 82 V 46.5 H 66 " + arc(66, 55.5, 9, -90, 90, move=False) + " H 53", 8.6).line(66, 66, 76, 82, 8.6))
 
 
 @sym("2122", "dark plum badge with the white trade mark letters TM")
@@ -369,7 +368,7 @@ def _(g):
     badge(g, word("TM", 64, 64, 36, maxw=74, gap=4.0, grow=2.0), "slate")
 
 
-@sym("1fadf", "purple paint splatter: a round blob throwing out uneven drips with bulbous ends, and flying droplets")
+@sym("1fadf", "a round blob of purple paint throwing out uneven drips with bulbous ends, and flying droplets")
 def _(g):
     import pyclipper
     cx, cy = 62, 65

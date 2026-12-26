@@ -109,20 +109,8 @@ def handset_shape():
                         "L 58 118.5 C 51 121 45 120.5 40 115 C 31 103 26 85 26 64 Z")
 
 
-def handset(g, ramp="red", m=IDENT, shadow="auto"):
-    s = handset_shape().tf(m)
-    P(g, s, ramp, sh=True, bbox=s.bbox(), gloss=False, crown=0.7, shadow=shadow)
-    caps, holes = Shape(), Shape()
-    for y, a in ((26, 18), (102, -18)):
-        caps = caps + Shape().fill(rr(77, y - 18, 10, 36, 4.5)).tf(R(a, 50, y))
-        for dy in (-7.5, -2.5, 2.5, 7.5):
-            holes = holes + Shape().disc(82.2, y + dy, 1.5).tf(R(a, 50, y))
-    P(g, caps.tf(m), "slate", sh=False, gloss=False)
-    I(g, holes.tf(m), "#9CA8FF", op=0.6)
-
-
-sym("1f57b", "left hand telephone receiver: an upright red receiver, its grip on the left and both cups facing right, with speaker holes in their dark caps")(lambda g: handset(g, m=T(4, 0)))
-sym("1f57d", "right hand telephone receiver: an upright red receiver, its grip on the right and both cups facing left, with speaker holes in their dark caps")(lambda g: handset(g, m=mm(FLIP, T(4, 0))))
+sym("1f57b", "left hand telephone receiver: an upright red receiver, its grip on the left and its round ear- and mouthpiece turned to the right with dark perforated faces")(lambda g: objects.media.receiver(g, T(4, 0)))
+sym("1f57d", "right hand telephone receiver: an upright red receiver, its grip on the right and its round ear- and mouthpiece turned to the left with dark perforated faces")(lambda g: objects.media.receiver(g, mm(FLIP, T(4, 0))))
 
 
 @sym("1f57c", "telephone receiver with page: an upright red receiver in front of a tilted pearl page with text lines")
@@ -131,7 +119,7 @@ def _(g):
     P(g, rr(54, 18, 60, 88, 6), "pearl", hem=EDGE, sh=True, bbox=(54, 18, 114, 106), gloss=False)
     text_lines(g, 72, 105, (34, 46, 58, 70, 82), 94, w=3.6)
     g.xf = None
-    handset(g, m=mm(T(-15, 5), S(0.92, 0.92, 0, 0)), shadow=RAMPS["storm"]["deep"])
+    objects.media.receiver(g, mm(T(-15, 5), S(0.92, 0.92, 0, 0)), RAMPS["storm"]["deep"])
 
 
 def desk_phone(g, ramp, keys, hem=None):
@@ -348,29 +336,24 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ folders & chart
-def folder(g, ramp, front, open_=False):
-    if open_:
-        back = "M 10 30 Q 10 21 19 21 H 46 L 57 32 H 105 Q 114 32 114 41 V 99 Q 114 108 105 108 H 19 Q 10 108 10 99 Z"
-    else:   # ends under the front panel, whose lower corners it would fringe
-        back = "M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 54 H 8 Z"
-    P(g, back, ramp, sh=True, bbox=(8, 21, 120, 108), gloss=False)
-    if open_:
-        P(g, rr(20, 38, 84, 50, 3), "pearl", hem=EDGE, sh=True, bbox=(20, 38, 104, 88), gloss=False, shadow=RAMPS[ramp]["deep"])
-        d = rpoly([(25, 56), (122, 56), (108, 108), (8, 108)], 6)
-    else:
-        d = rr(8, 44, 112, 64, 9)
-    P(g, d, front, sh=True, bbox=(8, 44, 120, 108), gloss=True)
+def folder(g, ramp, front):
+    # ends under the front panel, whose lower corners it would fringe
+    back = "M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 54 H 8 Z"
+    hem = "#9C8CC4" if front == "black" else False
+    P(g, back, ramp, hem=hem, sh=True, bbox=(8, 21, 120, 108), gloss=False)
+    d = rr(8, 44, 112, 64, 9)
+    P(g, d, front, hem=hem, sh=True, bbox=(8, 44, 120, 108), gloss=True)
     return Shape().fill(back).fill(d)
 
 
 @sym("1f5bf", "black folder: a closed black file folder with a raised tab")
 def _(g):
-    dark_rim(g, folder(g, "slate", "black"), op=0.5, k=(1.7, 1.9))
-    I(g, "M 8 53 Q 8 44 17 44 H 111 Q 120 44 120 53 Q 119 45.9 111 45.9 H 17 Q 9 45.9 8 53 Z", "#9C8CC4", op=0.6)
+    dark_rim(g, folder(g, "slate", "black"), op=0.6, k=(1.7, 1.9))
+    I(g, "M 8 53 Q 8 44 17 44 H 111 Q 120 44 120 53 Q 119 45.9 111 45.9 H 17 Q 9 45.9 8 53 Z", "#9C8CC4", op=0.9)
 
 
 sym("1f5c0", "folder: a closed blue file folder with a raised tab")(lambda g: folder(g, "blue", "sky"))
-sym("1f5c1", "open folder: a blue file folder with its front swung open and a pearl sheet inside")(lambda g: folder(g, "blue", "sky", True))
+sym("1f5c1", "open folder: a blue file folder with its front panel folded far down and forward, showing a ruled pearl sheet inside")(lambda g: objects.desk.folder(g, True, "blue", "sky"))
 RAMPS["sky"] = dict(highlight="#B8EDFF", core="#5CC4FF", falloff="#3A8FF5", deep="#2B62F0", bounce="#9CA8FF")
 
 

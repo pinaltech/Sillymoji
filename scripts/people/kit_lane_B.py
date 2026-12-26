@@ -402,13 +402,14 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     gradients line up and the join between them shows no colour seam.
     shadow_shape: optional SkinShape that casts the run's contact shadow instead of the whole shape (a limb whose melted
     root dissolves into the torso must not cast a shadow arc from that root).
-    A palette may carry "cast", two contact shadow colours for a garment that lies on a pale one (spec 12.8)."""
+    A palette may carry "cast", two contact shadow colours for a garment that lies on a pale one (spec 12.8), and "cast_k", their strength."""
     S = tone if isinstance(tone, dict) else SKIN[tone]
     metal = S.get("metal", False)
     x0, y0, x1, y1 = bbox or shape.bbox
     w, h = x1 - x0, y1 - y0
     m = max(w, h)
     bounce_k *= S.get("bounce_k", 1.0)
+    shadow_k *= S.get("cast_k", 1.0)
     base = doc.rad(f"skin-{tag}", f'gradientUnits="userSpaceOnUse" cx="{f(x0 + w * 0.52)}" cy="{f(y0 + h * 0.46)}" r="{f(m * S.get("reach", 0.92))}" fx="{f(x0 + w * 0.28)}" fy="{f(y0 + h * 0.08)}"',
                    skin_stops(tone) if metal else matte(skin_stops(tone)))
     bcx, bcy, brx, bry = x0 + w * 0.5, y1 + h * 0.02, w * 0.66, h * 0.3

@@ -63,19 +63,20 @@ def _(g):
 
 
 def tray(g, arrow):
-    P(g, round_top(14, 50, 100, 35.5, 8), "steel", gloss=True, bbox=(14, 50, 114, 112))
-    P(g, rr(26, 38, 76, 40, 4), "pearl", hem=True, sh=True)
-    lines(g, 36, 92, (50, 60))
-    P(g, rr(14, 76, 100, 36, 10), "blue", sh=True, gloss=True)
-    P(g, rr(34, 88, 60, 8, 4), "plum", sh=False, flat=True)
+    g.place = T(0, 2.5)
+    P(g, "M 8.4 83.6 L 22 58 Q 24 54 28 54 H 100 Q 104 54 106 58 L 119.6 83.6 V 98 H 8.4 Z", "blue", sh=False, flat=True)
+    P(g, "M 18 84 L 29 62 Q 30 60 32 60 H 96 Q 98 60 99 62 L 110 84 V 98 H 18 Z", "navy", sh=False, flat=True)
     if arrow == "up":
-        P(g, Shape().stroke("M 64 40 V 20", 7).fill(rpoly([(64, 6), (50, 24), (78, 24)], 4)), "green", sh=True, shadow=PAPER_SHADE)
+        pts, rs, ramp = [(64, 6), (88, 34), (74, 34), (74, 100), (54, 100), (54, 34), (40, 34)], [4, 4, 2, 0, 0, 2, 4], "green"
     else:
-        P(g, Shape().stroke("M 64 8 V 28", 7).fill(rpoly([(64, 42), (50, 24), (78, 24)], 4)), "red", sh=True, shadow=PAPER_SHADE)
+        pts, rs, ramp = [(64, 88), (88, 60), (74, 60), (74, 8), (54, 8), (54, 60), (40, 60)], [4, 4, 2, 5, 5, 2, 4], "red"
+    P(g, rpoly(pts, rs), ramp, sh=True, shadow=RAMPS["navy"]["deep"])
+    # the front wall hides the foot of the arrow; the rim runs tangent into its rounded corners
+    P(g, "M 8 85 A 3 3 0 0 1 11 82 H 36 Q 40 82 41 86 Q 43 92 48 92 H 80 Q 85 92 87 86 Q 88 82 92 82 H 117 A 3 3 0 0 1 120 85 V 106 Q 120 114 112 114 H 16 Q 8 114 8 106 Z", "blue", sh=True, bbox=(8, 76, 120, 114))
 
 
-sym("1f4e4", "outbox tray: a blue-fronted tray holding a pearl letter with a green arrow pointing up and out of it")(lambda g: tray(g, "up"))
-sym("1f4e5", "inbox tray: a blue-fronted tray holding a pearl letter with a red arrow pointing down into it")(lambda g: tray(g, "down"))
+sym("1f4e4", "outbox tray: an open blue letter tray with a dipped front wall and a dark inside, and a big green arrow rising out of it")(lambda g: tray(g, "up"))
+sym("1f4e5", "inbox tray: an open blue letter tray with a dipped front wall and a dark inside, and a big red arrow dropping into it")(lambda g: tray(g, "down"))
 
 
 @sym("1f4e6", "package: a cardboard box in three-quarter view with a pale lit top, a tan front and a darker right side, a brown packing tape strip and a pearl shipping label")
@@ -140,17 +141,16 @@ def _(g):
     I(g, "M 50 89 H 78", PAGE, w=2.2)
 
 
-@sym("1f5f3", "ballot box with ballot: a blue box with a lid seam and a steel lock plate, and a pearl ballot sheet with a green check mark sliding into the dark slot on top")
+@sym("1f5f3", "ballot box with ballot: a blue box seen from slightly above, with a dark slit in its paler lid, a small steel lock on the front and a pearl ballot with a green check mark going into the slit")
 def _(g):
-    box = rr(14, 56, 100, 58, 8)
-    P(g, box, "blue", gloss=True)
-    I(g, "M 12 74 H 116", "#2D32A6", w=1.8, op=0.45, clip=box)
-    P(g, rr(30, 48, 68, 14, 5), "navy", sh=False, flat=True)
-    # cut off inside the slot, whose front lip stays visible below
-    P(g, rr(34, 6, 60, 60, 4), "pearl", hem=True, sh=False, clip=rr(30, 2, 68, 53, 0), bbox=(34, 6, 94, 60))
-    I(g, "M 46 32 L 56 42 L 78 16", "#3BD466", w=6)
-    P(g, rr(56, 68, 16, 20, 4), "steel", sh=True)
-    I(g, Shape().disc(64, 76, 2.6).fill(rr(62.8, 76, 2.4, 7, 1)), INKC)
+    P(g, rpoly([(26.5, 42), (101.5, 42), (115.6, 65.5), (112, 70), (16, 70), (12.4, 65.5)], [4, 4, 0, 0, 0, 0]), dict(highlight="#A8DEFF", core="#7CC6FF", falloff="#4FA4FA", deep="#1D4BB8", bounce="#9CA8FF"), sh=True)
+    I(g, rr(29, 49.5, 70, 8, 4), "#14164F")
+    # cut off inside the slit, whose front edge stays visible below
+    P(g, rr(35, 8, 58, 60, 4), "pearl", hem=True, sh=False, clip=rr(20, 2, 90, 52.5, 0), bbox=(35, 8, 93, 66))
+    I(g, "M 48 31 L 58 41 L 79 17", "#3BD466", w=6)
+    P(g, "M 12 67 A 3 3 0 0 1 15 64 H 113 A 3 3 0 0 1 116 67 V 106 Q 116 116 106 116 H 22 Q 12 116 12 106 Z", "blue", sh=True, gloss=True)
+    P(g, rr(57, 72, 14, 17, 4), "steel", sh=True)
+    I(g, Shape().disc(64, 78.6, 2.3).fill(rr(63, 78.6, 2, 6, 1)), INKC)
 
 
 # ----------------------------------------------------------------- writing
@@ -237,17 +237,15 @@ def _(g):
     g.xf = None
 
 
-@sym("1f58d", "crayon: a red wax crayon with a pearl paper wrapper with two red stripes around it and a cone tip, pointing down and to the left")
+@sym("1f58d", "crayon: a thick red wax crayon in a pale red paper sleeve with a dark ring near each end, a flat butt and a stepped cone with a blunt tip, pointing down and to the left")
 def _(g):
-    g.place = (1.25, 0, 0, 1.25, 64 - 1.25 * 66.5, 64 - 1.25 * 62)
+    g.place = mm(T(-3.2, 2.9), S(1.03, 1.03, 64, 64))
     g.xf = R(45, 64, 64)
-    # spec 12.10: the wax ends 1.5px under both edges of the wrapper
-    wax = round_top(54, 8, 20, 86, 3).replace("M 54 94 ", "M 54 94 V 62.5 H 55.5 V 25.5 H 54 ").replace("V 94 Z", "V 25.5 H 72.5 V 62.5 H 74 V 94 Z")
-    P(g, wax, "red", sh=True, gloss=True, bbox=(54, 8, 74, 92))
-    wrapper = rr(54, 24, 20, 40, 0)
-    P(g, wrapper, "pearl", hem=True, sh=False)
-    I(g, "M 52 33 H 76 M 52 55 H 76", "#C9164B", w=3, op=0.8, clip=wrapper)
-    P(g, "M 54 92 H 74 C 74 104 70 114 64 122 C 58 114 54 104 54 92 Z", "red", sh=True)
+    P(g, rr(52, -6, 24, 20, 3), "red", sh=True)
+    P(g, "M 52 92 H 76 L 69.6 128 Q 69 132 65.5 132 H 62.5 Q 59 132 58.4 128 Z", "red", sh=True)
+    sleeve = rr(49, 4, 30, 90, 3)
+    P(g, sleeve, dict(highlight="#FFC9C2", core="#FF9A92", falloff="#F4606A", deep="#A3163F", bounce="#FF9FB8"), sh=True)
+    I(g, "M 40 14 H 90 M 40 80 H 90", "#A3163F", w=5, clip=sleeve)
     g.xf = None
 
 
@@ -294,19 +292,20 @@ def _(g):
         I(g, f"M {x - 9} 69 H {x + 9}", "#A64E29", w=1.8, op=0.8, clip=clasp)
 
 
-def folder(g, open_):
-    foot = "V 100 Q 118 108 110 108 H 18 Q 10 108 10 100 Z" if open_ else "V 53.5 H 10 Z"   # the closed front hides the foot
-    P(g, f"M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 {foot}", "gold", bbox=(10, 20, 118, 108), sh=True, shine=False)
+def folder(g, open_, back="gold", front="yellow"):
     if open_:
-        P(g, rr(18, 42, 92, 40, 4), "pearl", hem=True, sh=True, shadow=RAMPS["gold"]["deep"])
-        P(g, rpoly([(22, 54), (126, 54), (112, 108), (8, 108)], 7), "yellow", bbox=(8, 54, 126, 108), gloss=True, sh=True)
+        P(g, "M 10 24 Q 10 16 18 16 H 46 L 56 26 H 102 Q 110 26 110 34 V 100 Q 110 110 100 110 H 18 Q 10 110 10 100 Z", back, bbox=(10, 16, 110, 110), sh=True, shine=False)
+        P(g, rr(20, 36, 80, 60, 4), "pearl", hem=True, sh=True, shadow=RAMPS[back]["deep"])
+        lines(g, 30, 90, (47, 57), w=2.6)
+        P(g, rpoly([(30, 66), (124, 66), (104, 110), (10, 110)], [7, 7, 8, 8]), front, bbox=(8, 66, 124, 110), gloss=True, sh=True)
     else:
-        P(g, rr(16, 39, 96, 40, 3), "pearl", hem=True, sh=True, shadow=RAMPS["gold"]["deep"])
-        P(g, rr(10, 46, 108, 62, 8), "yellow", bbox=(10, 40, 118, 108), gloss=True, sh=True)
+        # spec 12.10: the front hides the lower part of the back, which ends under it
+        P(g, "M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 V 53.5 H 10 Z", back, bbox=(10, 20, 118, 108), sh=True, shine=False)
+        P(g, rr(10, 42, 108, 66, 8), front, bbox=(10, 40, 118, 108), gloss=True, sh=True)
 
 
-sym("1f4c1", "file folder: a golden-yellow manila folder with a raised back tab, a lighter front panel and the edge of a pearl sheet between them")(lambda g: folder(g, False))
-sym("1f4c2", "open file folder: a golden-yellow manila folder with its front panel swung open and slanted, and a pearl sheet behind it")(lambda g: folder(g, True))
+sym("1f4c1", "file folder: a closed golden-yellow manila folder with a raised back tab and a lighter front panel")(lambda g: folder(g, False))
+sym("1f4c2", "open file folder: a golden-yellow manila folder with its front panel folded far down and forward, showing a ruled pearl sheet inside")(lambda g: folder(g, True))
 
 
 @sym("1f5c2", "card index dividers: a pearl card file with three coloured tabs, blue, red and yellow, staggered along the top")
@@ -371,13 +370,19 @@ def _(g):
     P(g, rr(76, 72, 12, 12, 3), "red", sh=False, flat=True)
 
 
-@sym("1f4c7", "card index: a pearl index card with a blue tab, a red header line and ruled text lines, with a second card behind it")
+@sym("1f4c7", "card index: a rotary card file seen from the front, a dark stand with a red turning knob at each end holding a ruled pearl card and two more cards behind it, with blue, yellow and red tabs")
 def _(g):
-    P(g, rr(18, 24, 96, 76, 6), "storm", hem=True, sh=True)
-    P(g, round_top(26, 26, 32, 16, 4), "blue", sh=True, flat=True, bbox=(26, 26, 58, 38))
-    P(g, rr(10, 34, 96, 78, 6), "pearl", hem=True, sh=True, shadow=PAPER_SHADE, bbox=(10, 34, 106, 112), gloss=True)
-    I(g, "M 18 54 H 98", "#E53650", w=2.4)
-    lines(g, 18, 98, (68, 82, 96))
+    g.place = mm(T(0, 1.4), S(0.97, 0.97, 64, 64))
+    L(g, "M 14 90 H 114", 7, "steel", sh=False)
+    for x, y, w, ramp, tab in ((26, 22, 76, "blue", 30), (22, 36, 84, "yellow", 74), (18, 50, 92, "red", 26)):
+        P(g, round_top(tab, y - 13, 28, 18, 5), ramp, sh=True, shadow=PAPER_SHADE, flat=True)
+        P(g, rr(x, y, w, 50, 5), "pearl", hem=True, sh=True, shadow=PAPER_SHADE)
+    lines(g, 28, 100, (64, 76), w=3.2)
+    stand = "M 14 90 H 114 V 106 Q 114 116 104 116 H 24 Q 14 116 14 106 Z"
+    P(g, stand, "slate", sh=True)
+    dark_rim(g, stand, op=0.5, k=(1.8, 2.1))
+    for x in (6, 111):
+        P(g, rr(x, 86, 11, 22, 4), "red", sh=True)
 
 
 def chart_card(g):
@@ -560,8 +565,8 @@ def padlock(g, ramp="gold", open_=False, dy=0):
     P(g, rr(60, 84, 8, 20, 3), "plum", sh=False, flat=True)
 
 
-sym("1f512", "locked padlock: a gold padlock body with a pressed edge line, a brushed-steel shackle closed over it and a dark keyhole")(lambda g: padlock(g))
-sym("1f513", "unlocked padlock: a gold padlock body with a pressed edge line, a brushed-steel shackle swung open on one side and a dark keyhole")(lambda g: padlock(g, open_=True))
+sym("1f512", "a gold padlock with a pressed edge line, a brushed-steel shackle closed over it and a dark keyhole")(lambda g: padlock(g))
+sym("1f513", "a gold padlock with a pressed edge line, a brushed-steel shackle swung open on one side and a dark keyhole")(lambda g: padlock(g, open_=True))
 
 
 @sym("1f50f", "locked with pen: a gold padlock with a brushed-steel shackle and a dark fountain pen with a steel nib resting naturally across its lower right")

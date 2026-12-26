@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f3b3 desc-1f3b3">
   <title id="title-1f3b3">Bowling (U+1F3B3)</title>
-  <desc id="desc-1f3b3">Sillymoji bowling: a purple bowling ball with three finger holes in front of two pearl pins with two red stripes around each neck</desc>
+  <desc id="desc-1f3b3">Sillymoji bowling: a purple bowling ball with two finger holes and a thumb hole at its upper right in front of two pearl pins with two red stripes around each neck</desc>
 
   <defs>
     <clipPath id="s1f3b3-p0-mask"><path d="M 30 8.0 C 38.8 8.0 39.9 25.599999999999998 36.6 34.4 C 33.3 43.2 45.400000000000006 58.6 45.400000000000006 78.4 C 45.400000000000006 91.6 38.8 96.0 30 96.0 C 21.2 96.0 14.599999999999998 91.6 14.599999999999998 78.4 C 14.599999999999998 58.6 26.7 43.2 23.4 34.4 C 20.1 25.599999999999998 21.2 8.0 30 8.0 Z" /></clipPath>
@@ -49,13 +49,13 @@
     <g clip-path="url(#s1f3b3-p7-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1f3b3-p7-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1f3b3-p7-bounce)" /></g>
   </g>
   <g id="layer-i10">
-    <circle cx="78" cy="74" r="3.6" fill="#2D1236" />
+    <path d="M 96 60.7 C 98.15 60.7 99.9 62.18 99.9 64 C 99.9 65.82 98.15 67.3 96 67.3 C 93.85 67.3 92.1 65.82 92.1 64 C 92.1 62.18 93.85 60.7 96 60.7 Z" fill="#2D1236" transform="matrix(0.82 0.57 -0.57 0.82 54.07 -43.49)" />
   </g>
   <g id="layer-i11">
-    <circle cx="92" cy="70" r="3.6" fill="#2D1236" />
+    <path d="M 106 69.9 C 108.15 69.9 109.9 71.29 109.9 73 C 109.9 74.71 108.15 76.1 106 76.1 C 103.85 76.1 102.1 74.71 102.1 73 C 102.1 71.29 103.85 69.9 106 69.9 Z" fill="#2D1236" transform="matrix(0.67 0.74 -0.74 0.67 89.32 -54.62)" />
   </g>
   <g id="layer-i12">
-    <circle cx="86" cy="86" r="3.6" fill="#2D1236" />
+    <path d="M 89 74.8 C 91.43 74.8 93.4 76.68 93.4 79 C 93.4 81.32 91.43 83.2 89 83.2 C 86.57 83.2 84.6 81.32 84.6 79 C 84.6 76.68 86.57 74.8 89 74.8 Z" fill="#2D1236" transform="matrix(0.77 0.64 -0.64 0.77 71.6 -38.73)" />
   </g>
   </g>
 </svg>

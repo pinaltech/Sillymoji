@@ -69,17 +69,18 @@ def _(g):
     P(g, Shape().disc(64, 35, 9).fill(rr(47, 47, 34, 28, 8)) + legs, "plum", sh=False, bbox=(47, 26, 81, 102), crown=0.15)
 
 
-@sym("1f10e", "share-alike: a pearl disc with a plum ring around a circular arrow")
+@sym("1f10e", "a pearl disc with a plum ring around a circular arrow")
 def _(g):
     disc_plate(g)
     head = arc_pt(64, 64, 24, 195)
     Z(g, strk(arc(64, 64, 24, 195, 480), 9) + arrowhead(*head, -0.26, 0.97, 18, 13), "plum", bbox=(34, 34, 94, 94), gloss=False, crown=0.15)
 
 
-@sym("1f10f", "non-commercial: a pearl disc with a plum ring around a dollar sign struck by a backslash")
+@sym("1f10f", "a pearl disc with a plum ring around a dollar sign struck by a backslash")
 def _(g):
     disc_plate(g)
-    struck(g, text_shape("$", 64, 64, 58, "cap", 0))
+    # at 45 degrees the slash lies along the spine of the S and hides it
+    struck(g, text_shape("$", 64, 64, 62, "cap", 0), tilt=26, w=6, gap=2.4)
 
 
 @sym("2117", "sound recording copyright: a blue ring around a bold letter P")
@@ -87,7 +88,7 @@ def _(g):
     Z(g, Shape().ring(64, 64, 48, 10) + text_shape("P", 64, 64, 54, "cap", 2.2), "blue", bbox=(12, 12, 116, 116))
 
 
-@sym("211e", "prescription: a bold green letter R whose long diagonal leg is crossed by a short stroke")
+@sym("211e", "a bold green letter R whose long diagonal leg is crossed by a short stroke")
 def _(g):
     r_ = strk("M 34 102 V 20 H 58 C 74 20 84 29 84 42 C 84 55 74 64 58 64 H 34", 13)
     Z(g, r_ + ln(55, 64, 100, 113, 13) + ln(96, 82, 69, 107, 13), "green", bbox=(26, 12, 108, 120))
@@ -114,19 +115,19 @@ def _(g):
 symlib.GLYPHS["\u3004"] = (1000, "M697 -794V-595C697 -556 697 -465 611 -465C537 -465 525 -536 525 -554H474V-329C462 -335 448 -343 422 -343C357 -343 308 -294 308 -230C308 -182 332 -159 362 -125C385 -99 387 -86 387 -76C387 -41 363 -16 330 -16C252 -16 91 -168 91 -380C91 -606 274 -789 500 -789V-840C243 -840 40 -635 40 -380C40 -151 209 37 331 37C404 37 441 -19 441 -74C441 -115 421 -137 404 -154C373 -185 359 -203 359 -232C359 -259 382 -287 417 -287C463 -287 477 -250 474 -203H525C525 -448 525 -447 525 -447C546 -431 566 -417 607 -417C641 -417 684 -429 713 -463C742 -497 749 -532 749 -594V-703C850 -627 909 -513 909 -380C909 -158 728 29 500 29V80C754 80 960 -123 960 -380C960 -564 855 -721 697 -794Z")
 
 
-@sym("3004", "Japanese industrial standard mark: a heavy blue broken circle with a stylised monogram running through it")
+@sym("3004", "the Japanese industrial standard sign, a heavy blue broken circle with a stylised monogram running through it")
 def _(g):
     Z(g, text_shape("\u3004", 64, 64, 106, "box", 2.6), "blue", bbox=(8, 8, 120, 120))
 
 
-@sym("26fb", "Japanese bank map symbol: a thick gold weight shape, rounded top and bottom with a half-round notch in each side")
+@sym("26fb", "the map symbol for a bank, a thick gold weight shape, rounded top and bottom with a half-round notch in each side")
 def _(g):
     fundo = ("M 16 36 C 18 19 38 14 64 14 C 90 14 110 19 112 36 C 97 39 89 50 89 64 C 89 78 97 89 112 92 "
              "C 110 109 90 114 64 114 C 38 114 18 109 16 92 C 31 89 39 78 39 64 C 39 50 31 39 16 36 Z")
     Z(g, strk(fundo, 12), "gold", bbox=(10, 8, 118, 120), shine=False)
 
 
-@sym("26fc", "headstone: a grey-blue rounded gravestone with an engraved cross and two cracks on a grassy mound with a few blades of grass")
+@sym("26fc", "a grey-blue rounded gravestone with an engraved cross and two cracks on a grassy mound with a few blades of grass")
 def _(g):
     stone = "M 30 112 V 42 C 30 6 98 6 98 42 V 112 Z"
     P(g, stone, "storm", hem=True, sh=False, bbox=(30, 14, 98, 112))
@@ -147,7 +148,7 @@ for _cp, _ch, _n in ((0x1F260, "福", "Fu (fortune)"), (0x1F261, "祿", "Lu (pro
         ball(g, 64, 64, 56, "red", sh=False, crown=0.6)
         Z(g, Shape().ring(64, 64, 47, 4), "gold", bbox=(14, 14, 114, 114), shine=False)
         P(g, text_shape(ch, 64, 64, fit[0], "box", fit[1]), "gold", sh=False, bbox=(14, 14, 114, 114), shine=False)
-    sym(f"{_cp:x}", f"rounded symbol for {_n}: a red medallion with a thin gold ring and the gold character {_ch}")(_med)
+    sym(f"{_cp:x}", f"a red medallion with a thin gold ring and the gold character {_ch}, {_n}")(_med)
 
 
 # ------------------------------------------------------------------------------ 3. Egyptian hieroglyphs
@@ -155,7 +156,7 @@ for _cp, _n in ((0x13080, "eye of Horus"), (0x132F9, "ankh"), (0x131FC, "five-po
                 (0x1318F, "frog"), (0x13188, "lizard"), (0x13189, "turtle"), (0x1319D, "fish")):
     def _hi(g, ch=chr(_cp)):
         hiero.tile(g, ord(ch))
-    sym(f"{_cp:x}", f"egyptian hieroglyph {_n}: a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)
+    sym(f"{_cp:x}", "a satin gold hieroglyph on a lapis-blue rounded tablet")(_hi)
 
 
 # ------------------------------------------------------------------------------ 4. minor bodies
@@ -201,18 +202,18 @@ for _cp, _n in ((0x2BF0, "eris"), (0x2BF2, "sedna")):
 
 
 # ------------------------------------------------------------------------------ 5. status, ornaments & oddities
-@sym("26ad", "marriage: two interlocked gold rings")
+@sym("26ad", "two interlocked gold rings")
 def _(g):
     Z(g, Shape().ring(46, 64, 26, 10) + Shape().ring(82, 64, 26, 10), "gold", bbox=(10, 28, 118, 100))
 
 
-@sym("26ae", "divorce: two separated gold rings with a red slash between them")
+@sym("26ae", "two separated gold rings with a red slash between them")
 def _(g):
     Z(g, Shape().ring(34, 64, 22, 10) + Shape().ring(94, 64, 22, 10), "gold", bbox=(2, 32, 126, 96))
     Z(g, ln(52, 96, 76, 32, 9), "red", bbox=(48, 28, 80, 100))
 
 
-@sym("26af", "unmarried partnership: two gold rings joined by a short bar")
+@sym("26af", "two gold rings joined by a short bar")
 def _(g):
     Z(g, Shape().ring(34, 64, 22, 10) + Shape().ring(94, 64, 22, 10) + ln(50, 64, 78, 64, 10), "gold", bbox=(2, 32, 126, 96))
 
@@ -511,7 +512,7 @@ def tarot(g, i):
 
 
 for _i in range(22):
-    sym(f"{0x1F0E0 + _i:x}", f"tarot {'trump ' + ROMAN[_i] + ', ' if _i else ''}{TRUMPS[_i]}: a pearl tarot card with a gold frame, a plum Roman numeral and a picture of the trump's theme")(lambda g, i=_i: tarot(g, i))
+    sym(f"{0x1F0E0 + _i:x}", f"a pearl tarot card with a gold frame, the plum numeral {ROMAN[_i]} and a picture of its theme, {'the ' if _i == 0 else ''}{TRUMPS[_i]}")(lambda g, i=_i: tarot(g, i))
 
 
 # ------------------------------------------------------------------------------ 7. retro arcade sprites (pixel art)
@@ -613,8 +614,8 @@ sp(0x1CC50, "alien crab stepping right", CRAB_R, "orange", eye="o")
 sp(0x1CC51, "alien crab stepping left", CRAB_R, "orange", flip=True, eye="o")
 sp(0x1CC52, "alien spider crouching", SPIDER_C, "pink", eye="o")
 sp(0x1CC53, "alien spider spread", SPIDER_S, "pink", eye="o")
-sp(0x1CC54, "alien monster step 1", OCTO_1, "lime", eye="o")
-sp(0x1CC55, "alien monster step 2", OCTO_2, "lime", eye="o")
+sp(0x1CC54, "alien monster step-1", OCTO_1, "lime", eye="o")
+sp(0x1CC55, "alien monster step-2", OCTO_2, "lime", eye="o")
 for _k, _n in enumerate(("left-pointing", "up-pointing", "right-pointing", "down-pointing")):
     _r = (3, 0, 1, 2)[_k]
     sp(0x1CC56 + _k, f"{_n} rocket ship", ROCKET, "steel", rot=_r, pal={"#": "hull", "o": "red", "e": "glass", "f": "yellow"})

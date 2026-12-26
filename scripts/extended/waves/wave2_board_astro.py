@@ -158,7 +158,7 @@ def _(g):
     Z(g, s, "blue", bbox=(21, 21, 107, 107))
 
 
-@sym("1f6c8", "circled information: a blue ball with a plump pearl lowercase i")
+@sym("1f6c8", "a blue ball with a plump pearl lowercase i")
 def _(g):
     ball(g, 64, 64, 56, "blue", sh=False, crown=0.6)
     P(g, circ(64, 34, 8.5), "pearl", sh=False, bbox=(55, 25, 73, 43), gloss=False, flat=True)
@@ -251,7 +251,7 @@ def _(g):
     Z(g, mars(42, 62, 18, 30, 9, 15) + mars(66, 88, 18, 30, 9, 15), "blue", bbox=(20, 20, 112, 110))
 
 
-@sym("26a4", "male and female sign: a pink venus ring with a stem and cross interlocked with a blue mars ring with an arrow")
+@sym("26a4", "a pink venus ring with a stem and cross interlocked with a blue mars ring with an arrow")
 def _(g):
     Z(g, venus(42, 44, 20, 46), "pink", bbox=(13, 15, 71, 116))
     Z(g, mars(76, 76, 20, 34, 9, 16), "blue", bbox=(48, 22, 112, 106))

@@ -72,21 +72,26 @@ def _(g):
     I(g, "M 64 85 V 91 M 50 90 Q 57 97 64 91 Q 71 97 78 90", INKC, w=3.0)
 
 
-@sym("1f43a", "wolf: a grey-violet canine head with pointed upright ears, a dark forehead blaze, angular furry cheek tufts, sweeping white lower face fur leaving a dark widow's-peak brow, a tapered muzzle with a plum nose and glossy eyes")
+@sym("1f43a", "wolf: a grey-violet wolf head with broad triangular ears that continue the outline of the skull, a dark forehead blaze, dark brows dropping toward the nose, angular cheek tufts, white lower face fur, a long pale muzzle with a large plum nose and glossy eyes")
 def _(g):
-    for s in (-1, 1):
-        ear_pt(g, 64 + s * 28, 36, 28, 36, s * 10, "fur_gray", "white_fur")
     # Cheek tufts and chin shared by head and mask, so no grey sliver shows outside the white fur
     jaw = ("C 119 77 114 80 109 82 C 113 86 112 90 108 94 C 97 106 80 116 64 116 C 48 116 31 106 20 94 C 16 90 15 86 19 82 C 14 80 9 77 10 74")
-    hd = f"M 16 62 C 16 34 38 24 64 24 C 90 24 112 34 112 62 C 113 67 116 70 118 74 {jaw} C 12 70 15 67 16 62 Z"
-    P(g, hd, "fur_gray", bbox=(10, 24, 118, 116), gloss=True, crown=0.65)
+    hd = ("M 16 62 C 13 46 13.6 28 19 11.6 C 20.2 8 24 7.4 26.8 10 C 34 17 41 23 47.6 28 C 58 25.4 70 25.4 80.4 28 C 87 23 94 17 101.2 10 C 104 7.4 107.8 8 109 11.6 C 114.4 28 115 46 112 62 C" + f" 113 67 116 70 118 74 {jaw} C 12 70 15 67 16 62 Z")
+    P(g, hd, "fur_gray", bbox=(10, 12, 118, 116), gloss=True, crown=0.65)
+    for s in (-1, 1):
+        P(g, rpoly([(64 + s * 42.6, 45), (64 + s * 38.6, 19), (64 + s * 21, 32.6)], [3, 3.4, 3]), "white_fur", sh=False, flat=True)
     # Continuous sweeping lower facial fur leaving a classic dark widow's-peak brow dipping between the eyes
     mask_d = f"M 10 74 C 24 64 40 60 52 68 C 58 72 62 72 64 66 C 66 72 70 72 76 68 C 88 60 104 64 118 74 {jaw} Z"
     P(g, mask_d, "white_fur", hem=True, sh=False, bbox=(10, 60, 118, 116), clip=hd, crown=0.45)
     soft(g, tuft_d(44, 84, 20, 35, [(51.6, 41), (57.6, 48.6), (64, 56), (70.8, 47.4), (76.6, 41.6)]), "#4A3B61", 0.27, 0.7, clip=hd)
-    eyes(g, 60, 19.5, 7.6)
-    nose(g, 64, 83, 8.5, 6.0)
-    I(g, "M 64 89 V 96 M 53 101 Q 64 108 75 101", INKC, w=2.8)
+    # long muzzle standing off the face, with the brow dropping toward it
+    snout = "M 64 66 C 70 66 72.6 72 75 79 C 79 86 84 90 83 98 C 81 109 73 114 64 114 C 55 114 47 109 45 98 C 44 90 49 86 53 79 C 55.4 72 58 66 64 66 Z"
+    P(g, snout, "white_fur", sh=True, bbox=(44, 60, 84, 114), crown=0.7, shadow=PAPER_SHADE)
+    eyes(g, 61, 21, 7.4)
+    for s in (-1, 1):
+        I(g, f"M {64 + s * 10.6} 56.4 C {64 + s * 14} 51.4 {64 + s * 23} 49 {64 + s * 32} 50 C {64 + s * 28} 52.2 {64 + s * 23.6} 53.6 {64 + s * 18.6} 56 C {64 + s * 15} 58 {64 + s * 12} 59.6 {64 + s * 10.6} 56.4 Z", "#77809F")
+    nose(g, 64, 84, 11.4, 8.2)
+    I(g, "M 64 92 V 99 M 53 102 Q 58.6 107 64 99 Q 69.4 107 75 102", INKC, w=2.8)
 
 
 @sym("1f98a", "fox: an orange triangular-cheeked head with big pointed dark-tipped ears, light-mode-safe white lower cheeks and a narrow chin, a plum nose and glossy eyes")
@@ -275,14 +280,15 @@ def _(g):
     I(g, ell(71.5, 94, 3.0, 2.3), "#1E1129")
 
 
-@sym("1face", "moose: a warm brown moose head with broad grooved palmate antlers, a tuft of forehead hair, elongated outward-angled moose ears with tan inners, a smoothly rounded bulbous lower muzzle with dark comma nostrils and glossy eyes")
+@sym("1face", "moose: a warm brown moose head with broad grooved palmate antlers on short thick beams rooted in the skull, a tuft of forehead hair, elongated outward-angled moose ears with tan inners, a smoothly rounded bulbous lower muzzle with dark comma nostrils and glossy eyes")
 def _(g):
     for s in (-1, 1):
         # Broad palmate antlers safely inside x=8..120
         pts = [(20, 40), (36, 37), (49, 35), (55, 25), (48, 25), (50, 14), (42, 22), (40, 11), (34, 22), (29, 13), (25, 26), (20, 30)]
-        sh_ = Shape().fill(rpoly([(64 + s * x, y) for x, y in (pts if s > 0 else pts[::-1])], 3.2))
-        P(g, sh_, "wood", sh=True, gloss=True, bbox=(8, 10, 120, 42))
-        I(g, hairs([(64 + s * x0, y0, 64 + s * x1, y1, 2.6, s * b) for x0, y0, x1, y1, b in
+        beam = bez_pts((64 + s * 10, 42), (64 + s * 17, 40), (64 + s * 20, 35), (64 + s * 29, 30.6), 8)
+        sh_ = Shape().fill(ribbon_d(beam, 9, 9)).fill(rpoly([(64 + s * x, y - 3) for x, y in (pts if s > 0 else pts[::-1])], 3.2))
+        P(g, sh_, "wood", sh=True, gloss=True, bbox=(8, 7, 120, 39))
+        I(g, hairs([(64 + s * x0, y0 - 3, 64 + s * x1, y1 - 3, 2.6, s * b) for x0, y0, x1, y1, b in
                     ((24, 36.4, 50, 28, 1), (23, 34.6, 46, 20.5, 0.8), (22.6, 33, 38.6, 17, 0.6))], pointed=True), "#6E3A26", op=0.55)
         # Longer outward-angled leaf-shaped moose ears with warm tan inners (not bright pink bear ears!)
         ear_pt(g, 64 + s * 25, 48, 17, 26, s * 62, "brown", "sand")
@@ -443,7 +449,7 @@ def _(g):
     whiskers(g, 64, 94, 24, 5.5, 14)
 
 
-@sym("1f43b", "bear face: a brown round head with round ears with tan inners, a cream muzzle with whisker dots, a big plum nose and a smile, and glossy eyes")
+@sym("1f43b", "a brown round head with round ears with tan inners, a cream muzzle with whisker dots, a big plum nose and a smile, and glossy eyes")
 def _(g):
     for s in (-1, 1):
         ear_rd(g, 64 + s * 36, 30, 16, "brown", "sand")
@@ -485,7 +491,7 @@ def _(g):
     I(g, "M 52 96 Q 64 104 76 96", INKC, w=2.8)
 
 
-@sym("1f43c", "panda face: a light-mode-safe white round head with dark rim-lit round ears, tilted eye patches around glossy eyes, a dark nose and a smile")
+@sym("1f43c", "a light-mode-safe white round head with dark rim-lit round ears, tilted eye patches around glossy eyes, a dark nose and a smile")
 def _(g):
     for s in (-1, 1):
         cx = 64 + s * 38

@@ -8,6 +8,7 @@ PAGE = "#A7B2DB"
 
 
 RAMPS["cheese_c"] = dict(highlight="#FFFBD0", core="#FFEC82", falloff="#FFD046", deep="#E0A02E", bounce="#FFB07A")
+CERAMIC = dict(highlight="#FFFFFF", core="#F6F7FF", falloff="#C3CCEC", deep="#8794C8", bounce="#B9C3EE")
 RAMPS["mint_t"] = dict(highlight="#F2FFF6", core="#BDF3DA", falloff="#8FE0C2", deep="#5CC0A4", bounce="#C8FFF0")
 RAMPS["mint_s"] = dict(highlight="#B8F0DA", core="#7DD6BA", falloff="#4DB59C", deep="#2A8F7E", bounce="#A8F0E4")
 RAMPS["wash"] = dict(highlight="#FFF08A", core="#FFD53A", falloff="#F7B528", deep="#D98A1E", bounce="#FFB07A")
@@ -76,18 +77,18 @@ def _(g):
     I(g, "M 18 108 L 58 108 L 48 117 L 12 117 Z", "#FFE98A", op=0.75)
 
 
-@sym("1f6cf", "bed: a wooden bed in side view with a tall headboard at the left, a pearl mattress, a blue blanket with its top edge folded over and a pink pillow")
+@sym("1f6cf", "bed: a wooden bed in side view with a tall headboard at the left, a lower footboard at the right, a pearl mattress, a blue blanket with its top edge folded over and a pink pillow")
 def _(g):
     g.place = T(0, -9)
     P(g, rr(8, 34, 14, 78, 5), "wood", sh=True, gloss=True)
-    P(g, rr(108, 66, 12, 46, 4), "wood", sh=True)
-    P(g, rr(14, 72, 104, 18, 5), "wood", sh=True)
-    P(g, rr(20, 54, 94, 24, 8), "pearl", hem=True, sh=True, shadow=RAMPS["wood"]["deep"])
-    P(g, "M 44 56 H 112 Q 118 56 118 62 V 80 H 44 Z", "blue", sh=True, bbox=(44, 56, 118, 80), gloss=True)
-    I(g, "M 56.4 56 V 80 H 44 V 56 Z", "#1D4BB8", op=0.35)
-    I(g, "M 55 56 V 80 H 44 V 56 Z", "#8FD0FF")
-    P(g, rr(22, 46, 28, 18, 8), "pink", sh=True, shadow=PAPER_SHADE, gloss=True)
-    P(g, rr(14, 88, 8, 24, 3), "wood", sh=False)
+    P(g, rr(14, 74, 100, 16, 3), "wood", sh=True)
+    P(g, rr(20, 56, 92, 22, 7), "pearl", hem=True, sh=True, shadow=RAMPS["wood"]["deep"])
+    blanket = "M 46 54 H 104 Q 112 54 112 62 V 82 H 46 Z"
+    P(g, blanket, "blue", sh=True, bbox=(44, 54, 118, 82), gloss=True)
+    I(g, "M 58.4 50 V 84 H 44 V 50 Z", "#1D4BB8", op=0.35, clip=blanket)
+    I(g, "M 57 50 V 84 H 44 V 50 Z", "#8FD0FF", clip=blanket)
+    P(g, rr(22, 44, 28, 18, 8), "pink", sh=True, shadow=PAPER_SHADE, gloss=True)
+    P(g, rr(107, 54, 13, 58, 5), "wood", sh=True)
 
 
 @sym("1f6cb", "couch and lamp: a wide purple sofa seen straight on with a tall back, two back cushions, two seat cushions with their tops showing, padded arms and wooden feet, and a lit floor lamp standing behind its right end")
@@ -130,15 +131,17 @@ def _(g):
     P(g, seat, "sand", sh=False, gloss=True, bbox=(20, 56, 108, 68))
     I(g, "M 10 60 H 118 M 10 64 H 118", "#A8702E", w=1.1, op=0.4, clip=seat)
 
-@sym("1f6bd", "toilet: a pearl toilet in side view with a tall tank at the back, a flush handle, a round bowl with a seat and a base")
+@sym("1f6bd", "toilet: a white toilet in side view with the tank standing on the back of the bowl, a flush handle, a raised lid, an open seat ring round blue water and one ceramic body running down to a wide foot")
 def _(g):
-    P(g, rr(14, 12, 40, 54, 6), "pearl", hem=True, sh=True)
-    P(g, rr(8, 8, 52, 10, 5), "pearl", hem=True, sh=False)
-    P(g, rr(52, 20, 12, 5, 2), "steel", sh=False)
-    P(g, "M 40 62 H 118 C 118 84 104 96 84 98 L 82 112 H 52 L 50 98 C 40 94 38 76 40 62 Z", "pearl", hem=True, bbox=(38, 62, 118, 112), gloss=True)
-    P(g, ell(80, 62, 40, 9), "pearl", hem=True, sh=False)
-    P(g, ell(80, 62, 30, 5), "glass", sh=False, flat=True)
-    P(g, rr(46, 110, 42, 8, 3), "pearl", hem=True, sh=True)
+    P(g, rr(12, 16, 30, 60, 5), CERAMIC, sh=True)
+    P(g, rr(8, 9, 38, 11, 4), CERAMIC, hem=True, sh=True)
+    P(g, rr(41, 25, 10, 5, 2), "steel", sh=False)
+    body = "M 12 70 H 119 C 119 88 108 98 92 101 C 89 104 90 109 92 114 Q 93 119 88 119 H 34 Q 29 119 29 114 V 104 C 29 95 12 92 12 80 Z"
+    P(g, body, CERAMIC, hem=True, sh=True, bbox=(10, 62, 122, 122))
+    P(g, Shape().fill(ell(58, 48, 9, 26)).tf(R(9, 58, 48)), CERAMIC, hem=True, sh=True)
+    P(g, ell(84, 70, 36, 11), CERAMIC, hem=True, sh=True)
+    P(g, ell(84, 70, 27, 7), "blue", sh=False, flat=True)
+    P(g, "M 58 71.5 Q 84 66 110 71.5 C 106 79 62 79 58 71.5 Z", "glass", sh=False, flat=True)
 
 
 @sym("1faa0", "plunger: a small red rubber cup with a folded rim on the end of a long straight wooden handle, tilted slightly")

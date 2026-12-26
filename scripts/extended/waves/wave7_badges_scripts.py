@@ -267,6 +267,13 @@ def _(g):
 
 
 # ------------------------------------------------------------------------------ Mayan numerals U+1D2E0-1D2F3
+
+
+def _mayan_look(n):
+    marks = [f"{('one', 'two', 'three', 'four')[k - 1]} {word}{'s' if k > 1 else ''}" for k, word in ((n % 5, "dot"), (n // 5, "bar")) if k]
+    return (" over ".join(marks) + " in brick red" if marks else "a brick-red shell glyph") + " on a sand stone tablet"
+
+
 for _n in range(20):
     def _my(g, n=_n):
         P(g, rr(8, 8, 112, 112, 26), "sand", hem=False, sh=True, bbox=(8, 8, 120, 120), gloss=True, crown=0.5)
@@ -289,7 +296,7 @@ for _n in range(20):
         for _ in range(bars):
             P(g, rr(18.5, y - 8, 91, 16, 8), "brick", sh=False, bbox=(18.5, y - 8, 109.5, y + 8), gloss=True)  # as wide as four dots
             y += 24
-    sym(f"{0x1D2E0 + _n:x}", f"mayan numeral {_n}: " + ("a brick-red shell glyph" if _n == 0 else f"{_n // 5} bar(s) and {_n % 5} dot(s)") + " on a sand stone tablet")(_my)
+    sym(f"{0x1D2E0 + _n:x}", _mayan_look(_n))(_my)
 
 # ------------------------------------------------------------------------------ circled & negative circled numbers
 # blue like 11-50 (246A-2473, 3251-325F, 32B1-32BF)

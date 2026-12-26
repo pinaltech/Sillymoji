@@ -121,15 +121,16 @@ def _(g):
     wheel(g, 34, 92), wheel(g, 98, 92)
 
 
-@sym("1f3ce", "racing car: a low red wedge in side view with a small cockpit, a white race number roundel, front and rear wings and big wheels")
+@sym("1f3ce", "racing car: a low red wedge in side view with a small cockpit, a white race number roundel, a yellow rear wing on two short steel struts, a dark front wing and rear bumper and big wheels")
 def _(g):
     g.xf = T(0, -12)
-    L(g, "M 106 50 L 108 82 M 115 50 L 114 82", 5, "slate", sh=False)
-    P(g, "M 6 92 Q 8 78 26 74 L 52 62 Q 62 50 80 52 L 92 66 L 112 70 Q 122 72 122 92 Z", "red", bbox=(6, 50, 122, 92), gloss=True)
+    L(g, "M 104 56 L 105 76 M 113 56 V 78", 5, "steel", sh=False)
+    P(g, rr(104, 76, 18, 17, 4), "slate", sh=False)
+    P(g, "M 6 92 Q 8 78 26 74 L 52 62 Q 62 50 80 52 L 92 66 L 110 69 Q 118 71 118 80 V 88 Q 118 92 114 92 Z", "red", bbox=(6, 50, 122, 92), gloss=True)
     P(g, rpoly([(58, 62), (68, 52), (82, 54), (88, 66), (66, 66)], 3), "glass", sh=False)
     P(g, circ(66, 80, 8.5), "pearl", sh=False, hem=True)
     I(g, Shape().glyphs("7", 66, 80, 8, grow=0.3), INKC)
-    P(g, rpoly([(99, 42), (122, 40), (122, 52), (101, 52)], 3), "slate", sh=True)
+    P(g, rpoly([(94, 47), (122, 43), (122, 57), (96, 57)], 3), "yellow", sh=True, shadow=RAMPS["red"]["deep"])
     P(g, rr(8, 84, 22, 5, 2.5), "yellow", sh=False, flat=True)
     wheel(g, 41, 94, 15), wheel(g, 98, 94, 16)
     P(g, rr(5, 89, 24, 8, 3.5), "slate", sh=True)
@@ -192,27 +193,26 @@ def _(g):
     wheel(g, 30, 96), wheel(g, 98, 96)
 
 
-@sym("1f69b", "articulated lorry: an orange cab with a glass window at the left coupled to a very long panelled pearl trailer with an orange stripe")
+@sym("1f69b", "articulated lorry: a tall orange tractor unit with a glass window at the left, coupled by a dark chassis across an open gap to a long panelled pearl trailer with an orange stripe, on four wheels")
 def _(g):
-    ground(g)
-    trailer = rr(38, 32, 84, 62, 4)
-    cab = rr(5, 46, 40, 50, 10)
-    P(g, trailer, "pearl", hem=True, bbox=(38, 32, 122, 94))
-    seam(g, "M 59 33.5 V 80 M 80 33.5 V 80 M 101 33.5 V 80 M 39.5 80 H 120.5", color="#A7B2DB", op=0.55)
-    shade = Shape().fill(cab).tf(T(1, 1.8))
-    soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=trailer)
-    stripe(g, trailer, 58, 7, "orange", 38, 84)
-    soft(g, shade, RAMPS["orange"]["deep"], 0.22, 1.6, clip=rr(38, 58, 84, 7, 0))
-    P(g, rr(30, 34, 5, 18, 2), "steel", sh=False)
-    P(g, cab, "orange", gloss=True, shadow=None)
-    P(g, rpoly([(10, 70), (17, 54), (38, 54), (38, 70)], 3), "glass", sh=False)
-    seam(g, "M 5.8 74 H 44.2")
-    I(g, rr(31, 77, 8, 2.6, 1.3), "#26111F", op=0.35)
-    P(g, rr(6, 78, 8, 9, 3), "yellow", sh=False, flat=True)
-    P(g, rr(114, 69, 7, 9, 3), "red", sh=False, flat=True)
-    arch(g, 26, 96, 12, clip=cab)
-    I(g, rr(65, 81, 56, 30, 15), "#26111F", op=0.88, clip=trailer)
-    wheel(g, 26, 96, 12), wheel(g, 80, 96, 12), wheel(g, 106, 96, 12)
+    g.xf = T(0, -5)
+    trailer = rr(41, 36, 82, 44, 4)
+    cab = "M 5 62 L 12 42 Q 14 36 20 36 H 31 Q 35 36 35 40 V 90 H 9 Q 5 90 5 86 Z"
+    P(g, rr(22, 82, 46, 8, 2), "slate", sh=False)
+    P(g, Shape().fill(rr(64, 79, 58, 6, 1)).fill(rr(68, 84, 4, 12, 1)), "slate", sh=False)
+    P(g, trailer, "pearl", hem=True, bbox=(41, 36, 123, 80))
+    seam(g, "M 57.4 37.5 V 78.5 M 73.8 37.5 V 78.5 M 90.2 37.5 V 78.5 M 106.6 37.5 V 78.5", color="#A7B2DB", op=0.55)
+    stripe(g, trailer, 58, 8, "orange", 5, 118)
+    P(g, cab, "orange", bbox=(5, 36, 35, 90))
+    P(g, rpoly([(9.5, 62), (15, 43), (29, 43), (29, 62)], 3), "glass", sh=False)
+    seam(g, "M 5.7 67 H 34.3")
+    I(g, rr(24, 70, 7, 2.6, 1.3), "#26111F", op=0.35)
+    P(g, rr(5, 72, 7, 8, 3), "yellow", sh=False, flat=True)
+    P(g, rr(116, 71, 7, 7, 2), "red", sh=False, flat=True)
+    arch(g, 19, 95, 10, clip=cab)
+    for x in (19, 53, 92, 113):
+        wheel(g, x, 95, 10)
+    g.xf = None
 
 
 @sym("1f69c", "tractor: a green side view with a glass cab at the right, a long vented hood with a steel exhaust, a huge treaded rear wheel and a small front wheel")
@@ -292,35 +292,43 @@ def grille(g, x, y, w, h):
     I(g, " ".join(f"M {x + 3} {f(y + h * k)} H {x + w - 3}" for k in (0.36, 0.68)), "#9A7E98", w=1.4, op=0.6)
 
 
-def front_view(g, ramp):
-    P(g, rr(26, 90, 15, 25, 4), "slate", sh=True)
-    P(g, rr(87, 90, 15, 25, 4), "slate", sh=True)
-    for x in (15, 99):
-        P(g, rr(x, 50, 14, 14, 3), ramp, sh=False)
-    P(g, rr(22, 22, 84, 74, 16), ramp, gloss=True)
-    windscreen(g, 30, 30, 68, 32, 9)
-    grille(g, 46, 70, 36, 11)
-    P(g, circ(34, 74, 7), "cream" if ramp == "yellow" else "yellow", sh=False, flat=True)
-    P(g, circ(94, 74, 7), "cream" if ramp == "yellow" else "yellow", sh=False, flat=True)
-    P(g, rr(24, 90, 80, 9, 4), "steel", sh=False)
+def front_view(g, ramp, roof=None, band=None):
+    """Saloon from the front: a narrow cabin on a wide body. `roof` draws what stands on the cabin, `band` is a livery ramp."""
+    box = (8, 26, 120, 98)
+    for x in (17, 90):
+        P(g, rr(x, 80, 21, 26, 5), "slate", sh=True)
+    for x in (9, 103):
+        P(g, rr(x, 44, 16, 12, 5), ramp, sh=False, bbox=box)
+    if roof:
+        roof()
+    P(g, rpoly([(20, 66), (32, 26), (96, 26), (108, 66)], [4, 12, 12, 4]), ramp, bbox=box)
+    body = rpoly([(8, 56), (120, 56), (120, 94), (8, 94)], [18, 18, 3, 3])
+    P(g, body, ramp, bbox=box, shadow=None)
+    glass = rpoly([(29, 58), (38, 34), (90, 34), (99, 58)], 5)
+    P(g, glass, "glass", sh=False, crown=0.5)
+    I(g, "M 48 58.5 L 60 51 M 70 58.5 L 82 51", "#26111F", w=1.8, op=0.6, clip=glass)
+    seam(g, "M 36 58.7 Q 38 65 45.6 70 M 92 58.7 Q 90 65 82.4 70", w=1.5, op=0.4, color=RAMPS[ramp]["deep"])
+    grille(g, 45, 69, 38, 11.5)
+    for x in (24.5, 103.5):
+        P(g, ell(x, 74, 9, 7), "cream" if ramp == "yellow" else "yellow", sh=False, flat=True)
+    if band:
+        stripe(g, body, 83, 12, band, 8, 112)
+    P(g, rr(8, 88, 112, 10, 5), "steel", sh=False)
 
 
-@sym("1f698", "oncoming automobile: a red car seen from the front with a wide windshield, wipers, two yellow headlights, a dark slatted grille and a silver bumper")
+@sym("1f698", "oncoming automobile: a low red saloon seen from the front with a narrow cabin, a windshield with wipers, side mirrors, two yellow headlights, a dark slatted grille and a silver bumper")
 def _(g):
     front_view(g, "red")
 
 
-@sym("1f696", "oncoming taxi: a yellow car seen from the front with a TAXI roof sign, a windshield, wipers, headlights, a slatted grille and a bumper")
+@sym("1f696", "oncoming taxi: a low yellow saloon seen from the front with a TAXI sign on its narrow cabin, a windshield with wipers, side mirrors, cream headlights, a slatted grille and a silver bumper")
 def _(g):
-    front_view(g, "yellow")
-    taxi_sign(g, 46, 8, 36, 15)
+    front_view(g, "yellow", lambda: taxi_sign(g, 45, 10, 38, 15, tuck=6))
 
 
-@sym("1f694", "oncoming police car: a blue car with a white lower panel seen from the front with a red-and-blue light bar, a windshield, wipers and a slatted grille")
+@sym("1f694", "oncoming police car: a low blue saloon seen from the front with a red-and-blue light bar on its narrow cabin, a windshield with wipers, side mirrors, two yellow headlights, a slatted grille, a white band and a silver bumper")
 def _(g):
-    light_bar(g, 44, 10, 40, 15)
-    front_view(g, "blue")
-    stripe(g, rr(22, 22, 84, 74, 16), 82, 7, "pearl", 22, 84)
+    front_view(g, "blue", lambda: light_bar(g, 45, 15, 38, 16), band="pearl")
 
 
 @sym("1f68d", "oncoming bus: a tall orange bus seen from the front with a lit destination sign, a big windshield with wipers, round headlights, a slatted grille and a silver bumper")
@@ -337,24 +345,25 @@ def _(g):
     P(g, rr(22, 98, 84, 8, 3), "steel", sh=False)
 
 
-@sym("2708", "airplane: a periwinkle-blue airliner seen from above flying up and to the right, with swept wings, tailplane, two blue engines and a dark cockpit window")
+@sym("2708", "airplane: a white airliner seen from above flying up and to the right, with a tapered hull, swept blue wings and tailplane, two periwinkle engines, a blue fin and a dark cockpit window")
 def _(g):
-    body = dict(highlight="#E3EAFF", core="#AFC0F2", falloff="#7B90D8", deep="#4C5CA8", bounce="#9CA8FF")
+    wing = dict(highlight="#6FB8FF", core="#4E93F5", falloff="#3568E0", deep="#2B46B0", bounce="#858FFF")
+    pale = dict(highlight="#FFFFFF", core="#EDF0FC", falloff="#C8D0F0", deep="#A3AFDF", bounce="#C5CCE6")  # pure pearl fades on white at 16px
+    engine = dict(highlight="#C9D6FF", core="#93A8EA", falloff="#6B82D2", deep="#4C5CA8", bounce="#9CA8FF")
     g.xf = mm(R(45, 64, 64), S(0.91, 0.91, 64, 64))
-    for x in (33, 95):
-        P(g, rr(x - 8, 45, 16, 30, 8), "blue", sh=True)
+    for x in (34, 94):
+        P(g, rr(x - 7, 46, 14, 26, 6.5), engine, sh=True)
     sil = Shape()
-    for d in ("M 57 46 L 7 78 Q 4 80 4 84 V 91 L 57 77 Z", "M 71 46 L 121 78 Q 124 80 124 84 V 91 L 71 77 Z",
-              "M 58 95 L 38 109 Q 36 111 36 113 V 119 L 64 111 Z", "M 70 95 L 90 109 Q 92 111 92 113 V 119 L 64 111 Z"):
+    for d in ("M 60 42 L 7 78 Q 4 80 4 84 V 91 L 60 77 Z", "M 68 42 L 121 78 Q 124 80 124 84 V 91 L 68 77 Z",
+              "M 60 97 L 42 110 Q 40 112 40 114 V 119 L 62 113 Z", "M 68 97 L 86 110 Q 88 112 88 114 V 119 L 66 113 Z"):
         sil.fill(d, 1.5)
-    sil.fill(rr(52, 4, 24, 116, 12))
-    P(g, sil, body, sh=True, bbox=(4, 4, 124, 120))
-    I(g, "M 57 19 Q 64 13 71 19 L 70 25 Q 64 22 58 25 Z", "#262A82", r=1.5)
-    seam = "M 52 44 V 83 M 76 44 V 83 M 0 85.8 L 52 72.2 M 128 85.8 L 76 72.2 M 52 94 V 118 M 76 94 V 118 M 32 115.2 L 52 109.4 M 96 115.2 L 76 109.4"
-    # the straight edges of wings and tailplane, moved out by the 0.75 that the silhouette's rounding adds
-    panel = "M 57 45.1 L 3.25 79.5 V 92 L 57 77.8 Z M 71 45.1 L 124.75 79.5 V 92 L 71 77.8 Z M 58 94.1 L 35.25 110 V 120 L 58 113.5 Z M 70 94.1 L 92.75 110 V 120 L 70 113.5 Z"
-    I(g, seam, "#4C5CA8", w=1.4, op=0.42, clip=panel)
-    I(g, rr(61.5, 94, 5, 24, 2.5), "#2B62F0")
+    P(g, sil, wing, sh=True, bbox=(4, 40, 124, 120))
+    # the straight edges of the wings, moved out by the 0.75 that the silhouette's rounding adds
+    I(g, "M 0 85.8 L 60 70 M 128 85.8 L 68 70", wing["deep"], w=1.5, op=0.45, clip="M 60 41 L 3.25 79.5 V 92 L 60 77.8 Z M 68 41 L 124.75 79.5 V 92 L 68 77.8 Z")
+    hull = "M 64 3 C 71 4 76.5 16 76.5 30 V 80 C 76.5 96 71 110 67.5 119 Q 64 124 60.5 119 C 57 110 51.5 96 51.5 80 V 30 C 51.5 16 57 4 64 3 Z"
+    P(g, hull, pale, hem="#7F8CC8", sh=True, bbox=(51.5, 3, 76.5, 122), shadow=wing["deep"])
+    I(g, "M 55.5 21 Q 64 12 72.5 21 L 71 28 Q 64 24.5 57 28 Z", "#262A82", r=1.5)
+    P(g, "M 64 86 C 67 92 68 104 67.6 118 Q 64 125 60.4 118 C 60 104 61 92 64 86 Z", "blue", sh=True, shadow=PAPER_SHADE)
     g.xf = None
 
 
@@ -506,7 +515,7 @@ def _(g):
     g.xf = T(0, -16)
     rails(g)
     hull = "M 4 92 C 6 72 52 48 84 44 H 116 Q 124 44 124 52 V 92 Q 124 98 118 98 H 10 Q 4 98 4 92 Z"
-    bogies(g, ((28, 60), (88, 116)), 96)
+    bogies(g, ((27, 58), (86, 117)), 96)
     P(g, hull, "pearl", hem=True, gloss=True, bbox=(4, 44, 124, 98))
     P(g, rr(0, 84, 128, 14, 0), "blue", sh=False, flat=True, clip=hull)
     P(g, rr(0, 77, 128, 4.5, 0), "orange", sh=False, flat=True, clip=hull)
@@ -515,11 +524,11 @@ def _(g):
     P(g, cab, "navy", sh=False, flat=True)
     cab_pillar(g, 59, 66, 65, 48, cab)
     train_windows(g, 3, 86, 120, 54, 14)
-    wheels_small(g, (36, 52, 96, 108), r=6)
+    wheels_small(g, (36, 49, 95, 108), r=6)
     g.xf = None
 
 
-@sym("1f686", "train seen from the front: a pearl train nose with a big glass windscreen, a blue stripe, two round yellow headlamps and rails converging below")
+@sym("1f686", "a pearl nose seen from the front, with a big glass windscreen, a blue stripe, two round yellow headlamps and rails converging below")
 def _(g):
     I(g, "M 30 122 L 56 98 M 98 122 L 72 98", "#5C678F", w=3)
     body = rr(26, 10, 76, 96, 20)
@@ -601,35 +610,30 @@ def _(g):
     g.xf = None
 
 
-@sym("1f69d", "monorail: a pearl train with a purple stripe straddling a long rose-violet concrete beam carried on a single pillar")
+@sym("1f69d", "monorail: a pearl train with a purple stripe, a dark cab window and three glass windows, whose skirt wraps the top of a long rose-violet concrete beam on two pillars")
 def _(g):
-    g.xf = T(0, -10)
-    P(g, rr(52, 96, 24, 30, 3), "rock", sh=True)
-    P(g, rr(6, 82, 116, 16, 5), "rock", sh=True)
-    I(g, "M 64 82 V 97.3", RAMPS["rock"]["deep"], w=1.4, op=0.5)
-    body = "M 16 72 C 18 54 36 34 66 32 H 102 Q 112 32 112 42 V 76 Q 112 82 106 82 H 22 Q 16 82 16 72 Z"
-    for x in (24, 82):
-        P(g, rr(x, 76, 24, 18, 5), "slate", sh=True)
-    P(g, body, "pearl", hem=True, gloss=True, bbox=(16, 32, 112, 82), shadow=RAMPS["rock"]["deep"])
-    P(g, rr(0, 66, 128, 7, 0), "purple", sh=False, flat=True, clip=body)
-    cab = "M 29 57 C 37 46 48 40 60 40 V 57 Z"
+    for x in (26, 86):
+        P(g, rr(x, 86, 16, 33, 2), "rock", sh=False)
+    P(g, rr(5, 72, 118, 20, 2), "rock", sh=True)
+    body = "M 11 70 C 15 50 36 27 68 25 H 108 Q 117 25 117 34 V 76 Q 117 82 111 82 H 17 Q 9 82 11 70 Z"
+    P(g, body, "pearl", hem=True, gloss=True, bbox=(11, 25, 117, 82), shadow=RAMPS["rock"]["deep"])
+    stripe(g, body, 60, 8, "purple", 11, 106)
+    cab = "M 27 51 C 35 40 47 34 61 33.5 V 51 Z"
     P(g, cab, "navy", sh=False, flat=True)
-    cab_pillar(g, 43, 59, 48, 38, cab)
-    train_windows(g, 3, 66, 108, 42, 15)
-    g.xf = None
+    cab_pillar(g, 43, 53, 48, 31, cab)
+    train_windows(g, 3, 67, 116, 35, 16)
 
 
-@sym("1f69e", "mountain railway: a red carriage climbing an inclined rack track up a green hillside, with a snow-capped peak behind")
+@sym("1f69e", "mountain railway: a red carriage climbing an inclined steel rail on brown sleepers up a green hillside, in front of a tall violet mountain with a snow cap")
 def _(g):
-    P(g, rpoly([(5, 108), (27, 8), (94, 88)], 5), "rock", sh=True)
-    P(g, "M 27 8 Q 29 10 49 34.5 L 38 31 L 31 40 L 24 32 L 19 36 L 24.5 12 Q 25.5 8 27 8 Z", "pearl", hem=True, sh=False)
+    mountain = rpoly([(5, 112), (36, 8), (112, 100), (112, 112)], [3, 5, 4, 3])
+    P(g, mountain, "rock", sh=True)
+    P(g, rpoly([(25.3, 44), (36, 8), (66, 44.3), (54, 42), (45, 51), (36, 40), (28, 50)], [0.8, 5, 0.8, 0.8, 0.8, 0.8, 0.8]), "pearl", hem="#8E9CD6", sh=False)
     P(g, "M 5 112 C 5 106 9 105 14 102.5 L 110 56 C 118 52 122 70 122 92 C 122 112 118 120 106 120 H 18 C 9 120 5 118 5 112 Z", "green", bbox=(5, 54, 122, 120))
-    L(g, "M 10 105.5 L 112 55.5", 4.6, "steel", sh=False)
-    for i in range(10):
-        x = 14 + i * 10.4
-        y = 105.5 - (x - 10) * 0.49
-        I(g, f"M {f(x)} {f(y + 3)} l 3 6", "#6E3A26", w=3.6)
     g.xf = mm(T(70.5, 78), mm(R(-26.1, 0, 0), S(0.9, 0.9)))
+    I(g, " ".join(rr(x, -1, 6, 5.6, 1.2) for x in range(-56, 46, 11)), "#6E3A26")
+    L(g, "M -61 -0.6 H 45.5", 4.8, "steel", sh=False)
+    g.xf = mm(T(79, 74), mm(R(-26.1, 0, 0), S(0.8, 0.8)))
     for x in (-30, -16, 16, 30):
         P(g, circ(x, -8, 7), "slate", sh=True)
         P(g, circ(x, -8, 3), "steel", sh=False)
@@ -682,31 +686,41 @@ def _(g):
         I(g, poly_d([(64 - w0 / 2, y1), (64 + w0 / 2, y1), (64 + w1 / 2 * 0.7, y0), (64 - w1 / 2 * 0.7, y0)]), "#E6EAF8")
 
 
-@sym("1f6e4", "railway track: two steel rails with brown wooden sleepers running away in perspective over sandy ballast")
+@sym("1f6e4", "railway track: two steel rails over nine thick dark brown sleepers running away in perspective on pale sandy ballast")
 def _(g):
-    bed = rpoly([(4, 118), (54, 8), (74, 8), (124, 118)], 3)
-    P(g, bed, "sand", bbox=(4, 8, 124, 118), sh=True)
-    y, grain = 110.0, []
-    while y > 11:
-        half = 6 + 32 * (y - 8) / 110
-        h = half * 0.17 + 0.6
-        P(g, rr(64 - half * 1.28, y - h, half * 2.56, h, min(1.5, h / 3)), "wood", sh=False)
-        if h > 3.4:
-            grain.append(f"M {f(64 - half * 1.28 + 0.8)} {f(y - h * 0.5)} H {f(64 + half * 1.28 - 0.8)}")
-        y -= half * 0.42
-    I(g, " ".join(grain), RAMPS["wood"]["deep"], w=1.1, op=0.38, clip=bed)
-    I(g, "M 25.4 119 L 58.6 7 M 102.6 119 L 69.4 7", "#5C678F", w=4, clip=bed)
-    I(g, "M 25.4 119 L 58.6 7 M 102.6 119 L 69.4 7", "#D4DDF2", w=1.6, op=0.9, clip=bed)
+    ballast = dict(highlight="#FFF9E3", core="#FBE8BC", falloff="#EBCB90", deep="#B07C3C", bounce="#FFBE96")
+    tarred = dict(highlight="#A86A45", core="#854A32", falloff="#643427", deep="#44221E", bounce="#A05A48")
+    rail = dict(highlight="#AEBBDF", core="#7D8CBE", falloff="#5C678F", deep="#3F4A75", bounce="#9CA8FF")
+    horizon = -38
+    half = lambda y, k: (y - horizon) * k
+    row = lambda z: horizon + 156 / z
+    P(g, rpoly([(4, 118), (64 - half(8, 0.385), 8), (64 + half(8, 0.385), 8), (124, 118)], 3), ballast, bbox=(4, 8, 124, 118))
+    ties = Shape()
+    for i in range(9):
+        z = 1.02 + i * 0.26
+        near, far = row(z), row(z + 0.115 * (1 + 0.05 * i))
+        a, b = half(far, 0.345), half(near, 0.345)
+        ties.fill(rpoly([(64 - a, far), (64 + a, far), (64 + b, near), (64 - b, near)], min(2, (near - far) / 3)))
+    P(g, ties, tarred, bbox=(8, 8, 120, 118), flat=True)
+    for e in (-1, 1):
+        band = lambda k0, k1: poly_d([(64 + e * half(y, k), y) for y, k in ((8, k0), (8, k1), (118, k1), (118, k0))])
+        P(g, band(0.205, 0.262), rail, flat=True)
+        I(g, band(0.217, 0.234), "#E6EAF8", op=0.9)
 
 
-@sym("1f6e2", "oil drum: a blue barrel with raised steel rings, a pearl label disc with a yellow droplet and a pour spout on the lid")
+@sym("1f6e2", "oil drum: a blue barrel seen slightly from above, with a steel-rimmed round lid and its bung, two steel hoops that curve around the wall and a pearl label disc with a yellow droplet")
 def _(g):
-    P(g, rr(30, 14, 68, 104, 12), "blue", bbox=(30, 14, 98, 118), gloss=True)
-    for y in (26, 45, 81, 100):
-        P(g, rr(28, y, 72, 6, 3), "steel", sh=False)
-    P(g, circ(64, 66, 13), "pearl", sh=False, hem=True)
-    P(g, drop_d(64, 68, 6), "yellow", sh=False, flat=True)
-    P(g, circ(80, 20, 3.2), "steel", sh=False)
+    body = "M 28 22 V 106 C 28 113 44 119 64 119 C 84 119 100 113 100 106 V 22 Z"
+    P(g, body, "blue", bbox=(28, 14, 100, 119), gloss=True)
+    for y in (43, 83):
+        I(g, f"M 20 {y + 1} C 30 {y + 14} 98 {y + 14} 108 {y + 1}", RAMPS["blue"]["deep"], w=9.5, op=0.2, clip=body)
+        P(g, Shape().stroke(f"M 20 {y - 3} C 30 {y + 10} 98 {y + 10} 108 {y - 3}", 6.5), "steel", sh=False, clip=body, bbox=(26, y - 6, 102, y + 12))
+    P(g, ell(64, 22, 36, 14), "steel", sh=True, shadow=RAMPS["blue"]["deep"], bbox=(28, 8, 100, 36))
+    lid = dict(highlight="#6FC3FF", core="#2FA0FF", falloff="#2B7BF5", deep="#2D32A6", bounce="#858FFF")
+    P(g, ell(64, 21.6, 30.5, 10.4), lid, sh=False, bbox=(33, 11, 95, 32))
+    P(g, ell(80, 23.5, 5.6, 3.2), "steel", sh=True, shadow=RAMPS["blue"]["deep"])
+    P(g, circ(64, 70, 12.5), "pearl", sh=False, hem=True)
+    P(g, drop_d(64, 72, 6), "yellow", sh=False, flat=True)
 
 
 @sym("26fd", "fuel pump: a red pump with a glass display, a pearl label, a steel base and a black hose curving up to a nozzle holstered on the right")
@@ -785,7 +799,7 @@ def _(g):
     I(g, Shape().glyphs("STOP", 64, 64, 22, grow=1.6), "#FFFFFF")
 
 
-@sym("1f6a7", "construction barrier: a pearl board with red diagonal stripes on two steel legs and an amber warning lamp on top")
+@sym("1f6a7", "a barrier made of a pearl board with red diagonal stripes on two steel legs, with an amber warning lamp on top")
 def _(g):
     for x in (22, 94):
         P(g, rr(x, 66, 10, 50, 3), "steel")
@@ -802,6 +816,9 @@ def _(g):
 
 
 # ----------------------------------------------------------------- two wheelers & small
+RIM = dict(RAMPS["steel"], highlight="#D4DDF2", core="#C3CEE9", metal=True)  # no white highlight: a thin ring would break on white
+
+
 def spokes(g, cx, cy, r, n, w):
     I(g, " ".join(f"M {cx} {cy} L {f(cx + r * math.cos(a))} {f(cy + r * math.sin(a))}" for a in (math.tau * i / n for i in range(n))), "#92A0C4", w=w)
 
@@ -863,12 +880,13 @@ def _(g):
     wheel(g, 95, 98, 17)
 
 
-@sym("1f6b2", "bicycle: a red diamond frame with thin spoked wheels, black tyres, handlebars, a seat and pedals in side view")
+@sym("1f6b2", "bicycle: a red diamond frame, dark tyres on wide silver rims with six spokes, handlebars, a seat and pedals in side view")
 def _(g):
     ground(g)
     for cx in (28, 100):
-        spokes(g, cx, 84, 22, 8, 1.2)
-        L(g, circle_d(cx, 84, 24), 6, "slate", sh=True, bbox=(cx - 27, 57, cx + 27, 111), flat=True)
+        spokes(g, cx, 84, 20, 6, 2)
+        L(g, circle_d(cx, 84, 24.2), 5.6, "slate", sh=True, bbox=(cx - 27, 57, cx + 27, 111), flat=True)
+        L(g, circle_d(cx, 84, 20), 3, RIM, sh=False)
         P(g, circ(cx, 84, 4), "steel", sh=False)
     L(g, "M 84 50 L 88.5 40", 4, "steel", sh=False)
     L(g, "M 100 84 L 84 50 L 48 50 L 64 84 Z M 64 84 L 84 50", 7, "red", sh=True, flat=True, shadow=RAMPS["slate"]["deep"])
@@ -881,18 +899,19 @@ def _(g):
     I(g, Shape().disc(64, 84, 3), "#5C678F")
 
 
-@sym("1f6f4", "kick scooter: a blue scooter with a thick stem running through a fork into the front wheel, a wide handlebar, a low broad deck and two big yellow-hubbed wheels")
+@sym("1f6f4", "kick scooter: a blue scooter with a thick stem running straight down through a steel fork into the front wheel, a handlebar with a large near and a small far dark grip, a low broad deck and two big yellow-hubbed wheels")
 def _(g):
     g.xf = T(-1, -3)
     for cx in (26, 104):
         P(g, circ(cx, 103, 15), "slate", sh=True)
         P(g, circ(cx, 103, 7), "yellow", sh=False)
     L(g, "M 104 103 L 96 92", 8, "steel", sh=False)
-    P(g, "M 36 76 L 48 87 H 92 C 96 80 112 80 120 93 L 115 97 C 110 91 103 90 98 98 Q 96 100 92 100 H 46 Q 42 100 39 97 L 32 88 Z", "blue", sh=True, gloss=True)
-    L(g, "M 37 76 L 45.5 25", 10, "blue", sh=True)
-    L(g, "M 26 103 L 37 75", 8, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
-    L(g, "M 28 19 L 66 25", 9, "steel", sh=True)
-    L(g, "M 26 19 L 36 20.5 M 57 23.5 L 68 25", 12, "slate", sh=False, flat=True)
+    P(g, "M 31 74 L 46 87 H 92 C 96 80 112 80 120 93 L 115 97 C 110 91 103 90 98 98 Q 96 100 92 100 H 46 Q 42 100 39 97 L 30 86 Z", "blue", sh=True, gloss=True)
+    L(g, "M 26 103 L 32.9 70", 8, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
+    L(g, "M 30.8 80 L 42.6 24", 10, "blue", sh=True)
+    L(g, "M 34 24.7 L 55 18.5", 8, "steel", sh=True, shadow=RAMPS["blue"]["deep"])
+    L(g, "M 51 19.7 L 60 17", 9, "slate", sh=False, flat=True)
+    L(g, "M 37 23.8 L 21 28.5", 12, "slate", sh=True, flat=True)
     I(g, Shape().disc(26, 103, 2.6), "#A64E29")
     g.xf = None
 
@@ -953,11 +972,11 @@ def _(g):
 FRAME = dict(highlight="#D4DDF2", core="#92A0C4", falloff="#6C78A8", deep="#4A5480", bounce="#9CA8FF")
 
 
-@sym("1f9bd", "manual wheelchair: a blue seat and back on a sturdy frame with a large rear wheel and thick hand rim, a small front caster and a footplate, side view facing left")
+@sym("1f9bd", "manual wheelchair: a blue seat and back on a sturdy frame with a large rear wheel, a broad silver hand rim, a small front caster and a footplate, side view facing left")
 def _(g):
     I(g, " ".join(f"M 80 80 L {f(80 + 29 * math.cos(a))} {f(80 + 29 * math.sin(a))}" for a in (math.radians(i * 60 - 90) for i in range(6))), "#92A0C4", w=2.6)
-    L(g, circle_d(80, 80, 32), 9, "slate", sh=True, bbox=(44, 44, 116, 116), flat=True)
-    L(g, circle_d(80, 80, 21.5), 4.5, FRAME, sh=False, flat=True)
+    L(g, circle_d(80, 80, 32.3), 8.4, "slate", sh=True, bbox=(44, 44, 116, 116), flat=True)
+    L(g, circle_d(80, 80, 25), 6.4, RIM, sh=False)
     P(g, circ(80, 80, 6), FRAME, sh=False)
     L(g, "M 48 70 V 106", 7, FRAME, sh=False)
     L(g, "M 42 68 L 30 74 L 17 102 H 27", 8, FRAME, sh=True)
@@ -992,7 +1011,7 @@ def _(g):
 
 
 
-@sym("1f682", "steam locomotive: a dark violet boiler with a funnel, a red cab with a glass window, red drive wheels, a steel cowcatcher, a yellow lamp and soft periwinkle steam puffs")
+@sym("1f682", "a steam engine with a dark violet boiler and funnel, a red cab with a glass window, red drive wheels, a steel cowcatcher, a yellow lamp and soft periwinkle steam puffs")
 def _(g):
     steam = Shape().disc(31, 20, 7.0).disc(42, 15, 8.0).disc(54, 13, 6.5)
     P(g, steam, "storm", hem=True, sh=False, bbox=(24, 7, 61, 27))

@@ -681,16 +681,6 @@ def star_path(cx, cy, ro, ri, rot_deg=-90):
     return poly_d(pts, close=True)
 
 
-def gold_star(doc, cx, cy, ro=16.5, ri=8.4, rotate=0.0):
-    sh = doc.filt("blur-shadow")
-    g = doc.rad(doc.uid("star-"), f'gradientUnits="userSpaceOnUse" cx="{f(cx - 2)}" cy="{f(cy - 2)}" r="{f(ro * 1.05)}" fx="{f(cx - 5)}" fy="{f(cy - 6)}"',
-                [(0, "#FFD23A"), (34, "#FFD23A"), (72, "#FF9A1F"), (100, "#E8502A")])
-    d = star_path(cx, cy, ro - 2.0, ri - 0.2)
-    tf = f' transform="rotate({f(rotate)} {f(cx)} {f(cy)})"' if rotate else ""
-    return (f'<g{tf}><path d="{d}" transform="translate(0.8 1.8)" fill="#B84434" fill-opacity="0.3" stroke="#B84434" stroke-opacity="0.3" stroke-width="4" stroke-linejoin="round" filter="{sh}" />'
-            f'<path d="{d}" fill="{g}" stroke="{g}" stroke-width="4" stroke-linejoin="round" /></g>')
-
-
 def dollar_sign(doc, cx, cy, s=1.0):
     g = doc.lin(doc.uid("dollar-"), f'gradientUnits="userSpaceOnUse" x1="{f(cx - 9 * s)}" y1="{f(cy - 16 * s)}" x2="{f(cx + 9 * s)}" y2="{f(cy + 16 * s)}"',
                 [(0, "#C8FA75"), (38, "#3BD466"), (100, "#0D696B")])

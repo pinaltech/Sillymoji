@@ -175,7 +175,7 @@ RULED = {
     0x1D192: Shape().stroke("M 116 34 L 14 64 L 116 94", 8), 0x1D193: Shape().stroke("M 12 34 L 114 64 L 12 94", 8),
     0x1D1A0: bars((56, 16, 16, 96)),
     # mensural rests: one stroke, three, two and one staff spaces long
-    0x1D1C1: bars((56, 12, 16, 104)), 0x1D1C2: bars((56, 29, 16, 70)), 0x1D1C3: bars((56, 46, 16, 36)),
+    0x1D1C1: bars((48, 8, 24, 104)), 0x1D1C2: bars((48, 24, 24, 72)), 0x1D1C3: bars((48, 40, 24, 40)),
     0x1D1C6: frame((40, 40, 48, 16), (40, 40, 16, 48)),
     # box lines and horizontal scan lines differ only by their place in the character cell
     0x23B8: bars((24, 12, 8, 104)), 0x23B9: bars((96, 12, 8, 104)),
@@ -285,7 +285,7 @@ def lattice():
 
 
 RULED.update({
-    0x2311: lozenge_square(), 0x25A9: lattice(), 0x23AF: bars((16, 56, 96, 8)), 0x23D0: bars((56, 16, 8, 96)),
+    0x2311: lozenge_square(), 0x25A9: lattice(), 0x23AF: bars((16, 56, 96, 8)), 0x23AE: bars((56, 16, 8, 96)), 0x23E4: bars((16, 56, 96, 12)), 0x23D0: bars((56, 16, 8, 96)),
     0x2BD0: crosshair(Shape().fill(rr(31.2, 31.2, 65.6, 65.6, 1) + " M 38.2 38.2 V 89.8 H 89.8 V 38.2 Z", eo=True)),
     0x23E6: bars((15.2, 59.2, 97.6, 9.6)) + Shape().stroke("M 25 64 C 38 41 54 41 64 64 C 74 87 90 87 103 64", 9.6),
     0x2BFB: Shape().ring(32.8, 64, 16, 7.4).ring(95.2, 64, 16, 7.4).disc(58.9, 64, 3.6).disc(69.1, 64, 3.6),
@@ -349,11 +349,16 @@ ARROW_WEIGHT.update({c: 2.8 for c in range(0x2BB0, 0x2BB8)})
 ARROW_WEIGHT.update({c: 2.7 for c in (0x2B04, 0x21EE, 0x21EF, 0x21F3)})
 ARROW_WEIGHT.update({c: 2.2 for c in (0x21EA, 0x21EB, 0x21EC, 0x21ED, 0x21F0)})
 ARROW_WEIGHT.update({c: 1.8 for c in (0x21E6, 0x21E7, 0x21E8, 0x21E9, 0x2BB8)})
+ARROW_WEIGHT.update({c: 4.4 for c in (0x2B4E, 0x2B4F)})
 ARROW_WEIGHT.update({c: 1.7 for c in (0x2B00, 0x2B01, 0x2B02, 0x2B03)})
 # extension bars stand under the stem of their own bracket
 EXTENDS = {0x239C: 0x239B, 0x239F: 0x239E, 0x23A2: 0x23A1, 0x23A5: 0x23A4}
+# a stem that straddles two pixels at 16px is half as dark as its neighbours: these move by up to 4px so that it fills one
+ON_GRID = {c: (4, 0) for c in (0x239B, 0x239C, 0x239D, 0x23A1, 0x23A2, 0x23A3, 0x2772)}
+ON_GRID.update({c: (-4, 0) for c in (0x239E, 0x239F, 0x23A0, 0x23A4, 0x23A5, 0x23A6, 0x2773, 0x23AA)})
+ON_GRID.update({c: (0, -4) for c in (0x279B, 0x279D, 0x1F750)})
 # size words count (spec 19.1): box size of the very small, small and short shapes
-SMALL = {0x2B4E: 56, 0x2B4F: 56, 0x2B1D: 38, 0x2B1E: 38, 0x2B29: 60, 0x2B2A: 62, 0x2B2B: 62, 0x2B51: 68, 0x2B52: 68}
+SMALL = {0x2B4E: 72, 0x2B4F: 72, 0x2B1D: 38, 0x2B1E: 38, 0x2B29: 60, 0x2B2A: 62, 0x2B2B: 62, 0x2B51: 68, 0x2B52: 68}
 
 # Noto's open heads have a counter of about 8px; these are redrawn in font units with a 20px one
 _HEAD_L = "M361 -39 L51 -279 L361 -519 V-315 H961 V-243 H361 Z M291 -182 V-376 L165 -279 Z"
@@ -623,6 +628,8 @@ def draw(g, cp, style, ramp, size, grow):
             box = symlib.path_bbox(symlib.GLYPHS[chr(EXTENDS[cp])][1])
             own_box = symlib.path_bbox(symlib.GLYPHS[ch][1])
             sh = sh.tf(TR(size / (box[3] - box[1]) * (own_box[0] + own_box[2] - box[0] - box[2]) / 2, 0))
+        if cp in ON_GRID:
+            sh = sh.tf(TR(*ON_GRID[cp]))
         if "bottom" in TUNE.get(cp, {}):
             sh = sh.tf((1, 0, 0, 1, 0, TUNE[cp]["bottom"] - sh.bbox()[3]))
         Z(g, sh, ramp, bbox=None if own else (64 - half, 64 - half, 64 + half, 64 + half), shine=False if cp in MATTE else None)

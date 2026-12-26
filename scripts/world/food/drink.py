@@ -21,6 +21,7 @@ RAMPS["greentea"] = dict(highlight="#E4FF9A", core="#A8DC3C", falloff="#6AB83E",
 RAMPS["pinkdrink"] = dict(highlight="#FFD4E6", core="#FF6EA6", falloff="#DE3885", deep="#9C1E63", bounce="#E87DFF")
 RAMPS["whisky"] = dict(highlight="#FFE29A", core="#E8943A", falloff="#B8561E", deep="#6E2E26", bounce="#E8785E")
 RAMPS["champ"] = dict(highlight="#FFFBD0", core="#FFE98A", falloff="#F5C85A", deep="#C88A2E", bounce="#FFB07A")
+RAMPS["bubbly"] = dict(highlight="#FFF0A0", core="#FFD24E", falloff="#F5AC30", deep="#B8661E", bounce="#FFB07A")
 RAMPS["orangej"] = dict(highlight="#FFE082", core="#FF9A2A", falloff="#F0602A", deep="#B82E42", bounce="#FF7388")
 RAMPS["water"] = dict(highlight="#B0F3FF", core="#3DBBFF", falloff="#2B6AF0", deep="#3C46C9", bounce="#9CA8FF")
 RAMPS["boba"] = dict(highlight="#8A6A8A", core="#4A2A44", falloff="#2E1630", deep="#1D0B17", bounce="#7A4E94")
@@ -65,20 +66,6 @@ def mug(g, x0=22, y0=26, w=70, h=92):
         s.disc(cx + dx, y0 + 8 + dy, r)
     P(g, s, "foam", hem=True, sh=True, bbox=(x0 - 4, y0 - 8, x0 + w + 4, y0 + 30), gloss=False, crown=0.9)
     I(g, f"M {x0 + 10} {y0 + 34} L {x0 + 10} {y0 + h - 8}", "#FFFFFF", w=3.2, op=0.85)
-
-
-def flute(g, cx, top, bot, w_top, w_bot, fill=0.78):
-    wt, wb = w_top / 2, w_bot / 2
-    body = f"M {cx - wt} {top} L {cx + wt} {top} L {cx + wb} {bot} C {cx + wb} {bot + 4} {cx - wb} {bot + 4} {cx - wb} {bot} Z"
-    ft = top + (bot - top) * (1 - fill)
-    ww = lambda y: wt + (wb - wt) * ((y - top) / (bot - top))
-    liq = f"M {cx - ww(ft)} {ft} L {cx + ww(ft)} {ft} L {cx + wb - 1} {bot} C {cx + wb - 1} {bot + 3} {cx - wb + 1} {bot + 3} {cx - wb + 1} {bot} Z"
-    P(g, liq, "champ", sh=False, bbox=(cx - wt, ft, cx + wt, bot + 3), gloss=False, crown=0.8)
-    P(g, ell(cx, ft, ww(ft), 2.8), "foam", hem=True, sh=False, bbox=(cx - ww(ft), ft - 3, cx + ww(ft), ft + 3), crown=0.6)
-    glass(g, body, 0.22, bbox=(cx - wt, top, cx + wt, bot + 4), hem=False)
-    I(g, open_rim(body), "#8FA6E8", w=2.2, op=0.65)
-    I(g, ell(cx, top, wt, 3.2), "#8FA6E8", w=1.6, op=0.55)
-    return ww
 
 
 @sym("1f37c", "baby bottle: a clear glass baby bottle filled with white milk and measurement tick marks, a ribbed pink screw collar and a soft amber silicone nipple on top")
@@ -294,37 +281,40 @@ def _(g):
     mug(g, 14, 22, 72, 96)
 
 
-@sym("1f37b", "clinking beer mugs: two glass beer mugs tilted toward each other and clinking, golden beer and foamy heads with foam bubbles and two gold sparkles above them")
-def _(g):
-    g.xf = mm(R(14, 50, 80), S(-0.74, 0.74, 50, 80))
-    I(g, rr(17, 30, 66, 90, 12), "#E6F2FF")
-    mug(g, 17, 24, 66, 90)
-    g.xf = mm(R(-14, 80, 80), S(0.74, 0.74, 80, 80))
-    # an opaque backing hides the rear mug behind the front one; the rear gets it too so both bases match
-    I(g, rr(47, 30, 66, 90, 12), "#E6F2FF")
-    mug(g, 47, 24, 66, 90)
-    g.xf = None
-    for x, y, r in ((64, 24, 4), (56, 14, 3), (74, 16, 3), (64, 8, 2.4)):
-        I(g, Shape().disc(x, y, r), "#FFFFFF")
-        I(g, Shape().ring(x, y, r + 0.6, 1), "#E8C890", op=0.8)
-    for x, y in ((50, 34), (80, 32)):
-        P(g, spark_d(x, y, 5, 1.2), "gold", sh=False, flat=True)
-
-
-@sym("1f942", "clinking glasses: two tilted champagne flutes meeting at the top, pale golden sparkling wine with rising bubbles and a spray of gold sparkles above where the glasses touch")
+@sym("1f37b", "clinking beer mugs: two glass beer mugs with foamy heads tilted apart so that only their rims touch, golden beer inside and one gold sparkle above the point where they clink")
 def _(g):
     for s in (-1, 1):
-        cx = 64 + s * 30
-        g.xf = R(-s * 12, cx, 112)
-        flute(g, cx, 28, 80, 30, 22, 0.75)
-        stem = rr(cx - 2.5, 80, 5, 26, 2)
-        foot = ell(cx, 110, 15, 4)
-        P(g, stem, "glassw", op=0.6, hem=False, sh=True, bbox=(cx - 2.5, 80, cx + 2.5, 106), gloss=False)
-        I(g, stem, "#8FA6E8", w=1.5, op=0.55)
-        P(g, foot, "glassw", op=0.6, hem=False, sh=True, bbox=(cx - 15, 106, cx + 15, 114), gloss=False)
-        I(g, foot, "#8FA6E8", w=1.6, op=0.55)
-        bubbles(g, [(cx - 3, 70), (cx + 4, 58), (cx - 2, 46), (cx + 3, 40)], 1.6)
-        I(g, f"M {cx - 8} 34 L {cx - 5} 62", "#FFFFFF", w=2.8, op=0.85)
+        cx = 64 + s * 25
+        g.xf = mm(R(-s * 21, cx, 80), mm(T(cx, 78), S(0.63 * s, 0.63, 0, 0)))
+        # the opaque backing hides the rear mug behind the front one; both get it so they match
+        I(g, rr(-33, -40, 66, 90, 12), "#E6F2FF")
+        mug(g, -33, -46, 66, 90)
+    g.xf = None
+    P(g, spark_d(64, 26, 11, 1.8), "gold", sh=False, flat=True)
+
+
+def flute(g, cx):
+    """Champagne flute with bowl, stem and foot in one outline, wine up to y=41."""
+    w, t, b, foot = 15.5, 28, 82, 110
+    at = lambda s: (f"{cx + s * (w - 4)} {b - 9} {cx + s * (w + 1)} {t + 26} {cx + s * w} {t}")
+    d = (f"M {cx - w} {t} C {cx - w - 1} {t + 26} {cx - w + 4} {b - 9} {cx - 2.6} {b} L {cx - 2.6} {foot - 6} C {cx - 3} {foot - 3} {cx - 8} {foot - 2.4} {cx - 15} {foot - 1} "
+         f"C {cx - 16.5} {foot + 4} {cx + 16.5} {foot + 4} {cx + 15} {foot - 1} C {cx + 8} {foot - 2.4} {cx + 3} {foot - 3} {cx + 2.6} {foot - 6} L {cx + 2.6} {b} C {at(1)} Z")
+    inside = (f"M {cx - w + 1.5} 0 V {t + 4} C {cx - w + .6} {t + 26} {cx - w + 5} {b - 10} {cx - 1} {b - 2} L {cx + 1} {b - 2} "
+              f"C {cx + w - 5} {b - 10} {cx + w - .6} {t + 26} {cx + w - 1.5} {t + 4} V 0 Z")
+    P(g, poly_d([(cx - 30, 41), (cx + 30, 41), (cx + 30, 100), (cx - 30, 100)]), "bubbly", sh=False, bbox=(cx - w, 41, cx + w, b), clip=inside)
+    P(g, ell(cx, 41, w - 1.4, 3), "foam", sh=False)
+    glass(g, d, 0.3, bbox=(cx - w, t, cx + w, foot), hem=False)
+    I(g, open_rim(d), "#8FA6E8", w=2.2, op=0.7)
+    I(g, ell(cx, t, w, 3.2), "#8FA6E8", w=1.7, op=0.65)
+    bubbles(g, [(cx - 3, 68), (cx + 4, 58), (cx - 2, 50)], 1.6)
+    I(g, f"M {cx - w + 5} 34 C {cx - w + 5} 48 {cx - w + 6} 56 {cx - w + 8} 64", "#FFFFFF", w=2.8, op=0.85)
+
+
+@sym("1f942", "clinking glasses: two tilted champagne flutes touching at the rim, each tapering into its stem, with golden sparkling wine, rising bubbles and a spray of gold sparkles above where the glasses touch")
+def _(g):
+    for s in (-1, 1):
+        g.xf = R(-s * 13, 64 + s * 32, 112)
+        flute(g, 64 + s * 32)
         g.xf = None
     for x, y, r in ((64, 16, 8), (50, 8, 4.5), (80, 8, 4.5)):
         P(g, spark_d(x, y, r, 1.5), "gold", sh=False, flat=True)

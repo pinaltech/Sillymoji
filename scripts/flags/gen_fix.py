@@ -23,8 +23,8 @@ def fix(stem, name):
 
 @fix("1f1f2-1f1fd", "Mexico")
 def mexico():
-    L = [VB(0, 1 / 3, "green"), VB(2 / 3, 1, "red")] + heraldry.mexican_eagle(*P(0.5, 0.5), 1.02)
-    return ("a vertical tricolor of emerald, pearl white and crimson-red with an amber eagle in left-facing profile, wings raised and a green snake in its beak, perched on a prickly pear above an open green wreath on the white band", L, "pearl")
+    L = [VB(0, 1 / 3, "green"), VB(2 / 3, 1, "red")] + heraldry.mexican_eagle(*P(0.5, 0.5), 0.94)
+    return ("a vertical tricolor of emerald, pearl white and crimson-red with a brown eagle in left-facing profile on the white band, its wings raised, a green snake in its gold beak and claw, perched on a prickly pear above an open green wreath", L, "pearl")
 
 
 @fix("1f3f4-e0067-e0062-e0077-e006c-e0073-e007f", "Wales")

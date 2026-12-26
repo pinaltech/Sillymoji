@@ -12,6 +12,7 @@
     <radialGradient id="s231b-p1-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="110.96" r="31.28"><stop offset="0%" stop-color="#FF9E7A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF9E7A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF9E7A" stop-opacity="0" /></radialGradient>
     <clipPath id="s231b-p1-cl"><path d="M 34 18 H 94 C 94 48 73 58 73 64 C 73 70 94 80 94 110 H 34 C 34 80 55 70 55 64 C 55 58 34 48 34 18 Z" /></clipPath>
     <filter id="s231b-blur-09" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="0.9" /></filter>
+    <clipPath id="s231b-sc3"><path d="M 34 18 H 94 C 94 48 73 58 73 64 C 73 70 94 80 94 110 H 34 C 34 80 55 70 55 64 C 55 58 34 48 34 18 Z" /></clipPath>
     <filter id="s231b-blur-16" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
     <clipPath id="s231b-p3-mask"><path d="M 24 15 C 24 11.08 27.08 8 31 8 L 97 8 C 100.92 8 104 11.08 104 15 L 104 15 C 104 18.92 100.92 22 97 22 L 31 22 C 27.08 22 24 18.92 24 15 Z" /></clipPath>
     <radialGradient id="s231b-p3-base" gradientUnits="userSpaceOnUse" cx="60" cy="12.76" r="59.2" fx="48" fy="9.68"><stop offset="0%" stop-color="#D9A062" /><stop offset="26%" stop-color="#D9A062" /><stop offset="58%" stop-color="#C1834B" /><stop offset="86%" stop-color="#AE6B38" /><stop offset="100%" stop-color="#7B442A" /></radialGradient>
@@ -30,8 +31,8 @@
   <g id="layer-p1">
     <g clip-path="url(#s231b-p1-cl)"><g clip-path="url(#s231b-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s231b-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s231b-p1-bounce)" /></g></g>
   </g>
-  <g id="layer-hl3">
-    <g filter="url(#s231b-blur-09)" opacity="0.7"><path d="M 41 30 Q 42 46 52 56" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g id="layer-soft3">
+    <g clip-path="url(#s231b-sc3)"><g filter="url(#s231b-blur-09)" opacity="0.7"><path d="M 41.4 29 Q 42.6 40 50.6 49" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g></g>
   </g>
   <g id="layer-cs5">
     <g mask="url(#s231b-cs-mask)"><g transform="translate(1 1.8)" filter="url(#s231b-blur-16)" opacity="0.22"><path d="M 24 15 C 24 11.08 27.08 8 31 8 L 97 8 C 100.92 8 104 11.08 104 15 L 104 15 C 104 18.92 100.92 22 97 22 L 31 22 C 27.08 22 24 18.92 24 15 Z" fill="#5C678F" stroke="#5C678F" stroke-width="0.6" stroke-linejoin="round" /></g></g>

@@ -145,25 +145,31 @@ def closed_arcs(doc, y=0, down=False, w=6.2, xl=44, xr=84, span=13.5, rise=11):
     return G("layer-eyes", *out)
 
 
-def halflid_eyes(doc, y=54):
+def halflid_eyes(doc, y=54, lowered=False):
     """Heavy-lidded downcast eyes: the glossy lens cut by a slanted lid. The brow acts as the lid; a lid stroke would read as a
-    second brow (spec 5.2)."""
+    second brow (spec 5.2). lowered: the lid sags into the lens and one light sits low under it, so the eyes look down (1f614)."""
     eye_defs(doc)
+    rx = 8.8 if lowered else 8.6
     out = []
     for nm, cx, side in (("l", 44, -1), ("r", 84, 1)):
         # the lid slopes down toward the outer corner (sad)
         ya, yb = (y - 4.0, y - 9.5) if side < 0 else (y - 9.5, y - 4.0)
         yl = lambda x: ya + (yb - ya) / 24 * (x - cx + 12)
         poly = f"M {f(cx - 14)} {f(yl(cx - 14))} L {f(cx + 14)} {f(yl(cx + 14))} L {f(cx + 14)} {f(y + 20)} L {f(cx - 14)} {f(y + 20)} Z"
+        if lowered:
+            poly = f"M {cx - 14} {f(y - 3.2)} L {cx - 9} {f(y - 3.2 - 0.5 * side)} Q {cx} {f(y + 1.2)} {cx + 9} {f(y - 3.2 + 0.5 * side)} L {cx + 14} {f(y - 3.2)} L {cx + 14} {f(y + 20)} L {cx - 14} {f(y + 20)} Z"
         doc.d(f"clip-lid-{nm}", f'<clipPath id="@clip-lid-{nm}"><path d="{poly}" /></clipPath>')
-        doc.d(f"clip-eye-{nm}", f'<clipPath id="@clip-eye-{nm}"><ellipse cx="{cx}" cy="{y}" rx="8.6" ry="11.6" /></clipPath>')
-        doc.d(f"clip-halo-{nm}", f'<clipPath id="@clip-halo-{nm}"><rect x="{f(cx - 8.6)}" y="{f(y)}" width="17.2" height="17.6" /></clipPath>')
-        lens = (f'<g clip-path="url(#@clip-halo-{nm})"><ellipse cx="{cx}" cy="{f(y + 1.3)}" rx="8.6" ry="11.6" fill="url(#@eye-halo)" /></g>\n      '
+        doc.d(f"clip-eye-{nm}", f'<clipPath id="@clip-eye-{nm}"><ellipse cx="{cx}" cy="{y}" rx="{rx}" ry="11.6" /></clipPath>')
+        doc.d(f"clip-halo-{nm}", f'<clipPath id="@clip-halo-{nm}"><rect x="{f(cx - rx)}" y="{f(y)}" width="{f(2 * rx)}" height="17.6" /></clipPath>')
+        lights = (f'        <ellipse cx="{f(cx - 2.2)}" cy="{f(y - 1.2)}" rx="2.5" ry="3.1" transform="rotate(-20 {f(cx - 2.2)} {f(y - 1.2)})" fill="url(#@catchlight)" />\n'
+                  f'        <circle cx="{f(cx + 3.6)}" cy="{f(y + 5.6)}" r="1.5" fill="#FFFDF8" fill-opacity="0.88" />\n')
+        if lowered:
+            lights = f'        <ellipse cx="{cx - 3}" cy="{f(y + 3.3)}" rx="2.1" ry="2.4" transform="rotate(-20 {cx - 3} {f(y + 3.3)})" fill="url(#@catchlight)" />\n'
+        lens = (f'<g clip-path="url(#@clip-halo-{nm})"><ellipse cx="{cx}" cy="{f(y + 1.3)}" rx="{rx}" ry="11.6" fill="url(#@eye-halo)" /></g>\n      '
                 f'<g clip-path="url(#@clip-lid-{nm})">\n'
-                f'        <ellipse cx="{f(cx)}" cy="{f(y)}" rx="8.6" ry="11.6" fill="url(#@eye-base)" />\n'
+                f'        <ellipse cx="{f(cx)}" cy="{f(y)}" rx="{rx}" ry="11.6" fill="url(#@eye-base)" />\n'
                 f'        <g clip-path="url(#@clip-eye-{nm})"><ellipse cx="{f(cx)}" cy="{f(y + 7.2)}" rx="6.8" ry="5.5" fill="url(#@eye-berry)" /></g>\n'
-                f'        <ellipse cx="{f(cx - 2.2)}" cy="{f(y - 1.2)}" rx="2.5" ry="3.1" transform="rotate(-20 {f(cx - 2.2)} {f(y - 1.2)})" fill="url(#@catchlight)" />\n'
-                f'        <circle cx="{f(cx + 3.6)}" cy="{f(y + 5.6)}" r="1.5" fill="#FFFDF8" fill-opacity="0.88" />\n'
+                f'{lights}'
                 f'      </g>')
         out.append(G(f"eye-{'left' if nm == 'l' else 'right'}", lens))
     return G("layer-eyes", *out)
@@ -434,12 +440,13 @@ def e_1f61e():
 
 @emoji("1f613", "concerned")
 def e_1f613():
-    d = new("1f613", "downcast face with sweat on a lineless circular honey-gold sphere with heavy-lidded glossy eyes, worried brows, a small frown, and a glossy blue sweat stream running down the temple into a bead.",
+    d = new("1f613", "downcast face with sweat on a lineless circular honey-gold sphere with lowered glossy eyes under sagging lids, worried brows, a small frown, and a glossy blue sweat stream running down the temple into a bead.",
             layout=Layout(brow_w=5.6, brow_len=0.9, brow=(1, 0)))
     face(d)
-    d.add(halflid_eyes(d, 58))
-    d.add(brow_pair(d, "worry", y=3))
-    d.add(frown(d, "tiny", 4))
+    # open lenses with two lights look at the viewer and seem worried, not downcast
+    d.add(halflid_eyes(d, 61, lowered=True))
+    d.add(brow_pair(d, "worry", y=5))
+    d.add(frown(d, "tiny", 5))
     d.add(G("layer-sweat", on_face(liquid_stream(d, (25.5, 20), (15.5, 35), (17, 52), 1.3, 5.0, side=-1, shadow_from=0.5))))
     return d
 
@@ -458,28 +465,12 @@ def e_1f629():
 
 @emoji("1f62b", "concerned")
 def e_1f62b():
-    d = new("1f62b", "tired face on a lineless circular honey-gold sphere with squeezed chevron eyes and a wide strained grimace baring two clenched rows of teeth with a dark bite line between them, framed by a plum lip rim.")
+    d = new("1f62b", "tired face on a lineless circular honey-gold sphere with squeezed chevron eyes and a big, wide open downturned mouth wailing with exhaustion, with a coral tongue at the bottom.")
     face(d)
-    d.add(chevron_eyes(d, y=-4))
-    mouth = "M 33 99 Q 64 68 95 99 Q 64 112 33 99 Z"
-    # clenched grimace: two tooth rows with short tooth ticks inset from the rim and gap, split by a curved dark bite gap, framed by a wide plum rim
-    # (a single white lens with one seam read as a pasted blob)
-    def _edge(x, c0, c1, c2, x0=33.0, x1=95.0, ctrl=64.0):
-        # y on the quadratic x(t) = x0..x1 with control x=ctrl (x(t) is linear here since ctrl is the midpoint)
-        t = (x - x0) / (x1 - x0)
-        return (1 - t) ** 2 * c0 + 2 * t * (1 - t) * c1 + t * t * c2
-    rim, gap = 2.7, 1.7  # half rim width / half bite-gap width, plus a small margin so ticks never touch either
-    segs = []
-    for x in (46, 55, 64, 73, 82):
-        yu, ym, yl = _edge(x, 99, 68, 99), _edge(x, 99.5, 91, 99.5), _edge(x, 99, 112, 99)
-        for a, b in ((yu + rim + 1.4, ym - gap - 1.4), (ym + gap + 1.4, yl - rim - 1.4)):
-            if b - a > 2.0:
-                segs.append(f'<path d="M {x} {a:.1f} L {x} {b:.1f}" />')
-    divs = ('<g fill="none" stroke="#C9B6D6" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round">' + "".join(segs) + '</g>')
-    inner = ('      <path d="M 33 99 Q 64 68 95 99 Q 64 112 33 99 Z" fill="url(#@teeth)" />\n'
-             f'      {divs}\n'
-             '      <path d="M 33 99.5 Q 64 91 95 99.5" fill="none" stroke="#5C1D2C" stroke-width="3.4" stroke-linecap="round" />')
-    d.add(G("layer-mouth", cavity(d, "mouth", mouth, inner, seam_w=5.4)))
+    d.add(chevron_eyes(d, y=-6))
+    # the wail of 1f629, a little larger; clenched teeth said pain (1f616 1f62c), not exhaustion
+    mouth = "M 37 105 C 37 85 49 74.5 64 74.5 C 79 74.5 91 85 91 105 C 80 98.5 48 98.5 37 105 Z"
+    d.add(G("layer-mouth", cavity(d, "mouth", mouth, tongue_ellipse(64, 104, 17, 10))))
     return d
 
 
@@ -718,13 +709,13 @@ def skull_group(doc):
 
 
 BONE = dict(
-    base=[(0, "#FFFFFF"), (26, "#F6F4FF"), (56, "#DDE0F2"), (86, "#B5BFE0"), (100, "#98A4D2")],
-    bounce=[(0, "#9CA8FF", 0.62), (50, "#B9B4F5", 0.26), (100, "#9CA8FF", 0)],
+    base=[(0, "#E9EBF6"), (26, "#D8DDF1"), (56, "#B3BDE0"), (86, "#98A4D2"), (100, "#7E8BC4")],   # a step darker than the skull
+    bounce=[(0, "#9CA8FF", 0.5), (50, "#B9B4F5", 0.2), (100, "#9CA8FF", 0)],
     bry=40,
 )
 
 
-def bone(doc, name, a, b, r=7.6):
+def bone(doc, name, a, b, r=7.0):
     ax, ay = a
     bx, by = b
     dx, dy = bx - ax, by - ay
@@ -733,7 +724,7 @@ def bone(doc, name, a, b, r=7.6):
     nx, ny = -uy, ux
     ang = math.degrees(math.atan2(dy, dx))
     cx, cy = (ax + bx) / 2, (ay + by) / 2
-    shapes = [f'<rect x="{f(cx - L / 2)}" y="{f(cy - r)}" width="{f(L)}" height="{f(2 * r)}" rx="{f(r)}" transform="rotate({f(ang)} {f(cx)} {f(cy)})" />']
+    shapes = [f'<rect x="{f(cx - L / 2)}" y="{f(cy - r)}" width="{f(L)}" height="{f(2 * r)}" transform="rotate({f(ang)} {f(cx)} {f(cy)})" />']
     kn = []
     for e in (a, b):
         for sgn in (-1, 1):
@@ -746,15 +737,21 @@ def bone(doc, name, a, b, r=7.6):
 
 @emoji("2620", "negative")
 def e_2620():
-    d = new("2620", "skull and crossbones: a plump pearl-white skull with a hairline crack in the crown, deep plum eye sockets and jaw seams resting over two crossed lineless pearl-white bones, all separated by cool periwinkle-lavender hems.")
+    d = new("2620", "skull and crossbones: a plump pearl-white skull with a hairline crack in the crown, deep plum eye sockets and two bold tooth gaps above two crossed lineless bones in a deeper periwinkle, whose crossing and four knuckled ends stand clear below the jaw.")
     blur_filters(d)
-    d.add(G("layer-bones", bone(d, "bone-a", (26, 40), (102, 104)), bone(d, "bone-b", (102, 40), (26, 104))))
+    # crossed below the jaw: behind the skull only the knuckles showed, and those read as ears
+    (ax, ay), (bx, by) = (20, 70), (108, 110.5)
+    d.add(G("layer-bones", bone(d, "bone-a", (ax, ay), (bx, by)), bone(d, "bone-b", (bx, ay), (ax, by))))
     sk = skull_group(d)
+    # at this size the tooth row of 1f480 turns into a grey comb
+    sk, n = re.subn(r'<path d="M 44 103 [^"]*" />', '<path d="M 55 101 L 55 111 M 73 101 L 73 111" stroke-width="4.4" />', sk)
+    assert n == 1
     outline = re.search(r'<path d="([^"]+)"', sk).group(1)
-    d.d("on-bones", '<mask id="@on-bones" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="none" stroke="#FFFFFF" stroke-width="15.2" stroke-linecap="round"><path d="M 26 40 L 102 104" /><path d="M 102 40 L 26 104" /></g></mask>')
-    d.add(f'<g id="layer-skull-shadow" mask="url(#@on-bones)"><g filter="url(#@blur-shadow)"><path d="{outline}" transform="translate(20.2 8) scale(0.70)" fill="#5C678F" fill-opacity="0.42" /></g></g>')
-    # low enough that the jaw corners cover the bones: at y=4 a sliver of bone showed in the notch under each cheek
-    d.add(f'<g id="layer-skull-wrap" transform="translate(19 5) scale(0.70)">\n{sk}\n  </g>')
+    d.d("on-bones", f'<mask id="@on-bones" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><g fill="none" stroke="#FFFFFF" stroke-width="14"><path d="M {ax} {ay} L {bx} {by}" /><path d="M {bx} {ay} L {ax} {by}" /></g></mask>')
+    k, ty = 0.63, 1.5
+    tx = 64 - 64 * k
+    d.add(f'<g id="layer-skull-shadow" mask="url(#@on-bones)"><g filter="url(#@blur-shadow)"><path d="{outline}" transform="translate({f(tx + 1.2)} {f(ty + 3)}) scale({k})" fill="#5C678F" fill-opacity="0.42" /></g></g>')
+    d.add(f'<g id="layer-skull-wrap" transform="translate({f(tx)} {ty}) scale({k})">\n{sk}\n  </g>')
     return d
 
 
@@ -1238,39 +1235,39 @@ def e_1f63e():
 
 
 # ============================================================================= MONKEY FACES
-HAND = dict(
-    base=[(0, "#FFD9A6"), (30, "#E6A56A"), (62, "#BA7342"), (86, "#96553A"), (100, "#7A3F33")],
-    bounce=[(0, "#B85E6B", 0.6), (46, "#B85E6B", 0.26), (100, "#B85E6B", 0)],
+PAW = dict(
+    base=[(0, "#FFE3BC"), (34, "#FBCB92"), (66, "#E9A868"), (88, "#C98148"), (100, "#A8643F")],
+    bounce=[(0, "#FF9DB0", 0.35), (46, "#FF9DB0", 0.14), (100, "#FF9DB0", 0)],
     bry=40,
 )
 
 
-def hand_shapes(th, color=None, s=1.0):
-    """Local-frame hand (fingers up): palm, four finger capsules, thumb capsule."""
-    fill = f'fill="{color}"' if color else 'fill="#FFFFFF"'
-    strk = color or "#FFFFFF"
-    out = f'<rect x="-13" y="-3" width="26" height="21" rx="8.5" {fill} />'
-    for x, top in ((-9.6, -13), (-3.2, -18), (3.2, -17), (9.6, -12)):
-        out += f'<rect x="{x - 3.5}" y="{top}" width="7" height="{13 - top}" rx="3.5" {fill} />'
-    out += f'<path d="M {th * 7.9} 12.5 L {th * 20} -1" fill="none" stroke="{strk}" stroke-width="8" stroke-linecap="round" />'
+def hand_shapes(th, color="#FFFFFF"):
+    """Local-frame hand (fingers up): a palm that narrows to the wrist, three broad finger capsules and an optional thumb."""
+    fill = f'fill="{color}"'
+    out = f'<path d="M -14 -2 C -15.6 7 -13 14 -9 18.5 C -6 22 6 22 9 18.5 C 13 14 15.6 7 14 -2 Z" {fill} />'
+    for x, top in ((-9.3, -13), (0, -17.5), (9.3, -14)):
+        out += f'<rect x="{f(x - 4.9)}" y="{top}" width="9.8" height="{f(12 - top)}" rx="4.9" {fill} />'
+    if th:
+        out += f'<path d="M {th * 7} 12 Q {th * 14} 11 {th * 19.5} 2.5" fill="none" stroke="{color}" stroke-width="8.6" stroke-linecap="round" />'
     return out
 
 
 def hand(doc, name, cx, cy, s=1.0, rot=0.0, thumb=1):
-    """Plump mitten hand with four finger capsules, 1.2px seam grooves and a thumb; contact shadow cast onto the face."""
+    """Plump mitten hand in the light tan of the muzzle, one step deeper: in the brown of the head it vanished at 16px."""
     blur_filters(doc)
+    line = "#6A3030"
     T = f"translate({f(cx)} {f(cy)}) rotate({f(rot)}) scale({f(s)})"
     Ts = f"translate({f(cx + 1.2)} {f(cy + 2.6)}) rotate({f(rot)}) scale({f(s)})"
-    sh = f'<g mask="url(#@skin-under)"><g filter="url(#@blur-shadow)"><g transform="{Ts}" fill-opacity="0.42" opacity="1">{hand_shapes(thumb, "#54222D")}</g></g></g>'
-    w = 1.2 / s
-    seams = (f'<g transform="{T}" fill="none" stroke="#54222D" stroke-opacity="0.55" stroke-width="{f(w)}" stroke-linecap="round">'
-             + "".join(f'<path d="M {x} {y0} L {x} -3.5" />' for x, y0 in ((-6.4, -11), (0, -14.6), (6.4, -10)))
+    sh = f'<g mask="url(#@skin-under)"><g filter="url(#@blur-shadow)"><g transform="{Ts}" fill-opacity="0.42">{hand_shapes(thumb, "#54222D")}</g></g></g>'
+    seams = (f'<g transform="{T}" fill="none" stroke="{line}" stroke-opacity="0.75" stroke-width="{f(1.4 / s)}" stroke-linecap="round">'
+             + "".join(f'<path d="M {x} {y0} L {x} -1" />' for x, y0 in ((-4.65, -12), (4.65, -12.5)))
              + '</g>')
-    edge = hand_shapes(thumb, "#54222D").replace('stroke-width="8"', 'stroke-width="9.6"')
+    edge = hand_shapes(thumb, line).replace('stroke-width="8.6"', f'stroke-width="{f(8.6 + 1.8 / s)}"')
     # the edge line separates hand from head; past the head it would outline the glyph (spec 12.7)
-    sh += f'\n    <g mask="url(#@skin-under)"><g transform="{T}" stroke="#54222D" stroke-width="{f(1.5 / s)}" opacity="0.6">{edge}</g></g>'
+    sh += f'\n    <g mask="url(#@skin-under)"><g transform="{T}" stroke="{line}" stroke-width="{f(1.8 / s)}">{edge}</g></g>'
     mask = f'<g transform="{T}">{hand_shapes(thumb)}</g>'
-    return sh + "\n    " + volume_masked(doc, name, mask, HAND, (cx - 24 * s, cy - 22 * s, 48 * s, 44 * s), inside=seams)
+    return sh + "\n    " + volume_masked(doc, name, mask, PAW, (cx - 24 * s, cy - 22 * s, 48 * s, 48 * s), inside=seams)
 
 
 def monkey_head(doc, nostril_y=84, ear_r=15, ear_x=20, ear_y=64, ear_in=0.55, head_rx=50):
@@ -1300,35 +1297,35 @@ def monkey_smile(doc):
 
 @emoji("1f648", "monkey")
 def e_1f648():
-    d = new("1f648", "see-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask and ears, a gentle smile, and two plump caramel hands with separated finger capsules and thumbs covering its eyes.")
+    d = new("1f648", "see-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask and ears, a gentle smile, and two plump light-tan hands with three broad fingers and an outward thumb each covering its eyes.")
     s0 = len(d.layers)
     monkey_head(d)
     d.add(monkey_smile(d))
-    d.add(G("layer-hands", hand(d, "hand-l", 45, 62, 1.18, 8, -1), hand(d, "hand-r", 83, 62, 1.18, -8, 1)))
+    d.add(G("layer-hands", hand(d, "hand-l", 42.5, 61.5, 1.12, 18, -1), hand(d, "hand-r", 85.5, 61.5, 1.12, -18, 1)))
     scaled_layers(d, s0, 0.93, 6.5)
     return d
 
 
 @emoji("1f649", "monkey")
 def e_1f649():
-    d = new("1f649", "hear-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, a gentle smile, and two plump caramel hands pressed over its ears.")
+    d = new("1f649", "hear-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, a gentle smile, and two plump light-tan hands with three broad fingers each pressed over its ears.")
     s0 = len(d.layers)
     # The head hides the inner half of each ear, so the hands centre on the visible outer half.
     monkey_head(d, ear_r=21, ear_x=22.5, ear_y=57, ear_in=0.7, head_rx=46)
     d.add(monkey_eyes(d))
     d.add(monkey_smile(d))
-    d.add(G("layer-hands", hand(d, "hand-l", 17.5, 59.5, 0.94, 28, 0), hand(d, "hand-r", 110.5, 59.5, 0.94, -28, 0)))
+    d.add(G("layer-hands", hand(d, "hand-l", 17.8, 58.5, 1.0, 20, 0), hand(d, "hand-r", 110.2, 58.5, 1.0, -20, 0)))
     scaled_layers(d, s0, 0.9, 6.4)
     return d
 
 
 @emoji("1f64a", "monkey")
 def e_1f64a():
-    d = new("1f64a", "speak-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, and two plump caramel hands covering its mouth.")
+    d = new("1f64a", "speak-no-evil monkey: a lineless plush cinnamon-brown monkey with a honey-tan face mask, glossy plum eyes, and two plump light-tan hands meeting fingertip to fingertip over its mouth.")
     s0 = len(d.layers)
     monkey_head(d, nostril_y=77)
     d.add(monkey_eyes(d))
-    d.add(G("layer-hands", hand(d, "hand-l", 46, 97, 1.0, 84, 0), hand(d, "hand-r", 82, 97, 1.0, -84, 0)))
+    d.add(G("layer-hands", hand(d, "hand-l", 46.5, 95, 0.98, 74, 0), hand(d, "hand-r", 81.5, 95, 0.98, -74, 0)))
     scaled_layers(d, s0, 0.93, 6.5)
     return d
 
@@ -1409,47 +1406,54 @@ def e_1f494():
     return d
 
 
-def arrow_xml(d, ang, c=(64, 64), part="all"):
+def arrow_xml(d, ang, c=(64, 64), part="back"):
     """Gold arrow along local +x (head) / -x (fletching).  part='back' = fletching + rear half of the shaft (drawn BEHIND
     the heart), part='front' = front half of the shaft + head (drawn over it), so the arrow pierces the heart."""
     def R(pts):
         return [rot_pt((c[0] + x, c[1] + y), ang, c) for x, y in pts]
-    x0, x1 = {"all": (-62, 42), "back": (-62, 4), "front": (-2, 42)}[part]
-    shaft = round_poly(R([(x0, -3.8), (x1, -3.8), (x1, 3.8), (x0, 3.8)]), 3.8)
-    head = round_poly(R([(30, -13), (58, 0), (30, 13), (36, 0)]), [2.6, 2.6, 2.6, 1.5])
-    def vane(s):
-        return round_poly(R([(-29, s * 1), (-46, s * 15), (-66, s * 15), (-51, s * 1)]), [2.0, 5.5, 6.5, 2.0])
-    fl_t, fl_b = vane(-1), vane(1)
-    barbs = "".join(f'<path d="M {pt(a)} L {pt(b_)}" />' for s_ in (-1, 1) for x in (-40, -48)
-                    for a, b_ in [R([(x, s_ * 4), (x - 8, s_ * 11.5)])])
-    out = []
-    if part != "back":
-        out.append(on_heart(shadow_path(d, shaft, 1.2, 2.0, "#7A1038", 0.3) + shadow_path(d, head, 1.2, 2.0, "#7A1038", 0.3), "heart"))
-    if part != "front":
-        out.append(volume(d, "fletch-b", [f'<path d="{fl_b}" />'], PINK, pbox(R([(-66, 1), (-66, 15), (-46, 15), (-29, 1)]), 2)))
-        out.append(volume(d, "fletch-t", [f'<path d="{fl_t}" />'], PINK, pbox(R([(-66, -1), (-66, -15), (-46, -15), (-29, -1)]), 2)))
-        out.append(f'<g fill="none" stroke="#9C1E63" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round">{barbs}</g>')
-    out.append(volume(d, f"shaft-{part}", [f'<path d="{shaft}" />'], GOLD, pbox(R([(x0, -4), (x1, -4), (x1, 4), (x0, 4)]), 3)))
-    if part != "back":
-        out.append(volume(d, "head", [f'<path d="{head}" />'], GOLD, pbox(R([(30, -13), (58, 0), (30, 13)]), 2)))
-    return out
+    if part == "back":
+        shaft = round_poly(R([(-62, -3.8), (4, -3.8), (4, 3.8), (-62, 3.8)]), 3.8)
+
+        def vane(s):
+            return round_poly(R([(-29, s * 1), (-46, s * 15), (-66, s * 15), (-51, s * 1)]), [2.0, 5.5, 6.5, 2.0])
+        barbs = "".join(f'<path d="M {pt(a)} L {pt(b_)}" />' for s_ in (-1, 1) for x in (-40, -48)
+                        for a, b_ in [R([(x, s_ * 4), (x - 8, s_ * 11.5)])])
+        return [volume(d, "fletch-b", [f'<path d="{vane(1)}" />'], PINK, pbox(R([(-66, 1), (-66, 15), (-46, 15), (-29, 1)]), 2)),
+                volume(d, "fletch-t", [f'<path d="{vane(-1)}" />'], PINK, pbox(R([(-66, -1), (-66, -15), (-46, -15), (-29, -1)]), 2)),
+                f'<g fill="none" stroke="#9C1E63" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round">{barbs}</g>',
+                volume(d, "shaft-back", [f'<path d="{shaft}" />'], GOLD, pbox(R([(-62, -4), (4, -4), (4, 4), (-62, 4)]), 3))]
+
+    def rod(x0):
+        return "M " + " L ".join(pt(p) for p in R([(x0, -4.4), (42, -4.4), (42, 4.4), (x0, 4.4)])) + " Z"
+    head = round_poly(R([(23, -16.3), (58, 0), (23, 16.3), (30.5, 0)]), [2.8, 2.8, 2.8, 1.5])
+    # the end of the shaft lies in the dark of the wound, so it comes out of the heart instead of lying on it
+    (gx0, gy0), (gx1, gy1) = R([(-4, 0), (8, 0)])
+    d.d("deep", f'''<linearGradient id="@deep" gradientUnits="userSpaceOnUse" x1="{f(gx0)}" y1="{f(gy0)}" x2="{f(gx1)}" y2="{f(gy1)}">
+      <stop offset="0%" stop-color="#5A0A2C" />
+      <stop offset="45%" stop-color="#5A0A2C" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#5A0A2C" stop-opacity="0" />
+    </linearGradient>''')
+    return [on_heart(shadow_path(d, rod(4), 1.2, 2.0, "#7A1038", 0.3) + shadow_path(d, head, 1.2, 2.0, "#7A1038", 0.3), "heart"),
+            volume(d, "shaft-front", [f'<path d="{rod(-3)}" />'], GOLD, pbox(R([(-3, -4), (42, -4), (42, 4), (-3, 4)]), 3)),
+            f'<path d="{rod(-3)}" fill="url(#@deep)" />',
+            volume(d, "head", [f'<path d="{head}" />'], GOLD, pbox(R([(23, -17), (58, 0), (23, 17)]), 2))]
 
 
 @emoji("1f498", "heart")
 def e_1f498():
-    d = new("1f498", "heart with arrow: a plump lineless red heart pierced diagonally by a gold satin-metal arrow that comes out of a small puncture wound: the pink-fletched tail enters behind the upper-right lobe and the shaft and rounded arrowhead come out of the front toward the lower left.")
+    d = new("1f498", "heart with arrow: a plump lineless red heart pierced diagonally by a gold satin-metal arrow that comes out of a small puncture wound: the pink-fletched tail enters behind the upper-right lobe and the shaft and large arrowhead come out of the front toward the lower left.")
     d.add(G("layer-arrow-back", *arrow_xml(d, 138, (64, 64), "back")))
     _, xml = heart(d, "heart", "red", Place(0.78, -5, 7))
     d.add(G("layer-heart", xml))
-    # the shaft comes out of a small torn hole: a bruised rim, a lit lower lip and a dark opening the shaft starts inside of
-    hx, hy = 67.2, 61.2
-    tear = round_poly([rot_pt((hx + x, hy + y), 138, (hx, hy)) for x, y in ((-4.4, -0.6), (-2.8, -5), (-0.3, -6.6), (1.6, -5), (4, -4.4), (3.4, 0), (4.4, 3.6), (1.4, 5), (0.2, 6.8), (-2.6, 5))], 1.2)
+    # the shaft comes out of a hole a little wider than itself: a bruised rim, a lit lower lip and a dark opening
+    hx, hy = rot_pt((63, 64), 138)
+    tear = round_poly([rot_pt((64 + x, 64 + y), 138) for x, y in ((-7, 0), (-4.5, -6), (0, -9.5), (3.4, -6), (4.5, 0), (3.4, 6), (0, 9.5), (-4.5, 6))], 3)
     d.d("bruise", '''<radialGradient id="@bruise">
       <stop offset="50%" stop-color="#8E0F3C" stop-opacity="0.5" />
       <stop offset="76%" stop-color="#8E0F3C" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#8E0F3C" stop-opacity="0" />
     </radialGradient>''')
-    d.add(G("layer-wound", f'<ellipse cx="{hx}" cy="{hy}" rx="12" ry="10" transform="rotate(48 {hx} {hy})" fill="url(#@bruise)" />',
+    d.add(G("layer-wound", f'<ellipse cx="{f(hx)}" cy="{f(hy)}" rx="10" ry="14" transform="rotate(138 {f(hx)} {f(hy)})" fill="url(#@bruise)" />',
             f'<path d="{tear}" transform="translate(0.9 1.3)" fill="#FF9A9A" fill-opacity="0.75" />', f'<path d="{tear}" fill="#5A0A2C" />'))
     d.add(G("layer-arrow-front", *arrow_xml(d, 138, (64, 64), "front")))
     return d
@@ -1556,30 +1560,35 @@ def e_1f493():
     return d
 
 
-def arc_stroke(d, name, center, rx, ry, a0, a1, ang, w, fam, inside=""):
-    p0 = (center[0] + rx * math.cos(math.radians(a0)), center[1] + ry * math.sin(math.radians(a0)))
-    p1 = (center[0] + rx * math.cos(math.radians(a1)), center[1] + ry * math.sin(math.radians(a1)))
-    p0, p1 = rot_pt(p0, ang, center), rot_pt(p1, ang, center)
-    large = 1 if abs(a1 - a0) > 180 else 0
-    dd = f"M {pt(p0)} A {f(rx)} {f(ry)} {f(ang)} {large} 1 {pt(p1)}"
-    d.d(f"{name}-fade", f'''<linearGradient id="@{name}-fade" gradientUnits="userSpaceOnUse" x1="{f(p0[0])}" y1="{f(p0[1])}" x2="{f(p1[0])}" y2="{f(p1[1])}">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
-    </linearGradient>''')
-    mask = f'<path d="{dd}" fill="none" stroke="url(#@{name}-fade)" stroke-width="{w}" stroke-linecap="round" />'
-    return volume_masked(d, name, mask, fam_ramp(fam), pbox([p0, p1, (center[0] - rx, center[1] - ry), (center[0] + rx, center[1] + ry)]), inside)
+def trail(mid, widths):
+    """Tapered ribbon round the centreline `mid` (a list of points), pointed at the start and round at the end."""
+    left, right = [], []
+    for i, (x, y) in enumerate(mid):
+        (ax, ay), (bx, by) = mid[max(i - 1, 0)], mid[min(i + 1, len(mid) - 1)]
+        ux, uy = _unit((bx - ax, by - ay))
+        h = widths[i] / 2
+        left.append((x - uy * h, y + ux * h))
+        right.append((x + uy * h, y - ux * h))
+    r, end = widths[-1] / 2, mid[-1]
+    a = math.atan2(left[-1][1] - end[1], left[-1][0] - end[0])
+    cap = [(end[0] + r * math.cos(a - math.pi * k / 6), end[1] + r * math.sin(a - math.pi * k / 6)) for k in range(1, 6)]
+    # open: the sides meet in a corner at the tail
+    return smooth_path(left + cap + right[::-1], closed=False) + " Z"
+
+
+def orbit_arc(a0, a1, rx=55, ry=51, tilt=-28, w=8.6, n=36):
+    ts = [i / n for i in range(n + 1)]
+    mid = [rot_pt((64 + rx * math.cos(math.radians(a0 + (a1 - a0) * t)), 64 + ry * math.sin(math.radians(a0 + (a1 - a0) * t))), tilt) for t in ts]
+    return trail(mid, [1.2 + (w - 1.2) * math.sin(math.pi / 2 * t) for t in ts])
 
 
 @emoji("1f49e", "heart")
 def e_1f49e():
-    d = new("1f49e", "revolving hearts: a large pink heart and a smaller red heart tilted toward each other, circling inside two glowing curved orbit trails.")
-    big_at, small_at = Place(0.62, -14, -9, -10), Place(0.5, 19, 17, 14)
-    # each heart shades the trail that passes behind it, or a trail in the same colour reads as a third lobe
-    shade = lambda at: shadow_path(d, at.d(HEART_D), 0, 0, "#8E1048", 0.6)
-    d.add(G("layer-orbit", arc_stroke(d, "orb1", (64, 64), 54, 38, 190, 330, -28, 6.6, "pink", shade(big_at)),
-            arc_stroke(d, "orb2", (64, 64), 54, 38, 10, 150, -28, 6.6, "red", shade(small_at))))
-    _, big = heart(d, "heart-b", "pink", big_at)
+    d = new("1f49e", "revolving hearts: a large pink heart and a smaller red heart tilted toward each other, circled by a pink and a red arc that chase each other clockwise, each thin at the tail and thick at the front.")
+    small_at = Place(0.43, 17, 13, 14)
+    d.add(G("layer-orbit", *[volume(d, name, [f'<path d="{orbit_arc(a, a + 128)}" />'], fam_ramp(fam), (6, 8, 116, 112))
+                             for name, a, fam in (("orb1", 200, "pink"), ("orb2", 20, "red"))]))
+    _, big = heart(d, "heart-b", "pink", Place(0.55, -13, -9, -10))
     _, small = heart(d, "heart-s", "red", small_at)
     d.add(G("layer-hearts", big, on_heart(shadow_path(d, small_at.d(HEART_D), 0, 2.2, "#8E1048", 0.3), "heart-b"), small))
     return d
@@ -1621,51 +1630,25 @@ def e_2763():
     return d
 
 
-def fire_gradient(d, name, cx, cy, r):
-    d.d(name, f'''<radialGradient id="@{name}" gradientUnits="userSpaceOnUse" cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fx="{f(cx)}" fy="{f(cy + r * 0.25)}">
-      <stop offset="0%" stop-color="#FFFCE0" />
-      <stop offset="28%" stop-color="#FFE03D" />
-      <stop offset="62%" stop-color="#FF832B" />
-      <stop offset="100%" stop-color="#FF4545" />
-    </radialGradient>''')
-    return f"url(#@{name})"
-
-
 @emoji("2764-200d-1f525", "heart")
 def e_heart_fire():
-    d = new("2764-200d-1f525", "heart on fire: a plump lineless red heart sitting in a blaze of swaying flame tongues, orange-red outside and glowing yellow inside, with the yellow flames licking up over the front of the heart.")
-    blur_filters(d)
-
-    def blaze(*curves):
-        def t(pt):
-            x, y = map(float, pt.split())
-            return f"{f(64 + (x - 64) * 0.92)} {f(118 + (y - 121) * 0.92)}"
-        return f"M {t(curves[-1][-1])} " + " ".join("C " + " ".join(map(t, c)) for c in curves) + " Z"
-
-    outer_d = blaze(("46 121", "13 98", "12 72"), ("12 58", "23 50", "21 32"), ("29 36", "35 42", "37 50"), ("35 30", "47 20", "55 6"),
-                    ("58 22", "77 28", "80 47"), ("87 41", "91 32", "89 19"), ("103 33", "116 50", "116 72"), ("115 98", "82 121", "64 121"))
-    # its tips and valleys sit inside the outer tongues; a scaled copy pushes the right tip through the orange edge
-    inner_d = blaze(("50 115", "22 96", "20 74"), ("20 63", "28 58", "27 47"), ("33 50", "38 55", "41 62"), ("41 46", "51 38", "56 25"),
-                    ("60 38", "73 42", "78 60"), ("88 55", "94 47", "94 38"), ("102 49", "108 60", "108 74"), ("106 96", "78 115", "64 115"))
-
-    # Shares the inner fire's gradient, so it merges with the yellow beside the heart and only shows where it crosses the red.
-    # It stays on the lower third: licks along the sides hide the heart's V and look like dripping.
-    front_d = ("M 64 112 C 53 112 41 102 34 88 C 40 90 45 86 44 77 C 51 83 52 92 56 100 C 62 94 65 86 62 74 "
-               "C 72 80 72 92 75 101 C 80 96 85 89 84 80 C 87 85 90 88 94 88 C 87 102 75 112 64 112 Z")
+    d = new("2764-200d-1f525", "heart on fire: a whole plump lineless red heart in front of a blaze whose orange-red flame tongues rise above both lobes, with a glowing yellow band between the heart and the orange edge all round.")
+    # the heart keeps its point: flames over its lower part turned it into an apple in a fire
+    outer_d = ("M 64 122 C 34 122 10 100 9 70 C 8.5 56 17 48 17 33 C 25 37 30 43 32 51 C 32 33 48 24 52 6 C 63 14 70 26 72 38 C 76 33 79 27 79 18 "
+               "C 90 25 96 37 97 48 C 101 45 104 41 106 35 C 114 44 119 57 119 70 C 118 100 94 122 64 122 Z")
+    inner_d = ("M 64 117 C 38 117 16 98 15.5 72 C 15 62 21 56 22 46 C 29 50 34 57 36 63 C 37 47 50 38 53.5 22 C 61 30 66 40 68 51 C 74 46 78 40 80 33 "
+               "C 88 41 91 51 92 61 C 97 58 101 54 103.5 49 C 109 56 112.5 64 112.5 72 C 112 98 90 117 64 117 Z")
 
     def ramp(name, y0, y1, stops):
         d.d(name, f'<linearGradient id="@{name}" gradientUnits="userSpaceOnUse" x1="58" y1="{y0}" x2="68" y2="{y1}">'
             + "".join(f'<stop offset="{o}%" stop-color="{c}" />' for o, c in stops) + "</linearGradient>")
         return f"url(#@{name})"
 
-    outer = ramp("fire-outer", 12, 118, [(0, "#FF4545"), (45, "#FF832B"), (100, "#FF4545")])
-    inner = ramp("fire-inner", 30, 114, [(0, "#FFB02E"), (40, "#FFE03D"), (100, "#FFB02E")])
+    outer = ramp("fire-outer", 8, 120, [(0, "#FF4545"), (45, "#FF832B"), (100, "#FF4545")])
+    inner = ramp("fire-inner", 24, 116, [(0, "#FFB02E"), (40, "#FFE03D"), (100, "#FFC234")])
     d.add(G("layer-fire", f'<path d="{outer_d}" fill="{outer}" />', f'<path d="{inner_d}" fill="{inner}" />'))
-    pl = Place(0.74, 0, 10)
-    _, xml = heart(d, "heart", "red", pl)
-    d.d("clip-heart-lit", f'<clipPath id="@clip-heart-lit"><path d="{pl.d(HEART_D)}" /></clipPath>')
-    d.add(G("layer-heart", xml, f'<g clip-path="url(#@clip-heart-lit)"><path d="{front_d}" fill="#FF832B" stroke="#FF832B" stroke-width="3.6" stroke-linejoin="round" filter="url(#@blur-soft)" /></g>'))
-    d.add(G("layer-flame-front", f'<path d="{front_d}" fill="{inner}" />'))
+    _, xml = heart(d, "heart", "red", Place(0.74, 0, 10.5))
+    d.add(G("layer-heart", xml))
     return d
 
 
@@ -1728,14 +1711,15 @@ PAPER = dict(
 
 @emoji("1f48c", "heart")
 def e_1f48c():
-    d = new("1f48c", "love letter: a wide lineless blush-pink envelope with a lighter folded flap, soft lavender-rose fold shading, and a plump red heart seal in the middle.")
+    d = new("1f48c", "love letter: a wide lineless blush-pink envelope with a pale pink folded flap, soft lavender-rose fold shading, and a plump red heart seal in the middle.")
     blur_filters(d)
     body = round_poly([(10, 28), (118, 28), (118, 106), (10, 106)], 13)
     flap = round_poly([(10, 28), (118, 28), (64, 74)], [13, 13, 5])
+    # a white flap opens the top of the envelope on a white page
     d.d("flap", '''<linearGradient id="@flap" x1="30%" y1="0%" x2="70%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="55%" stop-color="#FFF4F8" />
-      <stop offset="100%" stop-color="#FFD9E8" />
+      <stop offset="0%" stop-color="#FFE6F0" />
+      <stop offset="55%" stop-color="#FFD9E8" />
+      <stop offset="100%" stop-color="#FFC2DA" />
     </linearGradient>''')
     d.add(G("layer-envelope", volume(d, "env", [f'<path d="{body}" />'], PAPER, (10, 28, 108, 78)),
             '<g clip-path="url(#@clip-env)"><path d="M 8 107.6 L 52 68 M 120 107.6 L 76 68" fill="none" stroke="#B85A92" stroke-opacity="0.27" stroke-width="2.2" /></g>'))
@@ -1773,11 +1757,6 @@ def smask(d_, w, extra=""):
     return f'<path d="{d_}" fill="none" stroke="#FFFFFF" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round"{extra} />'
 
 
-def sshadow(doc, inner, color="#9C1143", op=0.24):
-    blur_filters(doc)
-    return f'<g transform="translate(1.2 1.8)" fill="none" stroke="{color}" stroke-opacity="{f(op)}" stroke-linecap="round" stroke-linejoin="round" filter="url(#@blur-shadow)">{inner}</g>'
-
-
 @emoji("1f4af", "emotion")
 def e_1f4af():
     d = new("1f4af", "hundred points: a bold tilted red 100 with plump round-capped numerals shaded with the Red Ramp and two rounded underlines.")
@@ -1793,65 +1772,66 @@ def e_1f4af():
     return d
 
 
+def anger_veins(cx=64, cy=64, k=1.0):
+    """Centrelines of the four strokes of 1f4a2, scaled and moved for the bubble 1f5ef."""
+    out = []
+    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        p = [(cx + sx * (x - 64) * k, cy + sy * (y - 64) * k) for x, y in ((50, 17), (53, 42), (42, 53), (17, 50))]
+        out.append(f"M {pt(p[0])} C {pt(p[1])} {pt(p[2])} {pt(p[3])}")
+    return out
+
+
 @emoji("1f4a2", "emotion")
 def e_1f4a2():
     d = new("1f4a2", "anger symbol: the manga popping-vein mark, four thick red strokes, each bending through its own quadrant with the bend toward the centre, leaving an open cross between them, shaded with the Red Ramp and lit from the upper left.")
-    veins = []
-    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
-        p = [(64 + sx * (x - 64), 64 + sy * (y - 64)) for x, y in ((50, 17), (53, 42), (42, 53), (17, 50))]
-        veins.append(f"M {pt(p[0])} C {pt(p[1])} {pt(p[2])} {pt(p[3])}")
-    d.add(G("layer-anger", volume_masked(d, "veins", "".join(smask(v, 14) for v in veins), fam_ramp("red"), (10, 10, 108, 108))))
+    d.add(G("layer-anger", volume_masked(d, "veins", "".join(smask(v, 14) for v in anger_veins()), fam_ramp("red"), (10, 10, 108, 108))))
     return d
 
 
 @emoji("1f4a5", "emotion")
 def e_1f4a5():
-    d = new("1f4a5", "collision: a self-lit starburst with rounded spiky tips glowing from a bright cream core through gold and tangerine to a hot vermilion edge, with a lighter inner burst.")
-    # tip and notch radii vary around the ring so the burst does not read as a cog
-    def burst(radii, corner):
-        return round_poly([(64 + r * math.sin(math.radians(22.5 * k)), 64 - r * math.cos(math.radians(22.5 * k))) for k, r in enumerate(radii)], corner)
-    outer = burst((56, 34, 50, 30, 58, 32, 48, 30, 54, 32, 50, 30, 58, 34, 52, 30), 3.4)
-    inner = burst((32, 20, 30, 19, 33, 20, 29, 19, 31, 20, 30, 19, 33, 20, 30, 19), 2.6)
-    fire = fire_gradient(d, "burst", 62, 60, 62)
-    d.d("burst-in", '''<radialGradient id="@burst-in" gradientUnits="userSpaceOnUse" cx="60" cy="58" r="34">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="50%" stop-color="#FFFCE0" />
-      <stop offset="100%" stop-color="#FFE03D" />
+    d = new("1f4a5", "collision: a ragged comic explosion with long and short rounded spikes at uneven angles, a broad orange-to-red outer band, a yellow band inside it and a small jagged cream core.")
+    # clockwise from the top: angle and radius, every second one a notch. Even spikes round a big glowing core are a sun
+    rim = ((12, 59), (30, 33), (48, 47), (62, 32), (80, 57), (100, 32), (118, 46), (130, 32), (146, 59), (166, 31), (184, 45), (198, 31),
+           (216, 57), (236, 31), (252, 46), (266, 32), (284, 58), (304, 32), (322, 48), (344, 32))
+
+    def burst(k, corner):
+        return round_poly([(64 + r * k * math.sin(math.radians(a)), 64 - r * k * math.cos(math.radians(a))) for a, r in rim], corner)
+    d.d("band-out", '''<radialGradient id="@band-out" gradientUnits="userSpaceOnUse" cx="62" cy="61" r="58">
+      <stop offset="40%" stop-color="#FF832B" />
+      <stop offset="66%" stop-color="#FF5B36" />
+      <stop offset="100%" stop-color="#E32F3F" />
     </radialGradient>''')
-    d.add(G("layer-burst", f'<path d="{outer}" fill="{fire}" />', f'<path d="{inner}" fill="url(#@burst-in)" />'))
+    d.d("band-in", '''<radialGradient id="@band-in" gradientUnits="userSpaceOnUse" cx="62" cy="61" r="42">
+      <stop offset="0%" stop-color="#FFE03D" />
+      <stop offset="60%" stop-color="#FFD235" />
+      <stop offset="100%" stop-color="#FFA81E" />
+    </radialGradient>''')
+    d.add(G("layer-burst", f'<path d="{burst(1, 3)}" fill="url(#@band-out)" />', f'<path d="{burst(0.7, 2.4)}" fill="url(#@band-in)" />',
+            f'<path d="{burst(0.42, 1.8)}" fill="#FFFCE0" />'))
     return d
 
 
 @emoji("1f4ab", "emotion")
 def e_1f4ab():
-    d = new("1f4ab", "dizzy: a plump self-lit gold star with a bright cream core inside a glowing circular swirl trail, with two small gold sparkles.")
-    blur_filters(d)
-    d.d("star-g", '''<radialGradient id="@star-g" gradientUnits="userSpaceOnUse" cx="58" cy="62" r="40">
+    d = new("1f4ab", "dizzy: a plump self-lit gold star with a bright cream core flying at the thick end of a golden spiral trail that winds out from a thin tail in the middle, with two small gold sparkles.")
+    d.d("star-g", '''<radialGradient id="@star-g" gradientUnits="userSpaceOnUse" cx="84" cy="34" r="38">
       <stop offset="0%" stop-color="#FFFCE0" />
       <stop offset="40%" stop-color="#FFE03D" />
       <stop offset="80%" stop-color="#FFB326" />
       <stop offset="100%" stop-color="#FF832B" />
     </radialGradient>''')
-    star = round_poly(star_pts(62, 68, 34, 16), 5)
-    # the tail fades through the stroke's own gradient (COLRv1 has no gradient masks); the axis starts at the tail's end,
-    # because a flatter one brings the end back after the leftmost point
-    d.d("swirl-g", '''<linearGradient id="@swirl-g" gradientUnits="userSpaceOnUse" x1="22" y1="97" x2="112" y2="55">
-      <stop offset="2.4%" stop-color="#FFE03D" stop-opacity="0" />
-      <stop offset="16%" stop-color="#FFE03D" stop-opacity="0.35" />
-      <stop offset="47%" stop-color="#FFE650" stop-opacity="1" />
-      <stop offset="74%" stop-color="#FFD235" stop-opacity="1" />
-      <stop offset="100%" stop-color="#FFA81E" stop-opacity="1" />
+    d.d("trail-g", '''<linearGradient id="@trail-g" gradientUnits="userSpaceOnUse" x1="20" y1="30" x2="108" y2="112">
+      <stop offset="0%" stop-color="#FFC02E" />
+      <stop offset="55%" stop-color="#FFA02C" />
+      <stop offset="100%" stop-color="#EE742C" />
     </linearGradient>''')
-    d.d("swirl-end", '''<radialGradient id="@swirl-end" gradientUnits="userSpaceOnUse" cx="106" cy="98" r="42">
-      <stop offset="0%" stop-color="#E0711F" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#E0711F" stop-opacity="0" />
-    </radialGradient>''')
-    a0, a1 = math.radians(150), math.radians(395)
-    p0, p1 = ((64 + 52 * math.cos(a), 66 + 52 * math.sin(a)) for a in (a0, a1))
-    swirl = f'd="M {pt(p0)} A 52 52 0 1 1 {pt(p1)}" fill="none" stroke-width="7.5" stroke-linecap="round"'
-    d.add(G("layer-swirl", f'<path {swirl} stroke="url(#@swirl-g)" />', f'<path {swirl} stroke="url(#@swirl-end)" />'))
+    ts = [i / 44 for i in range(45)]
+    mid = [(58 + (9 + 41 * t) * math.cos(math.radians(190 - 590 * t)), 70 + (9 + 41 * t) * math.sin(math.radians(190 - 590 * t))) for t in ts]
+    star = round_poly(star_pts(88, 40, 32, 16, rot=-78), 4.8)
+    d.add(G("layer-trail", f'<path d="{trail(mid, [1.2 + 9.8 * t for t in ts])}" fill="url(#@trail-g)" />'))
     d.add(G("layer-star", f'<path d="{star}" fill="url(#@star-g)" />'))
-    d.add(G("layer-sparkles", sparkle(d, "sp1", 18, 100, 9), sparkle(d, "sp2", 112, 104, 8)))
+    d.add(G("layer-sparkles", sparkle(d, "sp1", 22, 24, 8), sparkle(d, "sp2", 110, 104, 9)))
     return d
 
 
@@ -1912,13 +1892,20 @@ def sole_shapes(color):
     return f'<rect x="-13.5" y="8" width="46.5" height="7.4" rx="3.7" fill="{color or "#FFFFFF"}" />'
 
 
+DUST = dict(
+    base=[(0, "#FFFFFF"), (30, "#F4F5FD"), (56, "#D8DDF1"), (80, "#A7B2DB"), (100, "#7E8BC4")],
+    bounce=[(0, "#9CA8FF", 0.5), (50, "#B9B4F5", 0.2), (100, "#9CA8FF", 0)],
+    bry=40,
+)
+
+
 @emoji("1faef", "emotion")
 def e_1faef():
-    d = new("1faef", "fight cloud: a plump lineless scalloped pearl-white dust cloud with periwinkle-lavender hems, a golden-yellow clenched fist punching out of the upper left, a leg in blue trousers and a red laced sneaker with a toe cap kicking out of the lower right, and gold sparkle accents.")
+    d = new("1faef", "fight cloud: a compact round pearl-white dust cloud with eight puffs and a deep periwinkle underside, a golden-yellow clenched fist punching out of the upper left, a leg in blue trousers and a red laced sneaker with a toe cap kicking out of the lower right, and two gold impact stars.")
     blur_filters(d)
-    fx, fy, fs, fr = 31, 31, 1.08, -42
-    sx, sy, ss, sr = 91.5, 95.5, 0.8, -48
-    fbox, sbox = (8, 8, 52, 52), (66, 62, 58, 58)
+    fx, fy, fs, fr = 31, 31, 1.2, -42
+    sx, sy, ss, sr = 95.5, 99, 0.82, -48
+    fbox, sbox = (5, 5, 56, 56), (68, 66, 58, 58)
     # finger lines run from the notches between the knuckles down under the thumb
     seams = f'<g stroke="{hands.EDGE}" stroke-opacity="1" stroke-width="1.5">' + "".join(f'<path d="M {x} {y} L {x} 5" />' for x, y in ((-8, -13), (0, -15), (8, -13))) + "</g>"
     fold = (f'<g mask="url(#@clip-fist)"><g transform="translate({fx} {fy}) rotate({fr}) scale({fs})">{thumb_edge(hands.EDGE)}</g></g>')
@@ -1933,16 +1920,24 @@ def e_1faef():
              limb(d, "sole", sx, sy, ss, sr, WHITE, sole_shapes, "", sbox, "shoe")]
     d.add(G("layer-limbs", *limbs))
     # the cloud goes on last: its puffs cover the arm and leg roots, so both limbs come out of the dust
-    cs = [(64, 65, 21)] + [(64 + 21 * math.cos(math.radians(a)), 65 + 19 * math.sin(math.radians(a)), r)
-                           for a, r in ((-90, 12), (-42, 14), (0, 13), (45, 7.5), (95, 13.5), (140, 14), (182, 11), (225, 6.5))]
-    cs += [(31, 82, 10), (95, 47, 10)]
+    # near-equal puffs all round: two that stick out on opposite sides turn it into a sheep
+    puffs = [(65 + 21.5 * math.cos(math.radians(a)), 66 + 20 * math.sin(math.radians(a)), r)
+             for a, r in ((12, 12), (57, 14), (102, 12.5), (147, 13.5), (192, 12), (237, 13.5), (282, 12.5), (327, 14))]
+    cs = [(65, 66, 20)] + puffs
     under = "".join(f'<g transform="translate({f(x)} {f(y)}) rotate({f(r)}) scale({f(k)})">{"".join(part("#FFFFFF") for part in parts)}</g>'
                     for x, y, r, k, parts in ((fx, fy, fr, fs, (fist_shapes, thumb_shapes)), (sx, sy, sr, ss, (leg_shapes, shoe_shapes, sole_shapes))))
     d.d("limbs-under", f'<mask id="@limbs-under" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">{under}</mask>')
     on_limbs = "".join(circles_shapes(cs))
     d.add(G("layer-cloud-shadow", f'<g mask="url(#@limbs-under)"><g transform="translate(1.2 1.8)" fill="#5C678F" fill-opacity="0.34" filter="url(#@blur-shadow)">{on_limbs}</g></g>'))
-    d.add(G("layer-cloud", cloud(d, "dust", cs, THOUGHT, None)))
-    d.add(G("layer-sparkles", sparkle(d, "sp1", 100, 24, 13, 0.18), sparkle(d, "sp2", 24, 106, 9), sparkle(d, "sp3", 72, 15, 7)))
+    folds = " ".join(neutral_steam_fold(puffs[a], puffs[b], 1, 48, 1.4) for a, b in ((7, 6), (5, 6), (4, 5)))
+    d.add(G("layer-cloud", cloud(d, "dust", cs, DUST, None), f'<path d="{folds}" fill="#98A4D2" />'))
+    d.d("star-g", '''<linearGradient id="@star-g" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFE98A" />
+      <stop offset="50%" stop-color="#FFCF38" />
+      <stop offset="100%" stop-color="#F5A623" />
+    </linearGradient>''')
+    d.add(G("layer-stars", *[f'<path d="{round_poly(star_pts(x, y, r, r * 0.46, rot=rot), 1.4)}" fill="url(#@star-g)" />'
+                             for x, y, r, rot in ((100, 29, 15, -78), (25, 100, 11.5, -100))]))
     return d
 
 
@@ -1966,25 +1961,26 @@ def e_1f4a8():
 
 @emoji("1f573", "emotion")
 def e_1f573():
-    d = new("1f573", "hole: a dark plum pit sunk into a plump lineless caramel-brown ground disc, with a sunlit lower lip, soft inner wall shading, and a deep glowing-berry void.")
-    blur_filters(d)
-    d.d("pit", '''<radialGradient id="@pit" gradientUnits="userSpaceOnUse" cx="64" cy="84" r="44" fx="64" fy="88">
-      <stop offset="0%" stop-color="#2A0E18" />
-      <stop offset="55%" stop-color="#2E1420" />
-      <stop offset="100%" stop-color="#6A3030" />
-    </radialGradient>''')
-    d.d("pit-glow", '''<radialGradient id="@pit-glow">
-      <stop offset="0%" stop-color="#E08A55" stop-opacity="0.36" />
-      <stop offset="50%" stop-color="#E08A55" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#E08A55" stop-opacity="0" />
-    </radialGradient>''')
-    d.d("clip-rim", '<clipPath id="@clip-rim"><ellipse cx="64" cy="70" rx="54" ry="33" /></clipPath>')
-    d.add(G("layer-ground", volume(d, "rim", [ell(64, 70, 54, 33)], HAND, (10, 37, 108, 66))))
-    d.add(G("layer-pit",
-            '<ellipse cx="64" cy="72" rx="42" ry="22" fill="#54222D" fill-opacity="0.45" filter="url(#@blur-shadow)" />',
-            '<ellipse cx="64" cy="72" rx="40" ry="21" fill="url(#@pit)" />',
-            '<ellipse cx="64" cy="84" rx="32" ry="9" fill="url(#@pit-glow)" />',
-            '<g clip-path="url(#@clip-rim)"><path d="M 20 80 A 46 30.2 0 0 0 108 80 A 46 26 0 0 1 20 80 Z" fill="#FFD9A6" fill-opacity="0.7" filter="url(#@blur-ridge)" /></g>'))
+    d = new("1f573", "hole: a wide flat dark plum opening in the ground whose far wall shows as a lighter brown crescent along the upper edge, inside a thin, flat lip of earth.")
+    # no bulge, no lit front lip and no glow at the bottom: any of them turns it into a bowl
+    pit = "M 14 64 A 50 25 0 0 1 114 64 A 50 25 0 0 1 14 64 Z"
+    d.d("lip", '''<linearGradient id="@lip" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="50%" stop-color="#C98B63" />
+      <stop offset="100%" stop-color="#A8643F" />
+    </linearGradient>''')
+    d.d("wall", '''<linearGradient id="@wall" gradientUnits="userSpaceOnUse" x1="0" y1="39" x2="0" y2="64">
+      <stop offset="0%" stop-color="#854434" />
+      <stop offset="100%" stop-color="#54222D" />
+    </linearGradient>''')
+    d.d("pit", '''<linearGradient id="@pit" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="89">
+      <stop offset="0%" stop-color="#3B1A2E" />
+      <stop offset="100%" stop-color="#2A0E18" />
+    </linearGradient>''')
+    d.d("clip-pit", f'<clipPath id="@clip-pit"><path d="{pit}" /></clipPath>')
+    d.add(G("layer-ground", '<ellipse cx="64" cy="64" rx="55" ry="30" fill="url(#@lip)" />'))
+    d.add(G("layer-pit", f'<path d="{pit}" fill="url(#@wall)" />',
+            '<g clip-path="url(#@clip-pit)"><ellipse cx="64" cy="76" rx="50" ry="25" fill="url(#@pit)" /></g>'))
     return d
 
 
@@ -2031,7 +2027,7 @@ def e_1f5e8():
 
 @emoji("1f5ef", "emotion")
 def e_1f5ef():
-    d = new("1f5ef", "right anger bubble: a plump lineless pearl-white spiky burst-shaped speech bubble with periwinkle-lavender hems and a pointed tail at the lower right, marked with a bold coral anger zigzag.")
+    d = new("1f5ef", "right anger bubble: a plump lineless pearl-white spiky burst-shaped speech bubble with periwinkle-lavender hems and a pointed tail at the lower right, holding the four bent red strokes of the anger symbol.")
     blur_filters(d)
     pts = star_pts(60, 54, 50, 37, 9)
     pts[8] = (92, 114)
@@ -2040,8 +2036,7 @@ def e_1f5ef():
     d.add(G("layer-bubble", volume(d, "bub", [f'<path d="{p_}" />'], THOUGHT, (10, 4, 108, 110)),
             # the lit top would melt into a white page without an inner hem
             f'<g clip-path="url(#@clip-bub)"><path d="{p_}" fill="none" stroke="#98A4D2" stroke-opacity="0.75" stroke-width="3.6" filter="url(#@blur-ridge)" /></g>'))
-    d.add(G("layer-mark", sshadow(d, '<path d="M 46 40 L 64 56 L 50 62 L 72 78" stroke-width="7.5" />', "#9C1143", 0.2),
-            volume_masked(d, "zig", smask("M 46 40 L 64 56 L 50 62 L 72 78", 7.5), fam_ramp("red"), (40, 34, 38, 50))))
+    d.add(G("layer-mark", volume_masked(d, "veins", "".join(smask(v, 7.2) for v in anger_veins(60, 55, 0.47)), fam_ramp("red"), (34, 29, 52, 52))))
     return d
 
 

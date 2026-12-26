@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title-1f48c desc-1f48c">
   <title id="title-1f48c">Love Letter (U+1F48C)</title>
-  <desc id="desc-1f48c">Sillymoji love letter: a wide lineless blush-pink envelope with a lighter folded flap, soft lavender-rose fold shading, and a plump red heart seal in the middle.</desc>
+  <desc id="desc-1f48c">Sillymoji love letter: a wide lineless blush-pink envelope with a pale pink folded flap, soft lavender-rose fold shading, and a plump red heart seal in the middle.</desc>
 
   <defs>
     <filter id="s1f48c-blur-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.6" /></filter>
@@ -8,9 +8,9 @@
     <filter id="s1f48c-blur-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="1.1" /></filter>
     <filter id="s1f48c-blur-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><feGaussianBlur stdDeviation="3.2" /></filter>
     <linearGradient id="s1f48c-flap" x1="30%" y1="0%" x2="70%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="55%" stop-color="#FFF4F8" />
-      <stop offset="100%" stop-color="#FFD9E8" />
+      <stop offset="0%" stop-color="#FFE6F0" />
+      <stop offset="55%" stop-color="#FFD9E8" />
+      <stop offset="100%" stop-color="#FFC2DA" />
     </linearGradient>
     <radialGradient id="s1f48c-env-base" gradientUnits="userSpaceOnUse" cx="58.21" cy="54.46" r="63.11" fx="46.64" fy="39.14">
       <stop offset="0%" stop-color="#FFF1F6" />

@@ -139,7 +139,7 @@ def _(g):
     P(g, spark_d(100, 28, 20, 2), "yellow", sh=False, flat=True)
 
 
-@sym("1f4f9", "video camera: a handheld camcorder pointing left: a dark rounded body with a big barrel lens, a carrying handle with a microphone on top, an eyepiece at the back, a flip-out screen showing the picture and a red recording light")
+@sym("1f4f9", "a handheld camcorder pointing left, with a dark rounded body and a big barrel lens, a carrying handle with a microphone on top, an eyepiece at the back, a flip-out screen showing the picture and a red recording light")
 def _(g):
     L(g, "M 50 42 V 30 C 50 25 53 22 58 22 H 92 C 97 22 100 25 100 30 V 42", 8.5, "slate", sh=False, bbox=(44, 18, 106, 46))
     P(g, rr(26, 16, 34, 12, 6), "slate", bbox=(26, 16, 60, 28), gloss=True)
@@ -163,20 +163,21 @@ def _(g):
         P(g, circ(108.5, y, 2.4), "steel", sh=False, flat=True)
 
 
-@sym("1f4fc", "videocassette: a slate tape cassette with a pearl label, a smoked window showing two spoked pearl reels, one full of tape and one nearly empty")
+@sym("1f4fc", "videocassette: a wide slate VHS tape with a red-topped pearl label in the middle, a window on each side showing a white toothed hub, one with a full roll of brown tape and one with a small roll, and a tape-door seam along the front edge")
 def _(g):
-    P(g, rr(8, 24, 112, 80, 8), "slate", gloss=True)
-    P(g, rr(18, 32, 92, 26, 4), "pearl", hem=True, sh=False)
-    lines(g, 26, 100, (41, 50), PAGE, 2.4)
-    P(g, rr(22, 64, 84, 32, 10), "plum", sh=False, flat=True)
-    I(g, Shape().disc(42, 80, 14), "#54222D")
-    I(g, Shape().disc(86, 80, 9), "#54222D")
-    for x, r_ in ((42, 7), (86, 7)):
-        P(g, circ(x, 80, r_), "pearl", sh=False, hem=True)
-        for k in range(3):
-            a = math.radians(k * 120 - 90)
-            I(g, f"M {x} 80 L {x + 5.2 * math.cos(a):.2f} {80 + 5.2 * math.sin(a):.2f}", "#26111F", w=2.2)
-    I(g, "M 42 94 L 86 89", "#54222D", w=2.6)
+    shell = rr(8, 28, 112, 72, 7)
+    P(g, shell, "slate", gloss=True)
+    I(g, "M 4 89 H 124", "#1E0E1E", w=1.8, op=0.6, clip=shell)
+    for x, roll in ((15, 19.2), (83, 12.5)):
+        window = rr(x, 40, 30, 40, 5)
+        P(g, window, "plum", sh=False, flat=True)
+        I(g, Shape().disc(x + 15, 60, roll), "#8A4A2E", clip=window)
+        P(g, circ(x + 15, 60, 8.5), "pearl", sh=False, hem=True)
+        I(g, star_d(x + 15, 60, 5.6, 0.62, 6, 0.6, rot=-76), "#26111F")
+    label = rr(49, 36, 30, 48, 3)
+    P(g, label, "pearl", hem=True, sh=False)
+    I(g, rr(49, 36, 30, 10, 0), "#FF4545", clip=label)
+    lines(g, 55, 73, (55, 63, 71), PAGE, 2.4)
 
 
 def magnifier(g, s):
@@ -269,71 +270,75 @@ def _(g):
 
 
 # ----------------------------------------------------------------- books & paper
-COVER = rr(26, 10, 78, 108, 7)
+COVER = rr(26, 10, 74, 102, 7)
 
 
 def crease(g, x):
     I(g, f"M {x} 8 V 120", "#26111F", w=2.2, op=0.35, clip=COVER)
 
 
-def page_block(g):
-    block = rr(98, 14, 8, 100, 3)
-    P(g, block, "pearl", sh=False, hem=True)
-    I(g, "M 101 15.5 V 112.5 M 103.2 15.5 V 112.5", PAGE, w=0.8, op=0.8)
+def under_cover(g, ramp):
+    """Back board and page block: everything of a closed book that lies below its front cover."""
+    back = "M 30 24 H 99 Q 106 24 106 31 V 111 Q 106 118 99 118 H 36 Q 26 118 26 108 V 24 Z"
+    P(g, back, ramp, sh=False, bbox=(26, 10, 106, 118))
+    I(g, back, RAMPS[ramp]["deep"], op=0.35)
+    if ramp == "plum":
+        dark_rim(g, back, op=0.5, k=(1.1, 1.3))
+    P(g, rpoly([(34, 17), (102.5, 17), (102.5, 115), (34, 115)], [0, 2, 2, 0]), "pearl", sh=False, hem=True)
 
 
 def book(g, ramp):
-    P(g, COVER, ramp, gloss=True, bbox=(26, 10, 104, 118))
-    P(g, rr(26, 10, 16, 108, 7), ramp, sh=False, flat=True)
-    for y in (24, 98):
+    under_cover(g, ramp)
+    P(g, COVER, ramp, shadow=PAPER_SHADE, gloss=True, bbox=(26, 10, 104, 118))
+    P(g, rr(26, 10, 16, 102, 7), ramp, sh=False, flat=True)
+    for y in (24, 92):
         I(g, rr(26, y, 16, 6, 0), "#FFCF38")
     crease(g, 42)
-    page_block(g)
-    P(g, rr(52, 28, 40, 24, 4), "pearl", sh=False, hem=True)
-    lines(g, 58, 86, (36, 44), PAGE, 2.4)
+    P(g, rr(51, 28, 40, 24, 4), "pearl", sh=False, hem=True)
+    lines(g, 57, 85, (36, 44), PAGE, 2.4)
 
 
-sym("1f4d5", "closed red book: a red cover with a pearl label and title lines, two gold bands round the spine and pearl page edges at the right")(lambda g: book(g, "red"))
-sym("1f4d7", "closed green book: a green cover with a pearl label and title lines, two gold bands round the spine and pearl page edges at the right")(lambda g: book(g, "green"))
-sym("1f4d8", "closed blue book: a blue cover with a pearl label and title lines, two gold bands round the spine and pearl page edges at the right")(lambda g: book(g, "blue"))
-sym("1f4d9", "closed orange book: an orange cover with a pearl label and title lines, two gold bands round the spine and pearl page edges at the right")(lambda g: book(g, "orange"))
+sym("1f4d5", "a red cover with a pearl label and title lines, two gold bands round the spine, and the pearl page block and the back cover showing at the right and below")(lambda g: book(g, "red"))
+sym("1f4d7", "a green cover with a pearl label and title lines, two gold bands round the spine, and the pearl page block and the back cover showing at the right and below")(lambda g: book(g, "green"))
+sym("1f4d8", "a blue cover with a pearl label and title lines, two gold bands round the spine, and the pearl page block and the back cover showing at the right and below")(lambda g: book(g, "blue"))
+sym("1f4d9", "an orange cover with a pearl label and title lines, two gold bands round the spine, and the pearl page block and the back cover showing at the right and below")(lambda g: book(g, "orange"))
 
 
-@sym("1f4d4", "notebook with decorative cover: a pink cover with a gold border frame and a gold medallion stamped with a flower, a paler spine and pearl page edges")
+@sym("1f4d4", "notebook with decorative cover: a pink cover with a gold border frame and a gold medallion stamped with a flower, a paler spine, and the pearl page block and the back cover showing at the right and below")
 def _(g):
-    P(g, COVER, "pink", gloss=True)
-    P(g, rr(26, 10, 16, 108, 7), "rose", sh=False)
+    under_cover(g, "pink")
+    P(g, COVER, "pink", shadow=PAPER_SHADE, gloss=True)
+    P(g, rr(26, 10, 16, 102, 7), "rose", sh=False)
     crease(g, 42)
-    page_block(g)
-    I(g, Shape().stroke(rr(49, 20, 43, 88, 5), 2.6), "#FFCF38")
-    P(g, circ(70.5, 64, 15), "gold", sh=True)
+    I(g, Shape().stroke(rr(49, 19, 43, 84, 5), 2.6), "#FFCF38")
+    P(g, circ(70.5, 61, 15), "gold", sh=True)
     for k in range(5):
-        I(g, Shape().disc(*arc_pt(70.5, 64, 5.2, 72 * k - 90), 3.3), "#B8641F")
-    I(g, Shape().disc(70.5, 64, 2.9), "#FFE03D")
+        I(g, Shape().disc(*arc_pt(70.5, 61, 5.2, 72 * k - 90), 3.3), "#B8641F")
+    I(g, Shape().disc(70.5, 61, 2.9), "#FFE03D")
 
 
-@sym("1f4d3", "notebook: a dark plum cover with a pearl label, a darker spine band with stitching and an elastic strap, pearl pages at the right")
+@sym("1f4d3", "notebook: a dark plum cover with a pearl label, a darker spine band with stitching and a red elastic strap, and the pearl page block and the back cover showing at the right and below")
 def _(g):
+    under_cover(g, "plum")
     # the rim goes on the cover alone: poured by finish() it would tint the pages and the strap
     P(g, COVER, "plum", sh=False, gloss=True)
-    P(g, rr(26, 10, 14, 108, 7), "slate", sh=False)
-    dark_rim(g, COVER, op=0.5)
-    I(g, " ".join(f"M 36 {f(15 + 8.6 * k)} v 4.4" for k in range(12)), "#9C8CB8", w=1.6)
-    page_block(g)
+    P(g, rr(26, 10, 14, 102, 7), "slate", sh=False)
+    dark_rim(g, COVER, op=0.5, k=(2, 2.3))
+    I(g, " ".join(f"M 36 {f(15 + 8.1 * k)} v 4.4" for k in range(12)), "#9C8CB8", w=1.6)
     P(g, rr(47, 28, 32, 24, 4), "pearl", hem=True, sh=False)
     lines(g, 52, 74, (36, 44))
-    P(g, rr(84, 10, 7, 108, 2), "red", sh=False, flat=True)
+    P(g, rr(83, 10, 7, 102, 0), "red", sh=False, flat=True)
 
 
-@sym("1f4d2", "ledger: a yellow-gold cover with a red spine tape, a pearl label panel with three ruled lines and pearl page edges at the right")
+@sym("1f4d2", "ledger: a yellow-gold cover with a red spine tape, a pearl label panel with three ruled lines, and the pearl page block and the back cover showing at the right and below")
 def _(g):
+    under_cover(g, "yellow")
     # spec 12.10: the yellow board starts under the red tape
-    P(g, rpoly([(36, 10), (104, 10), (104, 118), (36, 118)], [0, 7, 7, 0]), "yellow", gloss=True, bbox=(26, 10, 104, 118))
-    P(g, rr(26, 10, 18, 108, 7), "red", sh=False, flat=True)
+    P(g, rpoly([(36, 10), (100, 10), (100, 112), (36, 112)], [0, 7, 7, 0]), "yellow", shadow=PAPER_SHADE, gloss=True, bbox=(26, 10, 104, 118))
+    P(g, rr(26, 10, 18, 102, 7), "red", sh=False, flat=True)
     crease(g, 44)
-    page_block(g)
-    P(g, rr(54, 30, 40, 28, 4), "pearl", hem=True, sh=False)
-    lines(g, 60, 88, (37, 44, 51), PAGE, 2.2)
+    P(g, rr(52, 30, 40, 28, 4), "pearl", hem=True, sh=False)
+    lines(g, 58, 86, (37, 44, 51), PAGE, 2.2)
 
 
 @sym("1f4d6", "open book: two pearl pages curving down to a centre fold with ruled text lines and more leaves showing under them, resting on a blue cover that shows at the edges")
@@ -346,11 +351,16 @@ def _(g):
         I(g, f"M 20 {y - 2 + k * 0} Q 40 {y - 6} 56 {y + 2} M 72 {y + 2} Q 88 {y - 6} 108 {y - 2}", PAGE, w=2.4)
 
 
-@sym("1f4da", "books: a stack of three horizontal books, blue on the bottom, red in the middle and green on top, with pearl page edges and gold bands")
+@sym("1f4da", "books: a stack of three lying books with rounded spines at the left, blue on the bottom, red in the middle and green on top, each with two gold bands and a ruled pearl page block between its covers")
 def _(g):
-    for y, h, ramp, x, w in ((86, 26, "blue", 10, 108), (58, 28, "red", 18, 96), (30, 28, "green", 12, 100)):
-        P(g, rr(x, y, w, h, 6), ramp, gloss=True)
-        P(g, rr(x + w - 8, y + 3, 6, h - 6, 2), "pearl", sh=False, hem=True)
+    g.place = T(-2, -7)
+    for y, h, ramp, x, w in ((85, 28, "blue", 12, 108), (57, 28, "red", 20, 96), (29, 28, "green", 14, 100)):
+        P(g, rpoly([(x + 10, y + 4), (x + w - 5, y + 4), (x + w - 5, y + h - 4), (x + 10, y + h - 4)], [0, 1, 1, 0]), "pearl", sh=False)
+        I(g, " ".join(f"M {x + 14} {f(y + h * q)} H {x + w - 5}" for q in (0.36, 0.5, 0.64)), PAGE, w=1.2, op=0.8, clip=rr(x + 10, y, w - 15, h, 0))
+        r_ = x + w
+        case = (f"M {x + 9} {y} H {r_ - 2} Q {r_} {y} {r_} {y + 2} V {y + 3.5} Q {r_} {y + 5.5} {r_ - 2} {y + 5.5} H {x + 38} V {y + h - 5.5} "
+                f"H {r_ - 2} Q {r_} {y + h - 5.5} {r_} {y + h - 3.5} V {y + h - 2} Q {r_} {y + h} {r_ - 2} {y + h} H {x + 9} C {x - 3} {y + h} {x - 3} {y} {x + 9} {y} Z")
+        P(g, case, ramp, gloss=True, bbox=(x, y, r_, y + h))
         I(g, rr(x + 14, y, 5, h, 0) + " " + rr(x + 26, y, 5, h, 0), "#FFCF38")
 
 
@@ -392,16 +402,20 @@ def _(g):
     lines(g, 18, 98, (86, 94, 102, 110), PAGE, 2.4)
 
 
-@sym("1f5de", "rolled-up newspaper: a pearl newspaper rolled into a tube with its wound end showing, tilted diagonally, with printed grey-lilac text lines, a headline strip and a red paper band")
+@sym("1f5de", "rolled-up newspaper: a pearl newspaper rolled into a cylinder with its coiled end showing, tilted diagonally, with two bold headline bars, a blue picture, grey-lilac text lines, a loose sheet edge along the roll and a red paper band")
 def _(g):
-    g.xf = R(-32, 64, 64)
-    P(g, rr(8, 40, 112, 48, 22), "pearl", hem=True, bbox=(8, 40, 120, 88), gloss=True)
-    P(g, ell(14, 64, 12, 24), "storm", sh=False)
-    coil = [(14 + t * math.cos(a), 64 + 2 * t * math.sin(a)) for t, a in ((8.6 - 7 * k / 60, math.radians(12 * k)) for k in range(61))]
-    I(g, poly_d(coil, close=False), "#8E9CD0", w=1.6)
-    P(g, rr(34, 46, 40, 8, 2), "plum", sh=False, flat=True)
-    lines(g, 34, 106, (62, 70, 78), PAGE, 2.2)
-    P(g, "M 80 40 H 90 C 102 40 102 88 90 88 H 80 C 92 88 92 40 80 40 Z", "red", sh=False, flat=True)
+    g.xf = R(-35, 64, 64)
+    tube = "M 16 40 H 112 C 124 40 124 88 112 88 H 16 Z"
+    P(g, tube, "pearl", hem=True, bbox=(8, 36, 122, 92))
+    I(g, rr(38, 47, 30, 7, 1) + " " + rr(38, 57, 20, 7, 1), INKC)
+    I(g, rr(62, 58, 17, 21, 1.5), "#8FB6F0")
+    lines(g, 39, 56, (70, 77), PAGE, 2.4)
+    lines(g, 104, 112, (50, 59, 68, 77), PAGE, 2.6)
+    I(g, "M 14 83 H 126", "#8E9CD0", w=1.8, op=0.9, clip=tube)
+    P(g, "M 82 38 H 94 C 107 40 107 88 94 90 H 82 C 95 88 95 40 82 38 Z", "red", sh=False, flat=True, clip=tube)
+    P(g, ell(16, 64, 11, 24), "storm", sh=False, flat=True, bbox=(5, 40, 27, 88))
+    coil = [(16 + t * math.cos(a), 64 + 24 / 11 * t * math.sin(a)) for t, a in ((8.4 - 6.6 * k / 70, math.radians(12.5 * k)) for k in range(71))]
+    I(g, poly_d(coil, close=False), "#6F7FBE", w=1.8)
     g.xf = None
 
 

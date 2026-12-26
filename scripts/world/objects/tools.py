@@ -49,34 +49,40 @@ def _(g):
     g.xf = None
 
 
-def pick_shape(g, span=1.0):
-    P(g, rr(58, 24, 12, 94, 5), "wood", sh=True)
-    grain(g, rr(58, 24, 12, 94, 5), 61.7, 66.4)
-    # Bold curved brushed-steel pickaxe blade with proportional central collar
-    blade = "M 10 47 C 32 10 96 10 118 47 L 113 51 C 94 31 80 28.5 64 28.5 C 48 28.5 34 31 15 51 Z"
-    if span != 1.0:
-        blade = f"M {f(64 - 54 * span)} 47 C {f(64 - 32 * span)} 10 {f(64 + 32 * span)} 10 {f(64 + 54 * span)} 47 L {f(64 + 49 * span)} 51 C {f(64 + 30 * span)} 31 {f(64 + 16 * span)} 28.5 64 28.5 C {f(64 - 16 * span)} 28.5 {f(64 - 30 * span)} 31 {f(64 - 49 * span)} 51 Z"
-    P(g, blade, STEEL_DARK, hem=True, bbox=(10, 10, 118, 51), gloss=True)
-    P(g, rr(56, 17, 16, 12, 4), "slate", sh=True, flat=True)
+def pick_head(g, w, y0, tip, th):
+    """Curved steel head `th` thick at the eye; both edges run out into its two points."""
+    x = lambda k: f(64 + k * w)
+    d = (f"M {x(-1)} {tip} C {x(-.62)} {y0 - 2} {x(-.3)} {y0} 64 {y0} C {x(.3)} {y0} {x(.62)} {y0 - 2} {x(1)} {tip} Q {f(64 + w + .6)} {tip + 2.4} {f(62 + w)} {tip + 1.6} "
+         f"C {x(.6)} {y0 + th + 4} {x(.32)} {y0 + th} 64 {y0 + th} C {x(-.32)} {y0 + th} {x(-.6)} {y0 + th + 4} {f(66 - w)} {tip + 1.6} Q {f(63.4 - w)} {tip + 2.4} {x(-1)} {tip} Z")
+    P(g, d, STEEL_DARK, hem=True, bbox=(64 - w, y0, 64 + w, tip + 2), gloss=True)
 
 
-@sym("26cf", "pick: a bold curved brushed-steel double-pointed pickaxe head with a proportional dark collar on a long wooden handle with lengthwise grain, tilted diagonally")
+@sym("26cf", "pick: a curved steel pickaxe head tapering to a point at each end, with a dark collar on a long wooden handle with lengthwise grain, tilted diagonally")
 def _(g):
-    g.place = (1.23, 0, 0, 1.23, 64 - 1.23 * 73, 64 - 1.23 * 62)
-    g.xf = mm(R(35, 64, 64), S(0.94, 0.94, 64, 64))
-    pick_shape(g)
+    g.place = mm(T(-7.9, 3), S(0.92, 0.92, 64, 64))
+    g.xf = R(38, 64, 64)
+    handle = rr(58, 12, 12, 122, 5)
+    P(g, handle, "wood", sh=True)
+    grain(g, handle, 61.7, 66.4)
+    pick_head(g, 56, 2, 34, 13.5)
+    P(g, rr(54.5, -0.5, 19, 18, 4), "slate", sh=True, flat=True)
     g.xf = None
 
 
-@sym("2692", "hammer and pick: a brushed-steel hammer and a bold steel pickaxe crossed cleanly in an X on wooden handles with lengthwise grain")
+@sym("2692", "hammer and pick: a steel hammer and a steel pickaxe with pointed ends, equal in length and crossed at right angles on wooden handles with lengthwise grain")
 def _(g):
-    g.xf = mm(T(-9, 8), mm(R(-45, 64, 68), S(0.75, 0.75, 64, 68)))
-    P(g, rr(57, 34, 14, 84, 5), "wood", sh=True)
-    grain(g, rr(57, 34, 14, 84, 5), 61.4, 66.8)
-    P(g, "M 34 8 H 80 Q 86 8 86 14 V 34 Q 86 40 80 40 H 34 Z", STEEL_DARK, hem=True, bbox=(30, 8, 86, 40), gloss=True)
-    P(g, rr(26, 6, 15, 36, 4), "slate", sh=False, flat=True)
-    g.xf = mm(T(9, 8), mm(R(45, 64, 68), S(0.75, 0.75, 64, 68)))
-    pick_shape(g, 0.78)
+    g.place = mm(T(1.5, 2.4), S(0.94, 0.94, 64, 64))
+    handle = rr(58, 2, 12, 132, 5)
+    g.xf = R(-45, 64, 64)
+    P(g, handle, "wood", sh=True)
+    grain(g, handle, 61.7, 66.4)
+    P(g, rr(46, 1, 34, 24, 4), STEEL_DARK, hem=True, gloss=True)
+    P(g, rr(41, -1, 10, 28, 3.5), "slate", sh=False, flat=True)
+    g.xf = R(45, 64, 64)
+    P(g, handle, "wood", sh=True)
+    grain(g, handle, 61.7, 66.4)
+    pick_head(g, 40, 3, 26, 12.5)
+    P(g, rr(55, 0.5, 18, 18, 4), "slate", sh=True, flat=True)
     g.xf = None
 
 
@@ -148,13 +154,16 @@ def _(g):
     P(g, circ(58, 76, 44), "slate", bbox=(14, 32, 102, 120), gloss=True, crown=0.7)
     HL(g, arc(58, 76, 34, 200, 250), 5, 0.7)
 
-@sym("1fa83", "boomerang: an orange curved V-shaped boomerang with a red band edged in pearl near each end")
+@sym("1fa83", "boomerang: an orange boomerang with its elbow at the top, two arms tapering to round tips and a red painted elbow edged in cream")
 def _(g):
-    # a true V: two equal flat arms meeting in a rounded elbow at the lower left (the old J-curve read as a hook)
-    L(g, "M 22 22 C 24 54 26 80 34 94 C 48 102 74 104 106 106", 20, "orange", bbox=(4, 12, 120, 116), sh=True)
-    body = tube_outline_d([((22, 22), (24, 54), (26, 80), (34, 94)), ((34, 94), (48, 102), (74, 104), (106, 106))], [(0, 20), (1, 20)])
-    I(g, "M 9 36.4 L 37 33.4 M 90 92 L 92.6 118", "#E23B40", w=12, clip=body)
-    I(g, "M 8 30.6 L 36 27.4 M 9 42.6 L 37 39.4 M 95.7 93 L 98.3 118 M 83.7 92 L 86.3 117", "#FFF3EC", w=4, clip=body)
+    g.place = mm(T(-11, -4.5), S(0.96, 0.96, 64, 64))
+    g.xf = mm(R(-20, 64, 64), T(0, 0))
+    body = tube_outline_d([((14, 98), (26, 70), (42, 44), (56, 32)), ((56, 32), (62, 27.5), (66, 27.5), (72, 32)), ((72, 32), (86, 44), (102, 70), (114, 98))],
+                          [(0, 14), (0.42, 26), (0.58, 26), (1, 14)])
+    P(g, Shape().fill(body).disc(14, 98, 7).disc(114, 98, 7), "orange", bbox=(6, 14, 122, 106), sh=True)
+    for w, c in ((23, "#FFF3EC"), (16, "#E23B40")):
+        I(g, f"M {64 - w} 0 H {64 + w} V 90 H {64 - w} Z", c, clip=body)
+    g.xf = None
 
 
 @sym("1f3f9", "bow and arrow: a curved wooden bow with a wrapped brown grip, a crisp periwinkle string and an arrow with a steel head and red feathers, pointing up and to the right")
@@ -249,18 +258,18 @@ def _(g):
     P(g, rr(52, 111, 49, 9, 4.5), "red", sh=True)
 
 
-@sym("2696", "balance scale: a gold scale with a central pillar on a base, a slanted two-armed beam on a pivot, and two pans hanging from slanted cords, one slightly lower")
+@sym("2696", "balance scale: a gold scale with a central pillar on a base, one straight tilted beam turning on a pivot, and two pans hanging from its ends, the left one lower")
 def _(g):
     P(g, rr(58, 22, 12, 94, 4), "gold", sh=True, bbox=(58, 22, 70, 110))
     P(g, rr(36, 108, 56, 10, 5), "gold", sh=True)
     P(g, circ(64, 16, 8), "gold", sh=True)
-    pans = ((24, 96), (104, 90))
-    for cx, cy in pans:
-        I(g, f"M {cx - 14} {cy - 3} L {cx} {(cy + 92) // 4 - 5} L {cx + 14} {cy - 3}", "#E38D1E", w=2.2)
-    P(g, Shape().fill("M 14 40 L 64 28 L 114 36 L 114 44 L 64 36 L 14 48 Z"), "gold", sh=True)
-    I(g, Shape().disc(64, 32, 2.4), RAMPS["gold"]["deep"], op=0.6)
-    for cx, cy in pans:
-        P(g, f"M {cx - 22} {cy - 4} H {cx + 22} Q {cx + 18} {cy + 12} {cx} {cy + 12} Q {cx - 18} {cy + 12} {cx - 22} {cy - 4} Z", "gold", sh=True, gloss=True)
+    pans = ((28, 35, 95), (100, 25, 85))
+    for cx, by, cy in pans:
+        I(g, f"M {cx - 15} {cy - 3} L {cx} {by} L {cx + 15} {cy - 3}", "#E38D1E", w=2.4)
+    P(g, Shape().line(21, 36, 107, 24, 8.5), "gold", sh=True)
+    I(g, Shape().disc(64, 30, 2.6), RAMPS["gold"]["deep"], op=0.6)
+    for cx, by, cy in pans:
+        P(g, f"M {cx - 19} {cy - 4} H {cx + 19} Q {cx + 21} {cy - 4} {cx + 20} {cy - 1} Q {cx + 15} {cy + 12} {cx} {cy + 12} Q {cx - 15} {cy + 12} {cx - 20} {cy - 1} Q {cx - 21} {cy - 4} {cx - 19} {cy - 4} Z", "gold", sh=True, gloss=True)
 
 
 @sym("1f9af", "white cane: a long white mobility cane with red reflective bands, a crooked grip at the top and a rounded steel tip, tilted diagonally")
@@ -309,7 +318,7 @@ def _(g):
     g.xf = None
 
 
-@sym("26d3-200d-1f4a5", "broken chain: a steel chain pulled apart: its middle link has snapped into two jagged halves that fly away from each other in front of a big orange and yellow burst, with glowing sparks and metal splinters")
+@sym("26d3-200d-1f4a5", "two steel strands pulled apart, the link between them snapped into two jagged halves that fly away from each other in front of a big orange and yellow burst, with glowing sparks and metal splinters")
 def _(g):
     dark = dict(metal=True, highlight="#C8D3ED", core="#8E9DC8", falloff="#5C6A96", deep="#38426A", bounce="#9CA8FF")
     import random
@@ -485,20 +494,21 @@ def _(g):
 
 
 # ----------------------------------------------------------------- medical
-@sym("1f489", "syringe: a glass barrel with red liquid and measuring marks, a pearl plunger with a dark piston and a thumb rest, a finger flange and a fine steel needle, pointing down and to the left")
+@sym("1f489", "syringe: a glass barrel with red liquid and measuring marks, a dark piston on a periwinkle plunger rod ending in a flat thumb rest, a finger flange at the top of the barrel and a tapered hub with a fine steel needle, pointing down and to the left")
 def _(g):
+    g.place = mm(T(-5.9, 5.5), S(0.96, 0.96, 64, 64))
     g.xf = R(45, 64, 64)
-    P(g, rr(58, 0 + 2, 12, 16, 4), "pearl", hem=True, sh=True)
-    P(g, rr(48, 14, 32, 6, 3), "pearl", hem=True, sh=True)
-    P(g, rr(60, 18, 8, 28, 2), "pearl", hem=True, sh=False)
-    P(g, rr(50, 44, 28, 56, 6), "glass", sh=True, bbox=(50, 44, 78, 100), crown=0.8)
-    P(g, rr(61, 44, 6, 20, 0), "pearl", sh=False, op=0.6)
-    P(g, rr(52, 66, 24, 32, 4), "red", sh=False, flat=True)
-    P(g, rr(51, 61, 26, 7, 1.5), "slate", sh=False, flat=True)
-    I(g, "M 46 54 H 60 M 46 76 H 60 M 46 87 H 60", "#2B62F0", w=1.8, op=0.7, clip=rr(50, 44, 28, 56, 6))
-    P(g, rr(44, 98, 40, 6, 3), "pearl", hem=True, sh=True)
-    P(g, rr(61, 102, 6, 10, 2), "steel", sh=False)
-    L(g, "M 64 110 V 128", 3, "steel", sh=False)
+    P(g, rr(60, -2, 8, 50, 1), "storm", sh=True)
+    P(g, rr(46, -10, 36, 9, 3.5), "storm", sh=True)
+    L(g, "M 64 112 V 134", 3.6, "steel", sh=False)
+    P(g, "M 52 92 H 76 L 69.5 108 V 116 Q 69.5 118 67.5 118 H 60.5 Q 58.5 118 58.5 116 V 108 Z", "storm", sh=True)
+    barrel = rr(49, 38, 30, 58, 5)
+    P(g, barrel, "glass", sh=True, crown=0.8)
+    P(g, rr(60, 40, 8, 22, 0), "storm", sh=False, op=0.7)
+    P(g, "M 49 62 H 79 V 91 Q 79 96 74 96 H 54 Q 49 96 49 91 Z", "red", sh=False, flat=True)
+    P(g, rr(49, 55, 30, 9, 0), "slate", sh=False, flat=True)
+    I(g, "M 46 72 H 60 M 46 80 H 57 M 46 88 H 60", "#8F1245", w=2.2, op=0.55, clip=barrel)
+    P(g, rr(38, 32, 52, 8, 3.5), "storm", sh=True)
     g.xf = None
 
 
@@ -536,18 +546,21 @@ def _(g):
     g.xf = None
 
 
-@sym("1fa7c", "crutch: a steel underarm crutch with a padded red rest, two rails joining into one shaft with adjustment holes, a red handgrip between them and a rubber foot, tilted")
+@sym("1fa7c", "crutch: a long steel underarm crutch with a padded red rest, a red handgrip halfway down two parallel rails that join in a slim V, and one leg with adjustment holes and a rubber foot, tilted")
 def _(g):
-    g.xf = R(18, 64, 64)
-    for d in ("M 45 16 V 40 C 45 62 61 68 61 90", "M 83 16 V 40 C 83 62 67 68 67 90"):
-        L(g, d, 6.5, "steel", hem=True, sh=True, bbox=(40, 12, 88, 94))
-    P(g, rr(57, 80, 14, 34, 5), "steel", hem=True, sh=True)
-    I(g, Shape().disc(64, 87.5, 1.7).disc(64, 94.5, 1.7).disc(64, 101.5, 1.7), "#5C678F", op=0.75)
-    P(g, rr(55, 107, 18, 14, 5), "slate", sh=True, flat=True)
-    P(g, rr(42, 44, 44, 10, 5), "red", sh=True)
-    P(g, rr(34, 6, 60, 15, 7.5), "red", sh=True, gloss=True)
+    g.place = mm(T(-5.2, 4.4), S(0.86, 0.86, 64, 64))
+    g.xf = R(35, 64, 64)
+    for s in (-1, 1):
+        x = lambda v: f(64 + s * v)
+        L(g, f"M {x(13.5)} 0 L {x(12)} 62 C {x(12)} 72 {x(3)} 76 {x(2.4)} 88", 7, "steel", hem=True, sh=True, bbox=(46, -6, 82, 92))
+    P(g, rr(57.5, 76, 13, 48, 4), "steel", hem=True, sh=True)
+    I(g, Shape().disc(64, 91, 2).disc(64, 101, 2), "#5C678F", op=0.8)
+    foot = rr(55.5, 118, 17, 15, 5)
+    P(g, foot, "slate", sh=True, flat=True)
+    dark_rim(g, foot, op=0.5, k=RIM)
+    P(g, rr(47.5, 33, 33, 9.5, 4.7), "red", sh=True)
+    P(g, rr(43, -9, 42, 14, 7), "red", sh=True, gloss=True)
     g.xf = None
-    g.place = T(-9, 0)
 
 
 @sym("1fa7a", "stethoscope: two angled ear tips on steel binaurals that join into one long curved plum tube ending in a round steel chest piece")

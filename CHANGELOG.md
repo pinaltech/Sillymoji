@@ -5,6 +5,8 @@ All notable changes to Sillymoji are recorded here.
 ## [Unreleased]
 
 ### Emoji
+- **436 weak emojis repaired or redrawn:** every design was judged by its picture alone, and those that were hard to recognise are drawn again around the part that names them. Deer, goat, llama, giraffe, camels, hippo, and rhino have the heads of their species, wrestlers grapple, swimmers lie in the water, and pointing, pinching, and clapping hands read at a glance. The Statue of Liberty, monorail, railway track, card index, sandal, and sari are new drawings.
+- **Faces readable at `16px`:** glasses, the monocle, star eyes, the long nose, and the hands on faces are larger and stand out from the face.
 - **Livelier faces:** 87 of the 172 smileys are redrawn in part. Brows are lighter and stay clear of the edge of the face, except in anger. The screaming, flushed, zany, eye-rolling, and distorted faces, the weary cat, and the ogre have clean white eyes with the same iris as the others.
 - **Real hands on the faces:** hands have bent fingers, creases, and a wrist. `1f914` cradles its chin, `1f927` holds its tissue, and `1fae1` salutes with the right hand.
 - **Faces that say their name:** `1faea` has a swollen head with two huge eyes, `1f644` really rolls its eyes, `1f633` blushes, `1fae5` is only a dashed outline, and `1f614` looks down. Tongues hang from the mouth, and the cats have proper ears, cheeks, and whiskers.
@@ -27,7 +29,10 @@ All notable changes to Sillymoji are recorded here.
 - **Fixes:** the white cane runs through the hand, peaked caps have no see-through corners, hero collars are even, and `1f445` has clean lip corners.
 - **Cleaner shadows and edges everywhere:** white parts no longer glow on dark ones, red and wooden parts no longer leave orange stains on white ones, and thin coloured lines along edges are gone. This touches more than 230 emojis from food to flags. The bento box is one box again, and the test tube shows its glass.
 - **Official emblem sizes on seven flags:** the stars, crescents, and discs of Chile, Cuba, Curaçao, Azerbaijan, Pakistan, Jordan, and Tunisia match the real flags.
-- **Shorter descriptions:** the description of 6,000 images no longer says the name of the emoji twice.
+- **Shorter descriptions:** the description of more than 6,000 images no longer says the name of the emoji twice, and hair and beards read as a phrase, such as "person with white hair".
+
+### Fonts
+- **Smooth shadows and fades in the `COLRv1` fonts:** soft shadows and blushes used to be drawn in three visible steps, and some fades were solid. They now look like the SVG files. The mean difference drops from 0.27 to 0.21, the largest from 2.33 to 0.56.
 
 ### Preview set
 - **Finished vulture and orchid:** the vulture has layered wing feathers and feet that hold the branch, and the orchid has veins that grow out of the centre and ribs in its leaves.
@@ -38,6 +43,7 @@ All notable changes to Sillymoji are recorded here.
 - **Truer stars on two flags:** the star of Northern Cyprus sits between the horns of the crescent, as on the real flag, and Somaliland's star is closer to its official size.
 
 ### Extended set
+- **Weak signs and regional flags repaired:** 69 designs, among them 31 subdivision flags whose lettering or emblem was broken, and the telephone receivers, folder, and book, which follow their regular siblings.
 - **Musical signs, Roman numerals, and Leibnizian signs stay visible on dark backgrounds:** 338 purple and blue signs no longer turn almost black at their lower corners.
 - **More accurate regional flags:** 777 of the 1,098 subdivision flags are closer to the real design. Missing parts of coats of arms are back, shifted second copies and coloured lines along the edges are gone, wide emblems keep their shape on the wave, and colours keep their name: maroon is no longer bright red, navy no longer sky blue, tan and brown no longer orange, and greens lose their neon tone.
 - **Neater symbols and scripts:** 828 of the 4,785 symbols change. Dense Japanese characters keep their openings, letters no longer touch each other, numbered series share one size, runes and circled digits are larger, stars are exactly regular, and terminal graphics end at the edge of their cell. Several signs that differed from the Unicode chart are redrawn, among them the copyright and dollar signs with a slash and two alchemical signs that showed a sun and a moon.

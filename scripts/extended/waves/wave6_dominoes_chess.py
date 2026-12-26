@@ -37,11 +37,11 @@ def domino(g, a, b, vertical, back=False):
 def _dom(vertical):
     base = 0x1F062 if vertical else 0x1F030
     ori = "vertical" if vertical else "horizontal"
-    sym(f"{base:x}", f"domino tile {ori} back: an indigo domino tile back with a gold diamond inside a pearl line frame")(lambda g: domino(g, 0, 0, vertical, True))
+    sym(f"{base:x}", f"domino tile {ori} back: an indigo back with a gold diamond inside a pearl line frame")(lambda g: domino(g, 0, 0, vertical, True))
     k = 1
     for a in range(7):
         for b in range(7):
-            sym(f"{base + k:x}", f"domino tile {ori} {a}-{b}: a pearl {ori} domino with {a} and {b} plum pips divided by a groove and a gold pivot")(lambda g, a=a, b=b: domino(g, a, b, vertical))
+            sym(f"{base + k:x}", f"a pearl {ori} domino with {a} and {b} plum pips divided by a groove and a gold pivot")(lambda g, a=a, b=b: domino(g, a, b, vertical))
             k += 1
 
 

@@ -35,26 +35,23 @@ def tri_round(cx, cy, R_, ang, r=8):
     return rpoly(pts, r)
 
 
-def man(cx, top, s=1.0):
-    sh = Shape()
-    sh.disc(cx, top + 7.5 * s, 7.4 * s)
-    sh.rrect(cx - 8.2 * s, top + 18 * s, 16.4 * s, 23 * s, 5 * s)
-    sh.stroke(f"M {f(cx - 14.2 * s)} {f(top + 22 * s)} L {f(cx - 14.2 * s)} {f(top + 38 * s)}", 5.6 * s)
-    sh.stroke(f"M {f(cx + 14.2 * s)} {f(top + 22 * s)} L {f(cx + 14.2 * s)} {f(top + 38 * s)}", 5.6 * s)
-    # legs start inside the torso, flush with its sides, so the hip has no pinched seam
-    sh.stroke(f"M {f(cx - 4.7 * s)} {f(top + 35 * s)} L {f(cx - 4.7 * s)} {f(top + 59 * s)}", 7 * s)
-    sh.stroke(f"M {f(cx + 4.7 * s)} {f(top + 35 * s)} L {f(cx + 4.7 * s)} {f(top + 59 * s)}", 7 * s)
-    return sh
+def man(cx, top, s=1.0, gap=3.6):
+    """Standing man, 85 high at s=1: one silhouette whose arms split off below the armpit. `gap` is the width of the slits in px."""
+    t, g = 11.5, gap / s
+    o = t + g + 9
+    pts = [(-o, 22), (o, 22), (o, 56), (t + g, 56), (t + g, 34), (t, 34), (t, 85), (g / 2, 85), (g / 2, 57), (-g / 2, 57), (-g / 2, 85), (-t, 85),
+           (-t, 34), (-t - g, 34), (-t - g, 56), (-o, 56)]
+    rs = [10, 10, 4.4, 4.4, g / 2, g / 2, 4.4, 4.4, g / 2, g / 2, 4.4, 4.4, g / 2, g / 2, 4.4, 4.4]
+    return Shape().disc(cx, top + 9.5 * s, 9.5 * s).fill(rpoly([(cx + x * s, top + y * s) for x, y in pts], [r * s for r in rs]))
 
 
 def woman(cx, top, s=1.0):
-    sh = Shape()
-    sh.disc(cx, top + 7.5 * s, 7.4 * s)
-    sh.fill(rpoly([(cx - 5 * s, top + 18 * s), (cx + 5 * s, top + 18 * s), (cx + 13.2 * s, top + 44 * s), (cx - 13.2 * s, top + 44 * s)], 4 * s))
-    sh.stroke(f"M {f(cx - 11.5 * s)} {f(top + 22 * s)} L {f(cx - 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
-    sh.stroke(f"M {f(cx + 11.5 * s)} {f(top + 22 * s)} L {f(cx + 15.5 * s)} {f(top + 37 * s)}", 5.2 * s)
-    sh.stroke(f"M {f(cx - 4.6 * s)} {f(top + 39 * s)} L {f(cx - 4.6 * s)} {f(top + 59 * s)}", 6.4 * s)
-    sh.stroke(f"M {f(cx + 4.6 * s)} {f(top + 39 * s)} L {f(cx + 4.6 * s)} {f(top + 59 * s)}", 6.4 * s)
+    """Standing woman, 85 high at s=1. No arms: beside the dress they close the only shape that tells her from man() at 16px."""
+    sh = Shape().disc(cx, top + 9.5 * s, 9.5 * s)
+    sh.fill(rpoly([(cx - 13 * s, top + 22 * s), (cx + 13 * s, top + 22 * s), (cx + 27 * s, top + 64 * s), (cx - 27 * s, top + 64 * s)],
+                  [8 * s, 8 * s, 4 * s, 4 * s]))
+    for k in (-1, 1):
+        sh.fill(rrect_d(cx + (6.5 * k - 5) * s, top + 55 * s, 10 * s, 30 * s, 4 * s))
     return sh
 
 

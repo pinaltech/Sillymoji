@@ -13,6 +13,7 @@ from waves.wave5_pictographs import tablet
 from pics import place
 from objlib import *  # noqa: F401,F403
 import objlib
+from objects.light import COVER, crease, under_cover
 from reg import sym
 import symlib
 from data import font_data5
@@ -108,7 +109,7 @@ def _(g):
     g.xf = None
 
 
-@sym("1f6e8", "small airplane: a red single-engine propeller plane seen from above, nose up, with straight rounded wings, white wing bands, a tapered fuselage, a yellow spinner and a glass canopy")
+@sym("1f6e8", "a red single-engine propeller plane seen from above, nose up, with straight rounded wings, white wing bands, a tapered fuselage, a yellow spinner and a glass canopy")
 def _(g):
     P(g, ell(64, 17, 31, 4.5), "slate", sh=False)
     sil = Shape().fill("M 64 16 C 75 16 80 28 79 46 L 70 110 Q 69 117 64 117 Q 59 117 58 110 L 49 46 C 48 28 53 16 64 16 Z")
@@ -145,7 +146,7 @@ def pommee(cx, cy, arm, w=13, knob=9.5):
     return s
 
 
-sym("1f542", "a gold cross pommee: an even cross whose four arms end in round knobs")(lambda g: Z(g, pommee(64, 64, 46), "gold", bbox=(8, 8, 120, 120)))
+sym("1f542", "an even gold cross whose four arms end in round knobs")(lambda g: Z(g, pommee(64, 64, 46), "gold", bbox=(8, 8, 120, 120)))
 sym("1f540", "a gold ring around a gold cross pommee")(lambda g: Z(g, Shape().ring(64, 64, 51, 9) + pommee(64, 64, 30, 11, 8), "gold", bbox=(8, 8, 120, 120)))
 
 
@@ -170,17 +171,15 @@ objlib.DARK_RIM.update({"1f5b8": 0.5, "1f5a9": 0.5, "1f5ad": 0.5})
 
 
 # ------------------------------------------------------------------------------ office & desk objects
-@sym("1f56e", "a closed red hardback book with a brick-red spine, pearl page edges at the right and a gold title label")
+@sym("1f56e", "a closed red hardback book with a brick-red spine, a gold title label, and the pearl page block and the back cover showing at the right and below")
 def _(g):
-    cover = rr(24, 8, 80, 112, 8)
-    P(g, cover, "red", gloss=True, bbox=(24, 8, 104, 120))
-    P(g, rr(20, 4, 22.1, 120, 0), "brick", sh=False, bbox=(24, 8, 41, 120), clip=cover)
-    I(g, "M 41 6 V 122", "#26111F", w=2.2, op=0.35, clip=cover)
-    # page block of the RGI books 1f4d5
-    P(g, rr(97, 12, 9, 104, 3), "pearl", sh=False, hem=True)
-    I(g, "M 100.3 13.5 V 114.5 M 102.8 13.5 V 114.5", "#A7B2DB", w=0.9, op=0.8)
-    P(g, rr(49, 28, 40, 24, 4), "gold", sh=False, bbox=(49, 28, 89, 52), shine=False)
-    I(g, strk("M 57 36 H 81 M 57 44 H 74", 3), "#8A1040", op=0.6)
+    # the closed book of 1f4d5
+    under_cover(g, "red")
+    P(g, COVER, "red", shadow=PAPER_SHADE, gloss=True, bbox=(26, 10, 104, 118))
+    P(g, rr(26, 10, 16, 102, 0), "brick", sh=False, bbox=(26, 10, 42, 112), clip=COVER)
+    crease(g, 42)
+    P(g, rr(51, 28, 40, 24, 4), "gold", sh=False, bbox=(51, 28, 91, 52), shine=False)
+    I(g, strk("M 59 36 H 83 M 59 44 H 76", 3), "#8A1040", op=0.6)
 
 
 @sym("1f572", "no piracy: a pearl skull above crossed bones on a plum disc, blocked by a red prohibition ring and slash")
@@ -333,7 +332,7 @@ def _(g):
     P(g, rr(50, 86, 26, 8, 4), "blue", sh=False, bbox=(50, 86, 76, 94), gloss=True)
 
 
-@sym("1f5b8", "an optical disc icon: a silver disc with faint rainbow bands and a pearl centre ring on a navy rounded square")
+@sym("1f5b8", "a silver disc with faint rainbow bands and a pearl centre ring on a navy rounded square")
 def _(g):
     P(g, rr(10, 10, 108, 108, 24), "navy", sh=True, bbox=(10, 10, 118, 118), gloss=True)
     P(g, circ(64, 64, 42), "silver", sh=True, bbox=(22, 22, 106, 106), gloss=True, shadow=RAMPS["navy"]["deep"])
@@ -373,14 +372,14 @@ def _(g):
 def sheet(g, x, y, w, h, ramp, fold, lines, firm=False):
     pearl = ramp == "pearl"
     hem = BUBBLE_HEM if pearl else "#C9641E"  # keeps stacked yellow sheets apart
-    ink = "#9CA8D6" if pearl else "#E8782A"
+    ink = "#7E8CC8" if pearl else "#E8782A"
     k = 15
     if fold:
         P(g, rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4]), ramp, hem=hem, sh=True, bbox=(x, y, x + w, y + h), gloss=False)
     else:
         P(g, rr(x, y, w, h, 4), ramp, hem=hem, sh=True, bbox=(x, y, x + w, y + h), gloss=False)
     if firm:
-        # a blank page has no marks, so a second hem and a lower-right band carry it on #FFFFFF at 16px
+        # a second hem and a lower-right band carry a white page on #FFFFFF at 16px
         edge = rpoly([(x, y), (x + w - k, y), (x + w, y + k), (x + w, y + h), (x, y + h)], [4, 1, 1, 4, 4]) if fold else rr(x, y, w, h, 4)
         I(g, Shape().stroke(edge, 3.6), BUBBLE_HEM, op=0.6, clip=edge)
         dark_rim(g, edge, op=0.6, k=(3.4, 3.8), color=BUBBLE_HEM)
@@ -394,7 +393,7 @@ def sheet(g, x, y, w, h, ramp, fold, lines, firm=False):
             yy = y + 16 + i * 11 + (6 if fold else 0)
             if yy > y + h - 10:
                 break
-            s = s + ln(x + 10, yy, x + w - (22 if i == n - 1 else 10), yy, 3.2)
+            s = s + ln(x + 10, yy, x + w - (22 if i == n - 1 else 10), yy, 4 if pearl else 3.2)
         I(g, s, ink, op=0.9)
 
 
@@ -408,7 +407,7 @@ def paper(g, kind, form, lines):
     if stack:
         w, h = (84, 84) if kind == "note" else (68, 92)
     off = 11 if stack else 0
-    firm = ramp == "pearl" and not lines
+    firm = ramp == "pearl"
     x0, y0 = (128 - w - 2 * off) / 2, (128 - h - 2 * off) / 2
     if stack:
         for k in (2, 1):
@@ -475,8 +474,8 @@ def fontsize(g, grow):
         x += b[2] - b[0] + gap
 
 
-sym("1f5da", "increase font size: a small purple letter A followed by a large blue letter A on one baseline")(lambda g: fontsize(g, True))
-sym("1f5db", "decrease font size: a large purple letter A followed by a small blue letter A on one baseline")(lambda g: fontsize(g, False))
+sym("1f5da", "a small purple letter A followed by a large blue letter A on one baseline")(lambda g: fontsize(g, True))
+sym("1f5db", "a large purple letter A followed by a small blue letter A on one baseline")(lambda g: fontsize(g, False))
 
 
 # ------------------------------------------------------------------------------ bubbles
@@ -674,7 +673,7 @@ sym("1cef1", "leibnizian division sign: a satin blue lower half circle")(lambda 
 sym("1cef2", "leibnizian multiplication sign: a satin blue upper half circle")(lambda g: Z(g, strk(arc(64, 82, 36, 180, 360), 11), "blue", bbox=(22, 40, 106, 88)))
 sym("1cef3", "leibnizian multiplication-division sign: a satin blue upper half circle above a lower half circle")(
     lambda g: Z(g, strk(arc(64, 50, 28, 180, 360), 10) + strk(arc(64, 78, 28, 0, 180), 10), "blue", bbox=(30, 16, 98, 112)))
-sym("1cef4", "leibnizian fraction reduction sign: a satin blue upright stroke with a small cup hooked to the right at its top")(
+sym("1cef4", "a satin blue upright stroke with a small cup hooked to the right at its top")(
     lambda g: Z(g, strk("M 50 114 L 50 34 " + arc(66, 34, 16, 180, 0, move=False), 10), "blue", bbox=(44, 12, 88, 118)))
 sym("1cef5", "leibnizian fraction reduction sign-2: a satin blue upright stroke under a small half circle that opens to the right")(
     lambda g: Z(g, strk("M 72 114 L 72 46 " + arc(72, 30, 16, 90, 270, move=False), 10), "blue", bbox=(44, 9, 88, 119)))

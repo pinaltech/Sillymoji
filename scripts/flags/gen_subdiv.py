@@ -212,11 +212,13 @@ def ckey(hx):
 
 
 # a small emblem on the first layers must not take the ramp that a whole stripe needs
-RAMPS = {"vem": {"#f7d117": "gold"}}
+# near-black blue: `navy` is far too light for it, and a lifted ramp comes out violet
+flaglib.GRAD["midnight"] = ["#33439E", "#212C74", "#1A1B52"]
+RAMPS = {"vem": {"#f7d117": "gold"}, "idyo": {"#000055": "midnight"}, "idpa": {"#000055": "midnight"}}
 # layers that contain a hairline drawn round the source image rather than part of the design
 FRAMES = {("fi19", 2), ("it55", 1), ("rumur", 1), ("uypa", 1)}
 DRAWN_EDGE = {"cabc", "ruvor"}      # ink drawings run off the cloth: rim_cuts() would bend their lines
-PLUM_HEM = {"bevbr", "clrm"}      # cloths that are plum edge to edge need the stronger hem (spec 13.1)
+PLUM_HEM = {"bevbr", "clrm", "idyo", "idpa"}      # cloths that are plum or midnight blue edge to edge need the stronger hem (spec 13.1)
 TAPER = {"fi19": 0.663}      # share of its height a streamer loses towards the fly
 
 

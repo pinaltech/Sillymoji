@@ -21,6 +21,7 @@ RAMPS["pickle"] = dict(highlight="#E4F78A", core="#7CC83E", falloff="#3E9A3A", d
 RAMPS["cuke"] = dict(highlight="#D8FA8A", core="#4CCB4E", falloff="#16A070", deep="#0D6A66", bounce="#5CEAD4")
 RAMPS["nut"] = dict(highlight="#E8B080", core="#A8603A", falloff="#7A3A2A", deep="#42202A", bounce="#C06A70")
 RAMPS["pnut"] = dict(highlight="#FFF0C8", core="#E8C890", falloff="#C99A62", deep="#8A5A3A", bounce="#E8906A")
+RAMPS["pskin"] = dict(highlight="#F0A080", core="#C2583A", falloff="#96352E", deep="#5A1A28", bounce="#E07A60")
 RAMPS["bean_r"] = dict(highlight="#E8806A", core="#A8283A", falloff="#6E1A38", deep="#3A1030", bounce="#D0506A")
 RAMPS["bean_p"] = dict(highlight="#FFE8C8", core="#E8B88A", falloff="#C07A58", deep="#7A3A3A", bounce="#E8806A")
 RAMPS["mush"] = dict(highlight="#E8B488", core="#B8683E", falloff="#8A3E30", deep="#4A2030", bounce="#C86870")
@@ -376,27 +377,28 @@ def _(g):
     P(g, "M 60.6 27 C 62 21 62 13 64 8 C 66 5 71 5 72 8 C 70 9 67 10 66.5 14 C 66.2 19 66.4 23 67.6 27 C 66 24.4 65 23.6 64.2 23.6 C 63 23.6 61.8 24.6 60.6 27 Z", "onion", sh=False, flat=True, bbox=(60, 4, 72, 27))
 
 
-@sym("1f95c", "peanuts: two cleanly separated tan peanut shells with pinched waists and raised shell dimples clipped inside the hulls")
+@sym("1f95c", "peanuts: a whole tan peanut shell with a shallow waist and short dimples, and in front of it an opened half shell holding two red-brown nuts")
 def _(g):
-    def pn(cx, cy, ang, s=1.0):
-        g.xf = mm(R(ang, cx, cy), S(s, s, cx, cy))
-        # two lobes joined by a pinched waist, one closed path (also used as the clip for every detail)
-        rel = [(-40, 0), (-36, -12), (-24, -19), (-11, -16), (0, -12), (11, -16), (24, -18.5), (36, -11), (39, 1),
-               (36, 13), (24, 19.5), (11, 16.5), (0, 13), (-11, 17), (-24, 19), (-36, 12)]
-        hull = outline = catmull([(cx + x, cy + y) for x, y in rel], closed=True)
-        P(g, hull, "pnut", sh=True, bbox=(cx - 40, cy - 19, cx + 39, cy + 20), gloss=False, crown=0.7)
-        soft(g, Shape().stroke(f"M {cx} {cy - 14} L {cx} {cy + 14}", 6), "#8A5A3A", 0.35, 2.6, clip=outline)
-        # reticulated shell: curved longitudinal ridges + cross ridges, as a soft shadow/light pair
-        ridges = Shape()
-        for k in (-10, -4, 2, 8, 13):
-            ridges = ridges + Shape().stroke(f"M {cx - 38} {cy + k * 0.4} Q {cx - 19} {cy + k * 1.5} {cx - 4} {cy + k * 0.7} M {cx + 4} {cy + k * 0.7} Q {cx + 19} {cy + k * 1.5} {cx + 38} {cy + k * 0.4}", 1.4)
-        for x in (-32, -24, -14, 14, 24, 32):
-            ridges = ridges + Shape().stroke(f"M {cx + x} {cy - 17} Q {cx + x + 2} {cy} {cx + x} {cy + 17}", 1.4)
-        net(g, ridges.tf(T(0.8, 1.0)), "#9A6A44", 0.45, clip=outline)
-        net(g, ridges, "#FFF0C8", 0.4, clip=outline)
-        g.xf = None
-    pn(56, 50, -26, 0.95)
-    pn(72, 84, -12, 0.95)
+    rel = [(-46, 0), (-42, -14), (-29, -21), (-14, -18), (0, -15), (14, -18), (29, -21), (42, -13), (46, 1), (41, 15), (28, 21.5), (14, 19), (0, 15.5), (-14, 19), (-29, 21), (-42, 14)]
+    hull = catmull(rel, closed=True)
+    at = lambda cx, cy, deg: mm(T(cx, cy), mm(R(deg, 0, 0), S(1.02, 1.02, 0, 0)))
+    g.xf = at(47.5, 53, -58)
+    P(g, hull, "pnut", bbox=(-46, -21, 46, 22))
+    dimples = Shape()
+    for x, y, w in ((-33, -9, 10), (-17, -11, 8), (-34, 6, 9), (-20, 3, 9), (-26, 14, 7), (18, -11, 8), (34, -8, 9), (21, 3, 9), (35, 7, 8), (24, 14, 7), (0, -5, 6), (0, 6, 6)):
+        dimples.fill(rr(x - w / 2, y - 2.6, w, 5.2, 2.6))
+    I(g, dimples, "#B98650", op=0.6)
+    g.xf = at(76, 78, -32)
+    P(g, hull, "pnut", bbox=(-46, -21, 46, 22))
+    hollow = catmull([(x * .89, y * .8) for x, y in rel], closed=True)
+    P(g, hollow, "crumb", sh=False, bbox=(-46, -21, 46, 22))
+    soft(g, Shape().stroke(hollow, 5), "#A8703E", 0.55, 1.6, clip=hollow)
+    for x in (-21.5, 21.5):
+        nut = ell(x, 0, 16.5, 12.6)
+        P(g, nut, "pskin", bbox=(x - 16.5, -12.6, x + 16.5, 12.6), shadow=RAMPS["pnut"]["deep"])
+        # veins of the red skin run from end to end
+        I(g, f"M {x - 18} -1 Q {x - 4} -6 {x + 18} 0 M {x - 18} 6 Q {x - 2} 3 {x + 18} 7", "#6E2E2A", w=1.3, op=0.35, clip=nut)
+    g.xf = None
 
 
 @sym("1fad8", "beans: three smooth kidney beans, red, dark brown and speckled cream, each with one hollow side and a pale hilum, lying at different angles")
@@ -456,28 +458,24 @@ def _(g):
     nut(90, 84, 0.58)
 
 
-@sym("1fada", "ginger root: a knobbly tan ginger rhizome branching into thick fingers with faint ring lines and one pale yellow cut end")
+@sym("1fada", "ginger root: a knobbly tan ginger rhizome branching into thick fingers with soft swellings, faint ring lines and one pale yellow cut end")
 def _(g):
-    # knobbly fingers: chains of overlapping discs with varying radius (mask union -> lumpy rhizome)
-    fingers = [((22, 70), (60, 74), 16), ((58, 72), (94, 44), 14), ((56, 76), (72, 106), 13), ((76, 70), (110, 84), 12), ((40, 72), (34, 100), 10.5)]
-    s_ = Shape()
-    joints = []
-    at_k = ((2,), (3,), (3, 5), (2, 4), (4,))  # rings only where a finger is clear of its neighbours
-    for fi, ((x0, y0), (x1, y1), w) in enumerate(fingers):
-        n = 6
-        for k in range(n + 1):
-            t = k / n
-            r = w * (0.82 + 0.22 * math.sin(t * math.pi * 2.4 + fi)) * (1 - 0.18 * t)
-            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-            s_.disc(x, y, r)
-            if k in at_k[fi]:
-                joints.append((x, y, r, math.degrees(math.atan2(y1 - y0, x1 - x0))))
-    P(g, s_, "ginger", bbox=(6, 26, 122, 124), gloss=True, crown=0.7)
-    rings = Shape()
-    for x, y, r, a_ in joints:
-        dx, dy = math.cos(math.radians(a_ + 90)) * r * 0.9, math.sin(math.radians(a_ + 90)) * r * 0.9
-        rings = rings + Shape().stroke(f"M {f(x - dx)} {f(y - dy)} Q {f(x + 1.5)} {f(y + 1.5)} {f(x + dx)} {f(y + dy)}", 1.2)
-    I(g, rings, "#8A5A3A", op=0.3)
+    # each finger is one smooth tube with a round end; chains of discs left small bumps along the outline
+    fingers = [((22, 70), (60, 74), 16, (2,)), ((58, 72), (94, 44), 14, (3,)), ((56, 76), (72, 106), 13, (3, 5)), ((76, 70), (110, 84), 12, (2, 4)), ((40, 72), (34, 100), 10.5, (4,))]
+    root, rings = Shape(), Shape()
+    for i, ((x0, y0), (x1, y1), w, at_k) in enumerate(fingers):
+        ease = lambda t: t * t * (3 - 2 * t)  # level at both ends, so the tube runs into its end discs without a kink
+        rad = lambda t: w * (0.84 + 0.17 * math.sin(ease(t) * math.pi * 2.4 + i)) * (1 - 0.18 * ease(t))
+        at = lambda t: (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
+        root.fill(tube_outline_d([(at(0), at(1 / 3), at(2 / 3), at(1))], [(k / 12, 2 * rad(k / 12)) for k in range(13)]))
+        root.disc(*at(0), rad(0)).disc(*at(1), rad(1))
+        a = math.atan2(y1 - y0, x1 - x0) + math.pi / 2
+        for k in at_k:
+            (x, y), r = at(k / 6), rad(k / 6) * 0.9
+            dx, dy = math.cos(a) * r, math.sin(a) * r
+            rings.stroke(f"M {f(x - dx)} {f(y - dy)} Q {f(x + 2.5 * math.sin(a))} {f(y - 2.5 * math.cos(a))} {f(x + dx)} {f(y + dy)}", 1.3)
+    P(g, root, "ginger", bbox=(6, 26, 122, 124))
+    I(g, rings, "#8A5A3A", op=0.35)
     # one fibrous cut end
     cx, cy = 94, 44
     P(g, Shape().fill(ell(cx, cy, 9, 7)).tf(R(-40, cx, cy)), "gingercut", sh=False, flat=True, bbox=(cx - 9, cy - 9, cx + 9, cy + 9))

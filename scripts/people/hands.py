@@ -27,9 +27,10 @@ class Group:
 
 class Pose:
     def __init__(self, groups, under=None, over=None, rot=0.0, mirror=False, box=(10, 10, 116, 117), maxsc=1.3,
-                 desc="", center=(63, 63.5), sc=None, extra_bbox=None):
+                 desc="", center=(63, 63.5), sc=None, extra_bbox=None, before=None):
         self.groups, self.under, self.over = list(groups), under, over
         self.rot, self.mirror, self.box, self.maxsc, self.desc, self.center, self.sc = rot, mirror, box, maxsc, desc, center, sc
+        self.before = before   # (group index, fn): a prop drawn between two groups, in front of the palm and behind the digits
         self.extra_bbox = extra_bbox  # extra local points (x,y) that must stay inside the box (decorations)
 
 
@@ -127,6 +128,8 @@ def build_pose(stem, title, pose, tones, desc=None):
             boxes[g.share] = (min(b[0], sh.bbox[0]), min(b[1], sh.bbox[1]), max(b[2], sh.bbox[2]), max(b[3], sh.bbox[3]))
     prev = []
     for i, (g, sh, tn) in enumerate(shapes):
+        if pose.before and i == pose.before[0]:
+            d.add(layer("layer-prop", *pose.before[1](d, pl, tones)))
         # spec 12.8: no whole-hand drop shadow.  A group's contact shadow is clipped to the groups already drawn beneath it
         # (optionally only those named in shadow_on: a thumb pad must not shade the heel it is part of).
         recv = [p for pg, p in prev if g.shadow_on is None or pg.tag in g.shadow_on]
@@ -653,17 +656,16 @@ def pose_victory():
 
 
 def pose_crossed():
-    """Crossed fingers (1f91e): middle finger crosses cleanly behind index finger with a clipped overlap contact shadow;
-    shared gradient box keeps fingers and palm one continuous skin body."""
-    back = Group([chain([(4, -1, FW), (-1, -26, FW), (-13, -55, FW * 0.96)], cast=False, sheen=False)],
-                 tag="back", shadow=False, share="hand")
-    front = Group([chain([(-16, 0, FW), (-8, -22, FW), (6, -52, FW * 0.96)], cast=True, sheen=True)],
-                  tag="front", shadow=True, shadow_k=0.78, share="hand", shadow_on=("back",))
+    """Crossed fingers (1f91e): the index crosses in front of the middle finger and its root melts into the palm; the tips part
+    widely above the crossing, so both fingers stay apart at small sizes."""
+    middle = ext(chain([(6, 0, 9.4), (-1, -24, 9.2), (-15, -54, 8.8)], cast=False, sheen=False))
     ring, pinky = stub(15.5, -6.5, 22, 8.5), stub(29.5, -0.5, 18, 7.6)
-    parts = [palm_blob(36), pinky, ring]
+    index = melt(smooth([(-17, 18, 9.6), (-15, 2, 9.6), (-6, -22, 9.4), (11, -53, 8.9)]), split=0.36, sheen=False)
+    for c in index:
+        c.over_ok = True
+    parts = [middle, palm_blob(36), pinky, ring]
     parts += thumb_fold((14, 24))
-    palm_g = Group(parts, [], tag="palm", shadow=False, share="hand")
-    return Pose([back, front, palm_g])
+    return Pose([Group(parts + index, [])])
 
 
 def pose_lovesign():
@@ -742,18 +744,20 @@ def pose_ok_loop():
 
 
 def pose_pinched():
-    """Pinched fingers (1f90c): a closed tulip pointing up. Four fingers converge on one apex with staggered tips and the thumb
-    runs up the near side to meet them, over a narrow wrist."""
+    """Pinched fingers (1f90c): an upright hand whose four fingers bow outward from the knuckles and meet the thumb at one point.  The
+    thumb runs up the near side in front of the index.  The palm narrows into a slim wrist in a cuff, which keeps the shape from
+    reading as a bud at small sizes."""
     fingers = [ext(chain(smooth(pts), cast=True, sheen=False)) for pts in (
-        [(12, 14, 8.4), (23, -8, 7.8), (19, -26, 7.0), (8, -40, 6.0)],
-        [(8, 8, 9.0), (15, -16, 8.4), (10, -37, 7.4), (0, -49, 6.2)],
-        [(0, 6, 9.0), (1, -20, 8.6), (-2, -40, 7.6), (-5, -54, 6.4)],
-        [(-6, 10, 8.8), (-12, -14, 8.6), (-13, -34, 7.6), (-9, -48, 6.4)])]
-    thumb = ext(chain(smooth([(-6, 30, 11.0), (-22, 10, 10.2), (-25, -14, 8.8), (-18, -34, 7.4), (-12, -43, 6.6)]), cast=True))
-    palm = blob([(-20, 10), (-12, 0), (6, -4), (24, 2), (27, 18), (21, 34), (15, 44), (14, 56), (-12, 56), (-13, 44), (-21, 30)], name="palm")
-    for c in fingers + [thumb]:
+        [(20, 16, 8.8), (27, -7, 8.0), (20, -26, 7.0), (8, -40, 6.0)],
+        [(12, 8, 9.2), (17, -15, 8.6), (11, -36, 7.4), (0.5, -48.5, 6.2)],
+        [(2, 6, 9.4), (3, -19, 8.8), (-1, -40, 7.6), (-4.5, -53, 6.4)],
+        [(-8, 8, 9.4), (-11, -14, 8.8), (-12, -34, 7.6), (-9, -47, 6.4)])]
+    thumb = melt(smooth([(-6, 34, 11.4), (-20, 16, 11.0), (-24.5, -8, 9.8), (-19.5, -29, 8.0), (-12, -42, 6.6)], 10), split=0.36, sheen=False)
+    for c in fingers + thumb:
         c.over_ok = True
-    return Pose([Group(fingers + [thumb, palm], tag="hand")], rot=-8, box=(12, 10, 116, 118))
+    palm = blob([(-23, 6), (-10, 0), (8, -2), (23, 1), (28.4, 12), (26, 26), (17, 40), (12.5, 50), (12.5, 72), (-12.5, 72), (-12.6, 52), (-15.4, 43),
+                 (-20.8, 35), (-26.8, 27), (-30.6, 20), (-30, 12)], name="palm")
+    return Pose([Group(fingers + [palm] + thumb, tag="hand")], rot=-8, over=cuff(-18, 56, 18, 76), extra_bbox=[(-18, 76), (18, 76)], box=(12, 10, 116, 118))
 
 
 def smooth(pts, n=7):
@@ -773,18 +777,18 @@ def smooth(pts, n=7):
 
 
 def pose_pinching():
-    """Pinching hand (1f90f): a side-on fist whose index and thumb reach out together to the upper left. Both digits are nearly
-    straight with one soft bend, run close side by side and stop with their pads a few pixels apart."""
-    heel = blob([(-22, 14), (-18, 0), (-8, -9), (6, -13), (19, -10), (28, -2), (30, 14), (28, 34), (21, 48), (8, 54.5), (-10, 56), (-25, 40)], name="palm")
-    index = ext(chain(smooth([(14, 6, 10.4), (8, -12, 10.2), (-7, -25, 9.6), (-26, -32, 8.6)]), cast=True))
-    index.arch = True
+    """Pinching hand (1f90f): a side-on fist whose short, nearly straight index leans forward and whose thumb rises from the thenar side, so the two
+    pads face each other across an even gap.  The other three fingers stay curled inside the outline of the fist."""
+    heel = blob([(-23, 14), (-20, 2), (-12, -8), (4, -13), (19, -10), (27, -2), (29, 14), (27, 34), (20, 48), (8, 54.5), (-10, 56), (-25, 40)], name="palm")
+    index = ext(chain(smooth([(18.2, 4, 10.6), (13.6, -12.6, 10.6), (0, -19, 10.4), (-18, -15, 9.8), (-34, -6.6, 9.2)]), cast=True))
+    thumb = ext(chain(smooth([(-13, 31, 11.6), (-22, 28.5, 11.2), (-32, 25, 10.2), (-40, 19.4, 9.2)]), cast=True))
+    index.arch = thumb.arch = True
     gs = [Group([index, heel], tag="heel", shadow=False, share="fist")]
-    for tag, y, r, x0, x1, tilt, _ in SIDE_ROLLS[:3]:
+    for tag, y, r, x0, x1, tilt in (("pinky", 43.5, 7.0, -10, 15.5, 6), ("ring", 30.5, 8.2, -12, 22, 2.5), ("middle", 15.5, 9.0, -13, 24.5, 0)):
         gs.append(Group([_roll(x0, x1, y, r, tilt)], tag=tag, share="fist", shadow_k=0.72))
-    thumb = ext(chain(smooth([(-14, 29, 12.4), (-24, 11, 11.8), (-32, -1, 10.4), (-38.5, -12, 8.8)]), cast=True))
-    pad = blob([(-16, 55.6), (-27, 47), (-32.5, 34), (-31, 20), (-22, 10), (-12, 6), (-4, 10), (0, 20), (-0.5, 32), (-2, 45), (-5, 55)], name="palm")
+    pad = blob([(-16, 55.6), (-27, 47), (-32.5, 36), (-31, 22), (-22, 11), (-12, 6), (-4, 9), (0, 18), (0.6, 30), (-1, 43), (-5, 55)], name="palm")
     gs.append(Group([thumb, pad], tag="thumb", shadow_k=0.5, share="fist", shadow_on=ROLL_TAGS + ("heel",)))
-    return Pose(gs, rot=8)
+    return Pose(gs, box=(13, 12, 115, 115))
 
 
 def pose_cross_thumb():
@@ -893,22 +897,21 @@ def pose_backhand_up(mirror=False, rot=0.0, flush_pinky=False):
 
 
 def pose_point_viewer():
-    """Index pointing at the viewer (1faf5, spec 15.3): the finger comes straight at us, so its domed pad is the nearest and
-    largest shape and breaks the outline of the closed hand.  The whole hand is turned so the arm comes in from the upper right, out of a
-    cuff, and the finger runs down-left: upright, the same shapes read as a plain fist or worse at 16px (R17)."""
-    hand = blob([(-26, -32), (-32, -16), (-27, 1), (-10, 9), (12, 9), (30, 5), (38, -10), (36, -27), (26, -38), (21, -48), (20, -64), (-14, -64), (-14, -48), (-19, -40)], name="palm")
-    rolls = [chain([(x, y, r), (x + 0.6, y + ln, r * 0.98)], cast=True, sheen=False)
-             for x, y, ln, r in ((33.0, -21, 17, 8.2), (18.0, -28, 24, 9.0), (2.5, -31, 26, 9.4))]
-    thumb = ext(chain(smooth([(-16, -10, 10.0), (-31, -17, 9.8), (-43, -31, 8.8)]), cast=True, sheen=True))
+    """Index pointing at the viewer (1faf5, spec 15.3): a closed fist seen knuckles-first, three folded fingers at the right and the
+    thumb folded below them.  The index comes forward and a little to the left: a short shaft that widens into a round pad, the
+    nearest and largest shape, which breaks the outline of the fist.  The arm runs back to the upper right, out of a cuff."""
+    fist = blob([(-24, -26), (-31, -10), (-30, 8), (-25, 22), (-10, 30), (14, 31), (33, 23), (40, 8), (39, -10), (31, -22), (24, -34), (23, -46),
+                 (23, -60), (-10, -60), (-10, -46), (-12, -36), (-18, -31)], name="palm")
+    folded = [chain([(x, y0, r), (x, y1, r * 0.98)], cast=True, sheen=False) for x, y0, y1, r in ((32.0, -13, 6, 8.6), (17.0, -19, 8, 9.4), (1.0, -22, 9, 9.8))]
+    thumb = melt(smooth([(-19, 18, 10.2), (-6, 23.5, 10.4), (8, 23, 9.8), (20, 18.5, 9.0)], 5), split=0.3, sheen=False)
     return Pose([
-        Group([thumb, hand] + rolls, stub_seams(list(reversed(rolls))), tag="fist", shadow=False, share="viewer"),
-        Group([chain(smooth([(-15, -26, 10.8), (-15, -14, 11.8), (-14.5, -1, 13.2), (-14, 9, 15.2)]), cast=True, sheen=False)],
-              tag="point", bounce_k=0.25, shadow_k=1.25),
-    ], over=cuff(-21, -74, 27, -52, tag="cuff", side="bottom"), extra_bbox=[(-21, -74), (27, -74)],
-        rot=38, box=(12, 12, 116, 116))
+        Group([fist] + folded, stub_seams(list(reversed(folded))), tag="fist", shadow=False, share="viewer"),
+        Group(thumb, tag="thumb", share="viewer", shadow_k=0.95, shadow_on=("fist",)),
+        Group([chain(smooth([(-14, -21, 10.8), (-23, -6, 12.0), (-30, 5, 12.8)]), cast=True, sheen=False)], tag="shaft", share="index", bounce_k=0.25, shadow_k=1.8),
+        Group([ell(-31.4, 7.4, 14.3, 14.0)], tag="pad", share="index", bounce_k=0.25, shadow_k=1.1),
+    ], over=cuff(-18, -72, 31, -50, tag="cuff", side="bottom"), extra_bbox=[(-18, -72), (31, -72)], rot=20, box=(12, 12, 116, 116))
 
 
-# --- closed ---
 def pose_thumbs_up():
     return Pose(thumb_up_groups())
 
@@ -987,14 +990,16 @@ def mitten():
 
 
 def pose_clap():
-    """Clapping hands (1f44f): two flat hands meet palm to palm, the near one lower and to the right so each keeps its own
-    outline, with clap marks above the far hand."""
-    parts, seams = mitten()
-    far = placed((parts, seams), Place(-15, -5, -30, False, 0.9), 0, "hb")
-    near = placed((parts, seams), Place(17, 14, -30, True, 0.9), 0, "hf")
+    """Clapping hands (1f44f): two flat hands joined at the heels and open at the fingertips, both thumbs on the same side as in a real
+    clap.  The near hand shows its back and hides the far thumb; three clap marks fly off above."""
+    def turned(x, y, deg, sc=0.92, wrist=40):
+        a = math.radians(deg)   # (x, y) is the heel of the hand
+        return Place(x + math.sin(a) * wrist * sc, y - math.cos(a) * wrist * sc, deg, True, sc)
+    far = placed(mitten(), turned(2, 42, -46), 0, "hb")
+    near = placed(mitten(), turned(20, 42, -20), 0, "hf")
     near.skin.update(seam_op=0.4, shadow_k=1.9)
     far.skin.update(seam_op=0.4)
-    rays = [[(-12, -58), (-10, -70)], [(9, -48), (19, -60)], [(28.5, -30.4), (42.5, -36.4)]]
+    rays = [[(-17, -52), (-22, -66)], [(7, -53), (10, -68)], [(28, -43), (38, -54)]]
     return Pose([far, near], over=motion_lines(rays, 4.8, color="#F25782"), extra_bbox=[p for r in rays for p in r])
 
 
@@ -1245,39 +1250,40 @@ def pose_nail_polish(matte=False):
     return Pose([Group(parts, seams)], rot=10, over=over, mirror=False, extra_bbox=[(-42, -78), (-34, -76)])
 
 
-def phone_under(slot_ramp="slate"):
-    def fn(d, pl, tones):
-        pts = rrect_pts(pl, -24, -56, 24, 22, 9, n=16)
-        dd = poly_d(pts, close=True)
-        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-        bb = (min(xs), min(ys), max(xs), max(ys))
-        o = solid(d, "phone", dd, bb, "slate", shadow=False)
-        spts = rrect_pts(pl, -20, -51, 20, 16, 6, n=16)
-        sd = poly_d(spts, close=True)
-        sxs, sys_ = [p[0] for p in spts], [p[1] for p in spts]
-        sb = (min(sxs), min(sys_), max(sxs), max(sys_))
-        g = d.lin("screen", f'gradientUnits="userSpaceOnUse" x1="{f(sb[0])}" y1="{f(sb[1])}" x2="{f(sb[2])}" y2="{f(sb[3])}"',
-                  [(0, "#8CE6FF"), (45, "#2EA6FF"), (100, "#DE3885")])
-        o.append(f'<path d="{sd}" fill="{g}" />')
-        # the camera pill of the set's own phone (1f4f1)
-        o.append(f'<path d="{poly_d(rrect_pts(pl, -6, -47, 6, -42.4, 2.3), close=True)}" fill="#2E1E3D" />')
-        c = pl(-6, -24)
-        o.append(f'<ellipse cx="{f(c[0])}" cy="{f(c[1])}" rx="{f(pl.r(12))}" ry="{f(pl.r(4.5))}" transform="rotate(-38 {f(c[0])} {f(c[1])})" fill="#FFFFFF" fill-opacity="0.30" />')
-        return o
-    return fn
+def selfie_phone(d, pl, tones):
+    """Upright phone whose screen shows the person taking the picture, in the same skin tone as the hand."""
+    def rounded(x0, y0, x1, y1, r):
+        p = rrect_pts(pl, x0, y0, x1, y1, r, n=16)
+        return poly_d(p, close=True), (min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p))
+
+    def oval(x, y, rx, ry, fill):
+        c = pl(x, y)
+        return ell_el(c, pl.r(rx), pl.r(ry), pl.ang(0), fill)
+    world = lambda pts: [pl(*p) for p in pts]
+    S = SKIN[tones[0]]
+    body, bb = rounded(-27, -61, 27, 25, 9.5)
+    o = solid(d, "phone", body, bb, "slate", shadow=False)
+    screen, sb = rounded(-22, -55.5, 22, 19.5, 6)
+    g = d.lin("screen", f'gradientUnits="userSpaceOnUse" x1="{f(sb[0])}" y1="{f(sb[1])}" x2="{f(sb[2])}" y2="{f(sb[3])}"', [(0, "#C4FFFF"), (100, "#6FD3FF")])
+    clip = d.clip("clip-screen", f'<path d="{screen}" />')
+    shirt = cr_d(world([(-25, 26), (-24, 10), (-15.5, 0.5), (-5, -3), (5, -3), (15.5, 0.5), (24, 10), (25, 26)]))
+    hair = cr_d(world([(-13.4, -19), (-13.6, -29), (-8, -36.5), (1, -38.4), (10, -35.4), (14.2, -27), (13.4, -18), (9.4, -26), (0, -28.6), (-8.6, -26)]))
+    a, b, c = world([(-4.2, -13), (0, -8.6), (4.2, -13)])
+    o.append(f'<path d="{screen}" fill="{g}" /><g clip-path="{clip}"><path d="{shirt}" fill="{RAMPS["blue"][2][1]}" />'
+             + oval(0, -3.5, 5, 6.5, S["fall"]) + oval(0, -20.5, 12.4, 14.6, S["core"]) + f'<path d="{hair}" fill="{HAIR["dark"][1][1]}" />'
+             + oval(-4.8, -19.6, 1.8, 2.4, INK) + oval(4.8, -19.6, 1.8, 2.4, INK)
+             + f'<path d="M {pt(a)} Q {pt(b)} {pt(c)}" fill="none" stroke="{INK}" stroke-width="{f(pl.r(1.8))}" stroke-linecap="round" /></g>')
+    # the camera pill of the set's own phone (1f4f1)
+    o.append(f'<path d="{rounded(-6.5, -52, 6.5, -47.2, 2.4)[0]}" fill="#2E1E3D" />')
+    return o
 
 
 def pose_selfie():
-    """Selfie (1f933, spec 15.5 E.18): upright smartphone held from the back/right so the glowing screen stays clearly
-    visible. Four curled fingertips wrap cleanly around the left edge of the phone, the thumb rests along the right bezel
-    (zero collision with fingers), and the wrist/palm extends smoothly down-right."""
-    # Palm heel sits at lower-right behind/beside the phone bezel
-    body = blob([(16, 4), (30, -2), (42, 10), (44, 30), (35, 48), (16, 52), (4, 42), (10, 22)], name="palm")
-    thumb = ext(chain(smooth([(28, 22, 10.0), (29, 4, 9.2), (25, -14, 8.4), (21, -24, 7.8)], 3), cast=True, sheen=True))
-    # Four curled fingertips wrapping around from behind the phone onto the left bezel (clear of screen & thumb)
-    tips = []
-    for y, r in ((-22, 7.2), (-9, 7.4), (4, 7.2), (16, 6.5)):
-        tips.append(chain([(-26, y, r), (-16.5, y + 0.8, r * 0.94)], cast=True, sheen=False))
-    palm_g = Group([thumb, body], [], tag="palm", shadow=False, share="selfie")
-    tips_g = Group(tips, [], tag="tips", shadow=False, share="selfie")
-    return Pose([palm_g, tips_g], rot=-8, under=phone_under(), extra_bbox=[(-28, -56), (28, -56)])
+    """Selfie (1f933, spec 15.5 E.18): the arm comes in from the lower right and the palm passes behind the phone. The thumb lies along
+    the near edge, four short fingertips curl round the far edge, and the screen shows the person holding it."""
+    palm = blob([(-20, 28), (-6, 36), (8, 43), (20, 54), (32, 67), (51, 53), (46, 39), (41, 24), (34, 8), (26, 2), (10, 0), (-10, 4)], name="palm")
+    thumb = chain(smooth([(34, 29, 10.2), (34.5, 15, 9.8), (31, 1, 9.0), (25.5, -10, 8.0)]), sheen=False)
+    tips = [chain([(-29.5, y, r), (-21.5, y + 0.8, r * 0.94)], cast=True, sheen=False) for y, r in ((-10, 6.8), (2.8, 7.1), (15.6, 6.8), (27, 6.0))]
+    return Pose([Group([palm], tag="palm", shadow=False, share="selfie"), Group([thumb], tag="thumb", shadow=False, share="selfie"),
+                 Group(tips, tag="tips", shadow=False, share="selfie")],
+                rot=-8, before=(1, selfie_phone), over=cuff_at(44, 63, -39, 17, 9), extra_bbox=[(-27, -61), (27, -61), (56, 60), (48, 75)], box=(10, 9, 118, 119))

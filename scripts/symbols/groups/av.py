@@ -133,12 +133,14 @@ def _(g):
     av(g, repeat_pair())
 
 
-@sym("1f502", "blue badge with a looping white repeat oval and the numeral one in the middle for repeat single")
+@sym("1f502", "blue badge with a looping white repeat oval round a large bold numeral one for repeat single")
 def _(g):
-    av(g, repeat_pair() + Shape().glyphs("1", 64, 64, 20, grow=2.2))
+    # wider and thinner than the plain loop: the numeral is all that tells the two apart
+    top = Shape().stroke("M 28 61 V 51 " + arc(43, 51, 15, 180, 270, move=False) + " H 89", 8) + head_at(103, 36, 0, hl=20, hw=13, r=6)
+    av(g, top + top.tf(R(180)) + Shape().glyphs("1", 63, 64, 34, grow=5))
 
 
-@sym("1f3a6", "pink badge with a white film camera: two reels on top, boxy body and a flared lens")
+@sym("1f3a6", "a pink badge with a white film camera, two reels on top of a boxy body with a flared lens")
 def _(g):
     sh = Shape().disc(41.75, 43.5, 10).disc(64.25, 43.5, 10)
     sh.rrect(28, 56, 50, 38, 9)

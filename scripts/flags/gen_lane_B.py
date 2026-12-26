@@ -22,6 +22,7 @@ F.GRAD.update({
     "silver": ["#FFFFFF", "#D4DDF2", "#92A0C4"],
     "teal":   ["#7DEBD9", "#29C7C0", "#178CB8"],
     "steel":  ["#E4E9F7", "#B2BEDD", "#8C99C2"],
+    "band":   ["#7F8DB8", "#66739F", "#4F5A8A"],
     "brown":  ["#F2BE8A", "#BA7342", "#854434"],
     "stone":  ["#C9CFE6", "#9AA6CC", "#6F7BA8"],
 })
@@ -149,22 +150,6 @@ def arcpts(cx, cy, r, a0, a1, n=24):
 
 
 def raypt(a, t, k=1.25): return (a[0] + (t[0] - a[0]) * k, a[1] + (t[1] - a[1]) * k)
-
-
-def eagle(cx, cy, s, key, stk=0.7, skey=None):
-    """Heraldic eagle displayed; s = half wingspan in px."""
-    sk = skey or key
-    def wing(sg):
-        w = [(0.18, -0.25), (0.45, -0.62), (0.95, -0.80), (1.0, -0.45), (0.92, -0.15), (0.86, 0.05), (0.70, -0.02),
-             (0.64, 0.2), (0.48, 0.08), (0.36, 0.3), (0.22, 0.22)]
-        return [(cx + sg * x * s, cy + y * s) for x, y in w]
-    L = [(dens(wing(-1)[::-1], 1.5), key, (sk, stk)), (dens(wing(1), 1.5), key, (sk, stk)),
-         (dens([(cx - .22 * s, cy + .42 * s), (cx - .32 * s, cy + .9 * s), (cx - .1 * s, cy + .8 * s), (cx, cy + .98 * s),
-                (cx + .1 * s, cy + .8 * s), (cx + .32 * s, cy + .9 * s), (cx + .22 * s, cy + .42 * s)], 1.5), key, (sk, stk)),
-         (ell(cx, cy + .05 * s, .3 * s, .48 * s, 0), key, (sk, stk))]
-    L.append((circ(cx, cy - .5 * s, .17 * s, 20), key, (sk, stk)))
-    L.append((dens([(cx - .12 * s, cy - .58 * s), (cx - .36 * s, cy - .46 * s), (cx - .1 * s, cy - .42 * s)], 1.0), key, (sk, 0.5)))
-    return L
 
 
 # ---------------------------------------------------------------- output machinery
@@ -471,19 +456,9 @@ def _():
 
 
 # ---- 16  Moldova
-@flag("1f1f2-1f1e9", "a softly waving vertical tricolor of cobalt-blue, sunny gold and crimson-red with an amber eagle holding a red-and-blue shield on the gold band")
+@flag("1f1f2-1f1e9", "a softly waving vertical tricolor of cobalt-blue, sunny gold and crimson-red with a brown eagle on the gold band, its red-and-blue shield bearing a gold aurochs head")
 def _():
-    L = vbands(["cobalt", "gold", "red"])
-    cx, cy = CX, CY
-    for sg in (-1, 1):
-        wing = [(2, -8), (5, -10), (8, -15), (11.6, -12.4), (12.6, -8), (12.6, 11), (10.8, 9), (9.8, 12.4), (8.2, 9), (7, 11.6), (5, 6)]
-        L.append(poly([(cx + sg * x, cy + y) for x, y in wing], "amber", w=0.7))
-    L.append(poly([(cx - 2.6, cy + 8), (cx + 2.6, cy + 8), (cx + 6, cy + 16.4), (cx + 2.4, cy + 15.4), (cx, cy + 18.4), (cx - 2.4, cy + 15.4), (cx - 6, cy + 16.4)], "amber", w=0.7))
-    L.append(poly([(cx - 3.6, cy - 6), (cx - 2, cy - 13), (cx + 2, cy - 13), (cx + 3.6, cy - 6)], "amber"))
-    L += [disc(cx, cy - 14, 2.9, "amber", 24), poly([(cx - 1.6, cy - 16), (cx - 6, cy - 13), (cx - 1.8, cy - 12.6)], "amber", w=0.4)]
-    sp = shield_pts(cx, cy + 1, 13, 16)
-    L += [(clipbox(sp, y1=cy + 0.4), "red", None), (clipbox(sp, y0=cy + 0.4), "cobalt", None), (sp, None, ("gold", 1.3))]
-    return L
+    return vbands(["cobalt", "gold", "red"]) + heraldry.moldovan_eagle(CX, CY, 0.96)
 
 
 # ---- 17  Monaco
@@ -510,30 +485,20 @@ def _():
 
 
 # ---- 19  Montenegro
-@flag("1f1f2-1f1ea", "a softly waving crimson-red cloth with a thin gold border and a gold double-headed eagle under a crown, bearing a small blue-and-green shield", base="gold")
+@flag("1f1f2-1f1ea", "a softly waving crimson-red cloth with a thin gold border and a gold double-headed eagle under a crown, holding a sceptre and an orb and bearing a gold lion on a small blue-and-green shield", base="gold")
 def _():
     b = 3.6
     L = [(rect(X0 + b, Y0 + b, X0 + W - b, Y0 + H - b, 3), "red", None)]
-    L += heraldry.double_eagle(CX, CY + 2, 1.13, "gold", "amber")
-    sp = shield_pts(CX, CY + 5, 13, 16)
-    L += [(clipbox(sp, y1=CY + 4), "cobalt", None), (clipbox(sp, y0=CY + 4), "green", None), (sp, None, ("amber", 1.3))]
-    L.append(poly([(CX - 5.4, CY - 16), (CX - 6, CY - 23), (CX - 2.8, CY - 20.4), (CX, CY - 24.6), (CX + 2.8, CY - 20.4), (CX + 6, CY - 23), (CX + 5.4, CY - 16)], "gold", "amber", w=1.0))
-    return L
+    return L + heraldry.montenegrin_eagle(CX, CY)
 
 
 # ---- 20  Montserrat
-@flag("1f1f2-1f1f8", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged shield in the fly showing a woman in green with a harp beside a dark cross", base="navy")
+@flag("1f1f2-1f1f8", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged shield in the fly showing a blonde woman in a long green dress who holds a gold harp and lays one arm round a tall dark cross", base="navy")
 def _():
-    cx, cy = px(0.75), py(0.55)
-    sp = shield_pts(cx, cy, 24, 30)
-    ground = heraldry.clipc([(cx - 13, cy + 7), (cx + 13, cy + 7), (cx + 13, cy + 16), (cx - 13, cy + 16)], sp)
-    return ensign((sp, "lblue", None), (ground, "brown", None),
-                  line([(cx + 4, cy - 11), (cx + 4, cy + 8)], "ink", 2.0), line([(cx - 0.4, cy - 6), (cx + 8.4, cy - 6)], "ink", 2.0),
-                  poly([(cx - 3.4, cy - 4), (cx + 0.2, cy - 4), (cx + 2.4, cy + 9), (cx - 6, cy + 9)], "green", w=0.6),
-                  line([(cx - 1, cy - 3), (cx + 4, cy - 2)], "saffron", 1.7), disc(cx - 1.6, cy - 6.6, 2.4, "saffron", 20),
-                  line([(cx - 8, cy + 6.4), (cx - 8.8, cy - 1), (cx - 4.4, cy + 0.6), (cx - 8, cy + 6.4)], "gold", 1.3),
-                  (sp, None, ("pearl", 1.6)))
-
+    cx, cy = px(0.75), py(0.53)
+    sp = shield_pts(cx, cy, 29.5, 38, 14)
+    ground = heraldry.clipc([(cx - 15, cy + 5), (cx + 15, cy + 5), (cx + 15, cy + 20), (cx - 15, cy + 20)], sp)
+    return ensign((sp, "lblue", None), (ground, "brown", None), *heraldry.montserrat_lady(cx - 0.2, cy, 1.02), (sp, None, ("pearl", 1.6)))
 
 
 # ---- 21  Morocco
@@ -545,16 +510,13 @@ def _():
 
 
 # ---- 22  Mozambique
-@flag("1f1f2-1f1ff", "a softly waving cloth with emerald, plum-ink and sunny gold stripes separated by pearl lines, a crimson hoist triangle with a gold star, a crossed rifle with bayonet and broad hoe, and an open pearl book")
+@flag("1f1f2-1f1ff", "a softly waving cloth with emerald, plum-ink and sunny gold stripes separated by pearl lines, a crimson hoist triangle with a large gold star, an open pearl book on it and a rifle with bayonet and a hoe crossed over the book")
 def _():
     L = hbands(["green", None, "ink", None, "gold"], [29, 4.5, 33, 4.5, 29])
     L.append((hoist_tri(px(0.42)), "red", None))
-    cx, cy = X0 + 18.5, CY
-    L.append(st(cx, cy - 0.5, 15, "gold", stk=0.6))
-    L += heraldry.rifle_and_hoe(cx, cy - 0.5, 0.74)
-    for sg in (-1, 1):
-        L.append(poly([(cx + sg * 6.7, cy + 3), (cx, cy + 4.6), (cx, cy + 9.7), (cx + sg * 6.7, cy + 8.1)], "pearl", "amber", w=0.8))
-    return L
+    cx, cy = X0 + 18, CY
+    L.append(st(cx, cy + 0.8, 16.2, "gold", stk=0.6))
+    return L + heraldry.rifle_hoe_and_book(cx, cy + 0.2, 0.8)
 
 
 # ---- 23  Myanmar
@@ -717,17 +679,11 @@ def _():
 
 
 # ---- 38  Oman
-@flag("1f1f4-1f1f2", "a softly waving cloth with pearl-white, crimson-red and emerald horizontal stripes, a crimson hoist band and a small pearl-white dagger-and-swords emblem")
+@flag("1f1f4-1f1f2", "a softly waving cloth with pearl-white, crimson-red and emerald horizontal stripes, a crimson hoist band and a pearl-white emblem of a J-shaped dagger on its belt over two crossed swords")
 def _():
     L = hbands([None, "red", "green"]) + [box(0, 0, 0.25, 1, "red")]
     cx, cy = px(0.125), py(0.24)
-    P = lambda *pts: [(cx + x, cy + y) for x, y in pts]
-    for sg in (-1, 1):
-        L.append(line(cr(P((sg * 9.2, -10.4), (sg * 5.2, -3), (sg * -0.4, 4.4), (sg * -9.4, 11))), "pearl", 1.7))
-        L.append(line(P((sg * 5.4, -8), (sg * 9.2, -5.6)), "pearl", 1.4))
-    dagger = P((-1.9, -12.2), (1.9, -12.2), (0.8, -10), (0.8, -8.8), (2.4, -7.8), (2.4, -6.4), (1.6, -5.8), (1.7, -3.4), (0.6, -1.6), (-1.4, -0.9),
-               (-2.8, -1.9), (-1.6, -3.2), (-1.5, -5.8), (-2.4, -6.4), (-2.4, -7.8), (-0.8, -8.8), (-0.8, -10))
-    L += [poly(dagger, "pearl", w=0.5)]
+    L += heraldry.omani_khanjar(cx + 0.2, cy + 0.8, 1.0)
     return L
 
 
@@ -752,11 +708,11 @@ def _():
 
 
 # ---- 42  Papua New Guinea
-@flag("1f1f5-1f1ec", "a softly waving cloth split diagonally into a crimson upper-fly triangle with a gold bird of paradise and a plum-ink lower-hoist triangle with five pearl-white Southern Cross stars")
+@flag("1f1f5-1f1ec", "a softly waving cloth split diagonally into a crimson upper-fly triangle with a gold bird of paradise in flight and a plum-ink lower-hoist triangle with five pearl-white Southern Cross stars")
 def _():
     A, B = (X0, Y0), (X0 + W, Y0 + H)
     L = [(strip(A, B, -1.5, 300, None), "ink", None), (strip(A, B, -300, 0, None), "red", None)]
-    L += heraldry.paradise_bird(px(0.70), py(0.30), 1.06)
+    L += heraldry.paradise_bird(px(0.705), py(0.355), 1.03)
     for fxs, fys, R in [(0.25, 0.40, 5.2), (0.25, 0.83, 5.2), (0.14, 0.58, 5.2), (0.35, 0.57, 5.2), (0.30, 0.695, 2.8)]:
         L.append(st(px(fxs), py(fys), R, "pearl"))
     return L
@@ -911,15 +867,9 @@ def _():
 
 
 # ---- 57  Saudi Arabia
-@flag("1f1f8-1f1e6", "a softly waving emerald cloth with the shahada in two lines of pearl-white script above a white sword pointing to the hoist", base="green")
+@flag("1f1f8-1f1e6", "a softly waving emerald cloth with the shahada in one block of pearl-white calligraphy above a white sword pointing to the hoist", base="green")
 def _():
-    cx, cy = CX, CY
-    L = [heraldry.arabic("shahada_1", cx, cy - 17, 0.0112, "pearl"), heraldry.arabic("shahada_2", cx, cy - 3.4, 0.0104, "pearl")]
-    L.append(poly([(cx - 28, cy + 16), (cx - 20, cy + 14), (cx + 14, cy + 14), (cx + 14, cy + 18), (cx - 20, cy + 18)], "pearl", w=0.5))
-    L.append(poly([(cx + 14, cy + 10.6), (cx + 17, cy + 10.6), (cx + 17, cy + 21.4), (cx + 14, cy + 21.4)], "pearl", w=0.5))
-    L.append(poly([(cx + 17, cy + 14.8), (cx + 25, cy + 14.8), (cx + 25, cy + 17.2), (cx + 17, cy + 17.2)], "pearl", w=0.5))
-    L.append(disc(cx + 26, cy + 16, 2.6, "pearl", 20))
-    return L
+    return [heraldry.charge("shahada", "text", CX, CY - 6.4, "pearl", 1.16, 0.3), heraldry.charge("sabre", "all", CX, CY + 15.6, "pearl", 1.16, 1.2)]
 
 
 # ---- 58  Senegal
@@ -1262,14 +1212,13 @@ def _():
 
 
 # ---- 88  Tajikistan
-@flag("1f1f9-1f1ef", "a softly waving cloth with crimson-red, wide pearl-white and emerald horizontal stripes and a gold crown under an arc of seven upright gold stars at the center")
+@flag("1f1f9-1f1ef", "a softly waving cloth with crimson-red, wide pearl-white and emerald horizontal stripes and a deep gold crown with a tall knob under an arc of seven gold stars at the center")
 def _():
     L = hbands(["red", None, "green"], [2, 3, 2])
-    cx, cy = CX, CY + 4.3
-    L.append(poly([(cx - 10, cy + 8), (cx - 10, cy - 2), (cx - 5, cy + 2.6), (cx, cy - 5.4), (cx + 5, cy + 2.6), (cx + 10, cy - 2), (cx + 10, cy + 8)], "gold", w=1.0))
+    L += heraldry.tajik_crown(CX, CY + 2.6, 0.84)
     for i in range(7):
         a = math.radians(-155 + 130 * i / 6)
-        L.append(st(cx + 17.5 * math.cos(a), cy + 3 + 17.5 * math.sin(a), 3.2, "gold", stk=0.4))
+        L.append(st(CX + 14.8 * math.cos(a), CY + 3.8 + 14.8 * math.sin(a), 2.8, "ochre", stk=0.4))
     return L
 
 
@@ -1327,19 +1276,16 @@ def _():
 
 
 # ---- 96  Tristan da Cunha
-@flag("1f1f9-1f1e6", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged blue and white shield with a counterchanged diamond between two amber lobsters in the fly", base="navy")
+@flag("1f1f9-1f1e6", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged blue and white shield with a counterchanged diamond between two orange lobsters in the fly", base="navy")
 def _():
     cx, cy = px(0.75), py(0.55)
-    sp = shield_pts(cx, cy, 20, 27)
-    star = [(0, -9.4), (2.3, -3.8), (5.6, 0), (-5.6, 0), (-2.3, -3.8)]
+    k = 0.88      # at full size the outer feelers run into the edge band
+    sp = shield_pts(cx, cy, 20 * k, 27 * k)
+    star = [(x * k, y * k) for x, y in ((0, -9.4), (2.3, -3.8), (5.6, 0), (-5.6, 0), (-2.3, -3.8))]
     L = [(clipbox(sp, y1=cy), "sky", None), (clipbox(sp, y0=cy), "pearl", None),
          heraldry.fill(cx, cy, star, "pearl", w=0), heraldry.fill(cx, cy, [(x, -y) for x, y in star], "sky", w=0), (sp, None, ("pearl", 1.6))]
-    body = [(15.6, -9.4), (18.2, -9), (19.8, -5), (19.4, 0), (18.4, 5), (16, 9.6), (13, 12.6), (10.2, 13.4), (11, 10.8), (13.4, 8.4), (14.8, 4), (14.2, -1), (14, -6)]
     for sg in (-1, 1):
-        for y in (-5, -1.8, 1.4):
-            L.append(heraldry.pen(cx, cy, [(sg * 15, y), (sg * 12.4, y + 1.6)], "amber", 1.2, smooth=False))
-        L += [heraldry.pen(cx, cy, [(sg * 16.6, -9), (sg * 19.4, -13), (sg * 22, -7.4)], "amber", 1.2),
-              heraldry.fill(cx, cy, [(sg * x, y) for x, y in body], "amber", w=0.4, smooth=4)]
+        L += heraldry.tristan_lobster(cx + sg * 15.6 * k, cy - 1.4 * k, 0.98 * k, sg)
     return ensign(*L)
 
 
@@ -1353,11 +1299,11 @@ def _():
 
 
 # ---- 98  Turks & Caicos Islands
-@flag("1f1f9-1f1e8", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged gold shield bearing a spiral pink conch, a spiny lobster and a Turk's head cactus in the fly", base="navy")
+@flag("1f1f9-1f1e8", "a softly waving cobalt-blue ensign with a Union Flag canton and a pearl-edged gold shield bearing a pink and orange conch, a spiny lobster and a ribbed Turk's head cactus with a red cap in the fly", base="navy")
 def _():
     cx, cy = px(0.76), py(0.54)
-    sp = shield_pts(cx, cy, 29, 37)
-    return ensign((sp, "gold", None), *heraldry.conch_lobster_cactus(cx, cy - 0.4, 1.06), (sp, None, ("pearl", 1.6)))
+    sp = shield_pts(cx, cy, 29.5, 38, 14)
+    return ensign((sp, "gold", None), *heraldry.conch_lobster_cactus(cx, cy, 1.0), (sp, None, ("pearl", 1.6)))
 
 
 # ---- 99  Tuvalu
@@ -1545,11 +1491,11 @@ def _():
 
 
 # ---- 115  Zambia
-@flag("1f1ff-1f1f2", "a softly waving emerald cloth with crimson-red, plum-ink and orange vertical bars filling the lower fly corner under an orange eagle in flight", base="green")
+@flag("1f1ff-1f1f2", "a softly waving emerald cloth with crimson-red, plum-ink and orange vertical bars filling the lower fly corner under an orange fish eagle with spread wings and its head turned to the fly", base="green")
 def _():
     a, b, c, top = 2 / 3, 7 / 9, 8 / 9, 0.40
-    L = [box(a, top, b, 1, "red"), box(b, top, c, 1, "ink"), box(c, top, 1, 1, "orange")]
-    L += eagle(px((b + c) / 2), py(0.205), 11, "orange", stk=0.6)
+    L = [box(a, top, b, 1, "red"), box(b, top, c, 1, "ink"), box(c, top, 1, 1, "saffron")]
+    L += heraldry.fish_eagle(px((b + c) / 2) - 1.4, py(0.2), 0.95)
     return L
 
 
@@ -1581,28 +1527,39 @@ def _():
 
 
 # ---- 118  chequered flag
-@flag("1f3c1", "a softly waving cloth of plum-ink and pearl-white chequered squares, eight columns by five rows")
+@flag("1f3c1", "a softly waving cloth of plum-ink and pearl-white chequered squares, six columns by four rows")
 def _():
     L = []
-    for j in range(5):
-        for i in range(8):
+    for j in range(4):
+        for i in range(6):
             if (i + j) % 2 == 0:
-                L.append(box(i / 8, j / 5, (i + 1) / 8, (j + 1) / 5, "ink", s=4))
+                L.append(box(i / 6, j / 4, (i + 1) / 6, (j + 1) / 4, "ink", s=4))
     return L
 
 
 # ---- 119  crossed flags
-@flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V")
+@flag("1f38c", "two mirrored pearl-white flags with crimson-red discs, flying up and outward from dark blue-grey hoist bands that cross in an X")
 def _():
-    # no poles (§13.4): the tilted hoist edges cross in an X at mid-height, so the cloths only overlap in a
-    # thin wedge and both discs stay clear
-    W, H, A = 53, 39, 22
-    def jp(pivot, side):
-        x0 = pivot[0] - W if side < 0 else pivot[0]
-        body = rot(F.rrect(x0, pivot[1] - H, W, H, 6), -side * A, pivot)
-        c = rot([(x0 + W / 2, pivot[1] - H / 2)], -side * A, pivot)[0]
-        return (body, emblem.rigid([disc(c[0], c[1], 11, "red", 56)]), "pearl")
-    return {"parts": [jp((59.5, 95), -1), jp((68.5, 95), 1)]}
+    # no poles (§13.4): each cloth flies up and out from a hoist edge that leans over the middle, and the dark hoist bands cross in an X
+    W_, H_, A, HEAD = 53, 40, 24, 7
+    def cloth(sg):
+        pivot = (64 + sg * 8.6, 91.5)
+        ca, sa = math.cos(math.radians(A)), math.sin(math.radians(A))
+        def still(x, y):      # undoes the wave of the wide cloth: these two carry their own
+            return x, y + F.A * math.sin(2 * math.pi * (x - X0) / W)
+        def place(u, v):
+            v += 2.6 * math.sin(2 * math.pi * u / W_)
+            x, y = pivot[0] + sg * (u * ca - v * sa), pivot[1] - u * sa - v * ca
+            return still(x, y)
+        head = [place(u, v) for u, v in rect(-4, -4, HEAD, H_ + 8)]
+        u, v = HEAD + (W_ - HEAD) / 2, H_ / 2
+        mid = pivot[0] + sg * (u * ca - v * sa), pivot[1] - u * sa - v * ca
+        edge = F.rrect(0, 0, W_, H_, 5)
+        at = next(i for i, p in enumerate(edge) if p[0] <= HEAD and p[1] <= 5)
+        foot = [(HEAD / 2 - HEAD / 2 * math.cos(math.pi * k / 12), 3 - 3 * math.sin(math.pi * k / 12)) for k in range(13)]
+        band = F.dens([(0, 5), *foot, (HEAD, 0)], closed=False)
+        return ([place(x, y) for x, y in edge[:at] + band + [p for p in edge[at:] if p[0] > HEAD or p[1] > 5]], [(head, "band", None), ([still(x, y) for x, y in circ(*mid, 11.6, 56)], "red", None)], "pearl")
+    return {"parts": [cloth(-1), cloth(1)]}
 
 
 # ---- 120  pirate flag

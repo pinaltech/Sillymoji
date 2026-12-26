@@ -4,14 +4,14 @@ from objlib import *
 from reg import sym
 
 
-def ticks(g, cx, cy, R, full=True):
+def ticks(g, cx, cy, R, r0=None, minor=0.9):
     k = R / 46.0
-    r0 = R * (35.0 / 46.0)
+    r0 = r0 or R * (35.0 / 46.0)
     for i in range(12):
         a = math.radians(i * 30 - 90)
         q = i % 3 == 0
         x, y = cx + r0 * math.cos(a), cy + r0 * math.sin(a)
-        I(g, Shape().dot(x, y, (5.0 if q else 3.2) * max(k, 0.52)), INKC, op=0.9)
+        I(g, Shape().dot(x, y, (5.0 if q else 3.2) * max(k, 0.52)), INKC, op=0.9 if q else minor)
 
 
 def hands(g, cx, cy, R, h, m, hc=INKC, wid=1.0, hl=None, ml=None, hub=None):
@@ -30,8 +30,9 @@ def clock(g, h, m):
     P(g, circ(64, 64, 46), "pearl", sh=False, bbox=(18, 18, 110, 110))
     I(g, Shape().ring(64, 64, 46.5, 1.6), "#A64E29", op=0.45)
     HL(g, arc(64, 64, 51, 200, 260), 3.2, 0.6)
-    ticks(g, 64, 64, 46)
-    hands(g, 64, 64, 46, h, m)
+    # the hands carry the whole message: wide enough to fill a pixel at 16px, over dots that stay faint
+    ticks(g, 64, 64, 46, r0=38.5, minor=0.55)
+    hands(g, 64, 64, 46, h, m, wid=1.55, hl=19, ml=29.5, hub=3.2)
 
 
 NAMES = {0: "twelve", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven"}
@@ -39,7 +40,7 @@ FULL = {12: "1f55b", 1: "1f550", 2: "1f551", 3: "1f552", 4: "1f553", 5: "1f554",
 HALF = {12: "1f567", 1: "1f55c", 2: "1f55d", 3: "1f55e", 4: "1f55f", 5: "1f560", 6: "1f561", 7: "1f562", 8: "1f563", 9: "1f564", 10: "1f565", 11: "1f566"}
 for _h in range(1, 13):
     for _m, _tab in ((0, FULL), (30, HALF)):
-        sym(_tab[_h], f"round gold-rimmed clock with a pearl face showing {_h}:{_m:02d} with plum hands and twelve tick dots")(
+        sym(_tab[_h], f"round gold-rimmed clock with a pearl face showing {_h}:{_m:02d} with two thick plum hands and twelve dots")(
             (lambda h, m: lambda g: clock(g, h, m))(_h, _m))
 
 
@@ -57,7 +58,7 @@ def _(g):
     hands(g, 64, 70, 34, 10, 10, wid=0.85)
 
 
-@sym("231a", "wristwatch: teal strap with two holes, slate case with a crown, and a sky-glass face with plum hands and four hour dots")
+@sym("231a", "a teal wrist strap with two holes, a slate case with a crown, and a sky-glass face with plum hands and four hour dots")
 def _(g):
     P(g, rr(45, 6, 38, 116, 13), "teal", bbox=(45, 6, 83, 122))
     for y in (108, 115):
@@ -135,7 +136,7 @@ def _(g):
     gb = glass_body()
     P(g, gb, "glass", bbox=(34, 18, 94, 110), crown=0.7)
     P(g, "M 30 110 V 100 C 46 94 56 82 64 78 C 72 82 82 94 98 100 V 110 Z", "sand", sh=False, clip=gb)
-    HL(g, "M 41 30 Q 42 46 52 56", 3.2, 0.7)
+    soft(g, Shape().stroke("M 41.4 29 Q 42.6 40 50.6 49", 3.2), "#FFFFFF", 0.7, 0.9, clip=gb)
     hourglass_caps(g)
 
 
@@ -146,6 +147,6 @@ def _(g):
     I(g, Shape().line(64, 62, 64, 96, 3.4), "#E2B25E")
     P(g, "M 30 34 Q 64 40 98 34 C 94 48 76 54 66 64 H 62 C 52 54 34 48 30 34 Z", "sand", sh=False, clip=gb)
     P(g, "M 30 110 V 104 C 46 102 56 94 64 91 C 72 94 82 102 98 104 V 110 Z", "sand", sh=False, clip=gb)
-    HL(g, "M 41 30 Q 42 46 52 56", 3.2, 0.7)
+    soft(g, Shape().stroke("M 41.4 29 Q 42.6 40 50.6 49", 3.2), "#FFFFFF", 0.7, 0.9, clip=gb)
     hourglass_caps(g)
 

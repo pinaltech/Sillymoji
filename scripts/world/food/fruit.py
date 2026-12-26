@@ -258,7 +258,7 @@ def _(g):
     I(g, eyes, "#7A3A22", op=0.6, clip=body)
 
 
-@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, with fine pale freckles, a dark stem scar, a short stem and a green leaf")
+@sym("1f96d", "mango: a plump kidney-shaped mango with a concave lower left, blushing from green-yellow at the stem through gold into orange-red on the lower right, a dark stem scar, a short stem and a green leaf")
 def _(g):
     # oblong kidney drawn lying flat (stem end left, concave belly lower left), then tipped 38 deg
     rot = R(38, 64, 66)
@@ -267,11 +267,6 @@ def _(g):
     P(g, d, "mango", bbox=(12, 30, 118, 102), gloss=True, crown=0.7)
     soft(g, ell(30, 52, 20, 16), "#9CD83A", 0.6, 9, clip=d)
     soft(g, ell(106, 76, 24, 26), "#E8402E", 0.6, 11, clip=d)
-    lent = Shape()
-    for i in range(2, 32):
-        k, a = math.sqrt(i / 32) * 0.84, i * 137.5
-        lent.disc(67 + 48 * k * math.cos(math.radians(a)), 66 + 32 * k * math.sin(math.radians(a)), 0.95)
-    I(g, lent, "#FFF4A0", op=0.42)
     g.xf = None
     sx, sy = apply(rot, 15, 56)
     I(g, Shape().fill(ell(sx, sy, 5.4, 3)).tf(R(-30, sx, sy)), "#854434", op=0.85)
@@ -282,27 +277,22 @@ def _(g):
 APPLE = ("M 64 36 C 52 26 22 28 16 62 C 12 92 36 120 54 117.5 C 60 116.5 62 115.5 64 115.5 C 66 115.5 68 116.5 74 117.5 C 92 120 116 92 112 62 C 106 28 76 26 64 36 Z")
 
 
-def apple(g, ramp, fleck, leaf="leaf"):
+def apple(g, ramp, leaf="leaf"):
     P(g, APPLE, ramp, bbox=(12, 26, 116, 120), gloss=True, crown=0.7)
     # stem cavity: soft darker cup the stem rises out of
     soft(g, ell(64, 38, 15, 5.5), RAMPS[ramp]["deep"], op=0.4, blur=2.4, clip=APPLE)
     I(g, "M 64 39 C 62 28 64 18 70 12", "#6E3A26", w=5.6)
     leaf2(g, 66, 24, 100, 13, 10, ramp=leaf)
-    fl = Shape()
-    for i in range(3, 30):
-        k, a = math.sqrt(i / 30) * 0.8, i * 137.5
-        fl.disc(64 + 46 * k * math.cos(math.radians(a)), 76 + 38 * k * math.sin(math.radians(a)), 0.95)
-    I(g, fl, fleck, op=0.55)
 
 
-@sym("1f34e", "red apple: a red apple with a dipped top, fine pale flecks, a brown stem and a green leaf")
+@sym("1f34e", "red apple: a red apple with a dipped top, a brown stem and a green leaf")
 def _(g):
-    apple(g, "tomato", "#FFB58A")
+    apple(g, "tomato")
 
 
-@sym("1f34f", "green apple: a lime-green apple with a dipped top, fine pale flecks, a brown stem and a leaf")
+@sym("1f34f", "green apple: a lime-green apple with a dipped top, a brown stem and a leaf")
 def _(g):
-    apple(g, "gapple", "#F4FFC8", leaf="leafd2")
+    apple(g, "gapple", leaf="leafd2")
 
 
 @sym("1f350", "pear: a green-yellow pear with a narrow top and a wide rounded base, a brown stem, a green leaf and small speckles")
@@ -436,24 +426,18 @@ def _(g):
     stalk(g, "M 64 37 C 64 28 67 22 74 19", 4, "leafd")
 
 
-@sym("1fad2", "olive: a finely speckled green olive with a red pimento centre showing at the cut end and a short branch with a leaf")
+@sym("1fad2", "a ripe purple olive on a short twig with two slim leaves and in front of it a stuffed green one whose cut end shows a pale ring and a red pimento")
 def _(g):
-    rot = R(-35, 62, 76)
-    tx, ty = apply(rot, 101, 76)          # far (stem) tip of the olive
-    stalk(g, f"M {f(tx - 3)} {f(ty + 2)} C {f(tx + 4)} {f(ty - 4)} {f(tx + 10)} {f(ty - 8)} {f(tx + 16)} {f(ty - 10)}", 4, "olivef")
-    leaf2(g, tx + 14, ty - 9, tx + 34, ty - 30, 8, ramp="leafd")
-    g.xf = rot
-    P(g, ell(62, 76, 40, 30), "olivef", bbox=(22, 46, 102, 106), gloss=True, crown=0.7)
-    # cut end: pale flesh ring with the pimento recessed inside it (all inside the silhouette)
-    P(g, ell(31, 76, 8, 14.5), "olivecut", sh=False, flat=True, bbox=(23, 61, 39, 91))
-    P(g, ell(32, 76, 5, 10), "tomato", sh=False, bbox=(27, 66, 37, 86), gloss=True, crown=0.5)
-    lent = Shape()
-    for i in range(1, 34):
-        k, a = math.sqrt(i / 34) * 0.88, i * 137.5
-        x, y = 62 + 40 * k * math.cos(math.radians(a)), 76 + 30 * k * math.sin(math.radians(a))
-        if math.hypot((x - 31) / 12, (y - 76) / 18) > 1:   # clear of the cut end
-            lent.disc(x, y, 0.95)
-    I(g, lent, "#D8EE8E", op=0.36)
+    g.place = T(-4.6, 2.5)
+    L(g, "M 78 44 C 84 30 92 22 104 17", 4, "olivef", sh=False, flat=True)
+    leaf2(g, 94, 22, 60, 9, 7.5, ramp="leafd", sh=False)
+    leaf2(g, 98, 20, 121, 44, 7.5, ramp="leafd", sh=False)
+    g.xf = R(18, 86, 62)
+    P(g, ell(86, 62, 23.5, 30), dict(highlight="#A77BC4", core="#7B4A96", falloff="#54306F", deep="#351C4C", bounce="#9A5FA8"), bbox=(62, 32, 110, 92))
+    g.xf = mm(T(-1.5, 2.5), mm(S(0.9, 0.9, 48, 86), R(-28, 48, 86)))
+    P(g, ell(49, 85, 35, 27), "olivef", bbox=(14, 58, 84, 112))
+    P(g, ell(26, 85, 11.5, 16), "olivecut", sh=False, flat=True)
+    P(g, ell(26.5, 85, 7, 10.4), "tomato", sh=False)
     g.xf = None
 
 

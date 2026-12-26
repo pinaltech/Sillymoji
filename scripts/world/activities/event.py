@@ -3,6 +3,9 @@ import math
 from objlib import *
 from reg import sym
 
+RAMPS["needle"] = dict(highlight="#3FB58A", core="#168066", falloff="#0C5E5C", deep="#083F48", bounce="#2FA08C")
+RAMPS["needle_lit"] = dict(highlight="#5CCB9A", core="#249A78", falloff="#127468", deep="#083F48", bounce="#2FA08C")
+
 
 
 @sym("1f383", "jack-o-lantern: an orange ribbed pumpkin with a curled, ridged green stem and a deeply framed glowing carved face of triangle eyes, a nose and a jagged grin")
@@ -54,13 +57,23 @@ def burst(g, cx, cy, r0, r1, n, colors, w=4.4, rot=0, dot=3.2, gap=6):
         P(g, circ(cx + (r1 + gap) * math.cos(a), cy + (r1 + gap) * math.sin(a), dot), c, sh=False, flat=True)
 
 
-@sym("1f386", "fireworks: two bursts of coloured rays tipped with dots, a large red-orange-yellow one and a smaller pink-and-teal one, with small sparkles")
+def starburst(g, cx, cy, n, r0, r1, colors, w, rot, short=1.0):
+    """Rays that widen from the centre to a round tip; every other one is `short` times as long."""
+    for i in range(n):
+        a = math.radians(rot + i * 360 / n)
+        r = r1 * (short if i % 2 else 1)
+        at = lambda q: (cx + q * math.cos(a), cy + q * math.sin(a))
+        x, y = at(r)
+        ray = tube_outline_d([tuple(at(r0 + (r - r0) * k / 3) for k in range(4))], [(0, 1.4), (.85, w * .95), (1, w)], 6)
+        P(g, Shape().fill(ray).disc(x, y, w / 2), colors[i % len(colors)], sh=False, flat=True)
+
+
+@sym("1f386", "fireworks: two bursts of coloured rays that widen from the centre to round tips, a large red, orange and yellow one with long and short rays and a smaller pink and teal one, with two small sparkles")
 def _(g):
-    # ray angles leave a gap on the diagonal between the two bursts so no tips touch
-    burst(g, 48, 49, 13, 29, 9, ("red", "orange", "yellow"), 6.6, 24, 4.7, 8.6)
-    burst(g, 97, 96, 7, 14, 8, ("pink", "teal"), 5.6, 21.5, 3.7, 7.1)
-    for x, y, r_ in ((104, 24, 7), (24, 105, 6)):
-        P(g, spark_d(x, y, r_ * 1.4, 1), "yellow", sh=False, flat=True)
+    starburst(g, 50, 50, 12, 6, 42, ("red", "orange", "yellow"), 8.4, 12, 0.7)
+    starburst(g, 98, 98, 7, 4, 21, ("pink", "teal"), 8, 20)
+    for x, y, r in ((106, 26, 10), (24, 106, 8.6)):
+        P(g, spark_d(x, y, r, 1), "yellow", sh=False, flat=True)
 
 
 @sym("1f387", "sparkler: a steel wire stick held at the lower left with a shower of bright yellow, orange and red sparks bursting from its tip at the upper right")
@@ -76,24 +89,23 @@ def _(g):
         P(g, spark_d(x, y, 10, 1), "yellow", sh=False, flat=True)
 
 
-@sym("1f9e8", "firecracker: three rolled red paper firecracker tubes with wrap seams and gold end caps, bound together with a pearl band, with a curved fuse and a bright yellow spark on top")
+@sym("1f9e8", "firecracker: one fat red paper firecracker with gold bands at both ends and faint wrap seams, tilted to the right, with a curved fuse coming out of its top and a big orange and yellow spark at the end of the fuse")
 def _(g):
-    L(g, "M 64 30 C 58 18 70 14 66 6", 3.6, "sand", sh=False, flat=True)
-    # glow() keeps at least r = 8 and cuts it at the guard, which left a flat top edge here
-    gid = g.i("spark")
-    g.defs.append(f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" cx="66" cy="8" r="9.5"><stop offset="0%" stop-color="#FFB326" stop-opacity="0.55" />'
-                  f'<stop offset="100%" stop-color="#FFB326" stop-opacity="0" /></radialGradient>')
-    g.layer("spark-glow", f'<circle cx="66" cy="8" r="9.5" fill="url(#{gid})" />')
-    P(g, spark_d(66, 8, 8, 1), "yellow", sh=False, flat=True)
-    for x in (34, 64, 94):
-        tube = rr(x - 14, 30, 28, 86, 6)
-        # the red ends under the caps: painted to the corners, it fringed the pale gold
-        P(g, rr(x - 14, 36, 28, 73, 0), "red", sh=True, gloss=True, bbox=(x - 14, 30, x + 14, 116))
-        I(g, f"M {x - 16} 60 L {x + 16} 44 M {x - 16} 98 L {x + 16} 82", "#9C1143", w=1.8, op=0.3, clip=tube)
-        for y in (30, 107):
-            P(g, f"M {x - 15} {y - 4} H {x + 15} V {y + 7} Q {x} {y + 11} {x - 15} {y + 7} Z" if y < 60 else f"M {x - 15} {y} Q {x} {y + 4} {x + 15} {y} V 120 H {x - 15} Z",
-              "gold", sh=False, flat=True, clip=tube, bbox=(x - 14, y, x + 14, y + 9))
-    P(g, rr(18, 62, 92, 14, 4), "pearl", hem=True, sh=True, shadow=RAMPS["red"]["deep"])
+    m = R(32, 64, 64)
+    g.xf = m
+    x0, x1, t, b = 41, 87, 36, 116
+    lid = lambda y0, y1: f"M {x0} {y0} {arc(64, y0, 23, 180, 0, move=False, ry=6)} L {x1} {y1} {arc(64, y1, 23, 0, 180, move=False, ry=6)} Z"
+    P(g, f"M {x0} {t} {arc(64, t, 23, 180, 360, move=False, ry=6)} L {x1} {b} {arc(64, b, 23, 0, 180, move=False, ry=6)} Z", "gold", bbox=(x0, t, x1, b))
+    paper = lid(t + 12, b - 12)
+    P(g, paper, "red", bbox=(x0, t, x1, b), shadow=None)
+    I(g, f"M {x0 - 2} 76 Q 64 86 {x1 + 2} 62 M {x0 - 2} 98 Q 64 108 {x1 + 2} 84", "#9C1143", w=2, op=0.35, clip=paper)
+    P(g, ell(64, t, 23, 6), dict(highlight="#FFF7C2", core="#FFE07A", falloff="#F0B23C", deep="#A8601E", bounce="#FFD27A"), sh=False, flat=True)
+    I(g, ell(64, t, 4.4, 2), "#7A3326")
+    I(g, f"M 64 {t} C 62 24 74 22 70 9", "#C98A55", w=4.4)
+    g.xf = None
+    for r, ramp in ((19, "orange"), (12, "yellow")):
+        ray = [(math.radians(k * 22.5 - 90), r * (.36 if k % 2 else .66 if k % 4 else 1)) for k in range(16)]
+        P(g, rpoly([(98 + q * math.cos(a), 24 + q * math.sin(a)) for a, q in ray], 1.2), ramp, sh=False, flat=True)
 
 
 @sym("2728", "sparkles: three glowing yellow four-pointed sparkle stars, one large and two small, with soft halos")
@@ -126,32 +138,27 @@ def _(g):
         P(g, circ(x, y, 3.6), c, sh=False, flat=True)
 
 
-@sym("1f38a", "confetti ball: a golden ball with purple bands split into two separate half-shells hanging open from a gold ring, with a blue banner dropping between them and colourful confetti falling out")
+@sym("1f38a", "confetti ball: a golden ball with purple bands split into two hollow half-shells with cream insides, hanging open from a gold ring, with a blue banner dropping between them and a shower of colourful paper pieces")
 def _(g):
-    # The shells stay apart and the banner is the only long shape: joined shells over a row of streamers read as a jellyfish.
-    I(g, "M 64 15.6 L 51 25 M 64 15.6 L 77 25 M 64 15.6 V 34", "#E09A2B", w=2.8)
-    L(g, circle_d(64, 10, 4.6), 3.4, "gold", sh=False)
+    # The shells stay apart, their lining is cream and the banner is the only long shape: closed up over streamers they
+    # read as a jellyfish, and with a rose lining as body parts.
+    I(g, "M 64 17 L 51 26 M 64 17 L 77 26 M 64 17 V 34", "#E09A2B", w=2.8)
+    L(g, circle_d(64, 12.8, 4.6), 3.4, "gold", sh=False)
     for s in (-1, 1):
         cx = 64 + s * 26
         g.xf = R(s * 57, cx, 48)
         dome = f"M {cx - 30} 48 {arc(cx, 48, 30, 180, 360, move=False)} Z"
-        P(g, dome, "gold", sh=True, gloss=False, bbox=(cx - 30, 18, cx + 30, 50))
+        P(g, dome, "gold", bbox=(cx - 30, 18, cx + 30, 50), shine=False)
         # two latitudes of the shell, bowed like its open rim
         P(g, f"M {cx - 31} 42 Q {cx} 22 {cx + 31} 42 V 33.5 Q {cx} 14 {cx - 31} 33.5 Z", "purple", sh=False, flat=True, clip=dome, bbox=(cx - 30, 24, cx + 30, 42))
         P(g, ell(cx, 48, 30, 9.5), "orange", sh=False)
-        P(g, ell(cx, 48, 24.5, 6.4), "rose", sh=False)  # lit shell lining, not dark lenses (two dark ovals read as sunglasses)
+        P(g, ell(cx, 48, 25.5, 6.8), "cream", sh=False)
         g.xf = None
-    for d, c in (("M 40 64 C 27 76 50 84 37 99", "teal"), ("M 89 62 C 101 72 78 80 92 92", "pink")):
-        L(g, d, 4.8, c, sh=False, flat=True)
-    banner = "M 58 32 H 70 Q 72 32 72 34 V 96 L 64 89 L 56 96 V 34 Q 56 32 58 32 Z"
-    P(g, banner, "blue", sh=True, bbox=(56, 32, 72, 96))
-    P(g, rr(53, 30, 22, 6.5, 3), "gold", sh=True, shadow=RAMPS["blue"]["deep"])
-    I(g, Shape().disc(64, 47, 3.2).disc(64, 60, 3.2).disc(64, 73, 3.2), "#FFE03D")
-    for x, y, c, rot in ((20, 90, "red", 50), (108, 85, "yellow", -60), (50, 88, "yellow", 70), (54, 108, "purple", 20), (79, 103, "green", -35),
-                         (28, 113, "orange", -25), (104, 106, "red", 15)):
-        P(g, Shape().fill(rr(x - 6, y - 3.2, 12, 6.4, 1.8)).tf(R(rot, x, y)), c, sh=False, flat=True)
-    for x, y, c in ((68, 116, "pink"), (15, 106, "green"), (90, 115, "teal"), (79, 86, "orange"), (42, 104, "red")):
-        P(g, circ(x, y, 3.9), c, sh=False, flat=True)
+    P(g, "M 56 34 H 72 V 98 L 64 91 L 56 98 Z", "blue", bbox=(56, 32, 72, 98))
+    P(g, rr(53, 30, 22, 6.5, 3), "gold", shadow=RAMPS["blue"]["deep"])
+    for x, y, c, rot in ((25, 92, "red", 40), (104, 93, "blue", -40), (41, 107, "purple", -20), (85, 109, "green", 25), (64, 111, "orange", 65), (43, 89, "yellow", 30), (86, 90, "yellow", -50),
+                         (21, 111, "teal", 60), (107, 112, "red", 10)):
+        P(g, Shape().fill(rr(x - 7, y - 4, 14, 8, 2)).tf(R(rot, x, y)), c, sh=False, flat=True)
 
 
 @sym("1f38b", "tanabata tree: an arching, jointed green bamboo branch with pointed, ribbed leaves and four hanging coloured paper strips on strings, in orange, pink, yellow and blue")
@@ -183,18 +190,17 @@ def _(g):
         I(g, f"M {f(x)} {f(y + dy + 8)} V {f(y + dy + 28)}", "#FFFFFF", w=2, op=0.7)
 
 
-@sym("1f38d", "pine decoration: three bamboo stalks of different heights with slanted cut tops, wrapped in a sand straw mat with a red cord, with fans of green pine needles and plum blossoms in front")
+@sym("1f38d", "pine decoration: three bamboo stalks of different heights with slanted cut tops, wrapped in a sand straw mat with a red cord, with fans of dark blue-green pine needles and plum blossoms in front")
 def _(g):
-    for x, yl, yr in ((28, 54, 34), (76, 64, 44), (52, 32, 10)):
+    for x, yl, yr in ((28, 56, 34), (76, 66, 44), (52, 35, 10)):
         w = 24
-        P(g, poly_d([(x, yl), (x + w, yr), (x + w, 110), (x, 110)]), "green", sh=True, bbox=(x, yr, x + w, 110), gloss=False)
-        for y in range(yl + 16, 100, 22):
+        P(g, poly_d([(x, yl + 1), (x + w, yr + 4), (x + w, 110), (x, 110)]), "green", sh=True, bbox=(x, yr, x + w, 110), gloss=False)
+        for y in range(yl + 18, 100, 22):
             I(g, f"M {x + 1.5} {y} Q {x + w / 2} {y + 4} {x + w - 1.5} {y}", "#0D696B", w=2.4, op=0.6)
-            I(g, f"M {x + 2.5} {y + 3} Q {x + w / 2} {y + 7} {x + w - 2.5} {y + 3}", "#C8FFB0", w=1.6, op=0.6)
         a, h = math.degrees(math.atan2(yr - yl, w)), math.hypot(w, yr - yl) / 2
         g.xf = R(a, x + w / 2, (yl + yr) / 2)
-        P(g, ell(x + w / 2, (yl + yr) / 2, h - 0.4, 6), "lime", sh=False, flat=True)
-        P(g, ell(x + w / 2, (yl + yr) / 2, h - 4, 3.4), "cream", sh=False, flat=True)
+        P(g, ell(x + w / 2, (yl + yr) / 2, h - 0.4, 8.4), "lime", sh=False, flat=True)
+        P(g, ell(x + w / 2, (yl + yr) / 2, h - 3.6, 5.6), "cream", sh=False, flat=True)
         g.xf = None
     mat = rr(26, 92, 76, 28, 6)
     P(g, mat, "sand", sh=True, bbox=(26, 92, 102, 120))
@@ -203,7 +209,7 @@ def _(g):
     for cx, cy, a0, a1 in ((36, 96, 175, 285), (92, 96, 255, 365), (64, 98, 205, 335)):
         for k in range(9):
             x, y = arc_pt(cx, cy, 25 - abs(k - 4) * 1.2, a0 + (a1 - a0) * k / 8)
-            L(g, f"M {cx} {cy} L {f(x)} {f(y)}", 3.4, "leaf" if k % 2 else "green", sh=False, flat=True)
+            L(g, f"M {cx} {cy} L {f(x)} {f(y)}", 3.4, "needle_lit" if k % 2 else "needle", sh=False, flat=True)
     for cx, cy in ((36, 94), (64, 96), (92, 94)):
         P(g, Shape().disc(cx, cy, 3).disc(*arc_pt(cx, cy, 4.4, -90), 3.7).disc(*arc_pt(cx, cy, 4.4, -18), 3.7).disc(*arc_pt(cx, cy, 4.4, 54), 3.7)
           .disc(*arc_pt(cx, cy, 4.4, 126), 3.7).disc(*arc_pt(cx, cy, 4.4, 198), 3.7), "rose", sh=True)
@@ -244,41 +250,47 @@ def _(g):
     P(g, rpoly([(80, 25), (78, 13), (87, 18), (92, 9), (97, 18), (106, 13), (104, 25)], 1.5), "gold", sh=True, flat=True, shadow=RAMPS["plum"]["deep"])
 
 
-@sym("1f38f", "carp streamers: a wooden pole with a gold finial, crisp tether cords and two fluttering koi flags, a red carp and a blue carp, each with a pale mouth hoop, an eye, a gill line, scales and a rayed tail fin")
+@sym("1f38f", "a wooden pole with a gold finial and two koi windsocks tied to it one above the other, a big red carp and a smaller blue carp of the same shape, each with an open round mouth hoop, an eye, a gill line, scales and a rayed tail fin")
 def _(g):
     L(g, "M 12 120 L 12 10", 5, "wood", sh=True)
     P(g, circ(12, 12, 6), "gold", sh=False)
-    for y, ramp, x1, n, ink in ((26, "red", 112, 4, "#9C1143"), (70, "blue", 100, 3, "#1D3FA8")):
-        I(g, f"M 12 {y + 7} L 20 {y + 1} M 12 {y + 7} L 20 {y + 13}", "#6E7AA8", w=2.2)
-        P(g, circ(12, y + 7, 3.2), "gold", sh=False)
-        body = f"M 18 {y} C 50 {y - 18} 80 {y - 16} {x1 - 16} {y + 2} L {x1 - 2} {y - 9} Q {x1 + 1} {y - 10} {x1} {y - 6} Q {x1 - 5} {y + 8} {x1} {y + 22} Q {x1 + 1} {y + 26} {x1 - 2} {y + 25} L {x1 - 16} {y + 14} C 80 {y + 32} 50 {y + 30} 18 {y + 14} Z"
-        P(g, body, ramp, bbox=(18, y - 18, x1, y + 32), gloss=True)
-        I(g, rr(14, y - 6, 7.4, 26, 0), "#C5CCE6", clip=body)
-        I(g, f"M 43 {y - 18} Q 51 {y + 7} 43 {y + 32}", ink, w=2.2, op=0.45, clip=body)
-        I(g, " ".join(taper_d((x1 + 2, y + b), (x1 - 4, y + (b + a) / 2), (x1 - 8, y + a), (x1 - 13, y + a), 2.2, 0.5) for b, a in ((-3, 6), (8, 8), (19, 10))), ink, op=0.5, clip=body)
-        P(g, circ(34, y + 2, 6), "pearl", sh=False)
-        I(g, Shape().disc(35, y + 3, 3), INKC)
+    for y, ramp, ink, s in ((33, "red", "#9C1143", 1), (82, "blue", "#1D3FA8", 0.84)):
+        I(g, f"M 12 {y} L 20 {f(y - 6 * s)} M 12 {y} L 20 {f(y + 6 * s)}", "#6E7AA8", w=2.2)
+        P(g, circ(12, y, 3.2), "gold", sh=False)
+        g.xf = mm(T(18, y), S(s, s, 0, 0))
+        body = "M 0 -8 C 30 -24 58 -20 76 -5 C 82 -8 88 -16 94 -18 Q 98 -18 96 -13 Q 90 0 97 13 Q 99 18 94 18 C 88 16 82 11 76 9 C 58 24 30 22 0 8 Z"
+        P(g, body, ramp, bbox=(0, -24, 98, 24))
+        I(g, "M 25 -26 Q 33 0 25 26", ink, w=2.2, op=0.45, clip=body)
+        I(g, " ".join(taper_d((99, b), (94, (a + b) / 2), (89, a), (83, a), 2.2, 0.5) for b, a in ((-11, -1), (0, 2), (11, 5))), ink, op=0.5, clip=body)
+        P(g, ell(1.5, 0, 4.6, 8.6), "pearl", sh=False)
+        I(g, ell(1.5, 0, 2.6, 6.2), ink)
+        P(g, circ(17, -4, 6), "pearl", sh=False)
+        I(g, circ(18, -3, 3), INKC)
         # one path: separate translucent arcs add up to bright dots where they meet
-        I(g, " ".join(arc(x + k * 10, y + 4 + row * 7, 5.4, 270, 450) for row, (x, m) in enumerate(((52, n), (57, n - 1), (62, n - 2))) for k in range(m)), "#FFFFFF", w=2, op=0.6)
+        I(g, " ".join(arc(x + k * 10, -3 + row * 7, 5.4, 270, 450) for row, (x, m) in enumerate(((35, 4), (40, 3), (45, 2))) for k in range(m)), "#FFFFFF", w=2, op=0.6)
+        g.xf = None
 
 
-@sym("1f390", "wind chime: a round glass furin bell painted with a red goldfish and blue waves, a gold clapper hanging below its lip, with a long pink paper strip on a string below and a red hanging loop on top")
+@sym("1f390", "wind chime: a round clear-blue glass furin bell painted with a red goldfish, open at the bottom, with a gold clapper hanging in its mouth, a string below it carrying a narrow pink paper strip that swings to the left, and a red hanging loop on top")
 def _(g):
-    bell = "M 29 62 C 27 34 42 20 64 20 C 86 20 101 34 99 62 C 86 68 42 68 29 62 Z"
-    I(g, "M 64 17 V 24", "#E53650", w=3.6)
-    L(g, circle_d(64, 11, 4.8), 3.6, "red", sh=False, flat=True)
-    I(g, "M 64 62 V 84", "#6E7AA8", w=3.2)
-    P(g, ell(64, 62, 35, 7), "blue", sh=False, flat=True)
-    P(g, circ(64, 73, 6.5), "gold", sh=True)
-    P(g, bell, "glass", bbox=(28, 20, 100, 66), gloss=True, crown=0.8)
-    I(g, "M 24 55 Q 34 47 44 55 Q 54 63 64 55 Q 74 47 84 55 Q 94 63 104 55", "#FFFFFF", w=4.2, clip=bell)
-    I(g, "M 24 63 Q 34 55 44 63 Q 54 71 64 63 Q 74 55 84 63 Q 94 71 104 63", "#2B78F0", w=4.2, clip=bell)
-    P(g, poly_d([(68, 40), (82, 31), (79, 40), (82, 49)]), "red", sh=False, flat=True)
-    P(g, ell(60, 40, 13, 8.5), "red", sh=False, flat=True)
-    I(g, circ(53.5, 38, 2), "#FFFFFF")
-    P(g, rr(54, 80, 20, 42, 3), "rose", sh=True)
-    I(g, "M 64 89 V 96 M 64 103 V 113", "#FFFFFF", w=4.4)
-    HL(g, "M 37 45 C 38 35 45 28 55 26", 4, 0.85)
+    cx, cy, r, a0, ry = 64, 48, 31, 38, 6.5
+    lip, rx = cy + r * math.sin(math.radians(a0)), r * math.cos(math.radians(a0))
+    I(g, "M 64 16.5 V 20", "#E53650", w=3.6)
+    L(g, circle_d(64, 10, 4.6), 3.6, "red", sh=False, flat=True)
+    P(g, f"{arc(cx, cy, r, 180 - a0, 360 + a0)} {arc(cx, lip, rx, 0, 180, move=False, ry=ry)} Z", "glass", bbox=(cx - r, cy - r, cx + r, lip + ry), crown=0.8)
+    P(g, "M 69 45 C 76 41 81 33 87 34 C 88 40 84 44 84 45 C 84 46 88 50 87 56 C 81 57 76 49 69 45 Z", "red", sh=False, flat=True)
+    P(g, ell(60, 45, 16, 10.5), "red", sh=False, flat=True)
+    I(g, circ(52, 43.2, 2.6), "#FFFFFF")
+    HL(g, "M 39 51 C 38 40 44 30 54 26", 4, 0.85)
+    mouth = ell(cx, lip, rx, ry)
+    P(g, mouth, "blue", sh=False, flat=True)
+    I(g, Shape().stroke(mouth, 3), "#E6FCFF", op=0.9, clip=mouth)
+    I(g, f"M 64 {f(lip - 3)} L 58 92", "#6E7AA8", w=2.8)
+    P(g, circ(63.3, lip + 3, 6), "gold", sh=False)
+    g.xf = R(12, 58, 90)
+    P(g, rr(50, 87, 16, 34, 2.5), "rose", shadow=None)
+    I(g, "M 58 95 V 112", "#FFFFFF", w=3.6)
+    g.xf = None
 
 
 @sym("1f9e7", "red envelope: a red lucky-money envelope with a gold flap seam, a round gold coin emblem with a square centre and thin gold border lines on the flap and the front")

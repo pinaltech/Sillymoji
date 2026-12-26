@@ -32,19 +32,10 @@ def _(g):
     blue_badge(g, sh)
 
 
-def tap_shape(ox=0, oy=0, s=1.0):
-    sh = Shape()
-    sh.stroke(f"M {f(ox + 36 * s)} {f(oy + 44 * s)} H {f(ox + 72 * s)} Q {f(ox + 84 * s)} {f(oy + 44 * s)} {f(ox + 84 * s)} {f(oy + 56 * s)} V {f(oy + 58.5 * s)}", 9 * s)
-    sh.stroke(f"M {f(ox + 54 * s)} {f(oy + 44 * s)} V {f(oy + 34 * s)}", 7 * s)
-    sh.stroke(f"M {f(ox + 44 * s)} {f(oy + 33 * s)} H {f(ox + 64 * s)}", 7 * s)
-    sh.fill(drop_d(ox + 84 * s, oy + 83 * s, 8 * s))
-    return sh
-
-
-@sym("1f6b0", "blue badge with a white tap and a water drop falling from it toward a basin line")
+@sym("1f6b0", "blue badge with a large white wall tap, its handle on top, and a water drop falling from the spout")
 def _(g):
-    sh = tap_shape(1.5, -1)
-    sh.stroke("M 34 97 H 94", 6)
+    sh = Shape().rrect(25, 35, 10, 28, 4).stroke("M 34 49 H 74 Q 86 49 86 61", 12)
+    sh.stroke("M 57 49 V 32", 8.5).stroke("M 43 30.5 H 71", 8.5).fill(drop_d(86, 93, 9.5))
     blue_badge(g, sh)
 
 
@@ -62,19 +53,19 @@ def wheelchair(cx=64, cy=64, s=1.0):
     return sh.tf(mm(T(cx - 64 + 6, cy - 64 + 1), S(s, s, 64, 64)))
 
 
-@sym("1f6b9", "blue badge with a white standing man pictogram")
+@sym("1f6b9", "blue badge with a large white standing man: one solid figure with his arms at his sides")
 def _(g):
-    blue_badge(g, man(64, 32, 1.0))
+    blue_badge(g, man(64, 25, 0.92))
 
 
-@sym("1f6ba", "pink-magenta badge with a white standing woman in a dress")
+@sym("1f6ba", "pink-magenta badge with a large white standing woman in a wide flared dress")
 def _(g):
-    blue_badge(g, woman(64, 32, 1.0), ramp="pink")
+    blue_badge(g, woman(64, 25, 0.92), ramp="pink")
 
 
 @sym("1f6bb", "blue badge with a white man and woman separated by a slim vertical divider")
 def _(g):
-    sh = man(44, 36, 0.86) + woman(84, 36, 0.86)
+    sh = man(40.5, 33.5, 0.72, gap=2.6) + woman(87.5, 33.5, 0.72)
     sh.line(64, 32, 64, 96, 3.6)
     blue_badge(g, sh)
 
@@ -90,11 +81,13 @@ def _(g):
     lit(g, "check", Shape().stroke(check_d(64, 69.5, 1.0), 8), "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
-@sym("1f6c4", "blue badge with a solid white suitcase riding a conveyor belt line")
+@sym("1f6c4", "blue badge with a solid white suitcase standing on a conveyor belt with four blue rollers")
 def _(g):
-    sh = suitcase(64, 63.5, 56, 40, solid=True)
-    sh.stroke("M 30 92 H 98", 7)
-    blue_badge(g, sh)
+    blue_badge(g, suitcase(64, 54, 56, 40, solid=True).rrect(23, 81, 82, 21, 10.5))
+    rollers = Shape()
+    for x in (38, 55.33, 72.67, 90):
+        rollers.disc(x, 91.5, 4.6)
+    lit(g, "rollers", rollers, "blue", bbox=(15, 15, 113, 113), shadow=None, gloss=False, crown=0)
 
 
 @sym("1f6c5", "blue badge with a solid white suitcase and a blue keyhole cut into it")
@@ -136,7 +129,7 @@ def _(g):
     prohibit(g)
 
 
-@sym("1f6b3", "no-bicycles sign: plum bicycle under a red ring and slash")
+@sym("1f6b3", "a plum bicycle under a red ring and slash")
 def _(g):
     sh = Shape()
     sh.ring(44, 72, 12, 5.5).ring(84, 72, 12, 5.5)
@@ -145,40 +138,34 @@ def _(g):
     prohibit(g, sh)
 
 
-@sym("1f6ad", "no-smoking sign: plum cigarette with smoke under a red ring and slash")
+@sym("1f6ad", "a plum cigarette with smoke under a red ring and slash")
 def _(g):
     sh = Shape().rrect(34.5, 61, 14, 11, 3.5).rrect(52, 61, 31.5, 11, 3.5).rrect(87, 61, 6.5, 11, 2.5)
     sh.stroke("M 90 57 C 90 51 82 50.5 82 44.5 C 82 39.5 87.5 39.5 87.5 34", 4.6)
     prohibit(g, sh, auto_center=False)
 
 
-@sym("1f6af", "no-littering sign: plum figure tossing litter toward a bin under a red ring and slash")
+@sym("1f6af", "a plum figure tossing a scrap of litter toward a bin under a red ring and slash")
 def _(g):
-    # the figure stands above the slash and the bin sits below it, so the slash hides neither
-    sh = Shape().disc(81, 32.6, 5.6)
-    sh.rrect(76, 41, 11.5, 17, 4.5)
-    sh.stroke("M 84.8 45.3 L 91 56", 4.4)
-    sh.stroke("M 78 44 L 66 47", 4.4)
-    sh.stroke("M 79 55 L 78 66", 5).stroke("M 84.6 55 L 87.5 71", 5)
-    sh = sh.tf(S(0.93, None, 84, 52))
-    sh.fill(rpoly([(56.5, 38), (62, 40), (60, 45.5), (54.5, 43.5)], 1.2))
-    sh.fill(rpoly([(42.5, 55.5), (47.5, 58.5), (44.5, 63.5), (39.5, 60.5)], 1.2))
-    sh.fill(rpoly([(33.5, 69.5), (58.5, 69.5), (55, 91), (37, 91)], 2.6))
+    # the figure stands above the slash, the scrap and the bin below it, so the slash hides none of them
+    sh = Shape().disc(80, 33, 7.2)
+    sh.stroke("M 82 47 L 84.5 59", 12).stroke("M 84.6 45.6 L 93.5 57", 5.8).stroke("M 79.7 45.2 L 65.5 49", 5.8)
+    sh.stroke("M 82.5 60 L 81 71.5", 6.8).stroke("M 87 60 L 91.5 74", 6.8)
+    sh = sh.tf(S(0.95, None, 84, 52))
+    sh.fill(rpoly([(37, 49.5), (45.5, 53), (42, 61.5), (33.5, 58)], 2))
+    sh.fill(rpoly([(31, 68.5), (60, 68.5), (56, 92), (35, 92)], 3))
     prohibit(g, sh, auto_center=False)
 
 
-@sym("1f6b1", "non-potable-water sign: plum tap and drop under a red ring and slash")
+@sym("1f6b1", "a large plum tap crossing the slash, with its handle above it and the spout and falling drop below, under a red ring and slash")
 def _(g):
-    sh = Shape()
-    # faucet positioned so valve, spout and falling water drop stay cleanly clear of the diagonal slash
-    sh.stroke("M 39 40 H 76.5 Q 87.5 40 87.5 47.5", 7.8)
-    sh.stroke("M 58.5 40 V 31.5", 6.0)
-    sh.stroke("M 49.5 30.5 H 67.5", 6.0)
-    sh.fill(drop_d(87.5, 67.5, 6.4))
+    # turned to the left, so that the slash crosses nothing but plain pipe
+    sh = Shape().stroke("M 98 53.5 H 50 Q 39.5 53.5 39.5 63", 10)
+    sh.stroke("M 78 53 V 37", 7.5).stroke("M 68 36 H 88", 7.5).fill(drop_d(39.5, 86, 7))
     prohibit(g, sh, auto_center=False)
 
 
-@sym("1f6b7", "no-pedestrians sign: plum walking person under a red ring and slash")
+@sym("1f6b7", "a plum walking person under a red ring and slash")
 def _(g):
     # the leaning torso runs across the slash, so chest and hips both stay visible
     sh = Shape().disc(71, 31, 8.5)
@@ -190,13 +177,13 @@ def _(g):
     prohibit(g, sh.tf(S(0.93, None, 65, 72)), auto_center=False)
 
 
-@sym("1f4f5", "no-mobile-phones sign: plum phone under a red ring and slash")
+@sym("1f4f5", "a plum phone under a red ring and slash")
 def _(g):
     sh = Shape().stroke(rrect_d(47, 30, 34, 66, 8), 6).line(58, 40, 70, 40, 4).dot(64, 86, 6)
     prohibit(g, sh)
 
 
-@sym("1f51e", "no-one-under-eighteen sign: plum numerals 18 inside a red ring and slash")
+@sym("1f51e", "plum numerals 18 inside a red ring and slash")
 def _(g):
     prohibit(g, Shape().glyphs("18", 64, 64, 38, grow=2.5, track=0.04))
 
@@ -216,20 +203,16 @@ def _(g):
     ink(g, "mark", sh)
 
 
-@sym("1f6d0", "purple badge with a white interfaith place-of-worship pictogram: a kneeling figure in prayer beneath a peaked roof")
+@sym("1f6d0", "a purple badge with a white interfaith pictogram, a kneeling figure in prayer beneath a peaked roof")
 def _(g):
-    sh = Shape()
-    # gentle peaked sanctuary roof
-    sh.stroke("M 29 52 L 64 30 L 99 52", 8.5)
-    # kneeling figure in side profile facing right, hands raised in prayer
-    sh.disc(68.5, 54.5, 7.0)
-    sh.stroke("M 51 83 L 59.5 66.5", 11.5)
-    sh.stroke("M 61 69 L 71 76 L 81 67", 6.5)
-    sh.stroke("M 51 84 L 68 93.5 H 46", 8.5).fill("M 51 83 L 68 93.5 H 45.25 V 83 Z")
-    tile(g, "purple"); pict(g, "pict", sh.tf(T(0, 1.6)), "purple")
+    sh = Shape().stroke("M 27 48 L 64 25 L 101 48", 8.5)
+    # kneeling in profile to the right: back over the heels, the joined forearms raised in front of the chest
+    sh.disc(62, 51.5, 8.6).stroke("M 51.5 83 L 58 70", 14.5).stroke("M 61 69 L 72 79.5 L 84 65", 8)
+    sh.fill(rpoly([(44.2, 83), (57, 78), (74, 91), (76, 102), (41, 102)], [0.1, 2, 5, 4.5, 4.5]))
+    tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
-@sym("269b", "teal badge with a white atom: one upright orbit crossed by two tilted ones around a round nucleus")
+@sym("269b", "a teal badge with a white atom, one upright orbit crossed by two tilted ones around a round nucleus")
 def _(g):
     sh2 = Shape().disc(64, 64, 8)
     for a in (30, 90, 150):
@@ -240,16 +223,19 @@ def _(g):
 def om():
     from glyph_data import GLYPHS
     parts = [p for p in re.split(r"(?=M)", GLYPHS["ॐ"][1]) if p]
-    bb = path_bbox(GLYPHS["ॐ"][1])
-    sc = 66 / max(bb[2] - bb[0], bb[3] - bb[1])
-    dx, dy = 64 - (bb[0] + bb[2]) / 2 * sc, 66 - (bb[1] + bb[3]) / 2 * sc
-    sh = Shape().fill(place("".join(parts[:3]), sc, dx, dy), r=1.2)
-    sh.fill(place(parts[4], sc, dx, dy - 1), r=1.2)
-    x0, y0, x1, y1 = path_bbox(place(parts[3], sc, dx, dy))
-    return sh.disc((x0 + x1) / 2, y0 - 4.5, 5.4)   # raised clear of the crescent it touches in the font
+    x0, y0, x1, y1 = path_bbox(GLYPHS["ॐ"][1])
+    sc = 76 / max(x1 - x0, y1 - y0)
+    dx, dy = 64 - (x0 + x1) / 2 * sc, 68 - (y0 + y1) / 2 * sc
+    sh = Shape().fill(place("".join(parts[:3]), sc, dx, dy), r=0.6)
+    # the font's crescent has blunt ends and closes round its dot at 16px, so both are drawn here at the font's place
+    dot, moon = path_bbox(place(parts[3], sc, dx, dy)), path_bbox(place(parts[4], sc, dx, dy))
+    cx, top = (dot[0] + dot[2]) / 2, moon[1] - 1.5
+    sh.fill(f"M {f(cx - 14)} {f(top)} C {f(cx - 11)} {f(top + 19)} {f(cx + 11)} {f(top + 19)} {f(cx + 14)} {f(top)} "
+            f"C {f(cx + 7)} {f(top + 8.5)} {f(cx - 7)} {f(top + 8.5)} {f(cx - 14)} {f(top)} Z", r=2)
+    return sh.disc(cx, top - 5, 5.8)
 
 
-@sym("1f549", "red badge with the white Om syllable")
+@sym("1f549", "red badge with the large white Om syllable, a tapered crescent and a dot above it")
 def _(g):
     tile(g, "red"); pict(g, "pict", om(), "red")
 
@@ -265,12 +251,12 @@ def _(g):
     tile(g, "blue"); pict(g, "pict", sh, "blue")
 
 
-@sym("2638", "orange badge with a white dharma wheel: ring, hub and eight spokes")
+@sym("2638", "an orange badge with a white dharma wheel: a broad ring, an open hub and eight spokes that end in small beads on the rim")
 def _(g):
-    sh = Shape().ring(64, 64, 31, 6.5).disc(64, 64, 10)
-    for i in range(8):
-        a = math.radians(45 * i)
-        sh.line(64, 64, 64 + 38.25 * math.cos(a), 64 + 38.25 * math.sin(a), 5.5)
+    # beads, not handles: spokes that run on past the rim make it a ship's wheel
+    sh = Shape().ring(64, 64, 33, 8).ring(64, 64, 10, 6)
+    for a in range(0, 360, 45):
+        sh.line(*arc_pt(64, 64, 10, a), *arc_pt(64, 64, 38.5, a), 5.5).disc(*arc_pt(64, 64, 38.5, a), 3.6)
     tile(g, "orange"); pict(g, "pict", sh, "orange")
 
 
@@ -292,7 +278,7 @@ def _(g):
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
-@sym("2626", "purple badge with a white Orthodox cross: short top bar, long crossbar and slanted foot bar")
+@sym("2626", "a purple badge with a white cross that has a short top bar, a long crossbar and a slanted foot bar")
 def _(g):
     sh = Shape().line(64, 27.5, 64, 100.5, 8.0).line(52, 38.5, 76, 38.5, 6.5).line(43, 56, 85, 56, 8.0).line(52, 77, 76, 86, 7.0)
     tile(g, "purple"); pict(g, "pict", sh, "purple")
@@ -312,21 +298,22 @@ def _(g):
     tile(g, "green"); pict(g, "pict", sh, "green")
 
 
-@sym("262e", "teal badge with a white peace symbol: ring, vertical bar and two downward spokes")
+@sym("262e", "a teal badge with a white ring, a vertical bar and two downward spokes")
 def _(g):
     sh = Shape().ring(64, 64, 33, 7).line(64, 31, 64, 97, 7)
     sh.line(64, 64, 64 - 22.5, 64 + 22.5, 7).line(64, 64, 64 + 22.5, 64 + 22.5, 7)
     tile(g, "teal"); pict(g, "pict", sh, "teal")
 
 
-@sym("1f54e", "blue badge with a white nine-branch menorah: four nested arms either side of a taller central stem and a flame on each tip")
+@sym("1f54e", "blue badge with a white nine-branch menorah: four nested arms either side of a taller, heavier central stem and a flame on each tip")
 def _(g):
-    sh = Shape().line(64, 40, 64, 101, 6.6).line(43, 101.5, 85, 101.5, 7)
+    # stem, base and outer arm carry the sign at 16px, where nine equal arms are a grid
+    sh = Shape().line(64, 40, 64, 101, 9).line(43, 101.5, 85, 101.5, 9)
     for k in range(1, 5):
         rx, ry = 10.1 * k, 8.8 * k
-        sh.stroke(f"M {f(64 - rx)} 53 V 59 " + arc(64, 59, rx, 180, 0, move=False, ry=ry) + " V 53", 5.4)
+        sh.stroke(f"M {f(64 - rx)} 53 V 59 " + arc(64, 59, rx, 180, 0, move=False, ry=ry) + " V 53", 5.6 if k == 4 else 4)
     for k in range(-4, 5):
-        sh.fill(drop_d(64 + 10.1 * k, 44.5, 3.7) if k else drop_d(64, 29, 4.6))
+        sh.fill(drop_d(64 + 10.1 * k, 44.5, 4) if k else drop_d(64, 29, 5))
     tile(g, "blue"); pict(g, "pict", sh.tf(T(0, 1.2)), "blue")
 
 
@@ -336,7 +323,7 @@ def _(g):
     tile(g, "purple"); pict(g, "pict", sh, "purple")
 
 
-@sym("1faaf", "orange badge with a white khanda: central double-edged blade inside a ring and two curved swords crossing at the hilts")
+@sym("1faaf", "an orange badge with a white double-edged blade inside a ring and two curved swords crossing at the hilts")
 def _(g):
     sh = Shape().fill("M 64 23 C 70 31 71.5 38 70 48 L 67 72 H 61 L 58 48 C 56.5 38 58 31 64 23 Z", r=2)
     sh.ring(64, 56, 16.5, 5)

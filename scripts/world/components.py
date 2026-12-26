@@ -86,7 +86,7 @@ def _strands(g, hair, grooves, groove_color, groove_op):
     _clip_layers(g, start, "strands", hair)
 
 
-@sym("1f9b0", "red hair swatch: a pearl tile with long wavy copper-red hair seen from behind, falling over the shoulders in uneven soft locks")
+@sym("1f9b0", "a pearl tile with long wavy copper-red hair seen from behind, falling over the shoulders in uneven soft locks")
 def _(g):
     _hair_tile(g, "pearl")
     _shoulders(g)
@@ -110,7 +110,7 @@ def _curl_d(x, y, rad, a0, turn):
     return catmull(pts)
 
 
-@sym("1f9b1", "curly hair swatch: a pearl tile with a full round cloud of chestnut hair seen from behind above the shoulders, with soft coils curling in from its scalloped edge")
+@sym("1f9b1", "a pearl tile with a full round cloud of chestnut hair seen from behind above the shoulders, with soft coils curling in from its scalloped edge")
 def _(g):
     _hair_tile(g, "pearl")
     _shoulders(g)
@@ -135,7 +135,7 @@ def _(g):
     HL(g, grooves, op=0.48, color=PAL["hair"]["chestnut"]["core"], blur=0.5)
 
 
-@sym("1f9b3", "white hair swatch: a slate tile with a rounded silver-white bob seen from behind, the nape and shoulders showing below it")
+@sym("1f9b3", "a slate tile with a rounded silver-white bob seen from behind, the nape and shoulders showing below it")
 def _(g):
     _hair_tile(g, "slate")
     _shoulders(g)
@@ -152,7 +152,7 @@ HEAD = ("M 64 23 C 84 23 94.5 36 94.5 54 C 94.5 68 91 78 84 84 C 79 88 72 89.5 6
         "C 56 89.5 49 88 44 84 C 37 78 33.5 68 33.5 54 C 33.5 36 44 23 64 23 Z")
 
 
-@sym("1f9b2", "bald swatch: a pearl tile with a smooth bald head seen from behind, with ears, neck and shoulders in the sunset-yellow skin ramp")
+@sym("1f9b2", "a pearl tile with a smooth bald head seen from behind, with ears, neck and shoulders in the sunset-yellow skin ramp")
 def _(g):
     _hair_tile(g, "pearl")
     sk = skin_ramp("yellow")

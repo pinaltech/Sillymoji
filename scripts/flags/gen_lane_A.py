@@ -193,8 +193,8 @@ def biot_body():
 # ---- batch 1 ----
 @flag("1f1e6-1f1f1")  # Albania
 def _():
-    return ("a crimson-red field with a plum-ink double-headed eagle at the center, with feathered spread wings, two hooked beaks and clawed talons",
-            heraldry.albanian_eagle(*P(0.5, 0.49), 1.12), "red")
+    return ("a crimson-red field with a plum-ink double-headed eagle at the center, with long separate wing feathers, two hooked open beaks, clawed talons and a pointed tail",
+            heraldry.albanian_eagle(*P(0.5, 0.5), 1.12), "red")
 
 @flag("1f1e9-1f1ff")  # Algeria
 def _():
@@ -214,16 +214,21 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = vstripes(["cobalt", "gold", "red"], [8, 11, 8])
-    sh = shield(cx, cy, 23, 29)
+    x, y, w, h = cx, cy - 0.6, 13, 14.4      # the quarters meet in the middle
+
+    def scutcheon(w, h):
+        foot = [(w * (1 - t * t), (1 - t) ** 2 * (h - 7.5) + 2 * (1 - t) * t * (h - 0.4) + t * t * (h + 1.4)) for t in (i / 12 for i in range(13))]
+        return [(x - w, y - h), (x + w, y - h)] + [(x + a, y + b) for a, b in foot] + [(x - a, y + b) for a, b in foot[-2::-1]]
+    L.append(poly(scutcheon(w + 1.4, h + 1.4), "brown", ("brown", 1.6)))
+    sh = scutcheon(w, h)
     L.append(poly(sh, "gold", None))
-    items = [(halfplane_rect(cx - 12, cy - 15, cx, cy), "red", None)]
-    items += [(halfplane_rect(cx + x, cy - 15, cx + x + 1.7, cy), "red", None) for x in (1.85, 4.8, 7.75)]
-    items += [(halfplane_rect(cx - x - 1.7, cy, cx - x, cy + 15), "red", None) for x in (1.85, 4.8, 7.75)]
+    items = [(halfplane_rect(x - w, y - h, x, y), "red", None)]
+    items += [(halfplane_rect(x + a, y - h, x + a + 1.9, y), "red", None) for a in (2, 5.6, 9.2)]
+    items += [(halfplane_rect(x - a - 1.5, y, x - a, y + h + 2), "red", None) for a in (1.5, 4.4, 7.3, 10.2)]
     L += inside(sh, items)
-    L.append(line([(cx, cy - 14), (cx, cy + 14)], "red", 1.2))
-    L.append(line([(cx - 11, cy), (cx + 11, cy)], "red", 1.2))
-    L.append(poly(sh, None, ("red", 1.5)))
-    return ("a vertical tricolor of cobalt, sunny gold and crimson with a simplified coat-of-arms shield at the center, quartered in crimson and gold with crimson stripes", L, "gold")
+    L += [line([(x, y - h), (x, y + h + 1.2)], "brown", 1.4), line([(x - w, y), (x + w, y)], "brown", 1.4)]
+    L += heraldry.andorran_charges(x, y)
+    return ("a vertical tricolor of cobalt, sunny gold and crimson with a tan-framed shield at the center, quartered into a white and gold mitre on crimson, two fields of crimson stripes and a red cow on gold", L, "gold")
 
 @flag("1f1e6-1f1f4")  # Angola
 def _():
@@ -415,8 +420,8 @@ def _():
 @flag("1f1e7-1f1f9")  # Bhutan
 def _():
     L = [poly([P(-0.2, 1.2), P(1.2, -0.2), P(1.2, 1.2)], "saffron", None, 2.0)]
-    L += heraldry.thunder_dragon([(14, 88), (26, 90), (39, 77), (51, 67), (66, 74), (79, 66), (81, 56), (91, 51)], 11)
-    return ("a sunny gold upper-hoist half and a saffron-orange lower-fly half divided on the diagonal with a thick pearl-white dragon with open jaws and horns, clutching round jewels in its claws", L, "gold")
+    L += heraldry.thunder_dragon(*P(0.505, 0.52), 1.04)
+    return ("a sunny gold upper-hoist half and a saffron-orange lower-fly half divided on the diagonal and a pearl-white dragon with a mane, open jaws and a crest of spines, clutching a round jewel in each of its four claws", L, "gold")
 
 
 @flag("1f1e7-1f1f4")  # Bolivia
@@ -464,10 +469,10 @@ def _():
 def _():
     L = ujack_canton()
     cx, cy = P(0.77, 0.53)
-    sh = shield(cx, cy, 29, 37)
-    L.append(poly(sh, "green", ("gold", 1.4)))
-    L += heraldry.virgin_figure(cx - 0.4, cy - 0.8, 1.03)
-    return ("a cobalt-indigo ensign with a Union Flag canton and a green shield with a robed figure holding a lamp among gold lamps", L, "navy")
+    sh = shield(cx, cy, 31, 38)
+    L.append(poly(sh, "green", ("pearl", 1.6)))
+    L += heraldry.virgin_figure(cx - 0.4, cy - 0.6, 1.08)
+    return ("a cobalt-indigo ensign with a Union Flag canton and a pearl-edged green shield with a brown-haired woman in a white robe among six gold oil lamps with flames", L, "navy")
 
 
 @flag("1f1e7-1f1f3")  # Brunei
@@ -475,13 +480,8 @@ def _():
     cx, cy = P(0.5, 0.5)
     L = [poly([P(-0.1, y0 - 0.0417), P(1.1, y0 + 0.4583), P(1.1, y1 + 0.4583), P(-0.1, y1 - 0.0417)], k, None, 2.0)
          for k, y0, y1 in (("pearl", 0.0694, 0.31), ("ink", 0.3056, 0.5139))]
-    L.append((heraldry.crescent_open(cx, cy + 4.6, 12.4, 5.0, 11.0, -90), "red", ("red", 0.8)))
-    L.append(line([(cx, cy - 18), (cx, cy + 14)], "red", 2.0))
-    L.append(poly([(cx - 3.8, cy - 12), (cx - 2.4, cy - 15), (cx + 2.4, cy - 15), (cx + 3.8, cy - 12)], "red", ("red", 0.8)))
-    for sg in (-1, 1):
-        L.append((sm([(cx + sg * x, cy + y) for x, y in [(0, -9), (3.2, -10), (6.6, -8.8), (8.4, -5.8), (8.6, -2.8), (6.6, -4), (5.2, -2), (3.4, -3.6), (2, -1.4), (0, -2.2)]], 5), "red", None))
-        L.append((sm([(cx + sg * x, cy + y) for x, y in [(15.2, 9.4), (18.2, 9.4), (18.8, 4), (20.2, -1), (20.2, -6.4), (18.8, -8.4), (17.4, -4.4), (15.4, -0.4), (14.8, 4)]], 5), "red", ("red", 0.6)))
-    return ("a sunny gold field with diagonal pearl-white and plum-ink bands and a crimson crest of a winged parasol over an upturned crescent between two raised hands", L, "gold")
+    L += heraldry.brunei_crest(cx, cy + 0.4, 1.04)
+    return ("a sunny gold field with diagonal pearl-white and plum-ink bands and a crimson crest of a flag, a parasol and a pair of wings on a mast that rises from an upturned crescent, between two raised hands and above a ribbon", L, "gold")
 
 @flag("1f1e7-1f1ec")  # Bulgaria
 def _():
@@ -817,8 +817,8 @@ def _():
 @flag("1f1f8-1f1ff")  # Eswatini
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["cobalt", "gold", "red", "gold", "cobalt"], [3, 1, 8, 1, 3]) + heraldry.swazi_shield(cx - 0.6, cy + 1, 1.04)
-    return ("cobalt, gold, a wide crimson-red band, gold and cobalt stripes with a plum-ink and pearl-white Nguni shield over two white-headed spears and a tasselled staff", L, "red")
+    L = hstripes(["cobalt", "gold", "red", "gold", "cobalt"], [3, 1, 8, 1, 3]) + heraldry.swazi_shield(cx, cy, 1.0)
+    return ("cobalt, gold, a wide crimson-red band, gold and cobalt stripes with a plum-ink and pearl-white Nguni shield, its halves meeting in a wavy seam, over two white-headed spears and a staff with blue feather tassels", L, "red")
 
 
 @flag("1f1ea-1f1f9")  # Ethiopia
@@ -1090,9 +1090,12 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = [HB(0, 0.5, "cobalt")]
-    L.append(poly([(cx - 26, cy - 19), (cx + 26, cy - 19), (cx + 26, cy + 19), (cx - 26, cy + 19)], "pearl", ("pearl", 1.0)))
-    L += heraldry.haiti_arms(cx, cy + 0.4, 1.04)
-    return ("a cobalt upper half over a crimson-red lower half with a pearl-white panel holding a palm topped by a liberty cap, fans of blue and red flags, two cannons and a green mound", L, "red")
+    # the panel is part of the cloth and keeps the wave; only the arms on it turn as one piece
+    x0, x1, y0, y1 = cx - 21, cx + 21, cy - 18, cy + 18
+    L.append((flaglib.Field(rect(x0, y0, x1, y1 - 1)), "pearl", None))
+    L.append((flaglib.Field(dens([(x0, y1), (x0, y1 - 4)] + cr([(x0, y1 - 4), (cx - 9, y1 - 8.4), (cx, y1 - 9.4), (cx + 9, y1 - 8.4), (x1, y1 - 4)], 6) + [(x1, y1)], 1.5)), "green", None))
+    L += heraldry.haiti_arms(cx, cy + 0.2, 1.0)
+    return ("a cobalt upper half over a crimson-red lower half with a pearl-white panel holding a palm topped by a liberty cap, a fan of blue and red flags with gold spearheads, two gold cannons, a drum and a green mound", L, "red")
 
 
 @flag("1f1ed-1f1f2")  # Heard Island & McDonald Islands
