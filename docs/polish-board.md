@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 23, the letter scale fix, the centring fix (6fb0f051) and the owner's three requests about faces are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- **Directory 24, step 7.** Lanes merged in `sillymoji-d24-int` (17 of 72 changed, plus the 29 released signs `1db00` to `1db1c`: one light gradient frame). `spec-reviewer` runs.
+- Directories 1 to 24, the letter scale fix, the centring fix (6fb0f051) and the owner's requests 1 to 3 about faces are done and on `polish/main`. `docs/polish-report.md` has their sections.
+- Running: the owner's request 4 (faces, second round). Directory 25 (`d25.json`, a contest) comes after it.
 
 ## Directories
 
@@ -41,12 +41,12 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 | 21 | `extended/08-objects` | 338 | done |
 | 22 | `extended/09-symbols` | 4,785 | done |
 | 23 | `extended/10-flags` | 1,128 | done |
-| 24 | `extended-preview/09-symbols` | 72 | in progress |
+| 24 | `extended-preview/09-symbols` | 72 | done |
 | 25 | `web-only/10-flags` | 3 | todo |
 
 ## Lanes running
 
-spec-reviewer for d24 (de7fa58f-577c-4dee-b005-1a7bc304769a). Two cold critics (`spec-reviewer` agents, notes `crit-1`: the six faces, `crit-2`: what to port to all faces) in `sillymoji-crit`.
+faces-A, faces-B, faces-C, faces-P, faces-R: worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 
 ## Tools of mine, outside the repo
 
@@ -114,6 +114,7 @@ spec-reviewer for d24 (de7fa58f-577c-4dee-b005-1a7bc304769a). Two cold critics (
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
 - eyes: §5.2 (eyes with whites), §4.3, §14.1, §14.3, §06, R3. Rejected: rims, iris percentages, warm tooth ramp.
+- d24: §27.2 (contrast of one-colour signs), shorter wave list. Rejected: grid recipes.
 - faces: §5.2 (layout with white eyes), §5.1, §5.3, §02, §06 (distorted face), R3. Rejected: border for all brows, own section 5.6.
 - d23 (a7dc0c83): §13.1 (`ONE_PIECE`), §13.4 (rectangles), §27.2 (names of colours, whole fields, faceted curves), long list of regions cut. Rejected: thresholds.
 - d22: §27.2 (weight words, separate parts, `50px` on discs, one ramp for turned pairs, no solid outlines, clipped cells, runes), two cuts. Rejected: size table, rings on discs, sprite accents, partner series, dark tiles.
@@ -178,12 +179,13 @@ The `Layout` class in `lib_lane_A.py` holds the values. `1f479` keeps its propor
 Word for word: "Please do a feedback loop on the edited faces, there's huge obvious mistakes, and also, could some of the changes be ported over to the face emojis? Considering everything"
 So: (1) look for the mistakes in `1f631 1f633 1f92a 1f644 1f640 1faea` (and `1f479`) at 900px and small, fix, review again; My own list at 900px: `1faea` eyes sag like teardrops, pupils drift apart, head like a strawberry; `1f631` hands lumpy, crossed outlines, seams end bluntly, thumbs on the mouth, fingertips at the eyes, brows too low for a scream; `1f92a` scratch on the tongue, smudged tongue edge, grin and brow squeeze the small eye;
 `1f644` cut irises with sharp corners; `1f640` brows nearly join, sharp inner ears, floating whiskers; all: visible line where the shade of the whites starts, 7px mouth heavy beside thin brows. Lesson: approve faces at 900px, not at 300.
-Two cold critics look first, then five artists.
+Both critics have answered (`../worktrees/notes/crit-1/answer.md`, `crit-2/answer.md`) and are right. Decisions: brow weights 4.7px over white eyes, 5.6px over dark eyes, 7px for anger; 8px border for all; the six faces are redrawn; about 40 others get the brows; 23 other mistakes are repaired.
+Running: `faces-A`, `-B`, `-C` (contest over the six), `faces-P` (port), `faces-R` (repairs). Briefs: `../worktrees/tools/faces2.py`. Afterwards: judge at 900px, pick per face, merge by hand (P and R touch the shared libs), cold critic again BEFORE landing, `spec-reviewer`, own commits, report.
 (2) this answers the open question: port to other faces what makes them better (at least the 8px border for brows; not what the study ruled out).
 
 ## Next steps
 
-1. Directory 24 (`d24.py`, `lanes.py d24.json`) as soon as five artist slots are free.
+1. The faces above.
 3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
 
 If `/tmp/o7.txt`, `o8.txt` or `o9.txt` are gone or generator lines moved, delete them: the scripts rebuild them with `extmap.py`. If `lanes.py` reports missing designs, line numbers in `d20.py` moved.

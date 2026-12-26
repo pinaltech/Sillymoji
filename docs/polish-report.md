@@ -206,6 +206,12 @@ Every subdivision flag was compared with its original from Wikimedia Commons. Ex
 - **Spec:** §13.1 (emblems that settle as one), §13.4 (always the rectangle), §27.2 (colour names, whole fields, no facets); a long, outdated list of regions is gone.
 - **Doubtful:** Yogyakarta and Papua (`idyo idpa`) are lighter than their near-black blue, because no national flag is that dark; Cusco-type light blues of `pecal idsn ark` are still too strong; small lettering in many seals stays partial.
 
+## 24. `extended-preview/09-symbols`: 17 of 72 designs changed (7c42bfd7, spec 29e89cc3)
+
+- Five artists compared all 72 signs with the charts in the proposals (L2/26-143 and others), most at 500 dpi or more. Two had a bar in the wrong place (`1dc07 1dc14`), one had uneven curls (`1db1e`); the rest match.
+- **Dark corners:** thin blue and purple signs turned almost black at the lower corners and vanished on dark backgrounds. That is fixed on 15 signs here and, with the same change, on 339 released signs: all musical signs, the Roman numerals, the Leibnizian signs and 13 single ones. Only colour changed.
+- **Spec:** one sentence with a limit for that. Rejected: two recipes for the grid.
+
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
 
 You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.
