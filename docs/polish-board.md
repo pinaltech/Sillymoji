@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-Study prop-A to prop-C (run 0cd3c49a-1eac-4e40-99ad-2aca598131c2). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`. The `dist-*` worktrees stay until D has landed.
+dist-D second task, in `sillymoji-dist-D` (holds prop-A and dist-D).
 
 ## Tools of mine, outside the repo
 
@@ -184,7 +184,10 @@ Added later: "the face feedback was given mostly about the faces with whites in 
 It is a question with a yes/no per point, so: (1) measure today's faces, (2) a study by artists on a sample of faces with variants per point and at 128/48/24/16px on both themes, (3) spec-reviewer, (4) decide per point with the reason,
 (5) if yes: apply it to the target faces, normal review; to others only as said under Scope; spec §05, §14; own section in the report that answers every point, also the ones not done and why.
 Measured (`../worktrees/tools/faceprop.py`, `../worktrees/notes/faceprop-today.txt`): distance to the edge of the sphere, median of 112 faces: brows 8.8px (some touch it), eyes 23, mouths 17.
-Brief ready: `../worktrees/tools/prop_brief.md` (replace `@L@`), three artists (`prop-A` to `-C`), each alone, worktrees from `polish/main` AFTER `1faea` has landed.
+**Decision (three studies agree):** entry **A** (`polish/prop-A`) for the five faces: brows 2/3 of the mouth line (4.7px; half falls under 3:1 contrast at 16px), border 8px, 2 to 3px condensing, closed mouths 2 to 4px up, open ones 1.5 to 2, `1f92a` 0, eyes 2 to 3px down, blush 5px in.
+Other faces: no (angry ones lose their anger, grins run into the eyes, brows would weigh the same as closed eyes). Open for the owner, not done: the 8px border at full brow weight for raised and cocked brows (`1f632 1f928 1f925 1f913 1f60f ...`, 15 faces under 6px), pictures `../worktrees/notes/prop-C/q7-border-only.png`.
+prop-A is merged into `sillymoji-dist-D`; the artist of dist-D (resumed) brings `1faea` to the same rules. Next: review, `spec-reviewer` for the proposals of prop-A and dist-D (§5.1, §5.3, new §5.6 or §5.2, §06), land both as own commits, report, before/after sheet.
+Brief of the study: `../worktrees/tools/prop_brief.md` (replace `@L@`), three artists (`prop-A` to `-C`), each alone, worktrees from `polish/main` AFTER `1faea` has landed.
 This lifts "second look only", the locked feature layout and the anchor faces for this subject. Starts after the `dist` contest and d23-F (five artists at a time).
 
 ## Next steps
