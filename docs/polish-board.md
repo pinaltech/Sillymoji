@@ -10,7 +10,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 ## Now
 
 - Directories 1 to 18 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 19, step 4:** five artists running (lanes from `d15.py 19`).
+- **Directory 19, step 7:** lanes approved and merged in `../worktrees/sillymoji-d19-int` (merge 658f2172); I also fix flutes on `1f3db 1f3e6` and the glow on `1f3ef` there. `spec-reviewer` running. Then paste, land.
+- **Before directory 20:** `mtx()` in `scripts/symbols/symlib.py` rounds scales of 0.1 to 0.5 to two decimals, which moves traced signs by up to 1.5px (notes/d19-D/shared.md). Raise the limit 0.01 to 0.25 on its own branch, measure, look at a sample of every set, commit it apart (like e9adb352).
 
 ## Directories
 
@@ -44,7 +45,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Directory 19, lanes A to E, worktrees `../worktrees/sillymoji-d19-<lane>`, run `6092f54c-10d4-4194-8fbc-8ff501763693`.
+Only the `spec-reviewer`, run `307222f6-88fb-4361-bf87-aa225408062d`.
 
 ## Tools of mine, outside the repo
 
