@@ -84,7 +84,7 @@ def _(g):
         # every other front meridian runs on to the stem scar; all of them would merge into a solid cap
         for r in runs([row[j] for row in grid] + ([(88, lons[j])] if j % 2 == 0 and abs(lons[j]) <= 64 else [])):
             web = web + Shape().stroke(catmull(r), 2.2)
-    I(g, web, "#F6FFD2", op=0.62, clip=cl)
+    net(g, web, "#F6FFD2", 0.62, clip=cl)
 
 
 @sym("1f349", "watermelon: a tilted slice with a red juicy flesh, a white inner rind and a green outer rind, dotted with plum seeds")

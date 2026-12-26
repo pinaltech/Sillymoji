@@ -16,7 +16,8 @@ def grip_grooves(g, body, ys):
 
 def speaker(g, waves=0, mute=False, dx=0):
     g.xf = T(dx, 0)
-    cone = rpoly([(10, 48), (34, 48), (62, 22), (62, 106), (34, 80), (10, 80)], 6)
+    # spec 12.10: the cone ends 1.5px inside the dark box
+    cone = rpoly([(12, 49.5), (28, 49.5), (28, 48), (34, 48), (62, 22), (62, 106), (34, 80), (28, 80), (28, 78.5), (12, 78.5)], [0, 0, 0, 6, 6, 6, 6, 0, 0, 0])
     P(g, cone, "steel", bbox=(10, 22, 62, 106), gloss=True)
     rim_seam(g, cone, 55.5, "#5C678F")
     P(g, rr(10, 48, 24, 32, 5), "slate", sh=False, flat=True)
@@ -159,7 +160,7 @@ def _(g):
         P(g, rr(x - 3, 28, 6, 72, 3), "plum", sh=False, flat=True)
         ticks = [30 + t * 14 for t in range(6) if not y < 30 + t * 14 < y + 16]  # a tick behind the cap would peek out as a stub
         I(g, " ".join(f"M {x + 8} {t} h 6" for t in ticks), "#9CA8FF", w=1.8, op=0.6)
-        P(g, rr(x - 12, y, 24, 16, 5), ramp, sh=True, hem=(ramp == "pearl"))
+        P(g, rr(x - 12, y, 24, 16, 5), ramp, sh=True, shadow=RAMPS["slate"]["deep"], hem=(ramp == "pearl"))
         I(g, f"M {x - 7} {y + 8} H {x + 7}", "#26111F", w=2, op=0.6)
 
 
@@ -172,7 +173,7 @@ def _(g):
         for k in range(5):
             ang = math.radians(-130 + k * 20)
             I(g, Shape().disc(x + 20.5 * math.cos(ang), 67 + 20.5 * math.sin(ang), 1.9), "#FFE03D" if k < lit_ else "#9CA8FF", op=0.9)
-        P(g, circ(x, 67, 14.5), "steel", sh=True, bbox=(x - 14.5, 52.5, x + 14.5, 81.5), gloss=True)
+        P(g, circ(x, 67, 14.5), "steel", sh=True, shadow=RAMPS["slate"]["deep"], bbox=(x - 14.5, 52.5, x + 14.5, 81.5), gloss=True)
         P(g, circ(x, 67, 9.5), "pearl", sh=False)
         ang = math.radians(a)
         I(g, f"M {x} 67 L {f(x + 11 * math.cos(ang))} {f(67 + 11 * math.sin(ang))}", "#E53650", w=3.2)
@@ -200,8 +201,8 @@ def _(g):
     for sgn in (-1, 1):
         x = 64 + sgn * 46
         P(g, rr(x - 14, 56, 28, 56, 14), "red", sh=True, gloss=True)
-        P(g, rr(x - 10 + (sgn * 3), 62, 20, 44, 10), "pearl", sh=False, hem=True)
-        I(g, rr(x - 5 + sgn * 3, 68, 10, 32, 5), "#A7B2DB", op=0.6)
+        P(g, rr(x - 10 + sgn * 1.5, 62, 20, 44, 10), "pearl", sh=False, hem=True)
+        I(g, rr(x - 5 + sgn * 1.5, 68, 10, 32, 5), "#A7B2DB", op=0.6)
 
 
 @sym("1f4fb", "radio: a red portable radio with a pearl speaker grille circle, a glowing dial window with a tuning scale and needle, two knobs, a carry handle and a steel antenna")
@@ -286,11 +287,15 @@ def _(g):
     P(g, rr(10, 22, 28, 84, 8), "red", sh=True, gloss=True)
     P(g, rr(90, 22, 28, 84, 8), "red", sh=True, gloss=True)
     top = [(34 + i * 7.5, 32 if i % 2 else 26) for i in range(9)]
-    bellows = poly_d(top + [(x, 128 - y) for x, y in reversed(top)])
+    # spec 12.10: the plum ends 1.6px under the pearl folds
+    dark = [(max(x, 35.6), y + (1.6 if i % 2 == 0 else 0)) for i in range(8) for x, y in top[i:i + 2]]
+    bellows = poly_d(dark + [(x, 128 - y) for x, y in reversed(dark)])
     P(g, bellows, "plum", sh=True)
     for i in (0, 2, 4, 6):
         a, b = top[i], top[i + 1]
-        P(g, poly_d([(a[0], a[1]), (b[0], b[1]), (b[0], 128 - b[1]), (a[0], 128 - a[1])]), "pearl", sh=False)
+        fold = poly_d([(a[0], a[1]), (b[0], b[1]), (b[0], 128 - b[1]), (a[0], 128 - a[1])])
+        P(g, fold, "pearl", sh=False)
+        I(g, f"M {a[0] - 7.5} {a[1] - 6} L {b[0] + 7.5} {b[1] + 6} M {a[0] - 7.5} {134 - a[1]} L {b[0] + 7.5} {122 - b[1]}", "#A7B2DB", w=3, op=0.6, clip=fold)
     for y in range(34, 98, 12):
         P(g, circ(104, y, 4.2), "pearl", sh=False)
         P(g, circ(24, y, 4.2), "gold", sh=False)
@@ -384,10 +389,10 @@ def _(g):
     I(g, poly_d(cord, False), "#FFFFFF", w=2.6, op=0.85, clip=shell)
     I(g, "M 10 94 H 16 Q 16 112 64 112 Q 112 112 112 94 H 118 V 124 H 10 Z", "#A10F3E", clip=shell)
     # hoop wall and its top edge in one outline: the front edge is parallel to the head
-    P(g, arc(64, 56, 50, 180, 360, ry=14) + " V 63 " + arc(64, 63, 50, 0, 180, ry=14, move=False) + " Z", "steel", sh=True, bbox=(14, 42, 114, 77))
+    P(g, arc(64, 56, 50, 180, 360, ry=14) + " V 63 " + arc(64, 63, 50, 0, 180, ry=14, move=False) + " Z", "steel", sh=True, shadow=RAMPS["red"]["deep"], bbox=(14, 42, 114, 77))
     P(g, ell(64, 56, 46, 11.6), "pearl", sh=False, hem=True)
-    L(g, "M 28.5 10 L 78 50", 7, "wood", sh=True)
-    L(g, "M 99.5 10 L 50 50", 7, "wood", sh=True)
+    L(g, "M 28.5 10 L 78 50", 7, "wood", sh=True, shadow=PAPER_SHADE)
+    L(g, "M 99.5 10 L 50 50", 7, "wood", sh=True, shadow=PAPER_SHADE)
     P(g, circ(26, 8 + 4, 7), "wood", sh=False)
     P(g, circ(102, 8 + 4, 7), "wood", sh=False)
 
@@ -400,7 +405,7 @@ def _(g):
     I(g, "M 4 41 L 19 104 L 34 43.5 L 49 106 L 64 46.5 L 79 106 L 94 43.5 L 109 104 L 124 41", "#F2BE8A", w=3, clip=body)
     I(g, "M 16 38 Q 64 55 112 38", "#F2BE8A", w=3.6, clip=body)
     P(g, "M 10 99 Q 64 113 118 99 V 124 H 10 Z", "wood", sh=False, clip=body, bbox=(30, 100, 98, 118))
-    P(g, ell(64, 28, 32, 10), "pearl", hem=True, sh=True)
+    P(g, ell(64, 28, 32, 10), "pearl", hem=True, sh=True, shadow=RAMPS["brown"]["deep"])
 
 
 @sym("1fa87", "maracas: a red and a blue maraca with round heads, each with a row of dots between two painted bands, and wooden handles, tilted toward each other")
@@ -490,7 +495,7 @@ def _(g):
     smartphone(g, 56, 6, 60, 116)
     a = rpoly([(8, 53), (40, 53), (40, 36), (76, 64), (40, 92), (40, 75), (8, 75)], [5, 2, 5, 5, 5, 2, 5])
     # the white edge is its own larger outline: a fill plus a stroke of the same path does not survive the COLRv1 build
-    P(g, rpoly([(4.5, 49.5), (36.5, 49.5), (36.5, 28.8), (81.6, 64), (36.5, 99.2), (36.5, 78.5), (4.5, 78.5)], [8, 2, 8, 8, 8, 2, 8]), "pearl", bbox=(4, 29, 82, 99), gloss=False)
+    P(g, rpoly([(4.5, 49.5), (36.5, 49.5), (36.5, 28.8), (81.6, 64), (36.5, 99.2), (36.5, 78.5), (4.5, 78.5)], [8, 2, 8, 8, 8, 2, 8]), "pearl", bbox=(4, 29, 82, 99), gloss=False, shadow=RAMPS["plum"]["deep"])
     P(g, a, "green", sh=False, bbox=(8, 36, 76, 92), gloss=True)
 
 
@@ -649,11 +654,12 @@ def _(g):
 @sym("1f5a8", "printer: a pearl printer with a slate top panel and green status light, a white sheet feeding in at the back and a printed sheet coming out of the slot in front")
 def _(g):
     P(g, rr(32, 8, 64, 36, 3), "pearl", hem=True, sh=True)
-    P(g, rr(8, 36, 112, 62, 12), "steel", gloss=True)
+    # spec 12.10: the steel starts under the dark top panel
+    P(g, rpoly([(8, 48), (10, 43), (118, 43), (120, 48), (120, 98), (8, 98)], [0, 0, 0, 0, 12, 12]), "steel", gloss=True, bbox=(8, 36, 120, 98))
     P(g, rr(8, 36, 112, 18, 10), "slate", sh=False)
     P(g, circ(100, 46, 3.4), "lime", sh=False, flat=True)
     P(g, rr(20, 62, 88, 6, 2.5), "plum", sh=False, flat=True)
-    P(g, "M 28 65 H 100 V 111 Q 100 114 97 114 H 31 Q 28 114 28 111 Z", "pearl", hem=True, sh=True)
+    P(g, "M 28 65 H 100 V 111 Q 100 114 97 114 H 31 Q 28 114 28 111 Z", "pearl", hem=True, sh=True, shadow=RAMPS["slate"]["deep"])
     I(g, "M 38 78 H 90 M 38 88 H 90 M 38 98 H 78", "#A7B2DB", w=2.2)
 
 
@@ -691,7 +697,8 @@ def _(g):
 @sym("1f4bd", "computer disk: a sleek silver MiniDisc cartridge with a circular viewing window showing an iridescent optical disc inside and a blue sliding side shutter")
 def _(g):
     # Sleek metallic silver/translucent MiniDisc caddy
-    P(g, rr(12, 12, 104, 104, 10), "steel", hem=True, bbox=(12, 12, 116, 116), gloss=True)
+    # spec 12.10: the case ends 1.5px under the shutter
+    P(g, rpoly([(12, 12), (116, 12), (116, 32), (114.5, 32), (114.5, 96), (116, 96), (116, 116), (12, 116)], [10, 10, 0, 0, 0, 0, 10, 10]), "steel", hem=True, bbox=(12, 12, 116, 116), gloss=True)
     # Recessed dark inner disc bay
     P(g, circ(58, 64, 38), "slate", sh=False, flat=True)
     # Iridescent MiniDisc peeking through the circular window
@@ -713,8 +720,9 @@ def _(g):
 
 @sym("1f4be", "floppy disk: a blue floppy with a steel shutter in its track, a write-protect hole, a pearl label with ruled lines and a clipped corner")
 def _(g):
-    P(g, "M 14 10 H 98 L 118 30 V 110 Q 118 118 110 118 H 18 Q 10 118 10 110 V 18 Q 10 10 18 10 Z", "blue", bbox=(10, 10, 118, 118), gloss=True)
-    I(g, "M 26 10 H 94 V 45 Q 94 48 91 48 H 29 Q 26 48 26 45 Z", "#1D3FA8", op=0.3)
+    # spec 12.10: the blue ends 1.5px under the steel shutter
+    P(g, "M 14 10 H 36 V 11.5 H 78 V 10 H 98 L 118 30 V 110 Q 118 118 110 118 H 18 Q 10 118 10 110 V 18 Q 10 10 18 10 Z", "blue", bbox=(10, 10, 118, 118), gloss=True)
+    I(g, "M 26 10 H 36 V 11.5 H 78 V 10 H 94 V 45 Q 94 48 91 48 H 29 Q 26 48 26 45 Z", "#1D3FA8", op=0.3)
     I(g, rr(109.5, 104, 4.5, 6.5, 1), "#14164F", op=0.7)
     P(g, rr(32, 10, 50, 34, 3), "steel", sh=True)
     P(g, rr(62, 16, 10, 22, 2), "slate", sh=False, flat=True)

@@ -408,9 +408,9 @@ def _():
 
 
 # ---- 11  Martinique (official 2023 flag: emerald top, plum-ink bottom, crimson hoist triangle)
-@flag("1f1f2-1f1f6", "a softly waving cloth with an emerald upper half, a plum-ink lower half and a crimson-red hoist triangle", base="ink")
+@flag("1f1f2-1f1f6", "a softly waving cloth with an emerald upper half, a plum-ink lower half and a crimson-red hoist triangle")
 def _():
-    return [box(0, 0, 1, 0.5, "green"), (hoist_tri(px(0.50)), "red", None)]
+    return [box(0, 0.48, 1, 1, "ink"), box(0, 0, 1, 0.5, "green"), (hoist_tri(px(0.50)), "red", None)]
 
 
 # ---- 12  Mauritania
@@ -735,7 +735,7 @@ def _():
 @flag("1f1f5-1f1f0", "a softly waving emerald cloth with a pearl-white hoist stripe and a pearl-white crescent and star in the field")
 def _():
     cx, cy = px(0.63), CY
-    return [box(0.25, 0, 1, 1, "green"), (heraldry.crescent_open(cx, cy, 18, 5.8, 14.8, -33), "pearl", ("pearl", 0.6)), st(cx + 12.5, cy - 8.5, 7.2, "pearl", rot=57)]
+    return [box(0.25, 0, 1, 1, "green"), (heraldry.crescent_open(cx, cy, 21.3, 7.4, 20.1, -33), "pearl", ("pearl", 0.6)), st(cx + 12.1, cy - 7.8, 7, "pearl", rot=57)]
 
 
 # ---- 40  Palau
@@ -752,10 +752,10 @@ def _():
 
 
 # ---- 42  Papua New Guinea
-@flag("1f1f5-1f1ec", "a softly waving cloth split diagonally into a crimson upper-fly triangle with a gold bird of paradise and a plum-ink lower-hoist triangle with five pearl-white Southern Cross stars", base="ink")
+@flag("1f1f5-1f1ec", "a softly waving cloth split diagonally into a crimson upper-fly triangle with a gold bird of paradise and a plum-ink lower-hoist triangle with five pearl-white Southern Cross stars")
 def _():
     A, B = (X0, Y0), (X0 + W, Y0 + H)
-    L = [(strip(A, B, -300, 0, None), "red", None)]
+    L = [(strip(A, B, -1.5, 300, None), "ink", None), (strip(A, B, -300, 0, None), "red", None)]
     L += heraldry.paradise_bird(px(0.70), py(0.30), 1.06)
     for fxs, fys, R in [(0.25, 0.40, 5.2), (0.25, 0.83, 5.2), (0.14, 0.58, 5.2), (0.35, 0.57, 5.2), (0.30, 0.695, 2.8)]:
         L.append(st(px(fxs), py(fys), R, "pearl"))
@@ -1346,9 +1346,10 @@ def _():
 # ---- 97  Tunisia
 @flag("1f1f9-1f1f3", "a softly waving crimson-red cloth with a pearl-white disc holding a red crescent and a red five-pointed star", base="red")
 def _():
-    return [disc(CX, CY, 21.5, "pearl", 72),
-            (D(crescent((CX - 1.2, CY), 14.2, (CX + 3.0, CY), 11.8), 1.2), "red", ("red", 0.6)),
-            st(CX + 3.6, CY, 7.8, "red", rot=-18, stk=0.6)]
+    # everything 1.11 times the official size (disc radius 18): below that the ring closes up at 16px
+    return [disc(CX, CY, 20, "pearl", 72),
+            (D(crescent((CX, CY), 14.7, (CX + 4, CY), 12.3), 1.2), "red", ("red", 0.6)),
+            st(CX + 4, CY, 8.7, "red", rot=-18, stk=0.6)]
 
 
 # ---- 98  Turks & Caicos Islands
@@ -1591,7 +1592,7 @@ def _():
 
 
 # ---- 119  crossed flags
-@flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V, each with soft wave shading and periwinkle hem")
+@flag("1f38c", "two softly waving pearl-white flags with crimson-red discs, tilted and crossing in a V")
 def _():
     # no poles (§13.4): the tilted hoist edges cross in an X at mid-height, so the cloths only overlap in a
     # thin wedge and both discs stay clear

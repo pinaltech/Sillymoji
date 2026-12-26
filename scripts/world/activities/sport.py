@@ -215,7 +215,7 @@ def _(g):
     soft(g, thumb, "#7A0E2E", 0.55, 2.4, clip="M 39 100 C 33 84 26 70 26 46 C 26 20 45 6 71 6 C 99 6 115 24 114 50 C 113 72 99 84 94 100 Z")
     g.xf = None
     P(g, thumb, "red", bbox=(18, 36, 86, 104), sh=False)
-    P(g, rr(37, 95, 64, 26, 8), "pearl", hem=True, sh=True)
+    P(g, rr(37, 95, 64, 26, 8), "pearl", hem=True, sh=True, shadow=RAMPS["red"]["deep"])
     # Joined crossings: two separate X marks read as a pair of eyes.
     I(g, "M 48 102.5 L 62 113.5 L 76 102.5 L 90 113.5 M 48 113.5 L 62 102.5 L 76 113.5 L 90 102.5", "#A7B2DB", w=2.6)
 
@@ -257,7 +257,7 @@ def _(g):
     edges = "M 10 36 L 28 49 H 100 L 118 36 M 10 103 L 28 92 V 49 M 118 103 L 100 92 V 49 M 10 58 L 28 71 M 10 80 L 28 92 M 118 58 L 100 71 M 118 80 L 100 92 M 46 36 L 55 49 M 82 36 L 73 49"
     I(g, edges, "#FFFFFF", w=2.4, op=0.95, clip=outer)
     frame = f"M 5 101 V 36 {arc(11, 36, 6, 180, 270, move=False)} H 117 {arc(117, 36, 6, 270, 360, move=False)} V 101 {arc(117, 101, 6, 0, 180, move=False)} V 42 H 17 V 101 {arc(11, 101, 6, 0, 180, move=False)} Z"
-    P(g, frame, "pearl", hem=True, sh=True, bbox=(5, 30, 123, 107))
+    P(g, frame, "pearl", hem=True, sh=True, bbox=(5, 30, 123, 107), shadow=RAMPS["green"]["deep"])
 
 
 @sym("26f3", "flag in hole: a red triangular flag with a stitched hoist on a steel pole standing in a dark golf hole on a green mound with a pearl golf ball beside it")
@@ -269,7 +269,7 @@ def _(g):
     P(g, flag, "red", sh=True, gloss=True, bbox=(66, 11, 116, 50))
     I(g, "M 73 5 V 56", RAMPS["red"]["deep"], w=1.8, op=0.35, clip=flag)
     P(g, rr(60.5, 9, 7, 95, 3.5), pole, sh=True)
-    P(g, circ(96, 102, 7), "pearl", hem=True, sh=True)
+    P(g, circ(96, 102, 7), "pearl", hem=True, sh=True, shadow=RAMPS["green"]["deep"])
 
 
 @sym("26f8", "ice skate: a pearl boot in left-facing side view with blue laces on a stitched panel, a heel seam, a blue cuff, a dark sole, twin stanchions and a steel blade curling upward at the front")
@@ -365,9 +365,9 @@ def _(g):
         P(g, ell(cx, 103, 8, 3), "slate", sh=False, flat=True)
         g.xf = None
     ski = "M 55 22 C 55 8 61 -2 64 -2 C 67 -2 73 8 73 22 C 73 44 69 52 70 72 C 71 92 74 104 73 116 Q 72 122 64 122 Q 56 122 55 116 C 54 104 57 92 58 72 C 59 52 55 44 55 22 Z"
-    for a, ramp in ((-29, "red"), (29, "blue")):
+    for a, ramp, under in ((-29, "red", RAMPS["steel"]["deep"]), (29, "blue", RAMPS["blue"]["deep"])):
         g.xf = R(a, 64, 62)
-        P(g, ski, ramp, sh=True, gloss=False, bbox=(54, -2, 74, 122))
+        P(g, ski, ramp, sh=True, gloss=False, bbox=(54, -2, 74, 122), shadow=under)
         I(g, "M 50 21 Q 64 27 78 21", RAMPS[ramp]["deep"], w=2.4, op=0.5, clip=ski)
         I(g, "M 50 33 H 78 M 50 104 H 78", "#FFFFFF", w=3.4, op=0.9, clip=ski)
         P(g, rr(57, 70, 14, 21, 4), "slate", sh=True)
@@ -416,7 +416,7 @@ def _(g):
         I(g, Shape().disc(x, y, r_), "#C4BDE0" if i % 2 else "#54497A", op=0.8)
     P(g, ell(58, 66, 25, 7.5), "slate", sh=False)
     L(g, "M 54 58 V 44 C 54 30 64 27 78 27 H 98", 15, "red", sh=True, bbox=(46, 18, 106, 68))
-    P(g, rr(43, 59, 22, 8, 4), "red", sh=True)
+    P(g, rr(43, 59, 22, 8, 4), "red", sh=True, shadow=RAMPS["slate"]["deep"])
 
 
 # ----------------------------------------------------------------- awards

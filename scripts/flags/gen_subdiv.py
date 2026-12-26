@@ -157,6 +157,8 @@ def _named(hx, k):
     l, c, h = _lch(hx)
     if k == "sky" and l < 37:
         return None if h < 275 else "navy" if l < 32.5 else "cobalt"
+    if k == "cobalt" and l > 62:
+        return None         # a light blue: `cobalt` is 26 darker, so it takes a ramp of its own
     if k is None and l < 11.5 and c > 45 and 300 < h < 306.5:
         return "navy"       # like #000066: a ramp of its own would come out darker than any national flag
     if k == "red" and l < 37 and c < 62 or k == "red" and l < 32:
@@ -212,7 +214,8 @@ def ckey(hx):
 # a small emblem on the first layers must not take the ramp that a whole stripe needs
 RAMPS = {"vem": {"#f7d117": "gold"}}
 # layers that contain a hairline drawn round the source image rather than part of the design
-FRAMES = {("fi19", 2)}
+FRAMES = {("fi19", 2), ("it55", 1), ("rumur", 1), ("uypa", 1)}
+DRAWN_EDGE = {"cabc", "ruvor"}      # ink drawings run off the cloth: rim_cuts() would bend their lines
 PLUM_HEM = {"bevbr", "clrm"}      # cloths that are plum edge to edge need the stronger hem (spec 13.1)
 TAPER = {"fi19": 0.663}      # share of its height a streamer loses towards the fly
 
@@ -303,6 +306,62 @@ def light_edges(layers, base):
             continue        # nothing else lies under it: the base itself is this field
         out.append(it)
     return out, under
+
+
+def rim_cuts(layers, base):
+    """Take every darker layer away where a lighter field covers it along the cloth's outline (spec 12.10).
+
+    Traced stripes are nested: the red one of a white-red-gold flag runs on under the white one, and its colour shows as a dashed
+    hairline above it.  Each such layer loses a strip 2px deep under the field, even-odd, and the strip runs far off the cloth so that
+    no edge of it falls on the outline.  A dark base under a mid colour (red on black) becomes such a layer itself, over pearl.
+    """
+    depth, off = 2.0, 60.0
+    light = {k: _lch(flaglib.GRAD[k][1])[0] for k in {it[1] for it in layers} | {base}}
+    # the hoist and fly edges lie on whole pixels at 128px and show nothing; only the wavy ones do
+    sides = [lambda t, d: (t, Y0 + d), lambda t, d: (t, Y0 + H - d)]
+
+    def far(p):
+        x, y = p
+        return x, y - 80 if y < Y0 + 0.4 else y + 80 if y > Y0 + H - 0.4 else y
+
+    def shapes(ls):
+        return [(emblem.subs(it[0]), it[4] if len(it) > 4 else "nonzero", it[1]) for it in ls]
+
+    def tops(subs):
+        # only pieces that come near the outline are worth testing
+        near = [(i, [p for p in polys if _on_edge(emblem.bbox(p))], rule) for i, (polys, rule, _) in enumerate(subs)][::-1]
+        near = [n for n in near if n[1]]
+        return [[(t, *(next((i for i, polys, rule in near if _inside(at(t, d), polys, rule)), -1) for d in (0.4, depth + 0.6)))
+                 for t in (X0 + 0.5 + i for i in range(int(W)))] for at in sides]
+
+    def runs(hits):
+        out = []
+        for t in hits:
+            if out and t - out[-1][1] < 1.5:
+                out[-1][1] = t
+            else:
+                out.append([t, t])
+        return [r for r in out if r[1] - r[0] > 30]
+
+    rim = tops(shapes(layers))
+    if base != "pearl" and any(runs([t for t, i, k in side if i == k == j and light[layers[j][1]] - light[base] > 35]) for side in rim for j in range(len(layers))):
+        frame = [(X0 - 80, Y0 - 80), (X0 + W + 80, Y0 - 80), (X0 + W + 80, Y0 + H + 80), (X0 - 80, Y0 + H + 80)]
+        layers, base = [(flaglib.Field(dens(frame, 2.4)), base, None)] + list(layers), "pearl"
+        rim = tops(shapes(layers))
+    spots = [(X0 + W * (i + 0.5) / 58, Y0 + H * (k + 0.5) / 36) for i in range(58) for k in range(36)]
+    out = []
+    for j, (polys, rule, key) in enumerate(shapes(layers)):
+        bands = []
+        for at, side in zip(sides, rim):
+            hits = [t for t, i, k in side if i == k and i > j and light[layers[i][1]] - light[key] > 24
+                    and _inside(at(t, 0.4), polys, rule) and _inside(at(t, depth + 0.6), polys, rule)]
+            for a, b in runs(hits):
+                bands.append(dens([at(a, -off), at(b, -off), at(b, depth), at(a, depth)], 2.0))
+        if not bands or rule != "evenodd" and any(_inside(p, polys, rule) != _inside(p, polys, "evenodd") for p in spots):
+            out.append(layers[j])
+            continue
+        out.append((flaglib.Field([[far(p) for p in ps] for ps in polys] + bands), key, layers[j][2], "m", "evenodd"))
+    return out, base
 
 
 # Left out because no flag could be confirmed (Wikidata and Commons, December 2026):
@@ -465,6 +524,8 @@ def build_one(code, name):
     aspect = TRACED[code][0]["aspect"]
     L = settle(code, L, W / H if aspect > 3 else aspect)
     L, bk = light_edges(L, bk)
+    if code not in DRAWN_EDGE:
+        L, bk = rim_cuts(L, bk)
     title = f"Flag: {name} ({title_codes(stem)})".replace("&", "and")
     desc = f"Sillymoji flag of {name} subdivision tag sequence: a softly waving stylised cloth in the regional colours, with soft wave shading and periwinkle hem.".replace("&", "and")
     used = []

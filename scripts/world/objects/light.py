@@ -114,7 +114,7 @@ def camera_body(g, dy=0):
     P(g, rr(8, 36 + dy, 112, 72, 14), "slate", gloss=True)
     P(g, rr(8, 44 + dy, 112, 16, 0), "plum", sh=False, flat=True, clip=rr(8, 36 + dy, 112, 72, 14))
     P(g, rr(40, 24 + dy, 48, 18, 6), "slate", sh=True)
-    P(g, circ(64, 76 + dy, 29), "steel", sh=True, bbox=(35, 47 + dy, 93, 105 + dy))
+    P(g, circ(64, 76 + dy, 29), "steel", sh=True, shadow=RAMPS["slate"]["deep"], bbox=(35, 47 + dy, 93, 105 + dy))
     P(g, circ(64, 76 + dy, 23), "navy", sh=False, bbox=(41, 53 + dy, 87, 99 + dy))
     I(g, Shape().ring(64, 76 + dy, 19, 1.6), "#6B7BE8", op=0.6)
     P(g, circ(64, 76 + dy, 15), "glass", sh=False, crown=0.9)
@@ -147,12 +147,12 @@ def _(g):
     P(g, rr(104, 42, 20, 19, 5), "slate", bbox=(104, 42, 124, 61))
     P(g, rr(119, 40, 6, 23, 3), "steel", sh=True)
     P(g, rr(18, 50, 30, 42, 5), "slate", bbox=(18, 50, 48, 92), gloss=False)
-    P(g, rr(12, 46, 13, 50, 6), "steel", bbox=(12, 46, 25, 96), gloss=False)
+    P(g, rr(12, 46, 13, 50, 6), "steel", shadow=RAMPS["slate"]["deep"], bbox=(12, 46, 25, 96), gloss=False)
     P(g, ell(13, 71, 7.5, 22), "slate", bbox=(5, 49, 21, 93), flat=True)
     P(g, ell(12, 71, 5.6, 18), "glass", sh=False, bbox=(6, 53, 18, 89), crown=1.0)
     I(g, Shape().fill(ell(10.8, 63, 1.9, 5)), "#FFFFFF", op=0.85)
     P(g, rr(34, 38, 80, 64, 13), "slate", bbox=(34, 38, 114, 102), gloss=True)
-    P(g, rr(50, 51, 54, 38, 5), "steel", bbox=(50, 51, 104, 89), gloss=False)
+    P(g, rr(50, 51, 54, 38, 5), "steel", shadow=RAMPS["slate"]["deep"], bbox=(50, 51, 104, 89), gloss=False)
     scr = rr(54, 55, 46, 30, 2.5)
     vgrad(g, scr, ((0, "#5AB8FF"), (60, "#C4F1FF"), (100, "#FFE7B0")), 55, 85)
     P(g, circ(88, 64, 4.6), "yellow", sh=False, flat=True)
@@ -327,7 +327,8 @@ def _(g):
 
 @sym("1f4d2", "ledger: a yellow-gold cover with a red spine tape, a pearl label panel with three ruled lines and pearl page edges at the right")
 def _(g):
-    P(g, COVER, "yellow", gloss=True)
+    # spec 12.10: the yellow board starts under the red tape
+    P(g, rpoly([(36, 10), (104, 10), (104, 118), (36, 118)], [0, 7, 7, 0]), "yellow", gloss=True, bbox=(26, 10, 104, 118))
     P(g, rr(26, 10, 18, 108, 7), "red", sh=False, flat=True)
     crease(g, 44)
     page_block(g)
@@ -382,7 +383,7 @@ def _(g):
 @sym("1f4f0", "newspaper: a pearl newspaper with a bold headline block, a photo of a mountain under a blue sky and columns of text lines, with a second sheet peeking behind")
 def _(g):
     P(g, rr(20, 16, 96, 96, 5), "storm", hem=True, sh=True)
-    P(g, rr(10, 22, 96, 98, 5), "pearl", hem=True, bbox=(10, 22, 106, 120))
+    P(g, rr(10, 22, 96, 98, 5), "pearl", hem=True, shadow=PAPER_SHADE, bbox=(10, 22, 106, 120))
     P(g, rr(18, 30, 70, 12, 3), "plum", sh=False, flat=True)
     photo = rr(18, 48, 32, 28, 3)
     P(g, photo, "glass", sh=False)
@@ -409,7 +410,7 @@ def _(g):
     g.place = T(-10, -2)
     for i, (dx, c) in enumerate(((0, "red"), (0, "blue"), (0, "yellow"))):
         P(g, rr(84 + i * 2, 24 + i * 22, 26, 14, 4), c, sh=True, flat=True)
-        P(g, rr(34 + i * 2, 12 + i * 8, 56, 92, 4), "pearl", hem=True, sh=True)
+        P(g, rr(34 + i * 2, 12 + i * 8, 56, 92, 4), "pearl", hem=True, sh=True, shadow=PAPER_SHADE)
     lines(g, 48, 84, (42, 56, 70, 84, 98), PAGE)
 
 

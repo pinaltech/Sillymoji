@@ -188,7 +188,12 @@ def _(g):
     hole = ell(64, 62, 18, 10)
     P(g, ell(64, 56, 18, 9), "toast", sh=False, flat=True, bbox=(46, 47, 82, 65), clip=hole)
     # torus roll: dark seam around the hole, light ridge around the crown of the ring
-    soft(g, Shape().stroke(ell(64, 63, 21, 12.5), 4), "#854434", 0.45, 1.8)
+    # and clipped to the dough: the page shows through the lower part of the hole
+    xs = [(k / 20, math.sqrt(1 - (k / 20) ** 2)) for k in range(-20, 21)]
+    gap = [(64 + 18 * u, max(56 + 9 * h, 72 - 10 * h), 62 + 10 * h) for u, h in xs]
+    gap = [q for q in gap if q[1] < q[2]]
+    through = poly_d([(x, y) for x, y, _ in gap] + [(x, y) for x, _, y in gap[::-1]])
+    soft(g, Shape().stroke(ell(64, 63, 21, 12.5), 4), "#854434", 0.45, 1.8, clip="M 0 0 L 0 128 L 128 128 L 128 0 Z " + through)
     for x, y, a in ((25, 58, 20), (40, 44, -20), (60, 34, 40), (84, 38, 10), (100, 58, 60), (92, 80, -30), (70, 86, 20), (44, 84, 70), (24, 78, 0), (88, 68, 70), (36, 67, -40)):
         I(g, Shape().fill(ell(x, y, 3.6, 1.8)).tf(R(a, x, y)), "#FFF4CC", op=0.95)
 
@@ -197,13 +202,14 @@ def _(g):
 def _(g):
     plate(g, 64, 104, 58, 14)
 
-    def cake(y):
+    def cake(y, shadow="auto"):
         # front wall (golden side with a pale fluffy crumb band) + caramel top
-        P(g, Shape().fill(rr(14, y, 100, 18, 9)).fill(ell(64, y + 9, 50, 13)), "crust", bbox=(14, y - 4, 114, y + 22), gloss=False, crown=0.5)
+        P(g, Shape().fill(rr(14, y, 100, 18, 9)).fill(ell(64, y + 9, 50, 13)), "crust", bbox=(14, y - 4, 114, y + 22), gloss=False, crown=0.5, shadow=shadow)
         I(g, Shape().stroke(arc(64, y + 4.5, 50, 0, 180, ry=13), 3), "#FFE3A8", op=0.6, clip=rr(14, y, 100, 18, 9) + " " + ell(64, y + 9, 50, 13))
         P(g, ell(64, y, 50, 13), "toast", sh=False, bbox=(14, y - 13, 114, y + 13), gloss=False, crown=0.7)
-    for y in (82, 64, 46):
-        cake(y)
+    cake(82, PAPER_SHADE)
+    cake(64)
+    cake(46)
     # glossy translucent syrup pool on top with three rounded drips over the edge
     syr = ("M 22 46 C 20 36 40 31 64 32 C 88 31 108 36 106 46 C 106 52 102 56 98 58 L 98 72 C 98 77 91 77 91 72 L 91 59 "
            "C 82 61 72 62 66 62 L 66 82 C 66 87 59 87 59 82 L 59 61 C 50 61 42 59 36 57 L 36 66 C 36 71 29 71 29 66 L 29 54 C 24 52 22 49 22 46 Z")
@@ -319,7 +325,7 @@ def _(g):
     top = catmull(pts, closed=True)
     # the fat rim is the whole top face; the lean is the same outline shrunk toward the lower right, so the rim tapers
     # smoothly from a thick upper-left cap instead of ending in a cut edge
-    P(g, top, "fat", bbox=(10, 26, 116, 98), gloss=False, crown=0.6)
+    P(g, top, "fat", bbox=(10, 26, 116, 98), gloss=False, crown=0.6, shadow=RAMPS["steakside"]["deep"])
     lean = catmull([(90 + (x - 90) * 0.86, 78 + (y - 78) * 0.84) for x, y in pts], closed=True)
     P(g, lean, "steak", sh=False, bbox=(20, 34, 112, 96), gloss=False, crown=0.6)
     # T-bone strip along the right edge (elongated, no inner dot)

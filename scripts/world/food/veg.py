@@ -387,13 +387,13 @@ def _(g):
         P(g, hull, "pnut", sh=True, bbox=(cx - 40, cy - 19, cx + 39, cy + 20), gloss=False, crown=0.7)
         soft(g, Shape().stroke(f"M {cx} {cy - 14} L {cx} {cy + 14}", 6), "#8A5A3A", 0.35, 2.6, clip=outline)
         # reticulated shell: curved longitudinal ridges + cross ridges, as a soft shadow/light pair
-        net = Shape()
+        ridges = Shape()
         for k in (-10, -4, 2, 8, 13):
-            net = net + Shape().stroke(f"M {cx - 38} {cy + k * 0.4} Q {cx - 19} {cy + k * 1.5} {cx - 4} {cy + k * 0.7} M {cx + 4} {cy + k * 0.7} Q {cx + 19} {cy + k * 1.5} {cx + 38} {cy + k * 0.4}", 1.4)
+            ridges = ridges + Shape().stroke(f"M {cx - 38} {cy + k * 0.4} Q {cx - 19} {cy + k * 1.5} {cx - 4} {cy + k * 0.7} M {cx + 4} {cy + k * 0.7} Q {cx + 19} {cy + k * 1.5} {cx + 38} {cy + k * 0.4}", 1.4)
         for x in (-32, -24, -14, 14, 24, 32):
-            net = net + Shape().stroke(f"M {cx + x} {cy - 17} Q {cx + x + 2} {cy} {cx + x} {cy + 17}", 1.4)
-        I(g, net.tf(T(0.8, 1.0)), "#9A6A44", op=0.45, clip=outline)
-        I(g, net, "#FFF0C8", op=0.4, clip=outline)
+            ridges = ridges + Shape().stroke(f"M {cx + x} {cy - 17} Q {cx + x + 2} {cy} {cx + x} {cy + 17}", 1.4)
+        net(g, ridges.tf(T(0.8, 1.0)), "#9A6A44", 0.45, clip=outline)
+        net(g, ridges, "#FFF0C8", 0.4, clip=outline)
         g.xf = None
     pn(56, 50, -26, 0.95)
     pn(72, 84, -12, 0.95)
@@ -427,7 +427,18 @@ def _(g):
     def nut(cx, cy, s):
         g.xf = S(s, s, cx, cy)
         body = f"M {cx} {cy - 44} C {cx + 8} {cy - 36} {cx + 30} {cy - 24} {cx + 38.8} {cy + 2} C {cx + 46} {cy + 26} {cx + 28} {cy + 42} {cx} {cy + 42} C {cx - 28} {cy + 42} {cx - 46} {cy + 26} {cx - 38.8} {cy + 2} C {cx - 30} {cy - 24} {cx - 8} {cy - 36} {cx} {cy - 44} Z"
-        P(g, body, "nut", bbox=(cx - 46, cy - 44, cx + 46, cy + 42), gloss=True, crown=0.7)
+        # the brown ends just inside the pale base: running on to the shared outline, it shows as a hairline there
+        a, b, c, d = (38.8, 2), (46, 26), (28, 42), (0, 42)
+        t = 0.66
+        mid = lambda p, q: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        ab, bc, cd = mid(a, b), mid(b, c), mid(c, d)
+        abc, end = mid(ab, bc), mid(mid(ab, bc), mid(bc, cd))
+        at = lambda *ps: " ".join(f"{f(cx + x)} {f(cy + y)}" for x, y in ps)
+        left = lambda p: (-p[0], p[1])
+        brown = (f"M {at((0, -44))} C {at((8, -36), (30, -24), a)} C {at(ab, abc, end)} L {at((end[0] - 4, 36), (4 - end[0], 36), left(end))} "
+                 f"C {at(left(abc), left(ab), left(a))} C {at((-30, -24), (-8, -36), (0, -44))} Z")
+        P(g, brown, "nut", bbox=(cx - 46, cy - 44, cx + 46, cy + 42), gloss=True, crown=0.7)
+        receive(g, body)
         # faint shell streaks run from the tip down under the base scar
         st = Shape()
         for k in (-27, -8, 16):

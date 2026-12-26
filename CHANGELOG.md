@@ -25,6 +25,9 @@ All notable changes to Sillymoji are recorded here.
 - **Letters and digits at their true size:** outlined letters were drawn up to 20% too large or too small and slightly off centre. Keycaps, Japanese buttons, letter tiles, banknotes, and calendars now have evenly sized, centred characters. The fix also reaches about 1,500 extended emojis.
 - **No visible edge in the bottom glow:** hearts, bubbles, clouds, and creatures fade smoothly where a curved line used to show.
 - **Fixes:** the white cane runs through the hand, peaked caps have no see-through corners, hero collars are even, and `1f445` has clean lip corners.
+- **Cleaner shadows and edges everywhere:** white parts no longer glow on dark ones, red and wooden parts no longer leave orange stains on white ones, and thin coloured lines along edges are gone. This touches more than 230 emojis from food to flags. The bento box is one box again, and the test tube shows its glass.
+- **Official emblem sizes on seven flags:** the stars, crescents, and discs of Chile, Cuba, Curaçao, Azerbaijan, Pakistan, Jordan, and Tunisia match the real flags.
+- **Shorter descriptions:** the description of 6,000 images no longer says the name of the emoji twice.
 
 ### Preview set
 - **Finished vulture and orchid:** the vulture has layered wing feathers and feet that hold the branch, and the orchid has veins that grow out of the centre and ribs in its leaves.

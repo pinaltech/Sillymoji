@@ -199,9 +199,12 @@ def _(g):
     cab = rr(5, 46, 40, 50, 10)
     P(g, trailer, "pearl", hem=True, bbox=(38, 32, 122, 94))
     seam(g, "M 59 33.5 V 80 M 80 33.5 V 80 M 101 33.5 V 80 M 39.5 80 H 120.5", color="#A7B2DB", op=0.55)
+    shade = Shape().fill(cab).tf(T(1, 1.8))
+    soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=trailer)
     stripe(g, trailer, 58, 7, "orange", 38, 84)
+    soft(g, shade, RAMPS["orange"]["deep"], 0.22, 1.6, clip=rr(38, 58, 84, 7, 0))
     P(g, rr(30, 34, 5, 18, 2), "steel", sh=False)
-    P(g, cab, "orange", gloss=True)
+    P(g, cab, "orange", gloss=True, shadow=None)
     P(g, rpoly([(10, 70), (17, 54), (38, 54), (38, 70)], 3), "glass", sh=False)
     seam(g, "M 5.8 74 H 44.2")
     I(g, rr(31, 77, 8, 2.6, 1.3), "#26111F", op=0.35)
@@ -324,7 +327,7 @@ def _(g):
 def _(g):
     P(g, rr(22, 98, 16, 18, 3), "slate", sh=True)
     P(g, rr(90, 98, 16, 18, 3), "slate", sh=True)
-    P(g, rr(16, 10, 96, 96, 16), "orange", gloss=True)
+    P(g, rr(16, 10, 96, 96, 16), "orange", gloss=True, shadow=RAMPS["slate"]["deep"])
     P(g, rr(26, 18, 76, 14, 4), "plum", sh=False, flat=True)
     I(g, rr(34, 23, 60, 4, 2), "#FFE03D", op=0.9)
     windscreen(g, 24, 36, 80, 38, 8)
@@ -607,7 +610,7 @@ def _(g):
     body = "M 16 72 C 18 54 36 34 66 32 H 102 Q 112 32 112 42 V 76 Q 112 82 106 82 H 22 Q 16 82 16 72 Z"
     for x in (24, 82):
         P(g, rr(x, 76, 24, 18, 5), "slate", sh=True)
-    P(g, body, "pearl", hem=True, gloss=True, bbox=(16, 32, 112, 82))
+    P(g, body, "pearl", hem=True, gloss=True, bbox=(16, 32, 112, 82), shadow=RAMPS["rock"]["deep"])
     P(g, rr(0, 66, 128, 7, 0), "purple", sh=False, flat=True, clip=body)
     cab = "M 29 57 C 37 46 48 40 60 40 V 57 Z"
     P(g, cab, "navy", sh=False, flat=True)
@@ -631,7 +634,7 @@ def _(g):
         P(g, circ(x, -8, 7), "slate", sh=True)
         P(g, circ(x, -8, 3), "steel", sh=False)
     body = rr(-42, -55, 84, 44, 12)
-    P(g, body, "red", sh=True, gloss=True)
+    P(g, body, "red", sh=True, gloss=True, shadow=RAMPS["slate"]["deep"])
     P(g, rr(-35, -59, 70, 8, 4), "slate", sh=False)
     P(g, Shape().fill(rr(-34, -45, 19, 17, 4)).fill(rr(-9.5, -45, 19, 17, 4)).fill(rr(15, -45, 19, 17, 4)), "glass", sh=False)
     P(g, rr(-44, -23, 88, 6, 0), "pearl", sh=False, flat=True, clip=body)
@@ -664,7 +667,7 @@ def _(g):
     P(g, rr(36, 108, 56, 12, 5), "rock", sh=True)
     P(g, rr(20, 6, 88, 80, 16), "blue", gloss=True)
     P(g, Shape().fill(rr(34, 34, 8, 14, 3.5)).fill(rr(86, 34, 8, 14, 3.5)).fill(rr(45, 64, 11, 14, 4)).fill(rr(72, 64, 11, 14, 4)), "pearl", sh=False)
-    P(g, rr(39, 15, 50, 55, 11), "pearl", sh=True)
+    P(g, rr(39, 15, 50, 55, 11), "pearl", sh=True, shadow=RAMPS["blue"]["deep"])
     I(g, rr(53, 20, 22, 4, 2), "#2B62F0")
     I(g, rr(45, 28, 38, 22, 5), "#2B62F0")
     I(g, Shape().disc(50, 60, 4.2) + Shape().disc(78, 60, 4.2), "#2B62F0")
@@ -710,7 +713,7 @@ def _(g):
 def _(g):
     P(g, rr(18, 106, 66, 11, 4), "steel")
     L(g, "M 74 94 C 104 104 116 84 100 54", 6.5, "plum", sh=False, flat=True)
-    P(g, rr(24, 14, 54, 94, 8), "red", gloss=True)
+    P(g, rr(24, 14, 54, 94, 8), "red", gloss=True, shadow=RAMPS["steel"]["deep"])
     I(g, "M 24.7 55 H 77.3 M 24.7 97 H 77.3", RAMPS["red"]["deep"], w=1.4, op=0.4)
     P(g, rr(32, 24, 38, 24, 5), "glass", sh=False)
     P(g, rr(36, 28, 30, 8, 2), "pearl", sh=False)
@@ -719,7 +722,7 @@ def _(g):
     P(g, drop_d(51, 72, 4.4), "red", sh=False, flat=True)
     L(g, "M 86 50 V 36 L 78 32", 6, "steel", sh=False)
     P(g, rpoly([(82, 38), (102, 40), (106, 58), (92, 60), (82, 50)], 4), "slate", sh=True)
-    P(g, rr(75, 44, 15, 20, 4), "steel", sh=True)
+    P(g, rr(75, 44, 15, 20, 4), "steel", sh=True, shadow=RAMPS["slate"]["deep"])
 
 
 @sym("1f6de", "wheel: a black-violet tyre with tread grooves around a silver rim with five spokes and a centre hub")
@@ -788,10 +791,13 @@ def _(g):
         P(g, rr(x, 66, 10, 50, 3), "steel")
     P(g, rr(6, 40, 116, 34, 6), "pearl", hem=True, bbox=(6, 40, 122, 74))
     brd = rr(6, 40, 116, 34, 6)
+    shade = Shape().fill(rr(52, 22, 24, 18, 6)).tf(T(1, 1.8))
+    soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=brd)
     for x in range(-10, 130, 28):
         P(g, poly_d([(x, 74), (x + 14, 74), (x + 28, 40), (x + 14, 40)]), "red", sh=False, clip=brd, flat=True)
+    soft(g, shade, RAMPS["red"]["deep"], 0.22, 1.6, clip=poly_d([(46, 74), (60, 74), (74, 40), (60, 40)]))
     glow(g, 64, 26, 24, "#FFB326", 0.5)
-    P(g, rr(52, 22, 24, 18, 6), "orange", sh=True)
+    P(g, rr(52, 22, 24, 18, 6), "orange", sh=True, shadow=None)
     P(g, circ(64, 30, 6), "yellow", sh=False, flat=True)
 
 
@@ -808,13 +814,13 @@ def _(g):
         L(g, circle_d(cx, 90, 19), 9, "slate", sh=True, bbox=(cx - 23, 67, cx + 23, 113), flat=True)
         P(g, circ(cx, 90, 8), "steel", sh=False)
     L(g, "M 100 90 L 70 80", 8, "steel", sh=False)
-    P(g, rr(46, 66, 36, 30, 10), "steel", sh=True)
+    P(g, rr(46, 66, 36, 30, 10), "steel", sh=True, shadow=RAMPS["slate"]["deep"])
     I(g, "M 54 84 H 74 M 54 88.5 H 74", "#5C678F", w=2)
     L(g, "M 62 93 L 88 96", 6, "steel", sh=False)
-    L(g, "M 86 96 L 114 92", 10, "steel", sh=True)
-    L(g, "M 28 90 L 45 46", 8, "steel", sh=True)
+    L(g, "M 86 96 L 114 92", 10, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
+    L(g, "M 28 90 L 45 46", 8, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
     L(g, "M 8.5 80 C 13 66 30 60 46 72", 6, "red", sh=False, flat=True)
-    P(g, "M 40 48 C 50 38 68 39 76 52 L 80 56 L 108 52 Q 120 52 118 60 L 102 70 L 84 72 L 76 80 L 58 78 C 52 70 46 62 38 58 Z", "red", bbox=(38, 40, 119, 80), gloss=True)
+    P(g, "M 40 48 C 50 38 68 39 76 52 L 80 56 L 108 52 Q 120 52 118 60 L 102 70 L 84 72 L 76 80 L 58 78 C 52 70 46 62 38 58 Z", "red", bbox=(38, 40, 119, 80), gloss=True, shadow=RAMPS["slate"]["deep"])
     P(g, "M 72 52 C 78 46 84 50 92 48 L 106 46 Q 113 46 112 52 Q 111 58 104 58 H 80 Q 74 58 72 52 Z", "slate", sh=True)
     L(g, "M 46 46 L 46 36 L 60 33", 5.5, "slate", sh=False, flat=True)
     P(g, circ(34, 54, 10), "slate", sh=True)
@@ -828,10 +834,10 @@ def _(g):
     for cx in (28, 100):
         P(g, circ(cx, 98, 15), "slate", sh=True)
         P(g, circ(cx, 98, 7), "steel", sh=False)
-    L(g, "M 28 98 L 35 46", 8, "steel", sh=True)
-    P(g, "M 29 44 C 45 40 55 52 56 68 L 57 84 H 68 C 68 66 80 57 98 57 C 114 57 122 70 121 92 Q 121 96 116 96 H 114 C 110 79 90 79 85 100 Q 83 103 79 103 H 50 C 44 103 42 98 41 90 C 39 70 34 58 26 52 Z", "teal", bbox=(26, 41, 121, 103), gloss=True)
+    L(g, "M 28 98 L 35 46", 8, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
+    P(g, "M 29 44 C 45 40 55 52 56 68 L 57 84 H 68 C 68 66 80 57 98 57 C 114 57 122 70 121 92 Q 121 96 116 96 H 114 C 110 79 90 79 85 100 Q 83 103 79 103 H 50 C 44 103 42 98 41 90 C 39 70 34 58 26 52 Z", "teal", bbox=(26, 41, 121, 103), gloss=True, shadow=RAMPS["slate"]["deep"])
     seam(g, "M 68.5 84 C 80 78 88 71 100 70.5 C 106 70.2 111 70.3 114 70.5", color="#0B5C9E", op=0.45)
-    L(g, "M 12 92 C 16 80 32 76 44 88", 7, "teal", sh=True, flat=True)
+    L(g, "M 12 92 C 16 80 32 76 44 88", 7, "teal", sh=True, flat=True, shadow=RAMPS["slate"]["deep"])
     P(g, rr(66, 47, 50, 13, 6.5), "slate", sh=True)
     L(g, "M 36 37 L 52 33", 7, "slate", sh=False, flat=True)
     P(g, rr(20, 31, 25, 19, 9), "teal", sh=True)
@@ -865,7 +871,7 @@ def _(g):
         L(g, circle_d(cx, 84, 24), 6, "slate", sh=True, bbox=(cx - 27, 57, cx + 27, 111), flat=True)
         P(g, circ(cx, 84, 4), "steel", sh=False)
     L(g, "M 84 50 L 88.5 40", 4, "steel", sh=False)
-    L(g, "M 100 84 L 84 50 L 48 50 L 64 84 Z M 64 84 L 84 50", 7, "red", sh=True, flat=True)
+    L(g, "M 100 84 L 84 50 L 48 50 L 64 84 Z M 64 84 L 84 50", 7, "red", sh=True, flat=True, shadow=RAMPS["slate"]["deep"])
     L(g, "M 48 50 L 28 84", 5, "steel", sh=False)
     L(g, "M 48 50 L 44 38 H 32", 5, "steel", sh=False)
     P(g, rr(77, 34, 23, 7, 3.5), "slate", sh=True)
@@ -884,7 +890,7 @@ def _(g):
     L(g, "M 104 103 L 96 92", 8, "steel", sh=False)
     P(g, "M 36 76 L 48 87 H 92 C 96 80 112 80 120 93 L 115 97 C 110 91 103 90 98 98 Q 96 100 92 100 H 46 Q 42 100 39 97 L 32 88 Z", "blue", sh=True, gloss=True)
     L(g, "M 37 76 L 45.5 25", 10, "blue", sh=True)
-    L(g, "M 26 103 L 37 75", 8, "steel", sh=True)
+    L(g, "M 26 103 L 37 75", 8, "steel", sh=True, shadow=RAMPS["slate"]["deep"])
     L(g, "M 28 19 L 66 25", 9, "steel", sh=True)
     L(g, "M 26 19 L 36 20.5 M 57 23.5 L 68 25", 12, "slate", sh=False, flat=True)
     I(g, Shape().disc(26, 103, 2.6), "#A64E29")
@@ -899,12 +905,20 @@ def _(g):
     P(g, deck, "orange", gloss=True, bbox=(-62, -18, 62, 18))
     I(g, "M -20.5 -18.5 L -2.5 -18.5 L 14.5 18.5 L -3.5 18.5 Z", "#FFE03D", clip=deck)
     I(g, "M 2.5 -18.5 L 8.5 -18.5 L 25.5 18.5 L 19.5 18.5 Z", "#FFE03D", clip=deck)
+    # the wheels shade the deck and the steel trucks each in its own colour; (-0.4, 2) is the usual offset in the turned frame
+    shade = Shape()
+    for x in (-37, 37):
+        for y in (-25, 25):
+            shade.fill(rr(x - 12, y - 9, 24, 18, 8))
+    shade = shade.tf(T(-0.4, 2))
+    soft(g, shade, RAMPS["orange"]["deep"], 0.22, 1.6, clip=deck)
     for x in (-37, 37):
         P(g, rr(x - 9, -11, 18, 22, 5), "steel", sh=True)
         I(g, sum((Shape().disc(x + dx, dy, 1.3) for dx in (-6, 6) for dy in (-7, 7)), Shape()), "#5C678F")
         P(g, rr(x - 4, -24, 8, 48, 4), "steel", sh=False)
+        soft(g, shade, RAMPS["steel"]["deep"], 0.22, 1.6, clip=rr(x - 4, -24, 8, 48, 4))
         for y in (-25, 25):
-            P(g, rr(x - 12, y - 9, 24, 18, 8), "yellow", sh=True, bbox=(x - 12, y - 9, x + 12, y + 9))
+            P(g, rr(x - 12, y - 9, 24, 18, 8), "yellow", sh=True, shadow=None, bbox=(x - 12, y - 9, x + 12, y + 9))
             I(g, Shape().disc(x, y, 3.4), "#A64E29")
     g.xf = None
 

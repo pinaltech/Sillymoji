@@ -126,7 +126,7 @@ def glass_body():
 
 def hourglass_caps(g):
     for y, seam in ((8, 17.5), (106, 110.5)):
-        P(g, rr(24, y, 80, 14, 7), "wood", bbox=(24, y, 104, y + 14))
+        P(g, rr(24, y, 80, 14, 7), "wood", bbox=(24, y, 104, y + 14), shadow=PAPER_SHADE)
         I(g, f"M 22 {seam} H 106", "#6E3A26", w=1.6, op=0.4, clip=rr(24, y, 80, 14, 7))
 
 

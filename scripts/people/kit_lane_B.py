@@ -401,7 +401,8 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     bbox: optional gradient box shared by several groups that form one continuous body (palm + thumb pad), so their
     gradients line up and the join between them shows no colour seam.
     shadow_shape: optional SkinShape that casts the run's contact shadow instead of the whole shape (a limb whose melted
-    root dissolves into the torso must not cast a shadow arc from that root)."""
+    root dissolves into the torso must not cast a shadow arc from that root).
+    A palette may carry "cast", two contact shadow colours for a garment that lies on a pale one (spec 12.8)."""
     S = tone if isinstance(tone, dict) else SKIN[tone]
     metal = S.get("metal", False)
     x0, y0, x1, y1 = bbox or shape.bbox
@@ -422,8 +423,9 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
     o = []
     if shadow:  # shadow_mask (spec 12.8): the shadow may only land on layers already drawn beneath this one
         ss = shadow_shape or shape
-        sw = (f'<g filter="{sh1}" opacity="{f(0.38 * shadow_k)}" transform="translate(1.4 2.4)">{ss.all_els(S["shadow"])}</g>'
-              f'<g filter="{sh2}" opacity="{f(0.3 * shadow_k)}" transform="translate(0.7 1.2)">{ss.all_els(S["shadow2"])}</g>')
+        cast1, cast2 = S.get("cast") or (S["shadow"], S["shadow2"])
+        sw = (f'<g filter="{sh1}" opacity="{f(0.38 * shadow_k)}" transform="translate(1.4 2.4)">{ss.all_els(cast1)}</g>'
+              f'<g filter="{sh2}" opacity="{f(0.3 * shadow_k)}" transform="translate(0.7 1.2)">{ss.all_els(cast2)}</g>')
         o.append(f'<g mask="{shadow_mask}">{sw}</g>' if shadow_mask else sw)
     for it in shape.items:
         if it[2].cast:

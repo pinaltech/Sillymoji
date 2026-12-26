@@ -204,7 +204,7 @@ def _(g):
         ac = math.radians(i * 72 - 54)
         I(g, f"M {f(64 + 10 * math.cos(ac))} {f(64 + 10 * math.sin(ac))} L {f(64 + 24 * math.cos(ac))} {f(64 + 24 * math.sin(ac))}", "#AD84BC", w=2.0, op=0.35)
     soft(g, circ(64, 65.5, 13.5), "#AD6FA3", 0.32, 2.0)
-    P(g, circ(64, 64, 11.5), "yellow", sh=True, bbox=(52, 52, 76, 76), gloss=True, crown=0.7)
+    P(g, circ(64, 64, 11.5), "yellow", sh=True, bbox=(52, 52, 76, 76), gloss=True, crown=0.7, shadow=None)
 
 
 def lotus_crease(g, tip):

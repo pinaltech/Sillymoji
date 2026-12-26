@@ -103,7 +103,7 @@ def _(g):
     ear_pt(g, 62, 28, 20, 28, 14, "white_fur", "pink", hem=True)
     # Gold spiral horn with spiral bands cleanly clipped inside the horn cone
     horn_d = rpoly([(46, 38), (62, 38), (40, 4)], 2)
-    P(g, horn_d, "gold", sh=True, bbox=(36, 4, 66, 38), gloss=True)
+    P(g, horn_d, "gold", sh=True, bbox=(36, 4, 66, 38), gloss=True, shadow=PAPER_SHADE)
     I(g, "M 42 33 L 62 27 M 40 25 L 58 19 M 38 17 L 54 11 M 37 10 L 48 6", "#D97D14", w=2.2, clip=horn_d)
     eye(g, 58, 62, 7)
     I(g, "M 50 58 L 42 52 M 54 55 L 50 46 M 60 54 L 60 45", "#26111F", w=2)
@@ -215,7 +215,7 @@ def _(g):
     I(g, ell(10.8, 52, 4.0, 3.4), "#26111F")
     I(g, "M 13 59 Q 19 61 25 58", INKC, w=1.9)
     eye_s(g, 30, 45, 3.8)
-    P(g, circ(37, 69.4, 4.2), "gold", sh=True, bbox=(33, 65, 41, 73.4), gloss=False)
+    P(g, circ(37, 69.4, 4.2), "gold", sh=True, bbox=(33, 65, 41, 73.4), gloss=False, shadow=PAPER_SHADE)
 
 
 @sym("1f9ae", "guide dog: a golden labrador in left-facing side view with two straight front legs, two angled hind legs, toe lines on the near paws, a white harness with a red chest strap and a dark steel handle sweeping back toward a handler, a floppy ear, a cream muzzle and a happy tongue")

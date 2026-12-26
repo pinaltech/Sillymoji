@@ -104,13 +104,13 @@ def _(g):
     dark_rim(g, body, op=0.45)
     I(g, rpoly([(49.5, 28), (77, 28), (74, 48), (52.5, 48)], [0, 0, 4, 4]), "#2E1E3D", op=0.45, clip=body)
     # D-pad and face buttons sit high and outward to leave the lower middle to the thumbsticks
-    P(g, Shape().fill(rr(18, 51, 24, 8, 3)).fill(rr(26, 43, 8, 24, 3)), "pearl", sh=True)
+    P(g, Shape().fill(rr(18, 51, 24, 8, 3)).fill(rr(26, 43, 8, 24, 3)), "pearl", sh=True, shadow=RAMPS["slate"]["deep"])
     for x, y, c in ((95.5, 43, "yellow"), (95.5, 64, "green"), (85, 53.5, "blue"), (106, 53.5, "red")):
-        P(g, circ(x, y, 6), c, sh=True, flat=False)
+        P(g, circ(x, y, 6), c, sh=True, flat=False, shadow=RAMPS["slate"]["deep"])
     # the dish is shaded opposite to the cap, dark at the upper left, so it reads as hollow
     for x in (48, 80):
         P(g, circ(x, 77, 11.5), "plum", sh=False, flat=True)
-        P(g, circ(x, 75.5, 9), "steel", sh=True, gloss=True)
+        P(g, circ(x, 75.5, 9), "steel", sh=True, gloss=True, shadow=RAMPS["plum"]["deep"])
         I(g, circ(x, 75.5, 6.2), "#8E9ACB")
         I(g, circ(x + 0.9, 76.4, 5.1), "#C5CCE6")
 
@@ -119,21 +119,21 @@ def _(g):
 def _(g):
     P(g, rr(14, 76, 100, 38, 14), "slate", gloss=True)
     P(g, ell(64, 78, 24, 6), "plum", sh=False, flat=True)
-    P(g, rr(59, 38, 10, 42, 4), "steel", sh=True)
-    P(g, circ(64, 30, 22), "red", bbox=(42, 8, 86, 52), gloss=True, crown=0.7)
+    P(g, rr(59, 38, 10, 42, 4), "steel", sh=True, shadow=RAMPS["slate"]["deep"])
+    P(g, circ(64, 30, 22), "red", bbox=(42, 8, 86, 52), gloss=True, crown=0.7, shadow=RAMPS["steel"]["deep"])
     for x, c in ((28, "yellow"), (100, "green")):
         P(g, circ(x, 90, 8), "plum", sh=False, flat=True)
-        P(g, circ(x, 90, 6), c, sh=True, flat=False)
+        P(g, circ(x, 90, 6), c, sh=True, flat=False, shadow=RAMPS["plum"]["deep"])
 
 
 @sym("1f3b0", "slot machine: a red cabinet with a gold top lamp, a pearl window showing three red sevens, a coin tray and a steel side lever with a red ball knob")
 def _(g):
     L(g, "M 96 70 H 110 V 40", 5.4, "steel", sh=True)
-    P(g, circ(110, 36, 9.5), "red", sh=True, gloss=True)
+    P(g, circ(110, 36, 9.5), "red", sh=True, gloss=True, shadow=RAMPS["steel"]["deep"])
     cabinet = rr(14, 12, 84, 104, 10)
     P(g, cabinet, "red", bbox=(14, 12, 98, 116), gloss=True)
     I(g, "M 12 27 H 100 M 12 108.5 H 100", "#8C0F45", w=1.5, op=0.45, clip=cabinet)
-    P(g, rr(96, 62, 8, 16, 3), "gold", sh=True)
+    P(g, rr(96, 62, 8, 16, 3), "gold", sh=True, shadow=RAMPS["steel"]["deep"])
     P(g, rr(26, 8, 60, 12, 6), "gold", sh=True)
     P(g, rr(22, 34, 68, 38, 5), "pearl", hem=True, sh=False)
     for x in (26, 47, 68):
@@ -247,12 +247,12 @@ def _(g):
 def _(g):
     d = ("M -18 0 C -28 -5 -32 -20 -31 -34 C -30 -48 -20 -53 -17 -62 C -27 -76 -21 -101 0 -101 C 21 -101 27 -76 17 -62 "
          "C 20 -53 30 -48 31 -34 C 32 -20 28 -5 18 0 Q 0 3 -18 0 Z")
-    for cx, s, robe, scarf, apron in ((38, 1.08, "red", "yellow", "sand"), (83, 0.8, "blue", "pink", "cream"), (109, 0.52, "yellow", "teal", "cream")):
+    for cx, s, robe, scarf, apron, behind in ((38, 1.08, "red", "yellow", "sand", "red"), (83, 0.8, "blue", "pink", "cream", "red"), (109, 0.52, "yellow", "teal", "cream", "blue")):
         g.xf = mm(T(cx, 118), S(s))
         # the robe starts just under the scarf; its colour would tint the scarf's outer edge
-        P(g, d, robe, sh=True, gloss=False, bbox=(-31, -101, 31, 0), clip="M -40 -57.5 H 40 V 10 H -40 Z")
+        P(g, d, robe, sh=True, gloss=False, bbox=(-31, -101, 31, 0), clip="M -40 -57.5 H 40 V 10 H -40 Z", shadow=RAMPS[behind]["deep"])
         P(g, "M -40 -110 H 40 V -56 Q 0 -44 -40 -56 Z", scarf, sh=False, clip=d, bbox=(-24, -101, 24, -50))
-        P(g, circ(0, -78, 15), "pearl", hem=True, sh=True)
+        P(g, circ(0, -78, 15), "pearl", hem=True, sh=True, shadow=RAMPS[scarf]["deep"])
         I(g, "M -15 -78 C -14 -98 14 -98 15 -78 C 9 -80 3 -85 0 -89 C -3 -85 -9 -80 -15 -78 Z", "#7A3B26")
         I(g, Shape().disc(-5.4, -76, 2.2) + Shape().disc(5.4, -76, 2.2), INKC)
         I(g, Shape().disc(-9, -71, 2.4) + Shape().disc(9, -71, 2.4), "#FF6BA6", op=0.45)
@@ -344,7 +344,7 @@ TILE_WALL = ("M 100.32 12.45 " + arc(96, 24, 10, -33.69, 0).replace("M", "L", 1)
 @sym("1f004", "mahjong red dragon tile: a pearl tile with a green edge showing the bold red character zhong")
 def _(g):
     P(g, TILE_WALL, "green", bbox=(26, 14, 106, 120), gloss=True)
-    P(g, rr(22, 8, 80, 104, 10), "pearl", hem=True, bbox=(22, 8, 102, 112), gloss=True)
+    P(g, rr(22, 8, 80, 104, 10), "pearl", hem=True, bbox=(22, 8, 102, 112), gloss=True, shadow=RAMPS["green"]["deep"])
     I(g, Shape().glyphs("中", 62, 60, 62, mode="box", grow=2.6), "#E53650")
 
 
@@ -382,7 +382,7 @@ def _(g):
         I(g, f"M {76 + (y - 62) * 0.11} {y + 1.3} L {114 + (y - 58) * 0.074} {y - 1.3}", "#1E1129", w=1.6, op=0.55, clip=grip)
     P(g, rr(24, 52, 88, 14, 4), "slate", sh=True, bbox=(24, 52, 112, 66), gloss=False)
     slide = rr(10, 30, 104, 24, 7)
-    P(g, slide, "steel", bbox=(10, 30, 114, 54), gloss=True, crown=0.7)
+    P(g, slide, "steel", bbox=(10, 30, 114, 54), gloss=True, crown=0.7, shadow=RAMPS["slate"]["deep"])
     I(g, Shape().disc(17, 42, 3.4), "#26111F", op=0.9)
     P(g, rr(16, 25, 7, 7, 2), "steel", sh=True)
     P(g, rr(100, 25, 10, 7, 2), "steel", sh=True)

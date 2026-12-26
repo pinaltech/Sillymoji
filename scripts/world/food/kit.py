@@ -162,6 +162,18 @@ def receive(g, d):
     g.sh.append(s.tf(g.xf) if g.xf else s)
 
 
+def cast(g, d, color, onto):
+    """Contact shadow of `d` on the surface `onto` only (a path string): a part that lies over a dark and a pale surface needs
+    one per surface, because a single colour glows on the first or stains the second (spec 12.8)."""
+    soft(g, sh_of(d).tf(T(1, 1.8)), color, 0.22, 1.6, clip=onto)
+
+
+def net(g, d, color, op, clip=None):
+    """Translucent strokes that cross: the opacity sits on the group, so the crossings do not add up (spec 12.9)."""
+    I(g, d, color, clip=clip)
+    g.layers[-1] = g.layers[-1].replace('<g id="', f'<g opacity="{op}" id="', 1)
+
+
 def glass_wall(g, d, ramp="glassw", op=0.5, hem="#8FA6E8", bbox=None):
     P(g, d, ramp, op=op, hem=hem, sh=False, bbox=bbox, crown=0.4, gloss=False)
     receive(g, d)

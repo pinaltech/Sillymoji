@@ -175,7 +175,8 @@ def quad(g, fur, belly=None, body=(72, 62, 34, 22), leg=34, lw=11, hoof=None, he
     if snout:
         sx, sy, srx, sry, ramp = snout
         s_ramp = ramp or fur
-        P(g, ell(hx + sx, hy + sy, srx, sry), s_ramp, sh=True, hem=(s_ramp in ("pearl", "white_fur")), bbox=(hx + sx - srx, hy + sy - sry, hx + sx + srx, hy + sy + sry), crown=0.52)
+        P(g, ell(hx + sx, hy + sy, srx, sry), s_ramp, sh=True, hem=(s_ramp in ("pearl", "white_fur")), bbox=(hx + sx - srx, hy + sy - sry, hx + sx + srx, hy + sy + sry), crown=0.52,
+          shadow=PAPER_SHADE if hm and s_ramp != fur else "auto")
         if nose_c:
             I(g, ell(hx + sx - srx * 0.78, hy + sy - sry * 0.12, 2.7, 2.2), "#26111F")
     if ear:
@@ -198,11 +199,11 @@ def ear_f(fur="brown", w=14, h=24):
     return f_
 
 
-def ear_leaf(g, x, y, fur, inner, ln=9.5, rot=22, hem=False):
+def ear_leaf(g, x, y, fur, inner, ln=9.5, rot=22, hem=False, shadow="auto"):
     """Leaf ear lying back from its root at (x, y)."""
     m = R(rot, x, y)
     d = f"M {f(x - 1.5)} {f(y - 2.6)} C {f(x + ln * 0.5)} {f(y - 7.5)} {f(x + ln * 1.2)} {f(y - 5)} {f(x + ln * 1.5)} {f(y)} C {f(x + ln * 1.2)} {f(y + 5.4)} {f(x + ln * 0.4)} {f(y + 5.6)} {f(x - 1.5)} {f(y + 2.6)} Z"
-    P(g, Shape().fill(d).tf(m), fur, sh=True, hem=hem, bbox=(x - 2, y - 8, x + ln * 1.6, y + 10))
+    P(g, Shape().fill(d).tf(m), fur, sh=True, hem=hem, bbox=(x - 2, y - 8, x + ln * 1.6, y + 10), shadow=shadow)
     P(g, Shape().fill(ell(x + ln * 0.68, y, ln * 0.5, 2.5)).tf(m), inner, sh=False, flat=True)
 
 
@@ -558,7 +559,7 @@ def _(g):
 @sym("1f404", "cow: a light-mode-safe white cow in side view with brown coat patches, visible ears and horns, pink muzzle, integrated soft udder and visible white tail shaft, with a mouth line and cloven hooves")
 def _(g):
     def cow_ears(g, hx, hy, hr):
-        ear_leaf(g, hx + hr * 0.55, hy - hr * 0.45, "brown", "rose")
+        ear_leaf(g, hx + hr * 0.55, hy - hr * 0.45, "brown", "rose", shadow=PAPER_SHADE)
     for pts in (((25, 44), (14, 40), (12, 31), (18, 25)), ((37, 44), (49, 41), (52, 31), (45, 25))):
         P(g, ribbon_d(bez_pts(*pts), 8.6, 3.6), RAMP_GOLD_HORN, sh=True, bbox=(10, 22, 54, 48), gloss=False)
     q = quad(g, "white_fur", None, body=(72, 62, 35, 24), leg=30, lw=11.5, hoof="fur_dark", head=(30, 54), hr=17, snout=(-11, 8, 12, 9, "rose"),
@@ -618,7 +619,7 @@ def _(g):
     # near horn: one tapering spiral from the crown, back and round under the ear, tip in the middle
     curl = ((36, 41), (38, 30), (47, 23), (58, 25), (64.5, 35), (62.5, 47), (52, 52.5), (45, 47), (46.5, 39.5), (52, 38.5))
     coat_rim(g)  # before the horn: gold takes no cool rim
-    P(g, ribbon_d(curl, 10.5, 3.6), RAMP_GOLD_HORN, sh=True, bbox=(32, 18, 68, 58), gloss=False)
+    P(g, ribbon_d(curl, 10.5, 3.6), RAMP_GOLD_HORN, sh=True, bbox=(32, 18, 68, 58), gloss=False, shadow=PAPER_SHADE)
     I(g, "M 31 32.8 L 44 36.8 M 37.4 22.6 L 46.3 32.5 M 49 16.4 L 51 28.8 M 62 19 L 55.4 30.4 M 70 31.3 L 58.4 35.2 M 70 45.7 L 58.4 41.8 M 60 56 L 55 46", "#8A4E12", w=1.7, op=0.45, clip=ribbon_d(curl, 10.5, 3.6))
     sheep_eye(g, 25, 49, 4.1)
     cloven(g, dict(xs=(51, 61, 85, 96), ybot=110.4), 9.3, "#C4B4E4", 0.55)

@@ -87,7 +87,7 @@ def _(g):
     I(g, "M 60 42 Q 80 45 100 41 M 60 65 Q 84 69 112 63", cloth["deep"], w=1.3, op=0.5, clip=main)
     P(g, jib, cloth, hem=True, sh=True, bbox=(14, 30, 62, 90))
     I(g, "M 34 52 Q 52 57 66 55 M 24 69 Q 46 74 66 71.5", cloth["deep"], w=1.3, op=0.5, clip=jib)
-    P(g, rr(60.5, 10, 6, 86, 2), "wood", sh=True)
+    P(g, rr(60.5, 10, 6, 86, 2), "wood", sh=True, shadow=PAPER_SHADE)
     L(g, "M 19 88 H 110", 4, "wood", sh=False)
     P(g, rpoly([(65, 6), (82, 11), (65, 16)], 1.5), "yellow", sh=False, flat=True)
     P(g, "M 12 92 H 116 Q 110 111 92 111 H 36 Q 18 111 12 92 Z", "red", gloss=True)
@@ -120,7 +120,7 @@ def _(g):
     P(g, "M 52 62 L 68 40 Q 70 37 74 37 H 88 Q 92 37 91 41 L 86 64 Z", "steel", sh=True)
     P(g, "M 59 60 L 72 43 H 85 L 81 61 Z", "glass", sh=False, crown=0.8)
     hull = "M 5 42 C 38 52 68 58 102 60 Q 109 60.5 108 67 L 104 92 Q 103 100 94 100 H 56 C 34 94 16 72 5 42 Z"
-    P(g, hull, "red", bbox=(5, 42, 109, 100), gloss=True)
+    P(g, hull, "red", bbox=(5, 42, 109, 100), gloss=True, shadow=RAMPS["slate"]["deep"])
     P(g, "M 0 48 C 36 64 72 70 116 72 V 80 C 72 78 34 72 0 56 Z", "pearl", sh=False, clip=hull, flat=True)
     I(g, "M 0 65 C 34 81 72 87 116 89", RAMPS["red"]["deep"], w=1.4, op=0.4, clip=hull)
     sea(g, 90, 28)
@@ -174,7 +174,7 @@ def _(g):
     for i in range(3):
         for j in range(2):
             x, y, ramp = 14 + i * 24, 57 - j * 14, cols[(i + j * 2) % 6]
-            P(g, rr(x, y, 22, 15, 2), ramp, sh=True, flat=True)
+            P(g, rr(x, y, 22, 15, 2), ramp, sh=True, flat=True, shadow=RAMPS[cols[i]]["deep"])
             I(g, " ".join(f"M {f(x + q)} {y} V {y + 15}" for q in (5.5, 11, 16.5)), RAMPS[ramp]["deep"], w=1.2, op=0.25, clip=rr(x, y, 22, 15, 2))
     P(g, rr(88, 38, 28, 34, 3), "pearl", hem=True, sh=True)
     P(g, rr(92, 24, 20, 16, 3), "pearl", hem=True, sh=True)
@@ -210,7 +210,7 @@ def _(g):
         P(g, circ(64 + sg * 14, 86, 2.9), "skin", sh=False)
     P(g, rr(56.5, 94, 15, 17, 6), "blue", sh=True)
     I(g, "M 60 95.5 L 67 109 M 68 95.5 L 61 109", "#FFB326", w=2.0)
-    P(g, circ(64, 88, 7), "skin", sh=True)
+    P(g, circ(64, 88, 7), "skin", sh=True, shadow=RAMPS["blue"]["deep"])
 
 
 @sym("1f4ba", "seat: a blue airline seat from the front with a pearl headrest, a padded back, a deep cushion, two armrests on side panels and a steel floor rail")
@@ -226,7 +226,7 @@ def _(g):
     P(g, rr(28, 68, 72, 28, 11), "blue", sh=True, gloss=True, bbox=(28, 68, 100, 96))
     for x in (16, 94):
         P(g, rr(x, 58, 18, 40, 6), "navy", sh=True)
-        P(g, rr(x - 2, 52, 22, 12, 6), "steel", sh=True)
+        P(g, rr(x - 2, 52, 22, 12, 6), "steel", sh=True, shadow=RAMPS["navy"]["deep"])
 
 
 @sym("1f681", "helicopter: a red helicopter in left-facing side view with a glass bubble canopy, a cabin door, a long tail boom, a spinning rotor on top and steel skids")
@@ -235,7 +235,7 @@ def _(g):
     L(g, "M 12 22 H 116", 5, "steel", sh=False)
     I(g, "M 64 22 V 50", "#5C678F", w=4)
     P(g, "M 62 52 Q 94 56 116 54 L 118 66 Q 94 72 62 82 Z", "red", sh=False)
-    P(g, ell(46, 66, 36, 24), "red", bbox=(10, 42, 82, 90), gloss=True)
+    P(g, ell(46, 66, 36, 24), "red", bbox=(10, 42, 82, 90), gloss=True, shadow=RAMPS["steel"]["deep"])
     P(g, rpoly([(110, 38), (122, 38), (120, 68), (112, 62)], 3), "red", sh=False)
     L(g, "M 116 36 V 68", 3.5, "steel", sh=False)
     P(g, Shape().fill(ell(30, 64, 18, 15)).tf(R(-8, 30, 64)), "glass", sh=False)
@@ -258,7 +258,7 @@ def _(g):
 
 
 def cabin(g, ramp, x, y, w=40, h=30):
-    P(g, rr(x - w / 2, y, w, h, 8), ramp, sh=True, gloss=True)
+    P(g, rr(x - w / 2, y, w, h, 8), ramp, sh=True, gloss=True, shadow=RAMPS["rock"]["deep"])
     I(g, f"M {x} {y + 0.7} V {y + h - 0.7}", RAMPS[ramp]["deep"], w=1.4, op=0.45)
     P(g, Shape().fill(rr(x - w / 2 + 5, y + 6, (w - 14) / 2, h - 14, 3)).fill(rr(x + 2, y + 6, (w - 14) / 2, h - 14, 3)), "glass", sh=False)
 
@@ -300,7 +300,7 @@ def _(g):
         P(g, rr(x - 22, 44, 44, 40, 3), "blue", sh=True, bbox=(x - 22, 44, x + 22, 84))
         I(g, f"M {x - 7} 44 V 84 M {x + 7} 44 V 84 M {x - 22} 57 H {x + 22} M {x - 22} 71 H {x + 22}", "#E6FCFF", w=1.4, op=0.8)
     P(g, rr(40, 62, 48, 5, 2), "steel", sh=False)
-    P(g, rr(46, 48, 36, 32, 8), "gold", sh=True, gloss=True)
+    P(g, rr(46, 48, 36, 32, 8), "gold", sh=True, gloss=True, shadow=RAMPS["blue"]["deep"])
     P(g, Shape().fill("M 50 79 Q 64 113 78 79 Z"), "steel", sh=True)
     L(g, "M 64 96 V 108", 4, "steel", sh=False)
     P(g, circ(64, 110, 4), "red", sh=False, flat=True)
@@ -319,7 +319,7 @@ def _(g):
     P(g, "M 82 100 C 90 96 94 84 94 70 L 78 78 Z", "red", sh=True)
     P(g, rr(52, 94, 24, 11, 3), "steel", sh=False)
     hull = "M 64 4 C 86 20 86 60 82 100 H 46 C 42 60 42 20 64 4 Z"
-    P(g, hull, "pearl", hem=True, gloss=True, bbox=(42, 4, 86, 100))
+    P(g, hull, "pearl", hem=True, gloss=True, bbox=(42, 4, 86, 100), shadow=RAMPS["red"]["deep"])
     P(g, "M 64 4 C 74 12 80 22 82 32 H 46 C 48 22 54 12 64 4 Z", "red", sh=False)
     P(g, circ(64, 54, 11), "steel", sh=False)
     P(g, circ(64, 54, 8), "glass", sh=False, crown=0.8)
@@ -343,11 +343,11 @@ def _(g):
     # foot and base, each a short cylinder seen from slightly above, wider than the dome so it reads as a desk bell
     P(g, "M 8 100 C 8 92 32 88 64 88 C 96 88 120 92 120 100 L 120 106 C 120 114 96 120 64 120 C 32 120 8 114 8 106 Z", "slate", bbox=(8, 88, 120, 120), gloss=False, crown=0.6)
     P(g, ell(64, 100, 56, 12), "slate", sh=False, bbox=(8, 88, 120, 112), gloss=False, crown=0.9)
-    P(g, "M 20 92 C 20 86 40 82 64 82 C 88 82 108 86 108 92 L 108 97 C 108 103 88 107 64 107 C 40 107 20 103 20 97 Z", "steel", bbox=(20, 82, 108, 107), gloss=False, crown=0.7)
+    P(g, "M 20 92 C 20 86 40 82 64 82 C 88 82 108 86 108 92 L 108 97 C 108 103 88 107 64 107 C 40 107 20 103 20 97 Z", "steel", bbox=(20, 82, 108, 107), gloss=False, crown=0.7, shadow=RAMPS["slate"]["deep"])
     P(g, rr(58, 26, 12, 16, 3), "steel", sh=False)
     P(g, rr(50, 17, 28, 11, 5.5), "gold", bbox=(50, 17, 78, 28), gloss=True)
     dome = "M 22 90 C 20 56 38 37 64 37 C 90 37 108 56 106 90 C 106 95 88 99 64 99 C 40 99 22 95 22 90 Z"
-    P(g, dome, "gold", bbox=(22, 37, 106, 99), gloss=False, crown=0.9)
+    P(g, dome, "gold", bbox=(22, 37, 106, 99), gloss=False, crown=0.9, shadow=RAMPS["steel"]["deep"])
     I(g, "M 23 87 C 32 93 48 95 64 95 C 80 95 96 93 105 87", "#A64E29", w=2.4, op=0.55, clip=dome)
     HL(g, "M 33 78 C 34 62 41 52 53 47", 6, 0.85)
     I(g, "M 16 50 C 18 42 22 35 28 30 M 112 50 C 110 42 106 35 100 30", "#FF9F1C", w=4.4)

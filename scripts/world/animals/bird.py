@@ -11,9 +11,9 @@ RAMP_DODO_BILL = dict(highlight="#FFF5C8", core="#EED282", falloff="#C89E4A", de
 RAMP_WING_SHADOW = dict(highlight="#F5F7FF", core="#DCE4F8", falloff="#AEBCE6", deep="#7A8CC7", bounce="#B8C6F0")
 
 
-def beak(g, x, y, ln=14, h=7, ramp="orange", hook=False, up=0):
+def beak(g, x, y, ln=14, h=7, ramp="orange", hook=False, up=0, shadow="auto"):
     pts = [(x, y - h / 2), (x - ln, y + up), (x, y + h / 2)]
-    P(g, rpoly(pts, 2), ramp, sh=True, bbox=(x - ln, y - h, x, y + h), flat=False)
+    P(g, rpoly(pts, 2), ramp, sh=True, bbox=(x - ln, y - h, x, y + h), flat=False, shadow=shadow)
 
 
 def feet(g, x, y, ramp="orange", w=4.0, sep=14, h=14):
@@ -81,7 +81,7 @@ def sbird(g, body, belly, wing, tail, bk="orange", head_r=17, bx=64, by=76, brx=
         P(g, Shape().fill(ell(bx - 9, by + 9, brx * 0.68, bry * 0.5)).tf(R(-10, bx, by)), belly, sh=False, bbox=(bx - brx, by - 4, bx + brx, by + bry), gloss=False, crown=0.45)
     if crest:
         crest(g, hx, hy, head_r)
-    beak(g, hx - head_r + 2, hy + 3, 13, 8, bk)
+    beak(g, hx - head_r + 2, hy + 3, 13, 8, bk, shadow=PAPER_SHADE if hm else "auto")
     eye_s(g, hx - 5, hy - 3, 3.4)
     if wing:
         P(g, Shape().fill(ell(bx + 2, by - 2, 21, 12.5)).tf(R(-20, bx + 2, by - 2)), wing, sh=True, hem=(wing in ("pearl", "white_fur")), gloss=True, bbox=(bx - 21, by - 16, bx + 25, by + 14))
@@ -147,7 +147,7 @@ HEN_OUTLINE = ("M 35 37 C 45 37 50 43 53 51 C 68 48 88 51 94 66 C 99 82 87 99 66
 @sym("1f414", "chicken: a white hen in left-facing side view with a red comb and wattle, a yellow beak, unified neck/body, a shaded wing with feather lines and upturned tail feathers")
 def _(g):
     def comb(g, hx, hy, r_):
-        P(g, Shape().disc(hx - 6, hy - r_ + 2, 5).disc(hx + 2, hy - r_ - 1, 6).disc(hx + 10, hy - r_ + 3, 5), "red", sh=True)
+        P(g, Shape().disc(hx - 6, hy - r_ + 2, 5).disc(hx + 2, hy - r_ - 1, 6).disc(hx + 10, hy - r_ + 3, 5), "red", sh=True, shadow=PAPER_SHADE)
     tuft = ("M 82 66 C 90 58 94 42 104 40 C 111 39 112 45 109 50 C 116 47 122 52 117 59 C 124 61 123 70 116 72 "
             "C 110 82 96 86 84 86 Z")
     P(g, tuft, "white_fur", hem=True, sh=True, bbox=(80, 38, 122, 88))
@@ -259,7 +259,7 @@ def _(g):
     # Light-mode-safe white_fur + hem on bald eagle head so top/right contour pops on #FFFFFF!
     head_d = "M 25 46 C 24 28 36 20 46 21 C 58 22 64 34 62 48 C 56 56 50 52 44 58 C 38 52 30 56 25 46 Z"
     P(g, head_d, "white_fur", hem=True, sh=True, bbox=(24, 20, 64, 58), gloss=True, crown=0.6)
-    P(g, "M 29 36 C 14 35 10 49 18 59 C 22 59 24 53 23 48 C 22 44 27 43 32 45 Z", "yellow", sh=True, bbox=(10, 35, 32, 59), gloss=True)
+    P(g, "M 29 36 C 14 35 10 49 18 59 C 22 59 24 53 23 48 C 22 44 27 43 32 45 Z", "yellow", sh=True, bbox=(10, 35, 32, 59), gloss=True, shadow=PAPER_SHADE)
     ticks(g, [((22, 43), (23, 40.4), (26, 40.4))], "#A8601A", 0.85, w=1.7)
     I(g, Shape().disc(37, 39, 4.0), "#FFE03D")
     I(g, Shape().disc(36.5, 39.2, 2.5), "#26111F")
@@ -299,7 +299,7 @@ def _(g):
               "C 119 61 117 79 104 89 C 90 99 56 100 47 90 C 43 86 41 79 43 73 C 36 65 28 53 28 40 C 28 32 33 29 33 23 "
               "C 33 17 38 13 44 13 Z")
     P(g, swan_d, "white_fur", hem=True, sh=True, bbox=(28, 13, 118, 99), gloss=True, crown=0.58)
-    P(g, rpoly([(36, 19), (18, 29), (36, 30)], 2), "orange", sh=True, bbox=(18, 19, 37, 31))
+    P(g, rpoly([(36, 19), (18, 29), (36, 30)], 2), "orange", sh=True, bbox=(18, 19, 37, 31), shadow=PAPER_SHADE)
     I(g, rpoly([(34, 20), (41, 22.5), (34, 26)], 1), "#26111F")
     I(g, Shape().disc(41, 23, 2.6), "#26111F")
     I(g, Shape().disc(40.3, 22.2, 0.9), "#FFFFFF")
@@ -321,7 +321,7 @@ def _(g):
     P(g, goose_d, "white_fur", hem=True, sh=True, bbox=(22, 10, 120, 102), gloss=True, crown=0.56)
     ticks(g, [((100, 67), (110, 66), (118.4, 61.4)), ((99, 74.6), (109, 74), (116.8, 70.4)), ((97, 82), (106, 83), (114, 80.8))], "#94A4D6", 0.8, w=2.4, clip=goose_d)
     # Orange bill with goose knob
-    P(g, rpoly([(25, 19), (10, 25), (25, 28)], 2), "orange", sh=True, bbox=(10, 18, 26, 29))
+    P(g, rpoly([(25, 19), (10, 25), (25, 28)], 2), "orange", sh=True, bbox=(10, 18, 26, 29), shadow=PAPER_SHADE)
     I(g, Shape().disc(32, 18.5, 2.3), "#26111F")
     I(g, Shape().disc(31.3, 17.8, 0.8), "#FFFFFF")
     ticks(g, [((18, 23.6), (19.6, 22.6), (22, 22.8))], "#A83A1E", 0.8, w=1.3)
@@ -517,7 +517,7 @@ def _(g):
             "C 101 50 95 58 87 56 C 90 68 80 80 68 81 C 60 82 53 81 52 76 Z")
     P(g, near, "white_fur", hem=True, sh=True, bbox=(50, 9, 118, 82), gloss=True, crown=0.58)
     I(g, "M 66 66 Q 76 46 102 32 M 70 72 Q 80 56 95 44", "#94A4D6", w=2.2, op=0.65, clip=near)
-    P(g, rpoly([(26, 63), (14, 69), (26, 72)], 1.8), "orange", sh=True, bbox=(14, 63, 26, 72))
+    P(g, rpoly([(26, 63), (14, 69), (26, 72)], 1.8), "orange", sh=True, bbox=(14, 63, 26, 72), shadow=PAPER_SHADE)
     eye_s(g, 36, 64, 3.4)
     L(g, "M 22 69 Q 14 82 14 100", 3.4, "green", sh=False, flat=True)
     for x, y, a in ((11, 81, 55), (21, 86, -48), (10, 93, 68), (20, 98, -55), (14, 104, 90)):
@@ -621,6 +621,6 @@ def _(g):
         blush(g, 64 + s * 20, 54, 6.5, 4.4)
     eyes(g, 41, 13.5, 6.8)
     beak = "M 53 50 C 53 43.5 75 43.5 75 50 C 75 57 69 62.5 64 62.5 C 59 62.5 53 57 53 50 Z"
-    P(g, beak, "orange", sh=True, bbox=(53, 44, 75, 62), gloss=False, crown=0.8)
+    P(g, beak, "orange", sh=True, bbox=(53, 44, 75, 62), gloss=False, crown=0.8, shadow=PAPER_SHADE)
     I(g, "M 55 51.6 Q 64 55.6 73 51.6", "#B82E42", w=1.9, op=0.6, clip=beak)
     rim_all(g, op=0.4, k=(2.2, 2.6), color="#C6CEFF")

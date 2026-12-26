@@ -20,7 +20,7 @@ RAMPS["wire_c"] = dict(highlight="#C9D3EE", core="#93A2CC", falloff="#6A79A8", d
 @sym("1f6aa", "door: a wooden door with four raised panels, a gold round handle and a keyhole, set in a pearl frame with jointed steel hinges")
 def _(g):
     P(g, rr(22, 6, 84, 114, 6), "pearl", hem=True, sh=True)
-    P(g, rr(30, 12, 68, 106, 4), "wood", bbox=(30, 12, 98, 118), gloss=True)
+    P(g, rr(30, 12, 68, 106, 4), "wood", shadow=PAPER_SHADE, bbox=(30, 12, 98, 118), gloss=True)
     for x, y in ((38, 20), (68, 20), (38, 68), (68, 68)):
         P(g, rr(x, y, 24, 40 if y == 20 else 40, 4), "sand", sh=False, flat=False)
     P(g, circ(91, 64, 6), "gold", sh=True)
@@ -82,11 +82,11 @@ def _(g):
     P(g, rr(8, 34, 14, 78, 5), "wood", sh=True, gloss=True)
     P(g, rr(108, 66, 12, 46, 4), "wood", sh=True)
     P(g, rr(14, 72, 104, 18, 5), "wood", sh=True)
-    P(g, rr(20, 54, 94, 24, 8), "pearl", hem=True, sh=True)
+    P(g, rr(20, 54, 94, 24, 8), "pearl", hem=True, sh=True, shadow=RAMPS["wood"]["deep"])
     P(g, "M 44 56 H 112 Q 118 56 118 62 V 80 H 44 Z", "blue", sh=True, bbox=(44, 56, 118, 80), gloss=True)
     I(g, "M 56.4 56 V 80 H 44 V 56 Z", "#1D4BB8", op=0.35)
     I(g, "M 55 56 V 80 H 44 V 56 Z", "#8FD0FF")
-    P(g, rr(22, 46, 28, 18, 8), "pink", sh=True, gloss=True)
+    P(g, rr(22, 46, 28, 18, 8), "pink", sh=True, shadow=PAPER_SHADE, gloss=True)
     P(g, rr(14, 88, 8, 24, 3), "wood", sh=False)
 
 
@@ -170,12 +170,12 @@ def _(g):
     L(g, "M 22 68 V 22 Q 22 14 30 14 H 40 Q 48 14 48 22 V 26", 7, "gold", sh=True)
     for x in (28, 88):
         P(g, rr(x, 108, 12, 11, 4), "gold", sh=True)
-    P(g, "M 8 70 C 8 100 30 114 52 114 H 76 C 98 114 120 100 120 70 Z", "pearl", hem=True, bbox=(8, 55, 120, 114), gloss=True)
+    P(g, "M 8 70 C 8 100 30 114 52 114 H 76 C 98 114 120 100 120 70 Z", "pearl", hem=True, shadow=RAMPS["gold"]["deep"], bbox=(8, 55, 120, 114), gloss=True)
     P(g, ell(64, 70, 57, 17), "pearl", hem=True, sh=True, bbox=(7, 53, 121, 87))
     I(g, ell(64, 70, 50, 12), "#A7B2DB")
     P(g, ell(64, 72.5, 47, 9.5), "glass", sh=False, flat=True)
     foam = (Shape().disc(48, 68, 10).disc(62, 62, 11).disc(78, 67, 11).disc(91, 71, 7).disc(37, 72, 6.5))
-    P(g, foam, "pearl", hem=True, sh=True, bbox=(30, 51, 98, 79), clip="M 0 0 H 128 V 70 C 114 84 14 84 0 70 Z")
+    P(g, foam, "pearl", hem=True, sh=True, shadow=PAPER_SHADE, bbox=(30, 51, 98, 79), clip="M 0 0 H 128 V 70 C 114 84 14 84 0 70 Z")
 
 @sym("1faa4", "mouse trap: a wooden snap trap seen from above at an angle, a thick board with a coiled steel spring across its middle, the wire hammer cocked back at one end, a trigger arm and a wedge of holed cheese on the bait plate at the other")
 def _(g):
@@ -184,7 +184,9 @@ def _(g):
     top = [at(0, 0), at(0, 1), at(1, 1), at(1, 0)]
     dn = lambda p: (p[0], p[1] + H)
     whole = [top[0], top[1], top[2], dn(top[2]), dn(top[3]), dn(top[0])]
-    P(g, rpoly(whole, 3), "brown", bbox=(7, 36, 121, 112), gloss=False, crown=0.2)
+    # spec 12.10: behind the far edges the block ends under the pale top
+    far = [(x, y + 2.5) for x, y in (at(0, 0.12), top[1], at(0.9, 1))]
+    P(g, rpoly([top[0], *far, *whole[2:]], [3, 0, 3, 0, 3, 3, 3, 3]), "brown", bbox=(7, 36, 121, 112), gloss=False, crown=0.2)
     P(g, rpoly([top[0], top[3], dn(top[3]), dn(top[0])], [3, 1, 3, 3]), "wood", sh=False, bbox=(7, 50, 75, 112), gloss=False, crown=0.1)
     P(g, rpoly(top, 3), "sand", sh=False, bbox=(7, 36, 121, 96), gloss=False, crown=0.8)
     grain = " ".join("M {} {} L {} {}".format(*map(f, (*at(u0, v), *at(u1, v)))) for u0, u1, v in ((0.05, 0.4, 0.13), (0.5, 0.95, 0.09), (0.06, 0.32, 0.88), (0.55, 0.9, 0.92)))
@@ -205,7 +207,7 @@ def _(g):
     P(g, rpoly([at(0.07, 0.3, 1), at(0.07, 0.7, 1), at(0.33, 0.7, 1), at(0.33, 0.3, 1)], 1.5), "steel", sh=True, flat=True)
     # cheese wedge on the plate
     cx, cy = at(0.2, 0.5, 2)
-    P(g, rpoly([(cx - 21, cy - 9), (cx + 9, cy - 24), (cx + 19, cy - 10), (cx + 19, cy + 6), (cx - 21, cy + 6)], 2), "cheese_c", bbox=(cx - 21, cy - 24, cx + 19, cy + 6), gloss=False, crown=0.4)
+    P(g, rpoly([(cx - 21, cy - 9), (cx + 9, cy - 24), (cx + 19, cy - 10), (cx + 19, cy + 6), (cx - 21, cy + 6)], 2), "cheese_c", shadow=PAPER_SHADE, bbox=(cx - 21, cy - 24, cx + 19, cy + 6), gloss=False, crown=0.4)
     P(g, rpoly([(cx - 21, cy - 9), (cx + 19, cy - 10), (cx + 19, cy + 6), (cx - 21, cy + 6)], [1, 1, 2, 2]), "yellow", sh=False, bbox=(cx - 21, cy - 9, cx + 19, cy + 6), gloss=False)
     for dx, dy, rx, ry in ((-9, -1.5, 3.4, 3), (6, 1, 4, 3.2), (14, -5, 2, 1.8), (4, -15.5, 3.8, 2)):
         I(g, ell(cx + dx, cy + dy, rx, ry), "#C9711A", op=0.8)
@@ -237,7 +239,9 @@ def _(g):
     collar = rr(50, 24, 28, 9, 3)
     P(g, collar, "pearl", hem=True, sh=False)
     I(g, "M 55.5 22 V 34 M 64 22 V 34 M 72.5 22 V 34", "#A7B2DB", w=1.4, op=0.55, clip=collar)
-    P(g, rr(36, 30, 56, 90, 16), "pink", gloss=True)
+    # spec 12.10: the pink ends 1.5px under both edges of the label
+    tl, tr, br, bl = rr(36, 30, 56, 90, 16).split(" L ")
+    P(g, f"{tl} L {tr} L 92 61.5 H 90.5 V 92.5 H 92 L {br} L {bl[:-2]} L 36 92.5 H 37.5 V 61.5 H 36 Z", "pink", gloss=True, bbox=(36, 30, 92, 120))
     P(g, rr(36, 60, 56, 34, 0), "pearl", hem=True, sh=False)
     I(g, "M 46 72 H 82 M 46 82 H 72", "#DE3885", w=3)
 
@@ -391,7 +395,7 @@ def _(g):
     I(g, " ".join(hatches), "#8CE0A0", w=1.2, op=0.45, clip=pad)
     body = ("M 7 60 C 6 56 9 54 13 51 L 37 35 C 41 32 45 33 50 33.4 L 113 37 C 119 37.4 122 40 121 45 L 120.5 78 C 120.5 82 119 84 116 87 L 97 105 "
             "C 94 108 91 108.6 87 107.8 L 15 93 C 10 92 8.4 90 8.2 86 Z")
-    P(g, body, "wash", bbox=(6, 32, 122, 108), gloss=False, crown=0.5)
+    P(g, body, "wash", shadow=RAMPS["leafd_p"]["deep"], bbox=(6, 32, 122, 108), gloss=False, crown=0.5)
     side = "M 92 69 L 121 42 L 122 84 L 94 110 Z"
     P(g, side, "wash_d", sh=False, clip=body, bbox=(90, 40, 122, 110), gloss=False, op=0.8)
     face = "M 7 59 C 12 52 24 44 40 33 L 122 39 L 92 69 C 70 66 30 62 7 59 Z"
@@ -506,13 +510,14 @@ def _(g):
     for pts, w, op in (([(2, 2), (9, -14), (3, -33), (11, -51), (11, -65), (5, -75)], 8, 0.7), ([(0, 2), (-7, -14), (1, -31), (-7, -49), (-18, -61), (-22, -74), (-14, -84), (-2, -80)], 12, 0.95)):
         P(g, wisp_d([(x0 + x, y0 + y) for x, y in pts], w), smoke, sh=False, bbox=(x0 - 34, y0 - 70, x0 + 14, y0), gloss=False, crown=0.4, op=op)
     g.xf = R(-20, 64, 90)
-    P(g, rr(4, 81, 107, 18, 5), "pearl", hem=True, sh=False, bbox=(4, 81, 122, 99), gloss=False)
+    # spec 12.10: the paper ends under the gold band and under the ember
+    P(g, rr(43, 81, 60, 18, 0), "pearl", hem=True, sh=False, bbox=(4, 81, 122, 99), gloss=False)
     fil = "M 9 81 H 42 V 99 H 9 C 6 99 4 97 4 94 V 86 C 4 83 6 81 9 81 Z"
     P(g, fil, "orange", sh=False, bbox=(4, 81, 42, 99), gloss=False, crown=0.7)
     for x, y in ((11, 87), (18, 94), (24, 86), (31, 92), (36, 85), (13, 95), (28, 96), (20, 89)):
         I(g, ell(x, y, 1.5, 1), "#FFE9B0", op=0.75)
     P(g, rr(41, 81, 4.4, 18, 0), "gold", sh=False, flat=True)
-    P(g, rr(101, 81, 7, 18, 0), "fire", sh=False, bbox=(100, 81, 109, 99))
+    P(g, rr(101, 81, 8.5, 18, 0), "fire", sh=False, bbox=(100, 81, 109, 99))
     P(g, "M 107 81 H 115 C 119 81 122 84 121 87 C 123 90 122 94 120 96 C 119 98 117 99 115 99 H 107 C 109 95 106 92 108 89 C 109 86 106 84 107 81 Z", "rock", sh=False, bbox=(106, 81, 122, 99), gloss=False)
     g.xf = None
     glow(g, *apply(R(-20, 64, 90), 105, 90), 15, "#FF832B", 0.5)
@@ -554,7 +559,7 @@ def _(g):
     body = "M 36 40 C 22 62 28 94 52 100 H 76 C 100 94 106 62 92 40 Z"
     P(g, body, "purple", bbox=(24, 40, 104, 100), gloss=True)
     P(g, rr(26, 62, 76, 8, 0), "gold", sh=False, flat=True, clip=body)
-    P(g, rr(34, 34, 60, 10, 5), "gold", sh=True)
+    P(g, rr(34, 34, 60, 10, 5), "gold", sh=True, shadow=RAMPS["purple"]["deep"])
     P(g, "M 44 34 C 44 20 54 14 64 6 C 74 14 84 20 84 34 Z", "purple", sh=True, gloss=True)
     P(g, circ(64, 6, 4.6), "gold", sh=False)
 
@@ -599,7 +604,7 @@ def _(g):
 def _(g):
     P(g, rr(58, 70, 12, 50, 3), "wood", sh=True)
     I(g, "M 61.7 70 V 124 M 66.3 70 V 124", RAMPS["wood"]["deep"], w=1, op=0.27, clip=rr(58, 70, 12, 50, 3))
-    P(g, rr(10, 12, 108, 64, 8), "pearl", hem=True, bbox=(10, 12, 118, 76), gloss=True)
+    P(g, rr(10, 12, 108, 64, 8), "pearl", hem=True, shadow=RAMPS["wood"]["deep"], bbox=(10, 12, 118, 76), gloss=True)
     P(g, rr(18, 20, 92, 10, 4), "red", sh=False, flat=True)
     for y, x1 in ((40, 106), (52, 100), (64, 78)):
         I(g, f"M 22 {y} H {x1}", "#3B1A2E", w=3.4, op=0.75)
@@ -607,7 +612,8 @@ def _(g):
 
 @sym("1faaa", "identification card: a pearl ID card with a blue header band, a tan portrait head-and-shoulders photo on the left and several ruled data lines with a gold contact chip on the right")
 def _(g):
-    P(g, rr(6, 22, 116, 84, 10), "pearl", hem=True, bbox=(6, 22, 122, 106), gloss=True)
+    # spec 12.10: the card starts under the blue header
+    P(g, rpoly([(6, 41), (122, 41), (122, 106), (6, 106)], [0, 0, 10, 10]), "pearl", hem=True, bbox=(6, 22, 122, 106), gloss=True)
     P(g, "M 6 32 Q 6 22 16 22 H 112 Q 122 22 122 32 V 44 H 6 Z", "blue", sh=False, flat=True)
     P(g, rr(16, 54, 36, 42, 5), "glass", sh=False)
     P(g, circ(34, 69, 9), "skin", sh=False)

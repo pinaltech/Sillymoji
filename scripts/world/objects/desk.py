@@ -14,6 +14,11 @@ def round_top(x, y, w, h, r):
             f"C {x + w - k} {y} {x + w} {y + k} {x + w} {y + r} V {y + h} Z")
 
 
+def round_bottom(x, y, w, h, r):
+    """Cut square at the top, for paper that ends under a header strip (spec 12.10)."""
+    return rpoly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], [0, 0, r, r])
+
+
 def lines(g, x0, x1, ys, color=PAGE, w=2.4, op=1.0):
     for y in ys:
         I(g, f"M {x0} {y} H {x1}", color, w=w, op=op)
@@ -64,9 +69,9 @@ def tray(g, arrow):
     P(g, rr(14, 76, 100, 36, 10), "blue", sh=True, gloss=True)
     P(g, rr(34, 88, 60, 8, 4), "plum", sh=False, flat=True)
     if arrow == "up":
-        P(g, Shape().stroke("M 64 40 V 20", 7).fill(rpoly([(64, 6), (50, 24), (78, 24)], 4)), "green", sh=True)
+        P(g, Shape().stroke("M 64 40 V 20", 7).fill(rpoly([(64, 6), (50, 24), (78, 24)], 4)), "green", sh=True, shadow=PAPER_SHADE)
     else:
-        P(g, Shape().stroke("M 64 8 V 28", 7).fill(rpoly([(64, 42), (50, 24), (78, 24)], 4)), "red", sh=True)
+        P(g, Shape().stroke("M 64 8 V 28", 7).fill(rpoly([(64, 42), (50, 24), (78, 24)], 4)), "red", sh=True, shadow=PAPER_SHADE)
 
 
 sym("1f4e4", "outbox tray: a blue-fronted tray holding a pearl letter with a green arrow pointing up and out of it")(lambda g: tray(g, "up"))
@@ -75,8 +80,9 @@ sym("1f4e5", "inbox tray: a blue-fronted tray holding a pearl letter with a red 
 
 @sym("1f4e6", "package: a cardboard box in three-quarter view with a pale lit top, a tan front and a darker right side, a brown packing tape strip and a pearl shipping label")
 def _(g):
-    P(g, poly_d([(12, 48), (84, 48), (84, 116), (12, 116)]), "sand", bbox=(12, 48, 84, 116))
-    P(g, poly_d([(84, 48), (116, 32), (116, 100), (84, 116)]), "wood", sh=False, bbox=(84, 34, 116, 116))
+    # front and side run 1.5px under the face drawn next: butted edges let the background through as a hairline
+    P(g, poly_d([(12, 48), (15.5, 46.5), (85.5, 46.5), (85.5, 115.2), (84, 116), (12, 116)]), "sand", bbox=(12, 48, 84, 116))
+    P(g, poly_d([(84, 48), (84, 46.5), (112.5, 32.25), (116, 32), (116, 100), (84, 116)]), "wood", sh=False, bbox=(84, 34, 116, 116))
     P(g, poly_d([(12, 48), (44, 32), (116, 32), (84, 48)]), "cream", sh=False, bbox=(12, 32, 116, 48))
     P(g, poly_d([(40, 48), (54, 48), (86, 33), (72, 33)]), "wood", sh=False, flat=True)
     P(g, rr(40, 48, 14, 24, 0), "wood", sh=False, flat=True)
@@ -91,7 +97,8 @@ MOUTH = "M 22 86 V 60 C 22 44 28 38 35 38 C 42 38 44 46 44 60 V 86 Z"
 def mailbox(g, open_, flag_up):
     P(g, rr(60, 82, 12, 36, 3), "wood", sh=True)
     body = "M 22 86 V 60 C 22 42 36 34 54 34 H 100 Q 114 34 114 48 V 86 Z"
-    P(g, body, "blue", bbox=(22, 34, 114, 86), gloss=True)
+    # spec 12.10: behind the open mouth the blue ends 1.5px inside the plum
+    P(g, "M 42 86 V 84.5 H 23.5 V 50 L 24.47 48.34 C 29.25 38.5 40.5 34 54 34 H 100 Q 114 34 114 48 V 86 Z" if open_ else body, "blue", bbox=(22, 34, 114, 86), gloss=True)
     I(g, "M 44 80 H 116", "#2D32A6", w=1.6, op=0.4, clip=body)
     if open_:
         P(g, MOUTH, "plum", sh=False, flat=True)
@@ -100,7 +107,7 @@ def mailbox(g, open_, flag_up):
         I(g, door, "#6B7BE8", w=3, op=0.45, clip=door)
         if flag_up:
             env = rr(7, 54, 34, 22, 2.5)
-            P(g, env, "pearl", hem=True, sh=True, bbox=(7, 54, 41, 76))
+            P(g, env, "pearl", hem=True, sh=True, shadow=RAMPS["plum"]["deep"], bbox=(7, 54, 41, 76))
             I(g, "M 5 53 L 24 67 L 43 53", PAGE, w=2.0, clip=env)
     else:
         P(g, MOUTH, "blue", sh=False, flat=True)
@@ -194,7 +201,7 @@ def _(g):
     nib = "M 55 75 H 73 C 72 92 68 104 64 118 C 60 104 56 92 55 75 Z"
     P(g, nib, "gold", sh=True, bbox=(54, 78, 74, 118), gloss=True)
     I(g, "M 64 88 V 120", "#A64E29", w=1.8, clip=nib)
-    P(g, "M 54 60 H 74 V 76 Q 74 78 72 78 H 56 Q 54 78 54 76 Z", "pearl", hem=True, sh=True)
+    P(g, "M 54 60 H 74 V 76 Q 74 78 72 78 H 56 Q 54 78 54 76 Z", "pearl", hem=True, sh=True, shadow=RAMPS["gold"]["deep"])
     P(g, rr(50, 56, 28, 8, 3), "gold", sh=False)
     P(g, circ(64, 88, 3), "plum", sh=False, flat=True)
     g.xf = None
@@ -208,7 +215,7 @@ def _(g):
     P(g, rr(72, 12, 4, 34, 2), "steel", sh=False)
     P(g, poly_d([(56, 88), (72, 88), (64, 116)]), "steel", sh=True)
     grip = "M 54 78 H 74 V 87 Q 74 90 71 90 H 57 Q 54 90 54 87 Z"
-    P(g, grip, "pearl", hem=True, sh=True)
+    P(g, grip, "pearl", hem=True, sh=True, shadow=RAMPS["blue"]["deep"])
     I(g, "M 52 82 H 76 M 52 86 H 76", PAGE, w=1.3, op=0.9, clip=grip)
     P(g, circ(64, 116, 2.4), "plum", sh=False, flat=True)
     g.xf = None
@@ -220,7 +227,8 @@ def _(g):
     g.xf = R(45, 64, 64)
     P(g, "M 56.4 7 Q 56.5 4 59.5 4 H 68.5 Q 71.5 4 71.6 7 L 74 62 H 54 Z", "red", sh=True, gloss=True)
     head = "M 54 78 H 74 C 74 100 70 112 64 124 C 58 112 54 100 54 78 Z"
-    P(g, head, "pearl", hem=True, sh=True)
+    # spec 12.10: the bristles end 1.5px under the paint
+    P(g, "M 54 78 H 74 C 74 87.24 73.29 94.72 72.03 101.17 Q 64 97.5 55.97 101.17 C 54.71 94.72 54 87.24 54 78 Z", "pearl", hem=True, sh=True, bbox=(54, 78, 74, 124))
     I(g, "M 60 78 Q 59.6 92 61.5 104 M 68 78 Q 68.4 92 66.5 104", PAGE, w=1.1, op=0.7)
     P(g, "M 50 99 Q 64 91 78 99 V 126 H 50 Z", "blue", sh=False, clip=head, bbox=(55, 94, 73, 124))
     ferrule = rr(54, 58, 20, 22, 3)
@@ -233,7 +241,9 @@ def _(g):
 def _(g):
     g.place = (1.25, 0, 0, 1.25, 64 - 1.25 * 66.5, 64 - 1.25 * 62)
     g.xf = R(45, 64, 64)
-    P(g, round_top(54, 8, 20, 86, 3), "red", sh=True, gloss=True, bbox=(54, 8, 74, 92))
+    # spec 12.10: the wax ends 1.5px under both edges of the wrapper
+    wax = round_top(54, 8, 20, 86, 3).replace("M 54 94 ", "M 54 94 V 62.5 H 55.5 V 25.5 H 54 ").replace("V 94 Z", "V 25.5 H 72.5 V 62.5 H 74 V 94 Z")
+    P(g, wax, "red", sh=True, gloss=True, bbox=(54, 8, 74, 92))
     wrapper = rr(54, 24, 20, 40, 0)
     P(g, wrapper, "pearl", hem=True, sh=False)
     I(g, "M 52 33 H 76 M 52 55 H 76", "#C9164B", w=3, op=0.8, clip=wrapper)
@@ -243,7 +253,7 @@ def _(g):
 
 @sym("1f4dd", "memo: a pearl notepad page with an orange binding strip and ruled text lines, and a yellow pencil resting diagonally across the lower right with a pink eraser")
 def _(g):
-    P(g, rr(14, 10, 86, 108, 8), "pearl", hem=True, bbox=(14, 10, 100, 118))
+    P(g, round_bottom(14, 23, 86, 95, 8), "pearl", hem=True, bbox=(14, 10, 100, 118))
     P(g, round_top(14, 10, 86, 16, 8), "orange", sh=False, flat=True)
     lines(g, 26, 88, (42, 56, 70, 84, 98))
     g.xf = mm(T(26, 18), mm(R(45, 64, 64), S(0.62, 0.62, 64, 64)))
@@ -288,10 +298,10 @@ def folder(g, open_):
     foot = "V 100 Q 118 108 110 108 H 18 Q 10 108 10 100 Z" if open_ else "V 53.5 H 10 Z"   # the closed front hides the foot
     P(g, f"M 10 28 Q 10 20 18 20 H 46 L 56 30 H 110 Q 118 30 118 38 {foot}", "gold", bbox=(10, 20, 118, 108), sh=True, shine=False)
     if open_:
-        P(g, rr(18, 42, 92, 40, 4), "pearl", hem=True, sh=True)
+        P(g, rr(18, 42, 92, 40, 4), "pearl", hem=True, sh=True, shadow=RAMPS["gold"]["deep"])
         P(g, rpoly([(22, 54), (126, 54), (112, 108), (8, 108)], 7), "yellow", bbox=(8, 54, 126, 108), gloss=True, sh=True)
     else:
-        P(g, rr(16, 39, 96, 40, 3), "pearl", hem=True, sh=True)
+        P(g, rr(16, 39, 96, 40, 3), "pearl", hem=True, sh=True, shadow=RAMPS["gold"]["deep"])
         P(g, rr(10, 46, 108, 62, 8), "yellow", bbox=(10, 40, 118, 108), gloss=True, sh=True)
 
 
@@ -313,14 +323,15 @@ def binder_ring(g, x, y0, y1, w, hole="#A3163F"):
 
 
 def cal(g, num, spiral=False, tear=False):
+    # spec 12.10: the paper starts under the red header, not at its outline
     if tear:
         # Subtle under-page visible behind the curled bottom-right corner
-        P(g, rr(12, 16, 104, 98, 10), "storm", hem=True, bbox=(12, 16, 116, 114))
+        P(g, round_bottom(12, 41, 104, 73, 10), "storm", hem=True, bbox=(12, 16, 116, 114))
         # Main front sheet with cut bottom-right corner where page curls up
-        sheet = "M 22 16 H 106 Q 116 16 116 26 V 86 L 88 114 H 22 Q 12 114 12 104 V 26 Q 12 16 22 16 Z"
-        P(g, sheet, "pearl", hem=True, bbox=(12, 16, 116, 114), gloss=True)
+        sheet = "M 12 41 H 116 V 86 L 88 114 H 22 Q 12 114 12 104 Z"
+        P(g, sheet, "pearl", hem=True, shadow=PAPER_SHADE, bbox=(12, 16, 116, 114), gloss=True)
     else:
-        P(g, rr(12, 16, 104, 98, 10), "pearl", hem=True, bbox=(12, 16, 116, 114), gloss=True)
+        P(g, round_bottom(12, 40, 104, 74, 10), "pearl", hem=True, bbox=(12, 16, 116, 114), gloss=True)
     P(g, "M 12 26 Q 12 16 22 16 H 106 Q 116 16 116 26 V 44 H 12 Z", "red", sh=False, flat=True)
     for x in (34, 94):
         binder_ring(g, x, 8, 28, 8)
@@ -347,7 +358,7 @@ def _(g):
 
 @sym("1f5d3", "spiral calendar: a pearl calendar page with steel spiral rings along the top, a red header band and a grid of small day squares")
 def _(g):
-    P(g, rr(12, 16, 104, 98, 10), "pearl", hem=True, bbox=(12, 16, 116, 114), gloss=True)
+    P(g, round_bottom(12, 40, 104, 74, 10), "pearl", hem=True, bbox=(12, 16, 116, 114), gloss=True)
     P(g, "M 12 26 Q 12 16 22 16 H 106 Q 116 16 116 26 V 42 H 12 Z", "red", sh=False, flat=True)
     for x in range(22, 112, 12):
         binder_ring(g, x, 5.5, 26.5, 5)
@@ -364,7 +375,7 @@ def _(g):
 def _(g):
     P(g, rr(18, 24, 96, 76, 6), "storm", hem=True, sh=True)
     P(g, round_top(26, 26, 32, 16, 4), "blue", sh=True, flat=True, bbox=(26, 26, 58, 38))
-    P(g, rr(10, 34, 96, 78, 6), "pearl", hem=True, sh=True, bbox=(10, 34, 106, 112), gloss=True)
+    P(g, rr(10, 34, 96, 78, 6), "pearl", hem=True, sh=True, shadow=PAPER_SHADE, bbox=(10, 34, 106, 112), gloss=True)
     I(g, "M 18 54 H 98", "#E53650", w=2.4)
     lines(g, 18, 98, (68, 82, 96))
 

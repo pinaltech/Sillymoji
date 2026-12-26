@@ -18,10 +18,11 @@ RAMPS["wrap1"] = dict(highlight="#FFD4E6", core="#FF6EA6", falloff="#DE3885", de
 def cone(g, top=64, bot=122, hw=30):
     d = rpoly([(64 - hw, top), (64 + hw, top), (64, bot)], 5)
     P(g, d, "crust", sh=True, bbox=(64 - hw, top, 64 + hw, bot), gloss=False, crown=0.6)
+    grid = Shape()
     for k in range(-4, 5):
         x = 64 + k * 14
-        I(g, f"M {x - 14} {top - 2} L {x + 14} {top + 56}", "#B8683E", w=1.8, op=0.55, clip=d)
-        I(g, f"M {x + 14} {top - 2} L {x - 14} {top + 56}", "#B8683E", w=1.8, op=0.55, clip=d)
+        grid = grid + Shape().stroke(f"M {x - 14} {top - 2} L {x + 14} {top + 56} M {x + 14} {top - 2} L {x - 14} {top + 56}", 1.8)
+    net(g, grid, "#B8683E", 0.55, clip=d)
 
 
 @sym("1f366", "soft ice cream: a tall swirl of creamy vanilla soft-serve in four stacked tapering curls with a curled tip, sitting in a golden waffle cone with a crosshatch pattern")
@@ -71,7 +72,7 @@ def _(g):
     for k in range(5):
         x, y = 86 + k * 3.6, 12 + k * 9.4
         I(g, f"M {f(x - 12)} {f(y - 2)} L {f(x + 12)} {f(y + 4)}", "#B8683E", w=1.6, op=0.5, clip=wafer)
-    def scoop(cx, cy, r, ramp):
+    def scoop(cx, cy, r, ramp, onto=()):
         # matte scoop with a ruffled lower lip (scooper ridge)
         pts = []
         for k in range(28):
@@ -79,10 +80,12 @@ def _(g):
             rr_ = r + (2.2 if (k % 2 and math.sin(a_) > 0.3) else 0)
             pts.append((cx + rr_ * math.cos(a_), cy + rr_ * math.sin(a_)))
         sc = catmull(pts, closed=True)
-        P(g, sc, ramp, sh=True, bbox=(cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2), gloss=False, crown=0.7)
-    scoop(34, 58, 22, "choc")
-    scoop(90, 58, 22, "mint")
-    scoop(62, 44, 26, "strawice")
+        for under, rp in onto:
+            cast(g, sc, RAMPS[rp]["deep"], under)
+        P(g, sc, ramp, sh=True, bbox=(cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2), gloss=False, crown=0.7, shadow=None if onto else "auto")
+        return sc
+    choc, mint = scoop(34, 58, 22, "choc"), scoop(90, 58, 22, "mint")
+    scoop(62, 44, 26, "strawice", ((choc, "choc"), (mint, "mint")))
     ball(g, 62, 18, 8, "tomato", crown=0.6)
     I(g, "M 64 11 C 66 6 70 4 74 5", "#2F7A55", w=2.4)
     cup = "M 12 62 L 116 62 C 114 86 94 96 74 98 L 74 110 L 90 114 C 96 116 94 120 88 120 L 40 120 C 34 120 32 116 38 114 L 54 110 L 54 98 C 34 96 14 86 12 62 Z"
@@ -149,14 +152,14 @@ def _(g):
 @sym("1f382", "birthday cake: a two-tier pink and cream cake with frosting drips, three striped candles with glowing flames and sprinkles, on a pale plate")
 def _(g):
     P(g, ell(64, 112, 56, 9), "ceramic", hem=True, sh=True, bbox=(8, 103, 120, 121), gloss=False, crown=0.8)
-    P(g, rr(12, 72, 104, 40, 12), "sponge", sh=True, bbox=(12, 72, 116, 112), gloss=True, crown=0.7)
+    P(g, rr(12, 72, 104, 40, 12), "sponge", sh=True, shadow=PAPER_SHADE, bbox=(12, 72, 116, 112), gloss=True, crown=0.7)
     P(g, "M 12 84 C 12 77 17 72 24 72 L 104 72 C 111 72 116 77 116 84 C 116 92 108 94 104 90 C 100 98 90 98 88 90 C 84 98 72 98 70 90 C 66 98 54 98 52 90 C 48 98 36 98 34 90 C 30 96 20 96 18 90 C 14 92 12 90 12 84 Z", "pinkcake", sh=True, bbox=(12, 72, 116, 98), gloss=True, crown=0.8)
     P(g, rr(30, 44, 68, 32, 11), "sponge", sh=True, bbox=(30, 44, 98, 76), gloss=True, crown=0.7)
     P(g, "M 30 56 C 30 49 35 44 41 44 L 87 44 C 93 44 98 49 98 56 C 98 64 92 64 90 60 C 86 68 76 68 74 60 C 70 68 58 68 56 60 C 52 68 42 68 40 60 C 36 64 30 62 30 56 Z", "choc", sh=True, bbox=(30, 44, 98, 68), gloss=True, crown=0.8)
     for x, rp in ((46, "teal"), (64, "yellow"), (82, "pink")):
         I(g, f"M {x} 26 L {x} 18", "#6E2E2A", w=2.6)
         candle = rr(x - 3.5, 25, 7, 21, 2)
-        P(g, candle, rp, sh=True, bbox=(x - 3.5, 25, x + 3.5, 46), gloss=False)
+        P(g, candle, rp, sh=True, shadow=RAMPS["choc"]["deep"], bbox=(x - 3.5, 25, x + 3.5, 46), gloss=False)
         for y in (30, 37, 44):
             I(g, f"M {x - 6} {y + 2.6} L {x + 6} {y - 2.6}", "#FFFFFF", w=2.2, op=0.6, clip=candle)
         glow(g, x, 16, 11, "#FFB326", 0.5)
@@ -202,7 +205,7 @@ def _(g):
     P(g, topf, "white", hem=True, sh=False, bbox=(10, 36, 118, 74), gloss=False, crown=0.9)
     # strawberry + cream dollop on top
     P(g, "M 65 49 C 65 41 73 34 82 34 C 91 34 99 41 99 49 C 99 58 65 58 65 49 Z", "white", hem=True, sh=True, bbox=(65, 34, 99, 56), gloss=False, crown=0.9)
-    ball(g, 82, 26, 13, "strawb", crown=0.7)
+    ball(g, 82, 26, 13, "strawb", crown=0.7, shadow=PAPER_SHADE)
     for i in range(5):
         g.xf = R(-90 + i * 72, 82, 15)
         P(g, leaf_d(82, 15, 82, 5, 4), "leaf", sh=False, flat=True, bbox=(76, 5, 88, 15))
@@ -348,7 +351,7 @@ def _(g):
     P(g, ell(64, 108, 56, 11), "ceramic", hem=True, sh=True, bbox=(8, 97, 120, 119), gloss=False, crown=0.8)
     # truncated cone (narrow flat top, wider base) with a flat caramel top running down in drips
     body = "M 34 50 L 94 50 L 106 104 C 106 112 22 112 22 104 Z"
-    P(g, body, "pudding", sh=True, bbox=(22, 44, 106, 112), gloss=False, crown=0.8)
+    P(g, body, "pudding", sh=True, shadow=PAPER_SHADE, bbox=(22, 44, 106, 112), gloss=False, crown=0.8)
     car = "M 34 50 L 94 50 L 97 62 C 96 70 92 70 91 64 C 89 76 83 78 82 66 C 79 72 75 72 73 66 C 70 78 60 78 58 66 C 54 72 48 72 46 66 C 43 80 35 80 34 68 C 32 70 31 66 31 62 Z"
     P(g, car, "caramel", sh=True, bbox=(31, 44, 97, 80), gloss=True, crown=0.8)
     P(g, ell(64, 50, 30, 7), "caramel", sh=False, bbox=(34, 43, 94, 57), gloss=False, crown=0.95)

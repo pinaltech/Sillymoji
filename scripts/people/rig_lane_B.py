@@ -128,6 +128,20 @@ def melt_limb(c, split=0.55):
     return [tip, root]
 
 
+def _meets(hand, part, reach=2.5):
+    """Whether a hand's contact shadow lands on a garment part (local coords)."""
+    if part.kind not in ("chain", "ell"):
+        return False
+    P = part.pts if part.kind == "chain" else [(part.pts[0], part.pts[1], max(part.pts[2:4]))]
+    for x, y, r in (hand.pts if hand.kind == "chain" else [hand.pts[:3]]):
+        for (ax, ay, ar), (bx, by, br) in zip(P, P[1:] or P):
+            L2 = (bx - ax) ** 2 + (by - ay) ** 2
+            t = max(0.0, min(1.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L2)) if L2 else 0.0
+            if math.hypot(x - ax - (bx - ax) * t, y - ay - (by - ay) * t) < r + ar + (br - ar) * t + reach:
+                return True
+    return False
+
+
 SHARED_BOX_SKIP = ("skin", "skin2", "shoe", "glove")
 
 
@@ -263,6 +277,7 @@ class Figure:
                 matbox[a] = (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
         out = []
         under_els = []
+        cool = []
         run_mat, run_parts = None, []
         n = [0]
 
@@ -275,7 +290,16 @@ class Figure:
                 ssh = SkinShape(casters, pl) if len(casters) < len(run_parts) and casters else None
                 # Spec 12.8: no floating whole-glyph drop shadow; cast shadows ONLY onto layers already drawn beneath
                 smask = doc.mask(f"under-{n[0]}", "".join(under_els)) if under_els else None
-                out.extend(render_skin(doc, sh, self.mats[run_mat], f"r{n[0]}",
+                pal = self.mats[run_mat]
+                if run_mat in ("skin", "skin2"):
+                    # spec 12.8: the orange shade of a hand glows on plum or violet trousers, so it takes theirs
+                    hands = [p for p in run_parts if getattr(p, "hand", False)]
+                    cloth = next((c for c, q in cool if any(_meets(h, q) for h in hands)), None)
+                    if cloth:
+                        pal = dict(pal, cast=(cloth["shadow"], cloth["shadow2"]))
+                elif run_mat in ("pants", "pants2") and self.mats[run_mat]["shadow"][1:3] < self.mats[run_mat]["shadow"][5:7]:
+                    cool.extend((self.mats[run_mat], p) for p in run_parts)
+                out.extend(render_skin(doc, sh, pal, f"r{n[0]}",
                                        shadow=bool(smask), shadow_mask=smask, shadow_k=0.72, bbox=matbox.get(run_mat),
                                        shadow_shape=ssh))
                 under_els.append(sh.all_els("#FFFFFF"))

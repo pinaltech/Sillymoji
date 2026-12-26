@@ -68,8 +68,13 @@ def ortho(pts, lon0, lat0):
     return out
 
 
-def globe(g, lon0, lat0, conts, waters=()):
-    P(g, OCEAN, "blue", bbox=(8, 8, 120, 120), crown=0.5)
+def globe(g, lon0, lat0, conts, waters=(), limb=None):
+    # `limb`: the angles between which land reaches the rim; the ocean ends 1.5 under it there (spec 12.10)
+    ocean = OCEAN
+    if limb:
+        a0, a1 = limb
+        ocean = f"{arc(64, 64, 56, a1, a0 + 360)} {arc(64, 64, 54.5, a0, a1).replace('M', 'L', 1)} Z"
+    P(g, ocean, "blue", bbox=(8, 8, 120, 120), crown=0.5)
     for pts, ramp in conts:
         # stroke width 1.6 rounds the coast corners that catmull leaves tight
         shape = Shape().stroke(catmull(ortho(pts[0], lon0, lat0)), pts[1]) if isinstance(pts, tuple) else Shape().fill(blob(ortho(pts, lon0, lat0)), 1.6)
@@ -88,7 +93,7 @@ def globe(g, lon0, lat0, conts, waters=()):
 @sym("1f30d", "globe showing Europe and Africa: a blue sphere with green Africa below lime Europe and Asia, the Red Sea, Black Sea and Caspian open between them")
 def _(g):
     globe(g, 17, 14, [(EURASIA, "lime"), (SCANDINAVIA, "lime"), (BRITAIN, "lime"), (AFRICA, "green"), (MADAGASCAR, "green")],
-          (RED_SEA, BLACK_SEA, CASPIAN))
+          (RED_SEA, BLACK_SEA, CASPIAN), limb=(-76.5, -8.5))
 
 
 @sym("1f30e", "globe showing the Americas: a blue sphere with green North America, Cuba and Hispaniola above a lime South America")
@@ -99,7 +104,7 @@ def _(g):
 @sym("1f30f", "globe showing Asia and Australia: a blue sphere with a large green Asia, the island chains of Indonesia, the Philippines and Japan, and lime Australia and New Zealand")
 def _(g):
     globe(g, 116, 8, [(EURASIA, "green"), (JAPAN_FAR, "green"), (BORNEO, "green"), (SUMATRA, "green"), (JAVA, "green"),
-                      (SULAWESI, "green"), (LUZON, "green"), (MINDANAO, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime"), (NZ_NORTH, "lime"), (NZ_SOUTH, "lime")])
+                      (SULAWESI, "green"), (LUZON, "green"), (MINDANAO, "green"), (NEW_GUINEA, "lime"), (AUSTR, "lime"), (NZ_NORTH, "lime"), (NZ_SOUTH, "lime")], limb=(-143, -118))
 
 
 @sym("1f310", "globe with meridians: a blue sphere crossed by bold white latitude and longitude lines")
@@ -126,7 +131,7 @@ def _(g):
         I(g, f"M {x} 22 V 106", "#2B62F0", w=1.8, op=0.25, clip=c)
         I(g, f"M {x + 1.5} 22 V 106", "#FFFFFF", w=1.6, op=0.45, clip=c)
     I(g, "M 50 77 Q 60 67 70 74 Q 84 83 96 50", "#FF4545", w=2.2, op=0.9, clip=c)
-    P(g, "M 96 52 C 92 45 84 40 84 31 C 84 24 89 19 96 19 C 103 19 108 24 108 31 C 108 40 100 45 96 52 Z", "red", sh=True, bbox=(84, 19, 108, 52))
+    P(g, "M 96 52 C 92 45 84 40 84 31 C 84 24 89 19 96 19 C 103 19 108 24 108 31 C 108 40 100 45 96 52 Z", "red", sh=True, bbox=(84, 19, 108, 52), shadow=PAPER_SHADE)
     I(g, Shape().disc(96, 31, 4.4), "#FBFAFF")
 
 
@@ -193,7 +198,10 @@ def _(g):
         win = (x + (9 if x == 10 else 13), 90, 10, 14)
         windows(g, [win], r=5)
         mullions(g, [win], transom=True)
-    P(g, "M 43 50 H 85 Q 88 50 88 53 V 116 H 40 V 53 Q 40 50 43 50 Z", "cream")
+    nave = "M 43 50 H 85 Q 88 50 88 53 V 116 H 40 V 53 Q 40 50 43 50 Z"
+    for ramp, clip in (("red", rpoly([(82, 82), (122, 82), (102, 62)], 3)), ("cream", "M 80 82 H 118 V 116 H 80 Z")):
+        soft(g, Shape().fill(nave).tf(T(1, 1.8)), RAMPS[ramp]["deep"], 0.22, 1.6, clip=clip)
+    P(g, nave, "cream", shadow=None)
     P(g, rr(52, 34, 24, 24, 2), "cream")
     P(g, Shape().fill(rr(62.0, 6, 4.0, 18, 1.5)).fill(rr(58, 9.5, 12, 3.6, 1.5)), "gold", sh=False, bbox=(58, 6, 70, 20))
     spire = rpoly([(48, 38), (80, 38), (64, 19)], 2.5)
@@ -243,7 +251,7 @@ def _(g):
         P(g, ell(x, 61, 7.5, 3.4), "gold", sh=False)
         P(g, drop_d(x, 55.5, 3.2), "gold", sh=False)
     tower = "M 33 100 C 35 66 48 52 53 27 H 75 C 80 52 93 66 95 100 Z"
-    P(g, tower, "orange", bbox=(33, 27, 95, 100), gloss=True)
+    P(g, tower, "orange", bbox=(33, 27, 95, 100), gloss=True, shadow=PAPER_SHADE)
     I(g, "M 64 26 C 55 48 52 62 50 100 H 78 C 76 62 73 48 64 26 Z", "#FFFFFF", op=0.16, clip=tower)
     for y in (42, 57, 72):
         I(g, f"M 30 {y} Q 64 {y + 5} 98 {y}", "#FFE03D", w=3.4, op=0.9, clip=tower)
@@ -399,18 +407,18 @@ def _(g):
     edge = [bez((74, 36), (85, 56), (96, 98), (114, 116), t / 20) for t in range(9)]
     facets(g, (ridge(66, 34, 80, 78)[:4] + edge[::-1] + [(71, 34)],), cap, "#8FA2E0", 0.35)
     bank = bank_d(((16.5, 111.5, 8.5), (23, 106, 12), (43, 103, 13), (63, 108, 11), (83, 102, 14), (104, 107, 12), (111.5, 111.5, 8.5)))
-    P(g, bank, "pearl", hem=True, sh=True, bbox=(8, 88, 120, 120))
+    P(g, bank, "pearl", hem=True, sh=True, bbox=(8, 88, 120, 120), shadow=RAMPS["blue"]["deep"])
 
 
 @sym("1f3d5", "camping: a tall orange tent with a dark open flap beside a green pine tree and a campfire on grassy ground")
 def _(g):
     P(g, ell(64, 105, 56, 13), "green", bbox=(8, 92, 120, 118))
-    P(g, rpoly([(8, 106), (41, 16), (76, 106)], 7), "orange", bbox=(8, 16, 76, 106), gloss=True)
+    P(g, rpoly([(8, 106), (41, 16), (76, 106)], 7), "orange", bbox=(8, 16, 76, 106), gloss=True, shadow=RAMPS["green"]["deep"])
     P(g, rpoly([(41, 46), (23, 106), (59, 106)], 3), "plum", sh=False, flat=True)
     P(g, rr(96, 86, 8, 18, 2), "wood", sh=False)
     for y, w, h in ((90, 40, 32), (68, 33, 28), (46, 25, 26)):
         P(g, rpoly([(100, y - h), (100 + w / 2, y), (100 - w / 2, y)], 4), "green", sh=True)
-    L(g, "M 65 116 L 89 108 M 65 108 L 89 116", 5.4, "wood", sh=True)
+    L(g, "M 65 116 L 89 108 M 65 108 L 89 116", 5.4, "wood", sh=True, shadow=RAMPS["green"]["deep"])
     P(g, drop_d(77, 99, 10), "flame", sh=False, flat=True)
     P(g, drop_d(77, 103, 5.4), "fire", sh=False, flat=True)
 
@@ -426,11 +434,16 @@ def _(g):
     I(g, "M 0 96 C 24 80 62 80 90 88 C 104 92 118 90 128 86", "#E6FCFF", w=5, op=0.9, clip=CARD)
     P(g, "M 0 96 C 24 80 62 80 90 88 C 104 92 118 90 128 86 V 120 H 0 Z", "sand", sh=False, clip=CARD, bbox=(10, 82, 118, 116))
     soft(g, ell(66, 101, 17, 4.5), "#A8702E", 0.55, 1.6, clip=CARD)
+    # the canopy shades sky and pole each in its own colour; without it the white panels fade into the sky
+    tilt = mm(T(48, 42), R(-15, 0, 0))
+    dome = "M -37 10 C -37 -14 -20 -24 0 -24 C 20 -24 37 -14 37 10 Q 28 3 19 9 Q 9.5 3 0 9 Q -9.5 3 -19 9 Q -28 3 -37 10 Z"
+    shade = Shape().fill(dome).tf(mm(T(1, 1.8), tilt))
+    soft(g, shade, RAMPS["blue"]["deep"], 0.22, 1.6, clip=CARD)
     L(g, "M 50 40 L 66 101", 5.5, "wood", sh=False)
     P(g, ell(66, 102, 9, 3.6), "sand", sh=False)
-    g.xf = mm(T(48, 42), R(-15, 0, 0))
-    dome = "M -37 10 C -37 -14 -20 -24 0 -24 C 20 -24 37 -14 37 10 Q 28 3 19 9 Q 9.5 3 0 9 Q -9.5 3 -19 9 Q -28 3 -37 10 Z"
-    P(g, dome, "red", bbox=(-37, -24, 37, 10), sh=True)
+    soft(g, shade, RAMPS["wood"]["deep"], 0.22, 1.6, clip="M 47.3 40.7 L 52.7 39.3 L 68.7 100.3 L 63.3 101.7 Z")
+    g.xf = tilt
+    P(g, dome, "red", bbox=(-37, -24, 37, 10), sh=True, shadow=None)
     for x0, x1 in ((-19, -6), (6, 19)):
         P(g, f"M 0 -24 Q {x1 * 1.35} -16 {x1} 14 L {x0} 14 Q {x0 * 1.35} -16 0 -24 Z", "pearl", sh=False, clip=dome, flat=True)
     P(g, circ(0, -25, 3.2), "steel", sh=False)
@@ -711,14 +724,18 @@ def _(g):
     horse = smooth_d([(37, 21), (46, 24), (54, 38), (66, 51), (84, 51), (98, 56), (102, 68), (94, 80), (74, 79), (56, 83), (42, 79), (36, 66),
                       (38, 50), (32, 48), (24, 52), (17, 49), (17, 42), (26, 32), (33, 24)], closed=True)
     P(g, rpoly([(35, 27), (36, 12), (45, 26)], 2), "pearl", hem=True, sh=False)
-    P(g, horse, "pearl", hem=True, bbox=(16, 20, 102, 84))
-    L(g, "M 43 22 C 51 28 55 42 63 50", 7.5, "pink", sh=True)
+    P(g, horse, "pearl", hem=True, bbox=(16, 20, 102, 84), shadow=RAMPS["gold"]["deep"])
+    L(g, "M 43 22 C 51 28 55 42 63 50", 7.5, "pink", sh=True, shadow=PAPER_SHADE)
     I(g, ell(31, 34, 2.3, 2.9), INKC)
     I(g, Shape().disc(20.5, 44.5, 1.2), "#8794C8")
     I(g, "M 23 48.5 Q 26 48 28 46", "#8794C8", w=1.6)
+    saddle = "M 60 50 Q 72 54 84 48 Q 88 48 87 54 Q 84 65 72 65 Q 60 65 58 55 Q 57 50 60 50 Z"
+    shade = Shape().fill(saddle).tf(T(1.1, 1.9))
+    soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=horse)
     L(g, "M 72 56 V 86", 4, "red", sh=False, clip=horse, bbox=(57, 47, 88, 82))
     L(g, "M 62 55 Q 50 64 34 63", 3, "red", sh=False, clip=horse)
-    P(g, "M 60 50 Q 72 54 84 48 Q 88 48 87 54 Q 84 65 72 65 Q 60 65 58 55 Q 57 50 60 50 Z", "red", sh=True, bbox=(57, 47, 88, 66))
+    soft(g, shade, RAMPS["red"]["deep"], 0.22, 1.6, clip="M 70 56 H 74 V 80 H 70 Z")
+    P(g, saddle, "red", sh=True, bbox=(57, 47, 88, 66), shadow=None)
     g.xf = None
 
 
@@ -758,12 +775,12 @@ def _(g):
         a = math.radians(i * 45 + 22.5)
         sh_.line(64, 58, 64 + 44 * math.cos(a), 58 + 44 * math.sin(a), 2.6)
     P(g, sh_, "steel", sh=False, flat=True)
-    L(g, circle_d(64, 58, 44), 6, "red", bbox=(14, 8, 114, 108), sh=True)
+    L(g, circle_d(64, 58, 44), 6, "red", bbox=(14, 8, 114, 108), sh=True, shadow=RAMPS["steel"]["deep"])
     cols = ("yellow", "blue", "pink", "green", "orange", "purple", "yellow", "teal")
     for i in range(8):
         a = math.radians(i * 45 + 22.5)
         x, y = 64 + 44 * math.cos(a), 58 + 44 * math.sin(a)
-        P(g, rr(x - 7, y - 1, 14, 12, 4), cols[i], sh=True, flat=True)
+        P(g, rr(x - 7, y - 1, 14, 12, 4), cols[i], sh=True, flat=True, shadow=RAMPS["red"]["deep"])
         I(g, rr(x - 4.6, y + 1.8, 9.2, 4.2, 1.4), "#FBFAFF", op=0.75)
     P(g, circ(64, 58, 8), "gold", sh=False)
 
@@ -814,11 +831,15 @@ def _(g):
 def _(g):
     P(g, rr(14, 74, 100, 42, 4), "red", bbox=(14, 74, 114, 116))
     body = rr(14, 74, 100, 42, 4)
+    # the roof shades the red cloth and the white stripes each in its own colour
+    roof = rpoly([(4, 80), (64, 24), (124, 80)], 4)
+    shade = Shape().fill(roof).tf(T(1, 1.8))
+    soft(g, shade, RAMPS["red"]["deep"], 0.22, 1.6, clip=body)
     # nine stripes: an odd count keeps both halves alike and puts one stripe behind the door
     for i in range(1, 9, 2):
         P(g, rr(14 + i * 100 / 9, 74, 100 / 9, 42, 0), "pearl", sh=False, clip=body, flat=True)
-    roof = rpoly([(4, 80), (64, 24), (124, 80)], 4)
-    P(g, roof, "red", bbox=(4, 24, 124, 80), gloss=True)
+    soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=" ".join(rr(14 + i * 100 / 9, 74, 100 / 9, 42, 0) for i in range(1, 9, 2)))
+    P(g, roof, "red", bbox=(4, 24, 124, 80), gloss=True, shadow=None)
     for i in range(1, 9, 2):
         x0, x1 = 4 + i * 120 / 9, 4 + (i + 1) * 120 / 9
         P(g, poly_d([(64, 24), (x1, 84), (x0, 84)]), "pearl", sh=False, clip=roof, flat=True)

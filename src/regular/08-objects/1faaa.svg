@@ -3,7 +3,7 @@
   <desc id="desc-1faaa">Sillymoji identification card: a pearl ID card with a blue header band, a tan portrait head-and-shoulders photo on the left and several ruled data lines with a gold contact chip on the right</desc>
 
   <defs>
-    <clipPath id="s1faaa-p0-mask"><path d="M 6 32 C 6 26.4 10.4 22 16 22 L 112 22 C 117.6 22 122 26.4 122 32 L 122 96 C 122 101.6 117.6 106 112 106 L 16 106 C 10.4 106 6 101.6 6 96 Z" /></clipPath>
+    <clipPath id="s1faaa-p0-mask"><path d="M 6 41 C 6 41 6 41 6 41 L 122 41 C 122 41 122 41 122 41 L 122 96 C 122 101.6 117.6 106 112 106 L 16 106 C 10.4 106 6 101.6 6 96 Z" /></clipPath>
     <radialGradient id="s1faaa-p0-base" gradientUnits="userSpaceOnUse" cx="58.2" cy="50.56" r="85.84" fx="40.8" fy="32.08"><stop offset="0%" stop-color="#FBFAFF" /><stop offset="26%" stop-color="#FBFAFF" /><stop offset="58%" stop-color="#EFF1FB" /><stop offset="86%" stop-color="#E6EAF8" /><stop offset="100%" stop-color="#D2D8F0" /></radialGradient>
     <radialGradient id="s1faaa-p0-bounce" gradientUnits="userSpaceOnUse" cx="64" cy="108.52" r="53.36"><stop offset="0%" stop-color="#DDE3F3" stop-opacity="0.70" /><stop offset="50%" stop-color="#DDE3F3" stop-opacity="0.30" /><stop offset="100%" stop-color="#DDE3F3" stop-opacity="0" /></radialGradient>
     <clipPath id="s1faaa-p1-mask"><path d="M 6 32 Q 6 22 16 22 H 112 Q 122 22 122 32 V 44 H 6 Z" /></clipPath>
@@ -28,7 +28,7 @@
   </defs>
 
   <g id="layer-p0">
-    <g clip-path="url(#s1faaa-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p0-bounce)" /><path d="M 6 32 C 6 26.4 10.4 22 16 22 L 112 22 C 117.6 22 122 26.4 122 32 L 122 96 C 122 101.6 117.6 106 112 106 L 16 106 C 10.4 106 6 101.6 6 96 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
+    <g clip-path="url(#s1faaa-p0-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p0-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p0-bounce)" /><path d="M 6 41 C 6 41 6 41 6 41 L 122 41 C 122 41 122 41 122 41 L 122 96 C 122 101.6 117.6 106 112 106 L 16 106 C 10.4 106 6 101.6 6 96 Z" fill="none" stroke="#A7B2DB" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.38" /></g>
   </g>
   <g id="layer-p1">
     <g clip-path="url(#s1faaa-p1-mask)"><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p1-base)" /><rect x="0" y="0" width="128" height="128" fill="url(#s1faaa-p1-bounce)" /></g>

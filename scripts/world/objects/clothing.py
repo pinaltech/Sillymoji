@@ -117,7 +117,8 @@ def _(g):
 @sym("1f456", "jeans: blue denim trousers with a dark waistband, belt loops, a button, a stitched fly, curved front pockets and stitched hems")
 def _(g):
     legs = "M 30 10 H 98 L 106 118 H 70 L 64 54 L 58 118 H 22 Z"
-    P(g, legs, "blue", bbox=(22, 10, 106, 118), gloss=True)
+    # spec 12.10: the blue cloth starts under the dark waistband
+    P(g, "M 29.15 21.5 H 98.85 L 106 118 H 70 L 64 54 L 58 118 H 22 Z", "blue", bbox=(22, 10, 106, 118), gloss=True)
     I(g, "M 64 20 V 53", "#2D32A6", w=1.8, op=0.8)
     I(g, "M 45 20 C 45 33 38 39 24 40 M 83 20 C 83 33 90 39 104 40", "#FFE03D", w=1.8, op=0.8, clip=legs)
     I(g, "M 71 20 V 40 Q 71 47 64.9 48.5", "#FFE03D", w=1.4, op=0.7)
@@ -230,7 +231,7 @@ def _(g):
     L(g, "M 79 11 L 47 68", 7, "pearl", hem=True, sh=False, clip=robe)
     I(g, "M 54 80 L 49.4 122", "#9A1240", w=2.4, op=0.45, clip=robe)
     P(g, rr(36, 64, 56, 18, 4), "gold", sh=True)
-    P(g, Shape().fill(rpoly([(64, 70), (80, 62), (80, 84), (64, 76)], 3)).fill(rpoly([(64, 70), (48, 62), (48, 84), (64, 76)], 3)), "yellow", sh=True)
+    P(g, Shape().fill(rpoly([(64, 70), (80, 62), (80, 84), (64, 76)], 3)).fill(rpoly([(64, 70), (48, 62), (48, 84), (64, 76)], 3)), "yellow", sh=True, shadow=RAMPS["gold"]["deep"])
     P(g, rr(59, 67, 10, 12, 4), "gold", sh=False)
 
 
@@ -382,7 +383,8 @@ def _(g):
     boot = ("M 54 12 C 56 34 62 48 61 62 C 60 78 46 86 30 92 C 17 97 9 102 9 109 C 9 113 12 114 17 114 H 40 "
             "C 56 114 62 101 78 97 C 87 95 95 97 101 99 C 106 88 97 78 97 64 C 97 46 105 32 106 12 Z")
     P(g, "M 77 92 L 103 94 C 102 104 99 111 99 116 Q 99 118 97 118 H 89 Q 87 118 87 116 C 87 107 83 101 77 98 Z", "plum", sh=True, flat=True)
-    P(g, boot, "brown", bbox=(9, 12, 106, 114), gloss=True)
+    # spec 12.10: the leather ends 1.5px under the sole
+    P(g, "M 54 12 C 56 34 62 48 61 62 C 60 78 46 86 30 92 C 17 97 9 102 9 109 L 9.2 110.5 H 40 C 55 110.5 60.5 97.6 77.2 93.6 C 86.5 91.4 95 93.4 102.1 95.72 C 104.29 85.96 97 76.6 97 64 C 97 46 105 32 106 12 Z", "brown", bbox=(9, 12, 106, 114), gloss=True)
     sole = Shape().stroke("M 5 114 H 40 C 57 114 63 101 78 97.5 C 87 95.5 94 97 105 100", 10)
     P(g, sole, "plum", sh=False, flat=True, clip=boot)
     I(g, "M 93 14 C 92 36 85 48 85 66", "#54222D", w=2.2, op=0.45)

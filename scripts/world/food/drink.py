@@ -89,7 +89,7 @@ def _(g):
     glass(g, rr(34, 46, 60, 72, 18), 0.4, bbox=(34, 46, 94, 118))
     I(g, Shape().stroke(ell(64, 61, 27.2, 3.6), 1.5), "#C8C0E8", op=0.8)
     collar = rr(30, 34, 68, 18, 8)
-    P(g, collar, "pinkdrink", sh=True, bbox=(30, 34, 98, 52), gloss=True, crown=0.8)
+    P(g, collar, "pinkdrink", sh=True, shadow=PAPER_SHADE, bbox=(30, 34, 98, 52), gloss=True, crown=0.8)
     # grip ribs crowd toward the sides, as on a turned cylinder
     ribs = Shape()
     for a in (-46, -27, -9, 9, 27, 46):
@@ -133,8 +133,12 @@ def _(g):
     steam(g, 50, 34, 24, 3, 0)
     P(g, ell(64, 104, 58, 12), "ceramic", hem=True, sh=True, bbox=(6, 92, 122, 116), gloss=False, crown=0.8)
     I(g, Shape().stroke(ell(64, 103, 47, 8.2), 1.5), "#A7B2DB", op=0.6)
-    P(g, Shape().stroke("M 98 60 C 124 54 124 90 96 88", 9), "cupglaze", sh=True, bbox=(96, 54, 122, 92), gloss=False, crown=0.6)
-    P(g, "M 16 50 L 106 50 C 106 88 92 108 62 108 C 32 108 16 88 16 50 Z", "cupglaze", sh=True, bbox=(16, 50, 106, 108), gloss=True, crown=0.8)
+    cup = "M 16 50 L 106 50 C 106 88 92 108 62 108 C 32 108 16 88 16 50 Z"
+    handle = tube_outline_d([((98, 60), (124, 54), (124, 90), (96, 88))], [(0, 9), (1, 9)])
+    cast(g, cup, PAPER_SHADE, ell(64, 104, 58, 12))
+    P(g, Shape().stroke("M 98 60 C 124 54 124 90 96 88", 9), "cupglaze", sh=True, bbox=(96, 54, 122, 92), gloss=False, crown=0.6, shadow=PAPER_SHADE)
+    cast(g, cup, RAMPS["cupglaze"]["deep"], handle)
+    P(g, cup, "cupglaze", sh=True, bbox=(16, 50, 106, 108), gloss=True, crown=0.8, shadow=None)
     P(g, ell(61, 50, 45, 12), "ceramic", sh=False, bbox=(16, 38, 106, 62), gloss=False, crown=0.9)
     P(g, ell(61, 51, 39, 9), "coffee", sh=False, bbox=(22, 42, 100, 60), gloss=False, crown=0.5)
     I(g, ell(61, 51, 39, 9), "#C98A68", w=4.6, op=0.75, clip=ell(61, 51, 39, 9))
@@ -173,7 +177,7 @@ def _(g):
     I(g, "M 6 72 Q 20 80 34 72 Q 48 64 62 72 Q 76 80 90 72", "#E6F0FF", w=3, op=0.85, clip=flask)
     I(g, "M 6 80 Q 20 88 34 80 Q 48 72 62 80 Q 76 88 90 80", "#E6F0FF", w=2, op=0.6, clip=flask)
     # white ochoko cup with a cobalt janome (bullseye) visible through the clear sake
-    P(g, "M 66 78 L 118 78 C 118 102 108 116 92 116 C 76 116 66 102 66 78 Z", "ceramic", hem=True, sh=True, bbox=(66, 78, 118, 116), gloss=False, crown=0.8)
+    P(g, "M 66 78 L 118 78 C 118 102 108 116 92 116 C 76 116 66 102 66 78 Z", "ceramic", hem=True, sh=True, bbox=(66, 78, 118, 116), gloss=False, crown=0.8, shadow=RAMPS["indigo"]["deep"])
     P(g, ell(92, 78, 26, 8), "ceramic", hem=True, sh=False, bbox=(66, 70, 118, 86), gloss=False, crown=0.9)
     # open mouth: shaded far wall, then clear sake standing below the lip
     mouth = ell(92, 78.5, 22.5, 6.2)
@@ -257,18 +261,24 @@ def _(g):
     P(g, ell(64, 32, 34, 6), "glassw", op=0.25, hem=False, sh=False, bbox=(30, 26, 98, 38), gloss=False)
     I(g, open_rim(body), "#8FA6E8", w=1.9, op=0.55)
     I(g, ell(64, 32, 34, 6), "#8FA6E8", w=1.7, op=0.55)
-    L(g, "M 55 48 L 65 8", 5.2, "tomato", sh=True, flat=False)
+    # the straw and the orange slice lie over clear glass and over the drink, so each casts one shadow per surface
+    clear = "M 30 32 A 34 6 0 0 1 98 32 L 96 46 A 32 5.5 0 0 0 32 46 Z"
+    full = drink + " " + arc(64, 46, 32, 270, -90, ry=5.5) + " Z"
+    for d in (Shape().stroke("M 55 48 L 65 8", 5.2), circ(30, 32, 15.5)):
+        cast(g, d, PAPER_SHADE, clear)
+        cast(g, d, RAMPS["orangej"]["deep"], full)
+    L(g, "M 55 48 L 65 8", 5.2, "tomato", sh=True, flat=False, shadow=None)
     bands = Shape()
     for t in (0.2, 0.42, 0.64, 0.86):
         x, y = 55 + 10 * t, 48 - 40 * t
         bands = bands + Shape().fill(rr(x - 2.2, y - 2.6, 4.4, 5.2, 0.2)).tf(R(-76, x, y))
     I(g, bands, "#FFFFFF", op=0.95)
     I(g, "M 88 27 C 89 22 93 20 99 21", "#2F7A55", w=2.2)
-    ball(g, 87.5, 33, 7, "tomato", crown=0.6)
+    ball(g, 87.5, 33, 7, "tomato", crown=0.6, shadow=PAPER_SHADE)
     P(g, "M 78 14 C 90 4 110 10 116 28 Q 104 20 96 22 Q 86 16 78 14 Z", "pink", sh=True, bbox=(78, 6, 116, 28), gloss=True)
     I(g, "M 101 11 L 96 22 M 101 11 L 87 17 M 101 11 L 108 23", "#B02E6E", w=1.4, op=0.55)
     g.xf = R(-28, 30, 32)
-    P(g, circ(30, 32, 15.5), "orange", sh=True, bbox=(14, 16, 46, 48), gloss=True)
+    P(g, circ(30, 32, 15.5), "orange", sh=True, shadow=None, bbox=(14, 16, 46, 48), gloss=True)
     P(g, circ(30, 32, 12.2), "white", sh=False, bbox=(18, 20, 42, 44), flat=True)
     P(g, circ(30, 32, 10.2), "orangej", sh=False, bbox=(20, 22, 40, 42), gloss=False, crown=0.6)
     for i in range(6):
@@ -388,7 +398,7 @@ def _(g):
     P(g, rr(16, 34, 96, 12, 6), "lidplastic", hem=True, sh=True, bbox=(16, 34, 112, 46), gloss=True)
     P(g, "M 30 34 C 30 18 46 16 64 16 C 82 16 98 18 98 34 Z", "lidplastic", hem=True, sh=True, bbox=(30, 16, 98, 34), gloss=True, crown=0.9)
     I(g, ell(66, 22, 6.2, 2.2), "#5C678F", op=0.6)
-    L(g, "M 66 22 L 77 7 L 106 7", 6.2, "yellow", sh=True, flat=False)
+    L(g, "M 66 22 L 77 7 L 106 7", 6.2, "yellow", sh=True, flat=False, shadow=PAPER_SHADE)
     # square-cut bands at an even pitch on both legs of the straw (round caps read as pills)
     bands = Shape()
     for x, y, a in ((69.2, 17.6, -53.7), (74, 11.1, -53.7), (84, 7, 0), (92, 7, 0), (100, 7, 0)):
@@ -420,7 +430,7 @@ def _(g):
     P(g, dome, "glassw", op=0.45, hem=False, sh=True, bbox=(22, 18, 106, 40), gloss=False, crown=0.8)
     I(g, dome, "#8FA6E8", w=1.8, op=0.55)
     I(g, ell(75, 22, 6.2, 2.2), "#5C678F", op=0.55)
-    L(g, "M 75 22 L 79 7", 9.2, "pinkdrink", sh=True, flat=False)
+    L(g, "M 75 22 L 79 7", 9.2, "pinkdrink", sh=True, flat=False, shadow=PAPER_SHADE)
     I(g, "M 73.5 21 L 77 9", "#FFD4E6", w=2.2, op=0.85)
     I(g, "M 34 28 C 40 24 50 22 60 22", "#FFFFFF", w=3, op=0.9)
     I(g, "M 32 52 L 38 100", "#FFFFFF", w=3.6, op=0.8)

@@ -19,7 +19,7 @@ def _(g):
     P(g, "M 8 102 C 30 92 52 106 76 102 C 96 98 108 106 120 114 V 118 H 8 Z", "glass", sh=False, clip=body, bbox=(8, 92, 120, 118), op=0.85)
     foam = ("M 12 90 C 14 48 42 12 80 12 C 108 12 125 33 122 60 Q 121 71 110 74 Q 117 64 108 56 Q 106 68 95 68 Q 103 58 94 48 "
             "Q 89 57 79 55 Q 86 45 77 36 C 66 28 55 29 47 34 Q 46 43 37 43 Q 37 53 28 55 Q 28 67 20 69 Q 22 82 12 90 Z")
-    P(g, foam, dict(highlight="#FFFFFF", core="#F2F5FF", falloff="#BFC9EF", deep="#8F9FDC", bounce="#9CA8FF"), hem="#8494D6", sh=True, bbox=(12, 12, 123, 90))
+    P(g, foam, dict(highlight="#FFFFFF", core="#F2F5FF", falloff="#BFC9EF", deep="#8F9FDC", bounce="#9CA8FF"), hem="#8494D6", sh=True, bbox=(12, 12, 123, 90), shadow=RAMPS["blue"]["deep"])
     for x, y, r_ in ((100, 89, 4.6), (114, 92, 3.2)):
         P(g, drop_d(x, y, r_), "glass", sh=False)
     for x, y, r_ in ((22, 36, 4.2), (36, 18, 3.4)):
@@ -231,7 +231,8 @@ def _(g):
     blouse = ("M 42 18 Q 64 26 86 18 L 100 22 C 114 24 118 40 112 52 C 108 58 100 58 96 54 "
               "C 94 76 96 96 98 114 Q 64 118 30 114 C 32 96 34 76 32 54 "
               "C 28 58 20 58 16 52 C 10 40 14 24 28 22 Z")
-    P(g, blouse, "purple", bbox=(12, 18, 116, 118), gloss=True, crown=0.7)
+    # spec 12.10: at the neckline the purple ends under the collar
+    P(g, blouse.replace("M 42 18 Q 64 26 86 18", "M 42 18 L 43 20 Q 64 27.8 85 20 L 86 18"), "purple", bbox=(12, 18, 116, 118), gloss=True, crown=0.7)
     # Subtle sleeve gather creases
     I(g, "M 32 54 Q 34 38 29 18 M 96 54 Q 94 38 99 18 M 26 107.5 Q 64 111.5 102 107.5", "#5C249C", w=2.0, op=0.35, clip=blouse)
     # Centre placket and pearl buttons
@@ -241,7 +242,7 @@ def _(g):
     # Unified single-shape scalloped Peter Pan collar (hem traces outer silhouette only)
     collar = ("M 42 18 Q 64 26 86 18 L 90 26 C 88 34 80 38 74 34 C 70 38 66 36 64 32 "
               "C 62 36 58 38 54 34 C 48 38 40 34 38 26 Z")
-    P(g, collar, "pearl", hem=True, sh=True, bbox=(38, 18, 90, 38))
+    P(g, collar, "pearl", hem=True, sh=True, shadow=RAMPS["purple"]["deep"], bbox=(38, 18, 90, 38))
 
 
 def shoe_sole(g, d, ramp="plum"):
@@ -274,7 +275,8 @@ def _(g):
     P(g, "M 85 48 L 94 48 L 90 80 L 80 80 Z", "pink", sh=True, gloss=True)
     L(g, "M 20 90 C 18 56 52 52 53 88", 9, "pink", sh=True, bbox=(14, 58, 58, 92))
     L(g, "M 59 88 C 52 46 90 36 95 74", 9, "pink", sh=True, bbox=(54, 46, 100, 90))
-    P(g, wedge, "wood", bbox=(8, 58, 114, 110), gloss=True)
+    # spec 12.10: the wood ends 1.5px under the dark sole
+    P(g, "M 10 86 C 18 82 40 82 60 78 C 80 74 96 66 112 58 L 113.89 101.5 H 10.1 C 9.34 98.76 9.3 95.5 10 92 Z", "wood", bbox=(8, 58, 114, 110), gloss=True)
     I(g, "M 4 94 C 40 92 76 88 118 76 M 4 98.5 C 44 97.5 80 95.5 118 88", RAMPS["wood"]["deep"], w=1.2, op=0.28, clip=wedge)
     I(g, "M 11 87 C 19 83 40 83 60 79 C 80 75 96 67 111 59.5", "#FFE3C7", w=3.2)
     P(g, "M 4 100 H 120 V 114 H 4 Z", "plum", sh=False, flat=True, bbox=(8, 100, 114, 110), clip=wedge)
@@ -377,7 +379,7 @@ def _(g):
     I(g, "M 58.6 48 C 41 40.4 33.6 72.4 49.6 88.4 C 63.6 101.4 81.6 86.4 97.6 84.4", "#7A0E2E", w=3.8, op=0.55, clip=winding)
     I(g, ell(77.4, 81.4, 4, 2), "#7A0E2E", op=0.8)
     g.xf = R(-30, 72, 72)
-    P(g, f"M 69.5 36 {arc(72, 36, 2.5, 180, 360, move=False)} L 73.3 81.4 Q 72 83.4 70.7 81.4 Z", "steel", hem=True, sh=True)
+    P(g, f"M 69.5 36 {arc(72, 36, 2.5, 180, 360, move=False)} L 73.3 81.4 Q 72 83.4 70.7 81.4 Z", "steel", hem=True, sh=True, shadow=RAMPS["red"]["deep"])
     I(g, ell(72, 41, 1.3, 4), "#5C678F")
     g.xf = None
     I(g, "M 56.6 45.4 C 38 38 32 70 48 86 C 62 99 80 84 96 82 C 110 81 116 90 112 98 C 108 106 118 108 115 117", "#FF6B68", w=3.8)
@@ -415,9 +417,14 @@ def _(g):
     P(g, rpoly([(52, 104), (100, 104), (105, 121), (47, 121)], 3), "wood", sh=True)
     I(g, Shape().disc(76, 113, 4), "#6E3A26", op=0.8)
     P(g, rr(38, 98, 76, 9, 3), "wood", sh=True)
+    # the rice balls shade the tray in its own brown; on each other they keep the pearl one
+    shade = Shape()
+    for x in (54, 76, 98):
+        shade.disc(x, 87, 11.6)
+    soft(g, shade.tf(T(1, 1.8)), RAMPS["wood"]["deep"], 0.22, 1.6, clip=rr(38, 98, 76, 9, 3))
     for y, xs in ((87, (54, 76, 98)), (69, (65, 87)), (51, (76,))):
         for x in xs:
-            P(g, circ(x, y, 11.6), "pearl", hem=True, sh=True, bbox=(x - 11.6, y - 11.6, x + 11.6, y + 11.6), gloss=True)
+            P(g, circ(x, y, 11.6), "pearl", hem=True, sh=True, shadow=None if y == 87 else "auto", bbox=(x - 11.6, y - 11.6, x + 11.6, y + 11.6), gloss=True)
 
 
 @sym("1f3d0", "volleyball: a pearl sphere with a crisp periwinkle hem divided into three non-overlapping curved panels in blue, yellow and pearl with clean curved leather seams")
@@ -558,8 +565,9 @@ def _(g):
     # stiletto first, so the heel seat covers its top
     P(g, "M 94 70 L 110 64 L 107 118 H 101 Z", "red", sh=True, bbox=(94, 64, 110, 118))
     # pump: rounded toe box at the left, low dipped throat, tall back counter at the right
-    upper = ("M 8 104 C 4 88 18 80 32 79 C 44 78 52 80 58 78 C 74 72 88 62 98 50 L 108 48 C 116 54 116 62 110 68 "
+    upper = ("M 8 104 C 4 88 18 80 32 79 C 44 78 52 80 58 78 C 75 73.8 89.4 63.8 99.2 51.4 L 107.2 49.9 L 108 48 C 116 54 116 62 110 68 "
              "C 84 86 50 102 16 110 C 12 111 8 109 8 104 Z")
+    # spec 12.10: the red ends 1.5px under the pale lining
     P(g, upper, "red", bbox=(6, 32, 116, 111), gloss=True, crown=0.7)
     P(g, "M 58 78 C 74 72 88 62 98 50 L 108 48 C 104 58 96 64 88 68 C 76 74 66 78 58 78 Z", "rose", sh=False, flat=True)
     sole = "M 12 108 C 46 100 80 87 107 68 L 108 70 C 84 90 48 106 14 113 Z"
@@ -618,7 +626,7 @@ def _(g):
     I(g, "M 12 46 L 14 50 C 22 60 34 70 42 84 C 47 94 50 104 53 110 L 54 114 M 116 46 L 114 50 C 106 60 94 70 86 84 C 81 94 78 104 75 110 L 74 114", "#9C1143", w=6.4, op=0.3, clip=d)
     I(g, "M 38 32 C 42 56 54 80 58.5 114 M 90 32 C 86 56 74 80 69.5 114", "#9C1143", w=1.8, op=0.4, clip=d)
     band = rr(12, 24, 104, 14, 5)
-    P(g, band, "pearl", hem=True, sh=True)
+    P(g, band, "pearl", hem=True, sh=True, shadow=RAMPS["red"]["deep"])
     I(g, "M 8 31 H 120", "#A7B2DB", w=1.8, op=0.9, clip=band)
 
 
@@ -651,13 +659,13 @@ def _(g):
     P(g, lobes_d(((44, 30, 14), (29, 32, 15), (17, 45, 13), (12, 62, 11), (18, 78, 12))), "pearl", hem="#8E9CD6", sh=False, bbox=(1, 10, 90, 114))
     head_ = "M 48 20 C 66 18 78 30 81 46 C 83 54 85 57 90 60 C 95 63 95 69 90 72 C 94 76 92 82 87 83 C 84 98 70 108 52 108 C 30 108 16 90 16 66 C 16 40 28 22 48 20 Z"
     P(g, head_, "glass", bbox=(14, 14, 100, 118), gloss=False, crown=1.0)
-    P(g, lobes_d(((33, 33, 13), (50, 26, 14), (67, 30, 11))), "pearl", hem="#8E9CD6", bbox=(20, 10, 82, 48), gloss=False)
+    P(g, lobes_d(((33, 33, 13), (50, 26, 14), (67, 30, 11))), "pearl", hem="#8E9CD6", bbox=(20, 10, 82, 48), gloss=False, shadow=RAMPS["glass"]["deep"])
     soft(g, circ(68, 80, 12), "#FFFFFF", 0.4, 3, clip=head_)
     blush(g, 66, 81, 9, 7, op=0.55)
     I(g, "M 33 64 Q 40 70 47 64 M 60 61 Q 67 67 74 61", INKC, w=3.8)
     I(g, "M 31 51 L 46 54.5 M 76 48.5 L 62 53", INKC, w=3.6)
     # lips pushed forward round the opening
-    P(g, Shape().fill(ell(90.5, 67.4, 5.6, 5)).fill(ell(89.5, 77, 5, 4.6)).fill(ell(87, 72, 4, 6)), "rose", bbox=(82, 62, 98, 82), gloss=False)
+    P(g, Shape().fill(ell(90.5, 67.4, 5.6, 5)).fill(ell(89.5, 77, 5, 4.6)).fill(ell(87, 72, 4, 6)), "rose", bbox=(82, 62, 98, 82), gloss=False, shadow=RAMPS["glass"]["deep"])
     I(g, ell(92.6, 72.2, 3.2, 2.7), INKC)
     for d, w in (("M 101 65 C 108 60 118 50 115 38 C 112 29 101 32 104 40", 6.5), ("M 102 73 H 122", 6.5), ("M 101 81 C 110 84 120 92 117 104 C 114 113 102 110 105 102", 6.5)):
         L(g, d, w, "teal", sh=False, bbox=(96, 26, 124, 114))

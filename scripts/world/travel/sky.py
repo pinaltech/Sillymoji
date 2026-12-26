@@ -241,7 +241,7 @@ def cloud_deep(g, cx, cy, s=1.0, ramp=DEEP_CLOUD):
 
 def big_bolt(g, pts):
     glow(g, 64, 94, 34, "#FFE03D", 0.45)
-    P(g, rpoly(pts, 2.5), "yellow", bbox=(42, 60, 90, 123), gloss=True)
+    P(g, rpoly(pts, 2.5), "yellow", bbox=(42, 60, 90, 123), gloss=True, shadow=RAMPS["storm"]["deep"])
 
 
 def drops(g, pts, r_=6.5):
@@ -351,7 +351,7 @@ def _(g):
     cols = ("red", "orange", "yellow", "green", "blue", "purple")
     for i, c in enumerate(cols):
         r_ = 54 - i * 8.2
-        L(g, arc(64, 96, r_, 180, 360), 8.4, c, sh=(i == 0), bbox=(10, 40, 118, 98), flat=True)
+        L(g, arc(64, 96, r_, 180, 360), 8.4, c, sh=False, bbox=(10, 40, 118, 98), flat=True)
     cloud(g, 24, 102, 0.55)
     cloud(g, 104, 102, 0.55)
     g.xf = None
@@ -361,7 +361,7 @@ def _(g):
 def umb_canopy(g, ramp, cx=64, top=14, bot=66, hw=54, scale=1.0):
     d = (f"M {cx - hw} {bot} C {cx - hw} {top + 18} {cx - hw * 0.5} {top} {cx} {top} C {cx + hw * 0.5} {top} {cx + hw} {top + 18} {cx + hw} {bot} "
          f"Q {cx + hw * 0.5} {bot - 10} {cx} {bot} Q {cx - hw * 0.5} {bot - 10} {cx - hw} {bot} Z")
-    P(g, d, ramp, bbox=(cx - hw, top, cx + hw, bot), gloss=True)
+    P(g, d, ramp, bbox=(cx - hw, top, cx + hw, bot), gloss=True, shadow=RAMPS["steel"]["deep"])
     for dx in (-0.62, 0, 0.62):
         I(g, f"M {cx} {top + 1} Q {cx + dx * hw * 0.7} {top + 20} {cx + dx * hw * 0.95} {bot - (4 if dx else -2)}", "#9C1E63", w=1.8, op=0.3, clip=d)
 
@@ -444,7 +444,7 @@ def snowman(g, flakes):
     P(g, rr(51, 8, 26, 17, 3), "plum", bbox=(51, 8, 77, 25))
     dark_rim(g, Shape().fill(rr(46, 24, 36, 7, 3.5)).fill(rr(51, 8, 26, 17, 3)), op=0.4, k=(1.5, 1.6))
     P(g, rr(51, 20, 26, 4, 1.5), "red", sh=False)
-    P(g, rr(44, 66, 40, 9, 4.5), "red", bbox=(44, 66, 84, 75))
+    P(g, rr(44, 66, 40, 9, 4.5), "red", bbox=(44, 66, 84, 75), shadow=PAPER_SHADE)
     P(g, rr(68, 70, 9, 20, 3.5), "red", sh=False)
     for x in (57, 71):
         I(g, Shape().disc(x, 46, 2.8), INKC)

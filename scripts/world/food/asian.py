@@ -33,32 +33,36 @@ def _(g):
     import random
     rnd = random.Random(371)
     # lacquer box: outer front wall + black-lacquer interior with red dividers into 3 compartments
-    box = rr(8, 30, 112, 86, 14)
-    P(g, box, "lacquer", sh=True, bbox=(8, 30, 120, 116), gloss=False, crown=0.6)
-    P(g, rr(14, 26, 100, 76, 10), "nori", sh=False, bbox=(14, 26, 114, 102), gloss=False, flat=True)
-    P(g, rr(61, 26, 6, 76, 2), "lacquer", sh=False, bbox=(61, 26, 67, 102), gloss=False, flat=True)
-    P(g, rr(64, 61, 50, 6, 2), "lacquer", sh=False, bbox=(64, 61, 114, 67), gloss=False, flat=True)
+    box = rr(8, 26, 112, 90, 14)
+    P(g, box, "lacquer", sh=True, bbox=(8, 26, 120, 116), gloss=False, crown=0.6)
+    floor = rr(14, 32, 100, 72, 9)
+    P(g, floor, "nori", sh=False, bbox=(14, 32, 114, 104), gloss=False, flat=True)
+    P(g, "M 61 32 H 67 V 64 H 114 V 70 H 67 V 104 H 61 Z", "lacquer", sh=False, bbox=(8, 26, 120, 116), gloss=False, flat=True)
     # left: rice with grains and an umeboshi plum, off-centre near the corner
-    rice = rr(18, 30, 40, 68, 7)
-    P(g, rice, "rice", sh=False, bbox=(18, 30, 58, 98), gloss=False, crown=0.8)
+    rice = rr(18, 36, 40, 64, 7)
+    P(g, rice, "rice", sh=False, bbox=(18, 36, 58, 100), gloss=False, crown=0.8)
     gr = Shape()
-    for x, y in scatter(rnd, 24, (22, 34, 54, 94), lambda x, y: math.hypot(x - 46, y - 82) > 10):
+    for x, y in scatter(rnd, 24, (22, 40, 54, 96), lambda x, y: math.hypot(x - 46, y - 84) > 10):
         gr = gr + Shape().fill(ell(x, y, 2.4, 1.2)).tf(R(rnd.uniform(0, 180), x, y))
     I(g, gr, "#CBC6E6", op=0.7, clip=rice)
-    ball(g, 46, 82, 6.5, "umeboshi", crown=0.5, sh=True)
+    ball(g, 46, 84, 6.5, "umeboshi", crown=0.5, sh=True, shadow=PAPER_SHADE)
+    fillet, stem = rr(70, 74, 22, 24, 5), "M 100 84 L 107 84 L 106 96 Q 103.5 98 101 96 Z"
+    crown = Shape().disc(98.5, 82, 5.5).disc(102, 77, 5.5).disc(107.5, 78, 5).disc(108.5, 84, 5).disc(103, 85, 5)
+    egg = [rr(x, 36, 13, 24, 3) for x in (70, 84, 98)]
+    cast(g, Shape().fill(" ".join(egg + [fillet, stem])) + crown, RAMPS["nori"]["deep"], floor)
     # top right: three tamagoyaki slices (rolled omelette, swirl visible on the cut face)
     for i, x in enumerate((70, 84, 98)):
-        P(g, rr(x, 31, 13, 26, 3), "butter", sh=True, bbox=(x, 31, x + 13, 57), gloss=False, crown=0.6)
-        I(g, f"M {x + 2} 38 L {x + 11} 38 M {x + 2} 44 L {x + 11} 44 M {x + 2} 50 L {x + 11} 50", "#E0A02E", w=1.1, op=0.55)
+        P(g, egg[i], "butter", sh=True, bbox=(x, 36, x + 13, 60), gloss=False, crown=0.6, shadow=None)
+        I(g, f"M {x + 2} 42 L {x + 11} 42 M {x + 2} 48 L {x + 11} 48 M {x + 2} 54 L {x + 11} 54", "#E0A02E", w=1.1, op=0.55)
     # bottom right: salmon fillet + broccoli
-    P(g, rr(70, 72, 22, 24, 5), "salmon", sh=True, bbox=(70, 72, 92, 96), gloss=False, crown=0.6)
-    I(g, "M 73 78 L 89 82 M 73 86 L 89 90", "#FFFFFF", w=1.4, op=0.6)
-    P(g, "M 100 82 L 107 82 L 106 94 Q 103.5 96 101 94 Z", "sage", sh=True, bbox=(100, 82, 107, 95), gloss=False)
-    crown = Shape().disc(98.5, 80, 5.5).disc(102, 75, 5.5).disc(107.5, 76, 5).disc(108.5, 82, 5).disc(103, 83, 5)
-    P(g, crown, "leafd", sh=True, bbox=(93, 69, 114, 88), gloss=False)
-    dots(g, [(98, 78), (103, 73.5), (108, 76), (103, 80), (108, 82), (98.5, 83)], 1.1, "#9DE86A", 0.7)
+    P(g, fillet, "salmon", sh=True, bbox=(70, 74, 92, 98), gloss=False, crown=0.6, shadow=None)
+    I(g, "M 73 80 L 89 84 M 73 88 L 89 92", "#FFFFFF", w=1.4, op=0.6)
+    P(g, stem, "sage", sh=True, bbox=(100, 84, 107, 97), gloss=False, shadow=None)
+    cast(g, crown, RAMPS["leafd"]["deep"], stem)
+    P(g, crown, "leafd", sh=True, bbox=(93, 71, 114, 90), gloss=False, shadow=None)
+    dots(g, [(98, 80), (103, 75.5), (108, 78), (103, 82), (108, 84), (98.5, 85)], 1.1, "#9DE86A", 0.7)
     # joint between the two tiers of the box, running round to both sides
-    I(g, "M 0 109 L 128 109", "#5A1038", w=1.8, op=0.45, clip=box)
+    I(g, "M 0 110 L 128 110", "#5A1038", w=1.8, op=0.45, clip=box)
 
 
 @sym("1f358", "rice cracker: a round golden-brown glazed rice cracker with a puffed, freckled surface, wrapped across the middle with a dark green nori strip")
@@ -127,14 +131,17 @@ def _(g):
 @sym("1f35b", "curry rice: a plate with a white mound of rice on the left and a rich brown curry sauce on the right with orange carrot and golden potato chunks and a red pickle on the rim")
 def _(g):
     plate(g, 64, 66, 56, 36)
-    P(g, catmull([(54, 40), (74, 40), (98, 54), (100, 74), (82, 90), (56, 90), (40, 72), (42, 52)], closed=True), "curry", sh=True, bbox=(40, 40, 100, 90), gloss=True, crown=0.8)
+    sauce = catmull([(54, 40), (74, 40), (98, 54), (100, 74), (82, 90), (56, 90), (40, 72), (42, 52)], closed=True)
+    mound = "M 20 70 C 18 50 32 40 48 40 C 64 40 78 50 76 70 C 70 80 26 80 20 70 Z"
+    cast(g, mound, PAPER_SHADE, ell(64, 66, 56, 36))
+    P(g, sauce, "curry", sh=True, bbox=(40, 40, 100, 90), gloss=True, crown=0.8, shadow=PAPER_SHADE)
     for x, y in ((74, 62), (88, 74), (64, 78)):
         P(g, rr(x - 7, y - 5, 14, 10, 4), "carrot", sh=False, bbox=(x - 7, y - 5, x + 7, y + 5), gloss=True)
     P(g, ell(80, 52, 8, 6), "spud", sh=False, bbox=(72, 46, 88, 58), gloss=True)
     import random
     rnd = random.Random(35)
-    mound = "M 20 70 C 18 50 32 40 48 40 C 64 40 78 50 76 70 C 70 80 26 80 20 70 Z"
-    P(g, mound, "riceball", sh=True, bbox=(18, 40, 78, 80), gloss=False, crown=0.9)
+    cast(g, mound, RAMPS["curry"]["deep"], sauce)
+    P(g, mound, "riceball", sh=True, bbox=(18, 40, 78, 80), gloss=False, crown=0.9, shadow=None)
     gr = Shape()
     for x, y in scatter(rnd, 18, (22, 43, 74, 74), lambda x, y: ((x - 48) / 25.5) ** 2 + ((y - 68) / (24 if y < 68 else 7)) ** 2 < 1):
         gr = gr + Shape().fill(ell(x, y, 2.4, 1.2)).tf(R(rnd.uniform(0, 180), x, y))
@@ -286,7 +293,7 @@ def _(g):
     P(g, rr(14, 62, 100, 46, 20), "rice", hem=True, sh=True, bbox=(14, 62, 114, 108), gloss=True, crown=0.8)
     grains(g, [(26, 94), (42, 100), (88, 98), (100, 92), (60, 102)], "#C5CCE6", 0.9)
     fish = "M 6 70 C 8 50 40 40 64 42 C 90 40 120 48 122 68 C 122 78 116 84 108 84 C 86 76 42 76 20 84 C 12 84 6 78 6 70 Z"
-    P(g, fish, "salmon", sh=True, bbox=(6, 40, 122, 84), gloss=True, crown=0.8)
+    P(g, fish, "salmon", sh=True, shadow=PAPER_SHADE, bbox=(6, 40, 122, 84), gloss=True, crown=0.8)
     st = Shape()
     for k in range(7):
         x = 4 + k * 18
@@ -464,7 +471,8 @@ def _(g):
 def _(g):
     L(g, "M 58 44 L 98 10", 3.8, "wood", sh=True, flat=True)
     L(g, "M 68 46 L 110 18", 3.8, "wood", sh=True, flat=True)
-    P(g, "M 22 54 L 106 54 L 94 114 C 93 117 91 118 88 118 L 40 118 C 37 118 35 117 34 114 Z", "redware", sh=True, bbox=(22, 54, 106, 118), gloss=False, crown=0.7)
+    carton = "M 22 54 L 106 54 L 94 114 C 93 117 91 118 88 118 L 40 118 C 37 118 35 117 34 114 Z"
+    P(g, carton, "redware", sh=True, bbox=(22, 54, 106, 118), gloss=False, crown=0.7)
     P(g, "M 38 66 L 90 66 L 84 106 L 44 106 Z", "cream2", sh=False, bbox=(38, 66, 90, 106), gloss=False, crown=0.5)
     # three-tier pagoda with upturned eaves
     for i, (w, y) in enumerate(((19, 92), (14, 83), (9, 74))):
@@ -472,8 +480,10 @@ def _(g):
         P(g, eave, "tomato", sh=False, flat=True)
     P(g, "M 62 74 L 64 68 L 66 74 Z", "tomato", sh=False, flat=True)
     # gabled folded top flaps: back flap, front flap meeting at a ridge, side folds
-    P(g, "M 22 54 L 34 36 L 94 36 L 106 54 Z", "cream2", hem=True, sh=True, bbox=(22, 36, 106, 54), gloss=False, crown=0.5)
-    P(g, "M 22 54 L 64 40 L 106 54 L 106 56 L 22 56 Z", "white", hem=True, sh=True, bbox=(18, 40, 110, 56), gloss=False, crown=0.8)
+    front = "M 22 54 L 64 40 L 106 54 L 106 56 L 22 56 Z"
+    cast(g, front, RAMPS["redware"]["deep"], carton)
+    P(g, "M 22 54 L 34 36 L 94 36 L 106 54 Z", "cream2", hem=True, sh=True, bbox=(22, 36, 106, 54), gloss=False, crown=0.5, shadow=None)
+    P(g, front, "white", hem=True, sh=True, bbox=(18, 40, 110, 56), gloss=False, crown=0.8, shadow=None)
     I(g, "M 64 41.6 L 64 54.8", "#C5CCE6", w=1.6, op=0.8)
     # wire runs outside the flaps and ends in a rivet on each side wall
     L(g, "M 29 68 C 10 40 26 14 64 14 C 102 14 118 40 99 68", 3.6, "tin", sh=True, flat=True)

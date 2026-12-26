@@ -3,10 +3,10 @@
   <desc id="desc-1f4e6">Sillymoji package: a cardboard box in three-quarter view with a pale lit top, a tan front and a darker right side, a brown packing tape strip and a pearl shipping label</desc>
 
   <defs>
-    <clipPath id="s1f4e6-p0-mask"><path d="M 12 48 L 84 48 L 84 116 L 12 116 Z" /></clipPath>
+    <clipPath id="s1f4e6-p0-mask"><path d="M 12 48 L 15.5 46.5 L 85.5 46.5 L 85.5 115.2 L 84 116 L 12 116 Z" /></clipPath>
     <radialGradient id="s1f4e6-p0-base" gradientUnits="userSpaceOnUse" cx="44.4" cy="71.12" r="53.28" fx="33.6" fy="56.16"><stop offset="0%" stop-color="#F7DC96" /><stop offset="26%" stop-color="#F7DC96" /><stop offset="58%" stop-color="#EBC577" /><stop offset="86%" stop-color="#E2B25E" /><stop offset="100%" stop-color="#B47D38" /></radialGradient>
     <radialGradient id="s1f4e6-p0-bounce" gradientUnits="userSpaceOnUse" cx="48" cy="118.04" r="33.12"><stop offset="0%" stop-color="#FF9E7A" stop-opacity="0.70" /><stop offset="50%" stop-color="#FF9E7A" stop-opacity="0.30" /><stop offset="100%" stop-color="#FF9E7A" stop-opacity="0" /></radialGradient>
-    <clipPath id="s1f4e6-p1-mask"><path d="M 84 48 L 116 32 L 116 100 L 84 116 Z" /></clipPath>
+    <clipPath id="s1f4e6-p1-mask"><path d="M 84 48 L 84 46.5 L 112.5 32.25 L 116 32 L 116 100 L 84 116 Z" /></clipPath>
     <radialGradient id="s1f4e6-p1-base" gradientUnits="userSpaceOnUse" cx="98.4" cy="61.88" r="60.68" fx="93.6" fy="43.84"><stop offset="0%" stop-color="#D9A062" /><stop offset="26%" stop-color="#D9A062" /><stop offset="58%" stop-color="#C1834B" /><stop offset="86%" stop-color="#AE6B38" /><stop offset="100%" stop-color="#7B442A" /></radialGradient>
     <radialGradient id="s1f4e6-p1-bounce" gradientUnits="userSpaceOnUse" cx="100" cy="118.46" r="37.72"><stop offset="0%" stop-color="#C9704E" stop-opacity="0.70" /><stop offset="50%" stop-color="#C9704E" stop-opacity="0.30" /><stop offset="100%" stop-color="#C9704E" stop-opacity="0" /></radialGradient>
     <clipPath id="s1f4e6-p2-mask"><path d="M 12 48 L 44 32 L 116 32 L 84 48 Z" /></clipPath>

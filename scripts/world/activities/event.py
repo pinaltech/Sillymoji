@@ -39,7 +39,7 @@ def _(g):
         if swag:
             I(g, swag, "#FFFFFF", w=3, op=0.85, clip=tier)
     for x, y, c in ((40, 95, "red"), (87, 94, "blue"), (62, 86, "yellow"), (72, 65, "red"), (52, 68, "blue"), (66, 42, "yellow")):
-        P(g, circ(x, y, 4.8), c, sh=True)
+        P(g, circ(x, y, 4.8), c, sh=True, shadow=RAMPS["green"]["deep"])
     glow(g, 64, 16, 18, "#FFE03D", 0.5)
     P(g, star_d(64, 16, 13, 0.5, 5, 2), "yellow", sh=False, flat=True)
 
@@ -93,7 +93,7 @@ def _(g):
         for y in (30, 107):
             P(g, f"M {x - 15} {y - 4} H {x + 15} V {y + 7} Q {x} {y + 11} {x - 15} {y + 7} Z" if y < 60 else f"M {x - 15} {y} Q {x} {y + 4} {x + 15} {y} V 120 H {x - 15} Z",
               "gold", sh=False, flat=True, clip=tube, bbox=(x - 14, y, x + 14, y + 9))
-    P(g, rr(18, 62, 92, 14, 4), "pearl", hem=True, sh=True)
+    P(g, rr(18, 62, 92, 14, 4), "pearl", hem=True, sh=True, shadow=RAMPS["red"]["deep"])
 
 
 @sym("2728", "sparkles: three glowing yellow four-pointed sparkle stars, one large and two small, with soft halos")
@@ -145,7 +145,7 @@ def _(g):
         L(g, d, 4.8, c, sh=False, flat=True)
     banner = "M 58 32 H 70 Q 72 32 72 34 V 96 L 64 89 L 56 96 V 34 Q 56 32 58 32 Z"
     P(g, banner, "blue", sh=True, bbox=(56, 32, 72, 96))
-    P(g, rr(53, 30, 22, 6.5, 3), "gold", sh=True)
+    P(g, rr(53, 30, 22, 6.5, 3), "gold", sh=True, shadow=RAMPS["blue"]["deep"])
     I(g, Shape().disc(64, 47, 3.2).disc(64, 60, 3.2).disc(64, 73, 3.2), "#FFE03D")
     for x, y, c, rot in ((20, 90, "red", 50), (108, 85, "yellow", -60), (50, 88, "yellow", 70), (54, 108, "purple", 20), (79, 103, "green", -35),
                          (28, 113, "orange", -25), (104, 106, "red", 15)):
@@ -216,9 +216,12 @@ def doll(g, cx, robe, hair, layer, fold, fan=False):
     P(g, d, robe, sh=True, bbox=(cx - 28, 52, cx + 28, 115), gloss=True)
     P(g, poly_d([(cx - 17.4, 50), (cx, 90), (cx + 17.4, 50)]), layer, sh=False, flat=True, clip=d)
     I(g, " ".join(f"M {cx + s * 18} 60 C {cx + s * 15} 72 {cx + s * 16} 82 {cx + s * 18.6} 92" for s in (-1, 1)) + f" M {cx + 3} 94 Q {cx + 6} 106 {cx + 11} 118", fold, w=1.8, op=0.45, clip=d)
-    P(g, poly_d([(cx - 13, 50), (cx, 80), (cx + 13, 50)]), "pearl", sh=False, hem=True, clip=d)
+    head, vest = Shape().disc(cx, 41, 18).tf(T(1, 1.8)), poly_d([(cx - 13, 50), (cx, 80), (cx + 13, 50)])
+    soft(g, head, RAMPS[robe]["deep"], 0.22, 1.6, clip=d)
+    P(g, vest, "pearl", sh=False, hem=True, clip=d)
+    soft(g, head, PAPER_SHADE, 0.22, 1.6, clip=vest)
     P(g, f"M {cx - 30} 87 Q {cx} 93 {cx + 30} 87 V 95 Q {cx} 101 {cx - 30} 95 Z", "gold", sh=False, flat=True, clip=d)
-    P(g, circ(cx, 41, 18), "pearl", hem=True, sh=True, bbox=(cx - 18, 23, cx + 18, 59))
+    P(g, circ(cx, 41, 18), "pearl", hem=True, sh=True, shadow=None, bbox=(cx - 18, 23, cx + 18, 59))
     cap = f"M {cx - 19} 45 C {cx - 23} 13 {cx + 23} 13 {cx + 19} 45 C {cx + 17} 30 {cx + 8} 28 {cx} 28 C {cx - 8} 28 {cx - 17} 30 {cx - 19} 45 Z"
     P(g, cap, hair, sh=False, flat=True)
     dark_rim(g, cap, op=0.42, k=(0.9, -0.5))  # up and right, so the hairline over the pale face stays dark
@@ -238,7 +241,7 @@ def _(g):
     dark_rim(g, rr(27, 14, 18, 18, 4), op=0.42, k=(0.9, -0.5))
     doll(g, 36, "purple", "plum", dict(highlight="#CDA6FF", core="#B583FF", falloff="#9560EA", deep="#5A2BB8", bounce="#D59BFF"), "#3F1B8C")
     doll(g, 92, "rose", "plum", "pink", "#9C1E63", fan=True)
-    P(g, rpoly([(80, 25), (78, 13), (87, 18), (92, 9), (97, 18), (106, 13), (104, 25)], 1.5), "gold", sh=True, flat=True)
+    P(g, rpoly([(80, 25), (78, 13), (87, 18), (92, 9), (97, 18), (106, 13), (104, 25)], 1.5), "gold", sh=True, flat=True, shadow=RAMPS["plum"]["deep"])
 
 
 @sym("1f38f", "carp streamers: a wooden pole with a gold finial, crisp tether cords and two fluttering koi flags, a red carp and a blue carp, each with a pale mouth hoop, an eye, a gill line, scales and a rayed tail fin")
@@ -380,7 +383,7 @@ def _(g):
         side = -1 if happy else 1
         L(g, f"M {side * 30} -14 C {side * 42} -5 {side * 34} 9 {side * 41.5} 19 C {side * 49} 29 {side * 41} 32 {side * 46} 40", 6, "red" if happy else "purple", sh=False)
         d = "M -33 -33 C -20 -26 20 -26 33 -33 C 40 -8 34 28 0 45 C -34 28 -40 -8 -33 -33 Z"
-        P(g, d, ramp, bbox=(-37, -34, 37, 46), gloss=True, crown=0.8)
+        P(g, d, ramp, bbox=(-37, -34, 37, 46), gloss=True, crown=0.8, shadow="#1D2F9C")
         soft(g, Shape().stroke("M 0 -10 C 3 0 5 6 0 9", 4), deep, 0.45, 1.6, clip=d)
         for s in (-1, 1):
             brow = f"M {s * 6} -19 Q {s * 15} -27 {s * 25} -19" if happy else f"M {s * 5} -23 Q {s * 14} -21 {s * 26} -13"
@@ -440,7 +443,7 @@ def _(g):
     P(g, Shape().fill(body + " " + eye, eo=True), wire, sh=True, bbox=(53.5, -8, 74.5, 139))
     I(g, "M 62 48 V 112", "#FFFFFF", w=2.2, op=0.75)
     g.xf = None
-    L(g, "M 100.5 27.5 C 118 46.5 112 64 90 72 C 68 81 80 104 112 106", 6, "red", sh=True, bbox=thread)
+    L(g, "M 100.5 27.5 C 118 46.5 112 64 90 72 C 68 81 80 104 112 106", 6, "red", sh=True, bbox=thread, shadow=RAMPS["steel"]["deep"])
 
 
 @sym("1f9f6", "yarn: a pink ball of wool wound in three overlapping bundles of parallel strands, with a loose strand trailing out at the lower right")

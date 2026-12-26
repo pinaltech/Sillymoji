@@ -109,7 +109,7 @@ def _(g):
     # the cloth covers the whole lid, is gathered by the string and flares into a ruffled skirt below it
     cloth = ("M 28 35 C 27 20 44 15 64 15 C 84 15 101 20 100 35 L 109 47 Q 102 53 94 48 Q 87 54 79 49 Q 72 55 64 49 "
              "Q 56 55 49 49 Q 41 54 34 48 Q 26 53 19 47 Z")
-    P(g, cloth, "redware", sh=True, bbox=(19, 15, 109, 53), gloss=False, crown=0.6)
+    P(g, cloth, "redware", sh=True, shadow=PAPER_SHADE, bbox=(19, 15, 109, 53), gloss=False, crown=0.6)
     gh = Shape()
     for x in range(26, 106, 10):
         gh = gh + Shape().stroke(f"M {f(64 + (x - 64) * 0.8)} 14 L {f(64 + (x - 64) * 0.92)} 35 L {f(64 + (x - 64) * 1.12)} 56", 4)

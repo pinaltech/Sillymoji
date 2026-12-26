@@ -86,7 +86,8 @@ def right_speaker(g, waves):
     dx = {0: 0, 1: 10, 3: 24}[waves]
     k = 1.32 if waves == 0 else 1.0
     g.xf = mm(T(dx, 0), S(k, k, 64, 64))
-    cone = [(90, 48), (66, 48), (38, 22), (38, 106), (66, 80), (90, 80)]
+    # the neck runs 1.5px inside the box: level with it, the cone shows as a pale line along the dark edge (§12.10)
+    cone = [(88, 49.5), (67.6, 49.5), (38, 22), (38, 106), (67.6, 78.5), (88, 78.5)]
     P(g, rpoly(cone, 6), "steel", hem=EDGE, sh=True, bbox=(38, 22, 90, 106), gloss=False)
     objects.media.rim_seam(g, rpoly(cone, 6), 44.5, "#5C678F")
     P(g, rr(66, 48, 26, 32, 5), "slate", sh=True, gloss=False)
@@ -354,7 +355,7 @@ def folder(g, ramp, front, open_=False):
         back = "M 8 30 Q 8 21 17 21 H 46 L 57 32 H 111 Q 120 32 120 41 V 54 H 8 Z"
     P(g, back, ramp, sh=True, bbox=(8, 21, 120, 108), gloss=False)
     if open_:
-        P(g, rr(20, 38, 84, 50, 3), "pearl", hem=EDGE, sh=True, bbox=(20, 38, 104, 88), gloss=False)
+        P(g, rr(20, 38, 84, 50, 3), "pearl", hem=EDGE, sh=True, bbox=(20, 38, 104, 88), gloss=False, shadow=RAMPS[ramp]["deep"])
         d = rpoly([(25, 56), (122, 56), (108, 108), (8, 108)], 6)
     else:
         d = rr(8, 44, 112, 64, 9)

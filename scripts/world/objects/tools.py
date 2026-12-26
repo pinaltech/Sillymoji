@@ -181,7 +181,7 @@ def _(g):
     inner = "M 24 28 Q 44 34 64 20 Q 84 34 104 28 V 62 C 104 86 84 102 64 112 C 44 102 24 86 24 62 Z"
     P(g, inner, "blue", sh=False, bbox=(24, 20, 104, 112), gloss=True)
     P(g, rr(56, 14, 16, 104, 0), "pearl", sh=False, clip=inner, flat=True)
-    P(g, star_d(64, 64, 18, 0.46, 5, 3), "gold", sh=True)
+    P(g, star_d(64, 64, 18, 0.46, 5, 3), "gold", sh=True, shadow=RAMPS["blue"]["deep"])
     rivets = Shape()
     for x, y in ((64, 14.5), (19, 24), (109, 24), (19, 62), (109, 62), (35, 96), (93, 96), (64, 117)):
         rivets.disc(x, y, 1.9)
@@ -415,9 +415,9 @@ def _(g):
     g.xf = R(28, 64, 64)
     P(g, "M 46 6 H 82 V 90 C 82 126 46 126 46 90 Z", "glass", sh=True, bbox=(46, 6, 82, 118), crown=0.8)
     # the surface stays level with the ground while the tube leans 28 degrees
-    tube = "M 46 6 H 82 V 90 C 82 126 46 126 46 90 Z"
-    P(g, "M 40 68.7 L 88 43.2 V 130 H 40 Z", "green", sh=False, flat=True, clip=tube, bbox=(46, 50, 82, 117))
-    I(g, Shape().fill(ell(64, 56, 20.4, 3.6)).tf(R(-28, 64, 56)), RAMPS["green"]["highlight"], op=0.7, clip=tube)
+    liquid = "M 49.5 6 H 78.5 V 90 C 78.5 121.3 49.5 121.3 49.5 90 Z"   # inset, so a wall of glass shows all round it
+    P(g, "M 40 68.7 L 88 43.2 V 130 H 40 Z", "green", sh=False, flat=True, clip=liquid, bbox=(46, 50, 82, 117))
+    I(g, Shape().fill(ell(64, 56, 16.4, 3)).tf(R(-28, 64, 56)), RAMPS["green"]["highlight"], op=0.7, clip=liquid)
     P(g, rr(42, 2, 44, 10, 5), "glass", sh=True)
     for x, y, r_ in ((58, 70, 4.5), (70, 86, 3.6), (62, 98, 3)):
         P(g, circ(x, y, r_), "lime", sh=False, hem=False)
@@ -514,7 +514,7 @@ def _(g):
     half = "M 24 44 H 62 V 80 H 24 C 4 80 4 44 24 44 Z"
     P(g, half, "red", bbox=(6, 44, 62, 80), gloss=True)
     I(g, "M 58.6 40 V 84", RAMPS["red"]["deep"], w=1.6, op=0.35, clip=half)
-    P(g, "M 62 44 H 100 C 120 44 120 80 100 80 H 62 Z", "pearl", hem=True, bbox=(62, 44, 114, 80), gloss=True)
+    P(g, "M 62 44 H 100 C 120 44 120 80 100 80 H 62 Z", "pearl", hem=True, shadow=RAMPS["red"]["deep"], bbox=(62, 44, 114, 80), gloss=True)
     g.xf = None
     P(g, circ(92, 96, 17), "pearl", hem=True, bbox=(75, 79, 109, 113), gloss=True)
     I(g, "M 70 96 H 114", PAGE_C, w=2.6, clip=circ(92, 96, 17))
@@ -558,7 +558,7 @@ def _(g):
     P(g, rr(36, 58, 12, 16, 5), "slate", sh=True, flat=True)
     for x, a in ((27, -40), (57, 40)):
         P(g, Shape().fill(ell(x, 15, 9, 6.5)).tf(R(-a, x, 15)), "slate", sh=True)
-    P(g, circ(96, 70, 22), "steel", sh=True, bbox=(74, 48, 118, 92), gloss=True)
+    P(g, circ(96, 70, 22), "steel", sh=True, shadow=RAMPS["slate"]["deep"], bbox=(74, 48, 118, 92), gloss=True)
     P(g, circ(96, 70, 13), "storm", sh=False)
 
 @sym("1fa7b", "x-ray: a deep blue film plate with pale rib bones curving out from a spine of stacked vertebrae, a pale pelvis shape and a small corner label")

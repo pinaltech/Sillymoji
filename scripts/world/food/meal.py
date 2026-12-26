@@ -415,14 +415,14 @@ def _(g):
     g.xf = None
     # outside wall, rolled rim, inside wall, flat base: four rings that make the pan a vessel with a floor
     P(g, ell(52, 60, 47, 46), "pan", bbox=(5, 14, 99, 106), gloss=False, crown=0.2)
-    P(g, ell(52, 56, 47, 45), "steel", bbox=(5, 11, 99, 101), gloss=False, crown=0.8)
+    P(g, ell(52, 56, 47, 45), "steel", bbox=(5, 11, 99, 101), gloss=False, crown=0.8, shadow=RAMPS["pan"]["deep"])
     P(g, ell(52, 56.5, 43.4, 41.4), "pan", sh=False, bbox=(9, 15, 96, 98), gloss=False, crown=0.2)
     P(g, ell(52, 60, 37, 35), "slate", sh=False, bbox=(15, 25, 89, 95), gloss=False, crown=0.7)
     I(g, "M 14.5 44 C 19 29 31 19.5 46 17.6", "#FFFFFF", w=2.6, op=0.5)
     wh = catmull([(27, 60), (30, 46), (42, 44), (51, 36), (64, 40), (75, 48), (74, 60), (79, 71), (68, 80), (55, 78), (44, 85), (32, 76)], closed=True)
-    P(g, wh, "white", bbox=(27, 36, 79, 85), gloss=False, crown=0.8)
+    P(g, wh, "white", bbox=(27, 36, 79, 85), gloss=False, crown=0.8, shadow=RAMPS["slate"]["deep"])
     I(g, Shape().stroke(wh, 1.8), "#E0A050", op=0.75)
-    ball(g, 53, 60, 13, "yolk", crown=0.7)
+    ball(g, 53, 60, 13, "yolk", crown=0.7, shadow=PAPER_SHADE)
 
 
 @sym("1f958", "shallow pan of food: a wide dark paella pan with a visible side wall, a bright steel rim and two red loop handles, full of yellow saffron rice topped with orange shrimp, green peas, red pepper strips, a dark mussel and a lemon wedge")
@@ -434,7 +434,7 @@ def _(g):
         L(g, f"M {x(49)} 58 C {x(57)} 50 {x(64)} 56 {x(63)} 68 C {x(62)} 80 {x(54)} 84 {x(47)} 80", 6.5, "redware", sh=False, bbox=(0, 50, 128, 86))
     P(g, "M 10 64 C 10 92 24 110 44 112 L 84 112 C 104 110 118 92 118 64 Z", "pan", bbox=(10, 60, 118, 112), gloss=False, crown=0.3)
     I(g, "M 17 82 C 22 96 32 104 44 106", "#C9A8E8", w=3, op=0.55)
-    P(g, ell(64, 65, 55, 33), "steel", bbox=(9, 32, 119, 98), gloss=False, crown=0.9)
+    P(g, ell(64, 65, 55, 33), "steel", bbox=(9, 32, 119, 98), gloss=False, crown=0.9, shadow=RAMPS["pan"]["deep"])
     P(g, ell(64, 65.6, 50.5, 29.4), "pan", sh=False, bbox=(13, 36, 115, 95), gloss=False, crown=0.2)
     lifted = lambda m: (*m[:5], m[5] - 3)
     g.xf = lifted(R(0))
@@ -582,32 +582,40 @@ def _(g):
         soft(g, ell(bx, by, 5, 3.5), "#FFC838", 0.55, 1.6)
         I(g, Shape().fill(ell(x + rnd.uniform(-3, 3), y + rnd.uniform(-1, 4), 1.6, 1.0)), "#A8683E", op=0.6)
     stripe = {**RAMPS["redware"], "highlight": RAMPS["redware"]["core"]}   # flat accents start at the highlight, which washed the left stripe out
-    P(g, "M 16 70 L 112 70 L 100 120 L 28 120 Z", "white", hem=True, sh=True, bbox=(16, 70, 112, 120), gloss=False, crown=0.5)
+    bucket, rim, reds = "M 16 70 L 112 70 L 100 120 L 28 120 Z", rr(12, 66, 104, 11, 5), []
+    P(g, bucket, "white", hem=True, sh=True, bbox=(16, 70, 112, 120), gloss=False, crown=0.5)
+    cast(g, rim, PAPER_SHADE, bucket)
     for i in range(5):
         x0 = 16 + i * 19.2
         x1 = 28 + i * 14.4
         if i % 2 == 0:
-            P(g, f"M {f(x0)} 70 L {f(x0 + 19.2)} 70 L {f(x1 + 14.4)} 120 L {f(x1)} 120 Z", stripe, sh=False, bbox=(16, 70, 112, 120), flat=True)
-    P(g, rr(12, 66, 104, 11, 5), "redware", sh=True, bbox=(12, 66, 116, 77), gloss=True)
+            reds.append(f"M {f(x0)} 70 L {f(x0 + 19.2)} 70 L {f(x1 + 14.4)} 120 L {f(x1)} 120 Z")
+            P(g, reds[-1], stripe, sh=False, bbox=(16, 70, 112, 120), flat=True)
+    cast(g, rim, RAMPS["redware"]["deep"], " ".join(reds))
+    P(g, rim, "redware", sh=True, bbox=(12, 66, 116, 77), gloss=True, shadow=None)
 
 
 @sym("1f9c8", "butter: a solid block of golden butter on a pale dish, one thick pat sliced off and standing in front of it")
 def _(g):
     plate(g, 64, 98, 59, 18)
 
-    def block(x, y, w, dx, dy, h):
+    def block(x, y, w, dx, dy, h, onto=None):
         """Brick in three-quarter view: front face w wide and h high, depth (dx, -dy) to the upper right."""
         front = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
         side = [(x + w, y), (x + w + dx, y - dy), (x + w + dx, y - dy + h), (x + w, y + h)]
         top = [(x, y), (x + dx, y - dy), (x + w + dx, y - dy), (x + w, y)]
         whole = [(x, y), (x + dx, y - dy), (x + w + dx, y - dy), (x + w + dx, y - dy + h), (x + w, y + h), (x, y + h)]
-        P(g, rpoly(whole, 3.5), "butterend", bbox=(x, y - dy, x + w + dx, y + h), gloss=False, flat=True)
         body = rpoly(whole, 3.5)
+        if onto:
+            cast(g, body, RAMPS["butter"]["deep"], onto)
+        P(g, body, "butterend", bbox=(x, y - dy, x + w + dx, y + h), gloss=False, flat=True, shadow=None if onto else PAPER_SHADE)
         P(g, poly_d(front), "butter", sh=False, bbox=(x, y, x + w, y + h), clip=body, crown=0.6)
         P(g, poly_d(side), "honey", sh=False, bbox=(x + w - 20, y - dy, x + w + dx + 20, y + h + 20), clip=body, op=0.55)
         P(g, poly_d(top), "buttertop", sh=False, flat=True, clip=body)
-    block(34, 48, 56, 24, 16, 40)
-    block(12, 74, 10, 26, 13, 32)
+        return body
+    cast(g, rpoly([(12, 74), (38, 61), (48, 61), (48, 93), (22, 106), (12, 106)], 3.5), PAPER_SHADE, ell(64, 98, 59, 18))
+    big = block(34, 48, 56, 24, 16, 40)
+    block(12, 74, 10, 26, 13, 32, onto=big)
 
 
 @sym("1f9c2", "salt: a tall slender glass salt shaker, about three times as high as it is wide, two thirds full of white salt, with a silver domed cap pierced by small holes and a few grains at its foot")

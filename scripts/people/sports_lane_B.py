@@ -127,8 +127,10 @@ def beanie(ramp="red", pom=True, goggles=False, cuff=False, ear_guards=False):
                        (pc[0] - r, pc[1] - r, pc[0] + r, pc[1] + r), None, stops=pom_stops, bounce_c="#9CA8FF", shadow_c="#6E7CB2", shadow=False, bounce=False)
         if goggles:
             # Clean glossy two-lens cyan goggles with slim plum strap/frame (never a muddy dark smear over the face)
-            strap = a.h("M -17.5 -2.0 Q 0 -4.2 17.5 -2.0")
-            o.append(f'<path d="{strap}" fill="none" stroke="#3B1A2E" stroke-width="{f(2.2 * a.s)}" stroke-linecap="round" />')
+            strap = a.h("M -21 -1.6 Q 0 -4.4 21 -1.6")
+            # the hat outline, carried on below its corners so the strap also covers the hem and the forehead between the lenses
+            hat = a.doc.clip("clip-strap", f'<path d="{a.h(d[:d.index("C 12 -7")] + "L 18 2 L -18 2 Z")}" />')
+            o.append(f'<g clip-path="{hat}"><path d="{strap}" fill="none" stroke="#3B1A2E" stroke-width="{f(2.2 * a.s)}" /></g>')
             lg = a.doc.lin(f"gog-{a.u}", 'x1="20%" y1="0%" x2="80%" y2="100%"',
                            [(0, "#C4FFFF"), (42, "#3DBBFF"), (100, "#2B62F0")])
             for sg in (-1, 1):
@@ -851,7 +853,7 @@ def horse_parts(F):
 
 
 def pose_horse(F):
-    F.mat("shirt", ramp_pal("red"))
+    F.mat("shirt", dict(ramp_pal("red"), cast=("#401A54", "#34164A")))  # plum: a red shadow stained the white breeches pink
     F.mat("pants", custom_pal([(0, "#FAF9FF"), (35, "#DCE2F6"), (75, "#B0BCE2"), (100, "#8695C9")], "#9CA8FF", "#6E7CB2"))
     horse_parts(F)
     hip, neck, head = (84, 49), (66, 39), (57, 25)

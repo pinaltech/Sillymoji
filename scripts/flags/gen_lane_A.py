@@ -228,7 +228,7 @@ def _():
 @flag("1f1e6-1f1f4")  # Angola
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["red", "ink"])
+    L = [HB(0.48, 1, "ink"), HB(0, 0.5, "red")]
     gx, gy, r0, r1 = cx - 2, cy - 4, 13.2, 16.4
     at = lambda a, r: (gx + r * math.cos(math.radians(a)), gy + r * math.sin(math.radians(a)))
     a0, a1 = -77, 129
@@ -242,7 +242,7 @@ def _():
     L.append(line([(cx - 1.4, cy + 6.6), (cx + 17.6, cy + 20)], "ink", 6.4))
     L.append(poly(blade, "gold", ("gold", 0.5)))
     L.append(line([(cx + 12.2, cy + 16.4), (cx + 17.8, cy + 20.4)], "gold", 3.2))
-    return ("a crimson-red upper band over a plum-ink lower band with a sunny gold half-cogwheel, star and broad machete with its handle at the lower fly side", L, "ink")
+    return ("a crimson-red upper band over a plum-ink lower band with a sunny gold half-cogwheel, star and broad machete with its handle at the lower fly side", L, "pearl")
 
 
 @flag("1f1e6-1f1ee")  # Anguilla
@@ -323,8 +323,9 @@ def _():
 def _():
     cx, cy = P(0.5, 0.5)
     L = hstripes(["sky", "red", "green"])
-    L.append((dens(crescent((cx - 2.6, cy), 8.8, (cx + 0.3, cy), 7.2), 1.0), "pearl", ("pearl", 0.6)))
-    L.append((sun(cx + 6.8, cy, 5.2, 8, 0.5, 0), "pearl", ("pearl", 0.5)))
+    # the red band slants more than the settled emblem: 0.6 up and down keeps the crescent clear of both edges
+    L.append((dens(crescent((cx - 3.6, cy - 0.6), 10.5, (cx - 1.2, cy - 0.6), 9.2), 1.0), "pearl", ("pearl", 0.5)))
+    L.append((sun(cx + 8.4, cy + 0.6, 5.8, 8, 0.5, 0), "pearl", ("pearl", 0.4)))
     return ("sky-blue, crimson-red and emerald horizontal stripes with a pearl-white crescent and eight-pointed star on the red band", L, "red")
 
 @flag("1f1e7-1f1f8")  # Bahamas
@@ -427,11 +428,13 @@ def _():
 
 @flag("1f1e7-1f1e6")  # Bosnia & Herzegovina
 def _():
-    L = [poly([P(0.19, -0.15), P(0.765, -0.15), P(0.765, 1.0)], "gold", None, 2.0)]
+    # the blue field ends just under the triangle: as the base it showed as a line above the gold (§12.10)
+    L = [poly([P(-0.1, -0.15), P(0.205, -0.15), P(0.78, 1.0), P(0.78, 1.15), P(-0.1, 1.15)], "navy", None, 2.0), VB(0.75, 1, "navy"),
+         poly([P(0.19, -0.15), P(0.765, -0.15), P(0.765, 1.0)], "gold", None, 2.0)]
     # the row runs parallel to the diagonal; the first and last star are cut in half by the cloth edge
     for i in range(9):
         L.append(st(*P(0.18 + i / 16, i / 8), 4.3, "pearl", 0, 0.4))
-    return ("a cobalt-indigo field with a sunny gold right triangle whose diagonal edge carries a row of white stars", L, "navy")
+    return ("a cobalt-indigo field with a sunny gold right triangle whose diagonal edge carries a row of white stars", L, "pearl")
 
 @flag("1f1e7-1f1fc")  # Botswana
 def _():
@@ -518,8 +521,8 @@ def _():
 @flag("1f1e8-1f1f2")  # Cameroon
 def _():
     cx, cy = P(0.5, 0.5)
-    L = vstripes(["green", "red", "gold"]) + [st(cx, cy, 13, "gold", 0, 0.9)]
-    return ("emerald, crimson-red and sunny gold vertical stripes with a gold star on the red band", L, "red")
+    L = [VB(0.32, 0.68, "red"), VB(0, 1 / 3, "green"), VB(2 / 3, 1, "gold")] + [st(cx, cy, 13, "gold", 0, 0.9)]
+    return ("emerald, crimson-red and sunny gold vertical stripes with a gold star on the red band", L, "pearl")
 
 @flag("1f1ee-1f1e8")  # Canary Islands
 def _():
@@ -569,7 +572,7 @@ def _():
 @flag("1f1e8-1f1f1")  # Chile
 def _():
     L = [HB(0.5, 1, "red"), (rect(0, 0, X0 + H * 0.5, Y0 + H * 0.5), "cobalt", None)]
-    L.append(st(X0 + H * 0.25, Y0 + H * 0.25, 11.5, "pearl", 0, 0.9))
+    L.append(st(X0 + H * 0.25, Y0 + H * 0.25, 8.6, "pearl", 0, 0.8))
     return ("a pearl-white upper half over a crimson-red lower half with a cobalt square canton holding a white star", L, "pearl")
 
 @flag("1f1e8-1f1fd")  # Christmas Island
@@ -677,14 +680,14 @@ def _():
 def _():
     L = hstripes(["cobalt", "pearl", "cobalt", "pearl", "cobalt"])
     L.append(hoist_tri(0.43, "red"))
-    L.append(st(*P(0.135, 0.5), 9.5, "pearl", 0, 0.8))
+    L.append(st(*P(0.144, 0.5), 11.6, "pearl", 0, 0.8))
     return ("five cobalt and pearl-white stripes with a crimson hoist triangle holding a white star", L, "cobalt")
 
 @flag("1f1e8-1f1fc")  # Curaçao
 def _():
     L = [HB(0.62, 0.76, "gold")]
-    L.append(st(*P(0.1, 0.12), 4.2, "pearl", 0, 0.4))
-    L.append(st(*P(0.22, 0.27), 6.0, "pearl", 0, 0.5))
+    L.append(st(*P(0.111, 0.167), 5.8, "pearl", 0, 0.4))
+    L.append(st(*P(0.222, 0.333), 7.8, "pearl", 0, 0.5))
     return ("a cobalt-indigo field with a sunny gold stripe low on the cloth and two white stars at the hoist", L, "navy")
 
 @flag("1f1e8-1f1fe")  # Cyprus
@@ -1180,7 +1183,8 @@ def _():
 def _():
     cx, cy = P(0.15, 0.5)
     L = hstripes(["ink", "pearl", "green"]) + [hoist_tri(0.5, "red")]
-    L.append((sun(cx, cy, 6.6, 7, 0.46, 0), "pearl", ("pearl", 0.5)))
+    # official radius 5.1; smaller than this the star fades into the red at 16px
+    L.append((sun(cx, cy, 5.7, 7, 0.5, 0), "pearl", ("pearl", 0.5)))
     return ("plum-ink, pearl-white and emerald horizontal stripes with a crimson hoist triangle holding a white seven-pointed star", L, "pearl")
 
 # ---- batch 6 ----
@@ -1306,10 +1310,11 @@ def _():
 @flag("1f1f1-1f1fe")  # Libya
 def _():
     cx, cy = P(0.5, 0.5)
-    L = hstripes(["red", "ink", "green"], [1, 2, 1])
+    # ink ends just under its neighbours and the base is pearl: no dark line along the red and green edges (§12.10)
+    L = [HB(0.23, 0.77, "ink"), HB(0, 0.25, "red"), HB(0.75, 1, "green")]
     L.append((dens(crescent((cx - 2.2, cy), 9.5, (cx + 1.2, cy), 8.0), 1.0), "pearl", ("pearl", 0.6)))
     L.append(st(cx + 5.6, cy, 5.6, "pearl", 72, 0.5))
-    return ("crimson-red, plum-ink and emerald horizontal stripes with a pearl-white crescent and star on the black band", L, "ink")
+    return ("crimson-red, plum-ink and emerald horizontal stripes with a pearl-white crescent and star on the black band", L, "pearl")
 
 @flag("1f1f1-1f1ee")  # Liechtenstein
 def _():

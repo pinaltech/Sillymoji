@@ -40,14 +40,23 @@ def flutes(g, x, y, w, h, color):
     I(g, " ".join(f"M {f(x + w * k)} {y} V {y + h}" for k in (0.36, 0.64)), color, w=1.5, op=0.55, clip=rr(x + 1.5, y + 1.5, w - 3, h - 3, 2))
 
 
-def house(g, wall="cream", roof="red", chim=True, door="wood", knob=(71, 98, 2), attic=True):
+def house(g, wall="cream", roof="red", chim=True, door="wood", knob=(71, 98, 2), attic=True, ground="auto", behind=None):
+    # `behind` is the white wall the whole house stands in front of: roof and walls shade it in one cool colour
+    box, gable = rr(22, 56, 84, 58, 4), rpoly([(6, 64), (64, 12), (122, 64)], 6)
+    if behind:
+        shade = Shape().fill(rr(84, 22, 14, 34, 3)).fill(box).fill(gable).tf(mm(T(1, 1.8), g.xf))
+        xf, g.xf = g.xf, None
+        soft(g, shade, PAPER_SHADE, 0.22, 1.6, clip=behind)
+        g.xf = xf
+        ground = None
     if chim:
         stack = rr(84, 22, 14, 34, 3)
-        P(g, stack, "brown")
+        P(g, stack, "brown", shadow=ground)
         courses(g, stack, (84, 22, 98, 56), 5.6, 9.4, "#6E3A26", w=1.3, op=0.5)
-    P(g, rr(22, 56, 84, 58, 4), wall)
-    gable = rpoly([(6, 64), (64, 12), (122, 64)], 6)
-    P(g, gable, roof, gloss=True)
+    P(g, box, wall, shadow=ground)
+    if behind:
+        soft(g, Shape().fill(gable).tf(T(1.9, 3.1)), RAMPS[roof]["deep"], 0.22, 1.6, clip=box)
+    P(g, gable, roof, gloss=True, shadow=None if behind else "auto")
     shingles(g, gable, (29, 39.5, 50), 12, roof)
     P(g, "M 54 114 V 90 Q 54 80 65 80 Q 76 80 76 90 V 114 Z", door, sh=False)
     # round parts stay round when the whole house is squeezed by g.xf
@@ -70,7 +79,7 @@ def _(g):
 def _(g):
     P(g, rr(6, 101, 116, 14, 7), "green", bbox=(6, 95, 122, 115))
     g.xf = mm(T(-14, -2), S(0.82, 0.9, 64, 64))
-    house(g, knob=(70, 92, 2.8), attic=False)
+    house(g, knob=(70, 92, 2.8), attic=False, ground=RAMPS["green"]["deep"])
     g.xf = None
     # drawn outside the non-uniform scale so it stays round
     P(g, circ(50, 44, 6.1), "glass", sh=False)
@@ -88,7 +97,8 @@ def _(g):
 
 @sym("1f3d8", "three houses in different colours with shingled roofs, clustered together with a taller white house set behind two small front houses")
 def _(g):
-    P(g, rr(36, 44, 56, 75, 3), "pearl", hem=True)
+    tall = rr(36, 44, 56, 75, 3)
+    P(g, tall, "pearl", hem=True)
     gable = rpoly([(24, 50), (64, 10), (104, 50)], 5)
     P(g, gable, "purple", gloss=True)
     shingles(g, gable, (24, 32, 40), 10, "purple", half=42, w=1.3)
@@ -97,9 +107,9 @@ def _(g):
     bars(g, [(56, 58, 16, 16)], 2, 2)
     P(g, "M 57 119 V 102 Q 57 94 64 94 Q 71 94 71 102 V 119 Z", "wood", sh=False)
     g.xf = mm(T(-36, 26), S(0.52, 0.58, 64, 64))
-    house(g, "cream", "red")
+    house(g, "cream", "red", behind=tall)
     g.xf = mm(T(36, 26), S(0.52, 0.58, 64, 64))
-    house(g, "rose", "blue", chim=False)
+    house(g, "rose", "blue", chim=False, behind=tall)
     g.xf = None
 
 
@@ -123,7 +133,7 @@ HIP = "M 8 54 L 34 20 H 94 L 120 54 Q 64 48 8 54 Z"
 @sym("1f3e3", "Japanese post office: a pearl building with a red shingled hip roof, a round red sign with the white post mark and a glass door")
 def _(g):
     P(g, rr(18, 50, 92, 64, 4), "pearl", hem=True)
-    P(g, HIP, "red", gloss=True)
+    P(g, HIP, "red", gloss=True, shadow=PAPER_SHADE)
     shingles(g, HIP, (25, 34, 43), 12, "red")
     P(g, circ(64, 36, 14), "pearl", sh=False, hem=True)
     P(g, circ(64, 36, 11.5), "red", sh=False)
@@ -153,7 +163,7 @@ def _(g):
 def _(g):
     P(g, rr(16, 30, 96, 86, 4), "pearl", hem=True)
     P(g, rr(12, 24, 104, 10, 4), "steel")
-    P(g, cross_d_(64, 54, 17, 6.5), "red", gloss=True)
+    P(g, cross_d_(64, 54, 17, 6.5), "red", gloss=True, shadow=PAPER_SHADE)
     panes = grid(22, 78, 2, 1, 12, 14, 16, 0) + grid(78, 78, 2, 1, 12, 14, 16, 0)
     windows(g, panes)
     bars(g, panes, 1, 2)
@@ -333,11 +343,13 @@ def _(g):
 def _(g):
     P(g, rr(22, 62, 84, 54, 3), "pearl", hem=True)
     roof = "M 12 66 L 64 36 L 116 66 Z"
-    P(g, roof, "rose", gloss=True)
+    P(g, roof, "rose", gloss=True, shadow=PAPER_SHADE)
     shingles(g, roof, (48, 56), 11, "rose", half=54, w=1.4, op=0.28)
-    P(g, rr(50, 34, 28, 30, 2), "pearl", hem=True)
+    steeple = rr(50, 34, 28, 30, 2)
+    soft(g, Shape().fill(steeple).tf(T(1, 1.8)), RAMPS["rose"]["deep"], 0.22, 1.6, clip=roof)
+    P(g, steeple, "pearl", hem=True, shadow=None)
     spire = rpoly([(46, 38), (82, 38), (64, 8)], 3)
-    P(g, spire, "rose", gloss=True)
+    P(g, spire, "rose", gloss=True, shadow=PAPER_SHADE)
     shingles(g, spire, (20, 28), 9, "rose", half=20, w=1.4, op=0.28)
     P(g, Shape().fill(rr(61.5, 4, 5, 14, 2)).fill(rr(57, 8, 14, 5, 2)), "gold", sh=False)
     P(g, heart_d(64, 54, 7), "red", sh=False)
@@ -385,7 +397,7 @@ def _(g):
     for x in (61, 69):
         I(g, ell(x, 41, 1.6, 2.2), INKC)
     I(g, "M 62 46.5 Q 65 48 68 46.5", INKC, w=1.4)
-    P(g, Shape().fill(rr(71, 56, 19, 28, 2)).tf(R(10, 80, 70)), "sand", sh=True)
+    P(g, Shape().fill(rr(71, 56, 19, 28, 2)).tf(R(10, 80, 70)), "sand", sh=True, shadow=RAMPS["green"]["deep"])
     L(g, "M 76 58 Q 92 76 76 81", 8.5, "green", sh=True)
 
 
@@ -446,7 +458,7 @@ def _(g):
         y = 89 + 10.5 * math.cos(a)
         arches.fill(f"M {f(x - w / 2)} {f(y + 7)} V {f(y - 4)} C {f(x - w / 2)} {f(y - 10)} {f(x + w / 2)} {f(y - 10)} {f(x + w / 2)} {f(y - 4)} V {f(y + 7)} Z")
     P(g, arches, "navy", sh=False, bbox=(8, 76, 120, 112), flat=True, op=0.85, clip=wall)
-    P(g, ell(64, 56, 58, 33), "pearl", bbox=(6, 23, 122, 89), gloss=False, crown=0.8)
+    P(g, ell(64, 56, 58, 33), "pearl", bbox=(6, 23, 122, 89), gloss=False, crown=0.8, shadow=RAMPS["steel"]["deep"])
     for rx, ry, dy, c in ((54, 30, 0.5, "rose"), (45, 24, 2.5, "blue")):
         P(g, ell(64, 56 + dy, rx, ry), c, sh=False, bbox=(64 - rx, 56 - ry, 64 + rx, 60 + ry), gloss=False, crown=0.4)
     aisles = " ".join(f"M {f(64 + 37 * math.cos(t))} {f(60 + 18.5 * math.sin(t))} L {f(64 + 54 * math.cos(t))} {f(56.5 + 30 * math.sin(t))}" for t in [math.radians(18 + 36 * k) for k in range(10)])
