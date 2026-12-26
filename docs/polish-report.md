@@ -223,6 +223,16 @@ Every subdivision flag was compared with its original from Wikimedia Commons. Ex
 
 6,114 descriptions said the name of the emoji twice ("Sillymoji castle: castle: a Japanese castle ..."). They say it once now. No drawing changed.
 
+## Revisit round: 248 designs changed (23925377)
+
+Two faults had been found one by one in several directories, so five artists searched everything except the smileys for them:
+
+- **Glowing and stained shadows:** a white part on a dark one threw a pale glow, and a red, gold or wooden part on a white one left an orange stain. About 150 designs now use a dark shade of the surface itself (food, travel, objects, hands on trousers, beaks on white birds).
+- **Coloured hairlines:** a lower part that showed along the edge of an upper one, on about 60 designs, among them 28 flags. Three regional flags had the frame of the source picture traced along with them.
+- **Single repairs:** the bento box `1f371` is one box again, the test tube `1f9ea` shows its glass, goggle straps wrap the hat, the ballot crosses `2717 2718` are smooth, and three regional flags are light blue again, not cobalt.
+- **Emblem sizes, measured on Wikimedia Commons:** Chile, Cuba, Curaçao, Azerbaijan and Pakistan have the official size; Jordan's star stays 16% and Tunisia's disc 11% over it, because they fade or close up at 16px.
+- **Left as it is:** `1f913 1f978` are still crowded at 16px; the crossed flags `1f38c` have no poles because the spec wants it so (§13.4).
+
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
 
 You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.

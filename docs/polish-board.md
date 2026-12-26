@@ -49,7 +49,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 faces-int: critic (`notes/crit-3/answer.md`) and spec-reviewer have answered. The 41 spec texts are pasted and committed on `polish/faces-int`. Round 2 of repairs runs: 65dd6a26 (resumed from ca851d02), brief `notes/faces-int/round2.md`, result `round2.png` there. Look at it at 900px, at most one more round, then land (CHANGELOG, report section).
 Rejected from the critic: an uneven `1faea` (owner disliked it), cut pupils on `1f644`, a wider puddle for `1fae0`.
 Parity: `265f` failed with dE 3.9 in the artist's font build; check it in the final build. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
-Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A (26 designs, 904c1bb1) and C (57 designs, 4b23cf42) are finished and approved; B dc6828a4, D cfebb56f, E 594e23f5 run (A, B (71 designs, 11ccbefd) and C are merged in `sillymoji-rv-int`, branch `polish/rv-int`, with 72 fixed descriptions of extended-preview; D (43 designs) too; E still to merge) (E also has seven flags whose emblems are off the official size).
+Revisit round: **done**, 23925377 on `polish/main`, section in the report.
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
@@ -144,16 +144,7 @@ Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D`
 
 ## Revisit list
 
-- Text fix of the doubled names in 6,114 descriptions: DONE on `polish/main` (`fix(a11y)`). If landing `faces-int` conflicts in extended or preview SVGs, take either side and regenerate. Report line still to write.
-- d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
-- Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
-  `1f371` (`nori`), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
-- Low priority: `1f3c2 1f3ca 26f7` (all tones): the goggle strap ends in round caps at the hat, `beanie(goggles=True)` in `sports_lane_B.py` (R12).
-- `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
-- `1f371`: the dark interior sticks out above the red box (step at both upper corners); one outline for the box (§25.2, `food/asian.py:36`).
-- d23, low priority: light blue drawn as cobalt on `pecal idsn ark` (`_snap()` in `gen_subdiv.py`).
-- d22, low priority: `2717 2718` have ragged brush ends beside the smooth `2713 2714`; `236f` bars stand 1.5px off the frame (check the chart: join or 3px apart).
-- d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
+Worked through in the revisit round. Nothing open.
 
 - Whole-set look, 26 December (sheets by `../worktrees/tools/look.sh DIR OUT` in `.svg-loop/look/`): all directories except the smileys looked at (samples of the extended symbols and flags), nothing stands out as over-detailed. One find: `1f38c` has no poles on purpose (§13.4), but its description says "with soft wave shading and periwinkle hem" twice.
 
@@ -205,7 +196,7 @@ When it ends:
 ## Next steps
 
 1. The faces, as above.
-2. Revisit round: review each lane at 300px or more, merge into `sillymoji-rv-int`, regenerate, lint, CHANGELOG, land by hand like `land.sh` (it can take `rv` as ID), report section.
+2. (done)
 3. Section 4 of the prompt: revisit round and text fix are above; whole-set look is done except smileys, extended symbols and extended flags (samples);
    `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
    and don't overwrite the uncommitted ones (if they are still uncommitted at the end, leave `main` where it is and say so in the report).
