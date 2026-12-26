@@ -16,6 +16,7 @@ Owner request 5, 26 December, 05:10, word for word: "Fix the limitations as poss
 - The first job is finished (see the top of the report). `main` stays at 405e6a6e because of the two uncommitted showcase files; work goes on `polish/main`; `polish/showcase` is one commit ahead and must be rebuilt at the end.
 - Lanes, made by `../worktrees/tools/weak.py`, worktrees `sillymoji-wk-<L>`, notes `notes/wk-<L>/`: HA HB HC (contest: hands on faces at 16px), GA GB GC (contest: glasses, monocle, star eyes, lying nose), F (font converter: smooth blurs, fading masks), S (small repairs, descriptions), X (weak extended glyphs).
 - Critics `wc-01` to `wc-12` (read-only, one shared worktree `sillymoji-wk-crit`, answers in `notes/wc-NN/answer.md`) look for weak emojis in the whole set. Afterwards: choose the real ones, cut repair lanes, merge everything in `sillymoji-wk-int`, final checks as before (`check:generated`, fonts, parity, showcase), report section, `Status: done`.
+- Run ids: HA dc84922a, HB b3d4512e, HC 5c39d369, GA 0f396b67, GB ce27b0c1, GC f69b479d, F 22fa13a6, S dd4b8c7b, X 1f910c70; critics 01 e511f355, 02 604e30cb, 03 0ff7ce3c, 04 c510506f, 05 7f5913c9, 06 bdb0c0a2, 07 fafc7b87, 08 1e677f81, 09 637f0dec, 10 d26c65d3, 11 2cb20556, 12 1bac6d08.
 - `../worktrees/tools/small.py` (run with `.venv/bin/python`) shows true 16px renders enlarged, `--base REF` for before and after; `fontview.py` shows a glyph as the font draws it.
 
 ## Directories
