@@ -233,7 +233,30 @@ Two faults had been found one by one in several directories, so five artists sea
 - **Emblem sizes, measured on Wikimedia Commons:** Chile, Cuba, Curaçao, Azerbaijan and Pakistan have the official size; Jordan's star stays 16% and Tunisia's disc 11% over it, because they fade or close up at 16px.
 - **Left as it is:** `1f913 1f978` are still crowded at 16px; the crossed flags `1f38c` have no poles because the spec wants it so (§13.4).
 
+### Your request: another look at the faces (990eb3cb, spec a544df49)
+
+You said the edited faces still had huge obvious mistakes, and asked whether some of the changes could go to the other faces. You were right on both counts: I had approved the faces at 300px and missed what shows at 900px. 87 of the 172 smileys changed. Pictures: `.svg-loop/polish/faces-six-before-after.png` and `faces-all-before-after.png`, both against the start of the job.
+
+- **How:** two critics who knew neither the rules nor the history listed the faults. Three artists redrew the six faces with white eyes, two more did brows, cats and hands, and I took the best version of each. A third critic then refused seven faces, which were redrawn too.
+- **The six faces:** `1f631` has frightened brows, small pupils and real hands with wrists. `1f633` blushes, over a short, tight mouth. `1f92a` has a tongue in one piece. `1f644` rolls both eyes up and to the side, with a crooked mouth. `1f640` is afraid, not surprised, with a cat's mouth. `1faea` has a smooth swollen head and two round eyeballs that push out. The ogre `1f479` only lost an edge in the shade of its eyes.
+- **Carried over to other faces:**
+
+| What | Where |
+|:--|:--|
+| Lighter brows, `8px` clear of the edge | nearly all faces with brows (`1f62d 1f92f 1f479 1f47a` keep theirs). `5.6px` over dark eyes, `4.7px` over white ones and behind glasses, `7px` in anger, because light brows cost anger its force |
+| New hands with bent fingers, creases and wrists | `1f914 1f917 1f927 1f92b 1f92d 1f971 1fae1 1fae2 1fae3` |
+| New tongue | `1f60b 1f61b 1f61c 1f61d 1f975`; inside open mouths it rises from the floor of the mouth |
+| Ears, cheeks and whiskers | all nine cats |
+
+- **Not carried over:** grins and faces without brows stay, because there the eyes would run into the mouth.
+- **Redrawn because they missed their name:** `1fae5` is only a dashed outline now, `1f614` looks down, `1f925` and `1f47a` have a nose in one piece, `1f971` no longer eats its hand, `1f924` has no brows (with them it seemed to have four eyes).
+- **Tried and dropped:** paws on `1f640` (they looked like fists in every version), an uneven `1faea` (you disliked that), pupils of `1f644` cut by the edge of the eye (looks like a mistake).
+- **Doubtful:** at 16px hands fade into the face, `1f913` and `1f978` are crowded, and `1fae5` is faint, as it should be.
+- **To undo it,** revert the two commits.
+
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
+
+First round. The section above describes how these faces look now.
 
 You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.
 
@@ -246,6 +269,8 @@ You asked for the awkward white eyes, `1f631` above all, to be redone. All seven
 
 ### Your request: the distorted face (607e5186, spec f6b88d5d)
 
+Second round. The head and eyes were redrawn once more, see above.
+
 You passed on a check of `1faea`. Three of its four points were right: the eyes were uneven and looked sideways, the head looked melted rather than bent by a lens, and the wavy mouth looked queasy. The spec itself asked for that, so it changed too. The fourth (ink not plum, highlights missing) was not: the ink is the set's `#3B1A2E` and both eyes had both highlights.
 
 - **How:** five artists, each alone, after at least four constructions; I took the one with the round mouth and the smallest pupils, because it shows shock and not sadness.
@@ -253,6 +278,8 @@ You passed on a check of `1faea`. Three of its four points were right: the eyes 
 - **Tried and dropped:** a plain circle (wistful), a square-ish barrel (toast), eyes that push the outline out (a frog), pupils cut by the lid (`1f644`), a small frown (sad), no brows.
 
 ### Your request: proportions of the faces (607e5186, spec f6b88d5d)
+
+Second round, for the six faces only. The next round took the brows and the border to all faces.
 
 Three artists studied each point on its own, down to 16px and on both themes, and came to the same answers. You said the feedback was mostly about faces with white eyes, so those changed: `1f631 1f633 1f92a 1f644 1f640 1faea`. The ogre `1f479` keeps its proportions, since you liked it.
 
@@ -264,9 +291,7 @@ Three artists studied each point on its own, down to 16px and on both themes, an
 | Mouths higher | Yes, 2 to 4px closed, 1.5 to 2px open; `1f92a` stays | Its tilted grin is already high |
 | Blush further in | Yes, 5px | More runs under the eyes |
 | Brows and eyes lower | Yes, eyes 2 to 3px, brows with them | 4px runs into hands and mouth |
-| The same for all faces | No | Angry faces lose their anger, grins run into the eyes, brows would weigh the same as closed eyes |
+| The same for all faces | Not in this round; later the brows and the border, with other weights | At the same weight angry faces lose their anger, and grins would run into the eyes |
 
 - **Why the ogre works:** its heavy brows lie on the eyes and point to the middle, which reads as anger. Raised brows have to be light.
-- **Open for you:** the raised and cocked brows of about 15 other faces (`1f632 1f928 1f925 1f913 1f60f` and others) are also under 6px from the edge. Moving them in at full weight looks better in the trial, but I left them, because you weren't sure about other faces. Picture: `.svg-loop/polish/brow-border-other-faces.png`.
-- **The price:** brows on the six faces are paler at 16px than before, and `1f632` has visibly heavier brows than `1f633`.
-- Pictures: `eyes-before-after.png`, `brow-weight-study.png`, `face-proportions-study.png` and `face-proportions-other-faces.png` in `.svg-loop/polish/`.
+- Pictures: `eyes-before-after.png`, `brow-weight-study.png`, `face-proportions-study.png` and `face-proportions-other-faces.png` (the trial for other faces) in `.svg-loop/polish/`.
