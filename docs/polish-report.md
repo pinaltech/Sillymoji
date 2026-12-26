@@ -1,6 +1,79 @@
 # Polish report
 
-What the polish job in `docs/polish-prompt.md` changed, directory by directory.
+All 25 directories are finished, plus one repair round over the whole set and your four requests about the faces.
+
+**6,451 of 8,744 designs differ from the start of the job** (skin tones not counted). That is far more than the "most glyphs stay untouched" you asked for, for two reasons. In the extended symbols a rounding error had moved and resized about 2,200 signs, which now sit in the middle without looking any different. And many flags and signs differed from the official drawing. In the regular set, 1,318 of 1,932 designs changed, mostly by details of a pixel or two.
+
+## Look at these first
+
+Before (start of the job) and now, in `.svg-loop/polish/`:
+
+- `faces-six-before-after.png` and `faces-all-before-after.png`: your requests about the faces
+- `strongest.png`: 20 of the best changes
+- `doubtful.png`: 20 changes you may not like
+- `subdivision-flags.png`: regional flags beside their originals
+
+## How many designs changed
+
+| Directory | Changed | All | | Directory | Changed | All |
+|:--|--:|--:|:--|:--|--:|--:|
+| `regular/01-smileys-emotion` | 111 | 172 | | `extended/01-smileys-emotion` | 10 | 13 |
+| `regular/02-people-body` | 215 | 390 | | `extended/02-people-body` | 23 | 29 |
+| `regular/03-components` | 4 | 9 | | `extended/04-animals-nature` | 9 | 9 |
+| `regular/04-animals-nature` | 119 | 161 | | `extended/05-food-drink` | 1 | 1 |
+| `regular/05-food-drink` | 107 | 132 | | `extended/06-travel-places` | 28 | 30 |
+| `regular/06-travel-places` | 164 | 221 | | `extended/07-activities` | 372 | 399 |
+| `regular/07-activities` | 71 | 85 | | `extended/08-objects` | 323 | 338 |
+| `regular/08-objects` | 224 | 268 | | `extended/09-symbols` | 3,533 | 4,785 |
+| `regular/09-symbols` | 125 | 224 | | `extended/10-flags` | 811 | 1,128 |
+| `regular/10-flags` | 178 | 270 | | `extended-preview/09-symbols` | 17 | 72 |
+| `web-only/10-flags` | 2 | 3 | | `preview` (all four) | 4 | 5 |
+
+The sections below count per round, so their numbers are lower: later rounds touched more designs.
+
+## The ten best changes
+
+1. **The faces with white eyes** (`1f631 1f633 1f92a 1f644 1f640 1faea`): clean eyes, and each one says its name.
+2. **Hands on faces**: bent fingers, creases and wrists instead of gloves (`1f914 1f917 1f927 1f92d 1fae1`).
+3. **Flags that match the real ones:** Serbia, Kiribati, Isle of Man, and the widths, stars and arms of about 170 others.
+4. **Regional flags:** 811 of them, with missing parts of coats of arms back and brown and navy no longer turned into red and blue.
+5. **The world map** `1f5fa` shows real continents.
+6. **The bento** `1f371` is one box with a broccoli; the pie `1f967` has a woven lattice.
+7. **Jeans, drum and books** (`1f456 1f941 1f4da`) are built like the real things.
+8. **The zodiac** is one series with one line width.
+9. **The footprints** `1f463` no longer have left and right swapped.
+10. **Shadows and edges:** no more glow around white parts, orange stains on white or coloured hairlines, on about 200 designs.
+
+## Rules that changed
+
+The design spec and the rubric got shorter in many places. The new rules that matter, each with the mistake it stops:
+
+- **A contact shadow is a dark shade of the surface it falls on** (§12.8, Shader 4): white parts glowed on dark ones, and red ones stained white ones.
+- **No coloured hairline along an edge; trims fill the outline** (§12.10).
+- **Seams, bands and stripes end at an edge** (R12, R22), and **specks are evenly spread** (R8): loose ends and clumps look like scratches and dirt.
+- **Brows, eyes and mouth stay `8px` off the edge of the face, and brows are lighter, except in anger** (§5.3): your request.
+- **Eyes with whites, tongues, hands and cats on faces** (§5.2, §14.2): described as they are drawn now.
+- **Flags follow the official proportions, star points and turns; identical flags share one function** (§13.3).
+- **Signs of one set match in width, height and size** (R7, §27.2).
+
+Every accepted and rejected proposal is named in the sections below.
+
+## Decisions you may want to undo
+
+| Decision | Undo |
+|:--|:--|
+| Brows, hands, cats and tongues on 87 faces | revert 990eb3cb and a544df49 |
+| `1fae5` is a dashed outline without a disc; `1f640` has no paws; `1f924` has no brows | part of 990eb3cb |
+| Freckles on apple, mango and olive (`1f34e 1f96d 1fad2`) | part of e7ba75de |
+| Chequer stripe on the taxi `1f695`, real coastlines on `1f5fa` | part of 61ef7293 |
+| Red bands on the boomerang `1fa83`, flower on `1f4d4`, hills on the screen `1f5a5` | part of 77aa6e50 |
+| Outlined letters at their true size, up to 20% different | revert e9adb352 |
+| 2,213 traced signs centred | revert 6fb0f051 |
+| Softer finger shading on the two darkest skin tones | see section 10 |
+| Peru with its state arms, Bonaire with the Dutch flag, Oman's band at a quarter | see section 6 |
+| Musical signs all purple | part of 07bc3f20 |
+
+# Directory by directory
 
 ## 1. `regular/05-food-drink`: 100 of 132 designs changed (e7ba75de, spec 1b39836b)
 
@@ -191,7 +264,7 @@ A rounding error drew 2,213 traced signs slightly too large or too small and off
 - **Kept:** 3,957, among them Braille, hexagrams, Tai Xuan Jing, all mosaics and nearly all arrows. 38 of these have a corrected description.
 - **Tried and dropped:** more precise scales in `symlib.mtx()` (it moved 57 other designs, 13 of them for the worse), filled Phaistos signs.
 - **Spec:** seven short edits in §27.2 (words for weight, separate parts stay apart, signs on discs, one colour for turned pairs, outlined shapes, clipped cells, runes) and two cuts. Rejected: a size table, rings on discs, accents of sprites, partner series, dark tiles.
-- **Doubtful:** in `1f10f` the slash covers much of the dollar sign, because the chart asks for a backslash; `2b4e 2b4f` are faint at 16px; the red ballots `2717 2718` keep the rough brush ends of the font.
+- **Doubtful:** in `1f10f` the slash covers much of the dollar sign, because the chart asks for a backslash; `2b4e 2b4f` are faint at 16px.
 
 ## 23. `extended/10-flags`: 777 of 1,128 designs changed (5d288033, faa4b83d, spec a7dc0c83)
 
@@ -204,7 +277,7 @@ Every subdivision flag was compared with its original from Wikimedia Commons. Ex
 - **Tried and dropped:** the ramps of the national flags for all greens (further from the originals), ring lettering on two Kenyan and Nigerian seals, mottoes that stay unreadable.
 - **Code:** the traced data can no longer be overwritten by accident (`fetch_commons.py` needs `--force`), and new recipes are in `retrace_charges.py`, `retrace_europe.py` and `retrace_details.py`. About 250 repairs from three lanes were made with scripts outside the repository: their result is in `subdiv_traced.json`, which is the source.
 - **Spec:** §13.1 (emblems that settle as one), §13.4 (always the rectangle), §27.2 (colour names, whole fields, no facets); a long, outdated list of regions is gone.
-- **Doubtful:** Yogyakarta and Papua (`idyo idpa`) are lighter than their near-black blue, because no national flag is that dark; Cusco-type light blues of `pecal idsn ark` are still too strong; small lettering in many seals stays partial.
+- **Doubtful:** Yogyakarta and Papua (`idyo idpa`) are lighter than their near-black blue, because no national flag is that dark; small lettering in many seals stays partial.
 
 ## 24. `extended-preview/09-symbols`: 17 of 72 designs changed (7c42bfd7, spec 29e89cc3)
 

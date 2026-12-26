@@ -47,7 +47,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Lanes running
 
 Faces: **landed**, 990eb3cb and a544df49. Nothing runs any more. All `faces-*`, `d25-*`, `rv-*` worktrees are gone.
-Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
+`check:generated` PASSED on a544df49. `build:fonts` runs in the main checkout (then `qa:parity` by itself), after that `build:fonts -- --with-preview`, showcase in `sillymoji-final`. Final checks: worktree `sillymoji-final` (branch `polish/final`), logs `../worktrees/notes/final/{check,fonts,parity}.log`.
 Parity: `265f` failed with dE 3.9 in the artist's font build; check it in the final build. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 Revisit round: **done**, 23925377 on `polish/main`, section in the report.
 
@@ -194,7 +194,7 @@ When it ends:
 
 ## Next steps
 
-1. Report: section "another look at the faces", correct the sections of requests 1 to 3.
+1. Report: DONE, top included (unfinished points and parity result still to add).
 2. The checks that run in `sillymoji-final`.
 3. Section 4 of the prompt: revisit round and text fix are above; whole-set look is done except smileys, extended symbols and extended flags (samples);
    `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
