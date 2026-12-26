@@ -193,6 +193,19 @@ A rounding error drew 2,213 traced signs slightly too large or too small and off
 - **Spec:** seven short edits in §27.2 (words for weight, separate parts stay apart, signs on discs, one colour for turned pairs, outlined shapes, clipped cells, runes) and two cuts. Rejected: a size table, rings on discs, accents of sprites, partner series, dark tiles.
 - **Doubtful:** in `1f10f` the slash covers much of the dollar sign, because the chart asks for a backslash; `2b4e 2b4f` are faint at 16px; the red ballots `2717 2718` keep the rough brush ends of the font.
 
+## 23. `extended/10-flags`: 777 of 1,128 designs changed (5d288033, faa4b83d, spec a7dc0c83)
+
+Every subdivision flag was compared with its original from Wikimedia Commons. Examples, each as original, before and after: `.svg-loop/polish/subdivision-flags.png`.
+
+- **Arms and emblems (436 flags in the five lanes):** shifted second copies and slivers beside coats of arms are gone, missing parts are back (Centre-Val de Loire's red border, Podkarpackie's blue bands, Northern Ireland's star, Aceh's scales, Connecticut's grapes), wide emblems and rows of characters no longer shear on the wave, and discs are round.
+- **Colours (416 flags):** maroon, navy, tan, brown and buff keep their name (Akita, Murcia, Louisiana, New Jersey, California's bear, Osun), and greens lose their neon tone.
+- **Hairlines:** no coloured line along white, gold or pale edges (137 and 58 flags).
+- **Kept (351):** 321 flags, the 26 letter tiles, `1f3f1 1f3f2 2690 2691`.
+- **Tried and dropped:** the ramps of the national flags for all greens (further from the originals), ring lettering on two Kenyan and Nigerian seals, mottoes that stay unreadable.
+- **Code:** the traced data can no longer be overwritten by accident (`fetch_commons.py` needs `--force`), and new recipes are in `retrace_charges.py`, `retrace_europe.py` and `retrace_details.py`. About 250 repairs from three lanes were made with scripts outside the repository: their result is in `subdiv_traced.json`, which is the source.
+- **Spec:** §13.1 (emblems that settle as one), §13.4 (always the rectangle), §27.2 (colour names, whole fields, no facets); a long, outdated list of regions is gone.
+- **Doubtful:** Yogyakarta and Papua (`idyo idpa`) are lighter than their near-black blue, because no national flag is that dark; Cusco-type light blues of `pecal idsn ark` are still too strong; small lettering in many seals stays partial.
+
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
 
 You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.
