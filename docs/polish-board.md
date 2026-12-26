@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-d21-A to d21-E, worktrees `../worktrees/sillymoji-d21-<lane>`, notes `../worktrees/notes/d21-<lane>/`.
+Run 47449227-2672-4276-a5d9-97f7581175c4: d21-A to d21-E, worktrees `../worktrees/sillymoji-d21-<lane>`, notes `../worktrees/notes/d21-<lane>/`.
 
 ## Tools of mine, outside the repo
 
