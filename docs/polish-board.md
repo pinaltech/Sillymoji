@@ -14,7 +14,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 - Directories 1 to 22, the letter scale fix, the centring fix (6fb0f051) and the white-edge fix for directory 23 (5d288033) are done and on `polish/main`. `docs/polish-report.md` has their sections.
 - **Directory 23, step 6/7.** All five lanes (436 flags) reviewed against their originals, approved and merged in `../worktrees/sillymoji-d23-int` (branch `polish/d23-int`); regen is clean. `spec-reviewer` runs in `sillymoji-d23-spec`.
   Follow-up `d23-F` (brief ready in `../worktrees/notes/d23-F/brief.md`) starts as soon as an eye artist has ended.
-- **Owner's eyes:** contest `eyes`: A, B, C (48ce7278-f637-4dd7-8ec3-e3bcd9953030), D, E (50eb7e6e-82be-403f-9d51-694e72a7a0ad).
+- **Owner's eyes:** done and on `polish/main`.
 
 ## Directories
 
@@ -48,7 +48,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-See above.
+Follow-up d23-F (28c4ed4b-ca91-42a5-ada8-a80dfe843d47) in `sillymoji-d23-int`, spec texts of d23 pasted there, uncommitted. Directory 24 next to it.
 
 ## Tools of mine, outside the repo
 
@@ -115,6 +115,8 @@ See above.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- eyes: §5.2 (eyes with whites), §4.3, §14.1, §14.3, §06, R3. Rejected: rims, iris percentages, warm tooth ramp.
+- d23: §13.1 (`ONE_PIECE`), §13.4 (rectangles), §27.2 (names of colours, whole fields, faceted curves), long list of regions cut. Rejected: thresholds.
 - d22: §27.2 (weight words, separate parts, `50px` on discs, one ramp for turned pairs, no solid outlines, clipped cells, runes), two cuts. Rejected: size table, rings on discs, sprite accents, partner series, dark tiles.
 - d21: §12.8 (`storm` deep under red and orange parts on paper, `PAPER_SHADE`), §20 (rim 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes, pages.
 - d20: §25.2 (walls of tiles), §27.2 (chess hem, sprite eyes). Rejected: card recipe, domino numbers, hem on every part.
@@ -162,15 +164,9 @@ See above.
 - Contest directories (under 10 designs): all five artists draw everything, the best version per design is taken whole.
 - d08: the anchors `1f600 1f979 1faeb 1f97a` keep their wider eye halo; the reviewer's text records it as locked.
 
-## Owner request, 25 December (must be done)
+## Owner request, 25 December: eyes with whites
 
-"The eyes with white in them (Face Screaming in Fear emoji) have the eyes look very awkward. They should be redone to the best of abilities and reviewed like everything is here."
-Prepared: `python3 ../worktrees/tools/eyes.py`, `lanes.py eyes.json` (contest, id `eyes`, seven faces: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`), then `contest.sh`, `pick.py`.
-This lifts "second look only" and any lock on eye whites for `1f631` and every face that shares its eye construction. Plan: list those faces, write the brief, run it as a contest of five artists
-as soon as the d23 lanes are finished (five artists at a time), review on both themes at all sizes, spec-reviewer for §05/§14 changes, land it as its own commit, own section in the report.
-
-Decision: entry **B** is taken whole for all seven faces (plain white ovals, no rim, hero lens as iris: fits the lineless set, clearest white and darkest iris at 16px; the rims of A, C, D, E read as spectacles, warm white of C looks yellowed).
-B is in one more loop (iris sizes of `1f633 1f644 1f631 1f640`); `spec-reviewer` judges its proposals and the drawing in `sillymoji-eyes-spec`. Then: paste the texts into `sillymoji-eyes-B`, CHANGELOG line, squash onto `polish/main` as its own two commits, regenerate `smileys` and check the extended set, remove the `eyes-*` worktrees, own section in the report with a before/after sheet in `.svg-loop/polish/`.
+**Done**: c6ee2c25 and fe7416f6 on `polish/main`, section in the report, sheet `.svg-loop/polish/eyes-before-after.png`. Mention it at the top of the final report.
 
 ## Next steps
 

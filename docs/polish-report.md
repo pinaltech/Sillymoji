@@ -192,3 +192,14 @@ A rounding error drew 2,213 traced signs slightly too large or too small and off
 - **Tried and dropped:** more precise scales in `symlib.mtx()` (it moved 57 other designs, 13 of them for the worse), filled Phaistos signs.
 - **Spec:** seven short edits in §27.2 (words for weight, separate parts stay apart, signs on discs, one colour for turned pairs, outlined shapes, clipped cells, runes) and two cuts. Rejected: a size table, rings on discs, accents of sprites, partner series, dark tiles.
 - **Doubtful:** in `1f10f` the slash covers much of the dollar sign, because the chart asks for a backslash; `2b4e 2b4f` are faint at 16px; the red ballots `2717 2718` keep the rough brush ends of the font.
+
+### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
+
+You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.
+
+- **What was wrong:** the whites were shaded grey like glass balls, the pupils were tiny, and two pieces of code drew the same eye in two ways.
+- **How:** five artists redesigned all seven faces, each alone, after comparing at least five constructions. I took one entry whole, so that all seven share one eye; it went through another loop, and a reviewer checked it and wrote the rule.
+- **Now:** a plain white oval with a faint shade at the bottom, and the glossy iris of the other smileys at a smaller size. It is taller and wider open on `1f631`, larger and straight ahead on `1f633`, and cut by the upper edge on `1f644`. Nothing outside the eyes changed.
+- **Tried and dropped:** a thin warm rim (four of the five artists; it reads as spectacles), a dark lid line (a second eyebrow), a large pupil with a white ring (sweet, not afraid), smaller pupils on `1f631` (grey at 16px).
+- **Spec:** §5.2 has a rule for eyes with whites; §4.3, §14.1, §14.3 and rubric R3 no longer contradict it; §06 describes the distorted face as it is.
+- To undo it, revert the two commits.
