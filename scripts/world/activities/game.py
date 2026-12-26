@@ -294,7 +294,7 @@ sym("2663", "club suit: a dark plum club made of three round lobes and a flared 
 def _(g):
     sh_ = Shape().disc(64, 30, 20).fill(rr(42, 48, 44, 12, 6)).fill("M 50 58 C 52 78 46 90 36 100 H 92 C 82 90 76 78 78 58 Z").fill(rr(28, 98, 72, 18, 8))
     lit(g, "p", sh_, "plum", bbox=(28, 10, 100, 116), shadow=None, gloss=True, hem="#B7A9D9")
-    dark_rim(g, sh_, op=0.8, k=(1.8, 2.1))
+    dark_rim(g, sh_, op=0.8, k=(1.8, 2.1), flood=True)
 
 
 def jester(g, hat, middle, suit, skin="skin"):

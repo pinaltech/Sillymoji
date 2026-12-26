@@ -124,7 +124,7 @@
 
   <g id="layer-nose" mask="url(#s1f47a-mask-nose-fade)">
     <g clip-path="url(#s1f47a-clip-face)"><path d="M 57 46 C 58 66 52 77 23 89.6 C 17.5 93 20 100 26 98.6 C 48 94.5 71 92 75.5 78 C 78 69 71 60 71 46 Z" transform="translate(2.4 4.6)" fill="#5A0E2E" fill-opacity="0.42" filter="url(#s1f47a-blur-shadow)" /></g>
-    <path d="M 57 46 C 58 66 52 77 23 89.6 C 17.5 93 20 100 26 98.6 C 48 94.5 71 92 75.5 78 C 78 69 71 60 71 46 Z" fill="none" stroke="#97123F" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M 57 46 C 58 66 52 77 23 89.6 C 17.5 93 20 100 26 98.6 C 48 94.5 71 92 75.5 78 C 78 69 71 60 71 46" fill="none" stroke="#97123F" stroke-width="2.6" stroke-linejoin="round" />
     <g fill="url(#s1f47a-nose-base)"><path d="M 57 46 C 58 66 52 77 23 89.6 C 17.5 93 20 100 26 98.6 C 48 94.5 71 92 75.5 78 C 78 69 71 60 71 46 Z" /></g>
     <g clip-path="url(#s1f47a-clip-nose)">
       <ellipse cx="48" cy="109.6" rx="26.79" ry="23.93" fill="url(#s1f47a-nose-bounce)" />

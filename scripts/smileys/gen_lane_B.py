@@ -888,13 +888,13 @@ def e_1f47a():
     d.add(G("layer-mouth", f'<g clip-path="url(#@clip-face)">{mouth}</g>'))
     # one outline from the bridge to the tip: a cone stuck on a bulb reads as two objects. It passes below the left eye
     nose = "M 57 46 C 58 66 52 77 23 89.6 C 17.5 93 20 100 26 98.6 C 48 94.5 71 92 75.5 78 C 78 69 71 60 71 46 Z"
-    # it grows out of the bridge without an edge
+    # it grows out of the bridge without an edge: the edge line is open there, because the font build drops the fade
     d.d("nose-fade", '<linearGradient id="@nose-fade" gradientUnits="userSpaceOnUse" x1="64" y1="48" x2="64" y2="60">'
         '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" /></linearGradient>')
     d.d("mask-nose-fade", '<mask id="@mask-nose-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="url(#@nose-fade)" /></mask>')
     d.add('<g id="layer-nose" mask="url(#@mask-nose-fade)">\n    '
           f'<g clip-path="url(#@clip-face)"><path d="{nose}" transform="translate(2.4 4.6)" fill="#5A0E2E" fill-opacity="0.42" filter="url(#@blur-shadow)" /></g>\n    '
-          f'<path d="{nose}" fill="none" stroke="#97123F" stroke-width="2.6" stroke-linejoin="round" />\n    '
+          f'<path d="{nose[:-2]}" fill="none" stroke="#97123F" stroke-width="2.6" stroke-linejoin="round" />\n    '
           + volume(d, "nose", [f'<path d="{nose}" />'], TENGU_NOSE, (18, 42, 60, 67)) +
           '\n    <ellipse cx="66" cy="82.5" rx="4.2" ry="2.4" transform="rotate(-28 66 82.5)" fill="#6E1038" />\n  </g>')
     brow_l = "M 57 47 C 49 29 33 19 9 17 C 16 23 17 26 17 29 C 13 30 11 31 9 34 C 24 34 39 40 51 51 C 56 54 59 51 57 47 Z"
