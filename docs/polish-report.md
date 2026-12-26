@@ -212,6 +212,17 @@ Every subdivision flag was compared with its original from Wikimedia Commons. Ex
 - **Dark corners:** thin blue and purple signs turned almost black at the lower corners and vanished on dark backgrounds. That is fixed on 15 signs here and, with the same change, on 339 released signs: all musical signs, the Roman numerals, the Leibnizian signs and 13 single ones. Only colour changed.
 - **Spec:** one sentence with a limit for that. Rejected: two recipes for the grid.
 
+## 25. `web-only/10-flags`: 2 of 3 designs changed (c0141114, spec 6ddead9b)
+
+- **Changed:** Northern Cyprus: the star stood too far from the crescent; it now has the official distance and size, and the crescent has the same gap to both stripes. Somaliland: the star was 25% over its official size and is now 11% over; at the official size it fades to grey at 16px. South Ossetia is unchanged.
+- **How:** contest of five; all five found the star of Northern Cyprus, three the one of Somaliland.
+- **Tried and dropped:** turning crescent and star around the crescent (the star leaves the middle), Somaliland's star at 7.2 and 7.6.
+- **Spec:** two proposals for a size limit rejected, because seven approved flags are further off; one repeated sentence in §13.3 removed. Those seven flags went on the revisit list.
+
+### Descriptions (e3f8f8ed)
+
+6,114 descriptions said the name of the emoji twice ("Sillymoji castle: castle: a Japanese castle ..."). They say it once now. No drawing changed.
+
 ### Your request: the eyes with white in them (c6ee2c25, spec fe7416f6)
 
 You asked for the awkward white eyes, `1f631` above all, to be redone. All seven faces with such eyes have new ones: `1f631 1f633 1f92a 1f644 1f640 1f479 1faea`. Before and after: `.svg-loop/polish/eyes-before-after.png`.

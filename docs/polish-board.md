@@ -42,13 +42,12 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 | 22 | `extended/09-symbols` | 4,785 | done |
 | 23 | `extended/10-flags` | 1,128 | done |
 | 24 | `extended-preview/09-symbols` | 72 | done |
-| 25 | `web-only/10-flags` | 3 | in progress |
+| 25 | `web-only/10-flags` | 3 | done |
 
 ## Lanes running
 
 faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720). Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
-d25: contest judged, `polish/d25-D` won for both changed flags (Northern Cyprus, Somaliland; South Ossetia stays) and is `polish/d25-int`; spec-reviewer 2e8fa186 judges two proposals on star sizes. Then CHANGELOG, land, report section 25, `drop.sh d25`.
-Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A to D launched, E when a place is free. Run ids: see `subagent_status`.
+Revisit round: `rv-A` food, `rv-B` travel and activities, `rv-C` objects, `rv-D` people and animals, `rv-E` extended and flags (made by `../worktrees/tools/rv.py`; briefs in the notes folders). A 140805be, B dc6828a4, C d07cb4e0, D cfebb56f launched; E when a place is free (its brief also has seven flags whose emblems are off the official size).
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
@@ -202,9 +201,8 @@ When it ends:
 ## Next steps
 
 1. The faces, as above.
-2. Directory 25 (contest, 3 flags): `d25-A` to `-D` run (ids under "Lanes running"). `d25-E` is launched. When all have ended: `contest.sh d25 src/web-only/10-flags`, compare with Commons, pick, `spec-reviewer` only if there are proposals,
-   land (regen: `python3 scripts/flags/gen.py --lane web`), report section 25, board, `drop.sh d25`.
-3. Section 4 of the prompt: revisit list (one round of five lanes, small), text fix of about 6,200 descriptions (own commit), look at all directories once more (one overview sheet each), orange shadows on white paper outside `08-objects`,
+2. Revisit round: review each lane at 300px or more, merge into `sillymoji-rv-int`, regenerate, lint, CHANGELOG, land by hand like `land.sh` (it can take `rv` as ID), report section.
+3. Section 4 of the prompt: revisit round and text fix are above; whole-set look is done except smileys, extended symbols and extended flags (samples);
    `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
    and don't overwrite the uncommitted ones (if they are still uncommitted at the end, leave `main` where it is and say so in the report).
 4. Top of the report: designs changed per directory, best ten changes, spec edits with reasons, the owner's four requests, decisions to undo with commits, open and doubtful points. Sheets in `.svg-loop/polish/`. Clean up, `Status: done`.
