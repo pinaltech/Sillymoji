@@ -149,3 +149,16 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - Five artists, one cup (`26fe`). I took the version in which the cup rests on its saucer; the wide loose shadow made it hover before.
 - **Changed:** no pale glow around cup, handle and saucer; crema ring on the coffee and an inner ring on the saucer, as on `2615`.
 - **Spec:** §12.8 covers a white part that lies on a dark and a white surface at once. Rejected: one dark colour for both, a steam colour.
+
+## 19. `extended/06-travel-places`: 28 of 30 designs changed (7d405422, spec 8bdf3b64)
+
+- **Changed:** cars, truck, fire engine and locomotive have the doors, wipers, seams and full stripes of their regular siblings; planes are one silhouette with wing seams; roofs of `26eb` and `1f6d4` have tiles; the columns of `26ec` have full-length flutes; the moons have faint craters; the drop's highlight and the sun's pale centre are painted, where the background showed through before.
+- **Redrawn from uneven font outlines:** the four rockets (one outline, turned), the stupa (`1f6d3`, it had see-through gaps), the two snowflakes, `2607` and `2608`.
+- **Regular glyphs that follow:** `1f3db 1f3e6` (flutes run edge to edge) and `1f3ef` (no pale glow under the walls).
+- **Kept:** `263c 26fb`.
+- **Spec:** one sentence in §27.2 on how even the parts of a traced sign must be, with a tolerance. Rejected: a ban on tracing, painted highlights as a rule.
+- **Doubtful:** the grass and cracks on `26fc` (as on `1faa6`), the cockpit window on `1f6e7 1f6ea` and the craters are the most visible additions.
+
+### Centring in the extended set (6fb0f051)
+
+A rounding error drew 2,213 traced signs slightly too large or too small and off centre. The median distance of the ink from the middle of the square drops from 0.7px to 0, the 90th percentile from 2.5px to 0.1px. No glyph changes its drawing. I measured all of them and looked at the 40 that move most. To undo it, revert that commit.

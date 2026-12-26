@@ -9,9 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 18 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 19, step 7:** lanes approved and merged in `../worktrees/sillymoji-d19-int` (merge 658f2172); I also fix flutes on `1f3db 1f3e6` and the glow on `1f3ef` there. `spec-reviewer` running. Then paste, land.
-- **Before directory 20:** `mtx()` in `scripts/symbols/symlib.py` rounds scales of 0.1 to 0.5 to two decimals, which moves traced signs by up to 1.5px (notes/d19-D/shared.md). Raise the limit 0.01 to 0.25 on its own branch, measure, look at a sample of every set, commit it apart (like e9adb352).
+- Directories 1 to 19, the letter scale fix and the centring fix (`mtx()`) are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 20, step 4:** five artists running (lanes from `d20.py 20`).
 
 ## Directories
 
@@ -35,8 +34,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 16 | `extended/02-people-body` | 29 | done |
 | 17 | `extended/04-animals-nature` | 9 | done |
 | 18 | `extended/05-food-drink` | 1 | done |
-| 19 | `extended/06-travel-places` | 30 | in progress |
-| 20 | `extended/07-activities` | 399 | todo |
+| 19 | `extended/06-travel-places` | 30 | done |
+| 20 | `extended/07-activities` | 399 | in progress |
 | 21 | `extended/08-objects` | 338 | todo |
 | 22 | `extended/09-symbols` | 4,785 | todo |
 | 23 | `extended/10-flags` | 1,128 | todo |
@@ -45,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer`, run `307222f6-88fb-4361-bf87-aa225408062d`.
+Directory 20, lanes A to E, worktrees `../worktrees/sillymoji-d20-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -70,6 +69,7 @@ Only the `spec-reviewer`, run `307222f6-88fb-4361-bf87-aa225408062d`.
 - Reports of agents: `~/.pi/agent/sessions/--home-julia-Work-PinalTech-Sillymoji--/subagent-artifacts/<run id>*_output.md`.
 - The extended and symbols generators need `.venv/bin/python`. The extended generator takes about 30 seconds, the people generator many minutes.
 - Contests: `pick.py ID FILE STEM=LANE ...` builds the integration worktree from the winning functions; `contest.sh ID DIR [SIZE]` puts base and all five versions side by side; `drop.sh ID` cleans up after a contest.
+- `../worktrees/tools/center.py [BASE]` measures how far changed SVGs move and how well they are centred.
 - Launch text that works: "Polish lane L of DIR. Your full brief is in <notes>/dNN-L/brief.md: read it first and carry it out completely, following
   your agent instructions. Work only inside your own worktree (your working directory) and your notes folder. Work to the end without
   asking questions, commit to your branch, and finish with the report your instructions describe."
@@ -106,6 +106,7 @@ Only the `spec-reviewer`, run `307222f6-88fb-4361-bf87-aa225408062d`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d19: §27.2 (equal parts of a traced sign match within 1.5px). Rejected: ban on tracing, painted highlights.
 - d18: §12.8 (a pale part on a dark and a white surface). Rejected: steam colour on dark tiles.
 - d17: R12 (straps, glasses arms), §27.2 shortened. Rejected: costume rule, `fill(d, r)` note, shorter whiskers.
 - d16: §15.2 (gloves: inner rim), §27.2 hands, §14.2 shortened. Rejected: stick figures, one outline per pose.
@@ -124,16 +125,14 @@ Only the `spec-reviewer`, run `307222f6-88fb-4361-bf87-aa225408062d`.
   Fix it in `make()` of `scripts/world/reg.py:47` and `scripts/symbols/reg.py:30`: leave the name out when `look` already starts with it. Commit it apart from artwork.
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
 - Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
-  `1f371` (`nori`), `1f3ef` (teal roofs, `rock` base), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
+  `1f371` (`nori`), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
 - Low priority: `1f3c2 1f3ca 26f7` (all tones): the goggle strap ends in round caps at the hat, `beanie(goggles=True)` in `sports_lane_B.py` (R12).
 - `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 ## For later directories
 
-- Glowing shadows of pale parts (§12.8), use `shadow=`: d19 `26eb` (walls in `tier()`: `slate` roofs, `rock` base),
-  d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
-- d19 `extended/06-travel-places`: bring vehicles (`26cd 26d0 26df 1f6f1 1f6f2`), planes (`1f6e6` to `1f6ea`), towers (`26eb 1f6d4`), lighthouse `26ef`, headstone `26fc` and moons in line with their polished regular siblings (door nets, full-length stripes, roof tiles, seams).
+- Glowing shadows of pale parts (§12.8), use `shadow=`: d21 `1f5aa` (label on `black`), d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
 - d23 `extended/10-flags`: about 140 subdivision flags (`at7`, `dehe`, `ustx`, `chlu`, `ee*`) have a coloured base under a white field, which shows as a hairline (§13.1). Fix it once where `gen_subdiv.py` picks the base (lines 184-212). Also check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
 - d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
 - d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
