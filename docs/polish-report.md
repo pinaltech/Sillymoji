@@ -135,3 +135,11 @@ Five artists compared `1f440-200d-27a1` with `1f440`: same whites, lenses, glow 
 - **Tried and dropped:** a wider rim, wider foil guards, a smoother heel on `1f592`.
 - **Spec:** §15.2 (gloves carry an inner rim, never a glow), §27.2 (extended hands use the regular helpers), two shortenings. Rejected: a rule for stick figures.
 - **Doubtful:** without the glow, the dark hands are a little quieter on dark backgrounds.
+
+## 17. `extended/04-animals-nature`: 9 of 9 designs changed (0580c889, spec d247f7eb)
+
+- **How:** five artists drew all nine alone; for each design I took the version with the cleanest joins and the fewest marks (four from one artist, three from another, two single ones).
+- **Cats:** the face is untouched. Bands, masks, straps and glasses arms run to the edge of the head instead of ending as pills; the ninja cat (`1f464`) shows its cheek stripes and has a wrapped sword grip; the astro cat's collar curves with the helmet; the dino hood's teeth grow from its opening; the hacker's hood has a seam and meets the laptop; no orange glow around the head inside a hood.
+- **Flowers:** creases start under the centre on `2698` and `1f3f6`, the paper of `1f395` has a pale rim, long folds and a band cut at its edge.
+- **Spec:** R12 now names straps and glasses arms. Three history notes in §27.2 are gone. Rejected: a costume rule, shorter whiskers.
+- **Doubtful:** the ninja cat's stripes and the bouquet's rim are the most visible additions.

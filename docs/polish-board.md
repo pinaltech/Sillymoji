@@ -9,8 +9,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Now
 
-- Directories 1 to 16 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
-- **Directory 17, step 7:** picked flower A, bouquet B, rosette E, ninja E, astro E, dino B, hacker C, hipster B, stunt D; committed in `../worktrees/sillymoji-d17-int`. `spec-reviewer` running. Then paste, land, directory 18.
+- Directories 1 to 17 and the letter scale fix are done and on `main`. `docs/polish-report.md` has their sections.
+- **Directory 18, step 4:** contest of five artists running (one design, `26fe`, `d15.py 18`).
 
 ## Directories
 
@@ -32,8 +32,8 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 | 14 | `preview/06-travel-places` | 1 | done |
 | 15 | `extended/01-smileys-emotion` | 13 | done |
 | 16 | `extended/02-people-body` | 29 | done |
-| 17 | `extended/04-animals-nature` | 9 | in progress |
-| 18 | `extended/05-food-drink` | 1 | todo |
+| 17 | `extended/04-animals-nature` | 9 | done |
+| 18 | `extended/05-food-drink` | 1 | in progress |
 | 19 | `extended/06-travel-places` | 30 | todo |
 | 20 | `extended/07-activities` | 399 | todo |
 | 21 | `extended/08-objects` | 338 | todo |
@@ -44,7 +44,7 @@ Working branch: `main` (the checkout was clean at the start, 698a006a).
 
 ## Lanes running
 
-Only the `spec-reviewer` in `sillymoji-d17-spec`.
+Directory 18, lanes A to E, worktrees `../worktrees/sillymoji-d18-<lane>`.
 
 ## Tools of mine, outside the repo
 
@@ -105,6 +105,7 @@ Only the `spec-reviewer` in `sillymoji-d17-spec`.
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d17: R12 (straps, glasses arms), §27.2 shortened. Rejected: costume rule, `fill(d, r)` note, shorter whiskers.
 - d16: §15.2 (gloves: inner rim), §27.2 hands, §14.2 shortened. Rejected: stick figures, one outline per pose.
 - d15: §14.4 (extended hearts), §27.2 (soft bubble hems, two lines deleted). Rejected: tail recipe, rim limit for `1f571`.
 - d14: Shader 6 wording. Rejected: a rule for loose stones.
@@ -122,6 +123,7 @@ Only the `spec-reviewer` in `sillymoji-d17-spec`.
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
 - Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
   `1f371` (`nori`), `1f3ef` (teal roofs, `rock` base), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
+- Low priority: `1f3c2 1f3ca 26f7` (all tones): the goggle strap ends in round caps at the hat, `beanie(goggles=True)` in `sports_lane_B.py` (R12).
 - `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
