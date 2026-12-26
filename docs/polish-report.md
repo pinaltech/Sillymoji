@@ -181,3 +181,14 @@ A rounding error drew 2,213 traced signs slightly too large or too small and off
 - **Tried and dropped:** purple strokes on the figured-bass digits (they vanish at 16px), a stronger rim on `1f57f`, a pearl shadow on paper (invisible).
 - **Spec:** §12.8 (shadows of red and orange parts on paper), §20 (rim at 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes and pages.
 - **Doubtful:** `1d1ff` is redrawn after the chart with three staff lines instead of five, and `1d1c3` is small at 16px.
+
+## 22. `extended/09-symbols`: 828 of 4,785 designs changed (1663e26e, spec 19a92076)
+
+- **Letters and characters (about 350):** Japanese and Chinese characters in tiles and circles have lighter strokes, so their openings stay open; letters in unit squares stand apart; days, months and numbers with a full stop share one size; 19 circled characters lose an inner ring that their partners never had; circled digits `2780` to `2793` have the size of the other circled numbers.
+- **Scripts (about 290):** runes fill their tile like other signs, hieroglyphs and runes have the same tile as the rest of the set, all clay discs share one ring and one sign size, and small, medium and large SignWriting arrows really differ in size.
+- **Signs that showed the wrong form, checked against the Unicode 18.0 chart:** `1f16e` (a struck C, it showed a struck zero), `1f10f`, `1f71a 1f71b` (they showed the sun and the moon), `1f7fd 1f7fe 1f7ff` (outlines, not solid), `1f7f3`, `1ced3 1ced4 1cef5 1cef8 1f541`, `2b4e 2b4f` (short), `1f7ad` (it was the same as `1f7ac`), `2338 2339 233a`.
+- **Stars, shapes and pixel art:** eleven stars are one arm turned five times; terminal lines end at the edge of their cell; paired wheels, eyes and windows of pixel pictures have one colour; no glow on dark tiles; partners such as `26d6 26d7` and `268a` to `268f` share one colour.
+- **Kept:** 3,957, among them Braille, hexagrams, Tai Xuan Jing, all mosaics and nearly all arrows. 38 of these have a corrected description.
+- **Tried and dropped:** more precise scales in `symlib.mtx()` (it moved 57 other designs, 13 of them for the worse), filled Phaistos signs.
+- **Spec:** seven short edits in §27.2 (words for weight, separate parts stay apart, signs on discs, one colour for turned pairs, outlined shapes, clipped cells, runes) and two cuts. Rejected: a size table, rings on discs, accents of sprites, partner series, dark tiles.
+- **Doubtful:** in `1f10f` the slash covers much of the dollar sign, because the chart asks for a backslash; `2b4e 2b4f` are faint at 16px; the red ballots `2717 2718` keep the rough brush ends of the font.

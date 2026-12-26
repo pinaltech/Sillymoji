@@ -11,8 +11,8 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Now
 
-- Directories 1 to 21, the letter scale fix, the centring fix (6fb0f051) and the white-edge fix for directory 23 (5d288033) are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- **Directory 22, step 6/7.** All five lanes (about 720 drawn changes) reviewed on both themes, approved and merged in `../worktrees/sillymoji-d22-int` (branch `polish/d22-int`). Regen is clean. Running there: follow-up `d22-F` (brief in `../worktrees/notes/d22-F/brief.md`). `spec-reviewer` in `sillymoji-d22-spec`.
+- Directories 1 to 22, the letter scale fix, the centring fix (6fb0f051) and the white-edge fix for directory 23 (5d288033) are done and on `polish/main`. `docs/polish-report.md` has their sections.
+- **Directory 23, step 4.** Five artists launched, lanes by country (see `d23.py`).
 
 ## Directories
 
@@ -39,14 +39,14 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 | 19 | `extended/06-travel-places` | 30 | done |
 | 20 | `extended/07-activities` | 399 | done |
 | 21 | `extended/08-objects` | 338 | done |
-| 22 | `extended/09-symbols` | 4,785 | in progress |
-| 23 | `extended/10-flags` | 1,128 | todo |
+| 22 | `extended/09-symbols` | 4,785 | done |
+| 23 | `extended/10-flags` | 1,128 | in progress |
 | 24 | `extended-preview/09-symbols` | 72 | todo |
 | 25 | `web-only/10-flags` | 3 | todo |
 
 ## Lanes running
 
-Follow-up d22-F, second task (run 2c1ce3c7-a01d-4842-93d4-3ecbfef5ada2) in `sillymoji-d22-int`. The spec texts are pasted there, uncommitted.
+d23-A to d23-E, worktrees `../worktrees/sillymoji-d23-<lane>`, notes `../worktrees/notes/d23-<lane>/`.
 
 ## Tools of mine, outside the repo
 
@@ -113,6 +113,7 @@ Follow-up d22-F, second task (run 2c1ce3c7-a01d-4842-93d4-3ecbfef5ada2) in `sill
 - d04: R22 (clothes, bags, hems), R12 (labels, book bands), R13 (level liquid), §20 (rims off light parts, under a third of a part), R8/§20.1/§21.1 shortened. Rejected: back panels, binder rings, drum hoops, horn rims, wood grain, eyeball holes, hem on light parts.
 - d05: R7 (signs of one set match), R18 (clear gap beside a flat slash), R21 (1.5px on badges), §12.10 (both directions, new heading), §19.1, §19.2, §06.9, §23 row shortened.
 - d06: §13.1 (white over 30px of the outline is the pearl base), §13.3 rules 1 to 4 and 8 (fractions of height and width, spokes, star points and turns, crests never swapped and 0.5px clear of their stripe, identical flags share one function).
+- d22: §27.2 (weight words, separate parts, `50px` on discs, one ramp for turned pairs, no solid outlines, clipped cells, runes), two cuts. Rejected: size table, rings on discs, sprite accents, partner series, dark tiles.
 - d21: §12.8 (`storm` deep under red and orange parts on paper, `PAPER_SHADE`), §20 (rim 50%), §27.2 (colour of notation, crossing bars, length of rests). Rejected: recipes for notes, pages.
 - d20: §25.2 (walls of tiles), §27.2 (chess hem, sprite eyes). Rejected: card recipe, domino numbers, hem on every part.
 - d19: §27.2 (equal parts of a traced sign match within 1.5px). Rejected: ban on tracing, painted highlights.
@@ -138,15 +139,13 @@ Follow-up d22-F, second task (run 2c1ce3c7-a01d-4842-93d4-3ecbfef5ada2) in `sill
 - Low priority: `1f3c2 1f3ca 26f7` (all tones): the goggle strap ends in round caps at the hat, `beanie(goggles=True)` in `sports_lane_B.py` (R12).
 - `1f9ea`: the green liquid runs to the silhouette, so no glass shows below the surface (R20). Inset it like `2697`.
 - `1f371`: the dark interior sticks out above the red box (step at both upper corners); one outline for the box (§25.2, `food/asian.py:36`).
+- d22, low priority: `2717 2718` have ragged brush ends beside the smooth `2713 2714`; `236f` bars stand 1.5px off the frame (check the chart: join or 3px apart).
 - d02, low priority: `1f30d` (blue outside the land at the right edge, §12.10).
 
 ## For later directories
 
-- Glowing shadows of pale parts (§12.8), use `shadow=`: d22 `3248` to `324f` (style `sqnum`, on `navy`) and `1f572` (skull on `plum`).
+- Glowing shadows of pale parts (§12.8), use `shadow=`: all done.
 - d23 `extended/10-flags`: the white-field base is fixed (`white_edges()` in `gen_subdiv.py`, 137 flags, on `polish/main`; count them in the report and the CHANGELOG line). Check emblem clearance, star points and turns against the Commons sources in `scripts/flags/commons_src/`.
-- d22 `extended/09-symbols`, from the d05 spec review: `1f10f` (clear gap between slash and `$`), `1f572` (bones 2px inside the ring), `1f221 1f22b 1f23b 329a` and every caller of `kanji()` (openings nearly closed at `grow` 1.8), `2647` (13px stroke, its siblings have 9-10px).
-- d22: `1ccfc` nostrils must match (`flats=` in `sprite()`, `wave11_legacy_drawn.py:268`).
-- d22 `extended/09-symbols`: the slash caps of `1f6c7` bulge out of the ring (regular signs: ring r 48, 11.5px, 45° slash 11.5px, pearl disc r 51); check `1f572`. Extended media and zodiac look-alikes should match the new regular ones.
 - §12.10 fringes: flags, preview and extended are not scanned yet.
 
 ## Decisions
@@ -163,7 +162,7 @@ Follow-up d22-F, second task (run 2c1ce3c7-a01d-4842-93d4-3ecbfef5ada2) in `sill
 
 ## Next steps
 
-1. Review d22 (routine below; audit by series), land it, report, board. The regular directories were not scanned for orange shadows on white paper outside `08-objects`: do it in the final round.
+1. Review d23 with `subcmp.py` (routine below), land it, report, board.
 2. Directory 23 is cut: `python3 ../worktrees/tools/d23.py`, then `lanes.py d23.json`; the shared base fix has landed.
    `../worktrees/tools/subcmp.py OUT.png [--base REF] CODE ...` shows flags beside their Commons source.
 3. Directories 24 and 25 are cut: `python3 ../worktrees/tools/d24.py` writes both (25 is a contest).
