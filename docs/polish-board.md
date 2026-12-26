@@ -160,6 +160,12 @@ Run 9d41c465-3b70-4a6f-abb6-8cf57f05b905: d23-A to d23-E, worktrees `../worktree
 - Contest directories (under 10 designs): all five artists draw everything, the best version per design is taken whole.
 - d08: the anchors `1f600 1f979 1faeb 1f97a` keep their wider eye halo; the reviewer's text records it as locked.
 
+## Owner request, 25 December (must be done)
+
+"The eyes with white in them (Face Screaming in Fear emoji) have the eyes look very awkward. They should be redone to the best of abilities and reviewed like everything is here."
+This lifts "second look only" and any lock on eye whites for `1f631` and every face that shares its eye construction. Plan: list those faces, write the brief, run it as a contest of five artists
+as soon as the d23 lanes are finished (five artists at a time), review on both themes at all sizes, spec-reviewer for §05/§14 changes, land it as its own commit, own section in the report.
+
 ## Next steps
 
 1. Review d23 with `subcmp.py` (routine below), land it, report, board.
