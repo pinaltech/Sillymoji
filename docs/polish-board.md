@@ -12,7 +12,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 ## Now
 
 - Directories 1 to 23, the letter scale fix, the centring fix (6fb0f051) and the owner's three requests about faces are done and on `polish/main`. `docs/polish-report.md` has their sections.
-- **Directory 24, step 4.** Five artists launched (`d24.py`).
+- **Directory 24, step 7.** Lanes merged in `sillymoji-d24-int` (17 of 72 changed, plus the 29 released signs `1db00` to `1db1c`: one light gradient frame). `spec-reviewer` runs.
 
 ## Directories
 
@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-d24-A to d24-E, worktrees `../worktrees/sillymoji-d24-<lane>`, notes `../worktrees/notes/d24-<lane>/`.
+Only the spec-reviewer for d24.
 
 ## Tools of mine, outside the repo
 
