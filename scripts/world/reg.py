@@ -40,11 +40,16 @@ if os.path.exists(_fp):
     FIT = json.load(open(_fp))
 
 
+def described(name, look):
+    head, sep, rest = look.partition(": ")
+    return f"Sillymoji {name}: {rest if sep and head.casefold() == name.casefold() else look}"
+
+
 def make(stem, fit=None):
     look, fn = REG[stem]
     name = WORK[stem]["name"]
     title = name if name[:2].isupper() else name[0].upper() + name[1:]
-    g = W(stem, esc(f"{title} ({cp_label(stem)})"), esc(f"Sillymoji {name}: {look}"))
+    g = W(stem, esc(f"{title} ({cp_label(stem)})"), esc(described(name, look)))
     g.fit = FIT.get(stem) if fit is None else (fit or None)
     fn(g)
     return finish(g)

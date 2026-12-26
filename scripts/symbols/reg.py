@@ -23,10 +23,15 @@ def cp_label(stem):
     return " ".join("U+" + p.upper().zfill(4) for p in stem.split("-"))
 
 
+def described(name, look):
+    head, sep, rest = look.partition(": ")
+    return f"Sillymoji {name}: {rest if sep and head.casefold() == name.casefold() else look}"
+
+
 def make(stem):
     look, fn = REG[stem]
     name = WORK[stem]["name"]
     title = name[0].upper() + name[1:] if not name[:2].isupper() else name
-    g = G(stem, esc(f"{title} ({cp_label(stem)})"), esc(f"Sillymoji {name}: {look}"))
+    g = G(stem, esc(f"{title} ({cp_label(stem)})"), esc(described(name, look)))
     fn(g)
     return g
