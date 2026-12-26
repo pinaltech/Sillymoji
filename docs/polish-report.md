@@ -46,7 +46,7 @@ The sections below count per round, so their numbers are lower: later rounds tou
 
 ## Rules that changed
 
-The design spec and the rubric got shorter in many places. The new rules that matter, each with the mistake it stops:
+The design spec is as many lines as before and 2% more words; the rubric is 13% longer. The rules that matter, each with the mistake it stops:
 
 - **A contact shadow is a dark shade of the surface it falls on** (§12.8, Shader 4): white parts glowed on dark ones, and red ones stained white ones.
 - **No coloured hairline along an edge; trims fill the outline** (§12.10).
