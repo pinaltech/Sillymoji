@@ -41,7 +41,7 @@ sillymoji/
 │   ├── people/               # gen.py, core.py, hands.py, lane A/B builders
 │   ├── world/                # gen.py, objlib.py, reg.py, fit.json, activities/, animals/, food/, objects/, travel/
 │   ├── symbols/              # gen.py, symlib.py, pics.py, reg.py, groups/
-│   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, ref/
+│   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, trace_*.py and retrace*.py (subdiv_traced.json), ref/
 │   ├── preview/              # gen.py, glyphs.py, worklist.txt, fit.json
 │   └── extended/             # gen.py, extract.py, fit.json, worklist*.txt, waves/, data/
 ├── dist/                     # gitignored build outputs (fonts/, web/, qa/)

@@ -4,6 +4,8 @@ usage: .venv/bin/python scripts/flags/retrace.py [--src DIR] CODE ...      (no C
 
 A recipe starts from the Commons source (`trace`) or keeps the current layers, then applies `edit` and `LETTERS`.
 Run it on the entries as they are before the repair: `edit` steps are not all idempotent.
+subdiv_traced.json is the source of the flags: many entries were traced again or repaired by hand after the first import, so a recipe
+is dropped here when a later repair replaces it, and a run without CODE is only for a file that holds the first import.
 """
 import glob
 import json
@@ -207,12 +209,6 @@ def brsp(layers):
     return [layers[0]] + stripes + canton + stars + charge
 
 
-def my10(layers):
-    if len(layers) > 4 and layers[1]["polys"][0] == rect(0, 0, 0.5, 0.5):
-        return layers
-    return [layers[0], layer("#d2232a", rect(0, 0, 0.5, 0.5)), layer("#d2232a", rect(0.5, 0.5, 1, 1))] + layers[1:]
-
-
 def usmd(layers):
     white, red = [], []
     for x, y in ((0.5, 0), (0, 0.5)):
@@ -231,33 +227,6 @@ def extent(l):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def chgr(layers):
-    return on_wave(layers, lambda i, l: l["fill"] in ("#0068b3", "#fddd04"))
-
-
-def cz31(layers):
-    def px(*pts):
-        return [(x / 465, y / 310) for x, y in pts]
-    walls = px((233, 311), (233, 270), (293, 270), (293, 222), (319, 222), (319, 270), (327, 270), (327, 209), (369, 209), (369, 270),
-               (377, 270), (377, 222), (405, 222), (405, 270), (466, 270), (466, 311))
-    roofs = [px((289, 228), (306, 194), (323, 228)), px((322, 216), (348, 178), (374, 216)), px((374, 228), (391, 194), (408, 228))]
-    keep = [l for l in layers if not (extent(l)[0] >= 0.49 and extent(l)[1] >= 0.49 and l["fill"] != "#ba2b1a")]
-    return keep + [layer("#ffffff", walls, wave=True), layer("#ffc800", *roofs, wave=True)]
-
-
-def cz42(layers):
-    def px(*pts):
-        return [(x / 465, y / 310) for x, y in pts]
-    top = [(x + dx, y) for x in (300, 321.5, 343, 364.5, 385) for dx, y in ((0, 46), (0, 33), (13, 33), (13, 46))]
-    castle = px(*top, (398, 65), (388, 65), (388, 130), (310, 130), (310, 65), (300, 65))
-    gate = [i for i, l in enumerate(layers) if extent(l)[0] > 0.7 and extent(l)[1] > 0.2 and extent(l)[3] < 0.42 and not (len(l["polys"]) == 2 and len(l["polys"][0]) == 5)]
-    water = [l for l in layers[65:72]]
-    out = [layers[0], layers[1], layer("#ffffff", castle, wave=True)]
-    out += [{**layers[i], "wave": True} for i in gate]
-    rest = [l for l in layers[59:] if l not in water]
-    return out + water + rest
-
-
 def usoh(layers):
     def at(x, y, turn):
         return star((4.944272 + x) / 26, (8 + y) / 16, 0.72 / 16, 1.625, turn)
@@ -271,21 +240,6 @@ def usoh(layers):
         x, y = spun(r, a)
         stars += [at(x, y, 90 + a), at(x, -y, 90 - a)]
     return layers[:6] + [layer("#ffffff", p) for p in stars]
-
-
-def arm(layers):
-    cx, cy = 0.5015, 0.252
-
-    def sun(long, short, core):
-        out = []
-        for i in range(32):
-            r = long if i % 4 == 0 else short if i % 4 == 2 else core
-            a = math.radians(11.25 * i)
-            out.append((cx + r * math.sin(a) / 0.847, cy - r * math.cos(a)))
-        return out
-    i = next(i for i, l in enumerate(layers) if l["fill"] == "#ffd42a")
-    head = [l for l in layers[:i] if l["fill"] != "#ac8800"]
-    return head + [layer("#ac8800", sun(0.158, 0.134, 0.078)), layer("#ffd42a", sun(0.146, 0.122, 0.07))] + layers[i:]
 
 
 def huhb(layers):
@@ -343,9 +297,8 @@ def huhb(layers):
     return border + out
 
 
-RECIPES = {"chgr": {"edit": [chgr]}, "cz31": {"edit": [cz31]}, "cz42": {"edit": [cz42]}, "usoh": {"edit": [usoh]},
-           "arm": {"edit": [arm]}, "kr49": {"recolor": {"#727376": "#373435"}}, "huhb": {"trace": {}, "edit": [huhb]},
-           **{c: {"trace": {}} for c in ("phili", "usid", "usny", "usva", "uswv")},
+RECIPES = {"usoh": {"edit": [usoh]}, "huhb": {"trace": {}, "edit": [huhb]},
+           **{c: {"trace": {}} for c in ("phili", "usid", "usny", "uswv")},
            "mxbcn": {"trace": {"colours": [W, "#f7941e", "#e31e24", "#1a1210", "#f6c08a", "#0a8a4a", "#0a7ac0", "#8c3438", "#b8bcc4"],
                                "shapes": [("poly", "#e31e24", [(0.452, 0.262), (0.475, 0.243), (0.525, 0.243), (0.548, 0.262), (0.548, 0.298), (0.452, 0.298)])],
                                "budget": 5000}},
@@ -376,7 +329,7 @@ RECIPES = {"chgr": {"edit": [chgr]}, "cz31": {"edit": [cz31]}, "cz42": {"edit": 
                                       ("disc", K, 0.441, 0.262, 0.027), ("disc", K, 0.559, 0.24, 0.029),
                                       ("disc", K, 0.507, 0.345, 0.054), ("rect", K, 0.498, 0.38, 0.517, 0.44),
                                       ("poly", K, [(0.48, 0.425), (0.536, 0.425), (0.531, 0.49), (0.543, 0.6), (0.473, 0.6), (0.485, 0.49)])], "mode": 5}},
-           "idba": {"trace": {}}, "bevwv": {"edit": [bevwv]}, "brsp": {"edit": [brsp]}, "my10": {"edit": [my10]}, "usmd": {"edit": [usmd]}}
+           "idba": {"trace": {}}, "bevwv": {"edit": [bevwv]}, "brsp": {"edit": [brsp]}, "usmd": {"edit": [usmd]}}
 
 
 def ring(cx, cy, r0, r1):
@@ -390,19 +343,6 @@ def box(x0, y0, x1, y1):
 # each entry is a list of letters() calls: (shapes, ink, ground, extra keywords)
 LETTERS = {
     "brpi": [([box(0.02, 0.305, 0.37, 0.37)], [W], ["#0d1096"], {})],
-    "clan": [([ring(0.5, 0.5, 0.172, 0.243)], ["#ffd700"], ["#0033aa"], {})],
-    "clar": [([box(0.27, 0.755, 0.44, 0.9), box(0.56, 0.755, 0.73, 0.9), box(0.44, 0.8, 0.56, 0.9)], [K], [W], {})],
-    "hube": [([box(0.35, 0.85, 0.65, 0.92)], [K, "#e8c83c"], [W], {"fill": K, "grow": 3})],
-    "huso": [([box(0.3, 0.76, 0.41, 0.95), box(0.41, 0.825, 0.59, 0.95), box(0.59, 0.76, 0.72, 0.95)], [K], ["#ffcc33"], {})],
-    "husz": [([box(0.18, 0.62, 0.37, 0.82), box(0.37, 0.705, 0.63, 0.82), box(0.63, 0.62, 0.83, 0.82)], [K, "#e8d020"], [W], {"fill": K, "grow": 3})],
-    "idsr": [([box(0.339, 0.2015, 0.661, 0.2535)], [W], ["#ff0000"], {}), ([box(0.4, 0.69, 0.6, 0.768)], None, None, {})],
-    "ke16": [([ring(0.5, 0.497, 0.205, 0.283)], None, None, {})],
-    "mxmor": [([box(0.335, 0.13, 0.655, 0.228), box(0.335, 0.752, 0.655, 0.845), box(0.328, 0.13, 0.382, 0.845), box(0.607, 0.13, 0.664, 0.845)],
-               [K], ["#eeeeee"], {}), ([box(0.41, 0.315, 0.59, 0.36)], None, None, {})],
-    "ngek": [([ring(0.501, 0.44, 0.218, 0.288), box(0.3, 0.66, 0.7, 0.99)], None, None, {}), ([box(0.3, 0.8, 0.7, 0.99)], None, None, {"small": 1})],
-    "ngkn": [([box(0.34, 0.82, 0.66, 0.93)], [K], [W], {}),
-             ([box(0.42, 0.66, 0.58, 0.72)], None, None, {})],
-    "ngni": [([box(0.32, 0.705, 0.68, 0.8)], [W], ["#0095da"], {}), ([box(0.32, 0.802, 0.68, 0.89)], None, None, {})],
     "phbtn": [([ring(0.501, 0.5, 0.271, 0.348)], None, None, {})],
     "phcom": [([ring(0.501, 0.501, 0.185, 0.292)], ["#4a2400"], ["#f2d230"], {})],
     "phkal": [([ring(0.5, 0.5, 0.264, 0.352)], [W], ["#d0021b"], {})],
@@ -410,10 +350,6 @@ LETTERS = {
     "phmgn": [([ring(0.5, 0.5, 0.247, 0.313)], [K], [W], {})],
     "phmgs": [([ring(0.5, 0.5, 0.233, 0.315)], [K], ["#fdfbec"], {})],
     "phmsc": [([ring(0.5, 0.5, 0.271, 0.346)], [K], [W], {})],
-    "usct": [([box(0.27, 0.69, 0.355, 0.765), box(0.35, 0.745, 0.54, 0.855), box(0.565, 0.68, 0.73, 0.815)], ["#0c2d83"], [W, "#ffd200"], {})],
-    "usde": [([box(0.25, 0.87, 0.75, 0.96)], [W], ["#669ea6"], {}), ([box(0.38, 0.665, 0.62, 0.735)], None, None, {})],
-    "usil": [([box(0.36, 0.83, 0.64, 0.92)], ["#002060"], [W], {})],
-    "usnd": [([box(0.3, 0.805, 0.7, 0.935)], [W], ["#a6192e"], {"grow": 3, "small": 0.005}), ([box(0.34, 0.31, 0.45, 0.385), box(0.55, 0.31, 0.64, 0.385)], None, None, {})],
     "mxbcn": [([box(0.36, 0.68, 0.45, 0.86), box(0.45, 0.726, 0.56, 0.86), box(0.56, 0.68, 0.645, 0.86)], None, None, {"small": 0.01})],
     "phdvo": [([ring(0.5, 0.595, 0.15, 0.192)], None, None, {}),
               ([ring(0.5, 0.63, 0.34, 0.54), box(0.3, 0.9, 0.7, 0.995)], [W], ["#007a3a"], {"small": 0.006, "grow": 7})],
@@ -436,8 +372,7 @@ def cover(cx, cy, r0, r1, a0, a1, fill):
 
 
 # applied after LETTERS
-COVERS = {"ngek": cover(0.501, 0.44, 0.222, 0.284, -138, 138, "#fffffe"),
-          "phbtn": cover(0.501, 0.5, 0.275, 0.343, -180, 180, "#ffcd00")}
+COVERS = {"phbtn": cover(0.501, 0.5, 0.275, 0.343, -180, 180, "#ffcd00")}
 
 
 def band(cx, cy, r0, r1, fill):
@@ -452,44 +387,7 @@ AFTER = {"ven": [lambda l: upright_statue(l)],
          "philn": [band(0.5, 0.5, 0.343, 0.357, "#8890c0")]}
 
 
-def solid_quarters(index, fields, holes):
-    """Give quarter fields no charge-shaped holes: a hole stays on the wave when its charge settles and shows as a second copy."""
-    def step(layers):
-        l = layers[index]
-        rest = [p for k, p in enumerate(l["polys"]) if k not in fields and not holes(k, p)]
-        return layers[:index] + [{**l, "polys": [l["polys"][k] for k in fields]}, {**l, "polys": rest}] + layers[index + 1:]
-    return step
-
-
-def in_white_quarter(k, p):
-    """A quartered flag's top left or bottom right."""
-    x, y = sum(x for x, _ in p) / len(p), sum(y for _, y in p) / len(p)
-    return (x < 0.5) == (y < 0.5)
-
-
-def set_field(layers):
-    """Solid red chief with whole white roses and arrow heads over it, without the dashes left by its old holes."""
-    red = layers[1]
-    white = [red["polys"][k] for k in (1, 2, 3, 6, 7, 8)]
-    rest = [p for k, p in enumerate(red["polys"]) if k in (13, 14, 16, 17, 18, 19)]
-    return [layers[0], layer("#d40000", rect(0, 0, 1, 0.34)), layer("#eeeeee", *white), {**red, "polys": rest}] + layers[2:]
-
-
-def phmsr_strays(layers):
-    aspect = layers[0]["aspect"]
-
-    def stray(i, fill, x0, y0, x1, y1):
-        return math.hypot(((x0 + x1) / 2 - 0.5) * aspect, (y0 + y1) / 2 - 0.5) > 0.352
-    return drop(layers, stray)
-
-
 HELMET = {"#c7c6c6": "#969cb4", "#8b8a89": "#666c88", "#bcc0c3": "#969cb4"}
-def nle_helmet(layers):
-    """The helmet is one polygon with the lion's quarter, so tint a copy clipped to the part above the shield."""
-    i = next(i for i, l in enumerate(layers) if l["fill"] == "#bcc0c3")
-    top = max(layers[i]["polys"], key=len)
-    helmet = flaglib.clip([tuple(p) for p in top], 0.38, 0, 0.62, 0.316)
-    return layers[:i + 1] + [layer(HELMET["#bcc0c3"], helmet)] + layers[i + 1:]
 
 
 def upright_statue(layers):
@@ -508,22 +406,7 @@ def upright_statue(layers):
     return layers[:i] + split + [layer(K, *polys, rule="evenodd")] + layers[i + 1:]
 
 
-def sen_lion(layers):
-    """The lion's contour has the colour of the field, and the font build fills its two nearly coincident rings solid.  Keep the inner ring as the lion."""
-    if layers[2]["fill"] != layers[0]["fill"]:  # already repaired
-        return layers
-    return [layers[0], {**layers[1], "polys": [min(layers[2]["polys"], key=lambda p: abs(area(p)))]}] + layers[3:]
-
-
-RECIPES.update({
-    "sen": {"edit": [sen_lion]},
-    "seac": {"edit": [solid_quarters(1, (3,), lambda k, p: k == 4)]},
-    "sex": {"edit": [solid_quarters(1, (0, 22), in_white_quarter)]},
-    "set": {"edit": [set_field]},
-    "phmsr": {"edit": [phmsr_strays]},
-    "mxcol": {"recolor": HELMET},
-    "mxnle": {"edit": [nle_helmet]},
-})
+RECIPES["mxcol"] = {"recolor": HELMET}
 
 
 def build(code, layers, src):

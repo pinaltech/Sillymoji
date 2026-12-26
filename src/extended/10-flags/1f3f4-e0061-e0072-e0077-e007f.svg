@@ -80,24 +80,24 @@
       <stop offset="100%" stop-color="#0D8A6B" />
     </linearGradient>
     <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-t60962D" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
-      <stop offset="0%" stop-color="#8CDE3F" />
-      <stop offset="50%" stop-color="#68BC19" />
-      <stop offset="100%" stop-color="#52840E" />
+      <stop offset="0%" stop-color="#8DC755" />
+      <stop offset="50%" stop-color="#69A530" />
+      <stop offset="100%" stop-color="#50741F" />
     </linearGradient>
     <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-t346D32" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
       <stop offset="0%" stop-color="#45C340" />
       <stop offset="50%" stop-color="#2C9329" />
       <stop offset="100%" stop-color="#226119" />
     </linearGradient>
-    <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-tA54B00" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
-      <stop offset="0%" stop-color="#F57912" />
-      <stop offset="50%" stop-color="#C05700" />
-      <stop offset="100%" stop-color="#7E2E00" />
-    </linearGradient>
     <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-amber" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
       <stop offset="0%" stop-color="#FFB36B" />
       <stop offset="50%" stop-color="#D9803A" />
       <stop offset="100%" stop-color="#A8582E" />
+    </linearGradient>
+    <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-brown" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
+      <stop offset="0%" stop-color="#F2BE8A" />
+      <stop offset="50%" stop-color="#BA7342" />
+      <stop offset="100%" stop-color="#854434" />
     </linearGradient>
     <linearGradient id="s1f3f4-e0061-e0072-e0077-e007f-t8D2313" gradientUnits="userSpaceOnUse" x1="14" y1="30" x2="114" y2="98">
       <stop offset="0%" stop-color="#E7371D" />
@@ -236,10 +236,10 @@
     <path d="M 73.06 76.30 L 70.58 74.42 L 68.03 73.41 L 66.68 72.46 L 66.49 72.41 L 67.57 72.55 L 68.69 73.11 L 67.94 71.69 L 70.33 74.10 L 72.77 75.44 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-t60962D)" />
     <path d="M 73.05 76.32 L 72.78 75.42 L 70.35 74.08 L 67.96 71.68 L 68.45 72.93 L 66.47 72.39 L 68.03 73.43 L 70.57 74.44 Z M 73.02 76.25 L 70.58 74.39 L 68.04 73.39 L 66.67 72.42 L 68.71 73.14 L 67.97 71.75 L 70.32 74.11 L 72.75 75.46 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-green)" fill-rule="nonzero" />
     <path d="M 70.33 74.13 L 66.68 72.43 L 67.91 72.70 L 69.71 73.67 L 67.97 71.73 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-t346D32)" />
-    <path d="M 70.22 72.65 L 70.23 70.46 L 69.68 70.29 L 69.68 69.81 L 70.75 69.77 L 71.28 70.78 L 70.75 70.62 L 70.76 72.82 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-tA54B00)" />
-    <path d="M 70.21 72.65 L 70.22 70.48 L 69.67 70.31 L 69.67 69.79 L 70.77 69.76 L 71.30 70.80 L 70.77 70.65 L 70.79 72.84 Z M 70.24 72.64 L 70.74 72.79 L 70.73 70.59 L 71.26 70.75 L 70.73 69.79 L 69.71 69.84 L 69.71 70.27 L 70.25 70.44 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-amber)" fill-rule="nonzero" />
-    <path d="M 70.35 72.58 L 70.35 70.41 L 69.78 70.23 L 69.78 69.91 L 70.35 70.09 L 70.35 69.74 L 70.65 69.84 L 71.18 70.66 L 70.65 70.50 L 70.65 72.67 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-tA54B00)" />
-    <path d="M 70.32 70.42 L 69.77 70.25 L 70.32 69.72 L 71.20 70.34 L 71.20 70.69 L 70.67 70.53 L 70.67 72.69 L 70.32 72.59 Z M 70.37 72.57 L 70.62 72.64 L 70.62 70.47 L 71.17 70.63 L 70.62 69.85 L 70.37 69.77 L 70.37 70.12 L 69.80 69.94 L 69.80 70.22 L 70.37 70.39 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-tA54B00)" fill-rule="nonzero" />
+    <path d="M 70.22 72.65 L 70.23 70.46 L 69.68 70.29 L 69.68 69.81 L 70.75 69.77 L 71.28 70.78 L 70.75 70.62 L 70.76 72.82 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-amber)" />
+    <path d="M 70.21 72.65 L 70.22 70.48 L 69.67 70.31 L 69.67 69.79 L 70.77 69.76 L 71.30 70.80 L 70.77 70.65 L 70.79 72.84 Z M 70.24 72.64 L 70.74 72.79 L 70.73 70.59 L 71.26 70.75 L 70.73 69.79 L 69.71 69.84 L 69.71 70.27 L 70.25 70.44 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-brown)" fill-rule="nonzero" />
+    <path d="M 70.35 72.58 L 70.35 70.41 L 69.78 70.23 L 69.78 69.91 L 70.35 70.09 L 70.35 69.74 L 70.65 69.84 L 71.18 70.66 L 70.65 70.50 L 70.65 72.67 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-amber)" />
+    <path d="M 70.32 70.42 L 69.77 70.25 L 70.32 69.72 L 71.20 70.34 L 71.20 70.69 L 70.67 70.53 L 70.67 72.69 L 70.32 72.59 Z M 70.37 72.57 L 70.62 72.64 L 70.62 70.47 L 71.17 70.63 L 70.62 69.85 L 70.37 69.77 L 70.37 70.12 L 69.80 69.94 L 69.80 70.22 L 70.37 70.39 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-amber)" fill-rule="nonzero" />
     <path d="M 71.78 73.07 L 72.32 72.11 L 72.73 72.49 L 72.90 71.80 L 73.78 72.01 L 73.74 71.31 L 74.90 71.21 L 73.73 72.50 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-red)" />
     <path d="M 71.80 73.10 L 72.31 72.08 L 72.72 72.46 L 72.89 71.77 L 73.78 71.97 L 73.72 71.28 L 74.95 71.18 L 73.65 72.59 Z M 71.88 73.04 L 73.60 72.53 L 74.85 71.24 L 73.76 71.34 L 73.79 72.05 L 72.91 71.83 L 72.76 72.52 L 72.34 72.13 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-t8D2313)" fill-rule="nonzero" />
     <path d="M 70.24 61.43 L 70.96 61.59 L 71.57 62.14 L 71.73 63.90 L 69.28 62.39 L 70.45 62.04 Z" fill="url(#s1f3f4-e0061-e0072-e0077-e007f-red)" />

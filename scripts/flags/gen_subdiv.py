@@ -143,6 +143,36 @@ def _snap(h, l, s_):
     return best
 
 
+def _lch(hx):
+    """CIELAB lightness, chroma and hue angle: colour names follow these, not the HLS values."""
+    r, g, b = (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in (c / 255 for c in _hex(hx)))
+    x, y, z = (v ** (1 / 3) if v > 0.008856 else 7.787 * v + 16 / 116 for v in
+               ((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883))
+    a, b = 500 * (x - y), 200 * (y - z)
+    return 116 * y - 16, math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
+
+
+def _named(hx, k):
+    """Correct a snap that would change the name of the colour (navy, maroon, brown or tan)."""
+    l, c, h = _lch(hx)
+    if k == "sky" and l < 37:
+        return None if h < 275 else "navy" if l < 32.5 else "cobalt"
+    if k is None and l < 11.5 and c > 45 and 300 < h < 306.5:
+        return "navy"       # like #000066: a ramp of its own would come out darker than any national flag
+    if k == "red" and l < 37 and c < 62 or k == "red" and l < 32:
+        return "wine"
+    if k == "amber" or k == "saffron" and l < 54.5 and 45 < h < 80 and c < 56:
+        return "brown"
+    if k == "saffron" and l < 59 and 52 < h < 78:
+        return "amber"
+    if k == "gold" and (l < 50 or c > 50 and h > 100 and l < 85):
+        return "tan" if h > 100 else None
+    if k == "saffron" and (c < 50 or c < 57 and l < 72):
+        # a dull print of heraldic gold is lifted like any other colour; only fur, skin and buff stay as pale as they are
+        return None if h > 78 and c > 30 else "tan"
+    return k
+
+
 def ckey(hx):
     """Map an arbitrary flag colour to a ramp key; called per flag, `_CK` is reset in `build_one`."""
     if hx in _CK:
@@ -160,12 +190,17 @@ def ckey(hx):
             if k2 not in ("ink", "pearl", "silver") and sum((a - b_) ** 2 for a, b_ in zip(_hex(hx), _hex(src))) < 28 ** 2:
                 _CK[hx] = k2
                 return k2
-        k = _snap(h, l, s_) if s_ >= 0.35 and l <= 0.8 else None
+        k = _named(hx, _snap(h, l, s_) if s_ >= 0.35 and l <= 0.8 else None)
         # two distinct source colours must not collapse into one ramp inside a single flag
-        if k is None or k in _CK.values():
-            k = "t" + hx[1:].upper()
+        if k in (None, "tan") or k in _CK.values():
+            tan, k = k == "tan", "t" + hx[1:].upper()
             # pastels and tints are already light; lifting them would turn them into saturated mid-tones
             s2, l2 = (s_, l) if l > 0.8 else (max(s_, min(0.88, s_ * 1.2 + 0.12)), min(0.68, max(0.24 if l < 0.17 else 0.32, _lift(l))))
+            if tan:
+                s2, l2 = s_, l
+            elif 100 < _lch(hx)[2] < 170 and _lch(_tohex(*colorsys.hls_to_rgb(h, l2, s2)))[1] > 70:
+                # a plain green is far from the bluish `green` ramp; lifting its saturation as well makes it neon
+                s2, l2 = min(s2, max(0.55, min(s_, 0.75))), max(l2, min(l, 0.8))
             core = colorsys.hls_to_rgb(h, l2, s2)
             hi = colorsys.hls_to_rgb(h, min(0.94, l2 + 0.14), s2 * 0.92)
             lo = colorsys.hls_to_rgb((h - 0.015) % 1, max(0.12, l2 - 0.13), min(1, s2 * 1.05))
@@ -174,8 +209,10 @@ def ckey(hx):
     return k
 
 
+# a small emblem on the first layers must not take the ramp that a whole stripe needs
+RAMPS = {"vem": {"#f7d117": "gold"}}
 # layers that contain a hairline drawn round the source image rather than part of the design
-FRAMES = {("pl30", 2), ("fi19", 2)}
+FRAMES = {("fi19", 2)}
 PLUM_HEM = {"bevbr", "clrm"}      # cloths that are plum edge to edge need the stronger hem (spec 13.1)
 TAPER = {"fi19": 0.663}      # share of its height a streamer loses towards the fly
 
@@ -222,11 +259,12 @@ def _inside(p, polys, rule):
     return n % 2 == 1 if rule == "evenodd" else n != 0
 
 
-def white_edges(layers, base):
-    """Let the pearl base show where a white field runs along the cloth's outline (spec 13.1).
+def light_edges(layers, base):
+    """Let the cloth's own base be the lightest thing under its outline (spec 13.1).
 
-    A coloured base under white shows as a hairline there.  It becomes a layer with the white fields cut out of it: even-odd
-    with a frame wider than anything on the cloth, so no edge of it falls on the outline.
+    A darker base under a white or lighter field shows as a hairline there.  It becomes a layer with those fields cut out of it:
+    even-odd with a frame wider than anything on the cloth, so no edge of it falls on the outline.  The base is then white if a
+    white field reaches the outline, or else the lighter colour with the longest share of it; a second light colour stays as it is.
     """
     if base == "pearl":
         return layers, base
@@ -237,23 +275,34 @@ def white_edges(layers, base):
         k = int(math.dist(a, b))
         rim += [(min(max(a[0] + (b[0] - a[0]) * j / k, X0 + e), X0 + W - e), min(max(a[1] + (b[1] - a[1]) * j / k, Y0 + e), Y0 + H - e)) for j in range(k)]
     top = [next((i for i in reversed(edge) if _inside(p, *subs[i][:2])), None) for p in rim]
-    runs, white = [], {i for i in edge if subs[i][2] == "pearl"}
+    # gold and paler: a mid colour would show under a dark field as much as the dark one does under it
+    dark = _lch(flaglib.GRAD[base][1])[0]
+    runs, light = [], {i for i in edge if subs[i][2] == "pearl" or _lch(flaglib.GRAD[subs[i][2]][1])[0] > max(72, dark + 12)}
     start = next((j for j in range(len(top)) if top[j] != top[j - 1]), 0)
     for i in top[start:] + top[:start]:
         if runs and runs[-1][0] == i:
             runs[-1][1] += 1
         else:
             runs.append([i, 1])
-    fields = sorted({i for i, n in runs if i in white and n > 30})
-    if not fields:
+    length = {}
+    for i, n in runs:
+        if i in light and n > 30:
+            length[subs[i][2]] = length.get(subs[i][2], 0) + n
+    if not length:
+        return layers, base
+    under = "pearl" if "pearl" in length else max(length, key=length.get)
+    fields = sorted({i for i, n in runs if i in light and n > 30 and subs[i][2] == under})
+    # where coloured fields overlap, even-odd would bring the base back
+    spots = [(X0 + W * (i + 0.5) / 58, Y0 + H * (j + 0.5) / 36) for i in range(58) for j in range(36)]
+    if under != "pearl" and any(sum(_inside(p, *subs[i][:2]) for i in fields) > 1 for p in spots):
         return layers, base
     frame = [(X0 - 60, Y0 - 60), (X0 + W + 60, Y0 - 60), (X0 + W + 60, Y0 + H + 60), (X0 - 60, Y0 + H + 60)]
     out = [([frame] + [p for i in fields for p in subs[i][0]], base, None, "m", "evenodd")]
     for i, it in enumerate(layers):
-        if i in fields and all(j in fields or subs[j][2] == "pearl" for j in range(i)):
-            continue        # nothing coloured lies under it: the base itself is the white
+        if i in fields and all(subs[j][2] == under for j in range(i)):
+            continue        # nothing else lies under it: the base itself is this field
         out.append(it)
-    return out, "pearl"
+    return out, under
 
 
 # Left out because no flag could be confirmed (Wikidata and Commons, December 2026):
@@ -266,16 +315,22 @@ def white_edges(layers, base):
 # radius (share of its height), then optionally the width of the easing ring around it and the lean (0 = upright).
 # Everything inside keeps its true shape and the cloth around it eases back onto the wave.
 JOINED = {
-    "hr07": (0.5, 0.5, 0.44), "ke01": (0.505, 0.5, 0.42), "ke02": (0.49, 0.51, 0.34, 0.12),
+    "ke01": (0.505, 0.5, 0.42), "ke10": (0.5, 0.5, 0.47, 0.3),
     "ke11": (0.51, 0.5, 0.39), "ke12": (0.5, 0.5, 0.38), "ke13": (0.485, 0.5, 0.21), "ke14": (0.5, 0.5, 0.45),
     "ke16": (0.5, 0.5, 0.35), "ke22": (0.5, 0.5, 0.38), "ke25": (0.5, 0.5, 0.4), "ke39": (0.5, 0.5, 0.28),
-    "lk7": (0.615, 0.5, 0.345, 0.02), "ngba": (0.5, 0.5, 0.35, 0.6, 0), "phley": (0.5, 0.5, 0.27), "phsor": (0.5, 0.5, 0.32),
+    "ngba": (0.5, 0.5, 0.35, 0.6, 0), "phley": (0.5, 0.5, 0.27), "phsor": (0.5, 0.5, 0.32),
     "uyfs": (0.51, 0.5, 0.38, 0.6, 0.15), "phdvo": (0.5, 0.6, 0.27), "phnuv": (0.5, 0.5, 0.37),
+    "rukb": (0.5, 0.5, 0.17), "usut": (0.5, 0.5, 0.4),
 }
 KEEP_BELOW = {"phapa": 0.78}      # lettering under the emblem, from this share of the height down, follows the wave
-KEEP_WAVE = {"canl", "hr20", "ltmr", "ltpn", "usca", "twila", "it62",      # flags whose charge is built into the field and must follow the wave
-             "chvd", "ke04", "usmd", "ven"}
-ONE_PIECE = {"pkpb"}      # emblems wider than the cluster limit that must still settle as a whole
+KEEP_WAVE = {"canl", "hr20", "ruvor", "usca", "twila", "it62",      # flags whose charge is built into the field and must follow the wave
+             "canb", "chvd", "ke04", "usmd", "ven"}
+ONE_PIECE = {      # wide emblems, star rings and rows of characters that must settle as a whole
+    "bebru", "bob", "clap", "esmd", "frnor", "gr69", "jp02", "jp05", "jp06", "jp16", "jp17", "jp24", "jp25", "jp27", "jp35", "jp43", "jp45", "ke02",
+    "ke20", "ke35", "kr27", "kr41", "kr44", "kr45", "kr46", "kr47", "kr49", "kr50", "muro", "ngab", "ngyo", "no39", "pa3", "pa4", "pa6", "pa9",
+    "phcag", "phceb", "phmas", "pkpb", "ruspe", "twcha", "twcyi", "twcyq", "twhsz", "twkee", "twkin", "twlie", "twmia", "twnwt", "twpen", "twpif",
+    "usct", "usms", "usnd", "uspa", "usri", "uydu",
+}
 
 
 def _near(a, b, gap):
@@ -405,10 +460,11 @@ def stem_of(code):
 def build_one(code, name):
     stem = stem_of(code)
     _CK.clear()
+    _CK.update(RAMPS.get(code, {}))
     L, bk = traced_layers(code)
     aspect = TRACED[code][0]["aspect"]
     L = settle(code, L, W / H if aspect > 3 else aspect)
-    L, bk = white_edges(L, bk)
+    L, bk = light_edges(L, bk)
     title = f"Flag: {name} ({title_codes(stem)})".replace("&", "and")
     desc = f"Sillymoji flag of {name} subdivision tag sequence: a softly waving stylised cloth in the regional colours, with soft wave shading and periwinkle hem.".replace("&", "and")
     used = []

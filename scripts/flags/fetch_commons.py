@@ -1,12 +1,14 @@
 """Resumable fetch + trace of subdivision flag geometry from Wikimedia Commons (design research, run from the venv).
 
   SILLYMOJI_CONTACT="you@example.org" .venv/bin/python scripts/flags/fetch_commons.py [--limit N] [--trace]
-  .venv/bin/python scripts/flags/fetch_commons.py --trace-only [--force] [CODE ...]   # trace local commons_src/ without network
+  .venv/bin/python scripts/flags/fetch_commons.py --trace-only [CODE ...]   # trace local commons_src/ without network
+  .venv/bin/python scripts/flags/fetch_commons.py --trace-only --force CODE ...   # replace existing entries, repairs included
 
 * Looks up each region's flag image on Wikidata (ISO 3166-2 code -> P41), downloads a standard-size thumbnail (originals are heavily rate limited) into
   scripts/flags/commons_src/ (transient, not shipped) and, with --trace / --trace-only, runs trace_flag.py (or trace_raster.py for bitmaps and
   SVGs picosvg cannot flatten) over every file and writes
-  scripts/flags/subdiv_traced.json which gen_subdiv.py redraws in the Sillymoji cloth kit.
+  scripts/flags/subdiv_traced.json which gen_subdiv.py redraws in the Sillymoji cloth kit.  Many entries there were repaired after their
+  first trace, so an entry that exists is kept unless --force names its code.
 * Single stream with a pause between requests; on HTTP 429 it waits as long as Retry-After asks.  Already-downloaded files are skipped,
   so it can be stopped and resumed at will.
 """
@@ -222,12 +224,11 @@ def patient_get(url):
 def trace_all(force=False, only=()):
     py = os.path.join(ROOT, ".venv", "bin", "python")
     out_path = os.path.join(HERE, "subdiv_traced.json")
-    res = {} if (force and not only) or not os.path.exists(out_path) else json.load(open(out_path))
+    if force and not only:
+        sys.exit("--force needs the codes to trace again: it replaces repaired entries")
+    res = json.load(open(out_path)) if os.path.exists(out_path) else {}
     files = sorted(f for f in os.listdir(SRC) if f.endswith(EXTS))
-    if only:
-        todo = [f for f in files if f[:-4] in only]
-    else:
-        todo = [f for f in files if force or f[:-4] not in res]
+    todo = [f for f in files if (not only or f[:-4] in only) and (force or f[:-4] not in res)]
 
     def trace_one(fname):
         code, err = fname[:-4], ""
@@ -293,7 +294,7 @@ def main():
         time.sleep(PAUSE)
     print("downloaded", done, "files;", len(os.listdir(SRC)), "in", SRC)
     if "--trace" in args:
-        trace_all(force="--force" in args)
+        trace_all()
 
 
 if __name__ == "__main__":
