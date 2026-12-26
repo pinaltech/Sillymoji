@@ -139,8 +139,7 @@ faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A 86695b11, d25-B 49478491
 
 ## Revisit list
 
-- Text only, in the final round after all directories: about 6,200 descriptions of the world, extended and preview sets say the name twice ("Sillymoji bridge at night: bridge at night: a deep ...").
-  Fix it in `make()` of `scripts/world/reg.py:47` and `scripts/symbols/reg.py:30`: leave the name out when `look` already starts with it. Commit it apart from artwork.
+- Text fix of the doubled names in 6,114 descriptions: DONE on `polish/main` (`fix(a11y)`). If landing `faces-int` conflicts in extended or preview SVGs, take either side and regenerate. Report line still to write.
 - d01, low priority: `1f366`, `1f348`, `1f95c` (crossing translucent strokes add up, §12.9), `1f330` (brown under the pale base, §12.10).
 - Glowing shadows of pale parts (§12.8, d12): give the part `shadow=` with the `deep` of the surface: `1f69d` (`rock`), `1f961` (`redware`), `1fa72` (`red`), `1f969` (`steakside`), `1f9e8` (`red`),
   `1f371` (`nori`), `1f373` (`slate`), `1f3ae` (`slate`), `1f4ec` (plum opening, `mailbox()`), `1fa98` (brown), `1f39a` (fader cap), `1f45a` (`purple`, not the placket), `1f68f` (`blue`).
