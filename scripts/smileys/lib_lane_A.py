@@ -153,13 +153,44 @@ STOPS = {
 }
 
 
+# ---------------------------------------------------------------- proportions
+class Layout:
+    """Feature proportions of one face, as changes to its drawn coordinates; Layout() changes nothing.
+    brow_w: brow weight in px (None keeps the drawn weight). brow_len: brow length factor. brow, eye: (in, down) px,
+    where "in" is towards x = 64. mouth: px up. blush: px in."""
+
+    def __init__(self, brow_w=None, brow_len=1.0, brow=(0, 0), eye=(0, 0), mouth=0, blush=0):
+        self.brow_w, self.brow_len, self.brow, self.eye, self.mouth, self.blush = brow_w, brow_len, brow, eye, mouth, blush
+
+    @staticmethod
+    def _inward(x):
+        return 1 if x < 64 else -1
+
+    def brow_curve(self, a, c, b, w):
+        """The brow a-c-b, shortened about the middle of its arc and then moved. Returns a, c, b and the weight."""
+        m = tuple((a[i] + 2 * c[i] + b[i]) / 4 * 0.5 + (a[i] + b[i]) / 4 for i in (0, 1))
+        dx, dy = self.brow[0] * self._inward(m[0]), self.brow[1]
+        a, c, b = ((m[0] + (p[0] - m[0]) * self.brow_len + dx, m[1] + (p[1] - m[1]) * self.brow_len + dy) for p in (a, c, b))
+        return a, c, b, w if self.brow_w is None else self.brow_w
+
+    def eye_at(self, x, y):
+        return x + self.eye[0] * self._inward(x), y + self.eye[1]
+
+    def blush_at(self, x):
+        return x + self.blush * self._inward(x)
+
+    def lift(self, xml):
+        return f'<g transform="translate(0 {f(-self.mouth)})">{xml}</g>' if self.mouth else xml
+
+
 # ---------------------------------------------------------------- eyes with whites
-def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id):
+def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id, outline=None):
     """Clean white oval with a hero lens (Shader 2) as its iris; both lanes draw their white eyes with it.
+    outline replaces the oval with a path of the same extent (the lens-warped eyes of 1faea).
     ref_id maps a def name to its id. Returns ([(def name, xml)], markup)."""
     ix, iy, ir = cx + look[0], cy + look[1], pr * 1.16
     url = lambda n: f"url(#{ref_id(n)})"
-    oval = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"'
+    oval = f'<path d="{outline}"' if outline else f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}"'
     lens = f'<ellipse cx="{f(ix)}" cy="{f(iy)}" rx="{f(pr)}" ry="{f(ir)}"'
 
     def clip(n, inner):
@@ -196,7 +227,8 @@ def white_eye(name, cx, cy, rx, ry, pr, look, shadow, ref_id):
 
 # ---------------------------------------------------------------- document
 class Doc:
-    def __init__(self, stem, title, desc, ramp="yellow"):
+    def __init__(self, stem, title, desc, ramp="yellow", layout=None):
+        self.layout = layout or Layout()
         self.stem = stem
         self.P = "s" + stem
         self.title = title
@@ -267,7 +299,7 @@ class Doc:
     # -- eyes
     def eye(self, cx, cy, rx=8.6, ry=11.6, side=0, halo=True, lens_d=None, catch=True, cdy=0.0, berry=True, top=None, tilt=0.0):
         """Shader 2 glossy lens (+ Shader 5 halo). side=-1 left / +1 right (halo outward nudge)."""
-        cx, cy = self.T((cx, cy))
+        cx, cy = self.T(self.layout.eye_at(cx, cy))
         big = rx >= 12
         sh = self.filt("blur-shadow")
         o = []
@@ -345,6 +377,7 @@ class Doc:
         return s
 
     def eye_white(self, side, cx, cy, rx, ry, pr, look=(0, 0)):
+        cx, cy = self.layout.eye_at(cx, cy)
         defs, body = white_eye(side, cx, cy, rx, ry, pr, look, self.ramp["halo_shadow"], self.id)
         for name, xml in defs:
             self.define(name, xml)
@@ -389,7 +422,13 @@ class Doc:
         if ridge:
             ridge_xml = f'<path d="M {pt(r0)} Q {pt(rc)} {pt(r1)}" fill="none" stroke="{ridge_col or RIDGE}" stroke-opacity="0.58" stroke-width="{f(max(2.4, 0.84 * r))}" stroke-linecap="round" filter="{rg}" />'
         o.append(f'<g clip-path="{cl}"><path d="{cap}" fill="{fill or INK}" />{ridge_xml}</g>')
-        return "\n    ".join(o)
+        xml = "\n    ".join(o)
+        return self.layout.lift(xml) if kind == "mouth" else xml
+
+    def brow(self, a, c, b, r=3.5):
+        """An eyebrow. ink(kind="brow") also draws closed eyes, so only this one takes the brow proportions of the layout."""
+        a, c, b, w = self.layout.brow_curve(a, c, b, 2 * r)
+        return self.ink(a, c, b, r=w / 2)
 
     def line(self, a, b, r=3.5, kind="brow", T=True):
         m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -441,7 +480,7 @@ class Doc:
 
     def blush(self, cx, cy, rx=16.5, ry=12.5):
         g = self.rad("blush", 'cx="50%" cy="50%" r="50%"', [(0, self.ramp["blush"], .46), (54, T.BLUSH_MID, .22), (100, T.BLUSH_END, 0)], True)
-        cx, cy = self.T((cx, cy))
+        cx, cy = self.T((self.layout.blush_at(cx), cy))
         return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{g}" />'
 
     # -- open mouths
@@ -474,7 +513,7 @@ class Doc:
         if seam:
             inner.append(f'<path d="{d}" fill="none" stroke="#3F1824" stroke-width="2.6" />')
         o.append(f'<g clip-path="{mcl}">\n        ' + "\n        ".join(x for x in inner if x) + "\n      </g>")
-        return "\n      ".join(o)
+        return self.layout.lift("\n      ".join(o))
 
     # -- misc composition
     def render(self):

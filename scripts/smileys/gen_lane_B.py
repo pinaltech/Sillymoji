@@ -43,8 +43,8 @@ def title_for(stem):
     return f"{t} ({cps})"
 
 
-def new(stem, desc, ramp=YELLOW):
-    return Doc(stem, title_for(stem), "Sillymoji " + desc)
+def new(stem, desc, ramp=YELLOW, layout=None):
+    return Doc(stem, title_for(stem), "Sillymoji " + desc, layout)
 
 
 def G(id_, *items):
@@ -305,7 +305,8 @@ def e_1f632():
 
 @emoji("1f633", "concerned")
 def e_1f633():
-    d = new("1f633", "flushed face on a lineless circular honey-gold sphere with wide round white eyes with glossy plum irises looking straight ahead, high brows, strong rosy cheek blush, and a flat mouth.")
+    d = new("1f633", "flushed face on a lineless circular honey-gold sphere with wide round white eyes with glossy plum irises looking straight ahead, high brows, strong rosy cheek blush, and a flat mouth.",
+            layout=Layout(brow_w=4.7, brow_len=0.85, brow=(2, 3), eye=(2, 2), mouth=4, blush=5))
     face(d, blush_y=79, blush_strength=0.7, rx=17, ry=12, xs=(23, 105))
     d.add(G("layer-eyes", eye_wide(d, "l", 42, 51.5, 15, 16, 8.55), eye_wide(d, "r", 86, 51.5, 15, 16, 8.55)))
     d.add(brow_pair(d, "arch-high", y=-3, dx=-2))
@@ -324,20 +325,51 @@ def smooth_path(q, closed=True):
     return d + (" Z" if closed else "")
 
 
+def fisheye(p, k=1.4, c=(64, 51), to=(64, 58.5), scale=(1.03, 0.94), r=56):
+    """Barrel distortion about c, a point between the eyes: enlarged 1 + k times at c, shrunk towards the rim at radius r."""
+    dx, dy = p[0] - c[0], p[1] - c[1]
+    m = (1 + k) / (1 + k * math.hypot(dx, dy) / r)
+    return to[0] + dx * m * scale[0], to[1] + dy * m * scale[1]
+
+
+def fisheye_oval(cx, cy, rx, ry, n=24):
+    turn = 2 * math.pi / n
+    return [fisheye((cx + rx * math.cos(i * turn), cy + ry * math.sin(i * turn))) for i in range(n)]
+
+
+def fisheye_head():
+    """An egg with the broad end up, so the face is widest where the lens enlarges most: at the eyes."""
+    turn = math.pi / 12
+    return [fisheye((64 + 54 * math.cos(i * turn) * (1 - 0.19 * math.sin(i * turn)), 64 + 63 * math.sin(i * turn))) for i in range(24)]
+
+
+def extent(q):
+    xs, ys = [p[0] for p in q], [p[1] for p in q]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2
+
+
+def fisheye_eye(doc, name, cx, cy, rx, ry, iris, pr):
+    q = fisheye_oval(cx, cy, rx, ry)
+    ex, ey, ew, eh = extent(q)
+    ix, iy = fisheye(iris)
+    return eye_wide(doc, name, ex, ey, ew, eh, pr, look=(ix - ex, iy - ey), outline=smooth_path(q))
+
+
 @emoji("1faea", "concerned")
 def e_1faea():
-    d = new("1faea", "distorted face: a warped honey-gold head pinched at the temples and bulging out at the cheeks, one very large and one small white eye with glossy plum irises drifting apart, a high arched brow and a low one, and a small tilted wavy mouth.")
-    head = smooth_path([(62, 8), (85, 12), (101, 24), (107, 41), (108, 57), (113, 71), (121, 86), (119, 101), (107, 112), (87, 119), (64, 121),
-                        (41, 119), (21, 113), (9, 102), (6, 89), (13, 74), (17, 59), (14, 42), (21, 25), (38, 12)])
+    d = new("1faea", "distorted face: a honey-gold head swollen at eye level by a fisheye lens and shrinking towards the chin, two huge bulging white eyes that almost meet, their glossy plum irises looking up, short, thin raised brows bent by the lens, and a tiny round open mouth.")
+    head = fisheye_head()
+    hx, hy, hw, hh = extent(head)
     # bry covers the whole bounce gradient: the stock ellipse cuts it off mid-fade and leaves a line under the eyes
-    d.add(G("layer-face", volume(d, "face", [f'<path d="{head}" />'], dict(YELLOW, bry=46), (6, 9, 116, 111))))
-    d.add(f'<g id="layer-cheeks" clip-path="url(#@clip-face)">{blush(d, 25, 92, 15, 11, 0.5)}{blush(d, 104, 90, 15, 11, 0.5)}</g>')
-    # the big eye and the low brow sit 1px from the outline, so their soft shadows have to be cut there
-    d.add('<g clip-path="url(#@clip-face)">' + G("layer-eyes", eye_wide(d, "l", 45.5, 57, 24.5, 26, 14.6, look=(-5, 2)), eye_wide(d, "r", 91, 63, 13.5, 14.4, 7.6, look=(3.3, -2.3))) + "</g>")
-    d.add('<g clip-path="url(#@clip-face)">' + G("layer-eyebrows",
-            brow(d, "brow-l", (25, 28), (42, 13), (61, 25), 6.0),
-            brow(d, "brow-r", (79, 45), (90, 37), (103, 44), 5.6)) + "</g>")
-    d.add(G("layer-mouth", ink_path(d, "mouth", "M 49 101 C 53 93 59 93 63 98 C 67 103 74 101 79 93", 6.4, "#C2661F")))
+    d.add(G("layer-face", volume(d, "face", [f'<path d="{smooth_path(head)}" />'], dict(YELLOW, bry=46), (hx - hw, hy - hh, 2 * hw, 2 * hh))))
+    d.add(G("layer-eyes",
+            fisheye_eye(d, "l", 44.4, 56, 18.4, 20.5, (48.6, 48.4), 10.4),
+            fisheye_eye(d, "r", 83.6, 56, 18.4, 20.5, (79.4, 48.4), 10.4)))
+    brow_l = [(36.5, 30.5), (44.5, 20.5), (55, 26.8)]
+    d.add(G("layer-eyebrows",
+            brow(d, "brow-l", *map(fisheye, brow_l), 4.7),
+            brow(d, "brow-r", *(fisheye(mirror(p)) for p in brow_l), 4.7)))
+    d.add(G("layer-mouth", cavity(d, "mouth", smooth_path(fisheye_oval(64, 91.5, 6, 9.5)))))
     return d
 
 
@@ -1207,7 +1239,8 @@ def e_1f63d():
 
 @emoji("1f640", "cat")
 def e_1f640():
-    d = new("1f640", "weary cat: a lineless circular honey-gold cat face with pink-lined ears, tall wide-open white eyes with small glossy plum irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.")
+    d = new("1f640", "weary cat: a lineless circular honey-gold cat face with pink-lined ears, tall wide-open white eyes with small glossy plum irises, high brows, rosy nose and whiskers, and a tall round screaming mouth.",
+            layout=Layout(brow_w=5.2, brow_len=0.9, brow=(2, 2.5), eye=(2, 2), mouth=1.5))
     s0 = len(d.layers)
     cat_head(d)
     d.add(G("layer-eyes", eye_wide(d, "l", 40, 47.5, 14, 16, 7.4), eye_wide(d, "r", 88, 47.5, 14, 16, 7.4)))

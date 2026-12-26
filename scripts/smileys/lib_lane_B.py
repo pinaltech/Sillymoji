@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 import tokens as T  # noqa: E402
 from shine import matte  # noqa: E402
-from lib_lane_A import white_eye as _white_eye  # noqa: E402
+from lib_lane_A import Layout, white_eye as _white_eye  # noqa: E402
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "regular", "01-smileys-emotion")
 
@@ -35,7 +35,8 @@ def mix(a, b, t):
 
 # --------------------------------------------------------------------------- document
 class Doc:
-    def __init__(self, stem, title, desc):
+    def __init__(self, stem, title, desc, layout=None):
+        self.layout = layout or Layout()
         self.stem = stem
         self.P = "s" + stem
         self.title = title
@@ -250,7 +251,7 @@ def blush(doc, cx, cy, rx=14, ry=10.5, strength=0.32):
     doc.d("blush", f'''<radialGradient id="@blush" cx="50%" cy="50%" r="50%">
 {stops(T.blush(strength, 56, strength * 0.44))}
     </radialGradient>''')
-    return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="url(#@blush)" />'
+    return f'<ellipse cx="{f(doc.layout.blush_at(cx))}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="url(#@blush)" />'
 
 
 # --------------------------------------------------------------------------- geometry helpers
@@ -439,11 +440,11 @@ def ink_path(doc, name, d, w=7.0, shadow="#C46A1E", ridge_shift=(-0.5, -2.0), sh
 
 
 def brow(doc, name, p0, c, p1, w=7.0):
-    return ink_quad(doc, name, p0, c, p1, w, "#C46A1E")
+    return ink_quad(doc, name, *doc.layout.brow_curve(p0, c, p1, w), "#C46A1E")
 
 
 def mouth_q(doc, name, p0, c, p1, w=7.0):
-    return ink_quad(doc, name, p0, c, p1, w, "#C2661F")
+    return doc.layout.lift(ink_quad(doc, name, p0, c, p1, w, "#C2661F"))
 
 
 # --------------------------------------------------------------------------- Shader 2: glossy eyes
@@ -479,6 +480,7 @@ def catchlights(cx, cy, k, ky=None, rot=-20):
 def eye(doc, name, cx, cy, rx=8.6, ry=11.6, side=-1, halo=True, shadow=True, cl=True, rot=0):
     """Tier-2 friendly eye (rx<11) or Tier-1 oversized eye, scaled from the anchors."""
     eye_defs(doc)
+    cx, cy = doc.layout.eye_at(cx, cy)
     big = rx >= 11
     k = rx / 8.6
     ky = ry / 11.6
@@ -509,9 +511,10 @@ def eye(doc, name, cx, cy, rx=8.6, ry=11.6, side=-1, halo=True, shadow=True, cl=
     return f'<g id="eye-{name}">\n      {out}\n    </g>'
 
 
-def eye_wide(doc, name, cx, cy, rx, ry, pr, look=(0, 0), shadow=T.SHADOW_EYE):
+def eye_wide(doc, name, cx, cy, rx, ry, pr, look=(0, 0), shadow=T.SHADOW_EYE, outline=None):
     """White eye with a hero-lens iris, the same drawing as eye_white() in lane A."""
-    defs, body = _white_eye(name, cx, cy, rx, ry, pr, look, shadow, lambda n: "@" + n)
+    cx, cy = doc.layout.eye_at(cx, cy)
+    defs, body = _white_eye(name, cx, cy, rx, ry, pr, look, shadow, lambda n: "@" + n, outline)
     for n, xml in defs:
         doc.d(n, xml)
     return f'<g id="eye-{name}">\n      {body}\n    </g>'
@@ -543,7 +546,7 @@ def cavity(doc, name, d, inner="", seam=True, seam_w=2.6, shadow=True, dy=1.4):
     if seam:
         out += f'      <path d="{d}" fill="none" stroke="#3F1824" stroke-width="{f(seam_w)}" />\n'
     out += "    </g>"
-    return out
+    return doc.layout.lift(out)
 
 
 def tongue_ellipse(cx, cy, rx, ry, rot=0):

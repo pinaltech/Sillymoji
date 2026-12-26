@@ -45,8 +45,8 @@ def reg(stem):
     return deco
 
 
-def make(stem, desc, ramp="yellow"):
-    return Doc(stem, title_for(stem), desc, ramp)
+def make(stem, desc, ramp="yellow", layout=None):
+    return Doc(stem, title_for(stem), desc, ramp, layout)
 
 
 def eyes_row(d, specs):
@@ -620,10 +620,11 @@ def g_1f61c():
 
 @reg("1f92a")
 def g_1f92a():
-    d = make("1f92a", "Sillymoji zany face on a lineless circular honey-gold sphere with mismatched clean white eyes with glossy plum irises, one huge looking up and left and one small looking down and right, cocked brows, and a crooked open grin sliding up one cheek with a long coral tongue flopping out.")
+    d = make("1f92a", "Sillymoji zany face on a lineless circular honey-gold sphere with mismatched clean white eyes with glossy plum irises, one huge looking up and left and one small looking down and right, cocked brows, and a crooked open grin sliding up one cheek with a long coral tongue flopping out.",
+             layout=Layout(brow_w=4.7, brow_len=0.85, brow=(3.5, 5.5), eye=(3, 2.5)))
     d.add(d.sphere())
     d.add(layer("layer-eyes", d.eye_white("left", 39, 56, 17.5, 19, 9.8, look=(-4.2, -4.3)), d.eye_white("right", 86, 42, 12, 13.2, 6.8, look=(2.6, 2.6))))
-    d.add(edge_brows(d, ((22, 33), (31, 20), (48, 28), 3.5), ((75, 24), (85, 18), (96, 22), 3.4)))
+    d.add(layer("layer-eyebrows", d.brow((22, 33), (31, 20), (48, 28)), d.brow((75, 24), (85, 18), (96, 22))))
     # the clip sits outside the tilt, so it stays on the face and only cuts the shadow under the tongue
     d.add(f'  <g id="layer-on-face" clip-path="{d.ref("clip-face")}"><g id="layer-grin" transform="translate(2 -1) rotate(-27 64 64)">')
     grin_tongue(d, 0.92, 0.78, 4.5, root=(65, 85), bend=(66, 99), tip=(67, 116), w=25)
@@ -991,20 +992,22 @@ def g_1f612():
 
 @reg("1f644")
 def g_1f644():
-    d = make("1f644", "Sillymoji face with rolling eyes on a lineless circular honey-gold sphere with clean white eyes whose glossy plum irises roll up until the upper edge cuts them, raised brows and a flat mouth.")
+    d = make("1f644", "Sillymoji face with rolling eyes on a lineless circular honey-gold sphere with clean white eyes whose glossy plum irises roll up until the upper edge cuts them, raised brows and a flat mouth.",
+             layout=Layout(brow_w=4.7, brow_len=0.85, brow=(2, 4), eye=(2, 3), mouth=2))
     d.add(d.sphere())
     d.add(layer("layer-eyes", *(d.eye_white(side, x, 52, 13, 15.6, 8.8, look=(0, -12.4)) for side, x in (("left", 42.5), ("right", 85.5)))))
-    d.add(layer("layer-eyebrows", d.ink((26, 30), (41, 18.5), (57, 28), r=3.5), d.ink((71, 28), (87, 18.5), (102, 30), r=3.5)))
+    d.add(layer("layer-eyebrows", d.brow((26, 30), (41, 18.5), (57, 28)), d.brow((71, 28), (87, 18.5), (102, 30))))
     d.add(layer("layer-mouth", flat_mouth(d, 48, 80, 92)))
     return d
 
 
 @reg("1f631")
 def g_1f631():
-    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with tall wide-open white eyes with small glossy plum irises, very high arched brows, a tall open screaming mouth, and two plump yellow hands pressed flat against the cheeks.")
+    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with tall wide-open white eyes with small glossy plum irises, very high arched brows, a tall open screaming mouth, and two plump yellow hands pressed flat against the cheeks.",
+             layout=Layout(brow_w=4.7, brow_len=0.85, brow=(3, 4.3), eye=(3, 2), mouth=2))
     d.add(d.sphere())
     d.add(layer("layer-eyes", d.eye_white("left", 42, 47.6, 14, 16.4, 7.3), d.eye_white("right", 86, 47.6, 14, 16.4, 7.3)))
-    d.add(edge_brows(d, ((25, 30), (39, 15), (55, 24), 3.5), ((73, 24), (89, 15), (103, 30), 3.5)))
+    d.add(layer("layer-eyebrows", d.brow((25, 30), (39, 15), (55, 24)), d.brow((73, 24), (89, 15), (103, 30))))
     mouth = "M 64 72 C 73 72 78.5 81 78.5 92 C 78.5 104 72 111 64 111 C 56 111 49.5 104 49.5 92 C 49.5 81 55 72 64 72 Z"
     d.add(layer("layer-mouth", d.open_mouth(mouth, tongue=(64, 108, 11, 7.5))))
     # hands pressed flat on the cheeks, backs to the viewer, fingers up along the sides of the face (no floating drops)
