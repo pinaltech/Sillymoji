@@ -46,7 +46,7 @@ My tools and briefs use `polish/main` as the base (`review.py --base polish/main
 
 ## Lanes running
 
-faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A to d25-D (b62acae2-b659-4af2-b30c-729a049c030e); d25-E not launched yet. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
+faces-int (ca851d02-dd1f-46da-be00-7c17bc6e8720); d25-A 86695b11, d25-B 49478491, d25-C da6cc586, d25-D ce684540 (each its own run since the restart; the wrapper b62acae2 is stopped, that is harmless); d25-E not launched yet. Worktrees `../worktrees/sillymoji-<name>`, notes `../worktrees/notes/<name>/`.
 `sillymoji-faces-A, -B, -C, -P, -R` stay until `faces-int` has landed: the artist reads from them.
 
 ## Tools of mine, outside the repo
@@ -199,7 +199,7 @@ When it ends:
 ## Next steps
 
 1. The faces, as above.
-2. Directory 25 (contest, 3 flags): `d25-A` to `-D` run (b62acae2-b659-4af2-b30c-729a049c030e). Launch `d25-E` when `faces-int` or one of them has ended (worktree and brief exist, launch text as for the others). Then `contest.sh d25 src/web-only/10-flags`, compare with Commons, pick, `spec-reviewer` only if there are proposals,
+2. Directory 25 (contest, 3 flags): `d25-A` to `-D` run (ids under "Lanes running"). Launch `d25-E` when `faces-int` or one of them has ended (worktree and brief exist, launch text as for the others). Then `contest.sh d25 src/web-only/10-flags`, compare with Commons, pick, `spec-reviewer` only if there are proposals,
    land (regen: `python3 scripts/flags/gen.py --lane web`), report section 25, board, `drop.sh d25`.
 3. Section 4 of the prompt: revisit list (one round of five lanes, small), text fix of about 6,200 descriptions (own commit), look at all directories once more (one overview sheet each), orange shadows on white paper outside `08-objects`,
    `PATH="$PWD/.venv/bin:$PATH" bun run check:generated`, fonts (`build:fonts`, `qa:parity`, `--with-preview`), showcase. The two showcase files in the main checkout are changed by someone else: build the showcase in a separate worktree and commit it there,
