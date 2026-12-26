@@ -172,7 +172,15 @@ Follow-up d23-F (28c4ed4b-ca91-42a5-ada8-a80dfe843d47) in `sillymoji-d23-int`, s
 
 The owner forwarded a critique: eyes should bulge symmetrically and look up, the warp should be a fisheye and not a melted blob, the mouth says queasy instead of shock; ink and gloss "drift". (The image it names doesn't exist, the owner says.)
 Checked against Emojipedia and the file: points 1 to 3 hold, and §06 of the spec orders the mismatch, so it changes too; point 4 doesn't (ink is `#3B1A2E`, both eyes have hero lens and dots).
-Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `-E`, A to D launched at 23:35, E as soon as d23-F has ended. Then the same steps as for the eyes: pick, one more loop, spec-reviewer (§06), own commits, own section in the report.
+Contest `dist` (`../worktrees/tools/dist.py`): worktrees `sillymoji-dist-A` to `-E`, A to D launched at 23:40 (run 7bf014d6-72c5-47a8-97bb-5dbd32d13fd5), E as soon as d23-F has ended. Then the same steps as for the eyes: pick, one more loop, spec-reviewer (§06), own commits, own section in the report.
+
+## Owner request 3, 25 December: proportions of all hero faces (a study first)
+
+Word for word: "Consider if these should be part of new spec and have artists see if this can be considered or why not (with 16px etc) with: eyebrows should be half as thick as the mouth line, the facial features are too outwards, they should be a little
+more condensed towards the center of the face, this would basically make a invisible border for the outest most point a pixel of a facial feature, like the corner of an eyebrow, can be from the yellow edge of a face; move the mouths higher, blush inner on the horizontal, eyebrows and eyes lower together"
+It is a question with a yes/no per point, so: (1) measure today's faces, (2) a study by artists on a sample of faces with variants per point and at 128/48/24/16px on both themes, (3) spec-reviewer, (4) decide per point with the reason,
+(5) if yes: change the shared helpers of both smileys lanes, roll out over all hero faces of `01-smileys-emotion` (and whatever imports them), five lanes, normal review; spec §05, §14; own section in the report that answers every point, also the ones not done and why.
+This lifts "second look only", the locked feature layout and the anchor faces for this subject. Starts after the `dist` contest and d23-F (five artists at a time).
 
 ## Next steps
 
