@@ -2,6 +2,11 @@
 
 All notable changes to Sillymoji are recorded here.
 
+## [Unreleased]
+
+### Emoji
+- **Brand icon matches the current faces:** the tongue is matte and grows out of the mouth like the one on `1f61c`, and the tooth bar sits inside the lip.
+
 ## [0.1.2] - 2026-12-26
 
 ### Emoji
