@@ -2,9 +2,14 @@
 
 All notable changes to Sillymoji are recorded here.
 
-## [Unreleased]
+## [0.1.3] - 2026-12-28
 
 ### Emoji
+- **Livelier people:** every emoji that shows a person, in every skin tone, has glossy eyes with two small highlights, brows, and a warm plum smile. Two people in one picture have different faces. Glasses, masks, and low brims take the place of the brows, and zombies keep dull eyes.
+- **People in one clear light:** heads, hair, and clothes have a soft light edge on the upper left and deeper shade on the lower right, instead of round, airbrushed volumes.
+- **Better clothes and shoes:** shirts have nearly flat hems and cuffs with a stitched band, and shoulders run into the sleeves without a seam. Shoes have soles and toe caps, and trouser legs run straight into them.
+- **Couples holding hands redrawn:** `1f46b`, `1f46c`, `1f46d`, and all mixed pairs stand with relaxed arms, a clear gap between the legs, and two simple joined hands. `1f9cd` matches them.
+- **No bulge under a raised arm:** the arm of `1f64b` and the arms of `1f646` leave the shoulder in one smooth line, and the dancers of `1f46f` hold hands with relaxed arms.
 - **Brand icon matches the current faces:** the tongue is matte and grows out of the mouth like the one on `1f61c`, and the tooth bar sits inside the lip.
 - **Hands with real joints:** 35 hand gestures, from `270c` and `1f44d` to `1f44c`, `1f90f`, `1f90c`, and `1faf6`, are posed on one jointed hand in every skin tone. Fingers keep their length, bend only at the joints and only as far as a real hand allows, and look shorter when they point at the viewer. `1faf6` looks like two real hands, and the folded fingers of `1f90f` face forward.
 - **No scratched-on lines between fingers:** soft shade along the edge of the finger in front separates them, and raised fingers grow out of the palm in one smooth outline, with no overhang at the root.
