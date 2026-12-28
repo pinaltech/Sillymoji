@@ -939,7 +939,7 @@ A full render review of every hand found the same handful of construction mistak
 * **Roots are seamless.** A straight finger reaches about `13` units into the palm (`Hand.root()`), so its round end never shows at the side of the hand. `fillet()` rolls a ball into every corner between a digit and the palm: small between fingers, wide in the web of the thumb (`web=` sets it where a loop has to stay open), and very wide on the outside. The palm is drawn twice, below the digits for the outline and above their roots with a blurred edge (`part.soft`), so finger shade fades out over the root instead of stopping in a line. Check joins at `500px`: no step at the index or pinky, no shade cut off across the palm.
 * A new pose starts from an existing one. `Hand.gap(a, b)` measures the space between two fingertips.
 * The joints guarantee anatomy, not meaning: a possible hand can still be unreadable, so the review gate (F) applies to every pose.
-* Drawn without it: `🫰` (its V needs a longer reach than the bones allow), hands on props or in each other (`✍️ 🤳 🙏 🤝 🤲`), `🤛 🤜 🫵 🫴 🫷 🫸`, bust hands, and the hands on faces.
+* Drawn without it: `🫰` (its V needs a longer reach than the bones allow), hands on props or in each other (`✍️ 🤳 🙏 🤝 🤲`), `🫵 🫴 🫷 🫸`, bust hands, and the hands on faces.
 
 **A. Where a digit meets the hand (the root)**
 
@@ -1000,7 +1000,7 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 
 **Hands**
 
-* **Side-on fist (`side_fist_groups()`):** the one construction for `🤛 🤜` and the `💪` fist (`👍 👎` are a front-view skeleton fist turned by 90°). In the thumbs-up frame the knuckles face viewer-right. It is drawn as a heel mass behind, then four curled finger *rolls*, each its own group with its own gradient and contact shadow. The rolls taper from the tucked fingertip to the fuller knuckle and fan by `-4°…+7°`. They stagger so the middle reaches furthest and the pinky is shortest and lowest. Last comes **one** thumb/thenar body whose edge hides the tucked fingertips. Its silhouette has a notch at the thumb crotch and a bulge below it, so it never reads as a straight plank. `thumb="up"` raises the thumb out of that contour. `thumb="fold"` lays a short, flat, sheen-less `melt()` thumb along the top of the index (`🤛 🤜`, `💪`). `🤜` is `🤛` un-mirrored, never mirrored twice.
+* **Side-on fist:** `👍 👎 🤛 🤜` are the front-view skeleton fist laid on its side. `💪` is an upright one, palm towards the shoulder, whose wrist runs on into the forearm. `side_fist_groups()` serves only the extended pointing hands seen from the thumb side.
 * **Pinching hand (`🤏`):** the palm side, seen from beside the pinky. Index and thumb reach out to the left, their pads apart by a small even gap. The other three are folded on the palm and face the viewer, each lying over the next. Round ends on the far side point the fingers the wrong way.
 * **Pinched fingers (`🤌`):** seen from the thumb side and a little from behind, with a cuffed wrist. The fingers bend at the knuckle and lean in, each stepping out behind the one before, and their tips gather on the tip of the thumb. A small opening stays between thumb and index. A closed bundle with lines running to one point reads as an onion.
 * **Heart hands (`🫶`):** seen from the thumb side. The fingers arch over and come down to meet at the cleft; the thumbs are straight and run down to meet at the bottom point. The palms sit low at the sides.
@@ -1015,9 +1015,9 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 
 * `👃` is a single wedge: a narrow bridge flaring into a rounded tip and wings, with the nostrils as soft shadows. It never has a separate shaft, ball tip or side balls.
 * `👂 🦻` have a lobe and a tragus notch, a recessed concha bowl lit from the upper left, and one antihelix ridge.
-* `🦵`'s knee is the rounded joint of one smooth thigh-to-ankle chain, never an extra disc. It ends in a real foot with a heel and an instep, not a bent stub. `🦿` uses the same shape.
-* `🦶` is seen from above: a heel-to-ball sole with five toes growing out from under its front edge, the big toe largest.
-* `💪` is one arm contour: shoulder, peaked bicep, a notch at the inner elbow, then the forearm. The side-on fist sits on top of it.
+* `🦵` is a thigh, a shin that is fullest at the calf and slim at the ankle, and a `shoe_shape()` foot, joined by `fillet()` in every inner corner. `🦿` is its mechanical sibling.
+* `🦶` is seen from above: a heel-to-ball sole with five toes, the big toe largest. The sole is drawn again over the toe roots with a soft edge, like the palm of a hand (§15.5 0).
+* `💪` is one arm contour: shoulder, peaked bicep, a notch at the inner elbow, then the forearm, which narrows into the wrist of the fist.
 
 **Figures and scenes**
 
@@ -1054,13 +1054,18 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 
 `Figure.build()` in `rig_lane_B.py` attaches the limbs in one pass, so pose code only places joints. Busts and figures drawn without it follow the same rules:
 
-* **Sleeves melt into the torso.** Every arm chain that ends at a hand is split by `melt_limb()`: the outer part keeps its contact shadow and sheen, and the shoulder root (to about half way down the upper arm) is drawn after it with no shadow and no sheen. The run's contact shadow is cast from the outer part only (`render_skin(shadow_shape=...)`).
+* **Elbows and knees are joints.** A pose gives the shoulder and wrist (or hip and ankle) and `shape_limbs()` works out the joint between them: upper and lower bone keep the proportion of the rig (`UA : FA`), a limb is stretched by at most about a third, and the bend is a short curve (`bent()`), never a corner. The ends never move, so a hand stays on its prop.
+* **No joint bends backwards.** Side-on figures face left: a forearm folds forward from the elbow and a shin back from the knee. `arm_chain()` and `leg_chain()` raise `JointError` past `10°` the wrong way (front views pass `side=False`). An arm swung back therefore has its elbow behind the body and the hand in front of the elbow: `🧑‍🦽` pushes the top of the rim, `🚶` swings a bent arm. Limbs written as bare `limb()` points are not checked, so check them by eye.
+* **Shoes and bare feet** come from `shoe_shape()`: flat sole, low rounded toe, instep that rises to the ankle, heel. `shape_shoes()` turns every two-circle shoe into one, its sole away from the knee; set `part.sole` where that is wrong (the back foot of `🧎` lies on its instep). Never a pill. A foot kicked up behind (`🏃 🧎`) hangs from the shin with its toe down and the sole facing back.
+* **Shoulders are at the top.** Every arm root lies `SHOULDER` (`1.5`) below the neck point, just under the chin. Seen from the front, `front_torso()` is widest at the shoulders, level with the arm roots, and narrows to the waist; on busts the shoulder line drops by `19` over its width and sleeves start about `14` below the collar. Arms that start lower grow out of the ribs. A hand on a grip keeps its place (`arm_chain(reach=...)`), and the elbow is worked out. `core.Actor.torso_d()` drops at most `19` (`KINDS["adult"]`), or a tall bust (`💑 💏 👪 🤱`) slopes like a bell.
+* **Sleeves melt into the torso.** Every arm chain that ends at a hand is split by `melt_limb()`: the outer part keeps its contact shadow and sheen, and the shoulder root (the first quarter of the upper arm: more hides where the arm starts, and it seems to begin at the chest) is drawn after it with no shadow and no sheen. The run's contact shadow is cast from the outer part only (`render_skin(shadow_shape=...)`).
 * **One garment, one gradient.** All runs of the same garment material share one gradient box (skin, shoes and gloves keep per-run boxes), so a sleeve in its own run shades exactly like the torso it grows from and the melted root is invisible.
 * **Hands come out of the cuff.** `hand_part()` is a placeholder: the pass matches it to the arm chain ending at it and replaces it with a `mitten()` along the forearm direction (slim at the wrist, fuller at the knuckles, about `2.6 r` long) drawn **just before that arm**, so the sleeve end covers its root and casts its shadow on it. A hand with no arm ending near it keeps its own shape.
 * **Shirt over pants.** In side views the hip seat and the near leg are drawn *before* the torso, so the shirt hem covers the hip and the thigh comes out from under it; the torso casts onto the pants, never the other way round. In front views the pelvis and hanging legs are no wider than the hem (radius: the last value of `r` in `torso_chain()`), and a thigh that swings out shows no knob at its root.
 * **A raised bare arm** (`💃`) is drawn behind the bodice so its shoulder grows out from under it.
 * **Heads sit on the shoulders** in every pose, including bows (`🙇`).
 * **A hand that touches the face** (`🤦`) is a real hand whose fingertips run over the hair, because skin on skin has no contrast of its own, and whose bare wrist joins it to the sleeve. Never a round paw with radiating stubs.
+* **Ears of turned heads** (`💏 🤰 🫃 🫄`) come from `Actor.turned_ear()`: a full upper rim, a small lobe and one fold, in the colour of the face, over its back edge. Never a plain orange oval on the hair.
 
 ### 15.4 Figures
 

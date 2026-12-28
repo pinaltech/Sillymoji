@@ -294,7 +294,7 @@ def fit_report(svg_path, keyline=(11, 10, 117, 120)):
 # local geometry per person kind (head centre = origin; unit head is rx17 ry21 at s=1)
 KINDS = {
     "adult": dict(rx=17.0, ry=21.0, eye=(6.3, 1.3, 2.45, 3.15), smile=(5.1, 10.3, 4.2, 2.2), ear=(17.3, 2.0, 3.5, 4.5),
-                  hw=27.25, drop=33.5),
+                  hw=27.25, drop=19.0),
     "child": dict(rx=15.0, ry=18.0, eye=(5.5, 0.6, 2.3, 2.9), smile=(4.4, 8.2, 3.6, 2.0), ear=(15.2, 1.8, 3.0, 3.8),
                   hw=23.4, drop=14.5),
     "baby": dict(rx=16.0, ry=19.0, eye=(5.7, 3.2, 2.4, 3.0), smile=(4.0, 10.6, 3.2, 2.0), ear=(16.1, 3.4, 3.0, 3.8),
@@ -482,6 +482,20 @@ class Actor:
             stops = [(0, mix(k["core"], k["falloff"], 0.25)), (65, k["falloff"]), (100, k["edge"])]
         return self.doc.radial(f"ear-{self.skin}", 0.42, 0.35, 0.65, stops, user=False)
 
+    def turned_ear(self, side, x=14.4, y=2.6):
+        """The near ear of a head in half profile, back of the head at side (-1 or 1): it lies on the edge of the face, so it has the
+        colour of the face, a full upper rim, a small lobe and one fold.  A plain oval there looks like an egg stuck on."""
+        k = SKIN[self.skin]
+        P = lambda d: self.h(map_path(d, lambda u, v: (side * (x + u), y + v)))
+        rim = "M -2.2 -2.2 C -2.2 -5.4 0.2 -6.4 2.2 -5.8 C 4.9 -5 5.2 -1.6 4 0.6 C 3.2 2.1 3.1 3.1 2.4 4.3 C 1.5 5.9 -0.9 5.8 -1.7 4 C -2.3 2.6 -2.2 0 -2.2 -2.2 Z"
+        a, b = self.hp(side * (x - 2), y - 6), self.hp(side * (x + 4), y + 6)
+        lit, deep = ("#FFD640", "#FFAE2E") if self.skin == "yellow" else (mix(k["core"], k["falloff"], 0.12), mix(k["core"], k["falloff"], 0.75))
+        fill = self.doc.linear(f"turned-ear-{self.u}", *a, *b, [(0, lit), (100, deep)])
+        fold = "#C8661E" if self.skin == "yellow" else k["edge"]
+        return (f'<path d="{P(rim)}" fill="{fill}" />'
+                f'<path d="{P("M -0.4 -3 C 0.8 -4.6 3.2 -3.8 2.9 -1.4 C 2.7 0.2 1.2 0.6 1 2.2")}" fill="none" stroke="{fold}" stroke-opacity="0.6" '
+                f'stroke-width="{f(1.25 * self.s)}" stroke-linecap="round" />')
+
     def _neck_fill(self):
         return self.doc.linear(f"neck-{self.u}", self.cx, self.Y(self.g["ry"] - 1.5), self.cx, self.Y(self.g["ry"] + 6), neck_stops(self.skin))
 
@@ -510,10 +524,12 @@ class Actor:
                                                            y0 + (71.5 if self.kind == "adult" else 36.0))
         rb = self.rb if rb is None else rb
         rb = min(rb, hw * 0.5)
-        drop = max(4.0, min(drop, 0.85 * (yb - rb - y0)))
+        cap = 0.85 * (yb - rb - y0)
+        k, m = (0.42, 0.66) if drop < cap and self.kind == "adult" else (0.70, 0.60)   # on a tall bust the shoulder needs a rounder corner
+        drop = max(4.0, min(drop, cap))
         bot = f"Q 0 {yb + self.hem_curve} {-hw + rb} {yb}" if self.hem_curve else f"L {-hw + rb} {yb}"
-        return (f"M {-hw} {yb - rb} L {-hw} {y0 + drop} C {-hw} {y0 + drop * 0.70} {-hw * 0.6} {y0} 0 {y0} "
-                f"C {hw * 0.6} {y0} {hw} {y0 + drop * 0.70} {hw} {y0 + drop} L {hw} {yb - rb} Q {hw} {yb} {hw - rb} {yb} "
+        return (f"M {-hw} {yb - rb} L {-hw} {y0 + drop} C {-hw} {y0 + drop * k} {-hw * m} {y0} 0 {y0} "
+                f"C {hw * m} {y0} {hw} {y0 + drop * k} {hw} {y0 + drop} L {hw} {yb - rb} Q {hw} {yb} {hw - rb} {yb} "
                 f"{bot} Q {-hw} {yb} {-hw} {yb - rb} Z")
 
     def yb(self):

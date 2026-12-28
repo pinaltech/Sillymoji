@@ -6,8 +6,12 @@ All notable changes to Sillymoji are recorded here.
 
 ### Emoji
 - **Brand icon matches the current faces:** the tongue is matte and grows out of the mouth like the one on `1f61c`, and the tooth bar sits inside the lip.
-- **Hands with real joints:** 33 hand gestures, from `270c` and `1f44d` to `1f44c`, `1f90f`, `1f90c`, and `1faf6`, are posed on one jointed hand in every skin tone. Fingers keep their length, bend only at the joints and only as far as a real hand allows, and look shorter when they point at the viewer. `1faf6` looks like two real hands, and the folded fingers of `1f90f` face forward.
+- **Hands with real joints:** 35 hand gestures, from `270c` and `1f44d` to `1f44c`, `1f90f`, `1f90c`, and `1faf6`, are posed on one jointed hand in every skin tone. Fingers keep their length, bend only at the joints and only as far as a real hand allows, and look shorter when they point at the viewer. `1faf6` looks like two real hands, and the folded fingers of `1f90f` face forward.
 - **No scratched-on lines between fingers:** soft shade along the edge of the finger in front separates them, and raised fingers grow out of the palm in one smooth outline, with no overhang at the root.
+- **Elbows, knees, and feet:** people in 30 poses bend their arms and legs in a curve instead of a corner, with upper and lower parts in proportion. No joint bends backwards any more: `1f9d1-200d-1f9bd` pushes the wheel with the elbow behind, and `1f6b6`, `26f9`, `1f93a`, `1f3cc`, and `26f7` are corrected too. Shoes have a sole, a toe, and a heel.
+- **Shoulders where they belong:** arms start right under the neck on 30 full-body poses and on the gesture busts such as `1f64b` and `1f937`, instead of at the chest, and couples and families have straight shoulders instead of a bell shape. `1f3ca` swims with the arm coming forward over the head.
+- **Ears that look like ears:** people seen from the side, in kisses and pregnancy, have an ear with a rim, a lobe, and a fold in their own skin colour.
+- **Better limbs up close:** `1f9b5` has a calf, an ankle, and a real foot, the toes of `1f9b6` grow out of the sole without a line, the fist of `1f4aa` sits on its wrist, and `1f91b` and `1f91c` use the jointed hand.
 - **Lighter hands on faces:** the wide dark shadow around the hands of `1f917`, `1f914`, `1f92d`, and seven other faces is now a small one, and the thin border does the work. The index finger of `1f914` is straight, and the hands of `1f631` wrap around the sides of the face.
 - **Fire in front of the heart:** small flames on `2764-200d-1f525` lick over the lower edge of the heart.
 - **A burrito that is not sushi:** `1f32f` is a tortilla wrap in torn foil with the filling heaped out of the top.

@@ -77,7 +77,7 @@ def lotus(doc, skin, gender):
     pants = aradial(doc, "legs", "purple", 10, 84, 118, 118)
     deep = ramp_of("purple")["deep"]
     for sg in (-1, 1):
-        arm = f"M {64 + sg * 14} 68 C {64 + sg * 27} 72 {64 + sg * 31} 82 {64 + sg * 39} 93"
+        arm = f"M {64 + sg * 12} 67.6 C {64 + sg * 25} 69 {64 + sg * 31} 80 {64 + sg * 39} 93"
         a.parts["back"].append(f'<path d="{arm}" fill="none" stroke="{sl}" stroke-width="10.4" stroke-linecap="round" />')
     far = aradial(doc, "legf", {"highlight": "#B58CFF", "core": "#7A44E6", "falloff": "#5226B8", "deep": "#33176F"}, 10, 84, 118, 118)
 
@@ -474,7 +474,7 @@ def kiss(doc, T, g1, g2):
             arc = f"M {sg * (x - 2.6)} 0.4 Q {sg * x} 3.6 {sg * (x + 2.6)} 0.4"
             a.add("face", f'<path d="{a.h(arc)}" fill="none" stroke="{PLUM}" stroke-width="{f(1.9 * a.s)}" stroke-linecap="round" />')
         a.build()
-        a.add("hair", a.ell(-sg * 14.6, 3.4, 3.2, 4.4, a._ear_fill(), head=True))
+        a.add("hair", a.turned_ear(-sg))
         a.add("hair", a.ell(sg * 16.6, 4.4, 2.6, 2.3, a.skin_fill(), head=True))
         lips = aradial(doc, f"lips-{a.u}", {"highlight": "#FF8DA8", "core": "#FF4D6A", "falloff": "#D41F5C", "deep": "#8E1048"},
                        54, 58, 74, 76)

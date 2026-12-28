@@ -524,19 +524,6 @@ def pose_point_viewer():
     ], over=cuff(-18, -72, 31, -50, tag="cuff", side="bottom"), extra_bbox=[(-18, -72), (31, -72)], rot=20, box=(12, 12, 116, 116))
 
 
-def pose_fist_left():
-    """1f91b: side fist pointing left (knuckles left), thumb folded on top, wrist running right into the cuff."""
-    def sleeve(d, pl, tones):
-        return cuff(-72, -2, -48, 52, tag="cuff", ramp="blue", side="right")(d, pl, tones)
-    return Pose(side_fist_groups("fold", wrist=True), mirror=True, rot=8, over=sleeve, extra_bbox=[(-72, -2), (-72, 52)], box=(12, 16, 116, 112))
-
-
-def pose_fist_right():
-    p = pose_fist_left()
-    p.mirror, p.rot = False, -8
-    return p
-
-
 # ------------------------------------------------------------------ two-hand compositions & props
 def placed(parts_seams, pl, slot=0, tag="h"):
     parts, seams = parts_seams

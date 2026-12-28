@@ -2,6 +2,8 @@
 import math
 from kit_lane_B import *
 from kit_lane_B import _tok
+import skeleton as SK
+from rig_lane_B import shoe_shape as R_shoe
 from hands import Group, Pose, build_pose, motion_lines, compose, chain, blob, ell, FW, ext, smooth
 
 
@@ -52,22 +54,12 @@ def fist_parts():
 
 
 def pose_biceps():
-    import hands as _H
-    gs = [Group(biceps_parts(), [], tag="arm", shadow=False, share="fist")]
-    pl = Place(-19, -62, -6, False, 0.66)
-    fist = _H.side_fist_groups("fold")
-    # fist shadows stay on the fist: one falling on the forearm would draw a shelf across the wrist
-    tags = tuple("f" + g.tag for g in fist)
-    for g in fist:
-        skin_kw = dict(g.skin)
-        if g.tag == "thumb":
-            skin_kw["shadow_k"] = 0.28
-        elif g.tag == "pinky":
-            skin_kw["shadow_k"] = 0.45
-        on = tuple("f" + t for t in g.shadow_on) if g.shadow_on else tags
-        gs.append(Group([xf_part(p, pl) for p in g.parts], [], 0, "f" + g.tag, shadow=g.tag != "heel" and g.shadow,
-                        share=g.share, shadow_on=on, **skin_kw))
-    return Pose(gs)
+    """The forearm ends in the wrist of a raised fist, palm towards the shoulder: arm and hand are one skin."""
+    arm = blob([(-32, -46), (-37.4, -36), (-37.9, -28), (-36.8, -20), (-36.6, -13), (-37.4, -4), (-40, 18), (-37, 38), (-27, 51), (-8, 55.4), (22, 54), (46, 52), (58, 44), (60, 28),
+                (53, 12), (38, 2), (22, 2), (11, 10), (4.6, 19), (-1.4, 19), (-3.6, 10), (-4.4, -4), (-4.7, -13), (-4.6, -20), (-2.6, -28), (-3, -36), (-8, -46)], tension=0.95)
+    hand = SK.Hand(SK.Camera(0), wrist=True, **SK.FIST, thumb=SK.ACROSS)
+    fist = [xf_part(p, Place(-19.2, -61, 2, False, 0.7)) for p in hand.parts()]
+    return Pose([Group([ext(arm)] + fist, tag="arm")])
 
 
 def panel_seams(d, pl, tag, part, lines, width=2.2):
@@ -101,11 +93,19 @@ def pose_mech_arm():
 
 
 def pose_leg():
-    """Bent leg with the knee forward: one thigh-to-toe contour with a rounded knee, calf, heel, instep and flat sole."""
-    leg = blob([(22, -48), (37, -52), (47, -43), (44, -31), (36, -18), (29.5, -7), (31, 5), (30.5, 17), (24, 30), (17.5, 41), (18.5, 49), (24, 56),
-                (22, 63.5), (12, 65.5), (-12, 65), (-34, 65.5), (-42, 60), (-38, 53), (-22, 49.5), (-9, 43), (-2.5, 33), (-4, 21), (-8, 7), (-9, -5),
-                (-4, -16), (8, -32)], tension=0.95, name="palm")
-    return Pose([Group([leg], [])])
+    """Bent leg with the knee forward: thigh, a calf that is fullest below the knee, a slim ankle and a foot with a heel and a flat
+    sole.  The parts share one skin, and every inner corner is rounded."""
+    thigh = smooth([(-1, -9, 14.8), (17, -28, 17), (36, -45, 17)])
+    shin = smooth([(9, 50, 8.6), (9.6, 38, 9.4), (9.4, 22, 13), (5.4, 6, 14.6), (-1, -9, 14.8)])
+    foot = R_shoe([(12, 56.6, 9.6), (-29, 59.4, 6.8)], side=1)
+    foot.cast = False
+    hull = lambda pts: SK.H._outline(blob(SK.stretched(pts)), 2)
+    joins = [SK.fillet(thigh, side, [hull(shin[7:22]), hull(shin[19:])], r) for side, r in ((1, 16), (-1, 16))]
+    joins += [SK.fillet(shin, side, [SK.H._outline(foot, 1)], r) for side, r in ((1, 14), (-1, 14))]
+    tubes = [as_body(chain(p, sheen=False)) for p in (thigh, shin)]
+    for t in tubes:
+        t.over_ok = t.joined = True
+    return Pose([Group([foot] + tubes + [j for j in joins if j], [])])
 
 
 def pose_mech_leg():
@@ -137,20 +137,21 @@ def pose_mech_leg():
 
 
 def pose_foot():
-    """Bare right foot seen from above, toes up: smooth sole-to-ball contour with five well-proportioned graduated toes
-    growing cleanly from under the forefoot edge (every toe root >= 2px inside sole, no bunion bump or pinky-root pinch)."""
-    sole = blob([(3, 56), (-9, 50), (-14, 34), (-16, 18), (-20, 2), (-22.0, -10), (-18, -19), (-5, -21), (8, -19), (20, -13),
-                 (27.0, -3), (25.2, 11), (20.2, 27), (16, 42), (12, 52)], name="palm")
-    parts = [sole]
-    for x0, y0, x1, y1, r in (
-        (-13.8, -10, -15.0, -34, 8.8),   # big toe
-        (-1.0,  -13, -1.0,  -34, 6.0),   # 2nd toe
-        (9.5,   -11, 10.0,  -30, 5.6),   # 3rd toe
-        (17.6,  -7,  18.5,  -24, 5.1),   # 4th toe
-        (22.2,  -1,  24.0,  -15, 4.6),   # pinky toe (root neatly inside sole, smooth transition into outer edge)
-    ):
-        parts.insert(0, ext(chain([(x0, y0, r * 0.94), (x1, y1, r)], cast=True, sheen=False)))
-    return Pose([Group(parts, [])], rot=8)
+    """Bare right foot seen from above, toes up: one smooth sole, five toes that grow out of its front edge."""
+    sole = blob([(3, 56), (-9, 50), (-14, 34), (-16, 18), (-20, 2), (-22.0, -10), (-18, -19), (-5, -20), (8, -17), (19, -11),
+                 (26.0, -2), (25.2, 11), (20.2, 27), (16, 42), (12, 52)])
+    toes = [[(x0, y0, r * 0.94), (x1, y1, r)] for x0, y0, x1, y1, r in (
+        (22.0, 3, 24.4, -14, 4.9), (16.4, -2, 18.2, -24, 5.4), (8.6, -6, 9.6, -31, 5.9), (-1.6, -8, -1.4, -35, 6.4), (-13.0, -6, -14.4, -35.5, 9.0))]
+    edge = SK.H._outline(sole, 3)
+    webs = [SK.fillet(t, side, [edge], 60 if k == 4 and side < 0 else 24 if k == 0 and side > 0 else 2) for k, t in enumerate(toes) for side in (1, -1)]
+    parts = [ext(p) for p in [sole] + [w for w in webs if w]]
+    for t in toes:
+        c = ext(chain(t, cast=True, sheen=False))
+        c.over_ok = c.joined = True
+        parts.append(c)
+    over = blob(sole.pts, name="palm")
+    over.soft = True
+    return Pose([Group(parts + [over], [])], rot=8)
 
 
 def ear_outline():

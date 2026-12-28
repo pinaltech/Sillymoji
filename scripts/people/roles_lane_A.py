@@ -901,7 +901,7 @@ def pregnant_side(doc, skin, gender, shirt, hair, style, beard=False):
                  "C 4 30 5 20 2 12 C -4.5 10.5 -12 9 -16 4 C -17.4 2 -17.8 0 -17.8 -2 Z")
         a.parts["back"] = [a.path(d, a.hair_fill(36), head=True)]
     # the near ear sits at the back of the head; the nose breaks the outline at the front
-    a.parts["hair"].append(a.ell(15.4, 3.2, 3.3, 4.4, a._ear_fill(), head=True))
+    a.parts["hair"].append(a.turned_ear(1))
     nose = a.ell(-16.9, 5.0, 2.7, 2.3, a.skin_fill(), head=True)
     if beard:   # with no ear on the far side, hair and beard met in a point that let the background through
         a.parts["hair"].append(a.path("M -17.5 -5 C -17.6 -2 -17.55 0.5 -17.3 2.6 L -15.8 3.8 C -16.5 1 -16.7 -1.5 -16.4 -5 Z", a.hair_fill(), head=True))

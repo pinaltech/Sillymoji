@@ -12,6 +12,7 @@ import core as C
 from kit_lane_B import (Part, chain, blob, ell, as_body, tubular, SkinShape, render_skin, Place, fit_place, palette, RAMPS, RAMP_BOUNCE,
                         RAMP_SHADOW, SKIN as KSKIN, mix, f, pt, poly_d, cr_d, solid, tcap_d, layer, CP_TONE, TONE_CP,
                         xf_part, METAL)
+from hands import bent
 
 
 class PDoc(C.Doc):
@@ -72,12 +73,32 @@ def fk(p0, *links):
     return pts
 
 
-def arm_chain(sh, a1, a2, r=(5.8, 5.3, 4.9), ua=UA, fa=FA):
+class JointError(ValueError):
+    pass
+
+
+def check_bend(what, a1, a2, way, side, slack=10):
+    """Side-on figures face left: a forearm folds forward from the elbow (way -1), a shin back from the knee (way 1).  An arm lifted
+    past the shoulder is turned out, and a limb seen from the front may fold either way (side=False)."""
+    turn = (a2 - a1 + 180) % 360 - 180
+    if side and turn * way < -slack and not (what == "elbow" and abs(a1) > 90):
+        raise JointError(f"{what} bends {abs(turn):.0f} degrees the wrong way ({a1:.0f}, {a2:.0f})")
+
+
+SHOULDER = 1.5   # shoulder joint below the neck point: any lower and the arms grow out of the ribs
+
+
+def arm_chain(sh, a1, a2, r=(5.8, 5.3, 4.9), ua=UA, fa=FA, side=True, reach=None):
+    """reach: where the wrist has to be (a grip, a handlebar); the elbow is then worked out, bending the way a1 and a2 do."""
+    check_bend("elbow", a1, a2, -1, side)
     p = fk(sh, (a1, ua), (a2, fa))
+    if reach:
+        p = [p[0], joint(p[0], p[1], reach, max(ua + fa, 1.02 * math.dist(p[0], reach)), ua + fa), reach]
     return chain([(p[0][0], p[0][1], r[0]), (p[1][0], p[1][1], r[1]), (p[2][0], p[2][1], r[2])], cast=True, sheen=True), p
 
 
-def leg_chain(hip, a1, a2, r=(8.0, 7.0, 6.0), th=TH, sh=SH):
+def leg_chain(hip, a1, a2, r=(8.0, 7.0, 6.0), th=TH, sh=SH, side=True):
+    check_bend("knee", a1, a2, 1, side)
     p = fk(hip, (a1, th), (a2, sh))
     return chain([(p[0][0], p[0][1], r[0]), (p[1][0], p[1][1], r[1]), (p[2][0], p[2][1], r[2])], cast=True, sheen=True), p
 
@@ -91,6 +112,41 @@ def shoe(ankle, dx=-1.0, ln=10.5, r=5.0, drop=3.2):
         c = chain([(x - dx * 1.5, y + 2.6, r + 0.4), (x + dx * ln, y + drop, r - 0.6)], cast=True, sheen=False)
     c.tube = False
     return c
+
+
+def shoe_shape(pts, side=0, knee=None):
+    """Outline of a shoe over its two circles, heel first: flat sole, low rounded toe, instep that rises to the ankle.  The sole is on
+    the left of the heel-to-toe line on screen for side 1, on the right for -1, or on the side away from the knee."""
+    (x0, y0, r0), (x1, y1, r1) = pts
+    if x0 != x1 and abs(y0 - y1) < 0.01 and r0 == r1:   # seen from the front
+        c, w = (x0 + x1) / 2, abs(x1 - x0) / 2 + r0 - 1.8
+        ring = [(-0.72, 1), (0, 1), (0.72, 1), (0.98, 0.72), (1, 0.2), (0.84, -0.55), (0.45, -0.98), (0, -1.06), (-0.45, -0.98), (-0.84, -0.55), (-1, 0.2), (-0.98, 0.72)]
+        return as_body(blob([(c + w * x, y0 + r0 * y) for x, y in ring], cast=True))
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy)
+    if not side:
+        kx, ky = knee if knee else (x0, y0 - 1)
+        side = 1 if dx * (ky - y0) - dy * (kx - x0) > 0 else -1
+    a = math.atan2(dy, dx) - side * math.acos(max(-1.0, min(1.0, (r0 - r1) / L)))
+    n = (math.cos(a), math.sin(a))
+    t = (-n[1] * side, n[0] * side)
+    at = lambda x, y: (x0 + n[0] * (r0 - y) + t[0] * x, y0 + n[1] * (r0 - y) + t[1] * x)
+    T = math.sqrt(max(0.0, L * L - (r0 - r1) ** 2))
+    toe, cuff, back = (T + 0.5 * r1, 1.5 * r1), (min(0.72 * r0, 0.5 * T), 2.06 * r0), (-0.82 * r0, 1.75 * r0)
+    arch = (max(T - 0.45 * r1, cuff[0] + 0.35 * (toe[0] - cuff[0])), 1.86 * r1)
+    span = arch[0] - cuff[0]
+    curves = [((-0.45 * r0, 0), (0, 0), (T * 0.6, 0), (T + 0.15 * r1, 0)),
+              ((T + 0.15 * r1, 0), (T + 0.85 * r1, 0), (T + 1.3 * r1, 0.95 * r1), toe),
+              (toe, (toe[0] - 0.3 * r1, 1.72 * r1), (arch[0] + 0.3 * r1, 1.76 * r1), arch),
+              (arch, (arch[0] - 0.3 * span, 2.0 * r1), (cuff[0] + 0.4 * span, 1.95 * r0), cuff),
+              (cuff, (0.3 * r0, 2.18 * r0), (-0.45 * r0, 2.16 * r0), back),
+              (back, (-1.06 * r0, 1.44 * r0), (-1.08 * r0, 0.95 * r0), (-1.0 * r0, 0.5 * r0)),
+              ((-1.0 * r0, 0.5 * r0), (-0.94 * r0, 0.14 * r0), (-0.8 * r0, 0), (-0.45 * r0, 0))]
+    ring = [at(*(sum(w * p[i] for w, p in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), c)) for i in (0, 1)))
+            for c in curves for u in (k / 7 for k in range(7))]
+    foot = as_body(blob(ring, cast=True, tension=0))
+    foot.joined = True
+    return foot
 
 
 def hand_part(p, r=4.7):
@@ -115,9 +171,9 @@ def mitten(wrist, prev, r):
     return m
 
 
-def melt_limb(c, split=0.55):
+def melt_limb(c, split=0.24):
     """Split a limb chain so its root dissolves into the body it grows from (spec 15.7): the outer part casts the
-    contact shadow and carries the sheen; the root (shoulder to part-way down the upper arm) is drawn after it with no
+    contact shadow and carries the sheen; the root (the shoulder itself; more of the arm would hide where it starts) is drawn after it with no
     shadow and no sheen, in the same garment gradient as the torso, so no round shoulder cap or shadow arc shows."""
     p = c.pts
     (x0, y0, r0), (x1, y1, r1) = p[0], p[1]
@@ -126,6 +182,59 @@ def melt_limb(c, split=0.55):
     root = chain([p[0], q], cast=False, sheen=False)
     root.melted_root = True
     return [tip, root]
+
+
+MAX_ARM, MAX_LEG = 1.32 * (UA + FA), 1.12 * (TH + SH)
+LIMB_MATS = ("shirt", "shirt2", "pants", "pants2", "farpants", "skin", "skin2")
+
+
+def joint(a, b, c, longest, total=None):
+    """Elbow or knee between shoulder and wrist or hip and ankle: a and c stay where the pose put them, for a hand often holds
+    something, and b only says which way the limb bends.  Both bones keep the proportion of the rig."""
+    total = min(total or math.dist(a, b) + math.dist(b, c), longest)
+    d = math.dist(a, c)
+    u = UA / (UA + FA) * total
+    v = total - u
+    if d >= total - 0.05 or d <= abs(u - v) + 0.05:
+        return b if d < total else tuple(p + (q - p) * u / total for p, q in zip(a, c))
+    x = (u * u - v * v + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, u * u - x * x))
+    e = ((c[0] - a[0]) / d, (c[1] - a[1]) / d)
+    side = 1 if e[0] * (b[1] - a[1]) - e[1] * (b[0] - a[0]) > 0 else -1
+    return (a[0] + e[0] * x - e[1] * h * side, a[1] + e[1] * x + e[0] * h * side)
+
+
+def shape_limbs(mat, parts):
+    """Every arm and leg of three points gets the bones of the rig and a joint that bends in a curve instead of a corner."""
+    longest = MAX_LEG if mat.startswith(("pants", "farpants")) else MAX_ARM
+    for i, c in enumerate(parts):
+        if c.kind != "chain" or len(c.pts) != 3 or getattr(c, "tube", True) is False or getattr(c, "melted_root", False):
+            continue
+        root = next((q for q in parts[i + 1:i + 2] if getattr(q, "melted_root", False)), None)   # already split by melt_limb()
+        a, b, w = (root or c).pts[0], c.pts[1], c.pts[2]
+        e = (*joint(a[:2], b[:2], w[:2], longest), b[2])
+        if root:
+            k = math.dist(root.pts[1][:2], a[:2]) / math.dist(b[:2], a[:2])
+            root.pts[1] = tuple(p + (q - p) * k for p, q in zip(a, e))
+            c.pts[0] = root.pts[1]
+        c.pts = bent([c.pts[0], e, w], 0.85 * b[2], 8)
+        c.joined = True
+
+
+def shape_shoes(items):
+    """Every two-circle shoe becomes a shoe_shape(), its sole away from the knee of the leg that ends in it."""
+    legs = []
+    for kind, mat, parts in items:
+        if kind != "seg":
+            continue
+        if mat in LIMB_MATS:
+            legs += [c for c in parts if c.kind == "chain" and len(c.pts) > 2 and getattr(c, "tube", True)]
+        if mat != "shoe":
+            continue
+        for i, c in enumerate(parts):
+            if c.kind == "chain" and len(c.pts) == 2 and not getattr(c, "pointe", False):
+                leg = min(legs, key=lambda q: math.dist(q.pts[-1][:2], c.pts[0][:2]), default=None)
+                parts[i] = shoe_shape(c.pts, getattr(c, "sole", 0), leg.pts[-2][:2] if leg else None)
 
 
 def _meets(hand, part, reach=2.5):
@@ -255,6 +364,10 @@ class Figure:
         self.items = [it for it in self.items if not (it[0] == "seg" and not it[2])]
 
     def build(self, doc, box=(11, 10, 116, 117), maxsc=1.0, center=(63.5, 63.5), sc=None):
+        for kind, a, pts in self.items:
+            if kind == "seg" and a in LIMB_MATS:
+                shape_limbs(a, pts)
+        shape_shoes(self.items)
         self._attach_limbs()
         ps = self.parts_flat()
         for kind, a, pts in self.items:

@@ -371,6 +371,12 @@ def pose_raised_fist():
     return _pose(Hand(**FIST, thumb=ACROSS))
 
 
+def pose_side_fist(mirror=False):
+    """Fist bump to the left: the raised fist laid on its side, knuckles in front, wrist in the cuff."""
+    hand = Hand(wrist=True, **FIST, thumb=ACROSS)
+    return _pose(hand, mirror=not mirror, rot=82 if mirror else -82, box=(12, 16, 116, 112), **_cuffed(hand))
+
+
 def pose_thumbs_up():
     return _pose(Hand(**FIST, thumb=dict(out=80, lift=0, bend=-8, tip=-12)), rot=90)
 
