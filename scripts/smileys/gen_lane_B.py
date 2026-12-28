@@ -1632,8 +1632,7 @@ def e_2763():
 
 @emoji("2764-200d-1f525", "heart")
 def e_heart_fire():
-    d = new("2764-200d-1f525", "heart on fire: a whole plump lineless red heart in front of a blaze whose orange-red flame tongues rise above both lobes, with a glowing yellow band between the heart and the orange edge all round.")
-    # the heart keeps its point: flames over its lower part turned it into an apple in a fire
+    d = new("2764-200d-1f525", "heart on fire: a plump lineless red heart in a blaze whose orange-red flame tongues rise above both lobes, with a glowing yellow band round the heart and small flames that lick up in front of its lower edge.")
     outer_d = ("M 64 122 C 34 122 10 100 9 70 C 8.5 56 17 48 17 33 C 25 37 30 43 32 51 C 32 33 48 24 52 6 C 63 14 70 26 72 38 C 76 33 79 27 79 18 "
                "C 90 25 96 37 97 48 C 101 45 104 41 106 35 C 114 44 119 57 119 70 C 118 100 94 122 64 122 Z")
     inner_d = ("M 64 117 C 38 117 16 98 15.5 72 C 15 62 21 56 22 46 C 29 50 34 57 36 63 C 37 47 50 38 53.5 22 C 61 30 66 40 68 51 C 74 46 78 40 80 33 "
@@ -1649,6 +1648,13 @@ def e_heart_fire():
     d.add(G("layer-fire", f'<path d="{outer_d}" fill="{outer}" />', f'<path d="{inner_d}" fill="{inner}" />'))
     _, xml = heart(d, "heart", "red", Place(0.74, 0, 10.5))
     d.add(G("layer-heart", xml))
+    # low flames only, with the point left open between them: higher ones hide it and turn the heart into an apple in a fire
+    front = ("M 22 82 C 27 83.5 31.4 86.4 34 90.5 C 38.6 88 41 83.6 40 77.6 C 45.4 84 48 93 47.8 102.5 C 53 100.4 56.2 97 56 91.4 C 60 97.6 62.2 104.6 63 111.5 "
+             "C 67.6 108.6 70.4 103.4 69.8 96.4 C 73.4 99.6 75.4 102.8 76.4 106 C 83 100 87 91.6 85.8 80.6 C 89.6 84.4 92 88 93.6 91.5 C 98 89 102 86 106 82 "
+             "C 105 102 86 117 64 117 C 42 117 23 102 22 82 Z")
+    clip = "url(#@clip-heart)"
+    d.add(G("layer-front-flames", f'<g clip-path="{clip}">{shadow_path(d, front, 0, -1.6, "#8E1048", 0.4)}<path d="{front}" transform="translate(0 -2.6)" fill="#FF7A2B" /></g>',
+            f'<path d="{front}" fill="{inner}" />'))
     return d
 
 

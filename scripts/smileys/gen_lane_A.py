@@ -695,7 +695,7 @@ def g_1f92b():
 
 @reg("1f914")
 def g_1f914():
-    d = make("1f914", "Sillymoji thinking face on a lineless circular honey-gold sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump pale yellow hand holding the chin, thumb up the cheek and index finger curled below the mouth.",
+    d = make("1f914", "Sillymoji thinking face on a lineless circular honey-gold sphere with glossy plum eyes under one raised and one lowered brow, a small skeptical mouth and a plump pale yellow hand holding the chin, thumb up the cheek and straight index finger along the chin.",
              layout=Layout(brow_w=5.6, brow_len=0.88, brow=(1.5, 0.5)))
     d.add(d.sphere())
     hand = hands.chin_hand(Place(44.8, 103.2, 0, False, 0.94), 0.94)
@@ -932,7 +932,7 @@ def g_1f644():
 
 @reg("1f631")
 def g_1f631():
-    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with wide-open white eyes with tiny plum irises, high brows with raised inner ends, a long open screaming mouth, and two pale yellow hands pressed to the cheeks, fingertips at the temples.")
+    d = make("1f631", "Sillymoji face screaming in fear on a lineless circular honey-gold sphere with wide-open white eyes with tiny plum irises, high brows with raised inner ends, a long open screaming mouth, and two pale yellow hands that cup the cheeks and wrap round the sides of the face, fingertips at the temples.")
     d.add(d.sphere())
     pair = [(side, hands.cheek_hand(Place(64, 0, 0, side == "left"), 1.0)) for side in ("left", "right")]
     d.add(hand_shadow(d, *(h for _, h in pair)))

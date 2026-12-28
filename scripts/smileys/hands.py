@@ -11,8 +11,6 @@ EDGE = "#B4611F"
 # the hand apart from the face
 SKIN = [(0, "#FFF29A"), (36, "#FFF29A"), (62, "#FFE75E"), (84, "#FFD04A"), (100, "#FFBC30")]
 SHADE = "#C8741C"
-# stroke widths: three narrow blurs fall off more evenly than one wide one
-SPREAD = (3, 7.6, 12.2)
 LINE = 2
 N = 26
 
@@ -181,12 +179,11 @@ class Hand:
         return (f'gradientUnits="userSpaceOnUse" cx="{_f(x0 + w * 0.48)}" cy="{_f(y0 + h * 0.42)}" r="{_f(max(w, h))}" '
                 f'fx="{_f(x0 + w * 0.26)}" fy="{_f(y0 + h * 0.14)}"')
 
-    def shadow(self, clip, blur, color=SHADE, opacity=0.3):
-        """Wide contact shadow, cut to the surface it falls on by the url(...) of clip. Belongs under eyes and mouth, or it greys them."""
+    def shadow(self, clip, blur, color=SHADE, opacity=0.5):
+        """Contact shadow, cut to the surface it falls on by the url(...) of clip. Belongs under eyes and mouth, or it greys them.
+        The edge line does the separating; a wide shadow reads as a dirty glow round the hand."""
         path = " ".join(self.paths)
-        # the font converter reads the paint of a blurred path from the path itself, not from its group
-        rings = "".join(f'<path d="{path}" fill="{color}" stroke="{color}" stroke-width="{w}" stroke-linejoin="round" opacity="{opacity}" filter="{blur}" />' for w in SPREAD)
-        return f'<g clip-path="{clip}"><g transform="translate(1 1.6)">{rings}</g></g>'
+        return f'<g clip-path="{clip}"><path d="{path}" transform="translate(1 2)" fill="{color}" opacity="{opacity}" filter="{blur}" /></g>'
 
     def paint(self, skin):
         """One fill and one opaque edge line for the whole hand. Takes the url(...) of the gradient."""
@@ -243,36 +240,37 @@ def point_fist(place, k, index_len=31):
 
 
 def chin_hand(place, k):
-    """Thinking hand, back to the viewer: the thumb leans up the cheek, the index curls round the chin below the mouth, three
-    fingers curl under it, the wrist leaves down to the left. A straight index makes it a finger gun."""
+    """Thinking hand, back to the viewer: the thumb leans up the cheek, the straight index lies along the chin below the mouth,
+    three fingers curl under it, the wrist leaves down to the left."""
     h = Hand(place, k)
     h.palm([(-9, -7), (0, -7), (8, -5), (11, 2), (9, 10), (6, 12), (2.6, 18.2), (-4, 19.1), (-10, 20.7), (-15.4, 20.2), (-21.6, 14), (-21.4, 10.4),
             (-17.4, 6), (-14.6, 0), (-12.6, -5)])
-    index = h.digit((0, -4.5), (33, -1.6), 5.0, 4.1, via=(22, -12.5))
-    curled = [h.digit((-3 if y > 14 else 2, y), (x, y1), r, r * 0.96) for y, x, y1, r in ((3.6, 16.5, 3.2, 4.6), (10, 13.5, 10.6, 4.3), (15, 8, 15.7, 3.8))]
+    index = h.digit((0, -3), (32, -8.4), 5.2, 4.3)
+    curled = [h.digit((-3 if y > 14 else 2, y), (x, y1), r, r * 0.96) for y, x, y1, r in ((4.6, 16.5, 3.6, 4.7), (11, 13.5, 11.3, 4.4), (15.6, 8, 16.3, 3.8))]
     h.crease(index, 1, 13)
     h.crease(curled[0], 1, 12)
     h.crease(curled[1], 1, 11)
-    thumb = h.digit((-8.6, 3), (-10.5, -21), 6.4, 4.5, -1.2)
+    thumb = h.digit((-8.6, 3), (-8.8, -21), 6.4, 4.5, -1.2)
     h.crease(thumb, 1, 10)
     h.web(thumb, -1)
     return h
 
 
 def cheek_hand(place, k):
-    """Hand pressed to a cheek: wrist at the jaw, bent fingers up the cheek to the temple, thumb beside the mouth.
-    Local x runs from the middle of the face outwards."""
+    """Hand that cups a cheek: the heel sits under the jaw and the fingers follow the edge of the face up to the temple, thumb beside
+    the mouth.  Every part lies on circles round the middle of the face; local x runs from there outwards."""
     h = Hand(place, k)
-    h.palm([(46, 90), (37, 88), (27, 90), (22, 96), (22.4, 102), (26.6, 109), (26.8, 114), (26.8, 118), (29, 120.8), (35, 121.2), (41, 120.8),
-            (43.2, 118), (43.2, 114), (44.8, 108), (49.2, 99)])
-    index, middle, ring = (h.digit(p0, p1, r0, r1, via=c) for p0, c, p1, r0, r1 in (
-        ((27.5, 94), (34, 81), (34.4, 69.4), 4.8, 3.9), ((32.5, 94), (41.8, 76), (41.6, 59.4), 5.0, 4.0), ((39, 96), (49.6, 79), (48.9, 61.4), 5.0, 3.9)))
-    little = h.digit((41, 101), (54.7, 72), 6.4, 3.6, via=(54, 90))
-    thumb = h.digit((30, 103), (21, 89.4), 6.4, 4.0, via=(21.2, 99))
-    for g in (index, middle, ring):
-        h.crease(g, 1, 21)
+
+    def on(r, deg):
+        return (r * math.cos(math.radians(deg)), 64 + r * math.sin(math.radians(deg)))
+    h.palm([on(r, a) for r, a in ((31, 47), (34, 36), (42, 26), (51, 26), (56, 34), (57.4, 45), (57.8, 52), (57.6, 59), (56.6, 66), (53.6, 71), (47, 72.5), (41.5, 69), (38, 62), (33, 56))])
+    digits = []
+    for r, tip, r0, r1 in ((36.2, 5, 5.0, 4.0), (41.8, -10, 5.2, 4.1), (47.4, -14, 5.2, 4.0), (52.6, -4, 4.8, 3.7)):
+        mid = (44 + tip) / 2
+        digits.append(h.digit(on(r, 44), on(r, tip), r0, r1, via=on(r / math.cos(math.radians(44 - mid)), mid)))
+    thumb = h.digit((31, 105), (20.6, 86.4), 6.4, 4.1, via=(21.6, 99))
+    for g in digits[:3]:
+        h.crease(g, 1, 19)
     h.crease(thumb, 1, 8)
-    for g in (little, thumb):
-        h.web(g, -1, 7)
-        h.web(g, 1, 7)
+    h.web(thumb, -1, 7)
     return h

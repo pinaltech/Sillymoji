@@ -269,33 +269,38 @@ def _(g):
         I(g, Shape().fill(ell(x, y, rx_, ry_)).tf(R(a, x, y)), "#B85E1E", op=op_)
 
 
-@sym("1f32f", "burrito: a tortilla wrap rolled into a cylinder lying diagonally with grill char marks, open at one end showing rice, black beans, red tomato and green lettuce")
+@sym("1f32f", "burrito: a plump flour tortilla wrap with toasted spots and an overlapping flap, leaning to the right, its lower half in crumpled silver foil with a torn edge, and lettuce, tomato, beans, rice and seasoned beef heaped out of the open top")
 def _(g):
-    import random
-    rnd = random.Random(32)
-    g.xf = R(-30, 64, 64)
-    # tube: rounded closed end at the left, open elliptical cut at the right (one silhouette)
-    body = "M 34 38 L 104 38 C 112 38 119 50 119 64 C 119 78 112 90 104 90 L 34 90 C 22 90 12 78 12 64 C 12 50 22 38 34 38 Z"
-    P(g, body, "tortilla", bbox=(12, 38, 119, 90), gloss=False, crown=0.8)
-    # the open end faces the viewer, so marks around the tube bow away from it
-    for x in (35, 55, 75):
-        I(g, f"M {x} 36 Q {x - 12} 64 {x} 92", "#A8683E", w=3.2, op=0.4, clip=body)
-    I(g, "M 10 73 C 36 84 70 86 96 84", "#C28A5A", w=1.6, op=0.5, clip=body)
-    # open end: tortilla lip, then densely packed fillings
-    cut = ell(104, 64, 12, 23)
-    P(g, ell(104, 64, 14, 25), "tortilla", sh=False, bbox=(90, 39, 118, 89), crown=0.3)
-    I(g, cut, "#FFF4CC")
-    I(g, Shape().stroke(arc(104, 64, 8.6, 200, 470, ry=18), 1.6), "#D9A062", op=0.6)
-    bits = Shape()
-    for _ in range(26):
-        bits = bits + Shape().fill(ell(rnd.uniform(94, 114), rnd.uniform(44, 84), 1.8, 1.1)).tf(R(rnd.uniform(0, 180), 104, 64))
-    I(g, bits, "#E8D8A8", op=0.9, clip=cut)
-    for x, y, a in ((103, 45.5, 10), (98, 58, 70), (110, 62, -20), (102, 73, 30), (107, 82, -30)):
-        I(g, Shape().fill(ell(x, y, 3.2, 2)).tf(R(a, x, y)), "#3BD466", clip=cut)
-    for x, y, a in ((108, 50.5, 40), (102, 54, -20), (96.5, 65.5, 80), (105.5, 67, 15), (111, 73, 60), (99, 80, 35)):
-        I(g, Shape().fill(ell(x, y, 2.5, 1.7)).tf(R(a, x, y)), "#3A2A40", clip=cut)
-    for x, y, a in ((98.6, 48.6, 10), (105, 58.5, 25), (98.5, 72.5, -15), (106, 75.5, 40), (111.5, 56, 0)):
-        I(g, Shape().fill(rr(x - 2.1, y - 2.1, 4.2, 4.2, 1)).tf(R(a, x, y)), "#FF4B3E", clip=cut)
+    g.xf = R(30, 64, 64)
+    P(g, ell(64, 34, 28, 12), "tortilla", bbox=(36, 22, 92, 46), gloss=False, crown=0.5)
+    I(g, ell(64, 34, 24, 8.6), "#8A4A2A", op=0.6)
+    # the filling heaps over the rim: a flat cut face with a ring of bits reads as sushi
+    greens = catmull([(40, 37), (37, 28), (42, 22), (47, 23), (49, 14), (57, 14), (62, 8), (69, 12), (76, 10), (80, 18), (87, 20), (88, 28), (91, 35), (64, 46)], closed=True)
+    P(g, greens, "leaf", bbox=(37, 8, 91, 46), gloss=False, crown=0.5)
+    for x, y, r in ((50, 33, 8.6), (64, 28, 9.4), (78, 32, 8.6)):
+        ball(g, x, y, r, "roast", gloss=False)
+    for x, y, w, a in ((55.5, 22, 11, -18), (75.5, 21.5, 11.5, 14), (65, 37, 11, 6)):
+        P(g, Shape().fill(rr(x - w / 2, y - w / 2, w, w, 2.8)).tf(R(a, x, y)), "tomato", bbox=(x - w, y - w, x + w, y + w), gloss=False, crown=0.4, shadow=RAMPS["roast"]["deep"])
+    for x, y, a in ((46, 27, 60), (67, 19, -10), (86, 30, 70), (57, 34, 20), (74, 34, -30)):
+        I(g, Shape().fill(ell(x, y, 4.2, 2.9)).tf(R(a, x, y)), "#4A2338")
+    for x, y, a in ((61, 26.5, 35), (71, 27.5, -40), (50, 34, -20), (81, 27, 20), (52, 29, 80)):
+        I(g, Shape().fill(ell(x, y, 3.4, 1.7)).tf(R(a, x, y)), "#FFF4CC")
+    body = "M 36 34 C 40 46 88 46 92 34 C 93 58 91 84 88 106 C 86 117 79 121 64 121 C 49 121 42 117 40 106 C 37 84 35 58 36 34 Z"
+    P(g, body, "tortilla", bbox=(36, 34, 92, 121), gloss=False, crown=0.7)
+    for x, y, rx, a in ((49, 55, 5, 15), (58, 68, 3.4, -10), (83, 52, 3.8, -20), (43, 67, 2.8, 10), (70, 52, 2.6, 0)):
+        soft(g, Shape().fill(ell(x, y, rx, rx * 0.66)).tf(R(a, x, y)), "#A8683E", 0.55, 0.8, clip=body)
+    # the flap laps the front and runs down into the foil
+    soft(g, Shape().stroke("M 69 43 C 71 54 67 70 55 84", 3.4), "#8A4A2A", 0.42, 1.2, clip=body)
+    I(g, "M 71.2 43 C 73 55 69 71 57 85", "#FFE9BE", w=1.8, op=0.8, clip=body)
+    edge = "L 45 71 L 52 79 L 60 72 L 68 80 L 76 71 L 83 78 L 91.5 69"
+    foil = f"M 36.5 77 {edge} C 91 82 90 95 88.4 106 C 86.4 117.4 79 121.6 64 121.6 C 49 121.6 41.6 117.4 39.6 106 C 38 95 37 86 36.5 77 Z"
+    P(g, foil, "silver", bbox=(36, 69, 92, 122), gloss=False, crown=0.7, shadow="#8A4A2A")
+    # each crease starts at a notch or point of the torn edge
+    for d, c in (("M 52 79 L 57 96 L 49 121 L 40 112 L 39 84 L 45 71 Z", "#FFFFFF"), ("M 68 80 L 62 98 L 72 122 L 82 118 L 78 95 L 83 78 L 76 71 Z", "#FFFFFF"),
+                 ("M 60 72 L 57 96 L 49 121 L 72 122 L 62 98 L 68 80 Z", "#7E8CB8"), ("M 83 78 L 78 95 L 82 118 L 96 108 L 92 69 Z", "#6E7CAB")):
+        I(g, d, c, op=0.26 if c == "#FFFFFF" else 0.3, clip=foil)
+    # the lit side would fade into a white page
+    soft(g, Shape().stroke("M 36 74 C 37 88 38 96 39.6 106 C 42 118 50 122 64 122", 5), "#8E9CCB", 0.85, 1.1, clip=foil)
     g.xf = None
 
 

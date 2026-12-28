@@ -123,7 +123,7 @@ def back_victory():
 
 
 hand("1f58e", "a yellow left hand writing with a violet pen that leaves a violet squiggle at the lower right", writing_left)
-hand("1f58f", "a yellow OK gesture turned on its side, thumb and index finger curled into a ring and three fingers fanned to the upper left", lambda: turned(H.pose_ok_loop(), rot=-40))
+hand("1f58f", "a yellow OK gesture turned on its side, thumb and index finger bent into a ring with their tips just apart, and three fingers fanned to the upper left", lambda: turned(H.pose_ok_loop(), rot=-40))
 hand("1f591", "an open yellow hand with the fingers splayed wide and the thumb on the right", lambda: turned(H.pose_splayed(), mirror=True))
 hand("1f592", "a yellow thumbs-up seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(True, 0))
 hand("1f593", "a yellow thumbs-down seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(False, 180))
