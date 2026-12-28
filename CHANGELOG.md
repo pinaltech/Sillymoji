@@ -6,8 +6,8 @@ All notable changes to Sillymoji are recorded here.
 
 ### Emoji
 - **Brand icon matches the current faces:** the tongue is matte and grows out of the mouth like the one on `1f61c`, and the tooth bar sits inside the lip.
-- **Hands with real joints:** `1f44c`, `1f90c`, `1f90f`, and `1faf6` are redrawn in every skin tone. Fingers bend at the knuckles, the tips of `1f44c` no longer touch, `1f90c` is seen from the side with its fingers gathered on the thumb, the folded fingers of `1f90f` face forward, and `1faf6` has straight, strong thumbs.
-- **Creases between raised fingers:** `270c`, `1f590`, `270b`, `1f44b`, `1f918`, and the other hands with raised fingers have a short crease where two fingers meet, and no flat ledge between them.
+- **Hands with real joints:** 33 hand gestures, from `270c` and `1f44d` to `1f44c`, `1f90f`, `1f90c`, and `1faf6`, are posed on one jointed hand in every skin tone. Fingers keep their length, bend only at the joints and only as far as a real hand allows, and look shorter when they point at the viewer. `1faf6` looks like two real hands, and the folded fingers of `1f90f` face forward.
+- **No scratched-on lines between fingers:** soft shade along the edge of the finger in front separates them, and raised fingers grow out of the palm in one smooth outline, with no overhang at the root.
 - **Lighter hands on faces:** the wide dark shadow around the hands of `1f917`, `1f914`, `1f92d`, and seven other faces is now a small one, and the thin border does the work. The index finger of `1f914` is straight, and the hands of `1f631` wrap around the sides of the face.
 - **Fire in front of the heart:** small flames on `2764-200d-1f525` lick over the lower edge of the heart.
 - **A burrito that is not sushi:** `1f32f` is a tortilla wrap in torn foil with the filling heaped out of the top.

@@ -7,6 +7,7 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "people"))
 import hands as H  # noqa: E402
 import reg  # noqa: E402
+import skeleton as S  # noqa: E402
 from kit_lane_B import MASK_OUT, SkinShape, palette, poly_d, rrect_pts, solid  # noqa: E402
 
 # the ramp stops well short of black, so a finger that points away from the light still shows on #1E1F22
@@ -49,27 +50,27 @@ def sleeve(x0, y0, x1, y1, ramp, side="top"):
     return fn
 
 
-def cuffed(parts, seams, mirror, rot, ramp, **kw):
-    return H.Pose([H.Group(parts, seams, **kw)], mirror=mirror, rot=rot, over=sleeve(-29, 54, 29, 78, ramp), extra_bbox=[(-29, 78), (29, 78)])
-
-
 def turned(pose, mirror=None, rot=None):
     pose.mirror = pose.mirror if mirror is None else mirror
     pose.rot = pose.rot if rot is None else rot
     return pose
 
 
+def cuffed(pose, ramp):
+    """Same hand in a cuff of another colour."""
+    if ramp != "blue":
+        x, y = pose.cuff
+        pose.over = sleeve(x - 28, y - 11, x + 28, y + 11, ramp)
+    return pose
+
+
 def palm_index(mirror, rot, ramp="blue"):
-    parts, seams = H.point_hand("index", "palm", wrist=True, crease=False)
-    palm = next(p for p in parts if p.name == "palm")
-    palm.pts[:3] = [(-31.5, -4), (-36.5, 10), (-39.4, 23)]  # no thumb is tucked along this edge, so it has to be one curve itself
-    return cuffed(parts, seams, mirror, rot, ramp, seam_op=0.58)
+    return cuffed(S.pose_palm_index(mirror, rot), ramp)
 
 
 def back_index(point):
     mirror, rot = UP[point]
-    parts, seams = H.point_hand("index", "back", flush_pinky=True)
-    return cuffed(parts, seams, mirror, rot, "gold", seam_op=0.6)
+    return cuffed(S.pose_backhand(mirror, rot), "gold")
 
 
 def side_index(mirror, rot, ramp):
@@ -95,12 +96,11 @@ def back_thumb(mirror, rot):
     knuckles = []
     for y, x, r in ((-2, 30, 8.8), (14.5, 33.5, 9.2), (31, 31, 8.8), (44.5, 25, 7.8)):
         k = H.as_body(H.ext(H.chain([(x, y, r), (x - 14, y, r)], sheen=False)))  # a cast shadow or tube shade here nicks the knuckle valleys
-        k.over_ok = True
+        k.over_ok = k.halo = True
         knuckles.append(k)
-    seams = H.stub_seams(knuckles, t0=0.1, t1=1.15)
     # the index runs deeper than the others so its flat top edge carries on into the thumb web without a bump
     knuckles[0].pts[-1] = (8, -2, 8.8)
-    return H.Pose([H.Group(knuckles[::-1] + [body], seams)], mirror=mirror, rot=rot)
+    return H.Pose([H.Group(knuckles[::-1] + [body])], mirror=mirror, rot=rot)
 
 
 def writing_left():
@@ -111,20 +111,12 @@ def writing_left():
 
 
 def back_victory():
-    X, top, r = (-17.0, -0.5, 15.5, 26.8), (0, -13, -10, -6.5), (0, 8.4, 8.4, 7.4)
-    parts, _ = H.point_hand("index", "back", flush_pinky=True)
-    # keep the hand and its tucked thumb, swap the pointing finger and knuckles for a V
-    body = [p for p in parts if p.name == "palm" or (p.kind == "chain" and len(p.pts) > 2)]
-    middle, *knuckles = [H.ext(H.chain([(X[i], top[i] + 2.5, r[i]), (X[i], top[i] + 12, r[i])], cast=True, sheen=False)) for i in (1, 2, 3)]
-    for k in knuckles:
-        k.over_ok = True
-    raised = [H.finger(-16, 2, 58, -11, cast=True), H.finger(1, 0, 62, 8, cast=True)]
-    return cuffed(raised + knuckles[::-1] + body, H.stub_seams([middle] + knuckles, t0=0.1, t1=1.9), True, 0, "blue")
+    return S.pose_backhand(True, 0, index=dict(splay=-10), middle=dict(splay=9))
 
 
 hand("1f58e", "a yellow left hand writing with a violet pen that leaves a violet squiggle at the lower right", writing_left)
-hand("1f58f", "a yellow OK gesture turned on its side, thumb and index finger bent into a ring with their tips just apart, and three fingers fanned to the upper left", lambda: turned(H.pose_ok_loop(), rot=-40))
-hand("1f591", "an open yellow hand with the fingers splayed wide and the thumb on the right", lambda: turned(H.pose_splayed(), mirror=True))
+hand("1f58f", "a yellow OK gesture turned on its side, thumb and index finger bent into a ring with their tips just apart, and three fingers fanned to the upper left", lambda: S.pose_ok(rot=-40))
+hand("1f591", "an open yellow hand with the fingers splayed wide and the thumb on the right", lambda: turned(S.pose_splayed(), mirror=True))
 hand("1f592", "a yellow thumbs-up seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(True, 0))
 hand("1f593", "a yellow thumbs-down seen from the back of the hand, with four knuckles along the left edge", lambda: back_thumb(False, 180))
 hand("1f594", "the back of a yellow hand in a blue cuff with the index and middle fingers raised in a V", back_victory)

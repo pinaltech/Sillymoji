@@ -332,7 +332,7 @@ class SkinShape:
                     ys += [c[1] - r, c[1] + r]
             elif p.kind == "blob":
                 W = [pl(x, y) for x, y in p.pts]
-                d = cr_d(W, True, p.tension)
+                d = poly_d(W, close=True) if getattr(p, "joined", False) else cr_d(W, True, p.tension)
                 self.items.append(("path", d, p))
                 xs += [q[0] for q in W]
                 ys += [q[1] for q in W]
@@ -356,8 +356,11 @@ class SkinShape:
             if len(data) == 1:
                 c, r = data[0]
                 return f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(r)}" fill="{fill}"{extra} />'
-            for (c0, r0), (c1, r1) in zip(data, data[1:]):
-                out.append(f'<path d="{tcap_d(c0, r0, c1, r1)}" fill="{fill}"{extra} />')
+            caps = [tcap_d(c0, r0, c1, r1) for (c0, r0), (c1, r1) in zip(data, data[1:])]
+            if getattr(p, "joined", False):   # all wound the same way, so one path fills their union
+                return f'<path d="{" ".join(caps)}" fill="{fill}"{extra} />'
+            for d in caps:
+                out.append(f'<path d="{d}" fill="{fill}"{extra} />')
             return "".join(out)
         if kind == "path":
             return f'<path d="{data}" fill="{fill}"{extra} />'
@@ -429,8 +432,16 @@ def render_skin(doc, shape, tone, tag, shadow=True, light=(-0.7071, -0.7071), sh
               f'<g filter="{sh2}" opacity="{f(0.3 * shadow_k)}" transform="translate(0.7 1.2)">{ss.all_els(cast2)}</g>')
         o.append(f'<g mask="{shadow_mask}">{sw}</g>' if shadow_mask else sw)
     for it in shape.items:
+        if getattr(it[2], "halo", False):
+            # shade on every side: a finger in front of another has to show on its lit edge too
+            o.append(f'<g mask="{msk}"><g filter="{doc.filt(1.1)}" opacity="0.34">{shape.shape_els(it, S["shadow"])}</g></g>')
         if it[2].cast:
             o.append(f'<g mask="{msk}"><g filter="{soft}" opacity="0.42" transform="translate(1.0 2.0)">{shape.shape_els(it, S["shadow"])}</g></g>')
+        if getattr(it[2], "soft", False):
+            # laid over the roots of the digits: same skin, so its blurred edge is unseen and only their shade fades out.
+            # The stroke keeps it solid up to the outline of the hand
+            o.append(f'<g mask="{msk}"><g filter="{doc.filt(2)}">{shape.shape_els(it, base, f' stroke="{base}" stroke-width="4" stroke-linejoin="round"')}</g></g>')
+            continue
         o.append(shape.shape_els(it, base))
     # overlays confined to the union silhouette
     ov = []
@@ -535,7 +546,7 @@ def xf_part(p, pl):
         cx, cy, rx, ry, rr = p.pts
         q = Part("ell", (*pl(cx, cy), pl.r(rx), pl.r(ry), pl.ang(rr)), p.cast, p.sheen, p.tension, p.name)
     q.ext = getattr(p, "ext", False)  # keep "root hidden under the palm" through re-placement
-    for k in ("melted", "melted_root", "tube", "over_ok", "arch", "lit_side"):   # construction flags survive re-placement too
+    for k in ("melted", "melted_root", "tube", "over_ok", "arch", "lit_side", "halo", "soft", "joined"):   # construction flags survive re-placement too
         if hasattr(p, k):
             setattr(q, k, getattr(p, k))
     return q
