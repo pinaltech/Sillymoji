@@ -97,7 +97,7 @@ def pose_leg():
     sole.  The parts share one skin, and every inner corner is rounded."""
     thigh = smooth([(-1, -9, 14.8), (17, -28, 17), (36, -45, 17)])
     shin = smooth([(9, 50, 8.6), (9.6, 38, 9.4), (9.4, 22, 13), (5.4, 6, 14.6), (-1, -9, 14.8)])
-    foot = R_shoe([(12, 56.6, 9.6), (-29, 59.4, 6.8)], side=1)
+    foot = R_shoe([(12, 56.6, 9.6), (-29, 59.4, 6.8)], side=1, bare=True)
     foot.cast = False
     hull = lambda pts: SK.H._outline(blob(SK.stretched(pts)), 2)
     joins = [SK.fillet(thigh, side, [hull(shin[7:22]), hull(shin[19:])], r) for side, r in ((1, 16), (-1, 16))]

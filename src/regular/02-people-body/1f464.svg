@@ -3,18 +3,16 @@
   <desc id="desc-1f464">Lineless Sillymoji bust in silhouette emoji: head-and-shoulders silhouette in a lavender-aubergine ramp, without a face.</desc>
 
   <defs>
-    <radialGradient id="s1f464-sil-b-a" gradientUnits="userSpaceOnUse" cx="57.28" cy="83.6" r="75.6" fx="37.12" fy="64.72">
-      <stop offset="0%" stop-color="#9E8BCB" />
-      <stop offset="34%" stop-color="#9E8BCB" />
-      <stop offset="74%" stop-color="#6A55A3" />
-      <stop offset="100%" stop-color="#43307A" />
-    </radialGradient>
-    <radialGradient id="s1f464-sil-h-a" gradientUnits="userSpaceOnUse" cx="60.8" cy="37.2" r="45.6" fx="51.2" fy="21.84">
-      <stop offset="0%" stop-color="#9E8BCB" />
-      <stop offset="34%" stop-color="#9E8BCB" />
-      <stop offset="74%" stop-color="#6A55A3" />
-      <stop offset="100%" stop-color="#43307A" />
-    </radialGradient>
+    <linearGradient id="s1f464-sil-b-a" gradientUnits="userSpaceOnUse" x1="30.4" y1="65.9" x2="97.6" y2="113.1">
+      <stop offset="0%" stop-color="#B09ED7" />
+      <stop offset="38%" stop-color="#9E8BCB" />
+      <stop offset="100%" stop-color="#6A55A3" />
+    </linearGradient>
+    <linearGradient id="s1f464-sil-h-a" gradientUnits="userSpaceOnUse" x1="48" y1="22.8" x2="80" y2="61.2">
+      <stop offset="0%" stop-color="#B09ED7" />
+      <stop offset="38%" stop-color="#9E8BCB" />
+      <stop offset="100%" stop-color="#6A55A3" />
+    </linearGradient>
   </defs>
 
 <path d="M 22 104 L 22 90 C 22 70 44 62 64 62 C 84 62 106 70 106 90 L 106 104 Q 106 117 93 117 Q 64 118.8 35 117 Q 22 117 22 104 Z" fill="url(#s1f464-sil-b-a)" /><ellipse cx="64" cy="42" rx="20" ry="24" fill="url(#s1f464-sil-h-a)" />

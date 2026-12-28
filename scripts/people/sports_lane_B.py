@@ -45,6 +45,7 @@ def soled(F, tag, shoe_part, col="#9F92BA"):
     e = 0.6 * (x1 - x0)
     k = (y1 + r1 - y0 - r0) / (x1 - x0)
     upper = R.shoe_shape([(x, y - 0.25, r - 0.25) for x, y, r in shoe_part.pts])
+    upper.shoe["sole"] = 0
     line = [(x0 - e, y0 + r0 - 0.8 - k * e), (x1 + e, y1 + r1 - 0.8 + k * e)]
 
     def fn(doc, pl):
@@ -320,7 +321,7 @@ def ride(F, deg, board, hip=(70, 78), bare=False, decor=()):
         leg = limb(R(hx, 81), R(*k), R(*a), r=(8.0, 7.0, 5.8))
         foot = chain([(*R(a[0] + 2.5, 101), 4.6 if not bare else 3.9), (*R(a[0] - 6, 101.8), 4.2 if not bare else 3.4)], cast=True, sheen=False)
         if bare:
-            F.seg("skin", limb(R(*k), R(*a), r=(5.6, 4.6)), shoe_shape(foot.pts, knee=R(*k)))
+            F.seg("skin", limb(R(*k), R(*a), r=(5.6, 4.6)), shoe_shape(foot.pts, knee=R(*k), bare=True))
             m = R((hx * 0.1 + k[0] * 0.9), 81 * 0.1 + k[1] * 0.9)
             F.seg("pants", limb(R(hx, 81), m, r=(8.2, 7.6)))
         else:
@@ -361,7 +362,7 @@ def golf_cap():
         o.append(a.ell(0.4, -28, 2.6, 1.6, RAMPS["green"][1][1], head=True))
         o += solid(a.doc, "gbrim", visor, box(-32, -9, 5, 0), "green", shadow=False, bounce=False)
         return "".join(o)
-    fn.covers_hair = True
+    fn.covers_hair = fn.covers_brows = True
     return fn
 
 
@@ -510,9 +511,12 @@ def pose_weights(F):
     F.seg("shirt", front_torso(hip, neck, (15.5, 14, 12.6), w=11.4))
     F.place_head(64, 37, mouth="grit", brows="angry")
     sl, sr = shoulders(neck, 11.4)
-    a1 = chain([(sl[0], sl[1], 5.8), (34, 46, 5.3), (30, 20, 4.9)], cast=True, sheen=True)
-    a2 = chain([(sr[0], sr[1], 5.8), (94, 46, 5.3), (98, 20, 4.9)], cast=True, sheen=True)
-    F.seg("shirt", *melt_limb(a1), *melt_limb(a2))
+    a1 = chain([(sl[0], sl[1], 5.8), (34, 46, 5.3), (30, 18, 4.9)], cast=True, sheen=True)
+    a2 = chain([(sr[0], sr[1], 5.8), (94, 46, 5.3), (98, 18, 4.9)], cast=True, sheen=True)
+    sleeves = [melt_limb(a1), melt_limb(a2)]
+    for tip, _ in sleeves:
+        tip.cuff = True
+    F.seg("shirt", *sleeves[0], *sleeves[1])
 
     def bar(doc, pl):
         # Barbell cleanly above the head with steel-silver shading that reads crisply on #FFFFFF
@@ -698,7 +702,7 @@ def pose_wrestle(F, second_gender=None):
             F.seg("shoe", shoe((X(foot[0]), foot[1]), sg, ln=8))
             F.seg(sf, chain(P((29, 85, 8.6), (29 + (knee[0] - 29) * 0.55, 85 + (knee[1] - 85) * 0.55, 7.8)), cast=True, sheen=False))
         F.seg(sk, neck_part(neck, head))
-        F.seg(sf, as_body(ell(hip[0], hip[1] + 1.6, 10.6, 9.0, 0, cast=False)), torso_chain(hip, neck, (12.4, 12.4, 11.4)))
+        F.seg(sf, as_body(ell(hip[0], hip[1] + 1.6, 10.6, 9.0, 0, cast=False)), torso_chain(hip, neck, (12.4, 12.4, 11.4), hem=False))
         F.place_head(head[0], head[1], tilt=sg * 13, look=sg * 0.7, mouth="grit", brows="angry", hair=("dark" if side == 0 else "chestnut"), no_ear=sg,
                      style=(F.style if F.gender != "person" else ("short" if side == 0 else "bob")), s=0.72, second=(side == 1))
         grips.append((sk, P))
@@ -978,16 +982,17 @@ WHAT_GENDERED = {
 }
 
 
-# faces that are not "minimal plum eyes, thin smile"
-GRIN = "minimal plum eyes, open smile with teeth"
+# faces that are not "glossy plum eyes with small highlights, thin smile"
+GRIN = "glossy plum eyes with small highlights, open smile with teeth"
 FACE = {
-    "1f64d": "minimal plum eyes, worried brows, frown", "1f64e": "minimal plum eyes, heavy angry brows, deep frown",
-    "1f645": "minimal plum eyes, flat mouth", "1f647": "closed eyes, flat mouth, both low on the bowed head", "1f926": "one closed eye, frown",
-    "1f574": "minimal plum eyes, flat mouth", "1f486": "closed eyes, thin smile",
+    **dict.fromkeys(("1f46b", "1f46c", "1f46d", "1f91d"), "glossy plum eyes with small highlights, a different smile on each"),
+    "1f64d": "glossy plum eyes with small highlights, worried brows, frown", "1f64e": "glossy plum eyes with small highlights, heavy angry brows, deep frown",
+    "1f645": "glossy plum eyes with small highlights, flat mouth", "1f647": "closed eyes, flat mouth, both low on the bowed head", "1f926": "one closed eye, frown",
+    "1f574": "glossy plum eyes with small highlights, flat mouth", "1f486": "closed eyes, thin smile",
     "1f93a": "covered by the mask", "26f7": "eyes behind goggles, thin smile", "1f3ca": "eyes behind goggles, thin smile",
-    "1f3c2": "eyes behind goggles, open smile with teeth", "1f3cb": "minimal plum eyes, angry brows, clenched teeth",
+    "1f3c2": "eyes behind goggles, open smile with teeth", "1f3cb": "glossy plum eyes with small highlights, angry brows, clenched teeth",
     **dict.fromkeys(("1f64b", "1f3c4", "1f6a3", "26f9", "1f93d", "1f93e", "1f939"), GRIN),
-    **dict.fromkeys(("1f93c", "1faef"), "minimal plum eyes, angry brows, clenched teeth"),
+    **dict.fromkeys(("1f93c", "1faef"), "glossy plum eyes with small highlights, angry brows, clenched teeth"),
 }
 
 
@@ -1001,7 +1006,7 @@ def build_person(stem, name, sub):
         pair_g = {"1f46b": ("woman", "man"), "1f46c": ("man", "man"), "1f46d": ("woman", "woman")}.get(key[0]) \
             or (G3[key[0]], G3[key[-1]])
         key = ["1f91d-pair"]
-        fn_pair = (lambda F, pg=pair_g: pose_hold_hands(F, pg))
+        fn_pair = lambda F, pg=pair_g: pose_pair(F, pg)
     else:
         fn_pair = None
     if "1f430" in key or "1faef" in key:
@@ -1046,7 +1051,7 @@ def build_person(stem, name, sub):
         return None
     tone = tones[0] if tones else ""
     what = WHAT_GENDERED.get((base, gender)) or next((WHAT[k] for k in toks if k in WHAT), None)
-    face = next((FACE[k] for k in toks if k in FACE), "minimal plum eyes, thin smile")
+    face = next((FACE[k] for k in toks if k in FACE), "glossy plum eyes with small highlights, thin smile")
     desc = (f"Lineless Sillymoji {name.lower()} emoji: {'a waist-up figure' if fn in WAIST_UP else 'a compact full-body figure'}{f' {what},' if what else ''} with a vertical-oval Tier-4 head ({face}), "
             f"sculpted hair, matte-satin skin, clothing and props lit from the upper left at 315 degrees with warm contact shadows and a rosy bounce"
             f"{', facing right with geometry flipped and lighting unchanged' if flip else ''}.")

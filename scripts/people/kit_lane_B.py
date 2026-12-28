@@ -546,7 +546,7 @@ def xf_part(p, pl):
         cx, cy, rx, ry, rr = p.pts
         q = Part("ell", (*pl(cx, cy), pl.r(rx), pl.r(ry), pl.ang(rr)), p.cast, p.sheen, p.tension, p.name)
     q.ext = getattr(p, "ext", False)  # keep "root hidden under the palm" through re-placement
-    for k in ("melted", "melted_root", "tube", "over_ok", "arch", "lit_side", "halo", "soft", "joined"):   # construction flags survive re-placement too
+    for k in ("melted", "melted_root", "tube", "over_ok", "arch", "lit_side", "halo", "soft", "joined", "lit_at", "cuff", "hem", "shoe"):   # construction flags survive re-placement too
         if hasattr(p, k):
             setattr(q, k, getattr(p, k))
     return q

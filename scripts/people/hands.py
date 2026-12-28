@@ -6,6 +6,7 @@ group with Shader 1 for its Fitzpatrick tone and returns a Doc.  Hands are drawn
 for palm views; `mirror` flips geometry only (lighting stays locked at 315 deg).
 """
 import math
+from core import INK as PINK, face_ink
 from kit_lane_B import *
 
 
@@ -738,11 +739,14 @@ def selfie_phone(d, pl, tones):
     clip = d.clip("clip-screen", f'<path d="{screen}" />')
     shirt = cr_d(world([(-25, 26), (-24, 10), (-15.5, 0.5), (-5, -3), (5, -3), (15.5, 0.5), (24, 10), (25, 26)]))
     hair = cr_d(world([(-13.4, -19), (-13.6, -29), (-8, -36.5), (1, -38.4), (10, -35.4), (14.2, -27), (13.4, -18), (9.4, -26), (0, -28.6), (-8.6, -26)]))
-    a, b, c = world([(-4.2, -13), (0, -8.6), (4.2, -13)])
+    a, b, c = world([(-4.4, -13.2), (0, -8.8), (4.4, -13.2)])
+    ink = face_ink({"": "yellow", "fe": "1f3fe", "ff": "1f3ff"}.get(tones[0], "1f3fb"))
+    brows = " ".join("M {} Q {} {}".format(*map(pt, world([(x - 2.4, -24.2), (x, -25.6), (x + 2.4, -24.2)]))) for x in (-4.9, 4.9))
     o.append(f'<path d="{screen}" fill="{g}" /><g clip-path="{clip}"><path d="{shirt}" fill="{RAMPS["blue"][2][1]}" />'
              + oval(0, -3.5, 5, 6.5, S["fall"]) + oval(0, -20.5, 12.4, 14.6, S["core"]) + f'<path d="{hair}" fill="{HAIR["dark"][1][1]}" />'
-             + oval(-4.8, -19.6, 1.8, 2.4, INK) + oval(4.8, -19.6, 1.8, 2.4, INK)
-             + f'<path d="M {pt(a)} Q {pt(b)} {pt(c)}" fill="none" stroke="{INK}" stroke-width="{f(pl.r(1.8))}" stroke-linecap="round" /></g>')
+             + "".join(oval(x, -19.4, 2.2, 2.9, PINK["eyeSimpleTop"]) + oval(x - 0.7, -20.5, 0.8, 0.95, PINK["eyeGlint"]) for x in (-4.9, 4.9))
+             + f'<path d="{brows}" fill="none" stroke="{ink}" stroke-width="{f(pl.r(1.3))}" stroke-linecap="round" />'
+             + f'<path d="M {pt(a)} Q {pt(b)} {pt(c)}" fill="none" stroke="{ink}" stroke-width="{f(pl.r(1.8))}" stroke-linecap="round" /></g>')
     # the camera pill of the set's own phone (1f4f1)
     o.append(f'<path d="{rounded(-6.5, -52, 6.5, -47.2, 2.4)[0]}" fill="#2E1E3D" />')
     return o

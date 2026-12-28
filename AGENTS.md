@@ -38,7 +38,7 @@ sillymoji/
 │   ├── lib/                  # refit.py (shared 4px bleed-guard refit engine), tokens.py (hero-face values from palette.json), shine.py (which surfaces shine)
 │   ├── font/                 # setup.sh, build.py (cached font compiler), glyphs.py, prep_colr.py, blur.py, fast_*.py, uvs.py, parity.py, requirements.txt
 │   ├── smileys/              # gen.py, gen_anchors.py, gen_lane_A/B.py, gen_1f923.py, hands.py (hands on faces), lib_lane_A/B.py
-│   ├── people/               # gen.py, core.py, skeleton.py (jointed hand, poses as angles), hands.py, lane A/B builders
+│   ├── people/               # gen.py, core.py, skeleton.py (jointed hand, poses as angles), light.py (edge light), front_lane_B.py (standing people and pairs), hands.py, lane A/B builders
 │   ├── world/                # gen.py, objlib.py, reg.py, fit.json, activities/, animals/, food/, objects/, travel/
 │   ├── symbols/              # gen.py, symlib.py, pics.py, reg.py, groups/
 │   ├── flags/                # gen.py, flaglib.py, emblem.py, heraldry.py, gen_core.py, gen_lane_A/B.py, gen_fix.py, gen_subdiv.py, fetch_commons.py, trace_*.py and retrace*.py (subdiv_traced.json, charges.json), ref/
@@ -85,7 +85,7 @@ Every generator domain exposes a unified `python3 scripts/<domain>/gen.py` CLI s
 3. **Lineless & internal shadows:** No opaque outer contour strokes (§12.7) and no whole-emoji exterior drop shadows (§12.8). Grounding shadows are internal, warm, soft, and clipped to the receiving surface.
 4. **Lighting:** Fixed `315°` upper-left key light everywhere. When mirroring left/right poses, flip geometry only—never flip light direction or catchlights. Only glass, gems, metal, ice and loose water get an upper-left shine; everything else is matte (`scripts/lib/shine.py`).
 5. **ID & renderer hygiene:** Prefix every `<defs>` ID with the full file stem (`s<stem>-*`), no duplicate IDs, no broken `url(#...)` refs. Every `<filter>` declares `filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"`. Every `<clipPath>` has at most ONE drawable child (`resvg` XORs multiple children; use a `<mask>` for unions). Never use `<text>`, `<image>`, `<style>`, or `<use>` inside `<clipPath>`.
-6. **Faces:** Eyebrows always come in a pair (2 capsules) or not at all (`eyebrow-pair`). Never combine a lidded eye stroke (`sm-lid`) with eyebrows (`lid-with-brows`). Secondary faces (People/Family) use Tier-4 minimal plum ovals with no halos or catchlights.
+6. **Faces:** Eyebrows always come in a pair (2 capsules) or not at all (`eyebrow-pair`). Never combine a lidded eye stroke (`sm-lid`) with eyebrows (`lid-with-brows`). Secondary faces (People/Family) use Tier-4 plum ovals with two small highlights and slim brows, never halos (§5.2).
 
 ## SVG Authoring Workflow
 

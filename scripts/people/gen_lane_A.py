@@ -147,7 +147,7 @@ def desc_person(stem, extra=""):
         return f"Lineless Sillymoji {name} emoji: {scene}."
     hair = "soft ears and neck" if key.startswith(NO_HAIR) else "soft ears and neck and sculpted hair with a forehead shadow"
     said = spoken_name(name)
-    return (f"Sillymoji {said if said != name else name + ' emoji'}: lineless oval-headed person with {skin or 'warm'} skin shading, minimal Tier-4 plum eyes, "
+    return (f"Sillymoji {said if said != name else name + ' emoji'}: lineless oval-headed person with {skin or 'warm'} skin shading, {'dull plum eyes' if key.startswith('1f9df') else 'glossy Tier-4 plum eyes with small highlights'}, "
             f"{mouth or 'a delicate smile'}, {hair}{extra}.")
 
 

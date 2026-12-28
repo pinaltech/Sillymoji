@@ -275,9 +275,9 @@ Sillymoji's expressive consistency relies on strict structural separation betwee
 | Feature | Hero Face (`😀 🥺 😭 😊 🫫`) | Secondary / Non-Hero Face (`👨‍👩‍👧‍👦 🧑 🧑‍🚀 👩‍⚕️`) |
 | --- | --- | --- |
 | **Head Silhouette** | Pure mathematical circle (`cx="64" cy="64" r="56"`, ratio `1.00`) | Elongated natural vertical oval (`rx/ry ≈ 0.81–0.83`; e.g., `17 × 21` adults, `15 × 18` children in group scenes) |
-| **Eye Detail** | Full glossy lenses (amber caustics, lower-crescent halos, dual catchlights) or sculpted open-ended closed arcs | **Minimal clean ovals:** simple 2-stop warm plum (`#2D1324` → `#451F38`), **zero halos, zero caustics, zero catchlights** |
+| **Eye Detail** | Full glossy lenses (amber caustics, lower-crescent halos, dual catchlights) or sculpted open-ended closed arcs | **Small glossy ovals:** 2-stop warm plum (`#2D1324` → `#74344F`) with **two small highlights**, a white oval at the upper left and a cream dot at the lower right. **No halos, no caustics.** Zombies (`🧟`) keep dull eyes |
 | **Mouth Weight** | Plump `6.8px–7.4px` clipped beveled capsules (closed; a flat one centred at `y = 84` or `92`, since at `88` it smears over two pixel rows at `16px`) or richly framed D-cavities (open) | **Thinner, delicate smiles:** `2.0px–2.2px` round-capped solid `#3B1A2E` strokes in multi-person scenes (`2.8px–3.4px` on solo busts) |
-| **Eyebrows** | Expressive clipped beveled capsules whenever emotion calls for them (weights: §5.3) | Omitted on neutral multi-person/family portraits to keep micro-scale readability spotless |
+| **Eyebrows** | Expressive clipped beveled capsules whenever emotion calls for them (weights: §5.3) | A pair of slim plum arches (`1.5` head units) on every person, omitted under glasses, masks and low brims, which are already a dark bar over the eye |
 | **Ears & Neck** | Always omitted (clean floating sphere) | Included as soft lineless tinted ovals (`sfam-skin-ear`) and subtle curved collar shadows |
 
 ### 5.2 The Four-Tier Eye System
@@ -288,7 +288,7 @@ Sillymoji's expressive consistency relies on strict structural separation betwee
 * *Differentiating Closed Eyes from Eyebrows:* When both appear together (as in `😭`), closed eyes remain unmistakably distinct from eyebrows through three simultaneous cues: (a) **sleeker stroke thickness** (`~4.7px` after the §14.2 closed-eye scale, vs. `6.6px` brows), (b) **symmetric upward arch (`⌒`)** spanning `~24px` over the eye socket vs. the angled, one-sided brows (`~23–25px`), and (c) **horizontal alignment** directly above the cheek/tear origin with `>= 10px` vertical breathing room below the brows.
 
 
-4. **Tier 4 — Minimal Secondary Eyes (`👨‍👩‍👧‍👦 👩 👨 👧 👦`):** Clean vertical ellipses (`rx="2.3–2.45" ry="2.9–3.15"` in group scenes; `rx="3.6" ry="4.6"` on solo busts) filled with a quiet two-stop warm-plum gradient (`#2D1324` → `#451F38`). Zero catchlight dots, zero lower halos, zero caustics.
+4. **Tier 4 — Minimal Secondary Eyes (`👨‍👩‍👧‍👦 👩 👨 👧 👦`):** Vertical ellipses of `2.75 × 3.6` head units (`KINDS` in `core.py`; smaller on children) with a two-stop warm-plum gradient (`#2D1324` → `#74344F`), a white highlight at the upper left and a cream dot at the lower right (`Actor.eye()`). The highlights stay at the upper left of the canvas even on an upside-down head (`🤸`). Zero lower halos, zero caustics. Neutral people have one of three faces (`FACES`: level, arched or soft brows, each with its own smile), and two people in one picture never share one (`two_faces()`). Brows and mouths are `personFace` plum, darker on `🏾 🏿`.
 
 #### Lid Line vs. Eyebrow: One Dark Bar Per Eye
 
@@ -899,6 +899,7 @@ Hero faces get the full Tier-1/Tier-2 eye system. The moment a face becomes a **
 ### 15.1 Engine Architecture
 
 * **One library, two lanes.** `scripts/people/core.py` is the shared actor library (heads, Tier-4 eyes, thin smiles, ears/neck, hair back/front styles, torsos, wardrobe, skin/hair tokens, `assemble()` / `write_svg()`). It is changed **additively only**.
+* **One light for people** (`scripts/people/light.py`). Every form (head, hair, shirt, limb, shoe) is a closed outline with one diagonal gradient (lit core → falloff, `lit_stops()`), a soft narrow light edge towards the upper left and a deeper edge away from it. The edge is not a shine (§3): it is the highlight colour of the same ramp. No round, airbrushed volumes, no coloured bounce along the bottom of a garment, and no edge where one part grows out of another or in an armpit.
 * **Hands** have their own library, `scripts/people/hands.py`: palm blobs, staggered curled fingers, unified thumb curves, side hands, fists, pointing, pinching, handshake and cuff helpers, all driven by the same skin ramps.
 * **Tokens** live in `tokens/palette.json` (skin ramps with `rimBounce`, hair swatches, wardrobe ramps for the `12` accent families, ink ramp). Generators read it; nothing hard-codes a skin hex.
 * **Everything is generated.** No People file is hand-edited; generators are deterministic and idempotent.
@@ -1035,7 +1036,7 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 * **Boards and skis:** each foot stands on its own ski or flat across the board, and `ride()` turns rider and board together. `⛷ 🏂` go down a snow slope. `🏄` is barefoot with both feet planted. `🧗` is on the rock face, hands and feet on holds. `👯` dances. `🧖` is a towel-wrapped bust behind a bank of steam.
 * **Open mouths at figure scale** use `open_mouth_xml()`: a wide smile with an upper tooth band and a tongue, or clenched teeth (`🏋️`). As on the smileys, the plum lip line is drawn over teeth and tongue so both sit inside the mouth. Never a plain dark wedge.
 * **Kiss (`💏` and its sequences):** the two heads lean toward each other and the faces meet, with puckered lips at the point of contact and no hair across either face. Closed eyes and a heart alone are not a kiss: `💏` must differ from `💑` at `24px`.
-* **Holding hands (`👫 👬 👭`, `🧑‍🤝‍🧑` and every gendered/toned `…‍🤝‍…` stem)** use the same full-body rig as `👯` (`pose_hold_hands()` in `people_lane_B.py`, built by lane B). Each figure takes its own gender styling, clothes and skin tone. In same-gender pairs the second figure changes shirt and hair colour so the two stay distinct. The inner arms hang down and the two hands clasp between the hips. The outer arms hang relaxed at the sides.
+* **Holding hands (`👫 👬 👭`, `🧑‍🤝‍🧑` and every gendered/toned `…‍🤝‍…` stem)** are drawn by `pose_pair()` in `front_lane_B.py`, `🧍` by the same code. Shoulders, sleeves and body are one outline with an open gap under each arm, and the held hands are two smooth hands with one thumb, never separate fingers. Each figure takes its own gender styling, clothes and skin tone. In same-gender pairs the second figure changes shirt and hair colour so the two stay distinct. The inner arms hang down and the two hands clasp between the hips. The outer arms hang relaxed at the sides.
 * **`👯` and the `1f430` pairs** are two slim full-body standing figures, like every other activity figure, never two wide busts. Each person's arm uses their own sleeve and **their own skin tone**, and the inner hands clasp between them.
 * **Wrapped headwear (turbans):** the silhouette is wider than the skull. Its lower edge dips over the forehead, the near side sitting lower, the way a ring around a sphere looks from eye level. The fabric folds follow that same curve, each with a soft contact shadow under it, and the sides roll into shade. A flat badge with straight diagonal bands is a reject.
 * **Cradling hands (`🤰 🫃 🫄`, `plump_hand()`):** fingers held together and drawn under the palm, one gradient wide enough that the fingertips never reach the red edge stop, one soft contact shadow on the belly, and no gloss blob or seam lines.
@@ -1069,7 +1070,10 @@ A render review of all `390` base People & Body glyphs (plus every `1f3ff` varia
 
 ### 15.4 Figures
 
-* Tier-4 heads (`rx/ry ≈ 0.81–0.83`), plum oval eyes (`#2D1324 → #451F38`), `2.0–2.2px` smiles, **no catchlights, no halos**.
+* Tier-4 heads (`rx/ry ≈ 0.81–0.83`), glossy plum eyes with two small highlights (§5.2), slim brows, `2.0–2.2px` smiles, **no halos**.
+* **Clothes:** a shirt ends in a nearly flat hem with a stitched band and its sleeves in straight cuffs with the same band (`hemmed()`, `sweep()`), never in a round U. Only singlets and leotards run on over the hips.
+* **Trousers and shoes are one line:** the leg hangs over its shoe (`Figure._tuck_shoes()`), so no collar shows as a ledge. Shoes have a pale sole and a toe cap; bare feet have neither.
+* **A raised arm** leaves the shoulder in one line: `armpit()` rounds the corner under it, so the shoulder of the body does not stick out below the arm (`🙋 🙆`). An arm that leaves the body at the shoulder casts no shadow on it; only an arm across the body does.
 * Full-body figures face **left**; right-facing (`➡`) variants **mirror the geometry only** — gradients and lighting stay locked to `315°`.
 * Silhouette figures (`👤 👥 🗣`-style) use a lavender-aubergine ramp so they work on both light and dark.
 * Multi-person scenes use one scale and a shared baseline; back-row torsos receive the clipped chromatic separation shadow (`#2D1236`, `26 %`, `blur 2.2`).
@@ -1580,7 +1584,7 @@ Sequences (ZWJ, skin tones, flags, keycaps, `FE0F`) come from the `GSUB` ligatur
 | Browser support | Desktop Firefox does not render `CBDT` web fonts; `sbix` is Apple-only | `COLRv1` for the web, `sbix`/`CBDT` for native |
 | `03-components` | The nine swatch tiles compile as ordinary glyphs | Confirm per platform whether they belong in the font |
 | Fill plus stroke of one path in one part | An outline made by stroking the same path that is filled can render differently in the font (`📲` arrow edge) | Draw the larger outline as its own filled shape |
-| Extended font size | About `58,000` of the `65,535` glyphs OpenType allows are in use | Split the subdivision flags into their own font before the set grows by another `~7,000` shapes |
+| Extended font size | About `61,500` of the `65,535` glyphs OpenType allows are in use | Split the subdivision flags into their own font before the set grows by another `~4,000` shapes |
 
 ### 29.6 Build Pipeline (`scripts/font/build.py`)
 

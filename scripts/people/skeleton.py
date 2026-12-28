@@ -140,7 +140,7 @@ def _nearest(c, poly):
     return best[0], -best[1] if H._inside(c, poly) else best[1]
 
 
-def fillet(pts, side, bodies, r):
+def fillet(pts, side, bodies, r, n=8):
     """Skin that rounds the corner between other outlines (the palm) and one edge of a digit (side 1 or -1): a ball of radius r rolls out along
     the edge until it touches both, and the corner behind it is filled.  None where the two run into each other smoothly."""
     # the search has to start inside the palm, and a turned hand can have the root near its edge
@@ -176,7 +176,7 @@ def fillet(pts, side, bodies, r):
     turn = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
     if abs(turn) * r < 0.5:
         return None
-    arc = [(c[0] + r * math.cos(a0 + turn * k / 8), c[1] + r * math.sin(a0 + turn * k / 8)) for k in range(9)]
+    arc = [(c[0] + r * math.cos(a0 + turn * k / n), c[1] + r * math.sin(a0 + turn * k / n)) for k in range(n + 1)]
     inner = (p[0] + (p[0] - c[0]) / r * 4, p[1] + (p[1] - c[1]) / r * 4)
     skin = blob(arc + [inner, pts[3][:2], mid], tension=0)
     skin.joined = True

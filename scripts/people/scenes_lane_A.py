@@ -6,8 +6,10 @@ from lib_lane_A import *
 
 
 # -------------------------------------------------------------------- absolute-coordinate helpers (scene props)
-def aradial(doc, name, ramp, x0, y0, x1, y1, grow=0.95):
+def aradial(doc, name, ramp, x0, y0, x1, y1, grow=0.95, lit=True):
     w, h = x1 - x0, y1 - y0
+    if lit and not shines(ramp):
+        return doc.linear(name, x0 + 0.1 * w, y0 + 0.1 * h, x1 - 0.1 * w, y1 - 0.1 * h, lit_stops(ramp_of(ramp)))
     return doc.radial(name, x0 + 0.42 * w, y0 + 0.40 * h, max(w, h) * grow, shirt_stops(ramp_of(ramp)), fx=x0 + 0.18 * w, fy=y0 + 0.08 * h, shine=shines(ramp))
 
 
@@ -33,11 +35,6 @@ def abar(x1, y1, x2, y2, w, fill, extra=""):
 def ashadow(doc, d, op=0.22, dy=1.6, std=1.6, color="#2D1236"):
     sd = map_path(d, lambda x, y: (x + 0.6, y + dy))
     return f'<path d="{sd}" fill="{color}" fill-opacity="{op}" filter="{doc.blur(std)}" />'
-
-
-def hand_abs(doc, name, skin, x, y, r=5.0):
-    g = doc.radial(f"hand-{name}", x - r * 0.3, y - r * 0.4, r * 1.7, skin_stops(skin), fx=x - r * 0.6, fy=y - r * 0.9)
-    return aell(x, y, r, r * 1.08, g)
 
 
 def finger_row(doc, name, skin, x, y, dx, dy, ln, w=4.2):
@@ -436,23 +433,10 @@ def pair_actors(doc, T, g1, g2, cx1, cx2, cy, s=1.0, tilt=0.0, **kw):
            "person": dict(hair="dark", style="bob", shirt="teal")}
     sty2 = {"man": dict(hair="chestnut", style="short", shirt="green"), "woman": dict(hair="dark", style="long", shirt="pink"),
             "person": dict(hair="red", style="bob", shirt="orange")}
-    A = Actor(doc, cx=cx1, cy=cy, s=s, skin=T[0], gender=g1, bottom=116.0, hw=27.25 if g1 == "man" else 25.5, tilt=tilt, **sty[g1], **kw)
-    B = Actor(doc, cx=cx2, cy=cy, s=s, skin=T[-1], gender=g2, bottom=116.0, hw=27.25 if g2 == "man" else 25.5, tilt=-tilt, **sty2[g2], **kw)
+    f1, f2 = two_faces(g1, g2)
+    A = Actor(doc, cx=cx1, cy=cy, s=s, skin=T[0], gender=g1, face=f1, bottom=116.0, hw=27.25 if g1 == "man" else 25.5, tilt=tilt, **sty[g1], **kw)
+    B = Actor(doc, cx=cx2, cy=cy, s=s, skin=T[-1], gender=g2, face=f2, part=-1, bottom=116.0, hw=27.25 if g2 == "man" else 25.5, tilt=-tilt, **sty2[g2], **kw)
     return A, B
-
-
-def holding_hands(doc, T, g1, g2):
-    A, B = pair_actors(doc, [T[0], T[-1]], g1, g2, 37.0, 91.0, 46.0, 1.0, 3.0)
-    sk1, sk2 = T[0], T[-1]
-    sh1, sh2 = A.shirt, B.shirt
-    ar1 = aradial(doc, "arm1", sh1, 14, 60, 70, 118)
-    ar2 = aradial(doc, "arm2", sh2, 58, 60, 114, 118)
-    items = [A, B]
-    items.append(abar(60, 82, 62, 104, 9.6, ar1) + tube_abs(doc, 60, 82, 62, 104, 9.6, sh1))
-    items.append(abar(68, 82, 66, 104, 9.6, ar2) + tube_abs(doc, 68, 82, 66, 104, 9.6, sh2))
-    items.append(hand_abs(doc, "p1", sk2, 66.4, 106.6, 5.6))
-    items.append(hand_abs(doc, "p2", sk1, 62.0, 107.4, 5.6))
-    return items
 
 
 def couple_heart(doc, T, g1, g2):
@@ -472,7 +456,7 @@ def kiss(doc, T, g1, g2):
         a.hide_ears = True
         for x in (1.0, 11.0):
             arc = f"M {sg * (x - 2.6)} 0.4 Q {sg * x} 3.6 {sg * (x + 2.6)} 0.4"
-            a.add("face", f'<path d="{a.h(arc)}" fill="none" stroke="{PLUM}" stroke-width="{f(1.9 * a.s)}" stroke-linecap="round" />')
+            a.add("face", f'<path d="{a.h(arc)}" fill="none" stroke="{a.ink}" stroke-width="{f(1.9 * a.s)}" stroke-linecap="round" />')
         a.build()
         a.add("hair", a.turned_ear(-sg))
         a.add("hair", a.ell(sg * 16.6, 4.4, 2.6, 2.3, a.skin_fill(), head=True))
@@ -491,7 +475,7 @@ def hug(doc, T):
     its cuff and hand come round the partner's far shoulder."""
     A = Actor(doc, cx=46, cy=47, s=1.08, skin=T[0], gender="person", hair="dark", style="bob", shirt="teal", eyes="closed",
               bottom=117.0, hw=27.0, tilt=10.0)
-    B = Actor(doc, cx=81, cy=50, s=1.08, skin=T[-1], gender="person", hair="red", style="bob", shirt="orange", eyes="closed",
+    B = Actor(doc, cx=81, cy=50, s=1.08, skin=T[-1], gender="person", hair="red", style="bob", shirt="orange", eyes="closed", face="arched",
               bottom=117.0, hw=27.0, tilt=-10.0)
     items = [A, B]
     for n, (owner, d, hx, hy, dx, dy) in enumerate((
@@ -527,13 +511,15 @@ def family(doc, parents, kids):
         kpos = [64.0] if nk == 1 else [40.0, 88.0]
     actors = []
     back = []
+    faces = two_faces(*parents) if np_ == 2 else [None]
+    sibling = two_faces(*(KIDS[k]["g"] for k in kids)) if nk == 2 else [None]
     for i, (g, cx) in enumerate(zip(parents, pos)):
         st = PARENTS[1 if (i == 1 and g == parents[0]) else 0][g]
-        back.append(Actor(doc, cx=cx, cy=38.5, s=1.0, kind="adult", skin="yellow", gender=g, bottom=110.0, hw=27.25 if g != "woman" else 26.0, **st))
+        back.append(Actor(doc, cx=cx, cy=38.5, s=1.0, kind="adult", skin="yellow", gender=g, face=faces[i], part=-1 if i else 1, bottom=110.0, hw=27.25 if g != "woman" else 26.0, **st))
     kid_actors = []
-    for k, cx in zip(kids, kpos):
+    for i, (k, cx) in enumerate(zip(kids, kpos)):
         kd = KIDS[k]
-        kid_actors.append(Actor(doc, cx=cx, cy=84.0, s=1.0, kind="child", skin="yellow", gender=kd["g"], bottom=120.0, hw=23.4,
+        kid_actors.append(Actor(doc, cx=cx, cy=84.0, s=1.0, kind="child", skin="yellow", gender=kd["g"], face=sibling[i], part=-1 if i else 1, bottom=120.0, hw=23.4,
                                 hair=kd["hair"], style=kd["style"], shirt=kd["shirt"]))
     items = list(back)
     # row separation: shadows of the child heads on the back-row torsos
@@ -591,7 +577,7 @@ def register(REG, bust):
         out = []
         for i, (cx, cy, deg, m) in enumerate([(46, 82, -14, -1.0), (84, 50, 12, 1.0)]):
             sole, toes = footprint_d(cx, cy, deg, m, 1.5)
-            g = aradial(doc, f"foot{i}", "brown", cx - 18, cy - 36, cx + 18, cy + 30)
+            g = aradial(doc, f"foot{i}", "brown", cx - 18, cy - 36, cx + 18, cy + 30, lit=False)
             out.append(apath(sole, g))
             for (x, y, r) in toes:
                 out.append(aell(x, y, r, r * 1.08, g))
@@ -641,7 +627,7 @@ def register(REG, bust):
     # pairs
     def pair(fn, g1, g2):
         return lambda doc, T: fn(doc, T, g1, g2)
-    # holding-hands pairs (1f46b 1f46c 1f46d, 1f91d) are full-body figures built in lane B (pose_hold_hands, spec 15.6)
+    # holding-hands pairs (1f46b 1f46c 1f46d, 1f91d) are full-body figures built in lane B (front_lane_B.pose_pair, spec 15.6)
     REG["1f48f"] = pair(kiss, "woman", "man")
     REG["1f491"] = pair(couple_heart, "woman", "man")
     REG["1f9d1-200d-2764-200d-1f48b-200d-1f9d1"] = pair(kiss, "person", "person")

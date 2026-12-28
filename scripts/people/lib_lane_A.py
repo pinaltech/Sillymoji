@@ -22,6 +22,8 @@ def ramp_of(r):
 def rg(a, name, ramp, x0, y0, x1, y1, grow=0.95, shine=None):
     """Radial ramp across a local bbox, lit from the upper left; only glass and metal ramps show a hotspot there."""
     w, h = x1 - x0, y1 - y0
+    if not (shines(ramp) if shine is None else shine):
+        return a.doc.linear(f"{name}-{a.u}", a.X(x0 + 0.1 * w), a.Y(y0 + 0.1 * h), a.X(x1 - 0.1 * w), a.Y(y1 - 0.1 * h), lit_stops(ramp_of(ramp)))
     r = max(w, h) * grow
     return a.doc.radial(f"{name}-{a.u}", a.X(x0 + 0.42 * w), a.Y(y0 + 0.40 * h), r * a.s, shirt_stops(ramp_of(ramp)),
                         fx=a.X(x0 + 0.18 * w), fy=a.Y(y0 + 0.08 * h), shine=shines(ramp) if shine is None else shine)
@@ -77,6 +79,7 @@ def sparkle(a, x, y, r, fill="#FFF587", op=0.95):
 
 def glasses(a, color=PLUM, w=1.3):
     """Round glasses on the face (head coords)."""
+    a.brows = False   # the rims are the dark bar over each eye
     ex, ey, _, _ = a.g["eye"]
     out = []
     for sg in (-1, 1):
@@ -92,6 +95,7 @@ def glasses(a, color=PLUM, w=1.3):
 
 
 def brows(a, tilt=0.0, color=None, w=1.9, dy=-6.2):
+    a.brows = False
     ex, ey, _, _ = a.g["eye"]
     c = color or HAIR[a.hair]["shadow"]
     out = []
@@ -164,6 +168,7 @@ def hat_straw(a):
 
 
 def hat_police(a):
+    a.brows = False   # the brim lies on them and leaves slivers
     g = rg(a, "pcap", "slate", -22, -30, 22, -10)
     a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))
     a.add("hat", P(a, "M -14 -11 C -8 -15 8 -15 14 -11 C 18 -11 22 -10 21.4 -7.6 C 20 -5.2 8 -4.6 0 -4.6 C -8 -4.6 -20 -5.2 -21.4 -7.6 C -22 -10 -18 -11 -14 -11 Z",
@@ -212,6 +217,7 @@ def hat_tophat(a):
 
 def hat_pointed(a, ramp="purple", h=30.0, stars=True):
     """Wizard / witch hat: brim + bent cone."""
+    a.brows = False   # the brim lies on them and leaves slivers
     top = -18 - h
     a.hair_top = -11.0
     a.add("hat", hat_shadow(a, "M -20 -12 L 20 -12 L 20 -20 L -20 -20 Z"))

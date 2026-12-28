@@ -164,6 +164,7 @@ def santa_beard(a):
 
 
 def mask_eyes(a, ramp, with_holes=True, hem=None):
+    a.brows = False
     ex, ey, rx, ry = a.g["eye"]
     # Intact domino mask contour whose lower cheek bridges sweep cleanly below both eye cutouts (y ~ 8.0 vs eye hole bottom ~ 5.1)
     outer = ("M -17.2 -4.8 C -10.5 -8.8 10.5 -8.8 17.2 -4.8 C 18.0 -0.2 17.4 5.2 14.0 7.4 "
@@ -444,6 +445,7 @@ def spec_zombie(gender):
         a.style = "long" if gender == "woman" else ("short" if gender == "man" else "bob")
         a.hair = "dark"
         a.mouth = "flat"
+        a.glossy, a.brows = False, False
 
     def post(a):
         a.torso_d = lambda *args, **kw: ragged_torso(a)

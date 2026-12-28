@@ -3,10 +3,12 @@ import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rig_lane_B import *
+from front_lane_B import pose_pair, pose_stand_plain
 import rig_lane_B as R
 from kit_lane_B import mix, rot_pt
-from hands import _outline as outline, smooth
-from skeleton import stretched
+from hands import smooth
+from skeleton import fillet, stretched
+from light import even
 
 HIP = (64, 78)
 NECK = (64, 50)
@@ -22,12 +24,33 @@ def front_torso(hip, neck, r=(14.5, 13.5, 12.6), w=10.4):
     at = lambda x, up: (hip[0] + ux * up - uy * x, hip[1] + uy * up + ux * x)
     top = L - R.SHOULDER
     balls = [(*at(s * w, top - 0.4), 6.2) for s in (-1, 1)] + [(*at(0, L + 1), 8.4), (*at(0, L * 0.45), r[1] - 1.4), (*hip, r[2])]
-    return as_body(blob(stretched(balls, 3.0), cast=True))
+    return hemmed(stretched(balls, 1.6), hip, (ux, uy), r[2])
 
 
-def torso_chain(hip, neck, r=(14.5, 13.5, 12.6)):
+def hemmed(poly, hip, up, r):
+    """A shirt with straight sides down to a nearly flat hem and a stitched band above it, instead of the round end of the hull."""
+    ux, uy = up
+    local = lambda p: (-(p[0] - hip[0]) * uy + (p[1] - hip[1]) * ux, -(p[0] - hip[0]) * ux - (p[1] - hip[1]) * uy)
+    back = lambda x, v: (hip[0] - uy * x - ux * v, hip[1] + ux * x - uy * v)
+    q = [local(p) for p in poly]
+    k = next(i for i in range(len(q)) if q[i][1] <= 0 < q[i - 1][1])
+    keep = [p for p in q[k:] + q[:k] if p[1] <= 0]
+    s = 1 if keep[-1][0] > keep[0][0] else -1
+    v = 0.7 * r
+    hem = [(s * r, 0.35 * r), (s * r * 0.99, v - 1.4), (s * (r - 1.4), v), (0, v + 1.0), (-s * (r - 1.4), v), (-s * r * 0.99, v - 1.4), (-s * r, 0.35 * r)]
+    shirt = as_body(blob(even([back(*p) for p in keep + hem], 1.4, 2), cast=True, tension=0))
+    shirt.joined = True
+    shirt.hem = [back(x, v - d) for x, d in ((-r - 1, 3.0), (0, 1.7), (r + 1, 3.0))]
+    return shirt
+
+
+def torso_chain(hip, neck, r=(14.5, 13.5, 12.6), hem=True):
+    ux, uy = neck[0] - hip[0], neck[1] - hip[1]
+    L = math.hypot(ux, uy)
     mid = ((hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2)
-    return as_body(chain([(neck[0], neck[1] + 3.5, r[0]), (mid[0], mid[1], r[1]), (hip[0], hip[1], r[2])], cast=True, sheen=False))
+    if not hem:   # a leotard or singlet runs on over the hips
+        return as_body(chain([(neck[0], neck[1] + 3.5, r[0]), (*mid, r[1]), (*hip, r[2])], cast=True, sheen=False))
+    return hemmed(stretched([(neck[0], neck[1] + 3.5, r[0]), (*mid, r[1]), (*hip, r[2])], 1.6), hip, (ux / L, uy / L), r[2])
 
 
 def neck_part(neck, head, r=5.0):
@@ -41,17 +64,6 @@ def pelvis_front(hip=HIP, half=5.0, r=7.8):
     c = chain([(hip[0] - half, hip[1] + 3, r), (hip[0] + half, hip[1] + 3, r)], cast=True, sheen=False)
     c.tube = False   # hip block under the hem, not a limb
     return c
-
-
-def stand_legs(F, hip=HIP, spread=2.0, bend=(0, 0), hem=12.6):
-    """hem: radius of the shirt hem, the last value of r in stand_body()."""
-    la, lp = leg_chain((hip[0] - 5.6, hip[1] + 3), -spread + bend[0], -spread * 0.2 + bend[1], r=(7.4, 6.8, 6.0))
-    ra, rp = leg_chain((hip[0] + 5.6, hip[1] + 3), spread - bend[0], spread * 0.2 - bend[1], r=(7.4, 6.8, 6.0))
-    for leg, o in ((la, -1), (ra, 1)):   # spec 15.7: trim the outer edge to the hem, the inner edge and the slit stay
-        over = [max(0, o * (x - hip[0]) + r - hem) / 2 for x, _, r in leg.pts]
-        leg.pts = [(x - o * e, y, r - e) for (x, y, r), e in zip(leg.pts, over)]
-    F.seg("pants", pelvis_front(hip, r=hem - 5), la, ra)
-    F.seg("shoe", shoe(lp[2], 0), shoe(rp[2], 0))
 
 
 def stand_body(F, hip=HIP, neck=NECK, head=HEAD, r=(14.5, 13.5, 12.6)):
@@ -80,17 +92,6 @@ def fold_marks(folds, color, op=0.45):
 
 def shoulders(neck, w=10.4, dy=R.SHOULDER):
     return (neck[0] - w, neck[1] + dy), (neck[0] + w, neck[1] + dy)
-
-
-def pose_stand(F, arms=((-6, -3), (6, 3)), mouth="smile", brows=None, tilt=0.0, eyes="open", head_dx=0.0):
-    stand_legs(F)
-    stand_body(F)
-    F.place_head(HEAD[0] + head_dx, HEAD[1], tilt=tilt, look=0.0, mouth=mouth, brows=brows, eyes=eyes)
-    sl, sr = shoulders(NECK)
-    for sh, (a1, a2) in zip((sl, sr), arms):
-        ar, p = arm_chain(sh, a1, a2)
-        F.seg("shirt", ar)
-        F.seg("skin", hand_part(p[2]))
 
 
 # Gestures are busts (spec 15.4): the figure is cropped at the waist, so the face and hands that carry the meaning are large.
@@ -171,14 +172,29 @@ def bust_hand(x, y, rot, mirror=False, sc=0.27, spread=2.0, back=False, thumb=Tr
     return out
 
 
-def sleeve(F, *pts, r=(9.4, 8.6, 7.2)):
+def armpit(F, arm, side, r):
+    """Cloth that rounds the corner under a raised arm: without it the shoulder of the body sticks out below the arm.  side: 1 if the
+    underside is on the right of the arm's direction on screen."""
+    body = next(p for kind, m, ps in F.items if kind == "seg" and m == "shirt" for p in ps)
+    web = fillet(arm, side, [R.outline_of(body)], r, 24)
+    if web:
+        web.melted_root = web.one = True
+        body.under = web.pts   # the light on the side of the body fades out before the arm begins
+        F.seg("shirt", web)
+
+
+def sleeve(F, *pts, r=(9.4, 8.6, 7.2), free=False):
     """Shoulder, elbow, wrist: the arm of a bust, its shoulder melted into the torso (spec 15.7)."""
     n = 16   # at bust scale a bent elbow shows facets with fewer steps
     c = chain(smooth([(x, y, q) for (x, y), q in zip(pts, r)], n), cast=True)
     n = round(n * 0.7)
     root = chain(c.pts[:n + 1], cast=False, sheen=False)
     root.melted_root = True
-    F.seg("shirt", chain(c.pts[n:], cast=True), root)
+    tip = chain(c.pts[n:], cast=True)
+    tip.arm = tip.cuff = True
+    tip.cast_k = 0.55   # it falls on the bare hand below the cuff, where the colour of the cloth turns muddy
+    tip.free = tip.one = root.one = free
+    F.seg("shirt", tip, root)
 
 
 def pose_frown(F):
@@ -214,9 +230,11 @@ def pose_ok(F):
         x = lambda v: 64 + k * (v - 64)
         F.seg("skin", *bust_hand(x(88), 17.5, -k * 74, k > 0, 0.25, thumb=False))
         c = chain(smooth([(x(81.5), 89.5, 8.8), (x(101), 76, 8.6), (x(109), 52, 8.0), (x(103), 30, 7.2), (x(89), 18, 6.4)], 16), cast=True)
+        armpit(F, c.pts, k, 13)
         root = chain(c.pts[:17], cast=False, sheen=False)
         root.melted_root = True
         arm = chain(c.pts[16:], cast=True)
+        arm.free = arm.one = root.one = arm.arm = arm.cuff = True
         arm.lit_side = -1   # the right forearm ends pointing at the light, where the lit side would flip
         F.seg("shirt", arm, root)
     head()
@@ -235,7 +253,9 @@ def pose_raise(F):
     """1f64b: one arm straight up, open hand above the head."""
     head = bust(F, cx=54, cy=50, s=1.12, mouth="grin")
     F.seg("skin", *bust_hand(97, 38, 8, False, 0.31, spread=7))
-    sleeve(F, (71, 88), (91, 77), (96, 41), r=(9.6, 9.2, 7.4))
+    arm = ((68, 86), (90.5, 77.5), (96.4, 41))
+    armpit(F, smooth([(x, y, q) for (x, y), q in zip(arm, (9.8, 9.0, 7.4))], 16), 1, 24)
+    sleeve(F, *arm, r=(9.8, 9.0, 7.4), free=True)
     head()
 
 
@@ -397,10 +417,12 @@ def soled_shoe(F, tag, foot, side, color, w=2.4, lap=1.3):
     shape = R.shoe_shape(foot.pts, side)
     top = n[0] * x0 + n[1] * y0 + r0 - w + lap
     ring = []
-    for x, y in outline(shape):   # points past the cut move back onto it
+    for x, y in R.outline_of(shape):   # points past the cut move back onto it
         over = max(0.0, n[0] * x + n[1] * y - top)
         ring.append((x - n[0] * over, y - n[1] * over))
-    F.seg("shoe", blob(ring, cast=True, tension=0))   # a spline would bulge past the sole at the cut corners
+    upper = blob(ring, cast=True, tension=0)
+    upper.joined, upper.shoe = True, dict(shape.shoe, sole=0)
+    F.seg("shoe", upper)   # a spline would bulge past the sole at the cut corners
     reach = [(x + dx * (q - 2.4), y + dy * (q - 2.4)) for x, y, q in foot.pts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
     F.prop(on_parts(tag, [shape], prop_line("sole", line, w * 2, color)), reach)
 
@@ -432,10 +454,6 @@ def pose_run(F, **kw):
     F.seg("shirt", narm)
     F.seg("skin", hand_part(np_[2]))
     F.place_head(head[0], head[1], tilt=-8, look=-1.0)
-
-
-def pose_stand_plain(F):
-    pose_stand(F)
 
 
 def pose_kneel(F):
@@ -648,6 +666,9 @@ def fedora(a, pl):
     return "".join(o)
 
 
+fedora.covers_brows = True
+
+
 def pose_levitate(F):
     """1f574: a figure in a suit hovering at a slight tilt, arms close, feet hanging with the toes down, well clear of a small flat
     shadow.  The suit is lighter than the hat and the shadow is a mid lavender, so both hold on dark."""
@@ -739,48 +760,11 @@ def pose_bunny(F):
         F.seg(sf, limb((X(8.1), 54.5), (X(22), 57), (X(24.5), 40)))
         F.seg(sk, hand_part((X(24.7), 38.5), 4.5))
         F.place_head(head[0], head[1], s=0.8, mouth="grin", hat=bunny_ears, top=36, hair=("dark" if i == 0 else "chestnut"),
-                     style=(F.style if F.gender != "person" else ("bob" if i == 0 else "short")), tilt=o * 9, second=(i == 1))
-        joined.append((sf, sk, limb((X(-9.1), 54.5), (X(-15), 70), (64 + o * 2.6, 66)), (64 + o * 1.6, 65)))
+                     style=(F.style if F.gender != "person" else ("bob" if i == 0 else "short")), tilt=o * 9, second=(i == 1), face=C.two_faces(F.gender, F.gender)[i])
+        joined.append((sf, sk, limb((X(-9.1), 54.5), (X(-15.5), 67), (64 + o * 3.4, 76.5)), (64 + o * 2.4, 78)))
     for sf, sk, arm, h in joined:
         F.seg(sf, arm)
         F.seg(sk, hand_part(h, 4.3))
-
-
-def pose_hold_hands(F, genders=("person", "person")):
-    """Holding hands (1f46b 1f46c 1f46d and the 1f91d pairs): two slim full-body standing figures side by side, the same
-    rig as 1f46f, each with their own gender styling, clothes and skin tone.  The inner arms hang down and the hands
-    clasp between the hips (one hand over the other, never fingers stacked across the other hand); the outer arms hang
-    relaxed at the sides."""
-    for i, (cx, g) in enumerate(zip((42, 86), genders)):
-        sg = -1 if i == 0 else 1          # outer side
-        sk, sf, pf = ("skin", "shirt", "pants") if i == 0 else ("skin2", "shirt2", "pants2")
-        dflt = R.GENDER_DEF[g]
-        shirt = dflt["shirt"] if i == 0 or genders[0] != genders[1] else {"man": "green", "woman": "purple", "person": "orange"}[g]
-        F.mat(sf, ramp_pal(shirt))
-        F.mat(pf, ramp_pal(dflt["pants"] if i == 0 or genders[0] != genders[1] else "slate"))
-        hip, neck, head = (cx, 80), (cx, 52), (cx + (-1.0 if i == 0 else 1.0), 31)
-        la, lp = leg_chain((hip[0] - 5.5, hip[1] + 3), -2, -1, r=(7.2, 6.4, 5.6))
-        ra, rp = leg_chain((hip[0] + 5.5, hip[1] + 3), 2, 1, r=(7.2, 6.4, 5.6))
-        for leg, o in ((la, -1), (ra, 1)):   # the roots and the seat stay under the hem (spec 15.7), the feet where they were
-            (kx, ky, kr), foot = leg.pts[1:]
-            leg.pts = [(hip[0] + o * 4.4, hip[1] + 3, 6.6), (kx - o * 0.35, ky, kr - 0.35), foot]
-        F.seg(pf, chain([(hip[0] - 4.4, hip[1] + 3, 6.6), (hip[0] + 4.4, hip[1] + 3, 6.6)], cast=True, sheen=False), la, ra)
-        F.seg("shoe", shoe(lp[2], 0), shoe(rp[2], 0))
-        F.seg(sk, neck_part(neck, head))
-        F.seg(sf, front_torso(hip, neck, (12.6, 11.6, 11.0) if g != "woman" else (12.0, 11.0, 11.2), w=9.2))
-        sh_out = (neck[0] + sg * 9.2, neck[1] + R.SHOULDER)
-        ao = chain([(sh_out[0], sh_out[1], 5.4), (cx + sg * 13.6, 67, 4.9), (cx + sg * 14.6, 81, 4.6)], cast=True, sheen=True)
-        F.seg(sf, ao)
-        F.seg(sk, hand_part((cx + sg * 14.8, 84), 4.4))
-        style = dflt["style"] if g != "person" else ("bob" if i == 0 else "short")
-        hair = dflt["hair"] if i == 0 or genders[0] != genders[1] else {"man": "chestnut", "woman": "dark", "person": "chestnut"}[g]
-        F.place_head(head[0], head[1], s=0.8, mouth="smile", hair=hair, style=style, tilt=(-4 if i == 0 else 4), second=(i == 1),
-                     beard=False)
-    # inner arms: each in its own sleeve and skin; the right person's hand wraps over the left person's hand
-    F.seg("shirt", chain([(51.2, 53.5, 5.4), (57, 68, 4.9), (61.5, 81, 4.6)], cast=True, sheen=True))
-    F.seg("skin", hand_part((62.5, 84), 4.5))
-    F.seg("shirt2", chain([(76.8, 53.5, 5.4), (71, 68, 4.9), (66.5, 81, 4.6)], cast=True, sheen=True))
-    F.seg("skin2", hand_part((65.5, 85), 4.5))
 
 
 def tutu(hip):

@@ -26,6 +26,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import light as _light  # noqa: E402
 import tokens as _tok  # noqa: E402
 from shine import matte, shines  # noqa: E402
 
@@ -293,13 +294,39 @@ def fit_report(svg_path, keyline=(11, 10, 117, 120)):
 # ------------------------------------------------------------------------------ kinds
 # local geometry per person kind (head centre = origin; unit head is rx17 ry21 at s=1)
 KINDS = {
-    "adult": dict(rx=17.0, ry=21.0, eye=(6.3, 1.3, 2.45, 3.15), smile=(5.1, 10.3, 4.2, 2.2), ear=(17.3, 2.0, 3.5, 4.5),
+    "adult": dict(rx=17.0, ry=21.0, eye=(6.4, 1.6, 2.75, 3.6), smile=(5.1, 10.3, 4.2, 2.2), ear=(17.3, 2.0, 3.5, 4.5),
                   hw=27.25, drop=19.0),
-    "child": dict(rx=15.0, ry=18.0, eye=(5.5, 0.6, 2.3, 2.9), smile=(4.4, 8.2, 3.6, 2.0), ear=(15.2, 1.8, 3.0, 3.8),
+    "child": dict(rx=15.0, ry=18.0, eye=(5.6, 0.9, 2.55, 3.25), smile=(4.4, 8.2, 3.6, 2.0), ear=(15.2, 1.8, 3.0, 3.8),
                   hw=23.4, drop=14.5),
-    "baby": dict(rx=16.0, ry=19.0, eye=(5.7, 3.2, 2.4, 3.0), smile=(4.0, 10.6, 3.2, 2.0), ear=(16.1, 3.4, 3.0, 3.8),
+    "baby": dict(rx=16.0, ry=19.0, eye=(5.8, 3.3, 2.65, 3.3), smile=(4.0, 10.6, 3.2, 2.0), ear=(16.1, 3.4, 3.0, 3.8),
                  hw=20.0, drop=11.0),
 }
+
+
+GENDER_FACE = {"man": "level", "woman": "arched", "person": "soft"}
+# Neutral faces, unit-head offsets from the eye line and the mouth line: brow as (outer dy, bend dy, inner dy), smile as (left x, left dy, bend dx,
+# depth, right x, right dy).  Two people in one picture never share one.
+FACES = {
+    "level": dict(brow=(-6.0, -7.5, -6.6), smile=(-5.4, 0, 0, 5.4, 5.4, 0)),
+    "arched": dict(brow=(-6.2, -9.0, -7.4), smile=(-4.2, 0.5, 0.5, 3.8, 4.8, -0.1)),
+    "soft": dict(brow=(-6.0, -8.2, -7.0), smile=(-4.9, 0.2, 0, 4.4, 4.9, 0.2)),
+}
+
+
+def two_faces(g1, g2):
+    """Names of the faces of two people side by side: the usual one for each gender, another for the second if they would match."""
+    a, b = (GENDER_FACE[g] for g in (g1, g2))
+    return a, b if b != a else {"level": "arched", "arched": "soft", "soft": "level"}[a]
+
+
+def face_ink(skin):
+    """Brows and mouths are a warm plum; on the two darkest skins it would sink in, so they get a darker one."""
+    return INK[{"1f3fe": "personFaceMediumDark", "1f3ff": "personFaceDark"}.get(skin, "personFace")] if skin in ("yellow", *TONE_CODES) else PLUM
+
+
+def lit_stops(ramp):
+    """Diagonal cloth gradient: lit core to falloff, never as far as the deep end, which is kept for the edge."""
+    return [(0, mix(ramp["core"], ramp["highlight"], 0.3)), (38, ramp["core"]), (100, ramp["falloff"])]
 
 
 def shirt_stops(ward):
@@ -371,7 +398,7 @@ class Actor:
 
     def __init__(self, doc, cx=64.0, cy=44.0, s=1.0, kind="adult", skin="yellow", hair="dark", style=None, beard=False,
                  shirt="blue", collar="crew", hw=None, bottom=None, gender="person", blush=True, eyes="open",
-                 smile=True, uid=None, hair_alt=None, tilt=0.0, mouth=None, rb=7.0, hem_curve=0.0):
+                 smile=True, uid=None, hair_alt=None, tilt=0.0, mouth=None, rb=7.0, hem_curve=0.0, face=None, part=1):
         self.doc = doc
         self.cx, self.cy, self.s = cx, cy, s
         self.kind = kind
@@ -395,6 +422,11 @@ class Actor:
         self.parts = {k: [] for k in ("back", "torso", "neck", "outfit", "ears", "head", "face", "hair", "hat", "front")}
         self.hide_hair = False          # outfits/hats set True to drop the front hair cap
         self.hide_ears = False
+        self.face = FACES[face or GENDER_FACE[gender]]
+        self.part = part                # -1 parts the hair on the other side
+        self.ink = face_ink(skin)
+        self.glossy = True              # the undead have dull eyes
+        self.brows = True               # glasses, masks and faces with brows of their own set it False
         self.beard_dx = 0.0             # shifts the mouth opening of the beard when the features are turned to one side
         self.hair_top = None            # unit-head y: hair above it is hidden (inside a hat narrower than the hair)
         self.smile_dy = 1.5 if beard else 0.0
@@ -503,16 +535,36 @@ class Actor:
         return f'<path d="{self.p(neck_d(self.g["ry"], **kw))}" fill="{self._neck_fill()}" />'
 
     def hair_fill(self, reach=34):
-        c, fc = self.hp(-2, -9), self.hp(-6.5, -17)
-        return self.doc.radial(f"hair-{self.hair}-{self.u}", c[0], c[1], reach * self.s * self.kx,
-                               hair_stops(self.hair), fx=fc[0], fy=fc[1])
+        k = HAIR[self.hair]
+        low = (17, 28) if self.style in ("long", "bob", "curly") else (16, -4)
+        a, b = self.hp(-15, -24), self.hp(*low)
+        return self.doc.linear(f"hair-{self.hair}-{self.u}", *a, *b,
+                               [(0, mix(k["mid"], k["highlight"], 0.16)), (45, k["mid"]), (100, mix(k["mid"], k["shadow"], 0.7))])
+
+    def lit_edges(self, name, d, light, deep, k=1.0, lit=0.7, shade=0.45, skip=None):
+        """Light and shade along the edge of a path in canvas coordinates."""
+        inner = _light.edges(_light.sample(d), light, deep, self.doc.blur, k * self.s, lit, shade, skip)
+        return f'<g clip-path="{self.doc.clip(f"clip-{name}-{self.u}", f'<path d="{d}" />')}">{inner}</g>' if inner else ""
+
+    def hair_edges(self, name, d):
+        """The hairline over the face is left out: light there reads as a band, and shade is the job of the shadow on the forehead."""
+        k = HAIR[self.hair]
+        face = [self.hp(17.4 * math.cos(math.radians(t)), 21.4 * math.sin(math.radians(t))) for t in range(0, 360, 12)]
+
+        def on_face(p):
+            inside = False
+            for (x0, y0), (x1, y1) in zip(face, face[1:] + face[:1]):
+                if (y0 > p[1]) != (y1 > p[1]) and p[0] < (x1 - x0) * (p[1] - y0) / (y1 - y0) + x0:
+                    inside = not inside
+            return inside
+        return self.lit_edges(name, self.h(d), k["highlight"], k["core"], 1.0, 0.34, 0.4, on_face)
+
+    def shirt_ramp(self):
+        return WARDROBE[self.shirt] if isinstance(self.shirt, str) else self.shirt
 
     def shirt_fill(self):
-        g = self.g
-        y0 = g["ry"]
-        hw = self.hw
-        return self.doc.radial(f"shirt-{self.u}", self.X(-hw * 0.24), self.Y(y0 + 8.5), 44 * self.s * hw / 27.25 * 0.98,
-                               shirt_stops(self.shirt), fx=self.X(-hw * 0.53), fy=self.Y(y0 + 2.5))
+        y0, hw = self.g["ry"], self.hw
+        return self.doc.linear(f"shirt-{self.u}", self.X(-hw * 0.7), self.Y(y0 - 2), self.X(hw * 0.75), self.Y(y0 + 36), lit_stops(self.shirt_ramp()))
 
     # ---- torso
     def torso_d(self, hw=None, bottom_local=None, rb=None, drop=None):
@@ -567,7 +619,9 @@ class Actor:
         shirt_deep = (WARDROBE[self.shirt]["deep"] if isinstance(self.shirt, str) else self.shirt["deep"])
         tor = self.torso_d()
         # torso + neck/collar
-        self.parts["torso"].append(f'<path d="{self.p(tor)}" fill="{sh}" />')
+        w, base = self.shirt_ramp(), self.Y(self.yb() - 0.4)
+        self.parts["torso"].append(f'<path d="{self.p(tor)}" fill="{sh}" />'
+                                   + self.lit_edges("shirt-edge", self.p(tor), w["highlight"], w["deep"], 1.1, 0.34, 0.42, lambda p: p[1] > base))
         if self.collar == "crew":
             collar = self.ell(0, y0 + 1.5, 8.6, 5.4, shirt_deep, ' fill-opacity="0.34"')
             # clipped to the shirt: the ring is taller than the shoulder line and would show as a grey arc above it
@@ -592,11 +646,15 @@ class Actor:
         inner = [self.ell(0, 19.5, 16, 8, bounce, head=True)]
         if self.blush:
             inner += [self.ell(-11, 7.3, 5.2, 3.6, blush, head=True), self.ell(11, 7.3, 5.2, 3.6, blush, head=True)]
+        rim = lambda t0, t1, rx, ry, col, wd, op, std: (
+            f'<path d="{self.h("M " + " L ".join(f"{f(rx * math.cos(math.radians(t - self.tilt)))} {f(ry * math.sin(math.radians(t - self.tilt)))}" for t in range(t0, t1 + 1, 6)))}" '
+            f'fill="none" stroke="{col}" stroke-opacity="{op}" stroke-width="{f(wd * s)}" stroke-linecap="round" filter="{d.blur(std)}" />')
+        inner += [rim(-34, 84, 17, 21, mix(k["falloff"], k["edge"], 0.55), 6.4, 0.4, 1.5), rim(178, 200, 16.6, 20.6, mix(k["core"], k["highlight"], 0.7), 3, 0.8, 0.8)]
         # forehead shadow (hair cap shifted down), clipped to head
         cap = self._cap_for_shadow()
         if cap:
             sc = _tok.SHADOW_BROW if self.skin == "yellow" else k["edge"]
-            inner.append(f'<path d="{self.h(cap, dy=2.2)}" fill="{sc}" fill-opacity="0.16" filter="{d.blur(0.9)}" />')
+            inner.append(f'<path d="{self.h(cap, dy=2.2)}" fill="{sc}" fill-opacity="0.3" filter="{d.blur(0.9)}" />')
         self.parts["head"].append(f'<g clip-path="{clip}">\n      ' + "\n      ".join(inner) + "\n    </g>")
         # features
         if self.eyes:
@@ -606,18 +664,41 @@ class Actor:
         # hair
         self._hair()
 
+    def eye(self, x, y=None):
+        """One glossy eye.  The two highlights keep to the upper left and lower right of the canvas however far the head is turned over."""
+        _, ey, rx, ry = self.g["eye"]
+        y = ey if y is None else y
+        fill = self.doc.linear("eye-person", 0.5, 0, 0.5, 1, [(0, INK["eyeSimpleTop"]), (100, INK["eyePersonBottom"])], user=False)
+        (X, Y), k = self.hp(x, y), self.s * rx / 2.75
+        dot = lambda dx, dy, w, h, col, op="": f'<ellipse cx="{f(X + dx * k)}" cy="{f(Y + dy * k)}" rx="{f(w * k)}" ry="{f(h * k)}" fill="{col}"{op} />'
+        if not self.glossy:
+            return self.ell(x, y, rx, ry, fill, head=True)
+        return (self.ell(x, y, rx, ry, fill, head=True) + dot(-0.85, -1.35, 0.95, 1.15, INK["eyeGlint"])
+                + dot(0.95, 1.5, 0.5, 0.55, INK["eyeGlintLow"], ' fill-opacity="0.9"'))
+
+    def neutral_brows(self, sh=0.0):
+        ex, ey, _, _ = self.g["eye"]
+        o, m, i = self.face["brow"]
+        out = lambda sg: 3.0 - max(0.0, sg * sh - 2) * 0.5   # the far brow of a turned head stops before the edge of the face
+        d = " ".join(f"M {sh + sg * (ex + out(sg))} {ey + o} Q {sh + sg * ex} {ey + m} {sh + sg * (ex - 2.8)} {ey + i}" for sg in (-1, 1))
+        return f'<path d="{self.h(d)}" fill="none" stroke="{self.ink}" stroke-width="{f(1.5 * self.s)}" stroke-linecap="round" />'
+
+    def smile_d(self, sh=0.0):
+        """The neutral smile; a mouth narrower than the usual one (a turned head) narrows it too."""
+        hw, y, _, _ = self.g["smile"]
+        x0, y0, bx, dep, x1, y1 = self.face["smile"]
+        k, y = hw / KINDS["adult"]["smile"][0], y - 0.5
+        return f"M {sh + x0 * k} {y + y0} Q {sh + bx * k} {y + dep} {sh + x1 * k} {y + y1}"
+
     def _eyes(self):
         ex, ey, rx, ry = self.g["eye"]
-        eg = self.doc.linear("eye-simple", 0.5, 0, 0.5, 1,
-                             [(0, INK["eyeSimpleTop"]), (100, INK["eyeSimpleBottom"])], user=False)
         if self.eyes == "closed":
             sw = 1.9 * self.s
             arcs = "".join(
                 f'<path d="{self.h(f"M {sgn * ex - 2.8} {ey + 0.6} Q {sgn * ex} {ey - 2.8} {sgn * ex + 2.8} {ey + 0.6}")}" fill="none" '
-                f'stroke="{PLUM}" stroke-width="{f(sw)}" stroke-linecap="round" />' for sgn in (-1, 1))
+                f'stroke="{self.ink}" stroke-width="{f(sw)}" stroke-linecap="round" />' for sgn in (-1, 1))
             return f'<g id="eyes-{self.u}">{arcs}</g>'
-        return (f'<g id="eyes-{self.u}" fill="{eg}">'
-                f'{self.ell(-ex, ey, rx, ry, eg, head=True)}{self.ell(ex, ey, rx, ry, eg, head=True)}</g>')
+        return f'<g id="eyes-{self.u}">{self.eye(-ex)}{self.eye(ex)}</g>' + (self.neutral_brows() if self.brows else "")
 
     def _smile(self):
         hw, y, dep, w = self.g["smile"]
@@ -644,13 +725,18 @@ class Actor:
                 out += self.ell(0, y + dn + 0.6, wd * 0.52, dn * 0.35, tg, head=True)
             return out
         else:
-            d = f"M {-hw} {y} Q 0 {y + dep} {hw} {y}"
-        return (f'<path id="smile-{self.u}" d="{self.h(d)}" fill="none" stroke="{PLUM}" '
+            d = map_path(self.smile_d(), lambda x, v: (x, v + self.smile_dy))
+        return (f'<path id="smile-{self.u}" d="{self.h(d)}" fill="none" stroke="{self.ink}" '
                 f'stroke-width="{sw}" stroke-linecap="round" />')
+
+    def _cap(self, name):
+        return map_path(HAIR_PATHS[name], lambda x, y: (self.part * x, y))
 
     def _cap_for_shadow(self):
         if self.hide_hair:
             return None
+        if self.part < 0 and self.style == "short":
+            return self._cap("cap_short")
         return {"short": "cap_short", "bob": "cap_part", "long": "cap_part", "bun": "cap_part", "pigtails": "cap_part",
                 "curly": "cap_flat", "fringe": "cap_fringe", "tuft": "cap_flat"}.get(self.style) and \
             HAIR_PATHS[{"short": "cap_short", "bob": "cap_part", "long": "cap_part", "bun": "cap_part", "pigtails": "cap_part",
@@ -664,14 +750,15 @@ class Actor:
         P = HAIR_PATHS
         back, front = self.parts["back"], self.parts["hair"]
         if st == "long":
-            back.append(self.path(P["back_long"], hf, head=True))
+            back.append(self.path(P["back_long"], hf, head=True) + self.hair_edges("hairback", P["back_long"]))
         elif st == "bob":
-            back.append(self.path(P["back_bob"], hf, head=True))
+            back.append(self.path(P["back_bob"], hf, head=True) + self.hair_edges("hairback", P["back_bob"]))
         elif st == "curly":
             for (x, y, r) in CLOUD:
                 back.append(self.circ(x * 1.06, (y - 4) * 1.04 - 0.5, r * 1.08 + 0.4, hf, head=True))
         elif st == "bun":
-            back.append(self.circ(0, -28.5, 8.0, hf, head=True))
+            bun = "M 0 -36.5 C 4.42 -36.5 8 -32.92 8 -28.5 C 8 -24.08 4.42 -20.5 0 -20.5 C -4.42 -20.5 -8 -24.08 -8 -28.5 C -8 -32.92 -4.42 -36.5 0 -36.5 Z"
+            back.append(self.path(bun, hf, head=True) + self.hair_edges("hairbun", bun))
             back.append(self.ell(0, -21.6, 5.4, 1.5, self.doc.radial(f"hairtie-{self.u}", 0.35, 0.3, 0.7,
                                                                       [(0, "#FFC299"), (50, "#FF5E7A"), (100, "#C42556")], user=False), head=True))
         elif st == "pigtails":
@@ -689,7 +776,8 @@ class Actor:
             front.append(self.path(P[cap], hf, head=True))
             front.append(self.path("M -2.4 -24.5 C -5.5 -31 3.5 -33 4.8 -27.6 C 2.6 -29.2 0.8 -26.8 1.8 -24.4 Z", hf, head=True))
             return
-        front.append(self.path(P[cap], hf, head=True))
+        # long hair is lit along its outer edge, which lies behind the head; its cap only carries the colour on
+        front.append(self.path(self._cap(cap), hf, head=True) + (self.hair_edges("haircap", self._cap(cap)) if st in ("short", "bun", "pigtails") else ""))
         if self.beard:
             self._beard(hf)
 
