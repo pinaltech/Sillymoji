@@ -43,7 +43,7 @@ jobs:
       # fail here instead of after the font build
       - run: .venv/bin/python -c "import skia"
       # tag runs can read the cache that the Fonts workflow saved on main
-      - uses: actions/cache/restore@v5
+      - uses: actions/cache/restore@v6
         with:
           path: .build/cache
           key: font-glyphs-${{ github.run_id }}-${{ github.run_attempt }}
